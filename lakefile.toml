@@ -1,0 +1,6 @@
+name = "cpr"
+version = "0.1.0"
+defaultTargets = ["CPR"]
+
+[[lean_lib]]
+name = "CPR"
