@@ -12,11 +12,11 @@ CI runs both on every push and pull request, with warnings treated as errors.
 
 ## At a glance
 
-- **Every Part, 1–89**, including 57A and 63A. Part 43 does not exist (revoked in 2013).
+- Every Part, 1–89, including 57A and 63A. Part 43 does not exist (revoked in 2013).
   Part 78 is revoked; only its saving provision is modelled.
 - 144 Lean files, about 74,000 lines.
-- **2,181 theorems and 1,356 dated worked examples**, all checked by the Lean kernel.
-- **No `sorry`, no `native_decide`, no new axioms.** All 48,509 declarations
+- 2,181 theorems and 1,356 dated worked examples, all checked by the Lean kernel.
+- No `sorry`, no `native_decide`, no new axioms. All 48,509 declarations
   were checked: they use only Lean's three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`).
 - Each Part's main file opens with a table listing every rule in the Part and
@@ -25,7 +25,7 @@ CI runs both on every push and pull request, with warnings treated as errors.
 
 ## Sources
 
-Every Part follows the official text on **legislation.gov.uk** (SI 1998/3132,
+Every Part follows the official text on legislation.gov.uk (SI 1998/3132,
 up to date to 14 Dec 2026; a few Parts to 10–13 Dec), compared word for word
 with the justice.gov.uk rules pages. Each Part's main file has a
 `## Source check` section recording where justice.gov.uk differs.
@@ -92,11 +92,11 @@ Parts are linked by import, not by copying. For example:
 
 **Judicial review and appeals**
 - A judicial review claim filed after grounds + 3 months is out of time, however prompt the claimant was and whatever the parties agreed.
-- A totally-without-merit refusal can't be renewed.
+- A totally-without-merit refusal cannot be renewed.
 - An appeal is allowed only if the decision was wrong, or unjust because of a serious irregularity.
 - Reopening an appeal requires all three r 52.30 conditions.
 
-**Fixed costs, Part 45 (findings worth a lawyer's eye)**
+**Fixed costs, Part 45**
 - In Table 12, after issue, a lower complexity band can pay more than a higher one when damages are below £3,615. At £1,000, B(1) is £2,168 in band 1 against £1,645 in band 2. The threshold is exact.
 - A fast-track claim can recover slightly more than an intermediate-track claim on the same facts (band 4, £100k, 3 extra defendants).
 
@@ -106,7 +106,7 @@ Parts are linked by import, not by copying. For example:
 
 ## Modelling choices and points to review
 
-Every reading the text doesn't settle is marked `Modelling choice:` in the
+Every reading the text does not settle is marked `Modelling choice:` in the
 source; there are several hundred (`grep -rn "Modelling choice" CPR`). Highlights:
 
 **Readings and conventions**
@@ -116,7 +116,7 @@ source; there are several hundred (`grep -rn "Modelling choice" CPR`). Highlight
 - **Fixed-costs figures:** Part 45 uses the PD 45 figures in force since April 2024; they had not been uprated as of 14 Dec 2026.
 
 **Open questions**
-- **Problems in the rules themselves** (drafting slips, stale references, odd results) are in [CPR-QA-Note.md](CPR-QA-Note.md).
+- **Problems in the rules themselves:** drafting slips, stale references and odd results are listed in [CPR-QA-Note.md](CPR-QA-Note.md).
 - **Small claims mediation:** compulsory referral comes from the PD 51ZE pilot (22 May 2024 to 6 April 2027), not from an amendment to r 26.6. Both are modelled.
 - **Arbitration time limits (Part 62):** s 70(3) Arbitration Act 1996 is modelled in both texts. The text depends on when the arbitral proceedings commenced (Arbitration Act 2025 s 17(4)): before 1 August 2025, time runs only from the award or from notification of the result of an arbitral appeal or review; from that date, from any of the s 70(3A) dates.
 - **Unverified dates:**
@@ -125,5 +125,5 @@ source; there are several hundred (`grep -rn "Modelling choice" CPR`). Highlight
 
 ## Out of scope
 
-Practice directions (except where a rule can't be applied without them),
+Practice directions (except where a rule cannot be applied without them),
 pre-action protocols, and the substantive statutes the rules refer to.

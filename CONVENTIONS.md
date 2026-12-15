@@ -1,7 +1,7 @@
 # Conventions for formalising a CPR Part
 
 This project formalises the Civil Procedure Rules 1998 (England and Wales) in
-Lean 4 (v4.37.0, core library only: **no Mathlib**). Read `README.md` and skim
+Lean 4 (v4.37.0, core library only: no Mathlib). Read `README.md` and skim
 `CPR/Part02/Time.lean`, `CPR/Part06/Service.lean` and
 `CPR/Part12/DefaultJudgment.lean` for the house style before writing.
 
@@ -34,7 +34,7 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
    only: practice directions are out of scope unless a rule cannot be read
    without one.
 2. Open the file with a module docstring that has: the Part title; a table of
-   **every rule in the Part** with its status: `formalised`, `partial` (say
+   every rule in the Part with its status: `formalised`, `partial` (say
    what is missing), `structural` (the rule only confers a discretion or
    states a duty, modelled as a type/predicate with no deeper content), or
    `omitted`/`revoked` (say why); the "Source:" line, giving the
@@ -66,7 +66,7 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
 6. Where the rule is ambiguous or silent and you have to choose a reading,
    say so in a docstring beginning `Modelling choice:`.
 7. No `sorry`, no `native_decide`, no new `axiom`. The file must type-check
-   with **no errors and no warnings** (fix deprecations).
+   with no errors and no warnings (fix deprecations).
 
 ## Shared API
 

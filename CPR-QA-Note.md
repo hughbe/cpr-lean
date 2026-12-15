@@ -1,6 +1,6 @@
 # Civil Procedure Rules 1998 — QA note
 
-**Text checked:** the Civil Procedure Rules 1998 (SI 1998/3132), all Parts 1–89 (with 57A and 63A) and Schedules 1–2, as published on **legislation.gov.uk** (the definitive text), up to date to 14 December 2026 except where Annex B says otherwise.
+**Text checked:** the Civil Procedure Rules 1998 (SI 1998/3132), all Parts 1–89 (with 57A and 63A) and Schedules 1–2, as published on legislation.gov.uk (the definitive text), up to date to 14 December 2026 except where Annex B says otherwise.
 **Compared with:** the rules pages on justice.gov.uk.
 **Date of check:** 14 December 2026.
 
@@ -87,8 +87,8 @@ There are also many small typographical slips in the official text, listed by Pa
 
 ### Observations on the two websites
 
-- **The justice.gov.uk footer dates don't show how current a page is.** Many pages carry amendments made years after their "Updated" date, and some pages dated recently still show text revoked a decade ago (Section 6).
-- **justice.gov.uk prints revoked text as if it were in force** in places where a reader could be misled. Examples:
+- The justice.gov.uk footer dates do not show how current a page is. Many pages carry amendments made years after their "Updated" date, and some pages dated recently still show text revoked a decade ago (Section 6).
+- justice.gov.uk prints revoked text as if it were in force in places where a reader could be misled. Examples:
   - r 6.37(5)(b) (old permission limbs);
   - r 13.4(1)(c);
   - r 30.2(2);
@@ -96,7 +96,7 @@ There are also many small typographical slips in the official text, listed by Pa
   - r 27.14(1) ("unless paragraph (5) applies");
   - r 65.10(2);
   - r 74.13(1)(d) (the LSC).
-- **Practice Direction 51ZE** (automatic referral of small claims to mediation, 22 May 2024 to 6 April 2027) changes how rr 26.6, 27.8, 27.14 and 45.13 apply. Neither site's Part 26 or 27 page mentions it (Annex A, Part 26).
+- Practice Direction 51ZE (automatic referral of small claims to mediation, 22 May 2024 to 6 April 2027) changes how rr 26.6, 27.8, 27.14 and 45.13 apply. Neither site's Part 26 or 27 page mentions it (Annex A, Part 26).
 
 ## Method and limits
 
@@ -165,7 +165,7 @@ There are also many small typographical slips in the official text, listed by Pa
   - insolvency-related proceedings: ss 44 and 46 in force 6 April 2016 (S.I. 2016/345 art 2);
   - publication and privacy proceedings: s 44 in force 6 April 2019 (S.I. 2018/1287 art 2); s 46 not in force;
   - mesothelioma claims: neither section in force.
-- **Issue:** The definition assumes one date on which both sections came into force. For publication and privacy proceedings the sections have different dates, s 46 never commenced, and the definition yields no single "relevant date". For mesothelioma claims there is no date at all. The rule can only be applied by inferring that the CFA limb (r 48.2(1)(b)(i)) runs from the s 44 date and the insurance limb ((b)(ii)) from the s 46 date. A further observation: the operative dates appear nowhere in Part 48 or its PD, so users must trace them through LASPO commencement orders.
+- **Issue:** The definition assumes one date on which both sections came into force. For publication and privacy proceedings the sections have different dates, s 46 never commenced, and the definition yields no single "relevant date". For mesothelioma claims there is no date at all. The rule can only be applied by inferring that the CFA limb (r 48.2(1)(b)(i)) runs from the s 44 date and the insurance limb ((b)(ii)) from the s 46 date. The operative dates also appear nowhere in Part 48 or its PD, so users must trace them through LASPO commencement orders.
 - **Suggested fix:** Define the relevant date separately for each limb ("in relation to paragraph (1)(b)(i), the date on which section 44 …; in relation to paragraph (1)(b)(ii), the date on which section 46 …"), or add a note giving the dates.
 - **Lean:** `CPR/Part48/Main.lean` — `CommencementDates`, `laspoRelevantDates`, `mesothelioma_always_pre`, `publication_insurance_always_pre`.
 - **Confidence:** high on the facts; medium on whether the Committee regards it as a defect rather than a reading question.
@@ -512,7 +512,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Issue:** a stray comma in the heading.
 - **Suggested fix:** read "False disclosure statements".
 - **Lean:** n/a
-- **Confidence:** medium. It is on the legislation.gov.uk transcription of the S.I. as made; I did not check the printed copy.
+- **Confidence:** medium. It is on the legislation.gov.uk transcription of the S.I. as made; the printed copy was not checked.
 
 ### Part 39
 
@@ -802,7 +802,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(1) Part 12 applies to [Circuit Commercial claims], except that rules 12.10 and 12.11 apply as modified by paragraphs (2) and (3) of this rule."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): same.
-- **History:** Wording as made (S.I. 2001/4015, Sch 3). Part 12 was substituted from 6 Apr 2022 by S.I. 2022/101, Sch 2. The rule on default judgment by application (old r 12.10) is now r 12.11, and the supplementary provisions (old r 12.11) are now r 12.12. Current r 12.10 is "Procedure for obtaining a default judgment for costs only". The consequential update was made in r 58.8(2) (S.I. 2022/783, r 24, 1 Oct 2022) and in r 59.4(3) and r 59.8 (S.I. 2023/788, r 28), but not here. (The Lean docstring names S.I. 2022/783 as the renumbering instrument; it was S.I. 2022/101.)
+- **History:** Wording as made (S.I. 2001/4015, Sch 3). Part 12 was substituted from 6 Apr 2022 by S.I. 2022/101, Sch 2. The rule on default judgment by application (old r 12.10) is now r 12.11, and the supplementary provisions (old r 12.11) are now r 12.12. Current r 12.10 is "Procedure for obtaining a default judgment for costs only". The consequential update was made in r 58.8(2) (S.I. 2022/783, r 24, 1 Oct 2022) and in r 59.4(3) and r 59.8 (S.I. 2023/788, r 28), but not here.
 - **Issue:** Paragraphs (2)–(3) (application needed where no particulars and no acknowledgment; application may be made without notice) are said to modify the costs-only rule and the application rule, instead of the application rule and the supplementary rule.
 - **Suggested fix:** read "rules 12.11 and 12.12".
 - **Lean:** `CPR/Part59/Main.lean` — `procedure`, `no_particulars_needs_application` (r 59.7(2) read as modifying current r 12.11)
@@ -1203,7 +1203,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **History:**
   - The original r 30.8 (certiorari or prohibition) was revoked by S.I. 2000/2092 r 14.
   - A new r 30.8 was substituted by S.I. 2004/1306 r 5 (1.6.2004).
-  - I checked both instruments as made: neither amends the Part 30 contents table. legislation.gov.uk shows only the S.I. 2014/407 amendment to the r 30.2 entry.
+  - Both instruments were checked as made: neither amends the Part 30 contents table. legislation.gov.uk shows only the S.I. 2014/407 amendment to the r 30.2 entry.
 - **Issue:** The official contents table still names a rule revoked in 2000. legislation.gov.uk is reproducing the text faithfully.
 - **Suggested fix:** in the contents table, for "Certiorari or prohibition" substitute "Transfer of competition law claims".
 - **Lean:** `CPR/Part30/Main.lean`, `## Source check` (lines 53–55).
@@ -1782,7 +1782,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)the application for registration; [F37and] (b)any proceedings brought to set aside the registration[F38, ] … as if the judgment creditor were a claimant." Annotation F38: "comma substituted for word".
 - **History:** S.I. 2024/595 r 4(5)(b) as made: "at the end of sub-paragraph (b), substitute '; and' for a comma". Before that amendment, (b) ended "; and" (the 2024-01-01 version on legislation.gov.uk), not with a comma.
-- **Issue:** The amending instruction is the wrong way round: read literally there is no comma to replace. legislation.gov.uk has applied the evident intention, which gives a sensible text. No change is needed to the consolidated text. This is recorded so the Committee and TNA are aware that the instruction in S.I. 2024/595 was inverted and the annotation does not describe what the S.I. says.
+- **Issue:** The amending instruction is the wrong way round: read literally there is no comma to replace. legislation.gov.uk has applied the evident intention, which gives a sensible text. No change is needed to the consolidated text. For the Committee and TNA: the instruction in S.I. 2024/595 was inverted, and the annotation does not describe what the S.I. says.
 - **Lean:** none
 - **Confidence:** high
 
@@ -1872,7 +1872,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Official text** (legislation.gov.uk, current to 13 Dec 2026): "'justices' legal adviser' means a person nominated by the Lord Chancellor who is authorised to exercise functions under section 28(1) of the Courts Act 2003;"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): not printed. The list goes straight from "jurisdiction" to "legal representative".
 - **History:** inserted by S.I. 2020/100 Sch para 5(2) (6.4.2020).
-- **Issue:** justice.gov.uk leaves out a definition that has been in force since April 2020. The Lean source check had not noticed this either.
+- **Issue:** justice.gov.uk leaves out a definition that has been in force since April 2020.
 - **Lean:** not modelled
 - **Confidence:** high
 
@@ -2056,7 +2056,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(1) This rule applies to any case which has been allocated to the small claims track F19...."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(1) This rule applies to any case which has been allocated to the small claims track unless paragraph (5) applies".
 - **History:** words omitted, with r 27.14(5)–(6), by S.I. 2013/262 r 9(c) (1.4.2013). The PD 51ZE annex prints r 27.14(1) without the words as well.
-- **Issue:** This is not a slip in the rules. The dangling "(5)" exists only on justice.gov.uk, which has kept words revoked in 2013. Earlier project notes that blamed the rule should be read accordingly.
+- **Issue:** This is not a slip in the rules. The dangling "(5)" exists only on justice.gov.uk, which has kept words revoked in 2013.
 - **Lean:** `CPR/Part27/Main.lean`, `r27_14Applies` (line 441), `r27_14Applies_iff`.
 - **Confidence:** high
 
@@ -2296,7 +2296,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Category:** B1
 - **Official text** (legislation.gov.uk Sch 1 and Sch 2, current to 14 Dec 2026): "Sch. 1 RSC Order 54 omitted (6.4.2015) by virtue of … S.I. 2014/3299, rules 2(c), 16". RSC Orders 17, 46 and 47 were omitted on 6.4.2014 (S.I. 2014/407, r 37). CCR Orders 22, 24, 25, 26 and 33 were omitted on 6.4.2014 (S.I. 2014/407, r 38), CCR Order 16 on 22.4.2014 (S.I. 2014/867, r 20), and CCR Order 27 on 6.4.2016 (S.I. 2016/234, r 22).
 - **justice.gov.uk** (Schedule 1 page, footer "Updated: Monday, 30 January 2017"): the page lists "RSC Order 54 Applications for Writ of Habeas Corpus" and "RSC Order 54 Practice Direction", and the RSC Order 54 page prints the full Order. The site-wide side menu still links RSC Orders 17, 46, 47 and 54 and CCR Orders 16, 22, 24, 25, 26, 27 and 33.
-- **Issue:** justice.gov.uk publishes Orders that were revoked between 2014 and 2016 alongside the live ones, with nothing to mark them as revoked. Only RSC Orders 79, 109 and 115 and CCR Orders 1, 28, 39, 44 and 49 still contain rules in force. This was confirmed by parsing both Schedules on legislation.gov.uk.
+- **Issue:** justice.gov.uk publishes Orders that were revoked between 2014 and 2016 alongside the live ones, with nothing to mark them as revoked. Schedules 1 and 2 on legislation.gov.uk show that only RSC Orders 79, 109 and 115 and CCR Orders 1, 28, 39, 44 and 49 still contain rules in force.
 - **Lean:** `CPR/Part50/Main.lean`: `MenuOrder`, `menuOrders_not_in_force`, `habeasCorpus_not_in_schedule`
 - **Confidence:** high
 
@@ -2764,7 +2764,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Part 41 — Damages:** justice.gov.uk runs footnote numbers into the Act years ("Supreme Court Act 19811", "Damages Act 19963") and uses single quotes. The official text itself prints "28 days written notice" (r 41.3(4)–(5)) without the apostrophe; justice.gov.uk has "28 days' written notice". This is trivial. No other differences.
 - **Part 42 — Change of Solicitor:** quote style ('solicitor'); footnote markers run into the regulation years ("Regulations 20001").
 - **Part 44 — General Rules about Costs:** footer date older than the content (the ADR limb of r 44.2(5)(e) and SLAPP r 44.2(9)–(10) are present); single quotes; footnote numbers run into Act years ("Senior Courts Act 19819or"); r 44.3(5)(d) ends with "," where the official text has ";".
-- **Part 45 — Fixed Costs:** The rules page footer (6 April 2024) is older than its content, which already includes the October 2024 and April 2025 amendments but not April 2026. The **PD 45 page footer "Updated: Thursday, 28 March 2024" is older than its content**: it already includes the 171st PD Update (in force 1 October 2024), which omits Table 1 Section D and Table 15A para (3) and inserts Table 17 (the page shows "Costs which the court may allow for a fixed costs determination | £500"). In r 45.5(8) justice.gov.uk has "entitled either to … or to both" where the official text has "entitled to either …, or to both" (same sense). Other B3 points: Section X heading punctuation ("Section X:"); r 45.16(2)(a)(iii) shown as "(iii) Omitted" rather than dots.
+- **Part 45 — Fixed Costs:** The rules page footer (6 April 2024) is older than its content, which already includes the October 2024 and April 2025 amendments but not April 2026. The PD 45 page footer "Updated: Thursday, 28 March 2024" is older than its content: it already includes the 171st PD Update (in force 1 October 2024), which omits Table 1 Section D and Table 15A para (3) and inserts Table 17 (the page shows "Costs which the court may allow for a fixed costs determination | £500"). In r 45.5(8) justice.gov.uk has "entitled either to … or to both" where the official text has "entitled to either …, or to both" (same sense). Other B3 points: Section X heading punctuation ("Section X:"); r 45.16(2)(a)(iii) shown as "(iii) Omitted" rather than dots.
 - **Part 46 — Costs: Special Cases:** rules page footer (1 October 2023) older than content (r 46.2(3), S.I. 2025/893, 1 October 2025, is present); "district judge" lower case; "sub-sections"; "(a )£5,000" spacing in r 46.26 and r 46.28; footnote numbers run into Act years.
 - **Part 47 — Procedure for Detailed Assessment of Costs and Default Provisions:** "district judge" lower case (official text: "District Judge") in rr 47.3, 47.22; headings in a different case; single quotes; footnote numbers run into Act years.
 - **Part 48 — LASPO transitional provision for pre-commencement funding arrangements:** single quotes; footnote numbers run into Act years ("Insolvency Act 19862").
@@ -2841,7 +2841,7 @@ No A items. Section II is rr 36.22–36.24 and Section III is rr 36.25–36.31 o
 
 ### Part 47 — Procedure for Detailed Assessment of Costs and Default Provisions
 
-legislation.gov.uk states that this Part is current only to **11 December 2026**, not 14 December like the neighbouring Parts.
+legislation.gov.uk states that this Part is current only to 11 December 2026, not 14 December like the neighbouring Parts.
 
 ### Part 48 — LASPO transitional provision for pre-commencement funding arrangements
 
