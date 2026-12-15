@@ -75,12 +75,24 @@ substance between the two. The recent amendments, all modelled, are:
   proceedings issued on or after that date (r 1(3) of that instrument):
   this transitional provision is modelled in `QOCS.lean`.
 
-legislation.gov.uk numbers the "authorised court officer" heads in r 44.1(1)
-(i), (ii), (iii), (iiia), (v) (no (iv); the made text has "(iv)", so this is
-a legislation.gov.uk error: QA note A4) and prints "the the Family Court"
-(QA note: A1; present in S.I. 2014/407 r 18(a) as made; justice.gov.uk
-silently corrects both points);
-the `CostsOfficer` docstring is unaffected.
+Cosmetic justice.gov.uk differences [QA b3-part44]: the footer date is
+older than the content; single quotes; footnote numbers run into Act years
+("Senior Courts Act 19819or"); r 44.3(5)(d) ends with "," where
+legislation.gov.uk has ";".
+
+## Points in the official text
+
+* [QA r44-1-1-authorised-court-officer] legislation.gov.uk numbers the
+  heads of "authorised court officer" in r 44.1(1) (i), (ii), (iii),
+  (iiia), (v): "(iiia) the High Court; or (v) the Costs Office,". In
+  S.I. 2013/262 as made the Costs Office head is "(iv)", and no instrument
+  renumbers it; justice.gov.uk prints "(iv)".
+* [QA r44-1-1-aco-iii] Head (iii) reads "the the Family Court;": S.I.
+  2014/407 r 18(a) substitutes "the Family Court;" for "Principal Registry
+  of the Family Division; or", leaving the earlier "the" in place.
+  justice.gov.uk prints "(iii) the Family Court;".
+
+Neither point affects the model (`CostsOfficer`).
 -/
 
 namespace CPR
@@ -97,7 +109,14 @@ inductive CostsOfficer
   | districtJudge
   /-- An officer of the County Court, a district registry, the Family Court,
   the High Court or the Costs Office authorised by the Lord Chancellor to
-  assess costs. -/
+  assess costs (r 44.1(1) "authorised court officer", heads (i)–(iii),
+  (iiia) and the Costs Office head).
+
+  [QA r44-1-1-aco-iii] Head (iii) is printed "the the Family Court;", the
+  article doubled by S.I. 2014/407 r 18(a) as made.
+  [QA r44-1-1-authorised-court-officer] legislation.gov.uk numbers the
+  Costs Office head "(v)", leaving no "(iv)"; the text as made has "(iv)".
+  Neither point changes which officers are included. -/
   | authorisedCourtOfficer
   deriving DecidableEq, Repr
 

@@ -48,30 +48,44 @@ effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). No
 amendment to Part 27 since S.I. 2023/788 r 17 (1 October 2023). Differences
 from the justice.gov.uk page:
 
-* **r 27.14(1)**: justice.gov.uk reads "... allocated to the small claims
-  track unless paragraph (5) applies". On legislation.gov.uk the words after
-  "small claims track" are omitted, as are r 27.14(5)–(6), by S.I. 2013/262
-  r 9(c) (1 April 2013). The rule simply applies to any case allocated to the
-  small claims track (`r27_14Applies`). The dangling "(5)" is an error on the
-  justice.gov.uk page, not in the rule.
-* After r 27.14 legislation.gov.uk still prints the note "(Rule 26.7(3)
-  allows the parties to consent to a claim being allocated to a track where
-  the financial value of the claim exceeds the limit for that track)". It is
-  stale: since S.I. 2023/572 (1 October 2023), r 26.7(3) concerns allocation
-  after mediation. Not modelled (see `Part26.Claim.mayAllocate`).
-* The note to r 27.1(2) (English tenants' repair claims) reads "the financial
-  value of any claim for damages in respect of those repairs or other work"
-  where justice.gov.uk has "any other claim for damages". This is a note, not
-  rule text. The operative test is r 26.9(1)(b)(iii) ("any other claim for
-  damages"), which is what `Part26.Claim.repairWithinSmall` models. The
-  legislation.gov.uk wording is the note as made in 1998; the justice.gov.uk
-  wording was never the text of the note (QA note: B2). The official note
-  also misnames the "Renting Home (Wales) Act 2016" in its fourth bullet and
-  closes its parenthesis after both the third and fourth bullets (QA note:
-  A1; present in S.I. 2023/105 r 19(b) as made).
-* The note to r 27.5 referring to "Rule 27.14(3)(d)" appears on
-  justice.gov.uk but is omitted on legislation.gov.uk (S.I. 2012/2208
-  r 4(a)). Not modelled.
+* **r 27.14(1)** [QA r27-14-1]: justice.gov.uk reads "... allocated to the
+  small claims track unless paragraph (5) applies". On legislation.gov.uk the
+  words after "small claims track" are omitted, as are r 27.14(5)–(6), by
+  S.I. 2013/262 r 9(c) (1 April 2013) (annotation F19). The rule applies to
+  any case allocated to the small claims track (`r27_14Applies`). The
+  dangling "(5)" is on the justice.gov.uk page only, not in the rule.
+* **Note after r 27.14** [QA r27-14-note]: legislation.gov.uk prints "(Rule
+  26.7(3) allows the parties to consent to a claim being allocated to a track
+  where the financial value of the claim exceeds the limit for that track)".
+  The cross-reference is stale: since S.I. 2023/572 (1 October 2023) r 26.7(3)
+  concerns allocation after mediation, and Part 26 has no consent rule; the
+  parties' views are only a factor (r 26.13(1)(h)). justice.gov.uk does not
+  print the note. The note is not modelled as law (see
+  `Part26.Claim.mayAllocate`).
+* **Note to r 27.1(2)** [QA r27-1-2-note]: the third bullet reads "the
+  financial value of any claim for damages in respect of those repairs or
+  other work is not more than £1,000);". The operative test is
+  r 26.9(1)(b)(iii) ("the value of any other claim for damages"), which the
+  fourth bullet also uses and `Part26.Claim.repairWithinSmall` models. The
+  fourth bullet, added by S.I. 2023/105 r 19(b) (6 April 2023), names "the
+  Renting Home (Wales) Act 2016" (the Renting Homes (Wales) Act 2016, spelt
+  correctly earlier in the same note; the slip is in the S.I. as made), and
+  the third bullet keeps its closing ")" although the fourth now closes the
+  parenthesis. justice.gov.uk reads "the financial value of any other claim
+  for damages is not more than £1,000);" in the third bullet, which was never
+  the text of the note.
+* **Note to r 27.5** [QA r27-5]: justice.gov.uk prints "( Rule 27.14(3)(d)
+  provides for the payment of an expert’s fees)". legislation.gov.uk shows the
+  words omitted by S.I. 2012/2208 r 4(a) (1 October 2012; annotation F15). The
+  cross-reference is dead in any case: experts' fees are now in
+  r 27.14(2)(f). Not modelled.
+* **r 27.14 on legislation.gov.uk** [QA r27-14-3]: the live paragraph "(3) A
+  party’s rejection of an offer in settlement will not of itself constitute
+  unreasonable behaviour …" is followed by "F41(3) . . . .", the old (3)
+  omitted by S.I. 2006/1689 r 5(b) when r 5(c) renumbered (2A) as (3)
+  (2 October 2006). The record is accurate, but the page shows two
+  paragraphs "(3)" in sequence. Annotation F36 reads "(S.I. 2012/2208), rues
+  1, 4(b)(iii)" for "rules". Display points for legislation.gov.uk only.
 * rr 27.12–27.13: revoked by S.I. 2000/2092 r 11 (2 October 2000); same
   status on both sites.
 
@@ -80,6 +94,16 @@ adds r 27.8(7) and r 27.14(2A) for pilot claims. These are modelled
 separately at the end of the r 27.8 and r 27.14 sections (`pilot…`
 declarations), apart from the rule-text model. Source: PD 51ZE paras
 7–8, justice.gov.uk page "Updated: Thursday, 1 October 2026".
+
+[QA pd51ze-annex-r27-14] PD 51ZE para 4 says that the rules "as so modified
+are set out in the annex", but the annex prints r 27.14 as it stood before
+S.I. 2023/572 r 9(3) (1 October 2023): the note "(Rules 46.11 and 46.13 make
+provision ...)", (2)(a) "fixed costs ... which– (i) are payable under Part
+45; or (ii) would be payable under Part 45 if that Part applied to the
+claim" and (h) "the Stage 1 and, where relevant, the Stage 2 fixed costs in
+rule 45.18". Para 8 inserts only (2A), so the current text of (2)(a) and (h)
+governs pilot claims: `issueFixedCosts` and `ProtocolCosts` model it, and
+`Conduct.withPilotMediation` models (2A).
 -/
 
 namespace CPR
@@ -442,9 +466,9 @@ abbrev AfterSetAside.complies (s : AfterSetAside) : Prop := s.newHearingFixed = 
 /-- r 27.14(1): the rule applies to any case allocated to the small claims
 track.
 
-Source check: legislation.gov.uk shows the words "unless paragraph (5)
-applies" (still printed on justice.gov.uk) omitted, with r 27.14(5)–(6), by
-S.I. 2013/262 r 9(c) from 1 April 2013. There is no exception. -/
+[QA r27-14-1] legislation.gov.uk shows the words "unless paragraph (5)
+applies" omitted, with r 27.14(5)–(6), by S.I. 2013/262 r 9(c) from 1 April
+2013; justice.gov.uk still prints them. There is no exception. -/
 abbrev r27_14Applies (allocated : Track) : Prop := allocated = .smallClaims
 
 /-- r 27.14(1): every small claim is within the costs rule; nothing else is. -/
@@ -735,7 +759,11 @@ silent).
   if it had been allocated there from the outset;
 * (2) from the multi-track to the small claims track: r 27.14 applies before
   and after reallocation, unless an order, rule or practice direction provides
-  otherwise. -/
+  otherwise.
+
+[QA r27-15-1-r45-14] r 27.15(1) ends "as if the claim been allocated to that
+track at the outset": "had" is missing before "been". The sense is plain, and
+the model reads the words as "as if the claim had been allocated". -/
 def costsTrack (initial final : Track) (providedOtherwise : Bool) : Option Track :=
   if initial = .smallClaims ∧ final ≠ .smallClaims then some final
   else if initial = .multi ∧ final = .smallClaims ∧ providedOtherwise = false then some .smallClaims

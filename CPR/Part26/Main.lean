@@ -78,12 +78,28 @@ modelled:
   "other claims for a sum of money, whether the sum is specified or
   unspecified, except claims that fall under complexity band 1(b)".
 
-r 26.9(10)(b), as currently in force, still reads literally so that a
-clinical negligence claim is excepted from compulsory multi-track allocation
-only if it "would normally be allocated to the intermediate track" **and**
-liability is admitted in full in the letter of response with no limitation
-defence: a £5,000 clinical negligence claim with liability admitted must
-still go to the multi-track (see the examples after `MultiTrackGrounds.apply`).
+Points in the official text (both sites):
+
+* [QA r26-9-10-b] r 26.9(10)(b), as in force, excepts a clinical negligence
+  claim from compulsory multi-track allocation only if "(i) the claim is one
+  which would normally be allocated to the intermediate track" **and**
+  liability is admitted in full in the letter of response with no
+  Limitation Act 1980 defence. Read literally, a £5,000 clinical negligence
+  claim with liability admitted must go to the multi-track, while a £50,000
+  one stays on the intermediate track (see `MultiTrackGrounds.apply`,
+  `clinicalNegligence_not_intermediate_multi` and the examples after it).
+* [QA r26-9-10-d] r 26.9(10)(d) reads "(d) a claim is one the court could
+  order to be tried by jury ...", so with the lead-in "A claim must be
+  allocated to the multi-track where that claim is—" the limb repeats "a
+  claim is" and does not parse. The meaning is clear
+  (`MultiTrackGrounds.juryTriable`).
+* [QA r26-15-table1-band2b] r 26.15 Table 1, complexity band 2(b), reads
+  "personal injury claims to which the Pre-action Protocol for Resolution of
+  Package Travel Claims apply": a single Protocol takes "applies". Grammar
+  only (`FastCategory.packageTravelPI` in `Procedure.lean`).
+* [QA b3-part26] On justice.gov.uk footnote markers run into the text (e.g.
+  "County Courts Act 1984(3)" in r 26.9(10)(d)) and the tables in
+  rr 26.15–26.16 are laid out differently (same words).
 
 PD 51ZE checked at
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part51/practice-direction-51ze-small-claims-track-automatic-referral-to-mediation-pilot-scheme>
@@ -277,7 +293,13 @@ structure MultiTrackGrounds where
   /-- (c) damages for harm, abuse or neglect of or by children or vulnerable adults. -/
   abuseOrNeglect : Bool
   /-- (d) a claim the court could order to be tried by jury (s 66(3) CCA 1984,
-  s 69(1) SCA 1981). -/
+  s 69(1) SCA 1981).
+
+  [QA r26-9-10-d] The limb reads "(d) a claim is one the court could order
+  to be tried by jury"; after the lead-in "where that claim is—" the words
+  "a claim is" are repeated, where the other limbs read "(a) a mesothelioma
+  claim…", "(b) one which includes…" and "(c) a claim for damages…". The
+  meaning is clear and the field is unaffected. -/
   juryTriable : Bool
   /-- (e) a claim against the police for an intentional or reckless tort or
   under the Human Rights Act 1998. -/
@@ -299,16 +321,19 @@ def MultiTrackGrounds.noGrounds : MultiTrackGrounds :=
 whether it "would normally be allocated to the intermediate track"
 (exception (b)(i) for clinical negligence).
 
-Modelling choice: r 26.9(10) is applied literally to every claim, including
-claims whose normal track would otherwise be the small claims or fast track
-(r 26.9(5) and (7) are expressly "subject to" (10); "must" in (10) overrides the
-"normal track" in (1) and (4)). One consequence, shown below, is that a small
-clinical negligence claim must go to the multi-track even where liability is
-admitted, while one on the intermediate track need not.
+[QA r26-9-10-b] Modelling choice: r 26.9(10) is applied literally to every
+claim, including claims whose normal track would otherwise be the small
+claims or fast track (r 26.9(5) and (7) are expressly "subject to" (10);
+"must" in (10) overrides the "normal track" in (1) and (4)). Exception
+(b)(i) covers only a claim that "would normally be allocated to the
+intermediate track". One consequence, shown below
+(`clinicalNegligence_not_intermediate_multi`), is that a small clinical
+negligence claim must go to the multi-track even where liability is
+admitted in full in the letter of response and no limitation defence is
+raised, while one on the intermediate track need not.
 
-Source check: r 26.9(10)(b)(i)–(iii) and (f) as amended by S.I. 2024/106
-r 6(2) (6 April 2024); unchanged since, so the literal reading above still
-holds on the text in force at 14 December 2026. -/
+r 26.9(10)(b)(i)–(iii) and (f) are as amended by S.I. 2024/106 r 6(2)
+(6 April 2024) and unchanged since. -/
 def MultiTrackGrounds.apply (g : MultiTrackGrounds) (normallyIntermediate : Bool) : Bool :=
   g.mesotheliomaOrAsbestos ||
     (g.clinicalNegligence &&
@@ -705,7 +730,16 @@ example : ({ Claim.moneyOnly (pounds 3000) with
       policeIntentionalTortOrHRA := true, policeExcepted := true } }).normalTrack
       = .smallClaims := by decide
 
-/-- r 26.9(10)(b) read literally (see the modelling choice on
+/-- [QA r26-9-10-b] r 26.9(10)(b) read literally: any clinical negligence
+claim whose normal track apart from r 26.9(10) is not the intermediate track
+must be allocated to the multi-track, whatever the admission of liability. -/
+theorem clinicalNegligence_not_intermediate_multi (c : Claim)
+    (h : c.multiGrounds.clinicalNegligence = true) (hb : c.baseTrack ≠ .intermediate) :
+    c.normalTrack = .multi := by
+  have hb' : (c.baseTrack == .intermediate) = false := by simpa using hb
+  simp [Claim.normalTrack, Claim.mustBeMulti, MultiTrackGrounds.apply, h, hb']
+
+/-- [QA r26-9-10-b] r 26.9(10)(b) read literally (see the modelling choice on
 `MultiTrackGrounds.apply`): a £50,000 clinical negligence claim with liability
 admitted in the letter of response stays on the intermediate track, but a
 £5,000 one must go to the multi-track. -/
@@ -716,6 +750,16 @@ example : ({ Claim.moneyOnly (pounds 50000) with
 example : ({ Claim.moneyOnly (pounds 5000) with
     multiGrounds := { MultiTrackGrounds.noGrounds with
       clinicalNegligence := true, fullAdmissionInLetterOfResponse := true } }).normalTrack
+      = .multi := by decide
+
+/-- [QA r26-9-10-b] The same for a £5,000 personal injury claim with PSLA of
+£1,400, which apart from r 26.9(10) is on the small claims track: with
+clinical negligence and a full admission in the letter of response, it must
+go to the multi-track. -/
+example : (Claim.personalInjury (pounds 5000) (pounds 1400) none).normalTrack = .smallClaims
+    ∧ ({ Claim.personalInjury (pounds 5000) (pounds 1400) none with
+      multiGrounds := { MultiTrackGrounds.noGrounds with
+        clinicalNegligence := true, fullAdmissionInLetterOfResponse := true } }).normalTrack
       = .multi := by decide
 
 /-- A tenant's repair claim: works £800, damages £600: small claims; works
@@ -767,11 +811,11 @@ that the parties consent before a claim above a track's financial limit is
 allocated to that track (the pre-October 2023 r 26.7(3) did); the parties'
 views count only as factor r 26.13(1)(h).
 
-Source check: the justice.gov.uk text of r 27.14(1) ends "unless paragraph
+[QA r27-14-1] The justice.gov.uk text of r 27.14(1) ends "unless paragraph
 (5) applies", but legislation.gov.uk shows those words (and r 27.14(5)–(6),
 the old consent-to-small-claims provisions) omitted by S.I. 2013/262 r 9(c)
 from 1 April 2013, so there is no dangling cross-reference in the rule in
-force. legislation.gov.uk does still print, after r 27.14, the stale note
+force. [QA r27-14-note] legislation.gov.uk still prints, after r 27.14, the stale note
 "(Rule 26.7(3) allows the parties to consent to a claim being allocated to a
 track where the financial value of the claim exceeds the limit for that
 track)"; since S.I. 2023/572 r 26.7(3) concerns allocation after mediation, the

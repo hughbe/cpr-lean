@@ -13,19 +13,23 @@ Differences between the two texts:
 * r 59.9(2) and r 59.10: justice.gov.uk still says "mercantile claims" /
   "a mercantile claim"; legislation.gov.uk has "Circuit Commercial claims" /
   "a Circuit Commercial claim" (substituted from 1 October 2017 by
-  S.I. 2017/889). We model "Circuit Commercial claim".
+  S.I. 2017/889) [QA r59-9-2-r59-10]. We model "Circuit Commercial claim".
 * r 59.1(1): justice.gov.uk "claims in Circuit Commercial Court";
-  legislation.gov.uk "claims in Circuit Commercial Courts".
+  legislation.gov.uk "claims in Circuit Commercial Courts" [QA r59-1-1].
 * The legislation.gov.uk contents table gives r 59.6 as "Default judgment"
-  and r 59.7 as "Disputing the court's jurisdiction"; the body (and the
+  and r 59.7 as "Disputing the court’s jurisdiction"; the body (and the
   justice.gov.uk table) has them the other way round. We follow the body.
-  The swap is in S.I. 2001/4015 Sch 3 as made, so it is a slip in the
-  official text, not a legislation.gov.uk editorial point (QA note: A1).
-* r 59.3: legislation.gov.uk reads "Rule 30.5 applies applies";
-  justice.gov.uk "Rule 30.5 applies", which is the law (S.I. 2005/3515,
-  r 15, substituted the whole phrase "Rule 30.5(3) applies"). A
-  legislation.gov.uk editorial error, as in r 58.4(2) (QA note: A4).
-* r 59.8: justice.gov.uk numbers the single paragraph "(1)".
+  The swap is in S.I. 2001/4015 Sch 3 as made [QA part59-contents-r59-6-r59-7].
+* r 59.3: legislation.gov.uk reads "[Rule 30.5 applies] applies with the
+  modifications that—"; justice.gov.uk "Rule 30.5 applies", which is the
+  law (S.I. 2005/3515, r 15, substituted the whole phrase "Rule 30.5(3)
+  applies"). A legislation.gov.uk editorial error, as in r 58.4(2)
+  [QA r59-3].
+* legislation.gov.uk annotations: F8 reads "Rule 59(3)(a) substituted
+  (2.10.2006)" for r 59.1(3)(a), and F20 "Word in ule 59.11(2)(b)
+  substituted (6.4.2025)" [QA part59-annotations].
+* r 59.8: justice.gov.uk numbers the single paragraph "(1)"; it also puts
+  the r 59.1(3) definitions in single quotes [QA b3-part59].
 * r 59.11(2)(a): legislation.gov.uk records the omission of the word "and"
   (2025); the justice.gov.uk text already reads that way.
 
@@ -357,13 +361,43 @@ the claim form has been served without particulars and the defendant has
 failed to acknowledge, the claimant must apply; otherwise Part 12 decides
 (r 12.4, r 12.10, r 12.11).
 
-Modelling choice: r 59.7(1) still cites "rules 12.10 and 12.11", the
-numbering before Part 12 was substituted from 6 April 2022 by S.I. 2022/101,
-Sch 2 (the rules meant are now rr 12.11 and 12.12; QA note: A2); r 59.7(2) is
-read as adding a case to the current r 12.11 (cases needing an application). -/
+[QA r59-7-1] r 59.7(1) reads "Part 12 applies to [Circuit Commercial
+claims], except that rules 12.10 and 12.11 apply as modified by paragraphs
+(2) and (3) of this rule": the numbering before Part 12 was substituted
+from 6 April 2022 by S.I. 2022/101, Sch 2. Rule 12.10 is now the procedure
+for a default judgment for costs only; the rules meant are rr 12.11 and
+12.12 (`r59_7_1_cites`).
+
+Modelling choice: r 59.7(2) is read as adding a case to the current r 12.11
+(cases needing an application). -/
 def procedure (s : Sought) (part7 particularsServed : Bool) : Procedure :=
   if part7 && !particularsServed && s.kind == .inDefaultOfAcknowledgment then .application
   else s.procedure
+
+/-- The subjects of the current rr 12.10–12.12. -/
+inductive Part12Subject
+  /-- r 12.10: default judgment for costs only. -/
+  | costsOnly
+  /-- r 12.11: cases in which an application is required. -/
+  | applicationRequired
+  /-- r 12.12: supplementary provisions on applications. -/
+  | supplementaryOnApplications
+  deriving DecidableEq, Repr
+
+/-- The current Part 12 rule with number 12.n. -/
+def part12Subject : Nat → Option Part12Subject
+  | 10 => some .costsOnly
+  | 11 => some .applicationRequired
+  | 12 => some .supplementaryOnApplications
+  | _ => none
+
+/-- [QA r59-7-1] Read literally, r 59.7(1) modifies the costs-only rule and
+the application rule; the rules it meant, the application rule and the
+supplementary rule, are rr 12.11 and 12.12. -/
+theorem r59_7_1_cites :
+    [10, 11].map part12Subject = [some .costsOnly, some .applicationRequired] ∧
+      [11, 12].map part12Subject =
+        [some .applicationRequired, some .supplementaryOnApplications] := ⟨rfl, rfl⟩
 
 theorem no_particulars_needs_application (s : Sought)
     (hk : s.kind = .inDefaultOfAcknowledgment) : procedure s true false = .application := by
@@ -396,12 +430,22 @@ r 59.8 is in the words of r 58.9. -/
 admits part of it (amounts in pence). -/
 abbrev partAdmission (claimed admitted : Nat) : Prop := Part58.partAdmission claimed admitted
 
-/-- r 59.8: rr 14.2 and 14.6(5)–(7) do not apply. -/
+/-- r 59.8: rr 14.2 and 14.6(5)–(7) do not apply.
+
+[QA r58-9-r59-8] As in r 58.9, the words disapply the whole of r 14.2,
+r 14.2(11) included (`permissionToWithdrawRequired`). -/
 abbrev disappliedPart14 : List String := Part58.disappliedPart14
 
+/-- r 59.8 read as written [QA r58-9-r59-8]: r 14.2(11) does not apply to a
+part admission of a specified sum. -/
+abbrev permissionToWithdrawRequired (claimed admitted : Nat) : Bool :=
+  Part58.permissionToWithdrawRequired claimed admitted
+
 /-- r 59.8: no request for judgment (r 14.2(4)) on a part admission of a
-specified sum: the claimant applies under Part 14. The disapplication is
-confined to that case. -/
+specified sum: the claimant applies under Part 14.
+
+Modelling choice: the disapplication is confined to that case
+[QA r58-9-r59-8]. -/
 abbrev requestAvailable (claimed admitted : Nat) : Bool :=
   Part58.requestAvailable claimed admitted
 

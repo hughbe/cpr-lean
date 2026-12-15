@@ -67,7 +67,11 @@ structure Claim where
   /-- r 3.12(1)(c): on the child reaching majority the court has ordered
   that the exception no longer applies. -/
   childExceptionLifted : Bool
-  /-- r 3.12(1)(d): the proceedings are subject to fixed or scale costs. -/
+  /-- r 3.12(1)(d): the proceedings are subject to fixed or scale costs.
+
+  [QA r3-12-1-d] The official text reads "where the proceeding are the
+  subject of fixed costs or scale costs"; "proceeding" should be plural. The
+  slip is in S.I. 2016/234 as made and has no effect on the condition. -/
   fixedOrScaleCosts : Bool
   /-- r 3.12(1)(e): the court otherwise orders. -/
   courtOrderedDisapplication : Bool
@@ -440,13 +444,14 @@ theorem total_le_budget (ps : List PhaseAssessment)
 /-- r 3.18(c): where comments on costs come from. Both kinds must be
 recorded on the face of the order to engage r 3.18(c).
 
-Source check: legislation.gov.uk reads "any comments made pursuant to rule
-3.15(4) or 3.17(3)" (r 3.18(c) inserted by S.I. 2017/95; "3.17(3)"
-substituted by S.I. 2020/747 r 4(6)). The justice.gov.uk page reads only
-"rule 3.17(3)", dropping r 3.15(4). The reference to r 3.15(4) has been in
-r 3.18(c) since it was inserted, so the justice.gov.uk wording never was the
-law (QA note: B2; justice.gov.uk error, not a problem in the rules). We
-model the legislation.gov.uk text. -/
+[QA r3-18-c-justice] legislation.gov.uk reads "take into account any
+comments made pursuant to rule 3.15(4) or 3.17(3) and recorded on the face of
+the order" (r 3.18(c) inserted by S.I. 2017/95; "3.17(3)" substituted by
+S.I. 2020/747 r 4(6)). The justice.gov.uk page reads only "rule 3.17(3)",
+dropping r 3.15(4). The reference to r 3.15(4) has been in r 3.18(c) since
+it was inserted, so the justice.gov.uk wording never was the law; the rules
+themselves are sound. The model follows legislation.gov.uk:
+`ignoring_r3_15_4_comment` shows the difference. -/
 inductive RecordedComment
   /-- r 3.15(4): comments about incurred costs recorded on the face of a
   case management order (whether or not a costs management order is made). -/
@@ -476,8 +481,9 @@ abbrev StandardBasisAssessment.complies (a : StandardBasisAssessment) : Prop :=
     ∀ c ∈ a.recordedComments, c ∈ a.commentsTakenIntoAccount
 
 /-- An assessment that ignores a recorded r 3.15(4) comment on incurred
-costs does not comply with r 3.18(c) (the point lost on the justice.gov.uk
-text, which cites r 3.17(3) only). -/
+costs does not comply with r 3.18(c). On the justice.gov.uk text, which
+cites r 3.17(3) only, such an assessment would comply
+[QA r3-18-c-justice]. -/
 theorem ignoring_r3_15_4_comment (a : StandardBasisAssessment)
     (hr : RecordedComment.onIncurredCostsR3_15_4 ∈ a.recordedComments)
     (hn : RecordedComment.onIncurredCostsR3_15_4 ∉ a.commentsTakenIntoAccount) :

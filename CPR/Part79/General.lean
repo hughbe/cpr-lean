@@ -126,8 +126,9 @@ inductive AGTrigger
   deriving DecidableEq, Repr
 
 /-- r 79.18(1)–(2): the facts bearing on the duty to notify the Attorney
-General. Paragraph (2) is in the same terms as r 76.23(2), save that (2)(a)(ii)
-reads "apply for permission to withhold closed material from a party and
+General. Paragraph (2) has the structure of r 76.23(2), save that (2)(a)(i)
+reads "oppose the claim, application or appeal", (2)(a)(ii) reads "apply for
+permission to withhold closed material from a party and
 that party's legal representative" and (2)(b) speaks of "a party other than
 the appropriate Minister"; the duty is
 `ClosedMaterial.AGNoticeFacts.mustNotifyAG`, with
@@ -218,12 +219,37 @@ def mayAttendObjectionHearing : Person → Bool
 r 79.22(1) (Parts 31–33 do not apply): `ClosedMaterial.generalPartApplies`. -/
 
 /-- r 79.22(4)–(4A): parties may adduce evidence and cross-examine in any part
-of a hearing from which they are not excluded; the special advocate always. -/
+of a hearing from which they are not excluded; the special advocate always.
+
+[QA r79-22-4] r 79.22(4) reads "A party is entitled to adduce evidence and
+to cross-examine witnesses during any part of a hearing from which a party
+and that party’s legal representative are not excluded". Read literally,
+the second "a party" may be any party, and the appropriate Minister is never
+excluded, so every party would be entitled in every part of a hearing
+(`mayAdduceEvidenceLiteral`). rr 76.26(5) and 80.22(5) tie the entitlement
+to the party's own exclusion. Modelling choice: the second "a party" is read
+as the party adducing the evidence. -/
 def mayAdduceEvidence (who : Person) (partyExcluded : Bool) : Bool :=
   match who with
   | .minister | .specialAdvocate => true
   | .claimant | .otherParty => !partyExcluded
   | _ => false
+
+/-- [QA r79-22-4] The literal reading of r 79.22(4): a party is entitled
+where some party (here the appropriate Minister, who is never excluded) is
+not excluded, so the specially represented party's own exclusion makes no
+difference. Not adopted. -/
+def mayAdduceEvidenceLiteral (who : Person) (_partyExcluded : Bool) : Bool :=
+  match who with
+  | .minister | .specialAdvocate | .claimant | .otherParty => true
+  | _ => false
+
+/-- [QA r79-22-4] The readings part in a closed part of a hearing: read
+literally, the excluded claimant is entitled to adduce evidence there; on
+the adopted reading it is not. -/
+theorem adduce_readings_differ :
+    mayAdduceEvidenceLiteral .claimant true = true ∧ mayAdduceEvidence .claimant true = false :=
+  ⟨rfl, rfl⟩
 
 /-- r 79.22(2): how a witness's evidence may be given. Unlike r 76.26(2)(b)
 and r 80.22(2)(b) ("in writing ... as the court directs"), the written form

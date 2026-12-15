@@ -25,7 +25,7 @@
    "The exception in (b) applies only to a claim that “would normally be allocated to the intermediate track”. A claim whose normal track is the fast track or the small claims track cannot meet it, so it falls within the “must” in paragraph (10)."
   ],
   "steps": [
-   "A £5,000 clinical negligence claim, with liability admitted in full in the letter of response and no limitation defence, would normally be on the fast track. If the PSLA is £1,500 or less it would be on the small claims track (r 26.9(1)(a)(ii)(cc), r 26.9(5)).",
+   "A £5,000 clinical negligence claim, with liability admitted in full in the letter of response and no limitation defence, would normally be on the fast track (r 26.9(5)). If the damages for pain, suffering and loss of amenity are £1,500 or less it would be on the small claims track (r 26.9(1)(a)(ii)(cc)).",
    "r 26.9(5) is “Subject to paragraphs (6) and (10)”, and (10) says “must”. So the claim must be allocated to the multi-track.",
    "A £50,000 claim on the same facts stays on the intermediate track.",
    "The smaller, admitted claim therefore gets the heavier track and costs regime."
@@ -33,7 +33,7 @@
   "fix": "Alternatively, the Committee may confirm that sub-£25,000 clinical negligence claims are meant to go to the multi-track.",
   "history": "Part 26 substituted by S.I. 2023/572 (1 October 2023). Paragraph (10)(b)(i)–(iii) as amended by S.I. 2024/106 r 6(2) (6 April 2024). Unchanged since.",
   "justice": "The same.",
-  "model": "`CPR/Part26/Main.lean`: `MultiTrackGrounds.apply` (with the “Modelling choice” docstring) and the two `example`s after “r 26.9(10)(b) read literally”: £50,000 gives `.intermediate`; £5,000 gives `.multi`."
+  "model": "`CPR/Part26/Main.lean`: `MultiTrackGrounds.apply` (with the “Modelling choice” docstring: r 26.9(10) applied literally), `clinicalNegligence_not_intermediate_multi` (any clinical negligence claim whose normal track apart from (10) is not the intermediate track must go to the multi-track) and the `example`s after it: £50,000 gives `.intermediate`; £5,000 gives `.multi`; a £5,000 personal injury claim with PSLA of £1,400, otherwise on the small claims track, gives `.multi`."
  },
  {
   "id": "r31-5-3-5-7",
@@ -70,7 +70,7 @@
   "fix": "State what applies where no case management conference is fixed. As well as inserting “, if any,” in (5), the Committee could add to (3), (5) and (7) “or, where none is fixed, not less than [14/7] days before the date by which the court has directed the parties to file proposed directions” (or such other event as the Committee prefers).",
   "history": "S.I. 2024/106 r 8 (6 April 2024), as made: “(a) omit paragraph (1); (b) in paragraph (2), after “apply to all” insert “intermediate and” ; and (c) in paragraph (3), after “case management conference” insert “, if any,””. Paragraphs (5) and (7) were not amended. The same instrument substituted r 28.2(2)–(3) (r 7(1)(c)): “(3) When it allocates a case to the intermediate track, the court may give directions or fix a case management conference under rule 28.12.” r 28.2(4)(a) requires directions to include “an order in relation to disclosure”.",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part31/Main.lean`: `Claim` (field `firstCMC`, with the “Modelling choice” docstring: the model covers only claims in which a case management conference is listed), `Claim.reportComplies`, `Claim.discussionComplies`."
+  "model": "`CPR/Part31/Main.lean`: `Claim` (field `firstCMC`: the model covers only claims in which a case management conference is fixed, marked as a modelling choice), `Claim.reportComplies`, `Claim.discussionComplies`, `NoCMC` and `no_cmc_discussion_duty_has_no_date` (with no conference fixed, the report duty in (3) falls away, the duty to discuss in (5) remains without a date, and (7) gives the court no occasion to decide)."
  },
  {
   "id": "r36-14-6-7",
@@ -97,7 +97,33 @@
    "Paragraph (7) also does not mention a period fixed by the court under the closing words of (6)."
   ],
   "justice": "The same (footer “Updated: Tuesday, 17 October 2023”).",
-  "model": "`CPR/Part36/Acceptance.lean`: `Settlement.paymentDue`, `Settlement.mayEnterJudgment` (the time for payment is taken from paragraph (6) in both cases; marked as a modelling choice)."
+  "model": "`CPR/Part36/Acceptance.lean`: `Settlement.paymentDue`, `Settlement.mayEnterJudgment` (the time for payment is taken from paragraph (6) in both cases; marked as a modelling choice), `Settlement.mayEnterJudgmentLiteral` and `Settlement.literal_judgment_before_payment_due` (read literally, paragraph (7) allows judgment four weeks before the sum is due under (6)(b)). `CPR/Part36/Main.lean`, `## Points in the official text`."
+ },
+ {
+  "id": "r36-23-5",
+  "aud": "committee",
+  "group": "anomalies",
+  "part": "Part 36",
+  "ref": "r 36.23(5)",
+  "cat": "A3",
+  "conf": "medium: Section I of Part 36 may be meant to fill the gap",
+  "title": "Soft tissue injury claims: where r 36.23(5) disapplies paragraphs (3) and (4), r 36.23 does not say what applies instead",
+  "texts": [
+   {
+    "src": "leg",
+    "cap": "r 36.23(5)",
+    "lines": [
+     "In a soft tissue injury claim, if the defendant makes a Part 36 offer before the defendant receives a fixed cost medical report, paragraphs (3) and (4) shall only have effect if the claimant accepts the offer more than 21 days after the defendant received the report."
+    ]
+   }
+  ],
+  "why": [
+   "Where the claimant accepts late but within 21 days of the defendant receiving the report, paragraphs (3) and (4) have no effect, and nothing in r 36.23 takes their place. Section I applies to an offer to which Section II applies “unless otherwise stated” (r 36.2(1)(a)), so r 36.13(4)(b) to (6) may be meant to govern: the court determines costs and makes the r 36.13(5) orders unless it considers them unjust. The rule does not say so."
+  ],
+  "fix": "State what applies where paragraph (5) disapplies paragraphs (3) and (4), for example the claimant’s r 36.23(1) entitlement at the date of acceptance.",
+  "history": "Section II of Part 36 as substituted by S.I. 2023/572 (1 October 2023); the former r 36.23 was renumbered r 36.21 by r 12(8) and (9).",
+  "justice": "The same.",
+  "model": "`CPR/Part36/FixedCosts.lean`: the r 36.23 docstring (modelling choice: the claimant has the r 36.23(1) entitlement at the date of acceptance and no liability for the defendant’s costs)."
  },
  {
   "id": "r44-13-2",
@@ -122,7 +148,7 @@
   ],
   "history": "Unamended since Part 44 was substituted by S.I. 2013/262 (1 April 2013). legislation.gov.uk shows no annotation.",
   "justice": "Identical (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part44/QOCS.lean`: `Position.isClaimant` and the example `Position.counterclaimant.isClaimant = true` (the model follows the literal text and does not ask what the counterclaim is for)."
+  "model": "`CPR/Part44/QOCS.lean`: `Position.isClaimant` and the example `Position.counterclaimant.isClaimant = true` (the model follows the literal text and does not ask what the counterclaim is for); `CounterclaimFacts` and `counterclaim_readings_differ` (the literal and the limited readings differ for a counterclaim outside Section II); `enforceableAgainst`, `vehicleCounterclaim` and `vehicle_counterclaim_consequence` (a £20,000 costs order against a defendant who recovers £1,500 on a counterclaim for vehicle damage only is enforceable without permission to £1,500 on the literal reading, and in full on the limited one)."
  },
  {
   "id": "pd45-table12",
@@ -149,7 +175,7 @@
    "Agreed damages below £3,615 are realistic for fast-track personal injury claims, because “damages” here means agreed or awarded damages, not the value claimed."
   ],
   "fix": "If unintended, give band 2 a floor at B(1)–C of not less than the band 1 figure, e.g. “the greater of £2,168 or £1,445 + 20% of the damages” (as Table 12 A(1) band 2 already does with “the greater of £681 or …”). Treat band 4 against band 3 likewise.",
-  "model": "`CPR/Part45/Tracks.lean`: `table12_band1_exceeds_band2`, `table12_band3_exceeds_band4`, `table12_band_threshold_sharp` (£3,614 still inverted), and `table12_mono_band` (monotone from £3,615)."
+  "model": "`CPR/Part45/Tracks.lean`: `table12_band1_exceeds_band2`, `table12_band3_exceeds_band4`, `table12_band_threshold_sharp` (£3,614 still inverted), `table12_band_crossovers` (the crossovers at £1,035 at B(2), £3,100 at B(3) and C, and £1,030 for band 4 against band 3 at B(1)) and `table12_mono_band` (monotone from £3,615)."
  },
  {
   "id": "pd45-tables12-14",
@@ -233,7 +259,78 @@
   "fix": "Make the allocated track decide once there is one. The change to paragraph (2) of each rule is optional once paragraph (1) is recast.",
   "history": "Part 45 substituted by S.I. 2023/572 r 1(1) and Sch 3 (1 October 2023). The words of rr 45.43 and 45.49 are as in Sch 3 as made, and have not been amended.",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part45/Tracks.lean`: `sectionVIApplies` and `sectionVIIApplies` (the “Modelling choice” docstring: where both track flags are set, neither Section is treated as applying), `table12Governs`, `table14Governs`, `sections_VI_VII_exclusive`."
+  "model": "`CPR/Part45/Tracks.lean`: `sectionVIApplies` and `sectionVIIApplies` (the “Modelling choice” docstring: where both track flags are set, neither Section is treated as applying), `table12Governs`, `table14Governs`, `sections_VI_VII_exclusive`; `scopeParagraph1` and `both_scope_paragraphs_met` (a £20,000 claim whose normal track is the fast track, allocated to the intermediate track, meets both paragraphs (1)); `consistentAnswer` and `sections_VI_VII_two_answers` (the two rules are consistent with Section VI alone or Section VII alone applying, and with no other answer)."
+ },
+ {
+  "id": "r45-45-1-a-ii-band1",
+  "aud": "committee",
+  "group": "anomalies",
+  "part": "Part 45",
+  "ref": "r 45.45(1)(a)(ii); PD 45 Table 12 stage A",
+  "cat": "A3",
+  "conf": "medium: band 1 claims are usually money claims, but the parties may agree the band (r 26.14(4))",
+  "title": "Fast track fixed costs: no deemed damages for a band 1 claim with no monetary value",
+  "texts": [
+   {
+    "src": "leg",
+    "cap": "r 45.45(1)(a)(ii)",
+    "lines": [
+     "(ii) in a claim which has no monetary value, shall be taken to mean an amount equivalent to—",
+     "  (aa) £10,000 in a claim assigned to complexity band 2;",
+     "  (bb) £15,000 in a claim assigned to complexity band 3; and",
+     "  (cc) £20,000 in a claim assigned to complexity band 4;"
+    ]
+   }
+  ],
+  "why": [
+   "Paragraph (ii) gives an amount for bands 2, 3 and 4 only. Table 12 stage A turns on damages in band 1 too (Nil up to £10,000, £599 above). For a band 1 claim with no monetary value that settles before issue, the rule gives no figure. Stages B and C are flat sums in band 1 and are unaffected."
+  ],
+  "fix": "Add an amount for band 1, or state that damages are nil in such a claim.",
+  "history": "Part 45 substituted by S.I. 2023/572 (1 October 2023).",
+  "justice": "The same.",
+  "model": "`CPR/Part45/Tracks.lean`: `ftDeemedDamages` (modelling choice: `none` for a band 1 claim with no monetary value)."
+ },
+ {
+  "id": "pd45-table15-defendants",
+  "aud": "committee",
+  "group": "anomalies",
+  "part": "Part 45",
+  "ref": "PD 45 Table 15; r 45.53(1)",
+  "cat": "A3",
+  "conf": "medium: the three-defendant column may have been meant to cover three or more",
+  "title": "Noise-induced hearing loss: Table 15 gives no fixed costs where there are four or more active defendants",
+  "texts": [
+   {
+    "src": "leg",
+    "cap": "r 45.53(1)",
+    "lines": [
+     "The only costs allowed in any claim to which this Section applies are—",
+     "  (a) the fixed costs in Table 15; and",
+     "  (b) the disbursements set out in Section IX of this Part."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "r 45.54(1)",
+    "lines": [
+     "In Table 15, the reference to the number of defendants is to the number of active defendants against whom the claimant obtains a settlement or an award of damages."
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "PD 45 Table 15, column headings",
+    "lines": [
+     "Stage | 1 Defendant | 2 Defendants | 3 Defendants"
+    ]
+   }
+  ],
+  "why": [
+   "Table 15 has columns for one, two and three defendants only, and every stage figure and the “Maximum possible (3B+L1+L2+L3)” row depend on the column. Rule 45.53(1) allows only the fixed costs in Table 15, so where the claimant obtains a settlement or award against four or more active defendants the table gives no figure at any stage. The trial advocacy fee (stage C) is a “single fee irrespective of value or number of defendants” and is unaffected."
+  ],
+  "fix": "Head the third column “3 or more Defendants”, or add a rule for each defendant beyond the third.",
+  "history": "Part 45 substituted by S.I. 2023/572 (1 October 2023); Table 15 amended from 6 April 2024 (r 45.1(9)). r 45.54(1) is in Sch 3 as made.",
+  "justice": "PD 45 page (footer “Updated: Thursday, 28 March 2024”) prints the same three columns.",
+  "model": "`CPR/Part45/NoiseInducedHearingLoss.lean`: `table15Pre` (modelling choice: `none` for any other number of defendants) and `table15_no_figure_four_defendants`."
  },
  {
   "id": "r48-2-2-e",
@@ -259,7 +356,7 @@
   "fix": "Define the relevant date separately for each limb (“in relation to paragraph (1)(b)(i), the date on which section 44 …; in relation to paragraph (1)(b)(ii), the date on which section 46 …”), or add a note giving the dates.",
   "history": "Part 48 was substituted by S.I. 2013/262 and has not been amended since. LASPO commencement notes on legislation.gov.uk (14 Dec 2026): insolvency-related proceedings, ss 44 and 46 in force 6 April 2016 (S.I. 2016/345 art 2); publication and privacy proceedings, s 44 in force 6 April 2019 (S.I. 2018/1287 art 2), s 46 not in force; mesothelioma claims, neither section in force.",
   "justice": "Identical (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part48/Main.lean`: `CommencementDates`, `laspoRelevantDates`, `mesothelioma_always_pre`, `publication_insurance_always_pre`."
+  "model": "`CPR/Part48/Main.lean`: `CommencementDates` (a separate date for s 44 and s 46), `laspoRelevantDates`, `publication_relevant_dates_differ` and `mesothelioma_no_relevant_date` (no single relevant date), `mesothelioma_always_pre`, `publication_insurance_always_pre` (reads the CFA limb against the s 44 date and the insurance limb against the s 46 date)."
  },
  {
   "id": "r52-3-3",
@@ -298,7 +395,7 @@
    "The specific rule probably prevails, but the text contradicts itself."
   ],
   "history": "S.I. 2026/817, r 11(1) (in force 1 October 2026), as made: “In rule 52.3(2), after “paragraph (1)(c)” insert “or the appeal is of a decision that is within rule 62.10A”.” The same instrument inserted r 62.10A(2): “Any application for permission to appeal against a decision within this rule must be made to the court which made that decision”.",
-  "model": "`CPR/Part52/Main.lean`: `venueAllowedArb`, `arb_not_appeal_notice`, `furtherApplicationAvailable`, `RefusalOrder.complies`."
+  "model": "`CPR/Part52/Main.lean`: `venueAllowedArb`, `arb_not_appeal_notice`, `furtherApplicationAvailable`, `RefusalOrder.complies`, `arb_further_application_conflict` (r 52.3(3) as printed still offers a further application to the appeal court for a r 62.10A decision, which r 62.10A(2) excludes)."
  },
  {
   "id": "part55-section2",
@@ -329,7 +426,7 @@
   ],
   "fix": "For the Committee. Options are a note after r 55.11 pointing to the 2025 Act and its transitional provisions, or restricting r 55.11(1) to the tenancies for which s 21 survives, with a later revocation once social housing commencement is made.",
   "history": "No amendment to Part 55 has been recorded since 1 October 2023, and no outstanding change affects it.",
-  "model": "`CPR/Part55/Accelerated.lean`: `S21Facts.rraPermitsS21Claim`, `S21Facts.no_private_claim_after_cutOff`, `S21Facts.no_notice_after_commencement`, `S21Facts.social_unaffected`, `Claim.maySectionIIInForce`, examples on `rraSample`.",
+  "model": "`CPR/Part55/Accelerated.lean`: `S21Facts.rraPermitsS21Claim`, `S21Facts.no_private_claim_after_cutOff`, `S21Facts.no_notice_after_commencement`, `S21Facts.social_unaffected`, `Claim.maySectionIIInForce`, examples on `rraSample`; `CPR/Part55/Main.lean` (Source check).",
   "extra": [
    [
     "Statutory context (legislation.gov.uk)",
@@ -375,7 +472,7 @@
    "If the judge has not yet acted and the claimant (who has no reason to file a (2) request) makes no request by 15 June, the claim is stayed under (4). It is unclear whether that is intended."
   ],
   "fix": "Make the same change in r 55.44(4)(a). Alternatively, add “and paragraph (3) does not apply” to (4)(a) of each rule.",
-  "model": "`CPR/Part55/Accelerated.lean`: `Accelerated.Progress.stayedOn` (the literal reading, see its “Modelling choice”), `Progress.mayRequest`, `defence_in_time_no_stay`; Welsh `AcceleratedWales.stayedOn`."
+  "model": "`CPR/Part55/Accelerated.lean`: `Progress.stayedOn` (the literal reading, see its “Modelling choice”), `late_defence_referred_and_stayed`, `Progress.mayRequest`, `defence_in_time_no_stay`; Welsh `AcceleratedWales.stayedOn`."
  },
  {
   "id": "r58-9-r59-8",
@@ -414,7 +511,7 @@
   ],
   "history": "Before 1 October 2023, r 58.9 read “(1) Rule 14.5 does not apply to claims in the commercial list. (2) If the defendant admits part of a claim for a specified amount of money, the claimant may apply under rule 14.3 for judgment on the admission. (3) …”, and r 59.8 was in the same terms for paragraphs (1) and (2). Old r 14.5 was the claimant’s-notice procedure for a part admission of a specified sum. The requirement of permission to amend or withdraw an admission was in old r 14.1(5) (“The permission of the court is required to amend or withdraw an admission.”), which was not disapplied. S.I. 2023/788 (1 October 2023, immediately after S.I. 2023/572) substituted Part 14 (Sch 1) and, by rr 27 and 28(2) as made, substituted rr 58.9 and 59.8 in the present words. In the new Part 14 the request-for-judgment procedure (r 14.2(4)–(9)), the general power to admit after commencement (r 14.2(1)), the signpost to r 21.10 (r 14.2(10)) and the permission requirement (r 14.2(11)) are all in r 14.2.",
   "justice": "The same words in both rules, each numbered “(1)” (B3) (footers “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part58/Main.lean`: `partAdmission`, `disappliedPart14`, `requestAvailable` (the “Modelling choice” docstring confines the disapplication to the case the rule describes), `redeterminationAvailable`; `CPR/Part59/Main.lean`: the same names, defined from Part 58."
+  "model": "`CPR/Part58/Main.lean`: `disappliedPart14`, `permissionToWithdrawRequired`, `part_admitter_needs_no_permission`, `part_admission_no_r14_2_11` (r 14.2(11) does not apply to a part admission on the words as written), `requestAvailable` (its “Modelling choice” confines the disapplication to the case the rule describes), `redeterminationAvailable`; `CPR/Part59/Main.lean`: `disappliedPart14`, `permissionToWithdrawRequired`, `requestAvailable`, defined from Part 58."
  },
  {
   "id": "r65-10-1-1a",
@@ -447,7 +544,7 @@
   "fix": "Omit r 65.10(1) and (1A) as well, and consider whether Section II is still needed. Alternatively, restate the needed provisions in r 65.10, as Section VIII does in rr 65.44–65.48.",
   "history": "r 65.10(1) as made (S.I. 2004/1306). Paragraph (1A) inserted 1 October 2007 by S.I. 2007/2204, r 19(f). Rules 65.2–65.7 (Section I) were omitted 1 October 2018 by S.I. 2018/975, r 6(a); r 65.10 was left as it was. Section 91 of the Anti-social Behaviour Act 2003 has also been repealed for England (6 April 2007, Police and Justice Act 2006, Sch 15 Pt 3). Section 27 of the Police and Justice Act 2006 is still in force.",
   "justice": "The same text (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part65/Main.lean`: `r65_10_applies_only_revoked_rules`."
+  "model": "`CPR/Part65/Main.lean`: `SectionIRef`, `appliedBy65_10`, `r65_10_applies_only_revoked_rules` (every provision r 65.10(1) and (1A) apply is an omitted Section I rule)."
  },
  {
   "id": "r1-1-2",
@@ -473,7 +570,7 @@
   ],
   "history": "S.I. 2024/839 r 3(1) (1 October 2024): “(a) at the end of sub-paragraph (e), omit ‘and’; (b) … insert— ‘(f) promoting or using alternative dispute resolution;’”. The “and” falls outside the inserted words, so the list now has no conjunction.",
   "justice": "“f) promoting or using alternative dispute resolution; and (g) enforcing compliance…” (footer “Updated: Tuesday, 1 October 2024”). This adds an “and” that is not in the official text.",
-  "model": "`CPR/Part01/Main.lean`: `Element` (models the list; no effect)."
+  "model": "`CPR/Part01/Main.lean`: `Element` (the list is inclusive, so the missing “and” has no effect; all seven elements are listed)."
  },
  {
   "id": "r2-1-2-table-row6",
@@ -497,7 +594,7 @@
    "The enactments column of row 6 starts with “or”. This is trivial. S.I. 2011/1045 directed the omission of words that do not match the text, and legislation.gov.uk took out only “Adoption Act 1976, s.66”, leaving the leading “or”."
   ],
   "history": "Row 6 originally read “Adoption Act 1976, s.66”, and S.I. 2005/3515 added “or Adoption and Children Act 2002, s.141”. S.I. 2011/1045 art 18(b)(i) says “omit ‘Adoption Act 1976, s.66(1) or’”. Those words (with “(1)” and “or”) do not match the text, so legislation.gov.uk took out only “Adoption Act 1976, s.66” and left the leading “or”.",
-  "model": "`CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments` (models the intended list)."
+  "model": "`CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments` (modelling choice: the two adoption alternatives, with no leading “or”)."
  },
  {
   "id": "r3-12-1-d",
@@ -521,7 +618,7 @@
   ],
   "history": "r 3.12(1)(c)–(e) substituted by S.I. 2016/234 r 5 (6 April 2016); the slip is in the instrument as made.",
   "justice": "The same (footer “Updated: Tuesday, 5 September 2023”).",
-  "model": "Not modelled (wording only)."
+  "model": "`CPR/Part03/Costs.lean`: `CostsManagement.Claim.fixedOrScaleCosts` (wording only); `CPR/Part03/Main.lean`, module docstring `## Source check`."
  },
  {
   "id": "r5-5-2",
@@ -547,7 +644,33 @@
   ],
   "history": "S.I. 2025/893 r 4(b) (1 October 2025): “(i) in sub-paragraph (b), at the end; omit ‘and’; (ii) in sub-paragraph (c), at the end, for ‘.’ substitute ‘;’”. It inserts no “and”.",
   "justice": "“(c) … by such means; and (d) modify or disapply …” (footer “Updated: Thursday, 6 July 2023”). This adds an “and” that is not in the official text.",
-  "model": "`CPR/Part05/Main.lean`: `ElectronicFilingPD`."
+  "model": "`CPR/Part05/Main.lean`: `ElectronicFilingPD` (the powers recorded as cumulative options; wording only)."
+ },
+ {
+  "id": "r5-4c-3-b",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Part 5",
+  "ref": "r 5.4C(3)(b)",
+  "cat": "A1",
+  "conf": "high (fact); low practical risk",
+  "title": "Non-party access to statements of case: nothing joins limbs (i) and (ii) of r 5.4C(3)(b)",
+  "texts": [
+   {
+    "src": "leg",
+    "lines": [
+     "(b) where there is more than one defendant, either—",
+     "  (i) all the defendants have filed an acknowledgment of service or a defence;{+ or+}",
+     "  (ii) at least one defendant has filed an acknowledgment of service or a defence, and the court gives permission;"
+    ]
+   }
+  ],
+  "why": [
+   "No “or” joins (i) and (ii). “Either” shows that they are alternatives, so the meaning is clear. Read conjunctively, paragraph (3)(b) would always need the court’s permission where there is more than one defendant, and limb (i) would add nothing, since a case within (i) also has the facts of (ii) apart from permission."
+  ],
+  "history": "Rule 5.4C was inserted by S.I. 2006/1689 r 3(b) (2 October 2006). legislation.gov.uk shows no annotation on paragraph (3).",
+  "justice": "The same: “(i) all the defendants have filed an acknowledgment of service or a defence;” with no “or” (footer “Updated: Thursday, 6 July 2023”).",
+  "model": "`CPR/Part05/Main.lean`: `NonPartyRequest.conditionWithPermission`, `NonPartyRequest.para3` (limbs (i) and (ii) read as alternatives); `NonPartyRequest.para3bConjunctive`, `NonPartyRequest.multi_defendant_conjunctive_needs_permission` (read conjunctively, permission is always needed) and the `example` with two defendants who have both acknowledged service by 20 March 2026 (a written request suffices on the first reading, not on the second)."
  },
  {
   "id": "r6-2-d",
@@ -571,7 +694,7 @@
    "The definitions list ends with “; and” and nothing follows. The point is trivial."
   ],
   "history": "“; and” substituted for the full stop by S.I. 2011/88 r 4(b)(ii). Paragraph (e) (“European Lawyer”) omitted by S.I. 2019/521 reg 4(3) (31 December 2020), which did not omit the “and”.",
-  "model": "n/a"
+  "model": "`CPR/Part06/ClaimForm.lean`, module docstring `## Points in the official text` (no effect)."
  },
  {
   "id": "r6-7-2",
@@ -599,7 +722,7 @@
   ],
   "history": "Before 31 December 2020 the list read “(a)…; (aa)…; (b)…; or (c)…”. S.I. 2019/521 reg 4(8)(b) omitted (b) and (c), and with them the only “or”.",
   "justice": "The same (footer “Updated: Thursday, 6 April 2023”); (b) and (c) are shown as “[Omitted]”.",
-  "model": "`CPR/Part06/ClaimForm.lean`: `ServiceLocation.scotlandOrNISolicitor` (treated as alternatives)."
+  "model": "`CPR/Part06/ClaimForm.lean`: `ServiceLocation.scotlandOrNISolicitor`, `ScotlandNINomination`, `ScotlandNINomination.applies` (modelling choice: (a) and (aa) as alternatives), `ScotlandNINomination.appliesConjunctive` (both required) and `scotlandNI_readings_differ` (where only the defendant has given the solicitor’s address, r 6.7(2) applies on the first reading and not on the second)."
  },
  {
   "id": "r6-40-note",
@@ -624,7 +747,7 @@
   "fix": "Replace the URL with the department’s current gov.uk page, or delete it.",
   "history": "Note substituted by S.I. 2011/88 r 4(q)(iii). When S.I. 2020/942 changed “Foreign and Commonwealth Office” to “Foreign, Commonwealth and Development Office” in rr 6.43, 6.44, 6.46 and 6.50, it did not change this note.",
   "justice": "The same (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "n/a"
+  "model": "`CPR/Part06/ClaimForm.lean`, module docstring `## Points in the official text` (the note is not modelled)."
  },
  {
   "id": "r10-5-1",
@@ -674,7 +797,7 @@
   ],
   "history": "Part 12 substituted by S.I. 2022/101 Sch 2 (6 April 2022); the text is the same as made.",
   "justice": "The same (footer “Updated: Friday, 17 November 2023”).",
-  "model": "`CPR/Part12/Rest.lean`: `ApplicationCases`."
+  "model": "`CPR/Part12/Rest.lean`: `ApplicationCases` (field `servedOutWithoutPermission` takes the two rules cited; no effect)."
  },
  {
   "id": "r12-12-7-10",
@@ -717,7 +840,7 @@
   "fix": "Recast r 12.12(7) and (10) on the post-2020 basis (Civil Jurisdiction and Judgments Act 1982 Sch 4, the 2005 Hague Convention, jurisdiction clauses; compare r 6.33(2B)). Keep any transitional wording expressly, or rely on S.I. 2019/521 reg 19.",
   "history": "The old r 12.11 had these definitions (r 12.11(6)(a), (b), (e), (f)) and the references to them. S.I. 2019/521 omitted them from 31 December 2020; the version of r 12.11 in force on 5 April 2022 shows them as omitted. S.I. 2022/101 Sch 2 (6 April 2022), when it substituted Part 12, brought the pre-Brexit wording back as r 12.12(7) and (10). Schedule 1 to the Civil Jurisdiction and Judgments Order 2001 was itself omitted on 31 December 2020 (S.I. 2019/479 reg 75(5)). Regulation 44/2001 had already been replaced by Regulation 1215/2012 in 2015.",
   "justice": "The same (footer “Updated: Friday, 17 November 2023”).",
-  "model": "`CPR/Part12/Rest.lean`: `ApplicationFacts` (r 12.12(7) fields)."
+  "model": "`CPR/Part12/Rest.lean`: `ServiceBasis127`, `ServiceBasis127.inR12_12_7`, `ServiceBasis127.restsOnEURegime` and `r12_12_7_reaches_member_state` (read literally, r 12.12(7) still reaches a defendant served in England and Wales while domiciled in a Member State); `ApplicationFacts` (field `conventionServiceCase`)."
  },
  {
   "id": "r12-12-9",
@@ -741,7 +864,7 @@
   ],
   "history": "S.I. 2022/101 Sch 2 as made has the same words.",
   "justice": "The same (footer “Updated: Friday, 17 November 2023”).",
-  "model": "`CPR/Part12/Rest.lean`: `ApplicationFacts.affidavit`, `state_needs_affidavit`."
+  "model": "`CPR/Part12/Rest.lean`: `ApplicationFacts.affidavit`, `state_needs_affidavit` (wording only)."
  },
  {
   "id": "r12-12-9-c-d",
@@ -766,7 +889,7 @@
   ],
   "history": "The FCO became the Foreign, Commonwealth and Development Office in 2020. S.I. 2020/942 amended SIA 1978 s 12(1) and CPR rr 6.43–6.50 accordingly. This text dates from S.I. 2022/101 (6 April 2022).",
   "justice": "The same (footer “Updated: Friday, 17 November 2023”).",
-  "model": "`CPR/Part12/Rest.lean`: `ApplicationFacts` (`serviceThroughFCOShown`)."
+  "model": "`CPR/Part12/Rest.lean`: `ApplicationFacts.serviceThroughFCOShown` (no effect)."
  },
  {
   "id": "r12-12-9-d",
@@ -828,7 +951,31 @@
   "fix": "Also set (g) out on its own.",
   "history": "S.I. 2022/101 Sch 2 as made has (g) running on in the same paragraph as (f).",
   "justice": "The same (footer “Updated: Friday, 17 November 2023”).",
-  "model": "n/a"
+  "model": "`CPR/Part12/Rest.lean`, module docstring `## Points in the official text` (no effect)."
+ },
+ {
+  "id": "r12-12-8-c",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Part 12",
+  "ref": "r 12.12(8)(c)",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Default judgment against a State: r 12.12(8)(c) refers to Section III of Part 6, where service out is in Section IV",
+  "texts": [
+   {
+    "src": "leg",
+    "lines": [
+     "(c) where paragraph (8)(b) permits a judgment or an application notice to be served out of the jurisdiction, the procedure for serving the judgment or the application notice is the same as for serving a claim form under Section [-III-]{+IV+} of Part 6 except where an alternative method of service has been agreed under section 12(6) of the State Immunity Act 1978."
+    ]
+   }
+  ],
+  "why": [
+   "Since Part 6 was substituted on 1 October 2008, service out of the jurisdiction, including service of a claim form on a State under r 6.44, has been in Section IV. Section III deals with service of documents other than the claim form. Part 12 was substituted in 2022, so the reference was out of date when made."
+  ],
+  "history": "Part 12 substituted by S.I. 2022/101, Sch 2 (6 April 2022). “(8)(b)” substituted by S.I. 2022/783 r 10(4) (1 October 2022). Part 6 substituted by S.I. 2008/2178 (1 October 2008).",
+  "justice": "The same (footer “Updated: Friday, 17 November 2023”).",
+  "model": "`CPR/Part12/Rest.lean`: module docstring, `## Points in the official text`."
  },
  {
   "id": "r13-6-b",
@@ -853,7 +1000,7 @@
   "fix": "If wished, also read “their claim” for “his claim”.",
   "history": "Before 6 April 2022, r 12.4(3) was the abandonment provision (“Where a claimant (a) claims any other remedy … but (b) abandons that claim in his request for judgment…”). After the substitution of Part 12 by S.I. 2022/101, that provision is r 12.4(4), and r 12.4(3) now requires an application under Part 23. Part 13 was not updated.",
   "justice": "The same (footer “Updated: Wednesday, 14 April 2021”).",
-  "model": "`CPR/Part13/Main.lean`: `additionalRemedyClaimed`, `restored`, `restored_iff`, `abandoned_request_restored` (read as r 12.4(4))."
+  "model": "`CPR/Part13/Main.lean`: `additionalRemedyClaimed`, `restored`, `restored_iff`, `abandoned_request_restored` (read as r 12.4(4)); `restoredLiteral`, `restoredLiteral_never` (read literally, no claim is ever restored, because r 12.4(3) is the application route) and the `example` after it (a claim for £5,000 and an injunction)."
  },
  {
   "id": "r16-3-6-d",
@@ -878,7 +1025,7 @@
    "Separately, r 16.3(3A) reads “pain suffering and loss of amenity” with no comma after “pain”, where r 16.3(3) has “pain, suffering and loss of amenity”."
   ],
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "Not modelled (wording only)."
+  "model": "`CPR/Part16/Main.lean`: `Estimate.recoveryOfBenefits` (wording only; no effect)."
  },
  {
   "id": "r17-4-2",
@@ -926,7 +1073,7 @@
   ],
   "history": "As substituted by S.I. 2000/221 Sch 2 (2 May 2000); the instrument as made reads “to be party”.",
   "justice": "“…for that person to be a party to the proceedings.” (footer “Updated: Saturday, 6 April 2024”), corrected without comment.",
-  "model": "`CPR/Part19/Main.lean`: `r19_2Power` (`.remove`)."
+  "model": "`CPR/Part19/Main.lean`: `r19_2Power` (`.remove`; wording only)."
  },
  {
   "id": "r19-2-4",
@@ -967,7 +1114,7 @@
   "fix": "Decide the intended test and insert “; and” or “; or” at the end of r 19.2(4)(a).",
   "history": "Until 5 April 2023, (a) ended “; and” (version of r 19.2 as at 5 April 2023). S.I. 2023/105 r 12(2) (6 April 2023): “In rule 19.2(4)(a), at the end, omit ‘and’”. Nothing was inserted. The explanatory note puts the Part 19 changes under the duty to make rules “simple and simply expressed”, and the explanatory memorandum (paras 7.2–7.3) calls them a review “for duplication, clarity and modernisation”. Neither says the substitution test was meant to change.",
   "justice": "The same, with no connector (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part19/Main.lean`: `r19_2Power` (disjunctive), `r19_2_4_conjunctive` (pre-2023 test), `conjunctive_imp_disjunctive`."
+  "model": "`CPR/Part19/Main.lean`: `r19_2Power` (disjunctive, as a modelling choice), `r19_2_4_conjunctive` (pre-2023 test), `conjunctive_imp_disjunctive`, `substitution_readings_differ` (interest passed to an assignee, substitution not needed to resolve the matters in dispute: allowed on the disjunctive reading, refused on the conjunctive)."
  },
  {
   "id": "r19-13-6-8-b",
@@ -999,7 +1146,7 @@
   ],
   "history": "S.I. 2023/105 r 12(14)(c) and (e)(ii)(aa) (6 April 2023) substituted “they” for “he” once in each paragraph. The second “he” in (6) and the verb in (8)(b) were not changed.",
   "justice": "“as if they were a party” in (6); “they acknowledges” in (8)(b) (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "Not modelled (wording only)."
+  "model": "`CPR/Part19/Main.lean`: `noticeStatus` (r 19.13(6)) and `mayApplyToSetAside` (r 19.13(8)(b)); wording only."
  },
  {
   "id": "r20-11-3-b",
@@ -1025,7 +1172,7 @@
   ],
   "history": "S.I. 2023/105 r 13(8)(b)(ii) (6 April 2023): “in sub-paragraph (b), for ‘he’ substitute ‘they’”. The verb was left alone.",
   "justice": "“(b) they wish to obtain judgment…” (footer “Updated: Sunday, 1 October 2023”), corrected without comment.",
-  "model": "`CPR/Part20/Main.lean` (r 20.11 model; no effect)."
+  "model": "`CPR/Part20/Main.lean`: `r20_11PermissionNeeded` (no effect)."
  },
  {
   "id": "r21-3-2-3",
@@ -1057,7 +1204,7 @@
   ],
   "history": "Until 5 April 2023 the text read “without the permission of the court” (version as at 5 April 2023). S.I. 2023/105 r 14(4): “for ‘permission of the court’ where those words appear in paragraphs (2) and (3) substitute ‘the court’s permission’”. This left the original “the” in place.",
   "justice": "“without the court’s permission” in both places (footer “Updated: Sunday, 1 October 2023”), corrected without comment.",
-  "model": "`CPR/Part21/Main.lean` (r 21.3 model; no effect)."
+  "model": "`CPR/Part21/Main.lean`: `StepContext.permissionNeeded` (no effect)."
  },
  {
   "id": "r21-12-10-h-ii",
@@ -1081,7 +1228,7 @@
   ],
   "history": "r 21.12(10) inserted by S.I. 2023/105 r 14(13)(i) (6 April 2023), with this wording. r 21.12(8) reads “…recoverable by the Compensation Recovery Unit of the Department for Work and Pensions”.",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part21/Main.lean`: r 21.12(10) witness-statement checklist (no effect)."
+  "model": "`CPR/Part21/Main.lean`: `CostsWitnessStatement` (r 21.12(10) witness-statement checklist; no effect)."
  },
  {
   "id": "r21-11-9-a-e",
@@ -1105,7 +1252,7 @@
    "Sub-paragraph (a) sends a fund of exactly £100,000 to the Court of Protection. Sub-paragraph (e), which lets that court decide that the money stays in court, covers only an amount “exceeding £100,000”. On the words, a fund of exactly £100,000 falls under (a) but outside (e)."
   ],
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part21/Main.lean`: `mayRetainInCourt` (treats £100,000 as within (e); marked as a modelling choice)."
+  "model": "`CPR/Part21/Main.lean`: `mayRetainInCourt` (treats £100,000 as within (e); marked as a modelling choice), `mayRetainInCourtLiteral` (the literal reading), `retention_readings_differ` (at exactly £100,000 the fund must go to the Court of Protection, and on the literal reading cannot be retained in court), `retention_readings_agree` (the readings agree at every other amount)."
  },
  {
   "id": "r25-14-1-r25-18-1",
@@ -1132,7 +1279,7 @@
   "fix": "Read “rule 4(2)” or, alternatively, “rule 4”.",
   "history": "Part 25 substituted by S.I. 2025/106 (6 April 2025). The same instrument (r 5) renumbered r 4(1)–(6) as (2)–(7) and inserted a new r 4(1).",
   "justice": "The same.",
-  "model": "Not modelled."
+  "model": "`CPR/Part25/Main.lean`: `Rule4Para`, `cited_rule4_para_not_approval` (r 4(1) does not provide for approval of forms; r 4(2) does); `FreezingApplication`, `SearchApplication` (field `usesModelOrder`)."
  },
  {
   "id": "r25-23",
@@ -1158,7 +1305,7 @@
   "why": [
    "A rule made in 2025 has no sub-paragraph (d). The lettering follows the former r 25.7(1), whose sub-paragraph (d) had been revoked. The point is trivial."
   ],
-  "fix": "Re-letter (e) and (f) as (d) and (e), with the consequential change in the closing words of the rule.",
+  "fix": "Re-letter (e) and (f) as (d) and (e).",
   "history": "Part 25 was substituted by S.I. 2025/106 (6 April 2025). The lettering follows the former r 25.7(1), whose sub-paragraph (d) had been revoked.",
   "justice": "The same lettering (footer “Updated: Friday, 8 December 2023”).",
   "model": "`CPR/Part25/PaymentsAndSecurity.lean`: `Conditions` (keeps the printed letters)."
@@ -1211,7 +1358,7 @@
   ],
   "history": "S.I. 2023/572, Sch 1 (1 October 2023).",
   "justice": "The same.",
-  "model": "Not modelled at this level."
+  "model": "`CPR/Part26/Procedure.lean`: `FastCategory` (constructor `packageTravelPI`; grammar only)."
  },
  {
   "id": "r27-1-2-note",
@@ -1239,7 +1386,7 @@
   ],
   "history": "The third bullet is unchanged since the CPR as made (1998); the original r 26.6(1)(b)(iii) already said “any other claim for damages”. The fourth bullet was added by S.I. 2023/105, r 19(b) (6 April 2023), which substituted it for the full stop and left the closing “)” of the third bullet in place.",
   "justice": "The third bullet reads “…the financial value of any other claim for damages is not more than £1,000);” (footer “Updated: Sunday, 1 October 2023”). That wording was never the text of the note (B2), although it happens to match the operative rule.",
-  "model": "`CPR/Part27/Main.lean`, `## Source check`. The operative test is modelled by `Part26.Claim.repairWithinSmall`."
+  "model": "`CPR/Part27/Main.lean`, `## Source check`. The operative test, r 26.9(1)(b)(iii), is modelled by `Part26.Claim.repairWithinSmall`."
  },
  {
   "id": "r27-14-note",
@@ -1263,7 +1410,7 @@
   ],
   "history": "The note has been in the text since 1999, when r 26.7(3) required consent to allocate above a track’s limit. Part 26 was substituted by S.I. 2023/572 (1 October 2023); the new Part 26 has no consent rule, and r 26.7(3) is now about allocation after mediation. Consent to the small claims track in r 27.14(5)–(6) was removed in 2013 (S.I. 2013/262, r 9(c)).",
   "justice": "Does not print the note. It does print the dangling “unless paragraph (5) applies” in r 27.14(1), which is a separate point.",
-  "model": "`CPR/Part26/Main.lean`, `Claim.mayAllocate` (docstring); `CPR/Part27/Main.lean`, `## Source check`. The note is not modelled as law.",
+  "model": "`CPR/Part27/Main.lean`, `## Source check`. The note is not modelled as law (see `Part26.Claim.mayAllocate`).",
   "extra": [
    [
     "Current r 26.7(3)",
@@ -1301,7 +1448,7 @@
   ],
   "history": "Substituted or inserted by S.I. 2023/572 (1 October 2023).",
   "justice": "The same (footers “Updated: Sunday, 1 October 2023” for Part 27 and “Updated: Saturday, 6 April 2024” for Part 45).",
-  "model": "`CPR/Part45/Main.lean`: `costsOnReallocation`."
+  "model": "`CPR/Part27/Main.lean`: `costsTrack` (reads r 27.15(1) as “as if the claim had been allocated”). r 45.14 is modelled in Part 45."
  },
  {
   "id": "r29-1",
@@ -1325,7 +1472,7 @@
    "The first paragraph is not numbered, so the rule has a paragraph (2) and no paragraph (1). The point is trivial."
   ],
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "Not modelled (numbering only)."
+  "model": "`CPR/Part29/Main.lean`, `## Points in the official text`, and `partApplies` (the first, unnumbered, paragraph). Numbering only."
  },
  {
   "id": "r29-8-b",
@@ -1349,17 +1496,47 @@
    }
   ],
   "why": [
-   "Rule 29.6(3) now deals with the case where no party files a pre-trial checklist, and it provides for no hearing. The power to hold a hearing where one party files and another does not is in r 29.6(4). Limb (b) therefore refers to a hearing that the cited paragraph does not provide for."
+   "Rule 29.6(3) now deals with the case where no party files a pre-trial checklist, and it provides for no hearing. Rule 29.6(4), inserted at the same time, lets the court give directions where one party files and another does not, where information is missing, or where it considers a hearing necessary to decide what directions to give. Limb (b) therefore refers to a hearing that the cited paragraph does not provide for, and its nearest successor is r 29.6(4)."
   ],
   "history": "Rule 29.6(3) was substituted by S.I. 2005/2292, r 33(a) (1 October 2005).",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part29/Main.lean`: `ListingEvents`.",
+  "model": "`CPR/Part29/Main.lean`: `ListingEvents` (field `listingHearingHeld`, read as a hearing held in the exercise of the r 29.6(4) power; marked as a modelling choice), `ChecklistPara`, `literal_limb_b_unavailable` (read literally, limb (b) can never be met because r 29.6(3) provides for no hearing) and `limbB_r29_6_4`.",
   "extra": [
    [
     "Current r 29.6(3)",
     "“(3) If no party files the completed pre-trial checklist by the date specified, the court will order that unless a completed pre-trial checklist is filed within 7 days from service of that order, the claim, defence and any counterclaim will be struck out without further order of the court.”"
    ]
   ]
+ },
+ {
+  "id": "r29-2-1",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Part 29",
+  "ref": "r 29.2(1)",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Multi-track allocation: “may” in r 29.2(1) sits at the end of (a), so the rule reads “the court will— … or may (b) fix”",
+  "texts": [
+   {
+    "src": "leg",
+    "lines": [
+     "(1) When it allocates a case to the multi-track, the court will—",
+     "  (a) give directions for the management of the case and set a timetable for the steps to be taken between the giving of directions and the trial; or [-may-]",
+     "  (b) {+may +}fix—",
+     "    (i) a case management conference; or",
+     "    (ii) a pre-trial review,",
+     "  or both, and give such other directions relating to the management of the case as it sees fit."
+    ]
+   }
+  ],
+  "why": [
+   "S.I. 2013/262 inserted “may” after “or” at the end of (a), so the word governs (b) from outside it. The meaning is clear: the court will do (a), or may do (b). The point is one of layout only."
+  ],
+  "fix": "Move “may” to the start of (b), or recast the lead-in.",
+  "history": "“may” inserted by S.I. 2013/262 r 10(b) (1 April 2013).",
+  "justice": "The same.",
+  "model": "`CPR/Part29/Main.lean`: `AllocationStep` and the module docstring, `## Points in the official text`."
  },
  {
   "id": "r31-5-note",
@@ -1384,7 +1561,7 @@
   "fix": "Alternatively, omit the note.",
   "history": "The note is unannotated, so it dates from the original r 31.5. Part 28 was substituted by S.I. 2023/572 (1 October 2023). S.I. 2024/106, r 8 (6 April 2024) extended r 31.5(2) to intermediate-track claims.",
   "justice": "Does not print the note (a B2 point, dealt with separately; footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part31/Main.lean`, `## Source check`; not modelled."
+  "model": "`CPR/Part31/Main.lean`, `## Points in the official text`; not modelled."
  },
  {
   "id": "r31-23-heading",
@@ -1409,7 +1586,7 @@
   ],
   "history": "S.I. 2000/221, r 16 as made (legislation.gov.uk transcription) reads “False, disclosure statements”.",
   "justice": "“False disclosure statements”.",
-  "model": "n/a."
+  "model": "`CPR/Part31/Main.lean`, `## Points in the official text`; heading only."
  },
  {
   "id": "r34-17-2-b-ii",
@@ -1433,7 +1610,7 @@
   ],
   "history": "Rule 34.17 was substituted by S.I. 2020/747, r 9(4) with effect from 31 December 2020.",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "Not modelled (wording only)."
+  "model": "`CPR/Part34/Main.lean`: `ApplicationRoute` (constructor `viaFCO`); wording only."
  },
  {
   "id": "r39-9-4",
@@ -1458,7 +1635,7 @@
   "fix": "Alternatively, read “rule 39.2(3)”.",
   "history": "Rules 39.8–39.10 inserted by S.I. 2019/342, r 9 (6 April 2019); not amended since. The slip is in S.I. 2019/342, r 9 as made.",
   "justice": "Identical (“under rule 39(2)”; footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part39/Main.lean`: `TranscriptRequest.entitled` (“Modelling choice” docstring reading it as r 39.2), `nonparty_private_needs_order`."
+  "model": "`CPR/Part39/Main.lean`: `TranscriptRequest.entitled` (reads the reference as r 39.2; marked as a modelling choice), `nonparty_private_needs_order`, `TranscriptRequest.entitledLiteral` and `literal_r39_9_4_never_applies` (read literally, paragraph (4) never applies and a non-party may have the transcript of a private hearing without an order)."
  },
  {
   "id": "r39-1-1-a",
@@ -1482,7 +1659,7 @@
   ],
   "history": "Substituted by S.I. 2023/788, r 21(1) (1 October 2023).",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "Not modelled (wording only)."
+  "model": "`CPR/Part39/Main.lean`: `Occasion.isHearing` (reads “has the right to be, heard”); wording only."
  },
  {
   "id": "r41-3a-3-a",
@@ -1506,7 +1683,7 @@
   ],
   "history": "Rule 41.3A was inserted by S.I. 2006/3435, r 9 (in force 6 April 2007). Part 21 was substituted by S.I. 2007/2204 (in force 1 October 2007), which replaced “patient” with “protected party”.",
   "justice": "The same (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part41/Main.lean`: `ApportionmentOccasion.rule21_11Directions` (docstring)."
+  "model": "`CPR/Part41/Main.lean`: `ApportionmentOccasion.rule21_11Directions` (docstring; the cross-reference to r 21.11 is right, only the gloss is stale) and the module docstring “Points in the official text”."
  },
  {
   "id": "r42-4-1-a-iii",
@@ -1530,7 +1707,7 @@
   ],
   "history": "Original 1998 text; not amended.",
   "justice": "The same (footer “Updated: Wednesday, 6 April 2022”).",
-  "model": "Not modelled."
+  "model": "`CPR/Part42/Main.lean`: `SolicitorStatus.ceasedToPractise` (read as ceasing to practise); module docstring “Points in the official text”."
  },
  {
   "id": "r44-1-1-aco-iii",
@@ -1554,7 +1731,7 @@
   ],
   "history": "As substituted by S.I. 2013/262, head (iii) read “the Principal Registry of the Family Division; or”. S.I. 2014/407, r 18(a), as made, says: “for ‘Principal Registry of the Family Division; or’ substitute ‘the Family Court;’” (in force 22 April 2014). The “the” before the replaced words survives.",
   "justice": "“(iii) the Family Court;” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part44/Main.lean`: `CostsOfficer`."
+  "model": "`CPR/Part44/Main.lean`: `CostsOfficer` (docstring) and the module docstring “Points in the official text” (no effect on the model)."
  },
  {
   "id": "r45-15-b",
@@ -1578,7 +1755,7 @@
   ],
   "history": "S.I. 2023/572, r 15 and Sch 3 (Part 45 substituted, 1 October 2023). The misprint is in Sch 3 as made.",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part45/Main.lean`: `governingRule`; module docstring “Points where the printed text is defective”."
+  "model": "`CPR/Part45/Main.lean`: `governingRule` (read as “applies”); module docstring “Points in the official text”."
  },
  {
   "id": "r45-37-a",
@@ -1603,7 +1780,7 @@
   ],
   "history": "S.I. 2023/572, Sch 3 as made, which has the same duplicate. In the lead-in, “36.30” was substituted for “36.29” by S.I. 2024/106, r 9(6) (6 April 2024).",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part45/Protocols.lean`: `r45_37`."
+  "model": "`CPR/Part45/Protocols.lean`: `r45_37` (the second limb read as (a)(ii)); module docstring “Points in the official text”."
  },
  {
   "id": "r45-50-4",
@@ -1630,7 +1807,7 @@
   ],
   "history": "S.I. 2023/572, Sch 3 as made.",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part45/Tracks.lean`: `itSpecialistStageAllowed`."
+  "model": "`CPR/Part45/Tracks.lean`: `itSpecialistStageAllowed` (read as (a)(i), (a)(ii) and (b), the structure of r 45.46(2)); `itSpecialistStageAllowedFlat` and `itSpecialist_readings_differ` (on a reading of the printed lettering with (b), (c) and (d) of equal rank, a specialist qualifies without the use being justified)."
  },
  {
   "id": "r45-51-1-a-2-c",
@@ -1665,7 +1842,7 @@
   "fix": "At minimum read “stages S8 and S9”. The Committee may wish to confirm whether “stages S8, S10 and S11” (or “S8 to S11”) was intended.",
   "history": "S.I. 2023/572, Sch 3 as made.",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part45/Tracks.lean`: `itCostsAfterPreliminaryIssue` (the model reads “S8 and S9”)."
+  "model": "`CPR/Part45/Tracks.lean`: `itCostsAfterPreliminaryIssue` (the model reads “S8 and S9”); `prelimTrialFeesAsPrinted`, `prelimTrialFeesAdvocacy` and `prelim_trial_fee_readings_differ` (for a one-day band 3 trial the reading “S8 and S9” adds £1,239 and no advocacy fee; the reading “S8, S10 and S11” adds the £4,129 day-1 advocacy fee)."
  },
  {
   "id": "r45-54-1",
@@ -1689,7 +1866,7 @@
   ],
   "history": "S.I. 2023/572, Sch 3 as made, which has the same stray parenthesis.",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part45/NoiseInducedHearingLoss.lean`: Table 15 docstrings (`r 45.54(1)`)."
+  "model": "`CPR/Part45/NoiseInducedHearingLoss.lean`: Table 15 docstrings (`table15Pre`, citing r 45.54(1)); module docstring “Points in the official text”."
  },
  {
   "id": "pd45-table1-row-a",
@@ -1712,7 +1889,7 @@
   "why": [
    "A typing error for “1, 2 or 3”. The point is in PD 45, which is not on legislation.gov.uk."
   ],
-  "model": "`CPR/Part45/Tracks.lean`: `table1`."
+  "model": "`CPR/Part45/Tracks.lean`: `table1` (read as “bands 1, 2 or 3”)."
  },
  {
   "id": "r45-59-r45-1-7-b-ii",
@@ -1744,7 +1921,32 @@
   ],
   "history": "Words in r 45.59 substituted by S.I. 2024/839, r 11(9) (1 October 2024).",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "Not modelled (wording only)."
+  "model": "`CPR/Part45/Disbursements.lean`: `allowedSectionVIProtocol` (docstring; the surplus “in” in r 45.59 has no effect); `CPR/Part45/Protocols.lean`: `Protocol.elpl` (docstring; the Protocol title in r 45.1(7)(b)(ii))."
+ },
+ {
+  "id": "r45-58-e-ii-aa",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Part 45",
+  "ref": "r 45.58(e)(ii)(aa)",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Disbursements in Section IV: r 45.58(e)(ii)(aa) names “the Driver Vehicle Licensing Authority”",
+  "texts": [
+   {
+    "src": "leg",
+    "lines": [
+     "(ii) a search of the records of—",
+     "  (aa) the Driver {+and +}Vehicle Licensing [-Authority-]{+Agency+}; and"
+    ]
+   }
+  ],
+  "why": [
+   "The body whose records are searched is the Driver and Vehicle Licensing Agency. No body called the “Driver Vehicle Licensing Authority” exists. The meaning is clear, so the point is one of wording only."
+  ],
+  "history": "S.I. 2023/572, Sch 3 as made (1 October 2023). legislation.gov.uk shows no annotation on (aa); (bb) was substituted by S.I. 2026/97 r 5(2) (6 April 2026), leaving (aa) as it was.",
+  "justice": "The same: “(aa)the Driver Vehicle Licensing Authority; and” (footer “Updated: Saturday, 6 April 2024”).",
+  "model": "`CPR/Part45/Disbursements.lean`: `Kind.dvlaSearch` (read as a search of the Agency’s records)."
  },
  {
   "id": "r46-23-4-a",
@@ -1768,7 +1970,7 @@
   ],
   "history": "Section VIII (r 46.23) was inserted by S.I. 2022/783, r 18(2), in force 1 October 2022. The cross-reference is in the instrument as made.",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part46/Review.lean`: `EnvironmentalReview.notifiedInTime` (modelling choice reads (3))."
+  "model": "`CPR/Part46/Review.lean`: `EnvironmentalReview.notifiedInTime` (modelling choice reads (3)); `Para`, `Para.confersPower`, `Para.dutyLiteral`, `Para.dutyIntended` and `literal_duty_never_arises` (read as printed, the duty never attaches to an order the court has power to make)."
  },
  {
   "id": "r46-23-3",
@@ -1792,7 +1994,7 @@
   ],
   "history": "S.I. 2022/783, r 18(2) as made (1 October 2022).",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part46/Review.lean`: `EnvironmentalReview.Proposed.mayOrder` (the `unreasonableOrImproper` field is the paying party’s conduct, that is, the intended reading)."
+  "model": "`CPR/Part46/Review.lean`: `EnvironmentalReview.Proposed.mayOrder` (the `unreasonableOrImproper` field is the paying party’s conduct, that is, the intended reading); `Conduct`, `Conduct.mayOrderLiteral`, `Conduct.mayOrderIntended` and `conduct_readings_differ` (on the literal words another party’s conduct alone would found an order)."
  },
  {
   "id": "r47-18-5",
@@ -1817,7 +2019,7 @@
   ],
   "history": "The same words appear in old r 47.17(5) (legislation.gov.uk point-in-time text for 2010). They were re-enacted unchanged as r 47.18 by S.I. 2013/262, Sch. S.I. 2013/534, Sch para 2(e)–(f) amended only paragraphs (1) and (3).",
   "justice": "The same (footer “Updated: Wednesday, 6 April 2022”).",
-  "model": "`CPR/Part47/Rest.lean`: `LegalAidRequest.firstStep` (returns `notSpecified` for that case), `LegalAidRequest.attend_means_hearing`."
+  "model": "`CPR/Part47/Rest.lean`: `LegalAidRequest.firstStep` (returns `notSpecified` where notice of interest has been given and there is no paragraph (4) certificate), `LegalAidRequest.notice_without_certificate_unprovided`, `LegalAidRequest.firstStepIfParagraph4`, `LegalAidRequest.firstStep_readings_differ` (the two readings on a dated case), `LegalAidRequest.attend_means_hearing`."
  },
  {
   "id": "r47-8-4",
@@ -1842,7 +2044,7 @@
   "fix": "Alternatively, merge paragraph (4) into paragraph (5).",
   "history": "S.I. 2013/534, Sch para 2(b) added a new paragraph (5) for costs payable by the Lord Chancellor under LASPO Part 1 (1 April 2013) but left paragraph (4) unchanged.",
   "justice": "The same (footer “Updated: Wednesday, 6 April 2022”).",
-  "model": "Not modelled."
+  "model": "`CPR/Part47/Main.lean`: `LegalAidPayer`, `legalAidDelayParties` (r 47.8(4) and (5) as printed, with the Legal Services Commission as paying party under (4))."
  },
  {
   "id": "r47-18-1",
@@ -1874,7 +2076,55 @@
   ],
   "history": "Carried over from old r 47.17; re-enacted by S.I. 2013/262. S.I. 2013/534, Sch para 2(d)–(e) quotes the misspelling.",
   "justice": "The same (footer “Updated: Wednesday, 6 April 2022”).",
-  "model": "Not modelled."
+  "model": "`CPR/Part47/Rest.lean`: `LegalAidRequest` (the name is read as the Community Legal Service Fund)."
+ },
+ {
+  "id": "r47-3-1-b-ii",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Part 47",
+  "ref": "r 47.3(1)(b)(ii)",
+  "cat": "A1",
+  "conf": "high that the full stop is stray; medium on whether it is in S.I. 2022/101 as made",
+  "title": "Authorised court officers: the cross-reference to r 47.14(3) is printed “47.14.(3)”",
+  "texts": [
+   {
+    "src": "leg",
+    "lines": [
+     "(ii) [rules] 47.8 (sanction for delay in commencing detailed assessment proceedings) [and 47.14[-.-](3) and (4) (sanction for delay in requesting a detailed assessment hearing)];"
+    ]
+   }
+  ],
+  "why": [
+   "A stray full stop sits between the rule number and the paragraph number. The meaning is clear: r 47.14(3) and (4)."
+  ],
+  "history": "Words inserted by S.I. 2022/101 r 14(b) (6 April 2022); “rules” substituted by r 14(a).",
+  "justice": "The same: “47.14.(3) and (4)” (footer “Updated: Wednesday, 6 April 2022”).",
+  "model": "`CPR/Part47/Main.lean`: `aco_cannot_sanction` (reads r 47.14(3)–(4))."
+ },
+ {
+  "id": "r47-5",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Part 47",
+  "ref": "r 47.5",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Detailed assessment: r 47.5 says “a cost officer” for the defined term “costs officer”",
+  "texts": [
+   {
+    "src": "leg",
+    "lines": [
+     "This Section of Part 47 applies where a cost{+s+} officer is to make a detailed assessment of—"
+    ]
+   }
+  ],
+  "why": [
+   "Rule 44.1(1) defines “costs officer”. The meaning is clear, so the point is one of wording only."
+  ],
+  "history": "As substituted by S.I. 2013/262 (1 April 2013); legislation.gov.uk shows no amendment to r 47.5.",
+  "justice": "The same: “where a cost officer is to make a detailed assessment” (footer “Updated: Wednesday, 6 April 2022”).",
+  "model": "`CPR/Part47/Main.lean`: `Liability.sectionIIApplies` (reads “costs officer”)."
  },
  {
   "id": "r48-2-2-c-v-d",
@@ -1899,7 +2149,7 @@
   ],
   "history": "S.I. 2013/262, Sch as made has the same text.",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "Not modelled."
+  "model": "`CPR/Part48/Main.lean`: `ClaimType` (no effect on the model)."
  },
  {
   "id": "part51-heading",
@@ -1925,7 +2175,7 @@
   ],
   "fix": "Retitle when the Part is next amended. The title shown is an example.",
   "history": "The heading was substituted by S.I. 2001/2792, r 5(a) (15 October 2001). Rule 51.1, the only transitional provision, was omitted by S.I. 2021/117, r 12(1) (6 April 2021).",
-  "model": "`CPR/Part51/Main.lean`: module docstring (status table, r 51.1 omitted)."
+  "model": "`CPR/Part51/Main.lean`: module docstring (status table, r 51.1 omitted), `rule51_1Omitted`."
  },
  {
   "id": "pd51ze-para6a-annex-r26-6-2",
@@ -1973,7 +2223,7 @@
   ],
   "fix": "Decide whether OCMC claims are within modified r 26.6 as well as PD 51R, and make paragraph 6(a) and the annex say the same, relettering (c) as (b) if the exclusion is meant to go. Use the same words in (a) in both places.",
   "history": "The UK Government Web Archive copies of the PD page footed “Updated: Tuesday, 21 May 2024” and “Updated: Wednesday, 31 July 2024” print paragraph 6(a) with sub-paragraph “(b) does not apply to a claim which is started using Online Civil Money Claims; and”. The copy footed “Updated: Monday, 4 November 2024” prints paragraph 6(a) as it is now, with (a) and (c) only. That change accompanies the extension of the pilot to “OCMC mediation pilot claims” (para 3(b)), for claims submitted at or after 11am on 5 November 2024 (the note at the head of the page). The annex was not changed.",
-  "model": "`CPR/Part26/Procedure.lean`: `PilotMediationFacts` (field `startedOnOCMC`, with the “Modelling choice” docstring: the annex version is followed), `PilotMediationFacts.referredUnderPilot`."
+  "model": "`CPR/Part51/Main.lean`: `PD51ZE.appliesPara6a`, `PD51ZE.appliesAnnex`, `PD51ZE.para6a_annex_differ` (the two versions differ for a specified-sum claim started on Online Civil Money Claims). r 26.6 as modified is modelled in Part 26 (PilotMediationFacts, whose startedOnOCMC field follows the annex)."
  },
  {
   "id": "pd51ze-annex-r27-14",
@@ -2003,7 +2253,7 @@
   ],
   "fix": "Replace the annex text of r 27.14 with the current r 27.14 and the paragraph (2A) inserted by paragraph 8.",
   "history": "S.I. 2023/572, r 9(3) (1 October 2023), as made, substituted the note (“for ‘Rules 46.11 and 46.13 make’ substitute ‘Rule 46.13 makes’”), r 27.14(2)(a), and the opening words of (h) (“for ‘the Stage 1 and, where relevant, the Stage 2 fixed costs in rule 45.18’, substitute ‘the applicable Stage 1 and, where relevant, the Stage 2 fixed costs in Table 10 and Table 11 in Practice Direction 45’”). Rule 46.11 was omitted on the same date (S.I. 2023/572, r 16(3)). PD 51ZE applies to claims issued from 22 May 2024. The UK Government Web Archive copy of the PD page footed “Updated: Tuesday, 21 May 2024” already prints the pre-2023 words.",
-  "model": "`CPR/Part27/Main.lean`: `issueFixedCosts` and `ProtocolCosts` (current r 27.14(2)(a) and (h)); `Conduct.withPilotMediation` (para 8, r 27.14(2A))."
+  "model": "`CPR/Part51/Main.lean`: module docstring. The current r 27.14(2)(a) and (h) and the PD 51ZE para 8 insertion of r 27.14(2A) are modelled in Part 27 (issueFixedCosts, ProtocolCosts, Conduct.withPilotMediation)."
  },
  {
   "id": "r52-11-3",
@@ -2027,7 +2277,7 @@
   ],
   "history": "Unchanged since Part 52 was substituted by S.I. 2016/788, Sch (3 October 2016). The 2016 Schedule as made has the test in r 52.6(1) (“Except where rule 52.7 applies, permission to appeal may be given only where—”) and the reference to “rule 52.6(2)” in r 52.11(3), so the slip dates from 2016.",
   "justice": "The same (footer 1 October 2023).",
-  "model": "`CPR/Part52/JudicialReview.lean`: `mayDirectNoEffect`, `noEffect_needs_test`."
+  "model": "`CPR/Part52/JudicialReview.lean`: `mayDirectNoEffect` (uses the r 52.6(1) test), `noEffect_needs_test`, `r52_6_paragraphStatesTest`, `r52_6_2_states_no_test` (r 52.6(2) states no test)."
  },
  {
   "id": "r53-5-2",
@@ -2053,7 +2303,7 @@
   "fix": "Alternatively, cite only r 24.4(5)–(6), r 24.5 and r 24.6.",
   "history": "Part 24 was substituted by S.I. 2023/788, r 1(1), Sch 2 (1 October 2023). Rule 53.5(2) has not been amended since.",
   "justice": "The same (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part53/Main.lean`: `appliedPart24Rules`."
+  "model": "`CPR/Part53/Main.lean`: `appliedPart24Rules`, `bracketedDescription`, `currentPart24Heading`, `descriptions_stale` (none of the bracketed descriptions is the current heading)."
  },
  {
   "id": "part54-heading",
@@ -2105,7 +2355,7 @@
    "The rule does not use the defined term from the Regulations it applies. The Regulations are S.I. 2023/1369. Regulation 2 defines “public service contract”, and reg 24(1) refers to “deciding to enter into a public service contract or make a general rule”. Regulation 24(1) sets one month, extendable by the court under reg 24(2)."
   ],
   "history": "Inserted by S.I. 2024/106, r 10(2)(b) (6 April 2024). The words “public services contract” appear in the S.I. as made.",
-  "model": "`CPR/Part54/Main.lean`: `Kind.transportPSO`."
+  "model": "`CPR/Part54/Main.lean`: `Kind.transportPSO` (the reg 24(1) last day is an input; the slip has no effect on the model)."
  },
  {
   "id": "r54-6-1-note",
@@ -2130,7 +2380,31 @@
   ],
   "history": "The note after r 54.6(1)(d) was inserted with that sub-paragraph by S.I. 2013/262 r 18(c) (1 April 2013). Before 1 October 2023 it read “(Rules 45.41 to 45.44 make provision about costs in Aarhus Convention claims.)” (legislation.gov.uk point-in-time text at 30 September 2023). S.I. 2017/95 r 8(5) substituted Section VII of Part 45 from 28 February 2017. From then the Section ran to r 45.45 (“Challenging whether the claim is an Aarhus Convention claim”), and the range in the note stayed as it was. S.I. 2023/572 moved the Aarhus rules to Part 46 Section IX, rr 46.24–46.28 (r 16(6), 1 October 2023). Its r 18, as made, says: “In rule 54.6(1), after paragraph (d), in the words in parentheses, for ‘45.41 to 45.44’ substitute ‘46.24 to 46.27’”.",
   "justice": "The same: “(Rules 46.24 to 46.27 make provision about costs in Aarhus Convention claims.)” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "Not applicable: notes are not modelled. r 54.6(1) is in `CPR/Part54/Main.lean`: `ClaimFormContents`."
+  "model": "`CPR/Part54/Main.lean`: `ClaimFormContents` (r 54.6(1)), `aarhusNoteRules`, `part46SectionIXRules`, `aarhus_note_omits_46_28`. Notes are not otherwise modelled."
+ },
+ {
+  "id": "r54-33-1",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Part 54",
+  "ref": "r 54.33(1)",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Environmental review: r 54.33(1) says “to comply with 54.32”, without “rule”",
+  "texts": [
+   {
+    "src": "leg",
+    "lines": [
+     "(1) Where a person served with the claim form has failed to file an acknowledgment of service in accordance with rule 54.31 or to comply with {+rule +}54.32, they may not take part in the hearing of the claim unless …"
+    ]
+   }
+  ],
+  "why": [
+   "The word “rule” is missing before “54.32”. The meaning is clear."
+  ],
+  "history": "Section III (environmental review) inserted by S.I. 2022/783 r 21(2) (1 October 2022). legislation.gov.uk shows no amendment to r 54.33(1).",
+  "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
+  "model": "`CPR/Part54/PlanningAndEnvironmental.lean`: docstring of r 54.33(1) (reads “rule 54.32”)."
  },
  {
   "id": "r55-45",
@@ -2157,7 +2431,7 @@
   ],
   "fix": "Renumber (5)–(6) as (4)–(5), and add “or” at the end of (3)(b).",
   "history": "Inserted on 1 December 2022 by S.I. 2022/783. The printed S.I. has the same gap from (3) to (5) and no conjunction between (3)(b) and (3)(c).",
-  "model": "`CPR/Part55/Accelerated.lean`: r 55.45 block (status table: “the page has no paragraph (4)”)."
+  "model": "`CPR/Part55/Accelerated.lean`: `AcceleratedWales.Findings.para3` (the three cases read as alternatives), `Findings.para3Conjunctive`, `para3_alternatives`; `CPR/Part55/Main.lean` (status table, r 55.45 row)."
  },
  {
   "id": "r55-a1-r55-29",
@@ -2189,7 +2463,7 @@
   ],
   "fix": "Revoke both rules (and PD 55C) once it is confirmed that no stayed claim still depends on them.",
   "history": "r 55.29 was inserted on 25 June 2020 (S.I. 2020/582), and r 55.A1 on 23 August 2020 (S.I. 2020/751).",
-  "model": "`CPR/Part55/Main.lean`: r 55.29 block (`stayEnds`)."
+  "model": "`CPR/Part55/Main.lean`: `stayEnds`, `stay_spent`, `subjectToPD55C`."
  },
  {
   "id": "r55-10-3-3a",
@@ -2218,7 +2492,7 @@
   ],
   "history": "Paragraph (3A) was inserted by S.I. 2009/2092 r 11(c) (1 October 2009). Paragraph (2)(c) (notice to any registered proprietor of a registered charge) was added later.",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part55/Main.lean`: `NoticeContents`."
+  "model": "`CPR/Part55/Main.lean`: `NoticeContents.complete` (reads (3A) as “paragraph (2)(b)”; no content for the (2)(c) notice), `otherChargee_anything_goes`."
  },
  {
   "id": "r55-16-1a-a",
@@ -2243,7 +2517,7 @@
    "The power to direct that a date be fixed for a hearing is in r 55.16(1)(b)(i). Paragraph (2) lists the matters of which the judge must be satisfied and contains no such power."
   ],
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part55/Accelerated.lean` (docstring)."
+  "model": "`CPR/Part55/Accelerated.lean`: `triggersTransferLiteral`, `triggersTransfer`, `transfer_readings_differ`, `mustTransfer` (reads “paragraph (2)” as “paragraph (1)(b)”)."
  },
  {
   "id": "r57-4-4",
@@ -2267,7 +2541,7 @@
   ],
   "history": "The wording is as made: Part 57 was inserted on 15 October 2001 by S.I. 2001/1388, Sch, and the slip is in that instrument as made. The paragraph has never been amended.",
   "justice": "The same: “Rule 15(4)” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part57/Main.lean`: `defenceDeadline` (read as r 15.4)."
+  "model": "`CPR/Part57/Main.lean`: `defenceDeadline` (read as r 15.4), `rule15_4_modification_matters`."
  },
  {
   "id": "r57-9-4",
@@ -2291,7 +2565,7 @@
   ],
   "history": "On 1 October 2024 S.I. 2024/839, r 5(1)(a), relettered r 3.1(2): old (bb) became (c), and old (c)–(ll) became (d)–(n). S.I. 2026/817, r 13(4), amended r 57.9(4)(a)–(b) from 1 October 2026 but did not change this reference.",
   "justice": "The same (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part57/Main.lean`: `ApplicationOutcome`."
+  "model": "`CPR/Part57/Main.lean`: `ApplicationOutcome` (reads the reference as r 3.1(2)(f)), `r57_9_4_cites_remote_hearing`."
  },
  {
   "id": "r57-15-2",
@@ -2316,7 +2590,7 @@
   ],
   "history": "Section IV was inserted on 2 December 2002 by S.I. 2002/2058. The words “Practice Direction 40B” were substituted by S.I. 2009/3390 (6 April 2010), and the 1991 reference was never updated.",
   "justice": "“the provisions of the Family Proceedings Rules 2010 relating to the drawing up and service of orders”, with the footnote “The relevant parts of the FPR 2010 for the purpose of this section are r 29.11-29.14.” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part57/OtherSections.lean`: `OrdersRegime`."
+  "model": "`CPR/Part57/OtherSections.lean`: `OrdersRegime`, `FamilyRulesCited`, `citedIn`, `r57_15_2_cites_revoked`; `CPR/Part57/Main.lean` (module docstring)."
  },
  {
   "id": "r57-17-2",
@@ -2339,7 +2613,7 @@
    "“Act” is printed twice. The slip is trivial."
   ],
   "justice": "The same (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "Not modelled (wording only)."
+  "model": "`CPR/Part57/OtherSections.lean`: `DeathClaim` (docstring; wording only)."
  },
  {
   "id": "r59-7-1",
@@ -2364,7 +2638,7 @@
   ],
   "history": "The wording is as made (S.I. 2001/4015, Sch 3). Part 12 was substituted from 6 April 2022 by S.I. 2022/101, Sch 2. The consequential update was made in r 58.8(2) (S.I. 2022/783, r 24, 1 October 2022) and in r 59.4(3) and r 59.8 (S.I. 2023/788, r 28), but not here.",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part59/Main.lean`: `procedure`, `no_particulars_needs_application` (r 59.7(2) read as modifying current r 12.11)."
+  "model": "`CPR/Part59/Main.lean`: `part12Subject`, `r59_7_1_cites`, `procedure`, `no_particulars_needs_application` (r 59.7(2) read as modifying the current r 12.11)."
  },
  {
   "id": "r60-5-r63-7-c",
@@ -2416,7 +2690,7 @@
   ],
   "history": "Until 30 September 2022 r 15.8 read: “If a claimant files a reply to the defence, the claimant must (a) file the reply with a directions questionnaire; and (b) serve the reply on the other parties at the same time as it is filed.” Part 15 was substituted by S.I. 2022/783 r 1(1) and Sch 1 (1 October 2022). The timing became r 15.8(a), and r 15.8(b) added the requirement that the reply and any defence to counterclaim form one document. S.I. 2023/105 (6 April 2023), as made: r 31(2) “In rule 58.10(1), for ‘15.8’ substitute ‘15.8(a)’” and r 32 “In rule 59.9(1), for ‘15.8’ substitute ‘15.8(a)’”. It made no corresponding change to r 60.5 (Part 60 as inserted by S.I. 2001/4015, Sch 4) or r 63.7(c) (Part 63 as substituted by S.I. 2009/2092, Sch 1). Neither rule carries an amendment annotation.",
   "justice": "The same: “rule 15.8” (footers “Updated: Monday, 30 January 2017” for Part 60 and “Updated: Sunday, 1 October 2023” for Part 63).",
-  "model": "`CPR/Part60/Main.lean`: `replyLastDay`, `Reply.inTime` (r 60.5 modelled as replacing the r 15.8(a) timing); `CPR/Part63/Main.lean`: `patentsReplyInTime`."
+  "model": "`CPR/Part60/Main.lean`: `replyLastDay`, `Reply.inTime`, `tccReplyLiteral`, `tccReplyCompliant`, `rule15_8b_readings_differ` (r 60.5 modelled as replacing the r 15.8(a) timing only); `CPR/Part63/Main.lean`: `patentsReplyInTime`, `Rule15_8Modified`, `PatentsReply.ok`."
  },
  {
   "id": "r61-4-6",
@@ -2443,7 +2717,7 @@
   ],
   "history": "Paragraph (6) was substituted from 6 April 2023 by S.I. 2023/105, r 33(3)(b). Both slips are in the S.I. as made.",
   "justice": "“(6) A collision statement of case must— (a) be in a form set out in Practice Direction 61 (b) contain…” (footer “Updated: Wednesday, 12 April 2023”).",
-  "model": "`CPR/Part61/Main.lean` (module docstring)."
+  "model": "`CPR/Part61/Main.lean`: `StatementContents` (docstring) and module docstring."
  },
  {
   "id": "r61-1-2-bb",
@@ -2467,7 +2741,7 @@
   ],
   "history": "Inserted on 6 April 2019 by S.I. 2019/342, r 10(a). As made, a footnote explains that s 91(1) is of the 1981 Act.",
   "justice": "The same (footer “Updated: Wednesday, 12 April 2023”).",
-  "model": "None."
+  "model": "`CPR/Part61/Main.lean` (module docstring)."
  },
  {
   "id": "r62-16-5",
@@ -2491,7 +2765,7 @@
   ],
   "history": "The misspelling is in S.I. 2001/4015, Sch 6, as made.",
   "justice": "“…out of the jurisdiction must specify…” (footer “Updated: Saturday, 1 October 2022”).",
-  "model": "`CPR/Part62/Main.lean` (module docstring)."
+  "model": "`CPR/Part62/Main.lean` (module docstring); `CPR/Part62/OtherAndEnforcement.lean`: `OldLawServiceOut` (read as “jurisdiction”)."
  },
  {
   "id": "r64-5-2-r64-6",
@@ -2526,7 +2800,7 @@
   "fix": "Read “the Commission” for “the Commissioners” throughout r 64.6.",
   "history": "Section II as made (S.I. 2002/2058). The Charities Act 1993 was repealed and consolidated by the Charities Act 2011 (Sch 10, from 14 March 2012). Section 33 is now s 115, and “charity proceedings” is defined in s 115(8). Section 115(5) now gives leave to “one of the judges of the High Court attached to the Business and Property Division” (S.I. 2026/723, from 1 October 2026). The Charity Commissioners were replaced by the Charity Commission (Charities Act 2006, s 6; now Charities Act 2011, s 13).",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part64/Main.lean`: r 64.5(2) note and `CharityApplication` (module docstring)."
+  "model": "`CPR/Part64/Main.lean`: module docstring, r 64.5 section note and `CharityApplication` (the Act and “the Commissioners” read as the Charities Act 2011 and the Charity Commission)."
  },
  {
   "id": "r65-28-2",
@@ -2551,11 +2825,12 @@
   ],
   "why": [
    "Paragraph (2) has limbs (a) and (b), not (a)(i) and (ii). A harassment claim under s 3 of the 1997 Act concerns no property, so the test in the note does not fit.",
+   "Read literally, “(a)(i) or (ii)” lands on r 65.28(1)(a)(i) and (ii), which name the High Court and the County Court, not an address.",
    "The paragraph also says “the application” for what is a “claim”."
   ],
   "history": "Inserted on 22 April 2014 by S.I. 2014/407, r 28(e)(iv). Both slips are in the S.I. as made. The wording follows r 65.43(2A), whose limbs really are (b)(i) and (ii), and the r 65.14(1) note on demotion claims, which concern property.",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part65/Main.lean`: `mustSendOn`."
+  "model": "`CPR/Part65/Main.lean`: `mustSendOn`, `SendOnReading`, `sendOnTo`, `sendOn_readings_differ` (the literal cross-reference names no destination; “(a)(i) or (ii)” read as “(a) or (b)”)."
  },
  {
   "id": "r65-42-2-a",
@@ -2576,12 +2851,12 @@
   ],
   "why": [
    "A typographical slip.",
-   "Sub-paragraph (b) also spells the 2014 Act “Anti-Social” where its short title is “Anti-social”. So do r 65.1(i) and r 65.50(2), inserted by S.I. 2026/817, while r 65.50(1) and the Section IX heading have “Anti-social”. justice.gov.uk has the same spellings."
+   "Sub-paragraph (b) also spells the 2014 Act “Anti-Social” where its short title is “Anti-social”. So do r 65.1(i) and r 65.50(2), inserted by S.I. 2026/817, while r 65.50(1) and the Section VIII heading have “Anti-social”. justice.gov.uk has the same spellings."
   ],
   "fix": "Also read “Anti-social” in (b).",
   "history": "Paragraph (2) was substituted on 1 October 2014 by S.I. 2014/2044, r 11(c)(ii). The stray mark is in the S.I. as made.",
   "justice": "“(a) ‘the 2009 Act’ means the Policing and Crime Act 200921; and”: no stray quotation mark; the “21” is a footnote number (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "None."
+  "model": "`CPR/Part65/Injunctions.lean` (module docstring, “Points in the official text”)."
  },
  {
   "id": "part65-sections-iv-vi",
@@ -2614,7 +2889,7 @@
   "fix": "The Committee may wish to consider omitting Sections IV and VI (and the matching entries in r 65.1), as was done for Section I in 2018.",
   "history": "Crime and Disorder Act 1998 ss 1–1K (anti-social behaviour orders) were repealed by the Anti-social Behaviour, Crime and Policing Act 2014, s 185(1), Sch 11 para 24(a) (S.I. 2014/2590). Violent Crime Reduction Act 2006 ss 1–7 (drinking banning orders) were repealed by Sch 11 para 44(a) (20 October 2014 for specified purposes, 23 March 2015 otherwise). Both repeals were subject to the savings in the 2014 Act. legislation.gov.uk shows the sections as repealed. S.I. 2018/975 removed Section I (Housing Act 1996 injunctions, likewise replaced by the 2014 Act) but kept Sections IV and VI.",
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "None."
+  "model": "`CPR/Part65/Main.lean`: `Section.powerRepealed`, `sections_iv_vi_unrevoked_but_repealed` (Sections IV and VI remain although their powers are repealed)."
  },
  {
   "id": "r66-7-1-c",
@@ -2642,7 +2917,7 @@
   ],
   "history": "RSC Order 45 (Sch 1) was omitted on 6 April 2014 by S.I. 2014/407, r 37(b).",
   "justice": "The same (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part66/Main.lean`: r 66.7(1) orders (constructor `sequestrator`, docstring “RSC Order 45”)."
+  "model": "`CPR/Part66/Main.lean`: `MoneyOrder` (constructor `sequestrator`), `SequestrationSource`, `r66_7_1_c_bars`, `r66_7_1_c_bars_nothing` (read literally, the bar applies only to sequestration under a provision no longer in force)."
  },
  {
   "id": "r67-3-1-note",
@@ -2666,7 +2941,7 @@
   ],
   "history": "The original note read “…for any county court to transfer the proceedings to another county court…”. S.I. 2014/407 (22 April 2014) changed “any county court” to “the County Court” (r 29(a)(ii)), and its general substitution (r 4(a)) changed “county court” to “County Court”.",
   "justice": "“(Rule 30.2 makes provision for the County Court to transfer the proceedings to another county court for detailed assessment of costs)” (footer “Updated: Monday, 30 January 2017”).",
-  "model": "None."
+  "model": "`CPR/Part67/Main.lean`: module docstring and `AssessmentClaim.permittedCourts`."
  },
  {
   "id": "r67-3-2-note",
@@ -2691,7 +2966,7 @@
   "fix": "Update the note to the current location of any model form, or delete it.",
   "history": "The Costs Practice Direction was replaced by Practice Directions 44–48 from 1 April 2013. The note in r 67.1 was updated for that change by S.I. 2013/1974, r 27(a), to “Section II of Part 46 and paragraphs 6.4 to 6.19 of Practice Direction 46”, but the note to r 67.3(2) was left unchanged.",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "None."
+  "model": "`CPR/Part67/Main.lean`: module docstring and `vehicleOk`."
  },
  {
   "id": "r68-2-3",
@@ -2714,7 +2989,7 @@
    "A second closing bracket follows the paragraph number. The slip is trivial."
   ],
   "justice": "The same (footer “Updated: Tuesday, 1 October 2024”).",
-  "model": "Not modelled (punctuation only)."
+  "model": "`CPR/Part68/Main.lean`: `CourtSteps` (docstring; punctuation only)."
  },
  {
   "id": "r70-1-2-ca",
@@ -2738,7 +3013,7 @@
   ],
   "history": "Inserted on 6 April 2021 by S.I. 2021/117, r 16(2). The wording is in the S.I. as made.",
   "justice": "The same (footer “Updated: Tuesday, 6 April 2021”).",
-  "model": "None."
+  "model": "`CPR/Part70/Main.lean`: `MakingCourt` (constructor `countyCourtOrHighCourt`, read as the County Court)."
  },
  {
   "id": "r71-2-2-b-ii",
@@ -2762,7 +3037,7 @@
   ],
   "history": "S.I. 2021/855, r 11 (1 October 2021) renamed the reference “Practice Direction 70A” in Part 70 only. The words in (b)(ii) were last amended on 14 August 2023 (S.I. 2023/788, r 29) without fixing the PD reference. The PD is published as “Practice Direction 70A”, alongside a separate PD 70B. As published (page “Updated: Thursday, 10 August 2023”) it is divided into “SECTION I – GENERAL” and “SECTION II – ENFORCEMENT PROCEEDINGS IN THE CIVIL NATIONAL BUSINESS CENTRE”.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part71/Main.lean`: `issueCourt`."
+  "model": "`CPR/Part71/Main.lean`: `IssueCourt` (constructor `perPD70Section2`, read as Section II of Practice Direction 70A), `issueCourt`."
  },
  {
   "id": "r72-3-1-b-ii",
@@ -2786,7 +3061,7 @@
   ],
   "history": "As for r 71.2(2)(b)(ii). The words in (b)(ii) were last amended on 14 August 2023 by S.I. 2023/788, r 30.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part72/Main.lean` (docstring at the r 72.3 issuing-court type)."
+  "model": "`CPR/Part72/Main.lean`: `IssueCourt` (constructor `perPD70Section2`, read as Section II of Practice Direction 70A)."
  },
  {
   "id": "r72-2-2",
@@ -2809,7 +3084,7 @@
    "The paragraph number has no brackets. The slip is trivial."
   ],
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "Not modelled (wording only)."
+  "model": "`CPR/Part72/Main.lean`: `mayMakeFinalOrder` (docstring; wording only)."
  },
  {
   "id": "r73-1-2-ea",
@@ -2837,7 +3112,7 @@
   ],
   "history": "Inserted on 30 March 2020 by S.I. 2020/82 r 9(2)(b). “the county court” (twice) is in the S.I. as made. S.I. 2024/839 r 16 (1 October 2024) substituted “relevant Designated Civil Judge” for “Designated Civil Judge for Greater Manchester” and left “county court” unchanged.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part73/Main.lean`: `LegalAdviser`, `LegalAdviser.qualified`."
+  "model": "`CPR/Part73/Main.lean`: `LegalAdviser`, `LegalAdviser.qualified` (read as the County Court)."
  },
  {
   "id": "r73-7-2",
@@ -2861,7 +3136,7 @@
   ],
   "history": "r 73.7 as substituted by S.I. 2016/234 (6 April 2016).",
   "justice": "The same: “judgement” (footer “Updated: Monday, 14 August 2023”).",
-  "model": "None (comment only, in the `CPR/Part73/Main.lean` docstring)."
+  "model": "`CPR/Part73/Main.lean`: `paperCertificateInTime` (docstring; spelling only)."
  },
  {
   "id": "r73-7-7-e",
@@ -2887,7 +3162,7 @@
   ],
   "history": "S.I. 2016/234 (6 April 2016).",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "None."
+  "model": "`CPR/Part73/Main.lean`: `ServiceFacts` (field `trusteesDirected`; wording only)."
  },
  {
   "id": "r74-2-1-f",
@@ -2937,7 +3212,7 @@
   "fix": "Alternatively, end the paragraph “as it applies to judgments registered under Section I of this Part”.",
   "history": "r 74.16 is as inserted with Part 74 by S.I. 2002/2058 (2 December 2002); legislation.gov.uk shows no amendment. Section 4 of the Civil Jurisdiction and Judgments Act 1982 (“Enforcement of judgments other than maintenance orders”) was omitted from 31 December 2020 by S.I. 2019/479 reg 10. S.I. 2019/521 reg 15(5)(a) removed the matching reference from r 74.3(1)(c) (“for ‘sections 4 and’ substitute ‘section’”), but did not amend r 74.16(4).",
   "justice": "The same (footer “Updated: Wednesday, 14 April 2021”).",
-  "model": "`CPR/Part74/Main.lean`: `rulesAppliedToSchedule7`."
+  "model": "`CPR/Part74/Main.lean`: `rulesAppliedToSchedule7` (the closing words are surplus; r 74.6 applies to any registration order)."
  },
  {
   "id": "r74-50-1-3-4",
@@ -2975,7 +3250,7 @@
   "fix": "Optionally, also omit “the United Kingdom or” in rr 74.34(e) and 74.50(1).",
   "history": "Section VI was inserted on 11 January 2015 by S.I. 2014/3299 r 13(c). As inserted, r 74.34(d) read “‘Article 14 certificate’ means a certificate issued under Article 14 of the Protection Measures Regulation” (legislation.gov.uk, r 74.34 as at 1 January 2020). S.I. 2019/521 reg 15(20), as made: “In rule 74.34, omit sub-paragraphs (a), (b), (d) and (f)” (31 December 2020). The same regulation omitted the outgoing-measure rules (rr 74.36–74.45, reg 15(22)) but left rr 74.46–74.50 on incoming measures in force. Regulation (EU) 606/2013 continues in domestic law for incoming measures: S.I. 2019/493 reg 5(10) omitted Article 14(1) and amended Article 14(2) to refer to “the certificate issued in accordance with Article 14(1) of the MRP Regulation”, that is, the Regulation as it has effect in EU law (Article 3(5A)).",
   "justice": "The same; r 74.34(d) is printed “Omitted” (footer “Updated: Wednesday, 14 April 2021”).",
-  "model": "`CPR/Part74/Main.lean`: `VIApplication.article14`, `Article14Application.valid`."
+  "model": "`CPR/Part74/Main.lean`: `VIApplication.article14`, `Article14Application.valid`, `definedIn74_34`, `usedIn74_50`, `article14Certificate_undefined` (r 74.50 uses a term r 74.34 no longer defines)."
  },
  {
   "id": "r75-9-3-b",
@@ -3000,7 +3275,7 @@
   ],
   "history": "r 75.9 was substituted for rr 75.9–75.11 from 1 October 2026 by S.I. 2026/817 r 25(7). The old rr 75.9(b) and 75.10(ii) read “no relevant return to the local authority warrant of control”.",
   "justice": "The same (footer “Updated: Thursday, 1 October 2026”).",
-  "model": "`CPR/Part75/Main.lean`: `WarrantOutcome.noRelevantReturn`, `EnforcementApplication`."
+  "model": "`CPR/Part75/Main.lean`: `WarrantOutcome.noRelevantReturn`, `PerOrderCertification`, `EnforcementApplication` (read as the defined “no relevant return to the warrant”)."
  },
  {
   "id": "r75-9-3-d",
@@ -3044,7 +3319,7 @@
   ],
   "history": "r 75.9 was substituted for rr 75.9–75.11 from 1 October 2026 by S.I. 2026/817 r 25(7); the words are in the S.I. as made. The old r 75.9(d) and r 75.10(iv) read “certify that the relevant period has elapsed”.",
   "justice": "The same (footer “Updated: Thursday, 1 October 2026”).",
-  "model": "`CPR/Part75/Main.lean`: `PerOrderCertification` (field `periodExpiredCertified`), `RelevantPeriod.elapsed`."
+  "model": "`CPR/Part75/Main.lean`: `PerOrderCertification` (field `periodExpiredCertified`), `RelevantPeriod.elapsed`, `PeriodReading`, `periodCertifiable` (on the literal reading the certificate can always be given; on the relevant-period reading not until the period has elapsed)."
  },
  {
   "id": "r76-10-2-b-ii",
@@ -3075,7 +3350,7 @@
   "fix": "Alternatively, consider whether Part 76 is still needed.",
   "history": "Sub-paragraph (b) was substituted on 1 October 2009 by S.I. 2009/2092 r 16(a); the words are in the S.I. as made. Section 3(7A) of the Prevention of Terrorism Act 2005 had been inserted by the Counter-Terrorism Act 2008 s 80(3). The 2005 Act was repealed from 15 December 2011 by the Terrorism Prevention and Investigation Measures Act 2011 s 1 (with Sch 8).",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part76/Main.lean`: `directionsHearingOk` (modelled literally), `s3_6_date_unique`."
+  "model": "`CPR/Part76/Main.lean`: module docstring, `directionsHearingOk` (reads (b)(ii) literally: exactly the seventh day), `s3_6_date_unique`, `directions_hearing_day_three` (a hearing on the third day is in time under (b)(i) but not under (b)(ii))."
  },
  {
   "id": "r76-23-r79-18-r80-19-r88-22",
@@ -3090,7 +3365,7 @@
   "texts": [
    {
     "src": "leg",
-    "cap": "r 88.22(2); rr 76.23(2) and 80.19(2) are in the same words",
+    "cap": "r 88.22(2); r 80.19(2) is in the same words, and r 76.23(2)(a)(i) reads “oppose the appeal or application”",
     "lines": [
      "Paragraph (1) applies unless—",
      "  (a) the Secretary of State does not intend to—",
@@ -3125,7 +3400,7 @@
   ],
   "fix": "State the test expressly, for example “(a) the Secretary of State intends neither to oppose … nor to withhold …” or “(a) the Secretary of State does not intend both to oppose … and to withhold …”.",
   "justice": "The same.",
-  "model": "`CPR/ClosedMaterial.lean`: `AGNoticeFacts.mustNotifyAG` (limb-by-limb reading), `mustNotifyAG_of`."
+  "model": "`CPR/ClosedMaterial.lean`: `AGNoticeFacts.mustNotifyAG` (limb-by-limb reading), `AGNoticeFacts.mustNotifyAGNeither` (the “neither … nor” reading), `agNotice_readings_differ`. `CPR/Part76/General.lean`: `AGNotice`."
  },
  {
   "id": "r77-27-2-a-r77-28",
@@ -3173,7 +3448,7 @@
   ],
   "history": "Section 3 (rr 77.16–77.33) was inserted on 31 December 2025 by S.I. 2025/1229 r 3(3). All three slips are in the S.I. as made.",
   "justice": "The same in all three places (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part77/ReleaseReferrals.lean`: `SAFunction`, `SACommunication.permitted`."
+  "model": "`CPR/Part77/ReleaseReferrals.lean`: module docstring, `SAFunction` (“the party” read as the defendant), `SACommunication.permitted`."
  },
  {
   "id": "r77-30-1",
@@ -3197,7 +3472,7 @@
   ],
   "history": "Section 3 (rr 77.16–77.33) inserted on 31 December 2025 by S.I. 2025/1229. “Clamant” is in the S.I. as made.",
   "justice": "“Where the claimant or special advocate fails …”: the slip is silently corrected (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part77/ReleaseReferrals.lean` (module docstring; modelled as “claimant”)."
+  "model": "`CPR/Part77/Main.lean`: module docstring. `CPR/Part77/ReleaseReferrals.lean`: module docstring, `NonCompliance`."
  },
  {
   "id": "r79-11-7",
@@ -3224,7 +3499,33 @@
   ],
   "history": "In S.I. 2008/3085 Sch as made (Part 79 in force 4 December 2008). S.I. 2019/147 r 3(9)(e) added “or sanctions decision” to (a) (1 March 2019) and left the lead-in unchanged.",
   "justice": "The same (footer “Updated: Monday, 6 September 2021”).",
-  "model": "`CPR/Part79/Main.lean`: `FurtherInfoApplication.mayOrder`."
+  "model": "`CPR/Part79/Main.lean`: module docstring, `FurtherInfoApplication.mayOrder`."
+ },
+ {
+  "id": "r79-22-4",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Part 79",
+  "ref": "r 79.22(4)",
+  "cat": "A1",
+  "conf": "medium",
+  "title": "Financial restrictions proceedings: r 79.22(4) ties the right to adduce evidence to any party’s exclusion, not the party’s own",
+  "texts": [
+   {
+    "src": "leg",
+    "lines": [
+     "(4) A party is entitled to adduce evidence and to cross-examine witnesses during any part of a hearing from which [-a party-]{+that party+} and that party’s legal representative are not excluded."
+    ]
+   }
+  ],
+  "why": [
+   "Read literally, the entitlement depends on whether some party and that party’s legal representative are excluded, not on whether the party claiming the entitlement is. A party excluded from a closed part of a hearing would be entitled to adduce evidence and cross-examine witnesses there whenever another party (in practice the appropriate Minister) is present.",
+   "The corresponding rules tie the entitlement to the party’s own exclusion: r 76.26(5) “from which he and his legal representative are not excluded”; r 80.22(5) “from which that party and that party’s legal representative are not excluded”. Paragraph (4A) gives the special advocate the right to adduce evidence and cross-examine in the closed parts."
+  ],
+  "fix": "“from which that party and that party’s legal representative are not excluded”, as in r 80.22(5).",
+  "history": "Part 79 inserted (4 December 2008) by S.I. 2008/3085. Paragraph (4) carries no amendment annotation on legislation.gov.uk; paragraph (4A) was inserted (1 October 2009) by S.I. 2009/2092 r 18(f)(iii).",
+  "justice": "The same (footer “Updated: Monday, 6 September 2021”).",
+  "model": "`CPR/Part79/General.lean`: `mayAdduceEvidence` (reads “a party” as the party claiming the entitlement), `mayAdduceEvidenceLiteral`, `adduce_readings_differ`. `CPR/Part79/Main.lean`: module docstring."
  },
  {
   "id": "r80-1-3-a",
@@ -3248,7 +3549,7 @@
   ],
   "history": "In S.I. 2011/2970 Sch as made (Part 80 in force 15 December 2011). S.I. 2023/1397 r 6(c)(i)(aa) (20 December 2023) substituted “the TPIM Act” for “the Act” and left the comma.",
   "justice": "“‘the Act’ means the Terrorism, Prevention and Investigation Measures Act 2011;” (footer “Updated: Monday, 30 January 2017”). The page predates S.I. 2023/1397 (see the [Part 80 entry](#part80-si2023-1397) for the Ministry of Justice).",
-  "model": "`CPR/Part80/Main.lean` (module docstring)."
+  "model": "`CPR/Part80/Main.lean`: module docstring."
  },
  {
   "id": "r80-7-part80-contents",
@@ -3281,7 +3582,7 @@
   ],
   "history": "S.I. 2023/1397 r 12 (20 December 2023) amended the heading and inserted the National Security Act words. The same instrument replaced the definition of “the Act” in r 80.1(3)(a) with a definition of “the TPIM Act”.",
   "justice": "The page has none of the S.I. 2023/1397 amendments (footer “Updated: Monday, 30 January 2017”; see the [Part 80 entry](#part80-si2023-1397) for the Ministry of Justice).",
-  "model": "`CPR/Part80/Main.lean`: `disappliedPart52` (docstring)."
+  "model": "`CPR/Part80/Main.lean`: module docstring, `disappliedPart52` (“the Act” read as the TPIM Act 2011)."
  },
  {
   "id": "r80-19-3",
@@ -3305,7 +3606,7 @@
   ],
   "history": "In S.I. 2011/2970 Sch as made (15 December 2011). Unamended.",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/ClosedMaterial.lean`: `mayRequestAppointment`."
+  "model": "`CPR/ClosedMaterial.lean`: `mayRequestAppointment`. `CPR/Part80/Main.lean`: module docstring."
  },
  {
   "id": "r82-14-2",
@@ -3330,7 +3631,7 @@
   ],
   "history": "In S.I. 2013/1571 Sch as made (Part 82 in force 27 June 2013). Unamended.",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part82/Main.lean`: `Consideration` (module docstring; the parties to the hearing are read as the relevant person, the Secretary of State and the special advocate)."
+  "model": "`CPR/Part82/Main.lean`: module docstring, `Consideration`."
  },
  {
   "id": "r82-23-1a-b",
@@ -3355,7 +3656,7 @@
   ],
   "history": "S.I. 2025/893 r 11(2) as made.",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "None."
+  "model": "`CPR/Part82/Declarations.lean`: `DraftClosed.mayDirect`. `CPR/Part82/Main.lean`: module docstring."
  },
  {
   "id": "r83-14-2-c",
@@ -3385,7 +3686,7 @@
   "fix": "The Committee to confirm whether sequestration was meant to be removed from r 83.14(2). If not, add (d) as marked. If it was, end (c) with a full stop instead.",
   "history": "S.I. 2020/747 r 16(3) (1 October 2020) substituted r 83.14(1)(b), (1)(c) and (2)(c). Before that, (2)(c) read “in a case in which rule 81.20 applies, writ of sequestration”.",
   "justice": "The same, ending “Part 81.” (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part83/Writs.lean`: `deliveryMeans` (models the text as written: sequestration only where there is no assessed-value alternative)."
+  "model": "`CPR/Part83/Writs.lean`: `deliveryMeans`, `no_sequestration_with_alternative`. `CPR/Part83/Main.lean`: module docstring."
  },
  {
   "id": "r83-7-15",
@@ -3418,7 +3719,7 @@
   ],
   "history": "In S.I. 2014/407 as made (6 April 2014). The wording comes from the former CCR Order 25 r 8.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part83/Main.lean`: `StayApplication`."
+  "model": "`CPR/Part83/Main.lean`: module docstring, `StayApplication`, `costsOnSuspensionLiteral`, `costsOnSuspension`, `costsOnSuspension_readings_differ`. `CPR/Part83/Writs.lean`: `PossessionWarrant`."
  },
  {
   "id": "r84-2-a-r84-18",
@@ -3459,7 +3760,7 @@
   "fix": "Make the same change (“the Act” for “the 2007 Act”) in the heading of r 84.18.",
   "history": "r 84.2(a) is in S.I. 2014/407 Sch as made (6 April 2014). Section IV (rr 84.17–84.20) was inserted by S.I. 2014/482 (6 April 2014); “the 2007 Act” is in that S.I. as made.",
   "justice": "The same, with a footnote marker after “2007” in r 84.2(a) (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part84/Main.lean` (module docstring)."
+  "model": "`CPR/Part84/Main.lean`: module docstring."
  },
  {
   "id": "r84-7",
@@ -3483,7 +3784,7 @@
   ],
   "history": "S.I. 2014/407 Sch (6 April 2014). The stray hyphen is in the S.I. as made.",
   "justice": "“… of those Regulations—” (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part84/Main.lean` docstring."
+  "model": "`CPR/Part84/Main.lean`: module docstring."
  },
  {
   "id": "r84-8-3-b-r84-11-2-a",
@@ -3515,7 +3816,7 @@
    "“A explanation” in r 84.11(2)(a) should be “an explanation”."
   ],
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "Not modelled (wording only)."
+  "model": "`CPR/Part84/Main.lean`: module docstring, section docstring for rr 84.4, 84.6, 84.7, 84.8 (one field, `evidenceOfLikelyRemoval`, for the evidence each rule requires)."
  },
  {
   "id": "r84-14-2-b",
@@ -3539,7 +3840,7 @@
   ],
   "history": "In S.I. 2014/407 Sch as made (6 April 2014). Unamended.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part84/Rest.lean`: `ExceptionalDisbursementsApplication.compliant`."
+  "model": "`CPR/Part84/Rest.lean`: `ExceptionalDisbursementsApplication.compliant`. `CPR/Part84/Main.lean`: module docstring."
  },
  {
   "id": "r84-16-3",
@@ -3574,7 +3875,7 @@
   ],
   "history": "In S.I. 2014/407 Sch as made (6 April 2014). Unamended.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part84/Rest.lean`: `FeeAssessmentEvidence.sufficient` (requires (a) and at least one of (b)–(e))."
+  "model": "`CPR/Part84/Rest.lean`: `FeeAssessmentEvidence.sufficient` (requires (a) and one of (b)–(e)), `FeeAssessmentEvidence.sufficientLiteral`, `fee_assessment_readings_differ`. `CPR/Part84/Main.lean`: module docstring."
  },
  {
   "id": "r84-20-3",
@@ -3599,7 +3900,7 @@
   ],
   "history": "In S.I. 2014/482 Sch as made (Section IV of Part 84 in force 6 April 2014). The words follow r 84.18(5), which deals with an application for a certificate.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part84/Rest.lean`: `Complaint` (field `copySentOn` is read as the copy sent to the certificated person), `Complaint.copyInTime`."
+  "model": "`CPR/Part84/Rest.lean`: `Complaint` (copy sent to the certificated person), `CertificationRole`, `complaintCopyRecipient`, `complaint_copy_readings_differ`. `CPR/Part84/Main.lean`: module docstring."
  },
  {
   "id": "r85-9-2",
@@ -3633,7 +3934,7 @@
   ],
   "history": "Part 85 inserted on 6 April 2014 by S.I. 2014/407. Unamended.",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part85/Main.lean`: `exemptApplicationInTime` (modelling choice: time runs from receipt of the r 85.8(4) notification)."
+  "model": "`CPR/Part85/Main.lean`: module docstring, `exemptApplicationInTime` (period runs from the r 85.8(4) notification), `exemptNoticeRecipients`, `debtor_never_receives_85_8_3`."
  },
  {
   "id": "r85-2-1-u",
@@ -3660,7 +3961,7 @@
   ],
   "history": "S.I. 2014/407 (6 April 2014).",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part85/Main.lean` docstring."
+  "model": "`CPR/Part85/Main.lean`: module docstring."
  },
  {
   "id": "r85-8-5",
@@ -3684,7 +3985,7 @@
   ],
   "history": "In S.I. 2014/407 as made. The wording matches r 85.4(4), which deals with claims to controlled goods and executed goods.",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part85/Main.lean`: `creditorLiableForFee`."
+  "model": "`CPR/Part85/Main.lean`: module docstring, `creditorLiableForFee` (read as protecting a creditor who admits the claim to exempt goods), `r85_8_5Protects`, `r85_8_5_readings_differ`."
  },
  {
   "id": "r86-2-5",
@@ -3711,7 +4012,7 @@
   ],
   "history": "S.I. 2014/407 (6 April 2014).",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part86/Main.lean` docstring."
+  "model": "`CPR/Part86/Main.lean`: module docstring, `servedEveryone`."
  },
  {
   "id": "r87-1",
@@ -3738,7 +4039,7 @@
   ],
   "history": "S.I. 2014/3299 Sch 2 (6 April 2015). The text is the same as made.",
   "justice": "The same, apart from “Sections II and III” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "None."
+  "model": "`CPR/Part87/Main.lean`: module docstring, `WritKind`."
  },
  {
   "id": "r88-20-1-c",
@@ -3787,7 +4088,7 @@
   ],
   "history": "In S.I. 2015/406 as made. S.I. 2015/877 r 9(d) amended r 88.28(1), (3) and (6)(a) but left “sensitive material”.",
   "justice": "The same.",
-  "model": "`CPR/ClosedMaterial.lean`: `permissionToWithhold` (read as closed material)."
+  "model": "`CPR/ClosedMaterial.lean`: `permissionToWithhold` (“sensitive material” read as closed material). `CPR/Part88/Main.lean`: section docstring for r 88.28."
  },
  {
   "id": "r88-32-5-part88-contents",
@@ -3819,7 +4120,7 @@
   ],
   "history": "In S.I. 2015/406 as made (27 February 2015). S.I. 2015/877 r 9 (17 April 2015) replaced “relevant person” in rr 88.24(2), 88.28(3)(a) and 88.28(6)(a) but not here.",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/ClosedMaterial.lean`: `reconsiderationInTime`."
+  "model": "`CPR/ClosedMaterial.lean`: `courtMayServeParty` (the Secretary of State’s 5 days). `CPR/Part88/Main.lean`: section docstring for r 88.32."
  },
  {
   "id": "r89-2",
@@ -3845,7 +4146,7 @@
   ],
   "history": "In S.I. 2016/234 Sch 2 as made (Part 89 in force 6 April 2016). The rule replaced CCR Order 27 r 2(3).",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part89/Main.lean`: `SearchRequest`."
+  "model": "`CPR/Part89/Main.lean`: module docstring, `SearchRequest`."
  },
  {
   "id": "r89-5-5",
@@ -3887,7 +4188,7 @@
   ],
   "history": "In S.I. 2016/234 Sch 2 as made (6 April 2016). The rule replaced CCR Order 27 r 5(2) and (2A). As in force on 5 April 2016 (legislation.gov.uk point-in-time text of Schedule 2), the proviso to r 5(2) barred proceedings unless the documents “have been served on the debtor personally or the court is satisfied that they came to the debtor’s knowledge in sufficient time … to comply with the requirement”, and r 5(2A) provided that nothing in r 5(2) required a reply if the debtor paid the money remaining due within the period for replying.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part89/Main.lean`: `mayProsecuteForReply` (reads the condition as “((a) or (b)) and (c)”), `paid_debtor_not_prosecuted`."
+  "model": "`CPR/Part89/Main.lean`: module docstring, `mayProsecuteForReply` (reads the condition as “((a) or (b)) and (c)”), `paid_debtor_not_prosecuted`, `mayProsecuteForReplyAlt`, `reply_offence_readings_differ`."
  },
  {
   "id": "part3-contents",
@@ -3918,7 +4219,7 @@
   "fix": "Also insert a table entry for r 3.6A, between those for rr 3.6 and 3.7.",
   "history": "r 3.6A was inserted by S.I. 2014/407 r 6(e) (22 April 2014) and r 3.15A by S.I. 2020/747 r 4(4). S.I. 2014/407 r 6(b) substituted words in the contents table, but legislation.gov.uk records no amendment adding an entry for r 3.6A. S.I. 2020/747 r 4 as made does not amend the table; it also says “After rule 3.15A insert”, which should read “After rule 3.15”.",
   "justice": "Lists “Revision and variation of costs budgets on account of significant developments (‘variation costs’) | Rule 3.15A”, but not r 3.6A (footer “Updated: Tuesday, 5 September 2023”).",
-  "model": "n/a"
+  "model": "`CPR/Part03/Main.lean`, module docstring `## Source check` (contents table only; rr 3.6A and 3.15A are modelled)."
  },
  {
   "id": "part7-contents",
@@ -3946,7 +4247,7 @@
   "fix": "Also insert a table entry for r 7.2A.",
   "history": "No annotation records a table entry for these rules. Compare the r 7.1A/7.1B entries, which S.I. 2020/747 r 5(1) did insert.",
   "justice": "Lists “Human Rights | Rule 7.11” and “Electronic issue of claims | Rule 7.12”, but not r 7.2A (footer “Updated: Monday, 11 March 2024”).",
-  "model": "n/a"
+  "model": "`CPR/Part07/Rest.lean`, module docstring `## Points in the official text` (contents table only; no effect)."
  },
  {
   "id": "part8-contents-r8-2a",
@@ -3972,7 +4273,7 @@
    "The official contents table is incomplete. The body has r 8.2A (“A practice direction may set out the circumstances in which a claim form may be issued under this Part without naming a defendant”), but the table goes straight from r 8.2 to r 8.3. This is a minor point. The inserted wording is the entry on justice.gov.uk."
   ],
   "justice": "Lists “Issue of claim form without naming defendants | Rule 8.2A” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "n/a"
+  "model": "`CPR/Part08/Main.lean`, module docstring `## Points in the official text` (contents table only; no effect)."
  },
  {
   "id": "part8-contents-r8-1-r8-8",
@@ -4000,7 +4301,7 @@
   ],
   "fix": "Bring the contents entries into line with the rule headings.",
   "justice": "Contents “Types of claim in which Part 8 procedure is used” and “Procedure where defendant objects to use of the Part 8 procedure” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "n/a"
+  "model": "`CPR/Part08/Main.lean`, module docstring `## Points in the official text` (contents table only; no effect)."
  },
  {
   "id": "part13-contents",
@@ -4024,7 +4325,32 @@
    "The contents table lists a rule revoked in 2004. The body shows r 13.5 as revoked. This is a trivial point."
   ],
   "history": "r 13.5 revoked by S.I. 2004/1306 r 21(a) (30 June 2004). The contents entry was not removed.",
-  "model": "n/a"
+  "model": "`CPR/Part13/Main.lean`, module docstring `## Source check` (contents table only; r 13.5 is shown as revoked in the rule table)."
+ },
+ {
+  "id": "part24-contents-r24-4",
+  "aud": "committee",
+  "group": "contents",
+  "part": "Part 24",
+  "ref": "Part 24 contents, r 24.4",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Contents of Part 24: “Timing of application and hearing” where the rule heading says “applications”",
+  "texts": [
+   {
+    "src": "leg",
+    "cap": "Contents table",
+    "lines": [
+     "Timing of application{+s+} and hearing | Rule 24.4"
+    ]
+   }
+  ],
+  "why": [
+   "The heading of r 24.4 reads “Timing of applications and hearing”. The contents entry has the singular."
+  ],
+  "history": "Part 24 substituted by S.I. 2023/788 r 1(1) and Sch 2 (1 October 2023, immediately after S.I. 2023/572).",
+  "justice": "The same: contents “Timing of application and hearing”, heading “Timing of applications and hearing” (footer “Updated: Sunday, 1 October 2023”).",
+  "model": "`CPR/Part24/Main.lean`, module docstring, `## Points in the official text`."
  },
  {
   "id": "part29-contents",
@@ -4052,7 +4378,7 @@
    "The r 29.9 entry “Conduct of the trial” against the body heading “Conduct of trial” is trivial."
   ],
   "history": "r 29.6 was substituted by S.I. 2002/2058 r 10 (2 December 2002). The words in the r 29.8 heading were omitted by S.I. 2013/1974 r 12 (1 October 2013). legislation.gov.uk records no amendment to the Part 29 contents table.",
-  "model": "`CPR/Part29/Main.lean`, `## Source check`."
+  "model": "`CPR/Part29/Main.lean`, `## Points in the official text`."
  },
  {
   "id": "part30-contents",
@@ -4077,7 +4403,7 @@
   ],
   "history": "The original r 30.8 (certiorari or prohibition) was revoked by S.I. 2000/2092 r 14. A new r 30.8 was substituted by S.I. 2004/1306 r 5 (1 June 2004). Neither instrument, as made, amends the Part 30 contents table. legislation.gov.uk shows only the S.I. 2014/407 amendment to the r 30.2 entry.",
   "justice": "“Transfer of competition law claims | Rule 30.8”, an editorial correction by the publisher (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part30/Main.lean`, `## Source check`."
+  "model": "`CPR/Part30/Main.lean`, `## Points in the official text`."
  },
  {
   "id": "part31-contents",
@@ -4107,7 +4433,7 @@
   "fix": "Update the r 31.5 entry to match the heading over the rule.",
   "history": "The words in the r 31.5 heading were omitted by S.I. 2013/1974 r 13 (1 October 2013). r 31.23 was inserted by S.I. 2000/221 r 16 (2 May 2000). Neither instrument amends the table; legislation.gov.uk annotates only the r 31.12A and r 31.22 table entries.",
   "justice": "Lists “False disclosure statements | Rule 31.23” (editorial).",
-  "model": "n/a"
+  "model": "`CPR/Part31/Main.lean`, `## Points in the official text`."
  },
  {
   "id": "part32-contents",
@@ -4136,7 +4462,7 @@
   ],
   "history": "r 32.20 inserted by S.I. 2005/2292 r 36 (1 October 2005). No amendment to the table is recorded.",
   "justice": "Lists “Notarial acts and instruments | Rule 32.20” (editorial) (footer “Updated: Wednesday, 14 April 2021”).",
-  "model": "n/a"
+  "model": "`CPR/Part32/Main.lean`, `## Points in the official text`."
  },
  {
   "id": "part33-contents",
@@ -4162,7 +4488,7 @@
   ],
   "history": "r 33.9 inserted by S.I. 2000/2092 r 15 (2 October 2000). As made, the instrument does not amend the Part 33 table.",
   "justice": "Lists “Human Rights | Rule 33.9” (editorial) (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part33/Main.lean`, `## Source check`."
+  "model": "`CPR/Part33/Main.lean`, `## Points in the official text`."
  },
  {
   "id": "part34-contents",
@@ -4190,7 +4516,7 @@
    "The table entries for rr 34.1 and 34.16 do not match the body headings, “Scope of this Section” and “Scope and interpretation”. The table has no entry for r 34.13A (“Letter of request – Proceeds of Crime Act 2002”)."
   ],
   "history": "r 34.1 was restructured by S.I. 2002/2058. r 34.16 was substituted by S.I. 2003/2113 r 8. r 34.13A was inserted by S.I. 2003/3361 r 6 (1 February 2004). legislation.gov.uk records table amendments only for r 34.7A, the Section headings (2002) and the omitted Section III.",
-  "model": "n/a"
+  "model": "`CPR/Part34/Main.lean`, `## Points in the official text`."
  },
  {
   "id": "part40-contents",
@@ -4218,7 +4544,7 @@
   ],
   "history": "Section III inserted by S.I. 2001/256 r 13 (26 March 2001). S.I. 2014/407 r 16(a) amended the table on 6 April 2014; no amendment adds an entry for r 40.20.",
   "justice": "Lists “Declaratory Judgments | Rule 40.20” (editorial).",
-  "model": "n/a"
+  "model": "`CPR/Part40/Main.lean`, `## Points in the official text`; r 40.20 is modelled by `mayDeclare`."
  },
  {
   "id": "part45-contents",
@@ -4284,7 +4610,7 @@
    "The contents table of Part 45 and the headings of rr 45.6, 45.24, 45.34, 45.37, 45.39, 45.41 and 45.64 do not match. The inconsistency within the Rules is cosmetic. The entries for r 45.37 and r 45.39 are the most misleading: they name the defendant’s RTA Protocol offer and Stage 1 fixed costs alone, where the headings refer to the relevant Protocol offer and to Stage 1 and Stage 2 fixed costs."
   ],
   "history": "The first six mismatches are in S.I. 2023/572 Sch 3 as made (contents table against body). The r 45.64 mismatch dates from S.I. 2024/839 r 11 (Section X). No heading-amendment annotations appear.",
-  "model": "Not modelled."
+  "model": "`CPR/Part45/Main.lean`: module docstring “Points in the official text” (no effect on the model)."
  },
  {
   "id": "part46-contents",
@@ -4316,7 +4642,7 @@
    "In the body both rules are shown as omitted, but the official contents table still lists them by their old headings. The two entries should be omitted."
   ],
   "justice": "The contents show “Omitted” against both rule numbers (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "Not applicable."
+  "model": "`CPR/Part46/Main.lean`: module docstring “Points in the official text” (no effect on the model)."
  },
  {
   "id": "part47-contents-section-vi-r47-18",
@@ -4351,7 +4677,7 @@
   "fix": "Update the Section VI and r 47.18 contents entries to match the amended headings. As shown on justice.gov.uk, the amended Section VI heading reads “… OR PERSON TO WHOM LEGAL AID IS MADE AVAILABLE … OR BY THE LORD CHANCELLOR UNDER PART 1 OF [LASPO 2012]”.",
   "history": "S.I. 2013/534 Sch para 2(c)–(d) amended the Section VI and r 47.18 headings but not the contents table.",
   "justice": "The contents table shows the amended heading (“… OR PERSON TO WHOM LEGAL AID IS MADE AVAILABLE … OR BY THE LORD CHANCELLOR UNDER PART 1 OF [LASPO 2012]”) (footer “Updated: Wednesday, 6 April 2022”).",
-  "model": "Not modelled."
+  "model": "`CPR/Part47/Main.lean`: module docstring (Source check)."
  },
  {
   "id": "part54-contents-r54-8a-r54-11a",
@@ -4381,7 +4707,8 @@
    "The official contents table is incomplete. Rules 54.8A and 54.11A are in the body but have no entry. The two entries can be added at the next amendment."
   ],
   "history": "r 54.11A was inserted on 13 April 2015 (S.I. 2015/670, r 10) and r 54.8A on 6 April 2024 (S.I. 2024/106, r 10(4)). Neither instrument amended the contents table: S.I. 2024/106, r 10 as made contains no amendment to the contents.",
-  "justice": "The contents table includes “Reply to acknowledgment of service Rule 54.8A” and “Permission decision where court requires a hearing Rule 54.11A”."
+  "justice": "The contents table includes “Reply to acknowledgment of service Rule 54.8A” and “Permission decision where court requires a hearing Rule 54.11A”.",
+  "model": "`CPR/Part54/Main.lean`: module docstring (Source check)."
  },
  {
   "id": "part55-contents-r55-10a",
@@ -4406,7 +4733,8 @@
    "The official contents table goes from the r 55.10 entry straight to Section II. Rule 55.10A (“Electronic issue of certain possession claims”) is in the body but has no entry."
   ],
   "history": "r 55.10A was inserted on 1 October 2005 by S.I. 2005/2292, r 44. That instrument as made does not amend the Part 55 contents table.",
-  "justice": "The contents table lists “Electronic issue of certain possession claims | Rule 55.10A”."
+  "justice": "The contents table lists “Electronic issue of certain possession claims | Rule 55.10A”.",
+  "model": "`CPR/Part55/Main.lean` (Source check)."
  },
  {
   "id": "part56-contents-r56-3",
@@ -4431,7 +4759,8 @@
    "The heading of r 56.3 is “Claims for a new tenancy under section 24 and for the termination of a tenancy under section 29(2) of the Landlord and Tenant Act 1954”, but the contents entry gives the shorter old heading. The contents table also reads “LANDLORD AND TENANTS CLAIMS”, while the Section heading reads “LANDLORD AND TENANT CLAIMS”. The official contents table was not updated in 2004."
   ],
   "history": "r 56.3 was substituted with its new heading on 1 June 2004 by S.I. 2004/1306, r 16. That instrument as made does not amend the contents table (r 15 amends r 56.2, r 16 substitutes r 56.3).",
-  "justice": "The contents table carries the current heading."
+  "justice": "The contents table carries the current heading.",
+  "model": "`CPR/Part56/Main.lean` (Source check)."
  },
  {
   "id": "part57-contents-r57-7",
@@ -4456,7 +4785,7 @@
   ],
   "history": "The mismatch is in S.I. 2001/1388, Sch, as made.",
   "justice": "Contents and body both read “Contents of statements of case” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "None."
+  "model": "`CPR/Part57/Main.lean` (module docstring)."
  },
  {
   "id": "part57a-numbering",
@@ -4543,7 +4872,7 @@
   ],
   "history": "In S.I. 2007/2204, r 19(a), as made.",
   "justice": "“Evidence | Rule 65.41” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "None."
+  "model": "`CPR/Part65/Injunctions.lean`: module docstring and `parentingEvidenceOk`."
  },
  {
   "id": "part72-contents-r72-9",
@@ -4575,7 +4904,7 @@
   ],
   "history": "The mismatch is in S.I. 2001/2792, Sch 3, as made.",
   "justice": "Contents and body both read “Effect of final third party order” (footer “Updated: Monday, 14 August 2023”).",
-  "model": "None."
+  "model": "`CPR/Part72/Main.lean`: module docstring and `Discharge`."
  },
  {
   "id": "part73-contents-r73-15-r73-22",
@@ -4603,7 +4932,7 @@
   "fix": "The wording of the new r 73.22 entry is an example only. Rule 73.22 would need a matching heading.",
   "history": "S.I. 2016/234 r 15 replaced only the entries for rr 73.1–73.10. The r 73.15 entry and the missing r 73.22 entry come from earlier versions of the table. r 73.22 was inserted by S.I. 2006/1689.",
   "justice": "Contents “Variation or discharge of order | Rule 73.15” and “Rule 73.22 | Rule 73.22” (footer “Updated: Monday, 14 August 2023”).",
-  "model": "None."
+  "model": "`CPR/Part73/Main.lean` (module docstring); `CPR/Part73/StopOrders.lean`: `mayApplyToVaryStopOrder`, `partnershipProcedureIn`."
  },
  {
   "id": "part73-contents-r73-9",
@@ -4635,7 +4964,7 @@
   ],
   "fix": "Use one form in both places, either “interim charging order” or “interim order”.",
   "justice": "The same contents entry (footer “Updated: Monday, 14 August 2023”).",
-  "model": "Not applicable."
+  "model": "`CPR/Part73/Main.lean`: module docstring and `fundDispositionInvalid`."
  },
  {
   "id": "part77-contents-r77-29",
@@ -4660,7 +4989,7 @@
   ],
   "history": "S.I. 2025/1229 as made (31 December 2025) has “77.27(7)(b)” in the contents entry and “77.28(7)(b)” in the heading and in r 77.29(1).",
   "justice": "The same contents entry (“77.27(7)(b)”) (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "None."
+  "model": "`CPR/Part77/ReleaseReferrals.lean`: module docstring."
  },
  {
   "id": "part83-contents-r83-8a",
@@ -4687,7 +5016,7 @@
   ],
   "history": "r 83.8A was inserted by S.I. 2020/747 r 16(1), in force 20 September 2020 (r 1(3), as amended by S.I. 2020/889 r 3(a)). The S.I. amended the contents tables of other Parts (rr 5, 9, 12) but not that of Part 83.",
   "justice": "Lists “Notice of execution of writs and warrants of possession | Rule 83.8A” (footer “Updated: Monday, 14 August 2023”).",
-  "model": "None."
+  "model": "`CPR/Part83/Main.lean`: module docstring."
  },
  {
   "id": "part84-contents-section-iv",
@@ -4714,7 +5043,7 @@
   "fix": "Add the Section IV heading and entries for rr 84.17–84.20.",
   "history": "Section IV was inserted on 6 April 2014 by S.I. 2014/482 r 4. That S.I. did not amend the contents table.",
   "justice": "Lists Section IV and rr 84.17–84.20 (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part84/Main.lean` docstring."
+  "model": "`CPR/Part84/Main.lean`: module docstring."
  },
  {
   "id": "part84-contents-r84-9",
@@ -4739,7 +5068,7 @@
   ],
   "history": "Both wordings are in S.I. 2014/407 Sch as made (6 April 2014).",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "Not applicable."
+  "model": "`CPR/Part84/Main.lean`: module docstring."
  },
  {
   "id": "r2-1-2-table-row2",
@@ -4766,7 +5095,7 @@
   "fix": "For The National Archives: apply CRA 2005 Sch 11 para 1(2). If the Committee prefers, it could make the change expressly at the next tidy-up.",
   "history": "Constitutional Reform Act 2005 Sch 11 para 1(2): “For the words ‘Supreme Court Act 1981’ wherever they occur in any enactment substitute ‘Senior Courts Act 1981’.” Section 140(1)(c) of the 2005 Act says “enactment” includes “an enactment contained in subordinate legislation”. legislation.gov.uk shows the paragraph in force from 1 October 2009.",
   "justice": "“Supreme Court Act 19812, s.127”: the same, with the footnote number run in (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments`."
+  "model": "`CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments` (modelling choice: the string follows the printed wording; the Act is the same)."
  },
  {
   "id": "r5-4a-1",
@@ -4791,7 +5120,7 @@
   ],
   "history": "r 5.4A was inserted by S.I. 2004/1306 (1 June 2004). The words were then substituted by CRA 2005 Sch 11 para 1(2) with s 140(1)(c) (1 October 2009).",
   "justice": "“section 42 of the Senior Courts Act 1981”, which is correct (footer “Updated: Thursday, 6 July 2023”).",
-  "model": "`CPR/Part05/Main.lean`: `VexatiousPower.s42SeniorCourtsAct1981`."
+  "model": "`CPR/Part05/Main.lean`: `VexatiousPower.s42SeniorCourtsAct1981` (modelling choice: the name in force)."
  },
  {
   "id": "r41-1-2-a-section-i",
@@ -4824,7 +5153,7 @@
   ],
   "history": "The Act was renamed the Senior Courts Act 1981 by the Constitutional Reform Act 2005, Sch 11 para 1 (from 1 October 2009). Para 1(2) substitutes the new name “wherever they occur in any enactment”.",
   "justice": "The same (“Supreme Court Act 1981”) (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "Not modelled (docstring only)."
+  "model": "`CPR/Part41/Main.lean`: `StatutoryFacts` (docstring) and the module docstring “Points in the official text” (no effect on the model)."
  },
  {
   "id": "r50-7-a",
@@ -4850,7 +5179,7 @@
   ],
   "history": "The rule is unchanged since 1999. The Act was renamed the Senior Courts Act 1981 by the Constitutional Reform Act 2005, Sch 11 para 1 (1 October 2009).",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part50/Main.lean`: `Origin.theAct`, `theAct_rsc`."
+  "model": "`CPR/Part50/Main.lean`: `Origin.theAct`, `theAct_rsc` (the printed name)."
  },
  {
   "id": "r54-2-d-r54-3-r54-19",
@@ -4887,7 +5216,8 @@
   ],
   "why": [
    "The Act’s old name is used here, while the same Part elsewhere says “Senior Courts Act 1981” (the note on s 31(3C), and r 54.11(ai) on s 31(3F)). For words in Part 54 on 1 October 2009, CRA 2005 Sch 11 para 1(2) has already substituted the new name, as under r 50(7)(a)."
-  ]
+  ],
+  "model": "`CPR/Part54/Main.lean`: `Remedy` (`s30Injunction`, `monetary`); `CPR/Part54/Procedure.lean`: `QuashingPower`."
  },
  {
   "id": "r57-1-2-a",
@@ -4913,7 +5243,7 @@
   ],
   "history": "Wording as made (S.I. 2001/1388). The Act became the Senior Courts Act 1981 under the Constitutional Reform Act 2005, Sch 11, para 1(1), from 1 October 2009. Para 1(2) substitutes the new name “wherever they occur in any enactment”, but legislation.gov.uk has not applied it to the CPR.",
   "justice": "The same (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part57/Main.lean`: `ClaimNature`."
+  "model": "`CPR/Part57/Main.lean`: `ClaimNature` (docstring of its `nonContentious` field)."
  },
  {
   "id": "r60-1-4",
@@ -5010,7 +5340,7 @@
   ],
   "history": "As made (S.I. 2001/2792, Sch 3). For the renaming, see the r 57.1(2)(a) entry.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
-  "model": "None (`CPR/Part72/Main.lean` models s 40 under its current name)."
+  "model": "`CPR/Part72/Main.lean`: module docstring and `AccountCondition.disregarded` (s 40 modelled under its current name, Senior Courts Act 1981)."
  },
  {
   "id": "r2-5-note",
@@ -5035,7 +5365,7 @@
   ],
   "history": "As made, the note read “refer to a judge before taking any step”. S.I. 2022/783 r 3(6) (1 October 2022) said: “for ‘to a judge’ substitute ‘a matter for judicial decision’”. It did not touch “before”.",
   "justice": "“(Rule 3.2 allows a court officer to refer a matter for judicial decision before taking any step)”, which is correct (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "Not modelled (note only); `CPR/Part02/Interpretation.lean` module docstring."
+  "model": "`CPR/Part02/Interpretation.lean`, module docstring `## Source check` (the note is not modelled)."
  },
  {
   "id": "r6-26",
@@ -5060,7 +5390,7 @@
   ],
   "history": "S.I. 2011/88 r 4(p) (6 April 2011): “in rule 6.26, after ‘claim form, served’ insert ‘within the United Kingdom’”.",
   "justice": "“A document, other than a claim form, served within the United Kingdom in accordance with these Rules…”, which is correct (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "Not applicable."
+  "model": "`CPR/Part06/Service.lean`: `deemedServiceOther` (takes no place of service, so is unaffected); `CPR/Part06/OtherDocuments.lean` and `CPR/Part06/ClaimForm.lean`, module docstrings."
  },
  {
   "id": "r6-43-5-c-iii",
@@ -5086,7 +5416,7 @@
   ],
   "history": "S.I. 2011/88 r 4(t)(v) (6 April 2011): “in paragraph (5), for ‘the Hague Convention’ substitute ‘a Civil Procedure Convention or Treaty’”.",
   "justice": "“(iii) the authority designated in respect of that country under the a Civil Procedure Convention or Treaty,” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part06/OutOfJurisdiction.lean`: r 6.43(5)–(6) certificate model (not affected)."
+  "model": "`CPR/Part06/OutOfJurisdiction.lean`: `OfficialCertificate643` (field `madeByProperAuthority`; not affected)."
  },
  {
   "id": "r16-2-annotation-f1",
@@ -5108,7 +5438,8 @@
   ],
   "why": [
    "The annotation omits “.2” from the reference to the substituted provisions. It should read “rule 16.2(1)(c)-(d)”."
-  ]
+  ],
+  "model": "`CPR/Part16/Main.lean`, module docstring `## Source check` (annotation only; no declaration is affected)."
  },
  {
   "id": "r19-2-annotation-f4",
@@ -5132,7 +5463,7 @@
    "The annotation names the wrong rule. S.I. 2023/105 r 12(2) amends r 19.2(4)(a)."
   ],
   "history": "S.I. 2023/105 r 12(2) amends r 19.2(4)(a).",
-  "model": "Not applicable."
+  "model": "`CPR/Part19/Main.lean`, module docstring `## Source check` (annotation only; no declaration is affected)."
  },
  {
   "id": "r23-8-heading",
@@ -5193,7 +5524,8 @@
   ],
   "why": [
    "A typing error in the annotation."
-  ]
+  ],
+  "model": "`CPR/Part23/Main.lean`, module docstring `## Source check` (annotation only; `mayApplyAt` follows the renumbered r 23.2(6))."
  },
  {
   "id": "r27-14-3",
@@ -5226,7 +5558,7 @@
    "Separately, annotation F36 reads “rues” for “rules”. Both points are for The National Archives."
   ],
   "history": "On 2 October 2006, S.I. 2006/1689 r 5(b) omitted the old r 27.14(3) and r 5(c) renumbered (2A) as (3).",
-  "model": "Not applicable."
+  "model": "`CPR/Part27/Main.lean`, `## Source check`; not modelled (display only)."
  },
  {
   "id": "part40-contents-r40-8a",
@@ -5250,7 +5582,7 @@
    "The body heading reads “Stay of execution and other relief”, as does the entry inserted by S.I. 2014/407. legislation.gov.uk has dropped the initial “S” when applying the amendment. This is for The National Archives."
   ],
   "justice": "“Stay of execution and other relief | Rule 40.8A”.",
-  "model": "Not applicable.",
+  "model": "`CPR/Part40/Main.lean`, `## Points in the official text`; not modelled (display only).",
   "extra": [
    [
     "S.I. 2014/407 r 16(a)(i) as made",
@@ -5282,7 +5614,7 @@
   ],
   "history": "Before 6 April 2025 the lead-in read “Where the certificate of a person to whom legal aid is provided is revoked or withdrawn—” (legislation.gov.uk point-in-time text for 5 April 2025; also S.I. 2013/534 Sch para 13(a)(i)). S.I. 2025/106 r 8(a)(i), as made, says: “for “certificate of a person to whom legal aid is provided is revoked or”, substitute “determination that a person qualifies for civil legal services under Part 1 of the [LASPO 2012] is”” (in force 6 April 2025).",
   "justice": "“Where the determination that a person qualifies for civil legal services under Part 1 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012 is –” (footer “Updated: Wednesday, 6 April 2022”).",
-  "model": "`CPR/Part42/Main.lean`: `History.retainerDeterminedOn` (docstring; the model reads “is withdrawn”)."
+  "model": "`CPR/Part42/Main.lean`: `History.retainerDeterminedOn` (docstring; the model reads “is withdrawn”); `DeterminationEnds`, `amendedTriggers`, `printedTriggers` and `printed_lead_in_differs` (the printed words also take in revocation); module `## Source check`."
  },
  {
   "id": "r44-1-1-authorised-court-officer",
@@ -5307,7 +5639,7 @@
   ],
   "history": "In S.I. 2013/262 as made, and on legislation.gov.uk’s point-in-time text for 21 April 2014, the Costs Office head is “(iv)”. S.I. 2014/407 r 18 only substituted words in (iii) and inserted (iiia). No instrument renumbers (iv), and no annotation is attached to “(v)”.",
   "justice": "“(iiia) the High Court; or (iv) the Costs Office,” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part44/Main.lean`: module `## Source check` (noted; no effect on the model)."
+  "model": "`CPR/Part44/Main.lean`: `CostsOfficer` (docstring) and the module docstring “Points in the official text” (no effect on the model)."
  },
  {
   "id": "part47-s6-heading",
@@ -5333,7 +5665,7 @@
   ],
   "history": "S.I. 2013/534 Sch para 2(c)(i), in force 1 April 2013: “for ‘or an Assisted Person’ substitute ‘, an Assisted Person or Person to Whom Legal Aid is Made Available’”. The heading as made by S.I. 2013/262 read “… Client or an Assisted Person …”.",
   "justice": "“… FOR COSTS OF A LSC FUNDED CLIENT, AN ASSISTED PERSON OR PERSON TO WHOM LEGAL AID IS MADE AVAILABLE WHERE COSTS ARE PAYABLE …” (footer “Updated: Wednesday, 6 April 2022”).",
-  "model": "Not modelled."
+  "model": "`CPR/Part47/Main.lean`: module docstring (Source check)."
  },
  {
   "id": "part51-r51",
@@ -5356,7 +5688,8 @@
   ],
   "why": [
    "The first entry carries annotation F2, “Rule 51 renumbered as rule 51.1 (15.10.2001)”. The second carries annotation F3, “Rule 51.1 omitted (6.4.2021)”. Both describe one provision, which was renumbered and later omitted, but legislation.gov.uk shows it as two separate omitted rules."
-  ]
+  ],
+  "model": "`CPR/Part51/Main.lean`: `rule51_1Omitted`, module docstring."
  },
  {
   "id": "r54-21-2-a-ix",
@@ -5382,7 +5715,7 @@
   ],
   "history": "The printed S.I. 2014/610 (PDF) reads “(ix) any other matter the judge appointed under rule 54.22(2); and”, without the closing words. S.I. 2014/2044, r 9 (1 October 2014): “after ‘rule 54.22(2)’ insert ‘considers appropriate’”. Its Explanatory Note says the words were “omitted in error”.",
   "justice": "“(ix) any other matter the judge appointed under rule 54.22(2) considers appropriate; and”. This is correct.",
-  "model": "`CPR/Part54/PlanningAndEnvironmental.lean`: the (ix) field (modelled correctly, once)."
+  "model": "`CPR/Part54/PlanningAndEnvironmental.lean`: `Matter` (the (ix) constructor, modelled correctly, once)."
  },
  {
   "id": "parts55-56-footnotes",
@@ -5414,10 +5747,11 @@
    }
   ],
   "why": [
-   "In Part 55 the marker after “section 21 of the 1988 Act” in r 55.11(1)(a) links to a note on the 1984 Act, and the marker after “section 89 of the Housing Act 1980” in r 55.18 links to “1968 c. 48; 1981 c. 9”. The markers after “section 59” (r 55.30) and “section 170” (r 55.41(c)(i)) link to the same two notes. The markers also make “section 59(1)” and “section 170(2)” read like subsection references.",
+   "In Part 55 the marker after “section 21 of the 1988 Act” in r 55.11(1)(a) links to a note on the 1984 Act, and the marker after “section 89 of the Housing Act 1980” in r 55.18 links to “1968 c. 48; 1981 c. 9”. The markers after “section 59” (r 55.30) and “section 170” (r 55.40(1)(a)(i)) link to the same two notes. The markers also make “section 59(1)” and “section 170(2)” read like subsection references.",
    "In Part 56 the marker in r 56.1(1)(a) links to “1978 c. 33”. Footnote (2) is “1981 c. 54. Section 35A was inserted…”, footnote (6), for the Chancel Repairs Act 1932, is “1995 c. 21”, and footnote (7), for the Leasehold Reform Act 1967, is “1980 c. 58”.",
    "The marginal citations belong to other provisions. They look like Part 16 notes on interest and limitation."
-  ]
+  ],
+  "model": "`CPR/Part55/Main.lean` (Source check); `CPR/Part55/Accelerated.lean`: `AcceleratedWales.Ground` (docstring of `s170`); `CPR/Part56/Main.lean` (Source check)."
  },
  {
   "id": "r56-2-3",
@@ -5443,7 +5777,7 @@
   ],
   "history": "S.I. 2009/3390, r 31(a), as made: “in rule 56.2(3), for ‘The practice direction’ substitute ‘Practice Direction 56’”.",
   "justice": "“Practice Direction 56 refers to circumstances…” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part56/Main.lean`: `Start.proper`."
+  "model": "`CPR/Part56/Main.lean`: `Start.proper` (models “Practice Direction 56”)."
  },
  {
   "id": "part57-footnotes",
@@ -5484,7 +5818,7 @@
   ],
   "history": "Not applicable (editorial).",
   "justice": "Correct footnotes (1981 c.54; 1982 c.53; S.I. 1987/2024; 1985 c.61; 1975 c.63) (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "None."
+  "model": "`CPR/Part57/Main.lean` (module docstring)."
  },
  {
   "id": "r58-4-2",
@@ -5510,7 +5844,7 @@
   ],
   "history": "Before 2006 the text (legislation.gov.uk point-in-time) read “Rule 30.5(3) applies to claims in the commercial list…”. S.I. 2005/3515, r 14 (6 April 2006), as made: “for ‘Rule 30.5(3) applies’ substitute ‘Rule 30.5 applies’”.",
   "justice": "“(2) Rule 30.5 applies to claims in the commercial list, except that…” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part58/Main.lean` (module docstring)."
+  "model": "`CPR/Part58/Main.lean`: module docstring and `Transfer.valid`."
  },
  {
   "id": "r59-3",
@@ -5566,7 +5900,46 @@
    "F8 should read “Rule 59.1(3)(a)” and F20 “rule 59.11(2)(b)”."
   ],
   "history": "Not applicable (editorial).",
-  "model": "None."
+  "model": "`CPR/Part59/Main.lean` (module docstring)."
+ },
+ {
+  "id": "r61-4-7-b-layout",
+  "aud": "tna",
+  "group": "editorial",
+  "part": "Part 61",
+  "ref": "r 61.4(7)",
+  "cat": "A4",
+  "conf": "medium: the layout of S.I. 2001/4015 as made decides the point; justice.gov.uk and the parallel r 61.11(5) on legislation.gov.uk both set the words full out",
+  "title": "Admiralty service out: legislation.gov.uk runs the permission requirement of r 61.4(7) into sub-paragraph (b)",
+  "texts": [
+   {
+    "src": "leg",
+    "cap": "r 61.4(7): legislation.gov.uk text as printed",
+    "lines": [
+     "(7) A claim form in a collision claim [in personam] may not be served out of the jurisdiction unless—",
+     "(a)the case falls within section 22(2)(a), (b) or (c) of the Supreme Court Act 1981; or",
+     "(b)the defendant has submitted to or agreed to submit to the jurisdiction; andthe court gives permission in accordance with [Section IV] of Part 6 [; or]",
+     "[(c)rule 6.33 applies.]"
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "r 61.11(5), for comparison",
+    "lines": [
+     "(c)the Admiralty Court has jurisdiction over the claim under any applicable Convention; and",
+     "the court grants permission in accordance with [Section IV] of Part 6 [; or]",
+     "[(d)rule 6.33 applies.]"
+    ]
+   }
+  ],
+  "why": [
+   "legislation.gov.uk prints the closing words of r 61.4(7) inside sub-paragraph (b), with no space after “and”. Printed that way, the court’s permission appears to be a condition of (b) alone, so that a claim within (a) could be served out without permission.",
+   "justice.gov.uk sets “the court gives permission in accordance with Section IV of Part 6” on a line of its own, and legislation.gov.uk sets the parallel words of r 61.11(5) full out. Annotation F26 describes the substituted words “Section IV” as “Words in rule 61.4(7)(b)”."
+  ],
+  "fix": "Set “the court gives permission in accordance with Section IV of Part 6; or” full out after sub-paragraph (b), as in r 61.11(5).",
+  "history": "Annotations F26–F28: “Section IV” substituted by S.I. 2008/2178, r 33(a) (1 October 2008); “in personam”, “; or” and (c) by S.I. 2019/342, r 12(a) (6 April 2019).",
+  "justice": "“(b) the defendant has submitted to or agreed to submit to the jurisdiction; and”, followed on its own line by “the court gives permission in accordance with Section IV of Part 6.” (footer “Updated: Wednesday, 12 April 2023”).",
+  "model": "`CPR/Part61/Main.lean`: `ServiceOut.allowed` (reads “((a) or (b)) and permission, or (c)”)."
  },
  {
   "id": "part64-footnotes",
@@ -5602,7 +5975,7 @@
   ],
   "history": "Not applicable (editorial).",
   "justice": "Correct footnotes (1958; 1985 c.61; 1993 c.10) (footer “Updated: Monday, 30 January 2017”).",
-  "model": "None."
+  "model": "`CPR/Part64/Main.lean` (module docstring)."
  },
  {
   "id": "part67-footnotes",
@@ -5662,7 +6035,8 @@
    "A space is missing in the Part heading.",
    "It is not established whether the S.I. inserting Part 70 has the slip as made. The category therefore assumes that the slip is in publication rather than in the instrument, which is why confidence is medium as to category."
   ],
-  "justice": "“… ENFORCEMENT OF JUDGMENTS AND ORDERS”."
+  "justice": "“… ENFORCEMENT OF JUDGMENTS AND ORDERS”.",
+  "model": "`CPR/Part70/Main.lean` (module docstring)."
  },
  {
   "id": "r74-5-1-b",
@@ -5695,7 +6069,7 @@
    "For the Committee and The National Archives: the instruction in S.I. 2024/595 was inverted, and annotation F38, “comma substituted for word”, does not describe what the S.I. says."
   ],
   "history": "S.I. 2024/595, r 4(5)(b), as made: “at the end of sub-paragraph (b), substitute ‘; and’ for a comma”. Before that amendment, (b) ended “; and” (the 2024-01-01 version on legislation.gov.uk), not with a comma.",
-  "model": "None."
+  "model": "`CPR/Part74/Main.lean`: `mayOrderSecurity` (docstring; the consolidated text is modelled)."
  },
  {
   "id": "part74-footnotes",
@@ -5734,7 +6108,7 @@
   ],
   "history": "Not applicable (editorial). S.I. 2002/2058 Sch 8 as made has the correct footnotes: “10 & 11 Geo 5 c. 81”, “23 & 24 Geo 5 c. 13”, “1982 c. 27, as amended by…” and “1980 c. 11”.",
   "justice": "Correct footnotes (10 & 11 Geo 5 c. 81; 23 & 24 Geo 5 c. 13; 1982 c. 27; 1980 c. 11) (footer “Updated: Wednesday, 14 April 2021”).",
-  "model": "None."
+  "model": "`CPR/Part74/Main.lean` (module docstring)."
  },
  {
   "id": "r76-12-2-b-c",
@@ -5764,7 +6138,7 @@
   ],
   "history": "S.I. 2016/788, r 13(1)(b)–(c), as made: “for ‘52.4’ substitute ‘52.12’” and “for ‘52.5’ substitute ‘52.13’” (the instrument as made prints a stray quotation mark before “52.13”).",
   "justice": "“(b) rule 52.12 (appellant's notice); (c) rule 52.13 (respondent's notice)” (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part76/Main.lean`: `disappliedPart52`, `s10_no_permission`."
+  "model": "`CPR/Part76/Main.lean`: module docstring, `disappliedPart52`, `s10_no_permission`."
  },
  {
   "id": "part79-contents-r79-31",
@@ -5787,11 +6161,12 @@
    }
   ],
   "why": [
-   "In the body the rule is numbered 79.31, and S.I. 2009/2092 as made reads “Rule 79.31”. The contents entry on legislation.gov.uk repeats the number of the preceding rule. This is a transcription error on legislation.gov.uk."
+   "In the body the rule is numbered 79.31, and S.I. 2009/2092 as made reads “Rule 79.31”. The contents entry on legislation.gov.uk repeats the number of the preceding rule. This is a transcription error on legislation.gov.uk.",
+   "The same contents entry reads “Application for a notification order”; the heading of r 79.31 reads “Applications for a notification order”."
   ],
   "history": "Entry inserted on 1 October 2009 by S.I. 2009/2092, r 18(a). As made, the S.I. reads “Rule 79.31”.",
   "justice": "“Applications for a notification order | Rule 79.31” (footer “Updated: Monday, 6 September 2021”).",
-  "model": "`CPR/Part79/Main.lean` docstring."
+  "model": "`CPR/Part79/Main.lean`: module docstring."
  },
  {
   "id": "r82-23-1a-1c",
@@ -5822,7 +6197,7 @@
   ],
   "history": "S.I. 2025/893, r 11(2) (12 September 2025): “In rule 82.23, after paragraph (1) insert” (1A)–(1C).",
   "justice": "“(c) the special advocate, and must give directions for a directions hearing unless … (1A) If the court considers …” (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part82/Main.lean` docstring."
+  "model": "`CPR/Part82/Main.lean`: module docstring. `CPR/Part82/Declarations.lean`: `directionsHearingRequired`."
  },
  {
   "id": "r82-23-annotations",
@@ -5852,7 +6227,7 @@
   "why": [
    "The annotations are attached to r 82.23 but refer to “83.23”."
   ],
-  "model": "None."
+  "model": "`CPR/Part82/Main.lean`: module docstring."
  },
  {
   "id": "part83-contents",
@@ -5878,7 +6253,7 @@
   "why": [
    "Eight contents entries in the legislation.gov.uk HTML lack the space after “Writs”; four are quoted. The body headings are correct."
   ],
-  "model": "None."
+  "model": "`CPR/Part83/Main.lean`: module docstring."
  },
  {
   "id": "r2-1-1-4-r2-3-1-opr",
@@ -5917,7 +6292,7 @@
   ],
   "history": "S.I. 2026/97, rr 3(1)–(2), in force 7 September 2026 (S.I. 2026/716).",
   "justice": "“Subject to paragraph (2), these Rules apply…”. There is no r 2.1(4) and no definition (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part02/Interpretation.lean`: `Proceedings.governedByOPR`, `rulesApply`."
+  "model": "`CPR/Part02/Interpretation.lean`: `Proceedings.governedByOPR`, `Proceedings.appliedByOPRProvision`, `Proceedings.rulesApply` (r 2.1(4) as on legislation.gov.uk)."
  },
  {
   "id": "r2-1-2-table-rows5-6-justice",
@@ -5949,7 +6324,7 @@
   ],
   "history": "S.I. 2011/1045, art 18 (6 April 2011).",
   "justice": "Row 5 “Matrimonial and Family Proceedings Act 19845, s.40”; row 6 “Adoption Act 19766, s.66 or Adoption and Children Act 2002, s.141(c)7.” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments`."
+  "model": "`CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments` (follows legislation.gov.uk)."
  },
  {
   "id": "r2-3-1-designated-money-claim",
@@ -5975,7 +6350,7 @@
   ],
   "history": "Omitted by S.I. 2022/783, r 3(3)(a) (1 October 2022).",
   "justice": "“‘designated money claim’ means any claim which – (a) is started in a county court under Part 7; …” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part02/Interpretation.lean`: `MoneyClaimFacts.designated` (marked revoked)."
+  "model": "`CPR/Part02/Interpretation.lean`: `MoneyClaimFacts.designated` (the former definition; no current rule of Part 2 uses it)."
  },
  {
   "id": "r2-3-1-justices-legal-adviser",
@@ -6000,7 +6375,7 @@
   ],
   "history": "Inserted by S.I. 2020/100, Sch para 5(2) (6 April 2020).",
   "justice": "Not printed (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "Not modelled."
+  "model": "`CPR/Part02/Interpretation.lean`, module docstring `## Source check` (not modelled)."
  },
  {
   "id": "r3-18-c-justice",
@@ -6025,7 +6400,7 @@
   ],
   "history": "Rule 3.18(c) was inserted by S.I. 2017/95. S.I. 2020/747, r 4(6), substituted “3.17(3)” for “paragraph 7.4 of Practice Direction 3E”, so the reference to r 3.15(4) has always been there.",
   "justice": "“(c) take into account any comments made pursuant to rule 3.17(3) and recorded on the face of the order.” (footer “Updated: Tuesday, 5 September 2023”).",
-  "model": "`CPR/Part03/Costs.lean`: `RecordedComment`, `StandardBasisAssessment`, `ignoring_r3_15_4_comment`."
+  "model": "`CPR/Part03/Costs.lean`: `CostsManagement.RecordedComment`, `CostsManagement.StandardBasisAssessment`, `CostsManagement.ignoring_r3_15_4_comment` (an assessment that ignores a recorded r 3.15(4) comment does not comply with r 3.18(c); on the justice.gov.uk text it would)."
  },
  {
   "id": "r6-31-c-justice",
@@ -6049,7 +6424,7 @@
    "justice.gov.uk prints “any and any other”, a garble that never was the law. legislation.gov.uk reads “means any Convention (including the Hague Convention) entered into by the United Kingdom regarding service out of the jurisdiction”."
   ],
   "justice": "“‘Civil Procedure Convention’ means any and any other Convention (including the Hague Convention) …” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "Not modelled."
+  "model": "`CPR/Part06/OutOfJurisdiction.lean`, section docstring for rr 6.30–6.31, and `CPR/Part06/ClaimForm.lean`, module docstring `## Source check` (not modelled)."
  },
  {
   "id": "r6-37-4-b-ii-justice",
@@ -6074,7 +6449,7 @@
   ],
   "history": "S.I. 2014/407, r 4(a)(iii) (22 April 2014).",
   "justice": "“the Sheriff court in Scotland or the county courts or courts of summary jurisdiction in Northern Ireland” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part06/OutOfJurisdiction.lean`: docstring only."
+  "model": "`CPR/Part06/OutOfJurisdiction.lean`: `ScotlandNIFactors.localCourtPowers` (docstring only)."
  },
  {
   "id": "r6-37-5-b-justice",
@@ -6127,7 +6502,7 @@
   ],
   "history": "S.I. 2020/942, Sch para 13 (30 September 2020).",
   "justice": "“to the Foreign and Commonwealth Office with a request that it…” (also in rr 6.44, 6.46 and 6.50 (“Secretary of State for Foreign and Commonwealth Affairs”)) (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "None affected (the model uses FCDO)."
+  "model": "`CPR/Part06/OutOfJurisdiction.lean`: `Forwardee`, `Request644`, `Requester` (the model uses the current name; no effect)."
  },
  {
   "id": "r6-43-5-c-iii-justice",
@@ -6151,7 +6526,7 @@
    "justice.gov.uk has a stray “the”. The correct text, from S.I. 2011/88, r 4(t)(v), is “under a Civil Procedure Convention or Treaty”. legislation.gov.uk also prints this sub-paragraph wrongly: see the A4 entry on r 6.43(5)(c)(iii)."
   ],
   "justice": "“under the a Civil Procedure Convention or Treaty,” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "Not applicable."
+  "model": "`CPR/Part06/OutOfJurisdiction.lean`: `OfficialCertificate643` (not affected)."
  },
  {
   "id": "r8-9-b-i",
@@ -6176,7 +6551,7 @@
   ],
   "history": "S.I. 2024/106 r 3 (6 April 2024): “for ‘rules 14.4 to 14.7 do’ substitute ‘rule 14.2 does’”.",
   "justice": "“(i) rule 14.2 does apply; and” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part08/Main.lean`: `appliesInPart8`, `no_judgment_on_admission`."
+  "model": "`CPR/Part08/Main.lean`: `appliesInPart8`, `no_judgment_on_admission` (follow legislation.gov.uk)."
  },
  {
   "id": "r12-12-6-d-justice",
@@ -6202,7 +6577,7 @@
   ],
   "history": "S.I. 2023/788, r 5(2) (1 October 2023), substituted exactly “admitted liability to pay all the money claimed and requested time to pay”. Rule 5(1) used “but has requested” for r 12.3(3)(c)(ii).",
   "justice": "“(d) the defendant has not admitted liability to pay all the money claimed but has requested time to pay.” (footer “Updated: Friday, 17 November 2023”).",
-  "model": "`CPR/Part12/Rest.lean`: `courtSatisfied`."
+  "model": "`CPR/Part12/Rest.lean`: `courtSatisfied` (follows legislation.gov.uk; same meaning)."
  },
  {
   "id": "r13-1-note-justice",
@@ -6227,7 +6602,7 @@
   ],
   "history": "Omitted by S.I. 2014/407, r 9(a) (22 April 2014).",
   "justice": "Still printed (footer “Updated: Wednesday, 14 April 2021”).",
-  "model": "Not applicable."
+  "model": "`CPR/Part13/Main.lean`: `scope` and module docstring `## Source check` (no effect)."
  },
  {
   "id": "r13-4-1-c-justice",
@@ -6302,7 +6677,7 @@
   ],
   "history": "The version in force on 5 April 2023 (then r 19.8A(7)) already read “remedy”. S.I. 2023/105, r 12(14)(d) (6 April 2023), changed only “him” to “them” in this paragraph.",
   "justice": "“…substantially to alter the relief claimed…” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part19/Main.lean` (docstring only)."
+  "model": "`CPR/Part19/Main.lean`: `mayDirectNotBound` (docstring only)."
  },
  {
   "id": "r19-13-9-justice",
@@ -6352,7 +6727,7 @@
    "Without “If”, the sentence does not make sense."
   ],
   "justice": "“(6) that party does not serve the notice required by paragraph (4) within 28 days…” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part21/Main.lean` (r 21.9 model)."
+  "model": "`CPR/Part21/Main.lean`: `mayStayOrStrikeOut` (r 21.9 model)."
  },
  {
   "id": "r21-12-7",
@@ -6377,7 +6752,7 @@
   ],
   "history": "S.I. 2023/105 r 14(13)(d) and (f) (6 April 2023) renumbered the paragraphs, and provided: “in paragraph (7) as renumbered, for ‘paragraph (7)’ substitute ‘paragraph (8)’”.",
   "justice": "“(7) Subject to paragraph (7), where the claim is settled…” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part21/Main.lean`: `withinBothCaps`."
+  "model": "`CPR/Part21/Main.lean`: `withinSmallSumCap`, `withinBothCaps`."
  },
  {
   "id": "r21-12-8-b",
@@ -6427,7 +6802,7 @@
   ],
   "history": "“do so” substituted by S.I. 2023/788 r 13(4)(a) (1 October 2023).",
   "justice": "“(1) The court may order a person who has failed to do so in accordance with rule 22.1 to verify the document.” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part22/Main.lean` (r 22.4 model)."
+  "model": "`CPR/Part22/Main.lean`: `orderToVerifyPower` (r 22.4 model)."
  },
  {
   "id": "r27-5",
@@ -6478,7 +6853,7 @@
   ],
   "history": "Words omitted, with r 27.14(5)–(6), by S.I. 2013/262 r 9(c) (1 April 2013). The PD 51ZE annex prints r 27.14(1) without the words as well.",
   "justice": "“(1) This rule applies to any case which has been allocated to the small claims track unless paragraph (5) applies” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part27/Main.lean`: `r27_14Applies`, `r27_14Applies_iff`."
+  "model": "`CPR/Part27/Main.lean`: `r27_14Applies`, `r27_14Applies_iff`; also `## Source check`."
  },
  {
   "id": "r30-1-r30-3-1-a",
@@ -6546,7 +6921,7 @@
   ],
   "history": "r 30.2(2) omitted by S.I. 2014/407 r 15(c)(iii). The words “or (2)” in r 30.2(3) were omitted by r 15(c)(iv)(aa) of the same instrument (22 April 2014).",
   "justice": "“(2) If proceedings have been started in the wrong county court, a judge of the county court may order that the proceedings – (a) be transferred … (b) continue … or (c) be struck out.” and “(3) An application for an order under paragraph (1) or (2) must be made…” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part30/Main.lean`, section docstring before `applicationVenue`."
+  "model": "`CPR/Part30/Main.lean`, `## Source check` and the section docstring before `applicationVenue`; r 30.2(2) is not modelled."
  },
  {
   "id": "r30-8-1",
@@ -6629,7 +7004,7 @@
   ],
   "history": "Substituted by S.I. 2026/817 r 10(11)(b) and r 10(12) (1 October 2026).",
   "justice": "“no longer in his control”; “claim that he has a right … (a) that he has such a right or duty; and (b) the grounds on which he claims that right or duty” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part31/Main.lean`, `## Source check`."
+  "model": "`CPR/Part31/Main.lean`, `## Source check`; `CPR/Part31/Applications.lean`: `DisclosureOrderContents`, `WithholdingClaim` (docstrings follow legislation.gov.uk)."
  },
  {
   "id": "r31-23-2",
@@ -6656,7 +7031,7 @@
   ],
   "history": "r 31.23(2) omitted by S.I. 2012/2208 r 5(b) (1 October 2012).",
   "justice": "“2 Proceedings under this rule may be brought only – a by the Attorney General; or b with the permission of the court.” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part31/Applications.lean`: `FalseStatement`, `FalseStatement.applicationMayProceed`, `needs_permission`."
+  "model": "`CPR/Part31/Applications.lean`: `FalseStatement`, `FalseStatement.applicationMayProceed`, `needs_permission`. `CPR/Part31/Main.lean`, `## Source check`."
  },
  {
   "id": "r34-16-2",
@@ -6709,7 +7084,7 @@
   ],
   "history": "“Rule 35.4(3A) and words inserted” by S.I. 2009/2092 r 5(g) (1 October 2009).",
   "justice": "r 35.4(3A) is followed directly by (3B). There is no note (footer “Updated: Monday, 31 May 2021”).",
-  "model": "`CPR/Part35/Main.lean`, `## Source check`."
+  "model": "`CPR/Part35/Main.lean`, `## Source check`; not modelled."
  },
  {
   "id": "r36-13-1-note",
@@ -6736,7 +7111,7 @@
   ],
   "history": "Words omitted by S.I. 2023/572 r 12(6) (1 October 2023). r 36.20 is now “Deduction of benefits and lump sum payments”.",
   "justice": "The note is printed after r 36.13(1) (footer “Updated: Tuesday, 17 October 2023”).",
-  "model": "`CPR/Part36/Main.lean`, `## Source check`."
+  "model": "`CPR/Part36/Main.lean`, `## Source check`; no effect on the model."
  },
  {
   "id": "r36-17-8",
@@ -6761,7 +7136,7 @@
   ],
   "history": "Word substituted by S.I. 2023/788 r 19(3) (1 October 2023, immediately after S.I. 2023/572).",
   "justice": "“(8) Paragraph (3) does not apply to a soft tissue injury claim to which rule 36.21 applies.” (footer “Updated: Tuesday, 17 October 2023”).",
-  "model": "`CPR/Part36/Consequences.lean`: field `Exclusions.softTissue36_24`."
+  "model": "`CPR/Part36/Consequences.lean`: field `Exclusions.softTissue36_24`, `soft_tissue_no_defendant_order`. `CPR/Part36/Main.lean`, `## Source check`."
  },
  {
   "id": "r36-28-b",
@@ -6786,7 +7161,7 @@
   ],
   "history": "S.I. 2023/572 r 12(14) (1 October 2023).",
   "justice": "“…as provided for in rule 45.18, and not in relation to…” (footer “Updated: Tuesday, 17 October 2023”).",
-  "model": "`CPR/Part36/FixedCosts.lean`: docstring of `protocolOfferInclusiveOfInterest`."
+  "model": "`CPR/Part36/FixedCosts.lean`: docstring of `protocolOfferInclusiveOfInterest`. `CPR/Part36/Main.lean`, `## Source check`."
  },
  {
   "id": "r39-2-4",
@@ -6811,7 +7186,7 @@
   ],
   "history": "Words substituted by S.I. 2023/788 r 21(2) (1 October 2023, immediately after S.I. 2023/572).",
   "justice": "“4) The court must order … in order to protect the interests of that person.” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part39/Main.lean`: `AnonymityApplication`, `AnonymityApplication.mustOrder`."
+  "model": "`CPR/Part39/Main.lean`: `AnonymityApplication`, `AnonymityApplication.mustOrder`; also `## Source check`."
  },
  {
   "id": "r39-4",
@@ -6877,7 +7252,7 @@
     "src": "justice",
     "cap": "justice.gov.uk, marked to match legislation.gov.uk",
     "lines": [
-     "as soon as [-his-]{+the solicitor’s+} retainer is determined[- –-]",
+     "cease to be [-the-]{+a+} solicitor acting in the case as soon as [-his-]{+the solicitor’s+} retainer is determined[- –-]",
      "  [-(i) under regulation 4 of the Community Legal Service (Costs) Regulations 2000; or-]",
      "  [-(ii) under regulation 83 of the Civil Legal Aid (General) Regulations 1989; and-]",
      "{+under regulation … 41 of the Civil Legal Aid (Procedure) Regulations 2012; and+}"
@@ -6889,7 +7264,7 @@
   ],
   "history": "(6)(a) was substituted by S.I. 2013/534 Sch para 13(a)(i) (1 April 2013). “24 or” was omitted by S.I. 2025/106 r 8(a)(ii) (6 April 2025). r 42.2(7) was omitted by S.I. 2025/106 r 8(b).",
   "justice": "“as soon as his retainer is determined – (i) under regulation 4 of the Community Legal Service (Costs) Regulations 2000; or (ii) under regulation 83 of the Civil Legal Aid (General) Regulations 1989; and” (footer “Updated: Wednesday, 6 April 2022”).",
-  "model": "`CPR/Part42/Main.lean`: module `## Source check`."
+  "model": "`CPR/Part42/Main.lean`: module `## Source check`; `History.retainerDeterminedOn` (docstring)."
  },
  {
   "id": "r42-2-6-lead-in",
@@ -6964,7 +7339,7 @@
   ],
   "history": "Substituted by S.I. 2026/97 r 5(2), in force 6 April 2026.",
   "justice": "“(bb)the Motor Insurance Database; and” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part45/Disbursements.lean` (docstring)."
+  "model": "`CPR/Part45/Disbursements.lean`: `Kind.midSearch` (docstring) and the module docstring; `CPR/Part45/Main.lean`: module `## Source check`."
  },
  {
   "id": "r45-2",
@@ -6989,7 +7364,7 @@
   ],
   "history": "Words inserted by S.I. 2024/106 r 9 and S.I. 2024/839 r 11.",
   "justice": "“VAT may be recovered in addition to the amount of fixed in costs rules 45.8 and 45.15A and in Section IV, Section VI, …” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part45/Main.lean`: module `## Source check`."
+  "model": "`CPR/Part45/Main.lean`: module `## Source check` (no effect on the model)."
  },
  {
   "id": "pd46-para3-4",
@@ -7015,7 +7390,7 @@
   ],
   "history": "The 186th PD Update (signed 16 July 2025; PD 46 change in force 1 October 2025) says: “In paragraph 3.4 for ‘£19’ substitute ‘£24’.” Its transitional provision 1 says that the amendment “applies only to an amount for the time reasonably spent by a self represented litigant doing the work … on or after the date that the amendment comes into force.”",
   "justice": "PD 46 page, footer “Updated: Saturday, 6 April 2024”.",
-  "model": "`CPR/Part46/Main.lean`: `LitigantInPerson.lipHourlyRateOn`, `WorkItem.amountOn`, `lipRateChangeDate`."
+  "model": "`CPR/Part46/Main.lean`: `LitigantInPerson.lipHourlyRateOn`, `WorkItem.amountOn`, `lipRateChangeDate` and the examples for ten hours’ work on 30 September and 1 October 2025 (£190 and £240)."
  },
  {
   "id": "r47-6-1-c",
@@ -7065,7 +7440,7 @@
   ],
   "history": "Part 49 was substituted on 1 October 2022 by S.I. 2022/783, r 1(1), Sch 2. The printed S.I. reads “PART 49 / SPECIFIC PROCEEDINGS”. Before that date the Part was headed “SPECIALIST PROCEEDINGS” (legislation.gov.uk point-in-time version at 30 September 2022). The words added to r 49.1 on 6 April 2025 (S.I. 2025/106, r 11) do appear on justice.gov.uk.",
   "justice": "“PART 49 – SPECIALIST PROCEEDINGS”. The rules index also says “Part 49 – Specialist Proceedings” (footer “Updated: Saturday, 1 October 2022”).",
-  "model": "`CPR/Part49/Main.lean`: the module title follows the instrument."
+  "model": "`CPR/Part49/Main.lean`: module docstring (the title follows the instrument)."
  },
  {
   "id": "r50-4-c",
@@ -7089,7 +7464,8 @@
    "justice.gov.uk does not show the 2014 amendment."
   ],
   "history": "Words substituted on 22 April 2014 by S.I. 2014/407, rr 2(1), 4(a)(iii) (with S.I. 2014/954, art 2(a)).",
-  "justice": "“applies only to proceedings in the county court.” (footer 30 January 2017)."
+  "justice": "“applies only to proceedings in the county court.” (footer 30 January 2017).",
+  "model": "`CPR/Part50/Main.lean`: `Origin.defaultCourt`."
  },
  {
   "id": "sch1-revoked-orders",
@@ -7156,7 +7532,8 @@
    "On legislation.gov.uk RSC Order 79 r 8(1) reads “No recognizance acknowledged in or removed into the [King's] Bench Division…”, and RSC Order 115 r 2 reads “…by a judge of the [Business and Property Division] or of the [King’s] Bench Division”."
   ],
   "history": "“King’s” substituted on 6 April 2023 by S.I. 2023/105, r 41 (RSC Order 79 r 8(1)–(2), Order 109 r 2(1), Order 115 rr 2, 12, 25(1)–(2), 38(1)). “Business and Property Division” substituted on 1 October 2026 by S.I. 2026/817, r 28.",
-  "justice": "Order 79 r 8(1): “…removed into the Queen’s Bench Division…”. Order 115 r 2: “…a judge of the Business and Property Division or of the Queen’s Bench Division.” (Order pages, footer 30 January 2017)."
+  "justice": "Order 79 r 8(1): “…removed into the Queen’s Bench Division…”. Order 115 r 2: “…a judge of the Business and Property Division or of the Queen’s Bench Division.” (Order pages, footer 30 January 2017).",
+  "model": "`CPR/Part50/Main.lean`: module docstring (Source check); the content of the remaining Orders is not modelled."
  },
  {
   "id": "sch2-ccr-o1-title",
@@ -7179,7 +7556,8 @@
   "why": [
    "The link text gives the wrong title. On legislation.gov.uk only r 6 of CCR Order 1 remains in force. Interpleader was CCR Order 33, which was omitted in 2014."
   ],
-  "justice": "Link text “CCR Order 1 Interpleader” (Schedule 2 page, footer 30 January 2017)."
+  "justice": "Link text “CCR Order 1 Interpleader” (Schedule 2 page, footer 30 January 2017).",
+  "model": "`CPR/Part50/Main.lean`: `InForceOrder` (the `ccr1` constructor)."
  },
  {
   "id": "ccr-o27-heading",
@@ -7210,7 +7588,8 @@
    "The Order number is wrong, on a page for an Order that has also been revoked (see the B1 entry on revoked Orders). CCR Order 26 was “Warrants of execution, delivery and possession”, so the menu shows two different “CCR ORDER 26” entries. Because CCR Order 27 is revoked, there is no current heading to mark the page against."
   ],
   "history": "CCR Order 27 (Attachment of earnings) omitted on 6 April 2016 by S.I. 2016/234.",
-  "justice": "The menu entry and the page at `/sched_ccr/ccrorder27` are both headed “CCR ORDER 26 – ATTACHMENT OF EARNINGS”."
+  "justice": "The menu entry and the page at `/sched_ccr/ccrorder27` are both headed “CCR ORDER 26 – ATTACHMENT OF EARNINGS”.",
+  "model": "`CPR/Part50/Main.lean`: `MenuOrder` (the `ccr27` constructor)."
  },
  {
   "id": "r52-3-2-3",
@@ -7242,7 +7621,7 @@
   ],
   "history": "S.I. 2026/817, r 11(1) (1 October 2026) targets r 52.3(2).",
   "justice": "r 52.3(2): “Unless the appeal is within paragraph (1)(c), an application…”. r 52.3(3): “Unless the appeal is within paragraph (1)(c) or the appeal is of a decision that is within rule 62.10A, where the lower court refuses…” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part52/Main.lean`: `venueAllowedArb`."
+  "model": "`CPR/Part52/Main.lean`: `venueAllowedArb` (follows legislation.gov.uk)."
  },
  {
   "id": "r52-4-4",
@@ -7266,7 +7645,8 @@
    "The substitution replaces the word “lists” as well. justice.gov.uk keeps it."
   ],
   "history": "S.I. 2026/817, r 11(2) (1 October 2026): “for ‘Circuit Commercial, Chancery or Technology and Construction Court lists’ substitute ‘Business and Property Division’”.",
-  "justice": "“…nominated to hear cases in the Business and Property Division lists.” (footer 1 October 2023)."
+  "justice": "“…nominated to hear cases in the Business and Property Division lists.” (footer 1 October 2023).",
+  "model": "`CPR/Part52/Main.lean`: `Judge` (the `specialistCircuitJudge` constructor; no effect on the model)."
  },
  {
   "id": "r54-6-1-b",
@@ -7289,7 +7669,8 @@
   "why": [
    "justice.gov.uk prints the “and” that was omitted when (d) was added (annotation F38 on legislation.gov.uk). Its page therefore has two “and”s, after (b) and after (c). The difference is cosmetic in effect."
   ],
-  "justice": "“(b) that he is requesting permission to proceed with a claim for judicial review; and”."
+  "justice": "“(b) that he is requesting permission to proceed with a claim for judicial review; and”.",
+  "model": "`CPR/Part54/Main.lean`: `ClaimFormContents` (no effect on the model)."
  },
  {
   "id": "r54-3-note",
@@ -7312,7 +7693,8 @@
   "why": [
    "A dropped word, in a note only."
   ],
-  "justice": "“(Section 31(4) of the Supreme Court Act sets out the circumstances…)”."
+  "justice": "“(Section 31(4) of the Supreme Court Act sets out the circumstances…)”.",
+  "model": "`CPR/Part54/Main.lean`: `Remedy.monetary` (notes are not modelled)."
  },
  {
   "id": "r55-11-1-b",
@@ -7337,7 +7719,7 @@
   ],
   "history": "“55.12” substituted on 6 April 2020 by S.I. 2020/82, r 8(1)(b)(ii), when r 55.12 was substituted without numbered paragraphs (r 8(2)).",
   "justice": "“(b) all the conditions listed in rule 55.12(1) are satisfied.” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part55/Accelerated.lean`: `Claim.maySectionII` (docstring)."
+  "model": "`CPR/Part55/Accelerated.lean`: `Claim.maySectionII` (docstring); `CPR/Part55/Main.lean` (Source check)."
  },
  {
   "id": "r55-41-c-iv",
@@ -7360,7 +7742,8 @@
   "why": [
    "justice.gov.uk loses the final “1” of “191”, and footnote 24 follows directly, so the page shows a wrong section number on its face. Section 191 of the Renting Homes (Wales) Act 2016 is the break-clause possession claim."
   ],
-  "justice": "“(iv) section 192 (if the claim is brought under section 19<sup>24</sup> of that Act); or” (footer 1 October 2023)."
+  "justice": "“(iv) section 192 (if the claim is brought under section 19<sup>24</sup> of that Act); or” (footer 1 October 2023).",
+  "model": "`CPR/Part55/Accelerated.lean`: `AcceleratedWales.Ground.noticeSection` (s 191 to s 192); `CPR/Part55/Main.lean` (Source check)."
  },
  {
   "id": "r56-5-1-b",
@@ -7496,7 +7879,7 @@
   ],
   "history": "S.I. 2021/855, r 10 (1 October 2021), as made: “In rule 61.10(2)— … (b) for “may” substitute “must set”; (c) in sub-paragraph (a), omit “set””.",
   "justice": "“(1) An application for an order for the survey, appraisement or sale of a ship must set be made in a claim in rem…” and “(2) Unless the court is satisfied…, it may – (a) a time within which notice of claims…” (footer “Updated: Wednesday, 12 April 2023”).",
-  "model": "`CPR/Part61/Arrest.lean`: `SaleOrder.compliant` (models “must set”)."
+  "model": "`CPR/Part61/Arrest.lean`: `SaleOrder.compliant` (models “must set”); `CPR/Part61/Main.lean` (module docstring)."
  },
  {
   "id": "r61-4-7-r61-11-5",
@@ -7558,7 +7941,7 @@
   ],
   "history": "The words in (4) were substituted 1 October 2008 by S.I. 2008/2178, r 34(b). Paragraph (4) has never been omitted.",
   "justice": "The sentence “Rules 6.40 to 6.46 apply to the service of an arbitration claim form under paragraph (1).” is printed unnumbered, followed by “(4) Omitted” (footer “Updated: Saturday, 1 October 2022”).",
-  "model": "`CPR/Part62/Main.lean` (module docstring)."
+  "model": "`CPR/Part62/Main.lean` (module docstring); `CPR/Part62/OtherAndEnforcement.lean`: `OldLawServiceOut`."
  },
  {
   "id": "r63-18-1-b",
@@ -7583,7 +7966,7 @@
   ],
   "history": "S.I. 2026/817, r 20(4)(b)(i) (1 October 2026): ‘after “from the County Court or” insert “any list of”’.",
   "justice": "“(b) an application for the transfer of proceedings from the County Court any list of the Business and Property Division to the Intellectual Property Enterprise Court may be made…” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part63/Main.lean` (module docstring)."
+  "model": "`CPR/Part63/Main.lean` (module docstring); `CPR/Part63/IPEC.lean`: `transferApplicationTo` (the legislation.gov.uk wording is modelled)."
  },
  {
   "id": "r63a-2-1",
@@ -7633,7 +8016,7 @@
   ],
   "history": "Omitted 22 April 2014 by S.I. 2014/407, r 28(b). legislation.gov.uk shows “(2) . . . . . . . . .”.",
   "justice": "“(2) CCR Order 29, rule 1 shall apply where an application is made in a county court to commit a person for breach of an injunction.” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part65/Main.lean` (module docstring; `r65_10_applies_only_revoked_rules` notes it)."
+  "model": "`CPR/Part65/Main.lean`: module docstring and `r65_10_applies_only_revoked_rules`."
  },
  {
   "id": "part65-section3-heading",
@@ -7683,7 +8066,7 @@
   ],
   "history": "Substituted 6 April 2020 by S.I. 2020/100, reg 1(2), Sch para 5(3).",
   "justice": "“(c) a justices’ clerk;” (footer “Updated: Sunday, 1 October 2023”).",
-  "model": "`CPR/Part65/Injunctions.lean`: r 65.48(1) type (constructor `justicesLegalAdviser`)."
+  "model": "`CPR/Part65/Injunctions.lean`: `RecognizanceTaker` (constructor `justicesLegalAdviser`)."
  },
  {
   "id": "r65-11-1-c-2-bb-bc",
@@ -7794,7 +8177,7 @@
   ],
   "history": "S.I. 2014/407, r 4(a)(i)–(ii) (22 April 2014).",
   "justice": "“(i) relates to contentious business done in a county court; and”. The note reads “…to another county court…” (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part67/Main.lean` (module docstring)."
+  "model": "`CPR/Part67/Main.lean`: module docstring and `AssessmentClaim.permittedCourts`."
  },
  {
   "id": "r70-2-1-r70-5",
@@ -7845,7 +8228,7 @@
   ],
   "history": "As made (S.I. 2001/2792): “(b)in county court proceedings, to any county court.” S.I. 2014/407, r 32(b) (22 April 2014): ‘in rule 72.7, in paragraph (2), in subparagraph (b), for “county court” substitute “County Court hearing centre”’. It does not say which of the two occurrences. legislation.gov.uk applies it to the second and the general r 4(a)(ii) to the first.",
   "justice": "“(b) in County Court hearing centre proceedings, to any County Court hearing centre.” (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part72/Main.lean` (module docstring)."
+  "model": "`CPR/Part72/Main.lean`: module docstring and `Venue.validFor`."
  },
  {
   "id": "r74-1-4b-a",
@@ -7872,7 +8255,7 @@
   ],
   "history": "(a) omitted from 31 December 2020 by S.I. 2019/521 reg 15(3)(b)(i). legislation.gov.uk shows “(a). . . .”.",
   "justice": "“(a) the certification in England and Wales of outgoing protection measures; and” (footer “Updated: Wednesday, 14 April 2021”).",
-  "model": "`CPR/Part74/Main.lean` docstring (modelled as omitted)."
+  "model": "`CPR/Part74/Main.lean`: module docstring and `Section` (modelled as omitted)."
  },
  {
   "id": "r74-13-1-d",
@@ -7897,7 +8280,7 @@
   ],
   "history": "Substituted 1 April 2013 by S.I. 2013/534 Sch para 13(b).",
   "justice": "“the applicant was an assisted person or an LSC funded client, as defined in rule 43.2(1)(h) and (i).” (footer “Updated: Wednesday, 14 April 2021”).",
-  "model": "`CPR/Part74/Main.lean` docstring."
+  "model": "`CPR/Part74/Main.lean`: module docstring and `OutgoingEvidence` (field `legalAid`)."
  },
  {
   "id": "r74-3-1",
@@ -7924,7 +8307,7 @@
   ],
   "history": "S.I. 2024/595 r 4(3) inserted “and” at the end of (c) and inserted “(d)section 4C of the 1982 Act,” after (c). The trailing comma in the S.I. shows that the closing words follow (d).",
   "justice": "“(c) section 4B of the 1982 Act; for the registration of foreign judgments for enforcement in England and Wales; and (d) section 4C of the 1982 Act.” (footer “Updated: Wednesday, 14 April 2021”).",
-  "model": "`CPR/Part74/Main.lean` docstring (the legislation.gov.uk layout is modelled)."
+  "model": "`CPR/Part74/Main.lean`: module docstring and `Regime` (the legislation.gov.uk layout is modelled)."
  },
  {
   "id": "r75-7-heading",
@@ -7949,7 +8332,7 @@
   ],
   "history": "Heading substituted 6 April 2014 by S.I. 2014/407 r 35(f)(i).",
   "justice": "Heading “Warrant of execution”; its contents table says “Local authority warrant of control” (footer “Updated: Thursday, 1 October 2026”).",
-  "model": "`CPR/Part75/Main.lean` docstring."
+  "model": "`CPR/Part75/Main.lean`: module docstring and `WarrantRequest`."
  },
  {
   "id": "r76-12-2-a",
@@ -7975,7 +8358,7 @@
   ],
   "history": "S.I. 2016/788 r 13(1)(a) (3 October 2016): for “rule 52.3” substitute “rules 52.3, 52.4 and 52.6”.",
   "justice": "“(a) rule 52.12 (permission);” followed by “(b) rule 52.12 (appellant’s notice);” (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part76/Main.lean`: `disappliedPart52`."
+  "model": "`CPR/Part76/Main.lean`: module docstring, `disappliedPart52`."
  },
  {
   "id": "r77-1",
@@ -8002,7 +8385,7 @@
   ],
   "history": "S.I. 2025/1229 r 3(2) (31 December 2025). legislation.gov.uk: “(a)in Section 1, … sections 9, 17 and 18 of that Act; (b)in Section 2, … an order quashing an acquittal; and (c)in Section 3, referrals of release decisions under section 32ZAA …”.",
   "justice": "“(a) … of that Act; and (b) … for an order quashing an acquittal.” with no (c) (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part77/Main.lean` docstring."
+  "model": "`CPR/Part77/Main.lean`: module docstring."
  },
  {
   "id": "r77-6-3-d-ii",
@@ -8027,7 +8410,7 @@
   ],
   "history": "S.I. 2020/100 Sch para 5(4) (6 April 2020).",
   "justice": "“a note of the evidence made by the justices’ clerk,” (footer “Updated: Thursday, 6 April 2023”).",
-  "model": "`CPR/Part77/Main.lean` docstring."
+  "model": "`CPR/Part77/Main.lean`: module docstring."
  },
  {
   "id": "r79-11-4",
@@ -8052,7 +8435,7 @@
   ],
   "history": "“the appropriate Minister” substituted for “the Treasury” by S.I. 2019/147 r 3(9)(a) (1 March 2019). On legislation.gov.uk the paragraph continues “a copy of the grounds and evidence”.",
   "justice": "“(4) Where a special advocate has been appointed the appropriate Minister, the appropriate Minister must serve on that special advocate” (footer “Updated: Monday, 6 September 2021”).",
-  "model": "`CPR/Part79/Main.lean` docstring."
+  "model": "`CPR/Part79/Main.lean`: module docstring."
  },
  {
   "id": "r79-15",
@@ -8077,7 +8460,7 @@
   ],
   "history": "Words substituted 24 December 2010 by S.I. 2010/3038 r 3(k).",
   "justice": "“This Section applies to all proceedings specified in rule in Sections 2 and 3 of this Part.” (footer “Updated: Monday, 6 September 2021”).",
-  "model": "`CPR/Part79/Main.lean` docstring."
+  "model": "`CPR/Part79/Main.lean`: module docstring."
  },
  {
   "id": "part79-contents-r79-26-r79-29",
@@ -8110,7 +8493,7 @@
   ],
   "history": "S.I. 2019/147 r 3(3)(d)–(e) (1 March 2019).",
   "justice": "“Consideration of the Treasury’s application | Rule 79.26”; “Application by appropriate Minister’s for reconsideration of order, direction or judgment | Rule 79.29” (footer “Updated: Monday, 6 September 2021”).",
-  "model": "None."
+  "model": "`CPR/Part79/Main.lean`: module docstring."
  },
  {
   "id": "part80-si2023-1397",
@@ -8142,7 +8525,7 @@
   ],
   "history": "Civil Procedure (Amendment No. 4) Rules 2023 (S.I. 2023/1397), in force 20 December 2023. They amend the title, r 80.1(3) (definitions (a), (c)–(e), (fa), (fb), (g), (ha), (i), (j), (n)), substitute r 80.6(1)–(3), and add “or Part 2 notice / Part 2 subject / relevant proceedings” throughout rr 80.3–80.19.",
   "justice": "r 80.1(1)(a) “TPIM proceedings in the High Court”; the title and definitions say nothing about the National Security Act 2023 (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part80/Main.lean` docstring."
+  "model": "`CPR/Part80/Main.lean`: module docstring."
  },
  {
   "id": "r80-8-1-a",
@@ -8168,7 +8551,7 @@
   ],
   "history": "(1)(a) has read “rule 80.2” throughout. “rules 52.3, 52.4 and 52.6” belongs in (2)(a) (S.I. 2016/788 r 14(1)(a)).",
   "justice": "“Part 52 (appeals) applies to an appeal under section 16 of the Act, subject to – (a) rules 52.3, 52.4 and 52.6;” (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part80/Main.lean` docstring."
+  "model": "`CPR/Part80/Main.lean`: module docstring."
  },
  {
   "id": "r81-8-8",
@@ -8193,7 +8576,7 @@
   ],
   "history": "Words substituted 1 October 2022 by S.I. 2022/783 r 31 (annotation F10).",
   "justice": "“that judgment i transcribed and published on the website of the judiciary of England and Wales.” (footer “Updated: Saturday, 6 April 2024”).",
-  "model": "`CPR/Part81/Main.lean` docstring."
+  "model": "`CPR/Part81/Main.lean`: module docstring."
  },
  {
   "id": "r82-1-2-da",
@@ -8220,7 +8603,7 @@
   ],
   "history": "Inserted 3 May 2023 by S.I. 2023/424 (Transfer of Functions (National Security and Investment Act 2021 etc) Order), Sch para 33.",
   "justice": "Goes from “(d) ‘relevant person’ …” straight to “(e) ‘section 6 proceedings’ …” (footer “Updated: Monday, 30 January 2017”).",
-  "model": "`CPR/Part82/Main.lean` docstring."
+  "model": "`CPR/Part82/Main.lean`: module docstring."
  },
  {
   "id": "r83-8a-3-4",
@@ -8247,7 +8630,7 @@
   ],
   "history": "r 83.8A inserted by S.I. 2020/747. The words in (3) and (4) were substituted 1 October 2024 by S.I. 2024/839 r 19(b)(i) and (c) (annotations F15, F17).",
   "justice": "(3) “… referred to in paragraph (2)(b) must each must—”; (4) “… further notices of eviction must each must be delivered by—” (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part83/Main.lean`: `EvictionNotice`.",
+  "model": "`CPR/Part83/Main.lean`: module docstring, `EvictionNotice`.",
   "extra": [
    [
     "legislation.gov.uk text",
@@ -8278,6 +8661,6 @@
   ],
   "history": "Words substituted 1 October 2026 by S.I. 2026/817 r 27.",
   "justice": "“(ca) where the proceedings are in the any other part of the Business and Property Division, the court office at the Rolls Building;” (footer “Updated: Monday, 14 August 2023”).",
-  "model": "`CPR/Part83/Main.lean` docstring."
+  "model": "`CPR/Part83/Main.lean`: module docstring."
  }
 ]

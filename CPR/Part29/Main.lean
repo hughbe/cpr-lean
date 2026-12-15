@@ -35,23 +35,34 @@ changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 29).
 No differences of substance: r 29.1 "or intermediate track" (S.I. 2023/572)
 and r 29.2(1A) (ADR, S.I. 2024/839, 1.10.2024) are on both pages and are
-modelled. legislation.gov.uk's table of contents uses older headings
-("Listing questionnaire", "fixing or confirming") but the rule text is the
-same. The stale entries are in the official text, not a legislation.gov.uk
-slip: S.I. 2002/2058 r 10 and S.I. 2013/1974 r 12 changed the body headings
-of rr 29.6 and 29.8, and no amendment to the table is recorded (QA note: A2).
+modelled.
 
-Three points in the official text, the same on both sites:
+## Points in the official text
 
-* r 29.8(b) refers to "a listing hearing under rule 29.6(3)". Since
-  S.I. 2005/2292 r 33 (1 October 2005) r 29.6(3) is the "unless" order, and
-  the hearing limb is r 29.6(4)(c). See `ListingEvents.listingHearingHeld`.
-* r 29.1 has an unnumbered first paragraph followed by "(2)": S.I. 2013/262
-  r 10(a) inserted paragraph (2) "after the parentheses that follow rule
-  29.1" without numbering the existing text.
+The same on both sites:
+
+* [QA part29-contents] The contents table lists r 29.6 as "Listing
+  questionnaire" and r 29.8 as "Setting a trial timetable and fixing or
+  confirming the trial date or week". The body headings are "Pre-trial check
+  list (listing questionnaire)" (r 29.6 as substituted by S.I. 2002/2058
+  r 10, 2 December 2002) and "Setting a trial timetable and ... confirming
+  the trial date or week" ("fixing or" omitted by S.I. 2013/1974 r 12,
+  1 October 2013). No amendment to the table is recorded. The r 29.9 entry
+  reads "Conduct of the trial" against the body heading "Conduct of trial".
+* [QA r29-8-b] r 29.8(b) refers to "a listing hearing under rule 29.6(3)".
+  Since S.I. 2005/2292 r 33(a) (1 October 2005) r 29.6(3) is the "unless"
+  order made where no party files a check list, and it provides for no
+  hearing. The power to give directions where one party files and another
+  does not, or where the court considers a hearing necessary, is r 29.6(4).
+  See `ChecklistPara`, `literal_limb_b_unavailable` and
+  `ListingEvents.listingHearingHeld`.
+* [QA r29-1] r 29.1 has an unnumbered first paragraph followed by "(2)":
+  S.I. 2013/262 r 10(a) inserted paragraph (2) "after the parentheses that
+  follow rule 29.1" without numbering the existing text. See `partApplies`.
 * r 29.2(1) reads "the court will— (a) give directions ...; or may (b) fix—"
-  ("may" inserted "at the end of rule 29.2(1)(a), after 'or'" by S.I. 2013/262
-  r 10(b)). The meaning is clear: the court will do (a) or may do (b).
+  ("may" inserted "at the end of rule 29.2(1)(a), after 'or'" by
+  S.I. 2013/262 r 10(b)). The words mean that the court will do (a) or may
+  do (b); the model reads them so [QA r29-2-1].
 -/
 
 namespace CPR
@@ -61,7 +72,11 @@ open Date Part02 Part03
 
 /-! ## r 29.1: scope -/
 
-/-- r 29.1 (first, unnumbered, paragraph): Part 29 governs cases allocated to the multi-track only. -/
+/-- r 29.1 (first, unnumbered, paragraph): Part 29 governs cases allocated to
+the multi-track only.
+
+[QA r29-1] The rule has a paragraph "(2)" but its first paragraph is not
+numbered "(1)". Numbering only; the model calls it the first paragraph. -/
 abbrev partApplies (t : Track) : Prop := t = .multi
 
 theorem not_fast_or_intermediate : ¬ partApplies .fast ∧ ¬ partApplies .intermediate := by
@@ -395,12 +410,48 @@ structure ListingEvents where
   allFiled : Bool
   /-- (b) a listing hearing has been held.
 
-  Modelling choice: the page refers to a listing hearing "under rule
-  29.6(3)", but the hearing power is in r 29.6(4)(c) (r 29.6(3) is the
-  "unless" order); we read it as any hearing held under r 29.6. -/
+  [QA r29-8-b] The rule says "the court has held a listing hearing under
+  rule 29.6(3)", but r 29.6(3) provides for no hearing: it is the "unless"
+  order (`literal_limb_b_unavailable`). Modelling choice: limb (b) is read
+  as a hearing held in the exercise of the r 29.6(4) power
+  (`limbB_r29_6_4`). -/
   listingHearingHeld : Bool
   /-- (c) a PTR has been held under r 29.7. -/
   ptrHeld : Bool
+
+/-- The paragraphs of r 29.6 under which the court acts once the check list
+date has passed. -/
+inductive ChecklistPara
+  /-- r 29.6(3): no party filed; the court makes an "unless" order. -/
+  | p3
+  /-- r 29.6(4): one party did not file, information is missing, or the court
+  considers a hearing necessary; the court may give such directions as it
+  thinks appropriate. -/
+  | p4
+  deriving DecidableEq, Repr
+
+/-- Whether a hearing can be held under the paragraph. r 29.6(3) provides
+only for an order made without a hearing; r 29.6(4)(c) contemplates one. -/
+def ChecklistPara.providesHearing : ChecklistPara → Bool
+  | .p3 => false
+  | .p4 => true
+
+/-- r 29.8(b) as printed: a listing hearing held "under rule 29.6(3)". -/
+def limbBLiteral (heldUnder : ChecklistPara) : Bool :=
+  heldUnder == .p3 && heldUnder.providesHearing
+
+/-- r 29.8(b) read as referring to r 29.6(4). -/
+def limbBRead (heldUnder : ChecklistPara) : Bool :=
+  heldUnder == .p4 && heldUnder.providesHearing
+
+/-- [QA r29-8-b] Read literally, limb (b) of r 29.8 can never be met: no
+hearing is held under r 29.6(3). -/
+theorem literal_limb_b_unavailable (p : ChecklistPara) : limbBLiteral p = false := by
+  cases p <;> rfl
+
+/-- A hearing held under r 29.6(4) meets limb (b) on the reading adopted, and
+not on the literal one. -/
+theorem limbB_r29_6_4 : limbBRead .p4 = true ∧ limbBLiteral .p4 = false := by decide
 
 abbrev ListingEvents.triggered (e : ListingEvents) : Prop :=
   e.allFiled = true ∨ e.listingHearingHeld = true ∨ e.ptrHeld = true

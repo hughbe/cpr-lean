@@ -82,14 +82,29 @@ renumbered 36.20, 36.21). The r 36.17(4)(d) additional amount (10% / 5% bands, Â
 is unchanged. Differences between the two sites (the model follows
 legislation.gov.uk):
 
-* r 36.17(8): legislation.gov.uk reads "a soft tissue injury claim to which
-  rule 36.24 applies" (S.I. 2023/788 r 19(3)); the justice.gov.uk page still
-  says "rule 36.21" (now the court-fees rule). In `Consequences.lean` the
-  field `Exclusions.softTissue36_24` models the r 36.24 claim.
-* r 36.28(b): Stage 3 fixed costs are those "provided for in rule 45.29"
-  (S.I. 2023/572 r 12(14)); the justice.gov.uk page says "rule 45.18".
-* r 36.13(1): legislation.gov.uk omits the cross-reference note to old
-  r 36.20 (S.I. 2023/572 r 12(6)); no effect on the model.
+* [QA r36-17-8] r 36.17(8): legislation.gov.uk reads "a soft tissue injury
+  claim to which rule 36.24 applies" (S.I. 2023/788 r 19(3)); the
+  justice.gov.uk page still says "rule 36.21" (now "Cases in which the
+  offerorâ€™s costs have been limited to court fees"). In `Consequences.lean`
+  the field `Exclusions.softTissue36_24` models the r 36.24 claim.
+* [QA r36-28-b] r 36.28(b): Stage 3 fixed costs are those "provided for in
+  rule 45.29" (S.I. 2023/572 r 12(14)); the justice.gov.uk page says "rule
+  45.18".
+* [QA r36-13-1-note] r 36.13(1): legislation.gov.uk omits the note "(Rule
+  36.20 makes provision for the costs consequences of accepting a Part 36
+  offer in certain personal injury claims where the claim no longer proceeds
+  under the RTA or EL/PL Protocol.)" (S.I. 2023/572 r 12(6); annotation
+  F15). The justice.gov.uk page still prints it, and r 36.20 is now
+  "Deduction of benefits and lump sum payments". No effect on the model.
+* [QA b3-part36] Footnote numbers run into years on the justice.gov.uk page,
+  and Section and sub-heading capitals differ.
+
+## Points in the official text
+
+* [QA r36-14-6-7] r 36.14(7) times the claimant's right to enter judgment
+  from acceptance even where, under r 36.14(6)(b), the sum is payable 14 days
+  after a r 41.2 or r 41.8 order. See `Settlement.mayEnterJudgment` and
+  `Settlement.literal_judgment_before_payment_due` in `Acceptance.lean`.
 
 Modelling of r 36.23(4):
 

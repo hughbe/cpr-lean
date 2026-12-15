@@ -347,14 +347,23 @@ immediately notify the Attorney General unless (a) there is no intention to
 oppose *or* none to withhold closed material, or (b) an un-gagged special
 advocate is already appointed.
 
-Modelling choice: (2)(a) reads "does not intend to— (i) oppose ...; or
-(ii) withhold ...". The layout makes (i) and (ii) alternative completions of
-"does not intend to", so either absence of intention displaces the duty.
-The other grammatical reading ("intends neither to oppose nor to withhold")
-would require notice where the Secretary of State opposes but has no closed
-material to withhold, although a special advocate then has nothing to do;
-we do not adopt it. The four Parts use the same words, so one reading
-governs them all. -/
+[QA r76-23-r79-18-r80-19-r88-22] Paragraph (2)(a) puts a negative before
+two alternatives, and can be read two ways. r 88.22(2)(a) and r 80.19(2)(a)
+read "the Secretary of State does not intend to— (i) oppose the application,
+claim or appeal; or (ii) withhold closed material from a relevant party";
+r 76.23(2)(a)(i) reads "oppose the appeal or application", and
+r 79.18(2)(a)(ii) "apply for permission to withhold closed material from a
+party and that party's legal representative". Read limb by limb, either
+absence of intention displaces the duty, so notice is needed only where the
+Secretary of State intends both to oppose and to withhold. Read as "intends
+neither to oppose nor to withhold" (`AGNoticeFacts.mustNotifyAGNeither`),
+notice is needed where either is intended. `agNotice_readings_differ` shows
+that the readings part where the Secretary of State opposes but has no
+closed material to withhold.
+
+Modelling choice: the limb-by-limb reading, which fits the purpose: a
+special advocate is needed only where closed material is withheld. The four
+rules have the same structure, so one reading governs them all. -/
 def AGNoticeFacts.mustNotifyAG {T : Type} (f : AGNoticeFacts T) : Bool :=
   !(!f.intendsToOppose || !f.intendsToWithhold ||
     (f.saAlreadyAppointed && !f.saGagged))
@@ -379,11 +388,31 @@ theorem no_notice_without_closed_material {T : Type} (f : AGNoticeFacts T)
     (hw : f.intendsToWithhold = false) : f.mustNotifyAG = false := by
   simp [AGNoticeFacts.mustNotifyAG, hw]
 
+/-- [QA r76-23-r79-18-r80-19-r88-22] The other reading of paragraph (2)(a):
+the exception applies only where the Secretary of State "intends neither to
+oppose nor to withhold". Not adopted (see `AGNoticeFacts.mustNotifyAG`). -/
+def AGNoticeFacts.mustNotifyAGNeither {T : Type} (f : AGNoticeFacts T) : Bool :=
+  !((!f.intendsToOppose && !f.intendsToWithhold) ||
+    (f.saAlreadyAppointed && !f.saGagged))
+
+/-- [QA r76-23-r79-18-r80-19-r88-22] The two readings differ: the Secretary
+of State opposes, has no closed material to withhold, and no special advocate
+has been appointed. Read limb by limb, no notice is needed; read as "intends
+neither", the Attorney General must be notified. -/
+theorem agNotice_readings_differ {T : Type} (t : T) :
+    (AGNoticeFacts.mk t true false false false).mustNotifyAG = false ∧
+      (AGNoticeFacts.mk t true false false false).mustNotifyAGNeither = true := ⟨rfl, rfl⟩
+
 /-- r 76.23(4), r 80.19(3), r 88.22(3): while proceedings are pending
 without a special advocate, "a relevant party or the Secretary of State" may
 ask the Attorney General to appoint one. (r 79.18(3) and r 82.9(4) say "any
 party", with r 82.9(4) adding the Secretary of State; those Parts model
-them.) -/
+them.)
+
+[QA r80-19-3] r 80.19(3) reads "may request the Attorney General appoints a
+special advocate": the verb does not fit "request". r 76.23(4) has "request
+the [Attorney General] to appoint" and r 88.22(3) "request that the Attorney
+General appoint". The model gives the three rules the same effect. -/
 def mayRequestAppointment : Person → Bool
   | .relevantParty | .secretaryOfState => true
   | _ => false
@@ -722,8 +751,15 @@ theorem party_absent_from_objection_hearing :
 
 /-- r 76.29(8), r 80.25(8), r 88.28(8): the court must give permission to
 withhold closed material where it considers disclosure would be contrary to
-the public interest. (r 88.28(6)–(8) say "sensitive material", a term Part 88
-does not define; see `Part88`.)
+the public interest.
+
+[QA r88-28-6-8] r 88.28(8) reads "The court must give permission to the
+Secretary of State to withhold sensitive material where it considers that
+disclosure of that material would be contrary to the public interest", and
+r 88.28(6) and (7) also say "sensitive material". That is the term of
+Part 82; Part 88 defines and elsewhere uses "closed material"
+(r 88.1(2)(b)), as do r 76.29(8) and r 80.25(8). Modelling choice:
+"sensitive material" in r 88.28(6)–(8) is read as closed material.
 
 Modelling choice: the rules state only the "must" limb. Where disclosure
 would *not* be contrary to the public interest the rules give no ground for
@@ -959,7 +995,16 @@ abbrev reconsiderationInTime (cal : Calendar) (noticeServed d : Date) : Prop :=
 
 /-- r 76.33(6), r 79.29(6), r 80.29(5), r 82.17(5), r 88.32(5): the court
 may serve the represented party on day `d` only once the time to apply has
-expired. -/
+expired.
+
+[QA r88-32-5-part88-contents] r 88.32(5) bars service "before the time for
+the Secretary of State or relevant person to make an application under
+paragraph (2) has expired", and the Part 88 contents entry reads
+"Application by the Secretary of State or relevant person for
+reconsideration of decision". "Relevant person" is a Part 82 term
+(r 82.17(2)); Part 88 has none, and only the Secretary of State may apply
+under r 88.32(2). Modelling choice: the time in r 88.32(5) is the Secretary
+of State's 5 days. -/
 abbrev courtMayServeParty (cal : Calendar) (noticeServed d : Date) : Prop :=
   noticeServed.num ≤ d.num ∧ ¬ reconsiderationInTime cal noticeServed d
 

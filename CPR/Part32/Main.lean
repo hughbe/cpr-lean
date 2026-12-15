@@ -54,6 +54,14 @@ are absent from the page). The Part 22 and Part 31 facts above are
 consistent with the current text of those Parts. The
 r 81.3(5)(b) permission requirement for a r 32.14 contempt application is
 Part 81 procedure and stays out of scope.
+
+## Points in the official text
+
+* [QA part32-contents] The contents table ends at r 32.19 and has no entry
+  for r 32.20, "Notarial acts and instruments" (inserted by S.I. 2005/2292
+  r 36, 1 October 2005); no amendment to the table is recorded. The r 32.16
+  entry reads "Form of affidavit" where the body heading reads "Form of
+  affidavits". justice.gov.uk lists r 32.20.
 -/
 
 namespace CPR

@@ -1,7 +1,7 @@
 import CPR.Basic.Date
 
 /-!
-# CPR Part 48: Part 2 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012 relating to civil litigation funding and costs — transitional provision in relation to pre-commencement funding arrangements
+# CPR Part 48: Part 2 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012 relating to civil litigation funding and costs: transitional provision in relation to pre-commencement funding arrangements
 
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/48>
 (the definitive text, up to date to 14 Dec 2026), compared with
@@ -37,12 +37,23 @@ Checked 14 December 2026 against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/48> ("up to date with
 all changes known to be in force on or before 14 December 2026"; the
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
-rr 77.1A(c) and 77.2A, which do not touch Part 48). The rule text is
-identical to the justice.gov.uk page: no differences of substance (Part 48
-has not been amended since its substitution by S.I. 2013/262).
+rr 77.1A(c) and 77.2A, which do not touch Part 48). The rule text is the
+same on the justice.gov.uk page apart from typography (single quotes;
+footnote numbers run into Act years, "Insolvency Act 19862")
+[QA b3-part48]: no differences of substance (Part 48 has not been amended
+since its substitution by S.I. 2013/262).
 
-The "relevant dates" (r 48.2(2)(e)) were checked against the LASPO
-commencement notes and orders on legislation.gov.uk: insolvency-related
+Points in the official text:
+
+* r 48.2(2)(c)(v) ends with a full stop in the middle of the list, and the
+  parenthesis opened in (d) before "within the meaning" is never closed
+  [QA r48-2-2-c-v-d]; see `ClaimType`.
+* r 48.2(2)(e) gives one "relevant date" for ss 44 and 46 of LASPO, which
+  came into force on different dates, or not at all, for some kinds of
+  proceedings [QA r48-2-2-e]; see `CommencementDates`.
+
+The "relevant dates" (r 48.2(2)(e)), from the LASPO commencement notes and
+orders on legislation.gov.uk (14 December 2026): insolvency-related
 proceedings 6 April 2016 for both ss 44 and 46 (S.I. 2016/345); publication
 and privacy proceedings 6 April 2019 for s 44 only (S.I. 2018/1287), s 46
 not in force; mesothelioma claims neither in force. Because the sections
@@ -82,7 +93,14 @@ inductive Capacity
   | other
   deriving DecidableEq, Repr
 
-/-- The cause of action (r 48.2(2)(c)–(d)). -/
+/-- The cause of action (r 48.2(2)(c)–(d)).
+
+[QA r48-2-2-c-v-d] Two slips of punctuation, with no effect on the model:
+r 48.2(2)(c)(v) reads "harassment, where the defendant is a news publisher."
+with a full stop although (d) and (e) follow; and (d) reads "in respect of
+diffuse mesothelioma (within the meaning of the Pneumoconiosis etc.
+(Workers’ Compensation) Act 1979; and", the first parenthesis never being
+closed. -/
 inductive ClaimType
   /-- (c)(i) -/
   | defamation
@@ -157,13 +175,16 @@ def Proceedings.category (p : Proceedings) : Category :=
 /-- When LASPO ss 44 and 46 came into force for one kind of proceedings
 (`none`: not yet in force for that kind).
 
-Source check: r 48.2(2)(e) defines one "relevant date" as the date on which
-"sections 44 and 46" came into force for proceedings of the sort in
-question, but the commencement orders brought the two sections in on
-different dates for publication and privacy proceedings, and neither has
-been brought in for mesothelioma claims (legislation.gov.uk commencement
-notes to LASPO ss 44, 46, checked 14 Dec 2026). The two dates are therefore
-recorded separately.
+[QA r48-2-2-e] r 48.2(2)(e) reads: "“the relevant date” is the date on which
+sections 44 and 46 of the Legal Aid, Sentencing and Punishment of Offenders
+Act 2012 came into force in relation to proceedings of the sort in
+question." That assumes one date for both sections. For publication and
+privacy proceedings s 44 came into force on 6 April 2019 and s 46 has not
+come into force, so there is no single relevant date
+(`publication_relevant_dates_differ`); for mesothelioma claims neither
+section is in force, so there is none (`mesothelioma_no_relevant_date`). The
+dates appear nowhere in Part 48 or its practice direction. The two dates are
+therefore recorded separately.
 
 Modelling choice: s 44 abolished recovery of success fees and s 46 recovery
 of insurance premiums, so the CFA limb r 48.2(1)(b)(i) is read against the
@@ -309,7 +330,8 @@ theorem membership_special_never (rd : RelevantDates) (c : Category) (hc : c ≠
 /-! ## Dated examples -/
 
 /-- The actual relevant dates (r 48.2(2)(e)), from the commencement notes
-to LASPO ss 44 and 46 on legislation.gov.uk (checked 14 Dec 2026):
+to LASPO ss 44 and 46 on legislation.gov.uk (14 December 2026)
+[QA r48-2-2-e]:
 
 * insolvency-related proceedings: ss 44 and 46 in force 6 April 2016
   (LASPO (Commencement No. 12) Order 2016, S.I. 2016/345, art 2; its
@@ -322,6 +344,18 @@ def laspoRelevantDates : RelevantDates :=
   ⟨⟨some (Date.ofYMD 2016 4 6), some (Date.ofYMD 2016 4 6)⟩,
    ⟨some (Date.ofYMD 2019 4 6), none⟩,
    ⟨none, none⟩⟩
+
+/-- **r 48.2(2)(e)** [QA r48-2-2-e]: in publication and privacy proceedings
+ss 44 and 46 have different commencement dates (s 46 none), so the single
+"relevant date" the rule assumes does not exist. -/
+theorem publication_relevant_dates_differ :
+    laspoRelevantDates.publicationAndPrivacy.s44 = some (Date.ofYMD 2019 4 6) ∧
+      laspoRelevantDates.publicationAndPrivacy.s46 = none := ⟨rfl, rfl⟩
+
+/-- **r 48.2(2)(e)** [QA r48-2-2-e]: for mesothelioma claims neither section
+has come into force, so there is no relevant date at all. -/
+theorem mesothelioma_no_relevant_date :
+    laspoRelevantDates.mesothelioma = ⟨none, none⟩ := rfl
 
 /-- With the actual dates, a CFA made specifically for the matter, or an
 ATE policy, in a mesothelioma claim is a pre-commencement funding

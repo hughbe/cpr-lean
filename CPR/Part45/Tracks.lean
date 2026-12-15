@@ -60,6 +60,32 @@ for a non-money claim, the deemed sums computed by `ftDeemedDamages` /
   but not with several defendants in band 4 (counterexample at £100,000 with
   3 extra defendants). The intermediate track advocacy fee for day 1 (S10)
   exceeds every fast track trial advocacy fee.
+
+## Points in the official text
+
+* [QA r45-43-r45-49] r 45.43(1) applies Section VI to "any claim which
+  would normally be or is allocated to the fast track", and r 45.49(1)
+  applies Section VII to "any claim which would normally be or is
+  allocated to the intermediate track"; each paragraph (2) disapplies the
+  Section where the other "applies". For a claim whose normal track is one
+  of the two and whose allocated track is the other, the text is
+  consistent with either Section applying, but not both
+  (`sections_VI_VII_two_answers`; modelling choice at `sectionVIApplies`).
+* [QA pd45-table12] Table 12 band 1 gives flat sums after issue, so below
+  £3,615 damages a band 2 claim settling at B(1) recovers less than a band
+  1 claim (`table12_band1_exceeds_band2`, `table12_band_crossovers`), and
+  below £1,030 band 4 recovers less than band 3 at B(1) with one defendant
+  (`table12_band3_exceeds_band4`).
+* [QA pd45-tables12-14] In band 4 at high damages the fast track figures
+  can exceed the intermediate track figures (`ft_A_can_exceed_it_S1`,
+  `ft_trial_can_exceed_it_trial`).
+* [QA r45-50-4] r 45.50(4) letters the sub-limbs of (a) as "(b)" and "(c)"
+  and the final condition as "(d)" (`itSpecialistStageAllowed`).
+* [QA r45-51-1-a-2-c] r 45.51(1)(a) and (2)(c) say "stages S8 and 9"; the
+  trial advocacy fees S10 and S11 are named nowhere in r 45.51(1)–(2)
+  (`itCostsAfterPreliminaryIssue`, `prelimTrialFeesAsPrinted`).
+* [QA pd45-table1-row-a] PD 45 Table 1 row A reads "complexity bands 1, 2
+  of 3 of Table 12" (`table1`).
 -/
 
 namespace CPR
@@ -112,7 +138,7 @@ structure ScopeFacts where
 
 /-- r 45.43: Section VI applies.
 
-Modelling choice: r 45.43(2) says Section VI does not apply where Section VII
+[QA r45-43-r45-49] Modelling choice: r 45.43(2) says Section VI does not apply where Section VII
 applies, and r 45.49(2) says Section VII does not apply where Section VI
 applies. For a claim that "would normally be" allocated to one of the two
 tracks but "is" allocated to the other, each of rr 45.43(1) and 45.49(1) is
@@ -148,6 +174,41 @@ theorem sections_VI_VII_exclusive (f : ScopeFacts) :
   intro ⟨⟨h1, _⟩, ⟨_, _, _, h2⟩⟩
   rw [h1] at h2
   exact Bool.noConfusion h2
+
+/-- [QA r45-43-r45-49] r 45.43(1) (and, with the intermediate track,
+r 45.49(1)) read literally: the claim "would normally be or is allocated"
+to the track. -/
+abbrev scopeParagraph1 (track normal : Track) (allocated : Option Track) : Prop :=
+  normal = track ∨ allocated = some track
+
+/-- [QA r45-43-r45-49] An answer (`vi`: Section VI applies; `vii`: Section
+VII applies) is consistent with rr 45.43 and 45.49, where Sections IV and
+VIII are not in play, if each Section applies exactly when its paragraph (1)
+is met (`p1VI`, `p1VII`) and the other Section does not apply
+(paragraph (2)). -/
+def consistentAnswer (p1VI p1VII vi vii : Bool) : Bool :=
+  (vi == (p1VI && !vii)) && (vii == (p1VII && !vi))
+
+/-- [QA r45-43-r45-49] A £20,000 money claim whose normal track is the fast
+track (r 26.9(5)–(6)) but which the court allocates to the intermediate
+track (r 26.9(9)) meets both paragraphs (1). -/
+theorem both_scope_paragraphs_met :
+    scopeParagraph1 .fast .fast (some .intermediate) ∧
+      scopeParagraph1 .intermediate .fast (some .intermediate) := by decide
+
+/-- [QA r45-43-r45-49] Where both paragraphs (1) are met, the two rules are
+consistent with Section VI alone applying and with Section VII alone
+applying, and with no other answer: the text does not say which. -/
+theorem sections_VI_VII_two_answers :
+    consistentAnswer true true true false = true ∧
+      consistentAnswer true true false true = true ∧
+      consistentAnswer true true true true = false ∧
+      consistentAnswer true true false false = false := by decide
+
+/-- [QA r45-43-r45-49] With both track flags set, the model treats neither
+Section as applying, so neither Table 12 nor Table 14 governs. -/
+example : ¬ table12Governs ⟨true, true, false, false, some .intermediate⟩ ∧
+    ¬ table14Governs ⟨true, true, false, false, some .intermediate⟩ := by decide
 
 /-! ## Table 12 (r 45.44, r 45.45): the fast track -/
 
@@ -376,7 +437,8 @@ non-money claim.
 
 Modelling choice: r 45.45(1)(a)(ii) gives deemed sums only for bands 2–4
 (£10,000, £15,000, £20,000). For a band 1 claim with no monetary value the
-rule is silent; the model returns `none` (no figure fixed by the rule). -/
+rule is silent; the model returns `none` (no figure fixed by the rule)
+[QA r45-45-1-a-ii-band1]. -/
 def ftDeemedDamages (b : Band) (money : Option Nat) (nonMoney : Bool) : Option Nat :=
   let deemed : Option Nat :=
     match b with
@@ -477,17 +539,20 @@ theorem table12A_mono_band (b b' : Band) (d e : Nat) (h : b.toNat ≤ b'.toNat) 
     simp only [pounds, pctOf, permilleOf] at * <;> omega
 
 /-- **Not** monotone in band after issue: with damages of £1,000 a band 1
-claim settled at B(1) recovers £2,168 but a band 2 claim only £1,645. -/
+claim settled at B(1) recovers £2,168 but a band 2 claim only £1,645.
+[QA pd45-table12] -/
 theorem table12_band1_exceeds_band2 :
     table12 .B1 .two (pounds 1000) 0 < table12 .B1 .one (pounds 1000) 0 := by decide
 
 /-- **Not** monotone in band after issue: with damages of £1,000 and one
-defendant, band 3 at B(1) gives £3,503 but band 4 only £3,497. -/
+defendant, band 3 at B(1) gives £3,503 but band 4 only £3,497.
+[QA pd45-table12] The crossover is £1,030. -/
 theorem table12_band3_exceeds_band4 :
     table12 .B1 .four (pounds 1000) 0 < table12 .B1 .three (pounds 1000) 0 := by decide
 
 /-- From damages of **£3,615** Table 12 is monotone in band at every stage
-(so in particular for every claim above the small claims limit). -/
+(so in particular for every claim above the small claims limit).
+[QA pd45-table12] -/
 theorem table12_mono_band (s : FTStage) (b b' : Band) (d e : Nat)
     (hd : pounds 3615 ≤ d) (h : b.toNat ≤ b'.toNat) :
     table12 s b d e ≤ table12 s b' d e := by
@@ -497,9 +562,23 @@ theorem table12_mono_band (s : FTStage) (b b' : Band) (d e : Nat)
     cases b <;> cases b' <;> simp only [Band.toNat] at h <;>
     simp only [table12, table12Issued, pounds, pctOf] at * <;> omega
 
-/-- The £3,615 bound is sharp: at £3,614 band 1 still beats band 2 at B(1). -/
+/-- The £3,615 bound is sharp: at £3,614 band 1 still beats band 2 at B(1).
+[QA pd45-table12] -/
 theorem table12_band_threshold_sharp :
     table12 .B1 .two (pounds 3614) 0 < table12 .B1 .one (pounds 3614) 0 := by decide
+
+/-- [QA pd45-table12] The band 1 / band 2 crossovers at the other issued
+stages: band 2 equals band 1 at £1,035 at B(2) and at £3,100 at B(3) and C,
+and is below it £1 lower. -/
+theorem table12_band_crossovers :
+    table12 .B2 .two (pounds 1035) 0 = table12 .B2 .one (pounds 1035) 0 ∧
+      table12 .B2 .two (pounds 1034) 0 < table12 .B2 .one (pounds 1034) 0 ∧
+      table12 .B3 .two (pounds 3100) 0 = table12 .B3 .one (pounds 3100) 0 ∧
+      table12 .B3 .two (pounds 3099) 0 < table12 .B3 .one (pounds 3099) 0 ∧
+      table12 .C .two (pounds 3100) 0 = table12 .C .one (pounds 3100) 0 ∧
+      table12 .C .two (pounds 3099) 0 < table12 .C .one (pounds 3099) 0 ∧
+      table12 .B1 .four (pounds 1030) 0 = table12 .B1 .three (pounds 1030) 0 ∧
+      table12 .B1 .four (pounds 1029) 0 < table12 .B1 .three (pounds 1029) 0 := by decide
 
 /-- Table 12 trial advocacy fees are monotone in the value of the claim. -/
 theorem table12D_mono_value (b : Band) (v v' : Nat) (h : v ≤ v') :
@@ -786,16 +865,35 @@ theorem itS1Allowed_le (b : Band) (d : Nat) (pi : Bool) (a : Nat) :
     itS1Allowed b d pi a ≤ table14 .S1 b d true := by
   cases pi <;> simp only [itS1Allowed, Bool.false_eq_true, ↓reduceIte] <;> omega
 
-/-- r 45.50(4) (whose lettering is garbled: it lists "(a) legal advice is
-obtained from ... — (b) a specialist ...; or (c) the intended trial
-advocate; and (d) the use ... is justified", as in S.I. 2023/572 Sch 3 as
-made and on both sites; QA note: A1): the S2, S7 and S14 costs
-are allowed only where the advice / drafting / attendance is by a
-specialist legal representative within their expertise or by the intended
-trial advocate, and the use of that person is justified. -/
+/-- r 45.50(4): the S2, S7 and S14 costs are allowed only where the advice /
+drafting / attendance is by a specialist legal representative within their
+expertise or by the intended trial advocate, and the use of that person is
+justified.
+
+[QA r45-50-4] The rule prints "(a) legal advice is obtained from, or a
+statement of case is drafted by— (b) a specialist legal representative in
+respect of a matter within their specialist expertise; or (c) the intended
+trial advocate; and (d) the use of that person to provide the advice or
+draft the statement of case is justified." (b) and (c) are sub-limbs of
+(a). Modelling choice: read as (a)(i), (a)(ii) and (b), the structure of
+r 45.46(2) (`table13Allowable`). -/
 abbrev itSpecialistStageAllowed (specialistWithinExpertise intendedTrialAdvocate justified : Bool) :
     Prop :=
   (specialistWithinExpertise = true ∨ intendedTrialAdvocate = true) ∧ justified = true
+
+/-- [QA r45-50-4] One reading of the lettering as printed, with (b), (c)
+and (d) as limbs of equal rank ("(b) ...; or (c) ...; and (d) ..."), in
+which the closing "and (d)" attaches only to (c): a specialist then
+qualifies without the use being justified. -/
+abbrev itSpecialistStageAllowedFlat (specialistWithinExpertise intendedTrialAdvocate justified :
+    Bool) : Prop :=
+  specialistWithinExpertise = true ∨ (intendedTrialAdvocate = true ∧ justified = true)
+
+/-- [QA r45-50-4] The two readings differ where a specialist's use is not
+justified. -/
+theorem itSpecialist_readings_differ :
+    itSpecialistStageAllowedFlat true false false ∧ ¬ itSpecialistStageAllowed true false false := by
+  decide
 
 /-- r 45.50(2)(b)(ii)–(iii): the damages used for Table 14 where there is a
 claim with no monetary value: £25,000 / £50,000 / £75,000 / £100,000 by
@@ -875,13 +973,33 @@ example : itS1Allowed .two (pounds 40000) true (pounds 3000) = pounds 7562 := by
 claim at cumulative stage `s`: the stage amount less the S3 amount (to
 which trial fees and S9, S12–S14 are added as the rule says).
 
-Source check: r 45.51(1)(a) and (2)(c) print "stages S8 and 9", as in
-S.I. 2023/572 Sch 3 as made (QA note: A1). Besides the missing "S", S9 is
-named again in (1)(b) and (2)(d), and the trial advocacy fees S10 and S11
-are named nowhere in r 45.51(1)–(2), so S8, S10 and S11 may have been
-intended. Read here as "S8 and S9". -/
+[QA r45-51-1-a-2-c] r 45.51(1)(a) and (2)(c) read "if there has been a
+trial, those fees appropriate in stages S8 and 9", as in S.I. 2023/572
+Sch 3 as made. Besides the missing "S", S9 is named again in (1)(b) and
+(2)(d), and the trial advocacy fees S10 and S11 are named nowhere in
+r 45.51(1)–(2), so "S8, S10 and S11" may have been intended. Modelling
+choice: read as "S8 and S9" (`prelimTrialFeesAsPrinted`). -/
 def itCostsAfterPreliminaryIssue (s : ITStage) (b : Band) (d : Nat) (bundle : Bool) : Nat :=
   table14 s b d bundle - table14 .S3 b d true
+
+/-- [QA r45-51-1-a-2-c] The per-day trial fees added under r 45.51(1)(a) or
+(2)(c) on the reading "stages S8 and S9": the S9 attendance fee for each
+day (halved for half days). -/
+def prelimTrialFeesAsPrinted (b : Band) (days : TrialDays) : Nat :=
+  (days.map (fun h => perDay (table14S9 b) h)).sum
+
+/-- [QA r45-51-1-a-2-c] The same on the reading "stages S8, S10 and S11":
+the S10 advocacy fee for day 1 and S11 for each later day. -/
+def prelimTrialFeesAdvocacy (b : Band) : TrialDays → Nat
+  | [] => 0
+  | _ :: rest => table14S10 b + (rest.map (fun h => perDay (table14S11 b) h)).sum
+
+/-- [QA r45-51-1-a-2-c] For a one-day band 3 trial the reading "S8 and S9"
+adds £1,239 (S9) and no advocacy fee; the reading "S8, S10 and S11" adds
+the £4,129 day-1 advocacy fee. -/
+theorem prelim_trial_fee_readings_differ :
+    prelimTrialFeesAsPrinted .three [false] = pounds 1239 ∧
+      prelimTrialFeesAdvocacy .three [false] = pounds 4129 := by decide
 
 /-- r 45.51(1)–(2): a party who wins a preliminary issue concluded in S3 and
 then wins on conclusion at a later cumulative stage recovers exactly the
@@ -914,7 +1032,7 @@ disposal at trial (S8 vs C), and the advocacy fee (S10 vs D). -/
 /-- **Trial**: for damages up to £100,000 (the top of the intermediate track)
 and a single defendant, the intermediate track trial costs S8 in band `b`
 are at least the fast track stage C costs in the same band, whether or not
-the party prepared the bundle. -/
+the party prepared the bundle. [QA pd45-tables12-14] -/
 theorem it_trial_ge_ft_trial (b : Band) (d : Nat) (bundle : Bool)
     (hd : d ≤ pounds 100000) : table12 .C b d 0 ≤ table14 .S8 b d bundle := by
   cases b <;> cases bundle <;>
@@ -922,13 +1040,14 @@ theorem it_trial_ge_ft_trial (b : Band) (d : Nat) (bundle : Bool)
 
 /-- ... but with extra defendants band 4 fails: at £100,000 with three extra
 defendants the fast track C figure (£50,510) exceeds the intermediate S8
-figure without the bundle (£50,493). -/
+figure without the bundle (£50,493). [QA pd45-tables12-14] -/
 theorem ft_trial_can_exceed_it_trial :
     table14 .S8 .four (pounds 100000) false < table12 .C .four (pounds 100000) 3 := by decide
 
 /-- **Early settlement**: within the fast track's value range (damages up to
 £25,000) and with at most 9 extra defendants, the intermediate S1 figure
-is at least the fast track pre-issue figure A in the same band. -/
+is at least the fast track pre-issue figure A in the same band.
+[QA pd45-tables12-14] -/
 theorem it_S1_ge_ft_A (b : Band) (d e : Nat) (hd : d ≤ pounds 25000) (he : e ≤ 9) :
     table12 .A b d e ≤ table14 .S1 b d true := by
   cases b <;> simp only [table12, table12A, table14] <;> (repeat' split) <;>
@@ -936,7 +1055,7 @@ theorem it_S1_ge_ft_A (b : Band) (d e : Nat) (hd : d ≤ pounds 25000) (he : e �
 
 /-- ... but at £100,000 in band 4 even with one defendant the fast track A
 figure (£17,684) exceeds S1 (£17,601): the 15% rate in Table 12 outruns the
-8% rate in Table 14. -/
+8% rate in Table 14 from about £98,815. [QA pd45-tables12-14] -/
 theorem ft_A_can_exceed_it_S1 :
     table14 .S1 .four (pounds 100000) true < table12 .A .four (pounds 100000) 0 := by decide
 
@@ -976,8 +1095,10 @@ B. band 4 of Table 12 or a Table 14 or 15 claim: £333; C. summary judgment,
 interim payment or interim injunction: £750. Any court fee is added.
 
 Modelling choice: row C is read as overriding rows A and B (it is the
-specific row for those applications). Row A's printed "bands 1, 2 of 3" (a
-PD 45 typo; PD 45 is not on legislation.gov.uk) is read as "bands 1, 2 or 3". -/
+specific row for those applications). [QA pd45-table1-row-a] Row A reads "A
+claim which would normally be or is assigned to complexity bands 1, 2 of 3
+of Table 12" (PD 45, which is not on legislation.gov.uk); read as "bands 1,
+2 or 3". -/
 def table1 (c : Table1Claim) (k : ApplicationKind) : Nat :=
   match k, c with
   | .summaryJudgmentInterimPaymentOrInjunction, _ => pounds 750

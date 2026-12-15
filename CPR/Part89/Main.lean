@@ -12,16 +12,20 @@ replacing CCR Order 27, and amended by S.I. 2020/747 (rr 89.16(2), 89.17(4)–(8
 S.I. 2021/117 (r 89.1(1)) and S.I. 2023/788 (Civil National Business
 Centre in rr 89.3, 89.15(1), 89.19(4)(a)). The legislation.gov.uk text is
 modelled. The rule text is identical in both; the differences are
-presentational:
+presentational [QA b3-part89]:
 
 * Section numbering: justice.gov.uk "SECTION I / II / III" (and "SECTION 1"
   in its table of contents), legislation.gov.uk "Section 1 / 2 / 3".
 * r 89.17(4): justice.gov.uk prints "“4)" for "(4)": an opening quotation
   mark in place of the bracket (a relic of the 2020 substitution).
 
-Both sites share a slip in the official text: r 89.2 has a sub-paragraph
-"(a)" followed by an unlettered line "issue a certificate of the result of
-the search." The "(b)" is missing in S.I. 2016/234 as made.
+Both sites share these points in the official text:
+* [QA r89-2] r 89.2 has a sub-paragraph "(a)" followed, after "; and", by
+  an unlettered line "issue a certificate of the result of the search." The
+  "(b)" is missing in S.I. 2016/234 as made (see `SearchRequest`).
+* [QA r89-5-5] r 89.5(5) joins its three conditions "(a) …; or (b) …; and
+  (c) …", which can be read as "((a) or (b)) and (c)" or as "(a), or ((b)
+  and (c))" (see `mayProsecuteForReply`).
 
 "The 1971 Act" is the Attachment of Earnings Act 1971. Money is in pence.
 The normal deduction rate and protected earnings rate (which the order
@@ -100,7 +104,12 @@ inductive Venue
 
 /-- r 89.2: anyone with a judgment or order against the debtor may ask for a
 search for an attachment of earnings order in force against the debtor; the
-court officer must search and certify the result (structural). -/
+court officer must search and certify the result (structural).
+
+[QA r89-2] The duty to certify stands as an unlettered line after "(a) cause
+a search to be made …; and": "issue a certificate of the result of the
+search." It is read as a second limb, (b), of the court officer's duty, so
+`officerMustSearchAndCertify` covers both. -/
 structure SearchRequest where
   requesterHasJudgmentAgainstDebtor : Bool
   deriving DecidableEq, Repr
@@ -156,16 +165,38 @@ structure ReplyOffence where
 
 /-- r 89.5(5): when proceedings for the offence may be brought.
 
-Modelling choice: (a), (b) and (c) are joined "(a) …; or (b) …; and (c)";
-we read this as "(a or b) and c": non-payment is always required. -/
+[QA r89-5-5] The official text reads "unless— (a) the notice of application
+and reply form have been served personally on the debtor; or (b) the court
+is satisfied that the notice and reply form came to the debtor’s knowledge
+in sufficient time for the debtor to comply with the requirement; and (c) by
+the end of the time for filing the reply, the debtor has not paid to the
+creditor the money remaining due under the judgment or order." It can be
+read as "((a) or (b)) and (c)" or as "(a), or ((b) and (c))"
+(`mayProsecuteForReplyAlt`). The readings differ for a debtor served
+personally who pays in full within the time for replying
+(`reply_offence_readings_differ`).
+
+Modelling choice: "((a) or (b)) and (c)": non-payment is always required,
+as under the former CCR Order 27 r 5(2A). -/
 abbrev mayProsecuteForReply (o : ReplyOffence) : Prop :=
   (o.servedPersonally = true ∨ o.cameToKnowledgeInTime = true) ∧ o.unpaidAtEndOfReplyTime = true
 
-/-- A debtor who paid in full within the reply period can never be
-prosecuted for failing to reply. -/
+/-- [QA r89-5-5] A debtor who paid in full within the reply period can never
+be prosecuted for failing to reply, on the modelled reading. -/
 theorem paid_debtor_not_prosecuted (o : ReplyOffence) (h : o.unpaidAtEndOfReplyTime = false) :
     ¬ mayProsecuteForReply o := by
   rintro ⟨-, h'⟩; simp_all
+
+/-- [QA r89-5-5] r 89.5(5) on the other reading, "(a), or ((b) and (c))". -/
+abbrev mayProsecuteForReplyAlt (o : ReplyOffence) : Prop :=
+  o.servedPersonally = true ∨ (o.cameToKnowledgeInTime = true ∧ o.unpaidAtEndOfReplyTime = true)
+
+/-- [QA r89-5-5] A debtor served personally who pays in full within the time
+for replying, and files no reply: no proceedings on the modelled reading;
+proceedings may be brought on the other. -/
+theorem reply_offence_readings_differ :
+    ¬ mayProsecuteForReply ⟨true, true, false⟩ ∧ mayProsecuteForReplyAlt ⟨true, true, false⟩ := by
+  decide
 
 /-- r 89.6(2): the employer's statement of the debtor's earnings, given in
 answer to a court officer's notice under r 89.6(1). -/

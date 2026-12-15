@@ -100,7 +100,9 @@ abbrev SecuritiesStopOrder.valid (o : SecuritiesStopOrder) : Prop :=
     o.specifiesSteps = true ∧ o.specifiesWhetherDividendsCovered = true
 
 /-- r 73.15: who may apply to discharge or vary a stop order, and service on
-the person who obtained it. -/
+the person who obtained it. The rule is headed "Variation or discharge of
+order"; the contents entry reads "Discharge or variation of order"
+[QA part73-contents-r73-15-r73-22]. -/
 abbrev mayApplyToVaryStopOrder (claimsBeneficialInterest servedOnObtainer : Bool) : Prop :=
   claimsBeneficialInterest = true ∧ servedOnObtainer = true
 
@@ -210,7 +212,9 @@ abbrev StopNoticeDischarge.proper (a : StopNoticeDischarge) : Prop :=
 /-! ## r 73.22 -/
 
 /-- r 73.22: PD 73 governs applications for an order under s 23 of the
-Partnership Act 1890 (structural). -/
+Partnership Act 1890 (structural). The rule, inserted in 2006, has no heading,
+and the contents table ends at r 73.21 [QA part73-contents-r73-15-r73-22];
+justice.gov.uk prints the contents entry "Rule 73.22 | Rule 73.22". -/
 def partnershipProcedureIn : String := "Practice Direction 73"
 
 /-! ## Dated examples -/

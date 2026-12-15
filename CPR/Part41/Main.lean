@@ -41,9 +41,24 @@ outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
 rr 77.1A(c) and 77.2A, which do not touch Part 41). No differences of
 substance from the justice.gov.uk text: the last amendment to Part 41 is
 S.I. 2023/105 r 23 (Section IA heading, 6 April 2023), also on that page.
-Only punctuation differs ("28 days written notice" without apostrophe on
-legislation.gov.uk). r 41.3A(3)(a) still describes r 21.11 as "control of
-money received by a child or patient"; the docstring below quotes that.
+Cosmetic differences only [QA b3-part41]: legislation.gov.uk prints "28 days
+written notice" (r 41.3(3), (4)) without the apostrophe that justice.gov.uk
+adds; justice.gov.uk uses single quotes and runs footnote numbers into the
+Act years.
+
+## Points in the official text
+
+* [QA r41-1-2-a-section-i] r 41.1(2)(a) defines "SCA s.32A" as "section 32A
+  of the Supreme Court Act 1981", and the Section I heading reads "SECTION
+  32A OF THE SUPREME COURT ACT 1981": the Act's name before 1 October 2009.
+  Constitutional Reform Act 2005 Sch 11 para 1(2) substitutes "Senior
+  Courts Act 1981" wherever the old name occurs in any enactment, but
+  legislation.gov.uk has not applied it to this rule or heading;
+  justice.gov.uk prints the same. No effect on the model, which refers to
+  the Senior Courts Act 1981 (`StatutoryFacts`).
+* [QA r41-3a-3-a] r 41.3A(3)(a) still glosses r 21.11 as "control of money
+  received by a child or patient" (see
+  `ApportionmentOccasion.rule21_11Directions`).
 -/
 
 namespace CPR
@@ -55,7 +70,13 @@ open Date Part02
 
 /-- The facts that bring a claim within s 32A of the Senior Courts Act 1981
 (or s 51 of the County Courts Act 1984), to which Section I applies
-(r 41.1(1)). -/
+(r 41.1(1)).
+
+[QA r41-1-2-a-section-i] r 41.1(2)(a) and the Section I heading still name
+the Act by its pre-2009 title: "“SCA s.32A” means section 32A of the Supreme
+Court Act 1981". The Act was renamed the Senior Courts Act 1981 from
+1 October 2009 (Constitutional Reform Act 2005 Sch 11 para 1); the
+reference is to the same section, so nothing turns on it here. -/
 structure StatutoryFacts where
   /-- An action for damages for personal injuries. -/
   personalInjury : Bool
@@ -313,10 +334,13 @@ def FatalityClaim.apportionBetweenDependants (c : FatalityClaim) : Bool :=
 
 /-- r 41.3A(3): when the court apportions. -/
 inductive ApportionmentOccasion
-  /-- (3)(a) when giving directions under r 21.11 (the rule's parenthesis
-  still reads "control of money received by a child or patient"; r 21.11
-  now speaks of a protected party). Source check: wording per
-  legislation.gov.uk, 14 Dec 2026. -/
+  /-- (3)(a) when giving directions under r 21.11. [QA r41-3a-3-a] The
+  rule's parenthesis still reads "(control of money received by a child or
+  patient)", the wording and heading in use when r 41.3A was made (6 April
+  2007). Part 21 was substituted from 1 October 2007 (S.I. 2007/2204), and
+  the heading of r 21.11 is now "Control of money recovered by or on behalf
+  of a child or protected party". The cross-reference itself is right, so
+  the occasion is modelled as directions under r 21.11 as it now stands. -/
   | rule21_11Directions
   /-- (3)(b) otherwise, on application under Part 23. -/
   | part23Application

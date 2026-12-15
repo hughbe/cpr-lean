@@ -1,5 +1,6 @@
 import CPR.Part26.Main
 import CPR.Part15.Defence
+import CPR.Part15.Rest
 
 /-!
 # CPR Part 63: Intellectual Property Claims
@@ -11,16 +12,25 @@ date to 13 December 2026), compared word by word with
 1 October 2026 amendments of S.I. 2026/817 ("Business and Property Division",
 "General IP List"). The legislation.gov.uk text is modelled. Differences:
 
-* r 63.18(1)(b): justice.gov.uk reads "from the County Court any list of the
-  Business and Property Division"; legislation.gov.uk reads "from the County
-  Court **or** any list of …". The legislation.gov.uk wording is modelled.
+* r 63.18(1)(b) [QA r63-18-1-b]: justice.gov.uk reads "from the County Court
+  any list of the Business and Property Division", without "or";
+  legislation.gov.uk reads "from the County Court or [any list of] the
+  [Business and Property Division]". The legislation.gov.uk wording is
+  modelled (`transferApplicationTo` in `CPR/Part63/IPEC.lean`).
 * r 63.4: legislation.gov.uk keeps the heading "Patents judge" over the
-  omitted rule; justice.gov.uk heads it "Omitted". Either way, omitted.
+  omitted rule; justice.gov.uk heads it "Omitted". Either way, omitted
+  [QA b3-part63].
 * Section V is headed "SECTION V" on legislation.gov.uk and "V" on
   justice.gov.uk; the justice.gov.uk contents list misprints the r 63.19
-  heading as "Enterprise judges and District Judges judge".
+  heading as "Enterprise judges and District Judges judge" [QA b3-part63].
 * r 63.14(2)(a)(i), (b)(i): legislation.gov.uk marks a word omitted after
-  "the United Kingdom Patent Office" (31 December 2020); no change of sense.
+  "the United Kingdom Patent Office" (31 December 2020); justice.gov.uk
+  prints (a)(i) without the omission marker. No change of sense
+  [QA b3-part63].
+* r 63.7(c) [QA r60-5-r63-7-c]: the modification is "to rule 15.8", the whole
+  rule, although the timing it replaces is now r 15.8(a) and r 15.8(b)
+  requires the reply and any defence to counterclaim to form one document
+  (see `patentsReplyInTime`, `PatentsReply`).
 
 Money is in **pence** (`Part16.pounds n = n * 100`), as in Part 26.
 
@@ -289,9 +299,48 @@ theorem patents_vs_part15 (cf : Date) (p : Part07.Particulars) (ext : Part15.Ext
   simp [patentsDefenceDeadline, patentsDefencePeriod, Part15.deadline, Part15.period]; omega
 
 /-- r 63.7(c): the claimant must file any reply, and serve it on all other
-parties, within 21 days of service of the defence. -/
+parties, within 21 days of service of the defence.
+
+[QA r60-5-r63-7-c] Rule 63.7(c) modifies "rule 15.8" as a whole. Since Part 15
+was substituted on 1 October 2022, the timing that r 63.7(c) replaces is
+r 15.8(a); r 15.8(b) separately says the reply "should form one document with
+any defence to counterclaim". Rules 58.10(1) and 59.9(1) were amended in 2023
+to modify only "rule 15.8(a)"; r 63.7(c) was not. Read literally, the
+21-day requirement displaces both paragraphs of r 15.8 in the Patents Court.
+`PatentsReply.ok` states both readings. -/
 abbrev patentsReplyInTime (cal : Calendar) (defenceServed d : Date) : Prop :=
   withinDaysAfter cal 21 defenceServed d
+
+/-- The two readings of "the modification … to rule 15.8" in r 63.7(c). -/
+inductive Rule15_8Modified
+  /-- The literal reading: the whole of r 15.8 is replaced, so r 15.8(b) does
+  not apply. -/
+  | wholeRule
+  /-- The reading matching rr 58.10(1) and 59.9(1): only r 15.8(a) is
+  replaced, so r 15.8(b) still applies. -/
+  | paragraphA
+  deriving DecidableEq, Repr
+
+/-- A reply in the Patents Court under r 63.7(c), on each reading: filed and
+served within 21 days of service of the defence and, if only r 15.8(a) is
+modified, in the form r 15.8(b) expects (`Part15.Reply.formExpected`). -/
+abbrev PatentsReply.ok (reading : Rule15_8Modified) (cal : Calendar) (defenceServed : Date)
+    (r : Part15.Reply) : Prop :=
+  patentsReplyInTime cal defenceServed r.filedOn
+    ∧ (∀ s ∈ r.service, ∃ d, s.2 = some d ∧ patentsReplyInTime cal defenceServed d)
+    ∧ (reading = .paragraphA → r.formExpected)
+
+/-- The two readings of r 63.7(c) differ. Defence served Monday 1 March 2027;
+the reply and a defence to counterclaim, both due Monday 22 March 2027, are
+filed and served as separate documents on Friday 19 March 2027. On the
+literal reading the reply complies; on the r 15.8(a) reading it does not
+take the form r 15.8(b) expects. -/
+example :
+    let r : Part15.Reply := ⟨ofYMD 2027 3 19, ofYMD 2027 3 19,
+      [("D", some (ofYMD 2027 3 19))], some (ofYMD 2027 3 22, ofYMD 2027 3 22), false⟩
+    PatentsReply.ok .wholeRule Calendar.englandWales (ofYMD 2027 3 1) r
+      ∧ ¬ PatentsReply.ok .paragraphA Calendar.englandWales (ofYMD 2027 3 1) r := by
+  decide
 
 /-! ## r 63.8: case management in the Patents Court -/
 

@@ -25,13 +25,13 @@ Differences between the two texts (none of substance):
   justice.gov.uk "Rule 30.5 applies", which is the law. S.I. 2005/3515, r 14
   (6 April 2006), substituted "Rule 30.5 applies" for the whole phrase "Rule
   30.5(3) applies", so the second "applies" is a legislation.gov.uk editorial
-  error (QA note: A4; the same error is in r 59.3).
+  error [QA r58-4-2] (the same error is in r 59.3).
 * r 58.9: justice.gov.uk numbers the single paragraph "(1)"; legislation.gov.uk
-  has no paragraph number.
+  has no paragraph number [QA b3-part58].
 * r 58.16: justice.gov.uk prints no heading in the body (the contents table
-  has "Enforcement"); legislation.gov.uk has the heading.
+  has "Enforcement"); legislation.gov.uk has the heading [QA b3-part58].
 * Punctuation only: the dash in the r 58.14 heading, the full stop in the
-  bracketed note to r 58.4.
+  bracketed note to r 58.4 [QA b3-part58].
 
 Practice Direction 58 is out of scope (several rules defer to it, e.g. the
 fixing of the CMC in r 58.13(3)).
@@ -170,6 +170,9 @@ structure Transfer where
 
 /-- r 58.4(2): r 30.5 applies, except that a Commercial Court judge may
 order a claim to be transferred to any other specialist list.
+(legislation.gov.uk prints "[Rule 30.5 applies] applies to claims in the
+commercial list", the second "applies" left over from the words
+S.I. 2005/3515, r 14, replaced [QA r58-4-2].)
 
 Modelling choice: the exception is read as a free-standing power, not
 subject to the r 30.5(4) consent requirement for transfers between lists of
@@ -449,15 +452,41 @@ end DJ
 admits part of it (amounts in pence). -/
 abbrev partAdmission (claimed admitted : Nat) : Prop := 0 < admitted ∧ admitted < claimed
 
-/-- r 58.9: the rules disapplied in that case. -/
+/-- r 58.9: the rules disapplied in that case: "rules 14.2 and 14.6(5) to
+(7) do not apply".
+
+[QA r58-9-r59-8] The words disapply the whole of r 14.2, including
+r 14.2(11) ("The court’s permission is required to amend or withdraw an
+admission"); before 1 October 2023 r 58.9 disapplied only the part-admission
+request procedure (old r 14.5). Read as written, a defendant who admits
+part of a specified sum in the commercial list may withdraw the admission
+without permission, while one who admits the whole may not
+(`permissionToWithdrawRequired`). -/
 def disappliedPart14 : List String := ["14.2", "14.6(5)", "14.6(6)", "14.6(7)"]
+
+/-- r 58.9 read as written: whether r 14.2(11) (the court's permission to
+amend or withdraw an admission) applies to an admission of `admitted` of a
+specified sum of `claimed` (pence) [QA r58-9-r59-8]. -/
+def permissionToWithdrawRequired (claimed admitted : Nat) : Bool :=
+  !(decide (0 < admitted ∧ admitted < claimed))
+
+/-- [QA r58-9-r59-8] On a claim for £1,000,000, a defendant who admits
+£400,000 is outside r 14.2(11); one who admits the whole is within it. -/
+theorem part_admitter_needs_no_permission :
+    permissionToWithdrawRequired 100000000 40000000 = false ∧
+      permissionToWithdrawRequired 100000000 100000000 = true := by decide
+
+/-- The lighter regime holds for every part admission. -/
+theorem part_admission_no_r14_2_11 (claimed admitted : Nat) (h : partAdmission claimed admitted) :
+    permissionToWithdrawRequired claimed admitted = false := by
+  simp [permissionToWithdrawRequired, h]
 
 /-- r 58.9: may the claimant file a *request* for judgment (r 14.2(4))?
 Not on a part admission of a specified sum: r 14.2 does not apply, and the
 claimant must apply under Part 14.
 
 Modelling choice: the disapplication in r 58.9 is confined to the case the
-rule describes (a part admission of a specified sum). -/
+rule describes (a part admission of a specified sum) [QA r58-9-r59-8]. -/
 def requestAvailable (claimed admitted : Nat) : Bool :=
   !(decide (0 < admitted ∧ admitted < claimed)) &&
     (Part14.MoneyAdmission.specified claimed admitted).requestAvailable

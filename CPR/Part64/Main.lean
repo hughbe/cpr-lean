@@ -10,16 +10,28 @@ date to 14 December 2026), compared word by word with
 reads "a Property, Trusts and Probate List of the Business and Property
 Division" in r 64.1(3) (the wording substituted from 1 October 2026 by
 S.I. 2026/817). The only differences are the section headings ("SECTION I:"
-on legislation.gov.uk, "I" on justice.gov.uk) and the footnotes: none of the
-three legislation.gov.uk footnotes matches its marker (QA note: A4).
+on legislation.gov.uk, "I" on justice.gov.uk) [QA b3-part64] and the
+footnotes.
 
-Both texts still refer to "the Charities Act 1993" and "the Charity
-Commissioners for England and Wales" (r 64.5(2)). The 1993 Act has been
-replaced by the Charities Act 2011 (s 115 now governs charity proceedings)
-and the Commissioners by the Charity Commission; the references still work
-through the Interpretation Act 1978 and transitional provisions, but they
-are stale references in the official text (QA note: A2). The rule text is
-modelled as it stands.
+## Points in the official text
+
+* Footnotes [QA part64-footnotes]: none of the three legislation.gov.uk
+  footnotes matches its marker. The markers follow "Variation of Trusts Act
+  1958", "Administration of Justice Act 1985" and "Charities Act 1993"; the
+  footnotes printed are "1981 c. 54. Section 35A was inserted …", "1984 c. 28.
+  Section 69 was amended …" and "1982 c. 27.". justice.gov.uk prints the
+  correct footnotes.
+* r 64.5(2), r 64.6 [QA r64-5-2-r64-6]: both texts still define "the Act" as
+  "the Charities Act 1993", "charity proceedings" by "section 33(8) of the
+  Act" and "the Commissioners" as "the Charity Commissioners for England and
+  Wales", and r 64.6(1) still cites "section 33(5) of the Act". The 1993 Act
+  was repealed and consolidated by the Charities Act 2011 (s 115 now governs
+  charity proceedings) and the Commissioners were replaced by the Charity
+  Commission. The references still work through the Interpretation Act 1978
+  and the transitional provisions, but r 64.6(3)–(5) require "the
+  Commissioners" to be made defendants and to file reasons, and no body of
+  that name exists. The rule text is modelled as it stands; see
+  `CharityApplication`.
 
 **Beddoe applications.** The rules do not mention them. A trustee's
 application for directions whether to bring, defend or pursue litigation is
@@ -247,7 +259,9 @@ example : ¬ (⟨.variationOfTrusts, [1], [1], [4], true, [1], [5], false⟩ : P
 
 r 64.5(2): "the Act" is the Charities Act 1993; "charity proceedings" has the
 meaning in s 33(8) of that Act; "the Commissioners" are the Charity
-Commissioners for England and Wales (see the note in the module docstring).
+Commissioners for England and Wales. The 1993 Act is now the Charities Act
+2011 (s 115(8)) and the Commissioners are now the Charity Commission
+[QA r64-5-2-r64-6].
 -/
 
 /-- r 64.5(1): Section II applies to charity proceedings. -/
@@ -258,7 +272,13 @@ theorem charity_section (k : ClaimKind) (h : k = .charityProceedings) :
 /-! ## r 64.6: permission to take charity proceedings -/
 
 /-- An application to the High Court under s 33(5) of the Act for permission
-to start charity proceedings. -/
+to start charity proceedings.
+
+[QA r64-5-2-r64-6] "section 33(5) of the Act" is now s 115(5) of the
+Charities Act 2011, and "the Commissioners" are now the Charity Commission.
+Modelling choice: `commissionersDefendants` and the refusal by "the
+Commissioners" are read as referring to the Charity Commission, through the
+Interpretation Act 1978 and the transitional provisions. -/
 structure CharityApplication where
   /-- The day the Commissioners refused an order authorising proceedings. -/
   refusal : Date

@@ -78,7 +78,7 @@ The Part is split across three files, each of which type-checks on its own
 | r 55.42 | Claim form (Section V) | formalised | Accelerated |
 | r 55.43 | Defence within 14 days (Section V) | formalised | Accelerated |
 | r 55.44 | Claim referred to judge (Section V) | formalised | Accelerated |
-| r 55.45 | Consideration of the claim (Section V) | formalised (there is no paragraph (4), on either site or in S.I. 2022/783 as made: QA note A1) | Accelerated |
+| r 55.45 | Consideration of the claim (Section V) | formalised (the rule runs from paragraph (3) to (5), with no (4), and has no "or" between (3)(b) and (3)(c): [QA r55-45]) | Accelerated |
 | r 55.46 | Possession order (Section V) | formalised | Accelerated |
 | r 55.47 | Postponement of possession (Section V) | formalised | Accelerated |
 | r 55.48 | Set aside or vary (Section V) | formalised | Accelerated |
@@ -99,21 +99,38 @@ substance in the rule text** other than the two justice.gov.uk errors noted
 below (r 55.11(1)(b) and r 55.41(c)(iv)). Points noted:
 
 * r 55.10A is in the body on both sites but missing from the table of
-  contents on legislation.gov.uk (S.I. 2005/2292, r 44, which inserted it,
-  did not amend the contents: QA note A1). The justice.gov.uk contents
-  table lists it ("Electronic issue of certain possession claims
+  contents on legislation.gov.uk, which goes from "Possession claims
+  relating to mortgaged residential property Rule 55.10" straight to
+  Section II (S.I. 2005/2292, r 44, which inserted the rule, did not amend
+  the contents table) [QA part55-contents-r55-10a]. The justice.gov.uk
+  contents table lists it ("Electronic issue of certain possession claims
   Rule 55.10A"). No effect on the model.
-* r 55.11(1)(b): "rule 55.12" (legislation.gov.uk) for "rule 55.12(1)"
-  (justice.gov.uk). "55.12" was substituted on 6 April 2020 by
-  S.I. 2020/82, r 8(1)(b)(ii), when r 55.12 lost its numbered paragraphs;
-  justice.gov.uk does not show the amendment (QA note: B1). (Apparent differences such as "section 59(1)" or
-  "section 170(2)" are footnote markers on legislation.gov.uk, not
-  subsections; the footnotes themselves belong to other Acts: QA note A4.)
+* r 55.11(1)(b): legislation.gov.uk reads "all the conditions listed in
+  rule 55.12 are satisfied"; justice.gov.uk reads "rule 55.12(1)". "55.12"
+  was substituted on 6 April 2020 by S.I. 2020/82, r 8(1)(b)(ii), when
+  r 55.12 was substituted without numbered paragraphs, and justice.gov.uk
+  does not show the amendment [QA r55-11-1-b].
+* Footnotes on legislation.gov.uk: the marker after "section 21 of the 1988
+  Act" (r 55.11(1)(a)) links to the note "1984 c. 28. Section 69 was amended
+  by the Courts and Legal Services Act 1990 ...", and the marker after
+  "section 89 of the Housing Act 1980" (r 55.18(1)) to the note "1968 c. 48;
+  1981 c. 9.". The markers after "section 59" (r 55.30(i)) and "section 170"
+  (r 55.40(1)(a)(i)) are footnotes (1) and (2) again, and make those
+  references read "section 59(1)" and "section 170(2)". The references are
+  to the whole sections [QA parts55-56-footnotes]. justice.gov.uk runs its
+  footnote numbers into the text ("Housing Act 19882", "1988 Act3",
+  "Housing Act 19806", "Criminal Law Act 19777") [QA b3-part55].
 * r 55.41(c)(iv): justice.gov.uk prints "section 19" for "section 191"
-  (the final "1" lost before a footnote number; QA note: B2). The model
-  uses s 191 (`AcceleratedWales.Ground.s191`).
+  (the final "1" is lost before its footnote number) [QA r55-41-c-iv]. The
+  model uses s 191 (`AcceleratedWales.Ground.s191`).
 * r 55.29: legislation.gov.uk numbers the opening words as paragraph (1);
-  the model treats them as (1).
+  justice.gov.uk does not number them [QA b3-part55]. The model treats them
+  as paragraph (1).
+* rr 55.A1 and 55.29: r 55.29(1) stays the proceedings "until 20 September
+  2020", and r 55.A1(1) provides for how claims "are to proceed following
+  the expiry of the stay provided for by rule 55.29". Both rules have been
+  spent since that date but still head the Part and its contents table
+  [QA r55-a1-r55-29] (`stayEnds`, `stay_spent`).
 * **Renters' Rights Act 2025.** No CPR amendment made in 2025 or 2026
   (S.I. 2025/106, 2025/893, 2025/1229, 2026/97, 2026/817) amends Part 55.
   No such amendment has been made and not yet brought into force, and none
@@ -127,7 +144,7 @@ below (r 55.11(1)(b) and r 55.41(c)(iv)). Points noted:
   (`S21Facts`, `rraPermitsS21Claim`, `Claim.maySectionIIInForce`):
   for English private-sector tenancies no new s 21 claim can be started
   after 31 July 2026 (the end of the three months beginning with 1 May 2026:
-  Sch 6 para 4). Section II does not signpost this (QA note: A3). Its
+  Sch 6 para 4). Section II does not signpost this [QA part55-section2]. Its
   commencement for social housing assured tenancies
   has not been made, and is recorded as not yet in force.
   Possession-claim PD changes (PD 55A/55B) are out of scope.
@@ -148,7 +165,8 @@ in the manner that PD specifies, after the expiry of the r 55.29 stay.
 Structural: PD 55C is out of scope. -/
 
 /-- r 55.A1(2): whether PD 55C modifies the Part for a given claim (a fact
-determined by the practice direction). Structural. -/
+determined by the practice direction). Structural. r 55.A1 is spent with
+the r 55.29 stay [QA r55-a1-r55-29]. -/
 abbrev subjectToPD55C (pdApplies : Bool) : Prop := pdApplies = true
 
 /-! ## r 55.1: interpretation -/
@@ -663,16 +681,30 @@ inductive Recipient
   | otherChargee
   deriving DecidableEq, Repr
 
-/-- r 55.10(3), (3A): the content required of each notice. The rule states
-the content of the (2)(a) and (2)(b) notices only.
+/-- r 55.10(3), (3A): the content required of each notice.
 
-Modelling choice: no content is imposed on the (2)(c) notice to other
-chargees, since r 55.10(3) and (3A) do not mention it. -/
+[QA r55-10-3-3a] Paragraph (3A) begins "The notice referred to in
+paragraph 2(b)", without the brackets of "(2)(b)". Paragraphs (3) and (3A)
+prescribe the contents of the (2)(a) and (2)(b) notices only: nothing says
+what the (2)(c) notice to "any registered proprietor (other than the
+claimant) of a registered charge over the property" must contain.
+
+Modelling choice: (3A) is read as referring to paragraph (2)(b), and no
+content is imposed on the (2)(c) notice (`otherChargee_anything_goes`). -/
 abbrev NoticeContents.complete (n : NoticeContents) : Recipient → Prop
   | .property => n.statesClaimStarted = true ∧ n.namesAndAddresses = true ∧ n.hearingDetails = true
   | .localAuthority => n.statesClaimStarted = true ∧ n.namesAndAddresses = true ∧
       n.hearingDetails = true ∧ n.fullAddress = true
   | .otherChargee => True
+
+/-- r 55.10(3)–(3A) as printed: any notice, even one that states nothing at
+all, satisfies the rule's content requirements when sent to a registered
+chargee under (2)(c), while the same notice fails for the (2)(a) and (2)(b)
+recipients [QA r55-10-3-3a]. -/
+theorem otherChargee_anything_goes :
+    let blank : NoticeContents := ⟨false, false, false, false⟩
+    blank.complete .otherChargee ∧ ¬ blank.complete .property ∧
+      ¬ blank.complete .localAuthority := by decide
 
 /-- A notice good enough for the local authority is good enough for the
 property. -/
@@ -748,11 +780,17 @@ structure StayCandidate where
   /-- (2)(d) a claim for injunctive relief. -/
   injunction : Bool
 
-/-- The day on which the stay ends. -/
+/-- The day on which the stay ends: r 55.29(1), "are stayed until
+20 September 2020" (words substituted 22 August 2020 by S.I. 2020/889).
+
+[QA r55-a1-r55-29] The stay has been spent since that date (`stay_spent`),
+and r 55.A1, which exists only to manage its expiry through PD 55C, is
+spent with it; both rules still head Part 55 and its contents table. -/
 def stayEnds : Date := Date.ofYMD 2020 9 20
 
 /-- r 55.29(1)–(2): the proceedings are stayed on day `t`. `commencement` is
-the day r 55.29 came into force (not stated on the page).
+the day r 55.29 came into force (not stated in the rule; annotation F64 on
+legislation.gov.uk gives 25 June 2020, S.I. 2020/582).
 
 Modelling choice: "stayed until 20 September 2020" is read as stayed on
 every day before 20 September 2020. -/

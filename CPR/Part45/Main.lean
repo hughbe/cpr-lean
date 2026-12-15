@@ -82,26 +82,48 @@ Tally over the 67 rule numbers (45.1–45.66 and 45.15A): **61 formalised**,
 r 45.48(4) / r 45.51(6), are not modelled), **3 structural** (rr 45.2,
 45.39, 45.65), **1 omitted** (r 45.56, omitted by S.I. 2024/106).
 
-## Points where the printed text is defective
+## Points in the official text
 
 Unless stated otherwise, each of these is in S.I. 2023/572 Sch 3 as made
 and is printed the same on legislation.gov.uk and justice.gov.uk
 (14 December 2026).
 
-* r 45.7(1) read "49.50" for "45.50" in S.I. 2023/572 Sch 3 as made; the
-  official text has read "45.50" since 6 April 2026 (S.I. 2026/97 r 5(1)).
-  justice.gov.uk still prints "49.50" (QA note: B1; see Source check).
-* r 45.37 numbers both limbs "(i)" (QA note: A1).
-* r 45.50(4) letters its limbs (a)–(d) where (b)–(c) are sub-limbs of (a)
-  (QA note: A1).
-* r 45.51(1)(a), (2)(c) say "stages S8 and 9"; read as S8 and S9. More than
-  a missing "S": S9 is already named in (1)(b) and (2)(d), and the trial
-  advocacy fees S10 and S11 are named nowhere in r 45.51(1)–(2), so S8, S10
-  and S11 may have been intended (QA note: A1).
-* Table 1 row A says "complexity bands 1, 2 of 3"; read as "1, 2 or 3"
-  (PD 45 text on justice.gov.uk; not on legislation.gov.uk).
-* r 45.15(b) "apples" for "applies" (QA note: A1).
-* r 45.54(1) begins ") In Table 15" (stray parenthesis; QA note: A1).
+* [QA r45-37-a] r 45.37(a) numbers both limbs "(i)" (`Protocols.lean`,
+  `r45_37`).
+* [QA r45-50-4] r 45.50(4) letters its limbs (a)–(d) where (b)–(c) are
+  sub-limbs of (a) (`Tracks.lean`, `itSpecialistStageAllowed`).
+* [QA r45-51-1-a-2-c] r 45.51(1)(a), (2)(c) say "stages S8 and 9"; read as
+  S8 and S9. S9 is already named in (1)(b) and (2)(d), and the trial
+  advocacy fees S10 and S11 are named nowhere in r 45.51(1)–(2), so S8,
+  S10 and S11 may have been intended (`Tracks.lean`,
+  `itCostsAfterPreliminaryIssue`).
+* [QA pd45-table1-row-a] PD 45 Table 1 row A says "complexity bands 1, 2 of
+  3"; read as "1, 2 or 3" (PD 45 is on justice.gov.uk only; `Tracks.lean`,
+  `table1`).
+* [QA r45-15-b] r 45.15(b) ends "rule 36.24 apples instead of the relevant
+  Section"; read as "applies" (`governingRule`).
+* [QA r45-54-1] r 45.54(1) begins "(1) ) In Table 15", with a stray
+  parenthesis (`NoiseInducedHearingLoss.lean`).
+* [QA r45-59-r45-1-7-b-ii] r 45.1(7)(b)(ii) names "the Pre-action Protocol
+  for Low Value Personal Injury Claims (Employers’ Liability and Public
+  Liability) Claims", with "Claims" twice (`Protocols.lean`,
+  `Protocol.elpl`); r 45.59 (words substituted by S.I. 2024/839 r 11(9))
+  reads "a disbursement of a type in mentioned in paragraphs (a) and (b)",
+  with a surplus "in" (`Disbursements.lean`).
+* [QA r27-15-1-r45-14] r 45.14(1) and (2) read "as if the claim been
+  allocated" and "as if the claim been assigned", without "had"
+  (`costsOnReallocation`).
+* [QA part45-contents] The contents table does not match seven rule
+  headings: r 45.6 "Defendants’ costs - assessment" (heading "Defendants’
+  costs"); r 45.24 "Scope, interpretation and application" (heading
+  "Scope, application and interpretation"); r 45.34 "Additional advice on
+  value of claim" (heading "... on the value of the claim"); r 45.37 "...
+  the defendant’s RTA Protocol offer" (heading "... relevant Protocol
+  offer"); r 45.39 "Account of payment of Stage 1 fixed costs" (heading
+  "... Stage 1 and Stage 2 fixed costs"); r 45.41 "Failure to comply with,
+  or electing not to continue under, ..." (heading "... or continue under,
+  ..."); r 45.64 "Determination where all parties agree ..." (heading
+  "Determination where parties agree ..."). No effect on the model.
 
 ## Source check
 
@@ -115,17 +137,22 @@ already includes the October 2024 and April 2025 amendments) differs from
 legislation.gov.uk only as follows; the model follows the
 legislation.gov.uk text:
 
-* r 45.7(1): "49.50" substituted by "45.50" (6 April 2026, S.I. 2026/97
-  r 5(1)); justice.gov.uk still prints "49.50" (QA note: B1).
-  `counterclaimRules` reads it as r 45.50.
-* r 45.58(e)(ii)(bb): "the Motor Insurance Database" substituted by "Navigate
-  (Motor Insurance Policy Database)" (6 April 2026, S.I. 2026/97 r 5(2));
-  justice.gov.uk omits this amendment (QA note: B1); see
-  `Disbursements.lean`.
-* (No effect on the model: justice.gov.uk r 45.2 reads "the amount of fixed
-  in costs rules 45.8 ...", where legislation.gov.uk has "the amount of fixed
-  costs in rules 45.8 ...", a justice.gov.uk garble (QA note: B2); r 45.5(8)
-  word order (cosmetic).)
+* [QA r45-7-1] r 45.7(1): S.I. 2023/572 Sch 3 as made read "49.50" for
+  "45.50"; S.I. 2026/97 r 5(1) substituted "45.50" from 6 April 2026.
+  justice.gov.uk still prints "45.46, 45.49 and 49.50 shall apply as if the
+  counterclaim were a claim". `counterclaimRules` reads it as r 45.50.
+* [QA r45-58-e-ii-bb] r 45.58(e)(ii)(bb): "the Motor Insurance Database"
+  substituted by "Navigate (Motor Insurance Policy Database)" (6 April 2026,
+  S.I. 2026/97 r 5(2)); justice.gov.uk omits this amendment (see
+  `Disbursements.lean`).
+* [QA r45-2] r 45.2: justice.gov.uk reads "VAT may be recovered in addition
+  to the amount of fixed in costs rules 45.8 and 45.15A and in Section IV,
+  ...", where legislation.gov.uk has "the amount of fixed costs in rules
+  45.8 and 45.15A and Section IV, ...". No effect on the model.
+* [QA b3-part45] Cosmetic: in r 45.5(8) justice.gov.uk has "entitled either
+  to ... or to both" where legislation.gov.uk has "entitled to either ...,
+  or to both"; the Section X heading punctuation; r 45.16(2)(a)(iii) shown
+  as "(iii) Omitted" rather than dots; page footers older than the content.
 
 Amendments of 2023–2025 shown on legislation.gov.uk and modelled in the
 files: S.I. 2023/788 r 23 (rr 45.12(2)(b)(i), 45.16(2)(a)(ii)–(iii),
@@ -141,15 +168,10 @@ PD 45 (not on legislation.gov.uk): the current page
 (gov.uk's CPR link redirects to it) still has the footer "Updated: Thursday,
 28 March 2024" but includes the 171st PD Update (1 October 2024: Table 1
 Section D omitted, Table 15A para (3) omitted, Table 17 £500 inserted).
-Every figure in Tables 1–17 and Section II was compared with the Lean
-definitions: **no differences**. The PD Update making documents 172nd–199th
-listed on the justice.gov.uk civil page (to December 2026) contain no
-amendment to PD 45, and the CPRC minutes of 8 May 2026 still quote the
-Table 1 figures £250 / £333 / £750; the Government's promised 2026
-inflation review of the FRC figures had produced no amendment by
-14 December 2026 (the minutes and the review are not verified here; the
-absence of any PD 45 amendment in the 172nd–199th Updates is). So the April
-2024 figures remain current.
+Every figure in Tables 1–17 and Section II is as on that page. The PD
+Update making documents 172nd–199th listed on the justice.gov.uk civil page
+(to December 2026) contain no amendment to PD 45, so the April 2024 figures
+remain current.
 -/
 
 namespace CPR
@@ -471,10 +493,10 @@ def defendantCosts (fixedCosts disbursements : Nat) : Nat := fixedCosts + disbur
 a Section VI or VII case: rr 45.5, 45.6, 45.9–45.13, 45.43, 45.45, 45.46,
 45.49 and 45.50.
 
-Source check: r 45.7(1) printed "49.50" (a slip in S.I. 2023/572 Sch 3 as
+[QA r45-7-1] r 45.7(1) printed "49.50" (a slip in S.I. 2023/572 Sch 3 as
 made) until S.I. 2026/97 r 5(1) substituted "45.50" from 6 April 2026; the
-list reads it as r 45.50. justice.gov.uk still prints "49.50" (QA
-note: B1). -/
+list reads it as r 45.50. justice.gov.uk still prints "45.46, 45.49 and
+49.50 shall apply as if the counterclaim were a claim". -/
 def counterclaimRules : List String :=
   ["45.5", "45.6", "45.9", "45.10", "45.11", "45.12", "45.13", "45.43", "45.45", "45.46",
    "45.49", "45.50"]
@@ -631,7 +653,11 @@ example : (CostsBreakdown.mk (pounds 10000) (pounds 1000) (pounds 500)).increase
 /-- r 45.14(1)–(2): on reallocation to a different track (or reassignment
 to a different band) the costs are those of the new track (band) as if the
 claim had been there from the outset. `costsFor` gives the fixed costs
-under each track's table for the claim's actual history. -/
+under each track's table for the claim's actual history.
+
+[QA r27-15-1-r45-14] r 45.14(1) and (2) end "as if the claim been allocated
+to that track at the outset" and "as if the claim been assigned to that band
+at the outset"; "had" is missing. Read as "had been". -/
 def costsOnReallocation {α : Type} (costsFor : α → Nat) (_original new : α) : Nat :=
   costsFor new
 
@@ -679,6 +705,9 @@ inductive GoverningRule
 accepted r 36.23 applies instead of the relevant Section, and (b) where upon
 judgment the claimant fails to obtain a judgment more advantageous than the
 defendant's Part 36 offer, r 36.24 applies instead of the relevant Section.
+
+[QA r45-15-b] r 45.15(b) is printed "rule 36.24 apples instead of the
+relevant Section"; read as "applies".
 
 r 45.15 itself names no other judgment; for those the result is
 `relevantSection` (r 36.24(3)–(5), on a claimant's offer, apply by force of

@@ -10,22 +10,26 @@ Source text: legislation.gov.uk, *The Civil Procedure Rules 1998*, Part 62
 (<https://www.legislation.gov.uk/uksi/1998/3132/part/62>, stated to be up to
 date with all changes in force on or before 14 December 2026, including
 r 62.10(4)(a) omitted on 1 October 2025 by S.I. 2025/893 and the new
-r 62.10A inserted on 1 October 2026 by S.I. 2026/817). Cross-checked against
+r 62.10A inserted on 1 October 2026 by S.I. 2026/817). Compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part62>
 ("Updated: Saturday, 1 October 2022", although the page already shows
 r 62.10A). Differences, all resolved in favour of legislation.gov.uk:
 
 * r 62.10A: the legislation text has the heading "Decisions under the 1996
   Act where the permission of the court which made the decision is required
-  for an appeal"; justice.gov.uk prints the rule without a heading.
-* r 62.16: justice.gov.uk prints the "Rules 6.40 to 6.46 apply" sentence
-  unnumbered and shows "(4) Omitted"; the legislation text numbers that
-  sentence (4). No substantive difference.
-* r 62.16(5): the legislation text misspells "jursidiction"
-  (justice.gov.uk "jurisdiction"). The slip is in S.I. 2001/4015 Sch 6 as
-  made (QA note: A1).
+  for an appeal"; justice.gov.uk prints the rule without a heading
+  [QA b3-part62].
+* r 62.16(4) [QA r62-16-4]: justice.gov.uk prints the sentence "Rules 6.40
+  to 6.46 apply to the service of an arbitration claim form under paragraph
+  (1)." unnumbered and follows it with "(4) Omitted". legislation.gov.uk
+  numbers that sentence (4); paragraph (4) has never been omitted (its words
+  were substituted on 1 October 2008 by S.I. 2008/2178, r 34(b)). The text is
+  all there, so the difference is one of numbering only.
+* r 62.16(5) [QA r62-16-5]: legislation.gov.uk prints "out of the
+  jursidiction", a misspelling present in S.I. 2001/4015 Sch 6 as made;
+  justice.gov.uk has "jurisdiction". The meaning is not in doubt.
 * Punctuation and typography only elsewhere (e.g. "(2A)" printed "2A)" on
-  justice.gov.uk).
+  justice.gov.uk, footnote numbers run into the text) [QA b3-part62].
 
 The time limit for challenges and appeals is fixed by s 70(3) Arbitration Act
 1996 (28 days), which r 62.9 lets the court vary. Words in s 70(3) were

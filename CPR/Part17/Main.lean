@@ -24,8 +24,14 @@ Checked 14 December 2026 against
 changes in force on or before 14 December 2026; latest amendment shown
 6 April 2023). The only outstanding changes listed are the insertion of
 rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch Part 17. **No
-differences of substance** from the justice.gov.uk text (only punctuation and
-footnote numbering differ).
+differences of substance** from the justice.gov.uk text, which runs the
+footnote numbers into the Act years in r 17.4(1)(b) ("Limitation Act 19801")
+[QA b3-part17].
+
+[QA r17-4-2] r 17.4(2) on both sites reads "arises out of the same facts or
+substantially the same facts as are already in issue on as a claim in
+respect of which ...": S.I. 2023/105, r 11(4)(b), inserted "as are already
+in issue on" and left the original "as" in place. See `LateAmendment`.
 -/
 
 namespace CPR
@@ -162,7 +168,17 @@ inductive LimitationSource
   | otherEnactment
   deriving DecidableEq, Repr
 
-/-- The kinds of amendment r 17.4 deals with. -/
+/-- The kinds of amendment r 17.4 deals with.
+
+[QA r17-4-2] r 17.4(2) prints "the same facts or substantially the same
+facts as are already in issue on as a claim in respect of which the party
+applying for permission has already claimed a remedy in the proceedings".
+The second "as" is surplus: s 35(5)(a) of the Limitation Act 1980 reads "as
+are already in issue on any claim previously made in the original action".
+Modelling choice: the rule is read without the second "as", so the test is
+whether the new claim arises out of the same or substantially the same facts
+as are already in issue on a claim for which a remedy is already claimed
+(`newClaim`). -/
 inductive LateAmendment
   /-- r 17.4(2): adding or substituting a new claim. The flag says whether the
   new claim arises out of the same facts, or substantially the same facts, as

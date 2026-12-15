@@ -13,6 +13,20 @@ Part. This file type-checks on its own. Compared on 14 December 2026
 amended by S.I. 2026/97 r 5(2) and the S.I. 2025/106 r 2(1) transitional
 provision for r 45.62 are modelled; no difference in Table 16.
 
+## Points in the official text
+
+* [QA r45-58-e-ii-bb] justice.gov.uk still prints r 45.58(e)(ii)(bb) as
+  "(bb)the Motor Insurance Database; and"; legislation.gov.uk has
+  "(bb) Navigate (Motor Insurance Policy Database); and", as substituted by
+  S.I. 2026/97 r 5(2) from 6 April 2026 (see `Kind.midSearch`).
+* [QA r45-58-e-ii-aa] r 45.58(e)(ii)(aa) names "the Driver Vehicle
+  Licensing Authority"; the body is the Driver and Vehicle Licensing Agency
+  (see `Kind.dvlaSearch`).
+* [QA r45-59-r45-1-7-b-ii] r 45.59 reads "the court may allow a claim for a
+  disbursement of a type in mentioned in paragraphs (a) and (b)—", with a
+  surplus "in" (words substituted by S.I. 2024/839 r 11(9), 1 October 2024;
+  see `allowedSectionVIProtocol`).
+
 | Rule / table | Status here |
 |---|---|
 | r 45.57 | formalised: only listed types; amount reasonable and proportionate; VAT in addition |
@@ -57,14 +71,19 @@ inductive Kind
   | telephoneHearing
   /-- r 45.58(e)(i): an engineer's report (RTA Protocol). -/
   | engineerReport
-  /-- r 45.58(e)(ii)(aa): a DVLA search (RTA Protocol). -/
+  /-- r 45.58(e)(ii)(aa): a search of the records of the DVLA (RTA
+  Protocol). [QA r45-58-e-ii-aa] The rule names "the Driver Vehicle
+  Licensing Authority"; the body is the Driver and Vehicle Licensing
+  Agency. Read as a search of that Agency's records. -/
   | dvlaSearch
   /-- r 45.58(e)(ii)(bb): a search of the records of Navigate (Motor Insurance
   Policy Database) (RTA Protocol).
 
-  Source check: "the Motor Insurance Database" was replaced by "Navigate
-  (Motor Insurance Policy Database)" from 6 April 2026 by S.I. 2026/97
-  r 5(2). The constructor name `midSearch` reflects the former wording. -/
+  [QA r45-58-e-ii-bb] "the Motor Insurance Database" was replaced by
+  "Navigate (Motor Insurance Policy Database)" from 6 April 2026 by
+  S.I. 2026/97 r 5(2); justice.gov.uk still prints "(bb)the Motor Insurance
+  Database; and". The constructor name `midSearch` reflects the former
+  wording. -/
   | midSearch
   /-- r 45.58(f): any other disbursement reasonably incurred due to a
   particular feature of the dispute or any requirement of the Rules. -/
@@ -114,7 +133,11 @@ def allowedSectionIV (rta : Bool) : Kind → Bool
 
 /-- r 45.59(a): the types for a Section VI claim started under a Section IV
 Protocol: r 45.58(a), (b), (d)–(f); any court fees; a police report (RTA);
-an expert at trial; interpreters; travel; loss of earnings. -/
+an expert at trial; interpreters; travel; loss of earnings.
+
+[QA r45-59-r45-1-7-b-ii] The lead-in of r 45.59 reads "a disbursement of a
+type in mentioned in paragraphs (a) and (b)"; the "in" is surplus and has
+no effect on the list. -/
 def allowedSectionVIProtocol (rta : Bool) : Kind → Bool
   | .medicalRecords | .medicalReport | .nonMedicalReport => true
   | .courtFeePart21 | .courtFeeLimitation | .courtFeeStage3 | .courtFeeOther => true

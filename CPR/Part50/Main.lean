@@ -37,11 +37,15 @@ Schedule 1 and about 25 in Schedule 2, besides Orders emptied rule by rule). The
 enumerated in `InForceOrder`: RSC Orders 79, 109 and 115 (Schedule 1) and
 CCR Orders 1, 28, 39, 44 and 49 (Schedule 2).
 
-Discrepancy noted: the justice.gov.uk Schedule 1 page still lists RSC
-Order 54 (habeas corpus), and the site's side menu still links RSC Orders 17,
-46, 47 and 54 and CCR Orders 16, 22, 24, 25, 26, 27 and 33. All of those were
-omitted from the Schedules between 2014 and 2016 (see `MenuOrder`); the
-pages are stale.
+[QA sch1-revoked-orders] The justice.gov.uk Schedule 1 page still lists
+"RSC Order 54 Applications for Writ of Habeas Corpus" and "RSC Order 54
+Practice Direction", and the site's side menu still links RSC Orders 17, 46,
+47 and 54 and CCR Orders 16, 22, 24, 25, 26, 27 and 33, with nothing to mark
+them as revoked. All of those were omitted from the Schedules between 2014
+and 2016 (see `MenuOrder`, `menuOrders_not_in_force`). The menu entry for
+CCR Order 27 reads "CCR ORDER 26 – ATTACHMENT OF EARNINGS"
+[QA ccr-o27-heading], and the Schedule 2 page gives CCR Order 1 the link text
+"CCR Order 1 Interpleader" [QA sch2-ccr-o1-title].
 
 The content of the remaining Orders is not formalised here (they would be
 separate projects); only the rule numbers still in force are recorded.
@@ -53,10 +57,11 @@ Checked 14 December 2026 against
 `.../schedule/2` (all "up to date with all changes known to be in force on or
 before 14 December 2026"; the "outstanding changes" box lists only
 rr 77.1A(c) and 77.2A, S.I. 2026/97). Rule 50 has the same wording on both
-sites, except that in r 50(4)(c) legislation.gov.uk has "County Court"
-(substituted for "county court" on 22.4.2014 by S.I. 2014/407), which the
-justice.gov.uk page does not show (QA note: B1). Both sites print "Supreme
-Court Act 1981" in r 50(7)(a) (see `Origin.theAct`). Further points:
+sites, except that in r 50(4)(c) legislation.gov.uk has "[County Court]"
+(substituted on 22.4.2014 by S.I. 2014/407, rr 2(1), 4(a)(iii)), while the
+justice.gov.uk page still reads "applies only to proceedings in the county
+court." [QA r50-4-c]. Both sites print "Supreme Court Act 1981" in
+r 50(7)(a) [QA r50-7-a] (see `Origin.theAct`). Further points:
 
 * `InForceOrder.rulesInForce` for CCR Order 28 includes r A1
   (interpretation, inserted 6.4.2014 by S.I. 2014/407, r 40(a)), which is in
@@ -69,7 +74,11 @@ Court Act 1981" in r 50(7)(a) (see `Origin.theAct`). Further points:
   r 2(1) and Order 115 rr 2, 12, 25(1)–(2), 38(1) (6.4.2023, S.I. 2023/105,
   r 41); "Business and Property Division" for "Chancery Division" in RSC
   Order 115 rr 2 and 25(1) (1.10.2026, S.I. 2026/817, r 28, with the
-  transitional provision in r 2 of that instrument).
+  transitional provision in r 2 of that instrument). The justice.gov.uk
+  Order pages show the 2026 substitution but not the 2023 one: RSC Order 79
+  r 8(1) there reads "removed into the Queen’s Bench Division", and RSC
+  Order 115 r 2 "a judge of the Business and Property Division or of the
+  Queen’s Bench Division" [QA rsc-o79-o109-o115].
 -/
 
 namespace CPR
@@ -106,7 +115,11 @@ def heading : Origin → String
 
 /-- r 50(3)(c), (4)(c): the court in whose proceedings the provision
 applies "unless otherwise stated in the Schedules or the relevant practice
-direction". -/
+direction".
+
+[QA r50-4-c] legislation.gov.uk prints r 50(4)(c) as "applies only to
+proceedings in the [County Court]" (S.I. 2014/407, 22 April 2014); the
+justice.gov.uk page still reads "the county court". -/
 def defaultCourt : Origin → Court
   | rsc => .highCourt
   | ccr => .countyCourt
@@ -114,14 +127,15 @@ def defaultCourt : Origin → Court
 /-- r 50(7): what "the Act" means in a provision with this heading unless
 otherwise stated.
 
-legislation.gov.uk prints "the Supreme Court Act 1981"; that Act has been
-called the Senior Courts Act 1981 since 1 October 2009 (Constitutional Reform
-Act 2005, Sch 11 para 1(1)). CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those
-words "wherever they occur in any enactment", and s 140(1)(c) makes
-"enactment" include subordinate legislation; so where the words were in
-the CPR on 1 Oct 2009 the law already reads "Senior Courts Act 1981" and
-legislation.gov.uk has not applied the change (QA note: A4). Words
-inserted after that date would be a stale reference (A2). -/
+[QA r50-7-a] legislation.gov.uk prints r 50(7)(a) as "in a provision headed
+“RSC”, the Supreme Court Act 1981; and". That Act has been called the Senior
+Courts Act 1981 since 1 October 2009 (Constitutional Reform Act 2005, Sch 11
+para 1(1)). CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981"
+for those words "wherever they occur in any enactment", and s 140(1)(c)
+makes "enactment" include subordinate legislation; r 50(7)(a) is unchanged
+since 1999, so the law already reads "Senior Courts Act 1981" and
+legislation.gov.uk has not applied the substitution. The model keeps the
+printed words (`theAct_rsc`). -/
 def theAct : Origin → String
   | rsc => "Supreme Court Act 1981"
   | ccr => "County Courts Act 1984"
@@ -276,7 +290,9 @@ inductive InForceOrder
   Court Act 2001). -/
   | rsc115
   /-- CCR Order 1: Citation, application and interpretation (only r 6,
-  application of RSC provisions to County Court proceedings). -/
+  application of RSC provisions to County Court proceedings).
+  [QA sch2-ccr-o1-title] The justice.gov.uk Schedule 2 page links it as "CCR
+  Order 1 Interpleader"; interpleader was CCR Order 33, omitted in 2014. -/
   | ccr1
   /-- CCR Order 28: Judgment summonses. -/
   | ccr28
@@ -352,7 +368,8 @@ def isInForce (o : Origin) (n : Nat) : Bool :=
 
 /-- Orders still linked from the justice.gov.uk side menu (or listed on the
 Schedule 1 page) that have in fact been omitted from the Schedules, with the
-date of omission from the legislation.gov.uk annotations. -/
+date of omission from the legislation.gov.uk annotations
+[QA sch1-revoked-orders]. -/
 inductive MenuOrder
   /-- RSC Order 17 (Interpleader): omitted 6.4.2014 (S.I. 2014/407). -/
   | rsc17
@@ -378,7 +395,9 @@ inductive MenuOrder
   omitted 6.4.2014. -/
   | ccr26
   /-- CCR Order 27 (Attachment of earnings): omitted 6.4.2016
-  (S.I. 2016/234). -/
+  (S.I. 2016/234). [QA ccr-o27-heading] The justice.gov.uk menu entry and
+  the page at `/sched_ccr/ccrorder27` are headed "CCR ORDER 26 – ATTACHMENT
+  OF EARNINGS", so the menu shows two "CCR ORDER 26" entries. -/
   | ccr27
   /-- CCR Order 33 (Interpleader proceedings): omitted 6.4.2014. -/
   | ccr33
@@ -416,7 +435,7 @@ def omitted : MenuOrder → Nat × Nat × Nat
 end MenuOrder
 
 /-- None of the Orders still linked from the justice.gov.uk menu is in
-force. -/
+force [QA sch1-revoked-orders]. -/
 theorem menuOrders_not_in_force :
     ∀ m ∈ MenuOrder.all, isInForce m.origin m.number = false := by decide
 

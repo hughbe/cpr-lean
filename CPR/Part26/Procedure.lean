@@ -356,7 +356,8 @@ structure PilotMediationFacts where
   Civil Money Claims (these are referred instead under PD 51R, PD 51ZE
   para 3(b), which is not modelled).
 
-  Modelling choice: PD 51ZE para 6(a), the operative modification, prints
+  [QA pd51ze-para6a-annex-r26-6-2] Modelling choice: PD 51ZE para 6(a), the
+  operative modification, prints
   the substituted r 26.6(2) with sub-paragraphs (a) and (c) only (and "a
   judgment for a specified sum of money" in (a)); the Annex to the same PD
   prints (a), (b) and (c), with (b) excluding claims started using Online
@@ -508,7 +509,10 @@ inductive FastCategory
   | defendedDebt
   /-- band 2 (a) started or should have been started under the RTA Protocol -/
   | rtaPIUnderProtocol
-  /-- band 2 (b) PI claims under the Package Travel Claims Protocol -/
+  /-- band 2 (b) PI claims under the Package Travel Claims Protocol.
+  [QA r26-15-table1-band2b] Table 1 reads "personal injury claims to which
+  the Pre-action Protocol for Resolution of Package Travel Claims apply"; a
+  single Protocol takes "applies". Grammar only. -/
   | packageTravelPI
   /-- band 3 (a) RTA PI to which the RTA Protocol does not apply -/
   | rtaPINotUnderProtocol

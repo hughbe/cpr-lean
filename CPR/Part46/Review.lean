@@ -21,11 +21,25 @@ Checked 14 December 2026 against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/46> (current to
 14 December 2026): Sections V–IX are identical in substance to the text
 modelled here (Section IX inserted by S.I. 2023/572 r 16(6), 1 October 2023).
-r 46.23(4)(a) still reads "an order under paragraph (2)" on
-legislation.gov.uk (QA note: A1; present in S.I. 2022/783 r 18(2) as made),
-as in the modelling choice below. The IPEC overall
+The IPEC overall
 caps (r 46.21(1): £60,000 / £30,000) and the PD 46 para 11.1 Tables A and B
 match the current PD 46 page.
+
+## Points in the official text
+
+* [QA r46-23-3] r 46.23(3): "The court may make an order for costs against
+  a party if satisfied that the conduct of a party or that party’s legal
+  representative, before or during the proceedings, was unreasonable or
+  improper." The second "a party" is indefinite, so read literally any
+  party's conduct would found an order against any other party
+  (`EnvironmentalReview.Proposed.mayOrder`,
+  `EnvironmentalReview.conduct_readings_differ`).
+* [QA r46-23-4-a] r 46.23(4)(a): "the court makes an order under paragraph
+  (2) against a legally represented party". Paragraph (2) confers no
+  power: it provides that no party "is entitled to an order for costs
+  against any other party"; the power is in paragraph (3). Present in S.I.
+  2022/783 r 18(2) as made (`EnvironmentalReview.notifiedInTime`,
+  `EnvironmentalReview.literal_duty_never_arises`).
 
 The Section V–IX sections are each in their own namespace (`Interveners`,
 `CostsCapping`, `IPEC`, `EnvironmentalReview`, `Aarhus`) so that nothing here
@@ -345,11 +359,12 @@ structure Proposed where
   or its legal representative, before or during the proceedings, was
   unreasonable or improper.
 
-  Modelling choice: the rule says "an order for costs against a party if
-  satisfied that the conduct of a party or that party's legal
-  representative … was unreasonable or improper". "A party" is read as the
-  party against whom the order is made; read literally it could be any
-  party (QA note: A1). -/
+  [QA r46-23-3] Modelling choice: the rule says "an order for costs against
+  a party if satisfied that the conduct of a party or that party’s legal
+  representative, before or during the proceedings, was unreasonable or
+  improper". The second "a party" is read as the party against whom the
+  order is made; read literally it could be any party
+  (`conduct_readings_differ`). -/
   unreasonableOrImproper : Bool
   deriving Repr
 
@@ -361,15 +376,38 @@ def Proposed.mayOrder (p : Proposed) : Bool := p.unreasonableOrImproper
 theorem no_costs_without_misconduct (p : Proposed) (h : p.unreasonableOrImproper = false) :
     p.mayOrder = false := h
 
+/-- [QA r46-23-3] Whose conduct was unreasonable or improper. -/
+structure Conduct where
+  /-- The party against whom the order is sought, or its representative. -/
+  payingParty : Bool
+  /-- Some other party, or its representative. -/
+  otherParty : Bool
+  deriving DecidableEq, Repr
+
+/-- [QA r46-23-3] r 46.23(3) read literally: "the conduct of a party" is the
+conduct of any party. -/
+def Conduct.mayOrderLiteral (c : Conduct) : Bool := c.payingParty || c.otherParty
+
+/-- [QA r46-23-3] The reading the model adopts: the paying party's own
+conduct. -/
+def Conduct.mayOrderIntended (c : Conduct) : Bool := c.payingParty
+
+/-- [QA r46-23-3] Where only another party behaved unreasonably, the literal
+words allow an order against a party whose own conduct was proper; the
+adopted reading does not. -/
+theorem conduct_readings_differ :
+    (Conduct.mk false true).mayOrderLiteral = true ∧
+      (Conduct.mk false true).mayOrderIntended = false := ⟨rfl, rfl⟩
+
 /-- r 46.23(4): a represented party absent when the order is made must be
 notified in writing by the representative within 7 days after the
 representative receives notice of the order.
 
-Modelling choice: r 46.23(4)(a) refers to "an order under paragraph (2)",
-but paragraph (2) confers no power; it is read as an order made under
-paragraph (3). Source check: the same cross-reference appears on
-legislation.gov.uk (14 Dec 2026) and in S.I. 2022/783 r 18(2) as made; it
-has not been corrected (QA note: A1). -/
+[QA r46-23-4-a] Modelling choice: r 46.23(4)(a) reads "the court makes an
+order under paragraph (2) against a legally represented party", but
+paragraph (2) confers no power; it is read as an order made under
+paragraph (3). The same cross-reference is in S.I. 2022/783 r 18(2) as
+made (`literal_duty_never_arises`). -/
 abbrev notifiedInTime (cal : Calendar) (repReceived notified : Date) : Prop :=
   withinDaysAfter cal 7 repReceived notified
 
@@ -379,6 +417,34 @@ example : notifiedInTime Calendar.englandWales (Date.ofYMD 2026 12 24) (Date.ofY
   decide
 example : ¬ notifiedInTime Calendar.englandWales (Date.ofYMD 2026 12 24) (Date.ofYMD 2027 1 1) := by
   decide
+
+/-- [QA r46-23-4-a] The paragraph of r 46.23 under which a costs order is
+said to be made. -/
+inductive Para
+  | two
+  | three
+  deriving DecidableEq, Repr
+
+/-- [QA r46-23-4-a] Only paragraph (3) confers a power to order costs;
+paragraph (2) says no party "is entitled to an order for costs". -/
+def Para.confersPower : Para → Bool
+  | .two => false
+  | .three => true
+
+/-- [QA r46-23-4-a] r 46.23(4)(a) as printed: the duty attaches to "an order
+under paragraph (2)". -/
+def Para.dutyLiteral (p : Para) : Bool := p == .two
+
+/-- [QA r46-23-4-a] The reading the model adopts: an order under
+paragraph (3). -/
+def Para.dutyIntended (p : Para) : Bool := p == .three
+
+/-- [QA r46-23-4-a] Read as printed, the notification duty never attaches to
+an order the court has power to make; on the adopted reading it attaches
+to every such order. -/
+theorem literal_duty_never_arises (p : Para) (h : p.confersPower = true) :
+    p.dutyLiteral = false ∧ p.dutyIntended = true := by
+  cases p <;> simp_all [Para.confersPower, Para.dutyLiteral, Para.dutyIntended]
 
 end EnvironmentalReview
 

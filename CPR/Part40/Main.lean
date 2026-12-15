@@ -60,10 +60,30 @@ this Part). No differences of substance, here or in `Rest.lean`. The last
 amendments recorded are of 2023 (S.I. 2023/105: "King's" Bench, r 40.3(4);
 r 40.17(aa), Renting Homes (Wales) Act 2016; S.I. 2023/788: "on admission"
 and "Part 14 where judgment is entered by a court officer", r 40.2(1)(b);
-words omitted from r 40.11), all already on the justice.gov.uk page. The
-justice.gov.uk page still prints, after r 40.2(4), a note referring to
-paragraph 4.3B of Practice Direction 52, which legislation.gov.uk shows as
-omitted (S.I. 2012/2208 r 7); notes are not modelled.
+words omitted from r 40.11), all already on the justice.gov.uk page.
+
+* [QA r40-2-4-note] The justice.gov.uk page still prints, after
+  r 40.2(4)(d), the note "(Paragraph 4.3B of Practice Direction 52 deals with
+  the court’s power to adjourn a hearing where a judgment or order is handed
+  down and no application for permission to appeal is made at that
+  hearing)". legislation.gov.uk shows it omitted ("F18. . . .", S.I.
+  2012/2208 r 7, 1 October 2012), and PD 52 itself has been replaced. Notes
+  are not modelled.
+* [QA b3-part40] The page prints r 40.2(4)(a) as "(a) omitted;".
+
+## Points in the official text
+
+* [QA part40-contents] The contents table ends at r 40.19 ("Party may
+  object to report") and has no entry for Section III or r 40.20, "The court
+  may make binding declarations whether or not any other remedy is claimed"
+  (inserted by S.I. 2001/256 r 13, 26 March 2001). The r 40.10 entry reads
+  "acknowledgement" where the body heading reads "acknowledgment".
+  justice.gov.uk lists "Declaratory Judgments | Rule 40.20". See
+  `mayDeclare` below.
+* [QA part40-contents-r40-8a] legislation.gov.uk prints the contents entry
+  inserted by S.I. 2014/407 r 16(a)(i) as "tay of execution and other relief
+  | Rule 40.8A", without the initial "S"; the body heading reads "Stay of
+  execution and other relief". A display point for legislation.gov.uk only.
 -/
 
 namespace CPR

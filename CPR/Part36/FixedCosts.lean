@@ -134,10 +134,15 @@ def defendantFixed (t : FixedTable) (acc : Date) (amount claimantFixed : Nat) (s
 
 /-- r 36.23.
 
-Modelling choice: where r 36.23(5) deprives (3)–(4) of effect, we give the
-claimant the r 36.23(1) entitlement at the date of acceptance, with no
-liability for the defendant's costs; the rule does not say what replaces
-(3)–(4).
+Where r 36.23(5) deprives (3)–(4) of effect, r 36.23 does not say what
+applies instead. Section I applies to Section II offers unless otherwise
+stated (r 36.2(1)(a)), so r 36.13(4)(b)–(6) govern: the court determines
+liability for costs and makes the r 36.13(5) orders unless it considers them
+unjust, taking into account the r 36.17(5) matters (including the
+information available when the offer was made). Modelling choice: the model
+gives the claimant the r 36.23(1) entitlement at the date of acceptance,
+with no liability for the defendant's costs, as where the court finds the
+r 36.13(5) orders unjust [QA r36-23-5].
 
 Source check (legislation.gov.uk, 14 December 2026): r 36.23(4) applies
 where the claimant accepts the defendant's Protocol offer "after the date on
@@ -146,9 +151,11 @@ acceptance after the relevant period. It is therefore tested before the
 within-period branch.
 
 Modelling choice: r 36.23(3) deals only with late acceptance of a
-*defendant's* offer; for late acceptance of a claimant's offer the rule is
-silent and we again give the claimant fixed costs at the date of
-acceptance. -/
+*defendant's* offer. Late acceptance of a claimant's offer falls under
+r 36.13(4)(b) and (5): unless the court considers it unjust, the claimant
+has costs up to expiry of the relevant period and the defendant, as offeree,
+pays the claimant's costs from expiry to acceptance. With fixed costs the
+model gives the claimant the fixed costs for the stage at acceptance. -/
 def FixedAcceptance.outcome (t : FixedTable) (a : FixedAcceptance) : FixedOutcome :=
   let atAcceptance := t.at_ a.accepted a.amount
   if !a.byDefendantOffer || !a.lateRulesHaveEffect then
@@ -293,8 +300,9 @@ end ProtocolOffer
 /-- r 36.28(a): a Protocol offer is exclusive of all interest. r 36.28(b): it
 affects only the Stage 3 fixed costs under r 45.29, not appeal costs.
 
-Source check: legislation.gov.uk reads "rule 45.29" (substituted by
-S.I. 2023/572 r 12(14)); the justice.gov.uk page still reads "rule 45.18". -/
+[QA r36-28-b] legislation.gov.uk reads "as provided for in rule 45.29"
+(substituted by S.I. 2023/572 r 12(14)); the justice.gov.uk page still reads
+"rule 45.18". -/
 def protocolOfferInclusiveOfInterest : Bool := false
 
 /-- r 36.29: the amount of the Protocol offer may be communicated to the

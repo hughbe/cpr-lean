@@ -27,8 +27,10 @@ not import Main) so that it type-checks on its own.
 | r 31.23 | formalised: (1); (2) omitted (S.I. 2012/2208), the permission requirement now in r 81.3(5)(b) |
 
 Source check (14 Dec 2026, legislation.gov.uk current to 14 Dec 2026): see
-the `## Source check` section of `CPR/Part31/Main.lean`. The only difference
-in this file's rules is r 31.23(2), omitted since 1.10.2012.
+the `## Source check` section of `CPR/Part31/Main.lean`. In this file's rules
+justice.gov.uk still prints r 31.23(2), omitted since 1.10.2012
+([QA r31-23-2]), and lacks the S.I. 2026/817 wording in r 31.17(5)(a) and
+r 31.19(3) ([QA r31-17-5-a-r31-19-3]).
 -/
 
 namespace CPR
@@ -108,7 +110,8 @@ structure DisclosureOrderContents where
   /-- (4)(a) specifies the documents or classes of documents. -/
   specifiesDocuments : Bool
   /-- (4)(b)(i) requires the respondent to specify documents no longer in
-  his control. -/
+  their control. r 31.17(5)(a) also reads "no longer in their control"
+  (S.I. 2026/817); justice.gov.uk keeps "his" there [QA r31-17-5-a-r31-19-3]. -/
   requiresNoLongerInControl : Bool
   /-- (4)(b)(ii) requires the respondent to specify documents for which he
   claims a right or duty to withhold inspection. -/
@@ -177,7 +180,9 @@ abbrev PublicInterestApplication.orderMayBeServed (a : PublicInterestApplication
 
 /-- r 31.19(3)–(4): a claim to a right or duty to withhold inspection. -/
 structure WithholdingClaim where
-  /-- (3)(a) states in writing that he has such a right or duty. -/
+  /-- (3)(a) states in writing "that they have such a right or duty"
+  (S.I. 2026/817 r 10(12); justice.gov.uk keeps "he has"
+  [QA r31-17-5-a-r31-19-3]). -/
   statedInWriting : Bool
   /-- (3)(b) states the grounds. -/
   groundsStated : Bool
@@ -338,9 +343,10 @@ def RestrictionApplicant.mayApply : RestrictionApplicant → Bool
 
 /-- r 31.23: contempt proceedings for a false disclosure statement.
 
-Source check: r 31.23(2) (proceedings "only (a) by the Attorney General; or
+[QA r31-23-2] r 31.23(2) (proceedings "only (a) by the Attorney General; or
 (b) with the permission of the court") was omitted on 1.10.2012 by
-S.I. 2012/2208, r 5(b); the justice.gov.uk page still prints it. Permission is
+S.I. 2012/2208, r 5(b); the justice.gov.uk page still prints it, which
+suggests that the Attorney General needs no permission. Permission is
 required by r 81.3(5)(b) for any contempt application alleging a knowingly
 false statement in a disclosure statement, whoever brings it, so the model
 has no Attorney General field and records `courtPermission` as the Part 81

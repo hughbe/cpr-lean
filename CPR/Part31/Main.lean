@@ -66,24 +66,62 @@ box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 31).
 The justice.gov.uk page carries r 31.12A
 (inserted 6.4.2026 by S.I. 2026/97), the S.I. 2024/106 changes to r 31.5
 (intermediate track; "if any"; r 31.5(1) omitted) and most of the
-S.I. 2026/817 gender-neutral wording (1.10.2026). It does not have that
-wording in r 31.17(5)(a) ("his control") or r 31.19(3) ("he has a right",
-"he claims"), substituted by S.I. 2026/817 r 10(11)(b) and r 10(12)
-(QA note: B1). Other differences between the page and legislation.gov.uk:
+S.I. 2026/817 gender-neutral wording (1.10.2026). Differences between the
+page and legislation.gov.uk:
 
-* r 31.23(2) (Attorney General or court permission) was omitted on
-  1.10.2012 by S.I. 2012/2208, r 5(b), but is still on the page. The model
-  follows legislation.gov.uk: `mayBringContempt` is r 31.23(1) only, and
-  `applicationMayProceed` adds the r 81.3(5)(b) permission requirement
-  (theorem `needs_permission`, in `Applications.lean`).
-* r 31.5 ends with the note "(The court may make an order requiring standard
-  disclosure under rule 28.3 ... and under rule 29.2 ...)", missing from the
-  page. It is an explanatory note (and its r 28.3 cross-reference is stale
-  since the 2023 Part 28); not modelled.
+* [QA r31-17-5-a-r31-19-3] The page does not have the S.I. 2026/817 wording
+  in r 31.17(5)(a) ("no longer in his control" for "no longer in their
+  control") or r 31.19(3) ("he has a right", "that he has such a right or
+  duty", "the grounds on which he claims" for "they have", "they claim"),
+  substituted by S.I. 2026/817 r 10(11)(b) and r 10(12). It does apply the
+  other substitutions, including r 31.17(4)(b). No change of substance.
+* [QA r31-23-2] r 31.23(2) (proceedings "only (a) by the Attorney General;
+  or (b) with the permission of the court") was omitted on 1.10.2012 by
+  S.I. 2012/2208 r 5(b) (annotation F60), but is still on the page, without
+  its paragraph brackets. The model follows legislation.gov.uk:
+  `mayBringContempt` is r 31.23(1) only, and `applicationMayProceed` adds
+  the r 81.3(5)(b) permission requirement (theorem `needs_permission`, in
+  `Applications.lean`).
+* [QA r31-5-note-justice] r 31.5 ends with the note "(The court may make an
+  order requiring standard disclosure under rule 28.3 ... and under rule
+  29.2 ...)", which the page does not print. It is an explanatory note; not
+  modelled.
 * r 31.3(1): (a)–(c) joined by "or", with (d) omitted (S.I. 2019/521); same
   substance as the page.
 * Docstrings that paraphrase with "he"/"his" are paraphrase only; the
   S.I. 2026/817 changes are not changes of substance.
+
+## Points in the official text
+
+The same on both sites unless stated:
+
+* [QA r31-5-3-5-7] r 31.5(3) requires the disclosure report "Not less than
+  14 days before the first case management conference, if any," (", if
+  any," inserted by S.I. 2024/106 r 8(c)); r 31.5(5) ("Not less than seven
+  days before the first case management conference") and r 31.5(7) ("At
+  the first or any subsequent case management conference, the court will
+  decide") were not amended. Paragraphs (3) to (8) apply to every
+  intermediate and multi-track claim without a personal injury claim,
+  whether or not a conference is fixed, and the court may give directions
+  on allocation without one (r 28.2(3), r 29.2(1)). See `Claim.firstCMC`,
+  `NoCMC` and `no_cmc_discussion_duty_has_no_date`.
+* [QA r31-5-note] The note at the end of r 31.5 says the court may order
+  standard disclosure "under rule 28.3 which deals with directions in
+  relation to cases on the fast track". Since the substitution of Part 28 by
+  S.I. 2023/572 (1 October 2023) r 28.3 is "Variation of case management
+  timetable"; directions are given under r 28.2, r 28.7 (fast track) and
+  r 28.14 (intermediate track). The note does not mention the intermediate
+  track, to which r 31.5(2) has applied since S.I. 2024/106 r 8 (6 April
+  2024). Not modelled.
+* [QA part31-contents] The contents table lists r 31.5 as "Disclosure
+  limited to standard disclosure"; the words after "Disclosure" in the body
+  heading were omitted by S.I. 2013/1974 r 13 (1 October 2013). The table
+  ends at r 31.22 and has no entry for r 31.23 (inserted by S.I. 2000/221
+  r 16). The table lists r 31.8 as "...in a party’s control" where the body
+  heading reads "...in party’s control". justice.gov.uk lists r 31.23.
+* [QA r31-23-heading] The heading of r 31.23 on legislation.gov.uk reads
+  "False, disclosure statements", as in its transcription of S.I. 2000/221
+  r 16; justice.gov.uk reads "False disclosure statements".
 -/
 
 namespace CPR
@@ -427,10 +465,11 @@ structure Claim where
   courtOrderedOtherwise : Bool
   /-- Date of the first case management conference.
 
-  Modelling choice: r 31.5(3) says "the first case management conference,
-  if any" (words inserted by S.I. 2024/106 r 8(c)); r 31.5(5) has no "if
-  any". The rule does not say what is required when no case management
-  conference is listed, so the model covers only claims in which one is. -/
+  [QA r31-5-3-5-7] r 31.5(3) says "the first case management conference, if
+  any" (words inserted by S.I. 2024/106 r 8(c)); r 31.5(5) and (7) have no
+  "if any". The rule does not say what is required when no case management
+  conference is fixed (see `NoCMC`). Modelling choice: `Claim` covers only
+  claims in which one is fixed. -/
   firstCMC : Date
   report : DisclosureReport
   reportFiledOn : Option Date
@@ -458,7 +497,10 @@ def beforeCMC (c : Claim) (n : Nat) (o : Option Date) : Bool :=
 
 /-- r 31.5(3): the report must be filed and served "not less than 14 days
 before the first case management conference", and be complete and
-verified; r 31.5(4): any exchanged EDQ is filed with it. -/
+verified; r 31.5(4): any exchanged EDQ is filed with it.
+
+[QA r31-5-3-5-7] Only for a claim in which a conference is fixed; for the
+case with none, see `NoCMC`. -/
 abbrev reportComplies (c : Claim) : Prop :=
   c.beforeCMC 14 c.reportFiledOn = true ∧ c.beforeCMC 14 c.reportServedOn = true
     ∧ c.report.complete = true ∧ (c.edqExchanged = true → c.edqFiledWithReport = true)
@@ -467,7 +509,10 @@ abbrev reportComplies (c : Claim) : Prop :=
 less than seven days before the first case management conference".
 
 Modelling choice: the further occasions the court may direct under
-r 31.5(5) are not modelled; only the mandatory pre-CMC discussion is. -/
+r 31.5(5) are not modelled; only the mandatory pre-CMC discussion is.
+
+[QA r31-5-3-5-7] Unlike r 31.5(3), paragraph (5) is not qualified by "if
+any"; where no conference is fixed the duty has no date (`NoCMC`). -/
 abbrev discussionComplies (c : Claim) : Prop := c.beforeCMC 7 c.discussionOn = true
 
 /-- The 14 days are clear days (r 2.8(3)) and, being more than 5, include
@@ -501,6 +546,57 @@ theorem r31_5_not_fast (c : Claim) (h : c.track = .fast) : ¬ c.r31_5Applies := 
   rintro ⟨h' | h', -, -⟩ <;> simp_all
 
 end Claim
+
+/-- [QA r31-5-3-5-7] r 31.5(3), (5) and (7) for a claim within r 31.5(2),
+where the first case management conference may not be fixed (`firstCMC =
+none`), as where the court gives directions on allocation to the
+intermediate track without fixing one (r 28.2(3)). -/
+structure NoCMC where
+  /-- r 31.5(2): paragraphs (3) to (8) apply to the claim. -/
+  r31_5Applies : Bool
+  /-- The first case management conference, if one is fixed. -/
+  firstCMC : Option Date
+  deriving DecidableEq, Repr
+
+namespace NoCMC
+
+/-- r 31.5(3), with "if any": a report is due only where a conference is
+fixed. -/
+def reportDutyArises (c : NoCMC) : Bool := c.r31_5Applies && c.firstCMC.isSome
+
+/-- r 31.5(5), without "if any": the duty to discuss arises whenever
+paragraphs (3) to (8) apply. -/
+def discussionDutyArises (c : NoCMC) : Bool := c.r31_5Applies
+
+/-- r 31.5(5): the last day for the discussion ("not less than seven days
+before", so on or before the 8th day before the conference: see
+`Claim.discussion_in_time_iff`), if there is a conference to count back
+from. -/
+def discussionLastDay (c : NoCMC) : Option Date := c.firstCMC.map fun d => d - 8
+
+/-- r 31.5(7): the occasion on which the court decides which disclosure
+order to make, "At the first or any subsequent case management
+conference". -/
+def decisionOccasion (c : NoCMC) : Option Date := c.firstCMC
+
+end NoCMC
+
+/-- [QA r31-5-3-5-7] Where r 31.5(2) applies and no conference is fixed, the
+report duty in (3) falls away ("if any"), but the duty to discuss in (5)
+remains with no date by which to perform it, and (7) gives the court no
+occasion on which to decide on disclosure. -/
+theorem no_cmc_discussion_duty_has_no_date :
+    let c : NoCMC := ⟨true, none⟩
+    c.reportDutyArises = false ∧ c.discussionDutyArises = true ∧
+      c.discussionLastDay = none ∧ c.decisionOccasion = none := by
+  decide
+
+/-- Where a conference is fixed (Friday 21 March 2025), all three paragraphs
+have their dates: the last day for the discussion is Thursday 13 March. -/
+example :
+    let c : NoCMC := ⟨true, some (Date.ofYMD 2025 3 21)⟩
+    c.reportDutyArises = true ∧ c.discussionLastDay = some (Date.ofYMD 2025 3 13) := by
+  decide
 
 /-- r 31.5(8): directions the court may give about how disclosure is to be
 given (structural). -/

@@ -12,16 +12,30 @@ includes later amendments, down to the substitution in r 83.9(1)(ca) made
 with effect from 1 October 2026 by S.I. 2026/817).
 
 The two texts agree in substance. Differences (we model legislation.gov.uk):
-* r 83.8A(3) and (4): justice.gov.uk reads "must each must" (a duplicated
-  "must"); legislation.gov.uk "must each".
-* r 83.9(1)(ca): justice.gov.uk reads "in the any other part"; legislation
-  "in any other part". r 83.9(1)(b) lacks its closing semicolon on
-  justice.gov.uk.
-* r 83.14(2)(c) ends with "." on justice.gov.uk and ";" on legislation.gov.uk.
-  The official text's trailing semicolon may mark a lost sequestration limb
-  (see `deliveryMeans` in `Writs.lean`).
-* justice.gov.uk carries footnote markers after Act names, and in r 83.9(5A)
-  a stray "(4)" after "Immigration Act 2014".
+* [QA r83-8a-3-4] r 83.8A(3) and (4): justice.gov.uk reads "must each must"
+  (a duplicated "must"); legislation.gov.uk "must each".
+* [QA r83-9-1-ca] r 83.9(1)(ca): justice.gov.uk reads "where the proceedings
+  are in the any other part of the Business and Property Division";
+  legislation.gov.uk "in any other part".
+* [QA b3-part83] r 83.9(1)(b) lacks its closing semicolon on justice.gov.uk;
+  r 83.14(2)(c) ends with "." on justice.gov.uk and ";" on
+  legislation.gov.uk; justice.gov.uk carries footnote markers after Act
+  names, and in r 83.9(5A) prints "Immigration Act 2014(4)".
+
+Points in the official text:
+* [QA r83-14-2-c] r 83.14(2)(c) ends with a semicolon and nothing follows: a
+  sequestration limb may have been lost (see `deliveryMeans` in
+  `Writs.lean`).
+* [QA r83-7-15] r 83.7(15) speaks of "a warrant of execution" (see
+  `StayApplication`); r 83.26(4) reads "which is subject of the judgment or
+  order".
+* [QA part83-contents-r83-8a] The contents table has no entry for r 83.8A
+  ("Notice of execution of writs and warrants of possession"): it goes from
+  the r 83.8 entry to "SECTION III WRITS". justice.gov.uk lists it.
+* [QA part83-contents] In the legislation.gov.uk contents table eight
+  entries lack the space after "Writs" ("83.2Writsand warrants of control",
+  "83.11Writsrelating to ecclesiastical property" and others); the body
+  headings are correct.
 
 "The Act" is the Tribunals, Courts and Enforcement Act 2007; "TCG" means
 taking control of goods under Schedule 12 to that Act.
@@ -505,6 +519,17 @@ theorem forbidden_needs_order (d : Date) (h : forbiddenDay d = true) :
 
 /-! ## r 83.7: stay of execution -/
 
+/-- r 83.7: an application by the debtor or other party liable to execution
+of "a writ of control or a warrant" for a stay of execution.
+
+[QA r83-7-15] r 83.7(15) reads "Where an order is made by the District Judge
+suspending a warrant of execution, the debtor may be ordered to pay the costs
+of the warrant". Since 6 April 2014 the County Court warrant against goods is
+the "warrant of control" (r 83.1(2)), and Part 83 neither defines nor uses
+"warrant of execution" for it; the words come from the former CCR Order 25
+r 8. `costsOnSuspensionLiteral` and `costsOnSuspension` show the effect.
+Modelling choice: "warrant of execution" in r 83.7(15) is read as a warrant
+of control. -/
 structure StayApplication where
   /-- (4)(a) special circumstances making enforcement inexpedient. -/
   specialCircumstances : Bool
@@ -572,6 +597,23 @@ theorem no_ground_no_stay (a : StayApplication) (h1 : a.specialCircumstances = f
   rintro (h | h) <;> simp_all
 
 end StayApplication
+
+/-- [QA r83-7-15] r 83.7(15) read literally: it applies on suspension of a
+"warrant of execution", and none of the warrants Part 83 names bears that
+name. -/
+def costsOnSuspensionLiteral (_ : Process) : Bool := false
+
+/-- r 83.7(15) as modelled: the costs order is available where the District
+Judge suspends a warrant of control (the warrant suspended under r 83.7(9),
+(10) and (13)). -/
+def costsOnSuspension : Process → Bool
+  | .warrantOfControl => true
+  | _ => false
+
+/-- [QA r83-7-15] The readings differ for a suspended warrant of control. -/
+theorem costsOnSuspension_readings_differ :
+    costsOnSuspensionLiteral .warrantOfControl = false ∧ costsOnSuspension .warrantOfControl = true :=
+  ⟨rfl, rfl⟩
 
 /-- r 83.7(8)(b): in the County Court the creditor must say within 14 days
 of service of the notification whether it objects. -/
@@ -690,7 +732,9 @@ def DeliveryMethod.permitted (letterBoxPracticable attachPracticable : Bool) :
   | .stakes => !letterBoxPracticable && !attachPracticable
 
 /-- r 83.8A(3): addressed to every person against whom the possession order
-was made and to "any other occupiers", in the relevant prescribed form. -/
+was made and to "any other occupiers", in the relevant prescribed form.
+[QA r83-8a-3-4] justice.gov.uk prints "must each must" in r 83.8A(3) and
+(4); legislation.gov.uk "must each". -/
 structure EvictionNotice where
   addressedToDefendants : Bool
   addressedToOtherOccupiers : Bool

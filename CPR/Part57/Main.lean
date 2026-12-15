@@ -18,17 +18,30 @@ the 2026 wording). Differences found (legislation.gov.uk modelled):
 
 * r 57.1(1)(d): justice.gov.uk prints "Inheritance (Provision for Family
   Dependents) Act 1975"; legislation.gov.uk has the correct short title
-  "(Provision for Family and Dependants)".
-* r 57.15(2): justice.gov.uk refers to the "Family Proceedings Rules 2010";
-  legislation.gov.uk to the "Family Proceedings Rules 1991" (the
-  revoked predecessor of the Family Procedure Rules 2010). No instrument is
-  called the "Family Proceedings Rules 2010", so the justice.gov.uk wording
-  is itself a misnomer (QA note: A2; the official text cites revoked rules).
-  Not substantive for this model (`OrdersRegime.familyRules` covers both).
-* Section headings and punctuation differ trivially (e.g. "57.17" vs
-  "57.17."; missing ")" in r 57.9(2) on justice.gov.uk).
+  "(Provision for Family and Dependants)" [QA r57-1-1-d].
+* r 57.15(2): legislation.gov.uk refers to "the Family Proceedings Rules
+  1991", revoked and replaced by the Family Procedure Rules 2010 from
+  6 April 2011, while r 57.18(2) and r 57.26(2) cite the 2010 Rules;
+  justice.gov.uk prints "Family Proceedings Rules 2010", a title no
+  instrument has [QA r57-15-2] (`OrdersRegime`, `r57_15_2_cites_revoked`
+  in `CPR/Part57/OtherSections.lean`).
+* Footnotes on legislation.gov.uk: the markers after "Supreme Court Act
+  1981", "Administration of Justice Act 1982", "Non-Contentious Probate
+  Rules 1987", "Administration of Justice Act 1985", "Act 1975" and "Family
+  Proceedings Rules 1991" link to four notes ("1983 c. 20.", "1974 c. 39.",
+  "1981 c. 54. ...", "1984 c. 28. ..."), none of which is the instrument
+  named [QA part57-footnotes].
+* Contents table: legislation.gov.uk gives r 57.7 as "Contents of statement
+  of case"; the rule heading (and both justice.gov.uk listings) read
+  "Contents of statements of case" [QA part57-contents-r57-7].
+* Presentation only on justice.gov.uk: Section headings in different case,
+  rule numbers in Section V printed without the full stop ("57.17" for
+  "57.17."), the ")" closing the parenthesis in r 57.9(2) missing, and
+  footnote numbers run into the text ("Act 20131", "Rules 20107")
+  [QA b3-part57].
 
-Both sources print r 57.4(4) as "Rule 15(4)"; it is read as r 15.4.
+Both sources print r 57.4(4) as "Rule 15(4)"; it is read as r 15.4
+[QA r57-4-4] (`defenceDeadline`).
 
 This file covers r 57.1 and Section I (probate claims, rr 57.2–57.11).
 Sections II–VI (rr 57.12–57.33) are in `CPR/Part57/OtherSections.lean`.
@@ -68,7 +81,9 @@ inductive Proceeding
   (claim or application). -/
   | substitutionOrRemovalOfPR
   /-- (d) Section IV: Inheritance (Provision for Family and Dependants) Act
-  1975. -/
+  1975. justice.gov.uk prints "Inheritance (Provision for Family
+  Dependents) Act 1975" here, though it has the title right in r 57.14
+  [QA r57-1-1-d]. -/
   | inheritanceAct
   /-- (e) Section V: Presumption of Death Act 2013. -/
   | presumptionOfDeath
@@ -101,10 +116,14 @@ inductive ProbateRemedy
 structure ClaimNature where
   /-- The r 57.1(2)(a) remedies claimed. -/
   probateRemedies : List ProbateRemedy
-  /-- The claim is non-contentious (common form) probate business (s 128
-  Senior Courts Act 1981; both sites print the rule with the Act's former
-  name, "Supreme Court Act 1981"; see CRA 2005 Sch 11 para 1(2), QA note
-  Section 4). -/
+  /-- The claim is non-contentious (common form) probate business.
+
+  [QA r57-1-2-a] Both sites print the note to r 57.1(2)(a) as "(Section 128
+  of the Supreme Court Act 1981 defines non-contentious (or common form)
+  probate business.)". The Act has been the Senior Courts Act 1981 since
+  1 October 2009, and CRA 2005 Sch 11 para 1(2) substitutes the new name
+  "wherever they occur in any enactment"; legislation.gov.uk has not
+  applied the substitution. -/
   nonContentious : Bool
   deriving DecidableEq, Repr
 
@@ -337,8 +356,14 @@ r 57.4) has 28 days after service of the particulars of claim to file a
 defence (plus any r 15.5 extension); otherwise 14 days (r 15.4(1)(a)).
 Within the jurisdiction only (the r 15.4(2) variations are out of scope).
 
-Modelling choice: both sources print r 57.4(4) as "Rule 15(4)", which is
-read as r 15.4 (the rule it goes on to quote). -/
+[QA r57-4-4] Both sources print r 57.4(4) as "Rule 15(4) (which provides
+the period for filing a defence) applies as if the words “under Part 10”
+were omitted from rule 15.4(1)(b)". There is no "rule 15(4)".
+
+Modelling choice: "Rule 15(4)" is read as r 15.4, the rule the same sentence
+goes on to name. Without the modification a defendant who acknowledges
+service under r 57.4, not under Part 10, would have only the 14 days of
+r 15.4(1)(a) (`rule15_4_modification_matters`). -/
 def defenceDeadline (claimFormServed : Date) (p : Particulars) (aosFiled : Bool)
     (ext : Part15.Extension) : Date :=
   Part15.deadline claimFormServed p aosFiled ext
@@ -376,6 +401,17 @@ theorem aos_inTime_iff (cal : Calendar) (cf d : Date) (p : Particulars) :
       (Part15.particularsServed cf p).num ≤ d.num ∧ d.num ≤ (aosDeadline cf p .within).num := by
   rw [withinDaysAfter_long cal (by decide)]
   simp [aosDeadline, aosPeriod]
+
+/-- r 57.4(4) [QA r57-4-4]: with the modification applied, a defendant who
+acknowledges service of a claim form and particulars served on Monday
+2 March 2026 has until Monday 30 March 2026 for the defence; under r 15.4
+unmodified, the r 57.4 acknowledgment not being one "under Part 10", the
+defence would be due on Monday 16 March 2026. -/
+theorem rule15_4_modification_matters :
+    defenceDeadline (Date.ofYMD 2026 3 2) .withClaimForm true Part15.Extension.none =
+        Date.ofYMD 2026 3 30 ∧
+      defenceDeadline (Date.ofYMD 2026 3 2) .withClaimForm false Part15.Extension.none =
+        Date.ofYMD 2026 3 16 := by decide
 
 /-- Example: claim form and particulars deemed served on Monday 2 March
 2026: acknowledgment and defence both due by Monday 30 March 2026. -/
@@ -641,10 +677,18 @@ theorem counterclaim_in_lieu_needs_permission (cal : Calendar) (i s : Date) (o :
 /-! ## r 57.9: probate counterclaim in other proceedings -/
 
 /-- Outcome of an application under r 3.1(2)(e) or r 3.4 about the probate
-counterclaim (as r 57.9(4) puts it). Since 1 October 2024 (S.I. 2024/839,
-r 5(1)(a), which relettered r 3.1(2)) the power to order separate
-proceedings is r 3.1(2)(f); r 3.1(2)(e) is now the telephone-hearing power,
-so r 57.9(4) points to the wrong power (QA note: A2). -/
+counterclaim (as r 57.9(4) puts it).
+
+[QA r57-9-4] r 57.9(4) still refers to "an order under rule 3.1(2)(e) or
+3.4 for the probate counterclaim to be dealt with in separate proceedings".
+Since 1 October 2024 (S.I. 2024/839, r 5(1)(a), which relettered
+r 3.1(2)) the power to "direct that part of any proceedings (such as a
+counterclaim) be dealt with as separate proceedings" is r 3.1(2)(f), and
+r 3.1(2)(e) is the power to "hold a hearing and receive evidence by
+telephone" (`r57_9_4_cites_remote_hearing`).
+
+Modelling choice: the reference is read as r 3.1(2)(f); the outcome
+`separateProceedings` is an order under that power. -/
 inductive ApplicationOutcome
   | notDecided
   | refused
@@ -653,6 +697,13 @@ inductive ApplicationOutcome
   | separateProceedings
   | struckOut
   deriving DecidableEq, Repr
+
+/-- r 57.9(4) as printed [QA r57-9-4]: in the current r 3.1(2) (lettered
+(a)–(p), `Part03.Power.all`), paragraph (e) is the remote-hearing power and
+the separate-proceedings power is paragraph (f). -/
+theorem r57_9_4_cites_remote_hearing :
+    Part03.Power.all[4]? = some .remoteHearing ∧
+      Part03.Power.all[5]? = some .separateProceedings := ⟨rfl, rfl⟩
 
 /-- r 57.9(1): a "probate counterclaim" is a counterclaim, in a claim other
 than a probate claim, for a r 57.1(2)(a) remedy. -/

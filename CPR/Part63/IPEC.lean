@@ -74,7 +74,9 @@ abbrev mayOrderTransferToIPEC (s : Seat) : Prop := s = .countyCourt ∨ s = .bpd
 
 /-- r 63.18(1)(b): an application to transfer from the County Court, or from
 any list of the Business and Property Division, may be made to a judge sitting
-in that court or Division respectively. -/
+in that court or Division respectively. legislation.gov.uk reads "from the
+County Court or [any list of] the [Business and Property Division]";
+justice.gov.uk omits "or" [QA r63-18-1-b]. -/
 def transferApplicationTo (from_ : Seat) : Option Seat :=
   match from_ with
   | .countyCourt => some .countyCourt

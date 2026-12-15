@@ -47,7 +47,14 @@ namespace Part06
 
 open Date Calendar Part02
 
-/-! ## rr 6.30–6.31 (structural) -/
+/-! ## rr 6.30–6.31 (structural)
+
+r 6.31(c) on legislation.gov.uk: "'Civil Procedure Convention' means any
+Convention (including the Hague Convention) entered into by the United
+Kingdom regarding service out of the jurisdiction". justice.gov.uk prints
+"means any and any other Convention" [QA r6-31-c-justice]. The definition is
+not modelled: whether a Convention or Treaty provides for service is a fact
+(`Country.conventionProvidesService`). -/
 
 /-- Where the defendant (or other party) is to be served. "Jurisdiction"
 means England and Wales (r 2.3(1), r 6.30). -/
@@ -339,9 +346,9 @@ structure ScotlandNIFactors where
   court in Scotland or the County Court or courts of summary jurisdiction in
   Northern Ireland.
 
-  Source check: legislation.gov.uk reads "County Court" (S.I. 2014/407) where
-  justice.gov.uk reads "county courts"; the docstring follows
-  legislation.gov.uk. -/
+  [QA r6-37-4-b-ii-justice] legislation.gov.uk reads "the County Court"
+  (S.I. 2014/407 r 4(a)(iii)); justice.gov.uk reads "the county courts", the
+  text before 2014. The docstring follows legislation.gov.uk. -/
   localCourtPowers : String
   deriving DecidableEq, Repr
 
@@ -364,9 +371,10 @@ method of service" (words substituted by S.I. 2022/783 r 7(5), 1.10.2022).
 The former limb (5)(b)(ii), permission to serve other documents out of the
 jurisdiction, is gone: under r 6.38 (as substituted by S.I. 2022/783
 r 7(6)) such documents need no permission. justice.gov.uk prints the new
-words followed by the old limbs (i)–(ii), a splice that never was the law
-(QA note: B2; justice.gov.uk error). The
-model therefore has `methodDirectionsGiven` and no field for permission to
+words followed by the old limbs "(i) give directions about the method of
+service; and (ii) give permission for other documents in the proceedings to
+be served out of the jurisdiction", a splice that never was the law
+[QA r6-37-5-b-justice]. The model therefore has `methodDirectionsGiven` and no field for permission to
 serve other documents. -/
 structure PermissionOrder where
   aosPeriod : Option Nat
@@ -591,7 +599,10 @@ abbrev Request643.complete (r : Request643) : Prop :=
   r.requestSpecifyingMethod = true ∧ r.copyOfDocument = true ∧ r.pdDocuments = true ∧
     r.translationIfRequired = true ∧ r.undertakingResponsible = true ∧ r.undertakingToPay = true
 
-/-- r 6.43(4): where the Senior Master sends the documents. -/
+/-- r 6.43(4): where the Senior Master sends the documents: to the
+designated authority, or "in any other case, to the Foreign, Commonwealth
+and Development Office" (S.I. 2020/942). justice.gov.uk still prints
+"Foreign and Commonwealth Office" [QA r6-43-r6-50-fcdo-justice]. -/
 inductive Forwardee
   | designatedAuthority
   | fcdo
@@ -603,7 +614,17 @@ def forwardTo643 (throughDesignatedAuthority : Bool) : Forwardee :=
 /-- r 6.43(5)–(6): an official certificate is evidence of the facts stated
 if it states the method was performed and the date, which method (if more
 than one was requested), and is made by a British Consular authority, the
-foreign government or judicial authorities, or the designated authority. -/
+foreign government or judicial authorities, or the designated authority.
+
+[QA r6-43-5-c-iii] S.I. 2011/88 r 4(t)(v) substituted "a Civil Procedure
+Convention or Treaty" for "the Hague Convention" in (5)(c)(iii).
+legislation.gov.uk annotates the substitution but prints both: "the
+authority designated in respect of that country under the Hague Convention
+a Civil Procedure Convention or Treaty,". justice.gov.uk prints "under the a
+Civil Procedure Convention or Treaty," [QA r6-43-5-c-iii-justice]. The text
+in force reads "under a Civil Procedure Convention or Treaty". The model
+takes the authority's standing as a fact (`madeByProperAuthority`) and is
+unaffected. -/
 structure OfficialCertificate643 where
   statesPerformanceAndDate : Bool
   moreThanOneMethodRequested : Bool
@@ -618,7 +639,10 @@ abbrev OfficialCertificate643.isEvidence (c : OfficialCertificate643) : Prop :=
 
 /-! ## r 6.44: service on a State -/
 
-/-- r 6.44(3) (with r 6.46): what must be filed in the Central Office. -/
+/-- r 6.44(3) (with r 6.46): what must be filed in the Central Office. The
+request is for service "through the Foreign, Commonwealth and Development
+Office" (S.I. 2020/942); justice.gov.uk prints "Foreign and Commonwealth
+Office" in rr 6.44 and 6.46 [QA r6-43-r6-50-fcdo-justice]. -/
 structure Request644 where
   requestForFCDO : Bool
   copyOfDocument : Bool
@@ -719,7 +743,10 @@ foreign court or tribunal, i.e. one in a country outside the UK (r 6.49(b)). -/
 def sectionVApplies (civilOrCommercial courtOutsideUK servedInEW : Bool) : Bool :=
   civilOrCommercial && courtOutsideUK && servedInEW
 
-/-- Who made the written request (r 6.50(a)). -/
+/-- Who made the written request (r 6.50(a)). r 6.50(a)(ii) reads "from the
+Secretary of State for Foreign, Commonwealth and Development Affairs"
+(S.I. 2020/942); justice.gov.uk prints "Secretary of State for Foreign and
+Commonwealth Affairs" [QA r6-43-r6-50-fcdo-justice]. -/
 inductive Requester
   /-- A consular or other authority of the (convention) country. -/
   | consularOrOtherAuthority

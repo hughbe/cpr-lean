@@ -66,12 +66,30 @@ changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 34).
 No differences of substance: rr 34.1–34.21 incl. r 34.7A and r 34.13A match
 the page (r 34.13(1)(b) and the EU words in r 34.16(1) omitted by
-S.I. 2019/521 are absent). The page prints the r 34.16(2)
-definition of "the Hague Evidence Convention" without its letter "(b)" and
-the preceding "and", and its footnote says S.I. 2019/521 omitted that
-sub-paragraph; legislation.gov.uk shows it in force as r 34.16(2)(b), with
-words inserted by S.I. 2020/747 r 9(3) (31.12.2020) (QA note: B1; no effect
-on the model).
+S.I. 2019/521 are absent).
+
+* [QA r34-16-2] The page prints the r 34.16(2) definition of "the Hague
+  Evidence Convention" without its letter "(b)", without the "and" at the
+  end of (a), and with an unbalanced quotation mark ("the Hague Evidence
+  Convention” means ..."); its footnote says that S.I. 2019/521 omitted that
+  sub-paragraph. legislation.gov.uk shows it in force as r 34.16(2)(b), with
+  "; and" and (b) inserted by S.I. 2020/747 r 9(3) (31.12.2020, immediately
+  after the S.I. 2019/521 amendments). No effect on the model.
+
+## Points in the official text
+
+The same on both sites unless stated:
+
+* [QA r34-17-2-b-ii] r 34.17(2)(b)(ii) provides for "a Letter of Request
+  submitted via the Foreign and Commonwealth Office" (r 34.17 as substituted
+  by S.I. 2020/747 r 9(4) from 31 December 2020). The department had become
+  the Foreign, Commonwealth and Development Office in September 2020. See
+  `ApplicationRoute`.
+* [QA part34-contents] The contents table lists r 34.1 as "Scope of this
+  Part" and r 34.16 as "Interpretation"; the body headings are "Scope of
+  this Section" and "Scope and interpretation". The table has no entry for
+  r 34.13A, "Letter of request – Proceeds of Crime Act 2002" (inserted by
+  S.I. 2003/3361 r 6, 1 February 2004).
 -/
 
 namespace CPR
@@ -599,8 +617,11 @@ inductive ApplicationRoute where
   /-- (b)(i) Hague model-form letter of request. -/
   | hagueModelForm
   /-- (b)(ii) letter of request "submitted via the Foreign and Commonwealth
-  Office" (the rule's words; the department has been the Foreign,
-  Commonwealth and Development Office since September 2020). -/
+  Office".
+
+  [QA r34-17-2-b-ii] The rule uses the department's former name; it has
+  been the Foreign, Commonwealth and Development Office since September
+  2020. Wording only. -/
   | viaFCO
   deriving DecidableEq, Repr
 

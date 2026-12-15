@@ -63,7 +63,15 @@ def sameDayIfBeforeCutOff (cal : Calendar) (t : Instant) : Option Date :=
 
 /-- r 6.26: the deemed date of service of a document other than a claim form,
 given the method and the moment the relevant act was done (posted, left with
-the service provider, delivered, transmission completed, sent or served). -/
+the service provider, delivered, transmission completed, sent or served).
+
+[QA r6-26] S.I. 2011/88 r 4(p) inserted "within the United Kingdom" after
+"claim form, served". legislation.gov.uk prints "A document, other than a
+claim form within the United Kingdom, served in accordance with these
+Rules", so that the words qualify the excluded claim form. justice.gov.uk
+prints "other than a claim form, served within the United Kingdom", which
+is the text as amended. The function takes no place of service and is
+unaffected. -/
 def deemedServiceOther (cal : Calendar) : Method → Instant → Option Date
   | .firstClassPost, t   => thatDayIfBusinessElseNext cal (t.date + 2)
   | .documentExchange, t => thatDayIfBusinessElseNext cal (t.date + 2)

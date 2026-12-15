@@ -40,13 +40,12 @@ justice.gov.uk text:
 * r 53.2(3) and (4)(a): "Business and Property Division" (words substituted
   with effect from 1 October 2026 by S.I. 2026/817, rr 1(4), 12(a)–(b));
   the justice.gov.uk page and this file use that wording.
-* r 53.5(2): legislation.gov.uk still reads "rules 24.4 (procedure), 24.5
-  (evidence) and 24.6 (directions)", with no amendment recorded since Part 24
-  was substituted on 1 October 2023 (S.I. 2023/788, r 1(1), Sch 2). The
-  headings remain those of the old Part 24 (current headings: 24.4 "Timing
-  of applications and hearing", 24.5 "Application notice and evidence",
-  24.6 "Disposal of applications"); see the modelling choice on
-  `appliedPart24Rules` (QA note: A2).
+* r 53.5(2): both sites read "rules 24.4 (procedure), 24.5 (evidence) and
+  24.6 (directions)", with no amendment since Part 24 was substituted on
+  1 October 2023 (S.I. 2023/788, r 1(1), Sch 2). The bracketed descriptions
+  are those of the old Part 24 (current headings: 24.4 "Timing of
+  applications and hearing", 24.5 "Application notice and evidence",
+  24.6 "Disposal of applications") [QA r53-5-2]; see `appliedPart24Rules`.
 -/
 
 namespace CPR
@@ -264,16 +263,41 @@ theorem transfer_only_if_noncompliant (i : IssueDetails)
 /-- r 53.5(2): the Part 24 rules applied to summary disposal under ss 8–9 of
 the Act.
 
-Modelling choice: r 53.5(2) names "rules 24.4 (procedure), 24.5 (evidence)
-and 24.6 (directions)", headings which match the numbering of Part 24 before
-its rewrite of 1 October 2023. In the current Part 24 those numbers are
-timing (r 24.4), notice and evidence (r 24.5) and disposal (r 24.6). The list
-is recorded by number, as printed; which content is meant is left open.
+[QA r53-5-2] r 53.5(2) reads "In proceedings for summary disposal under
+sections 8 and 9 of the Act, rules 24.4 (procedure), 24.5 (evidence) and
+24.6 (directions) apply." The bracketed descriptions are those of the
+Part 24 in force before 1 October 2023 (S.I. 2023/788 substituted Part 24;
+r 53.5(2) has not been amended since). The current headings are r 24.4
+"Timing of applications and hearing", r 24.5 "Application notice and
+evidence" and r 24.6 "Disposal of applications" (`descriptions_stale`). The
+numbers still reach roughly the right content (r 24.4(5) notice of hearing,
+r 24.5 evidence, r 24.6 directions), but r 24.4(1)–(3), on who may apply and
+when, is now drawn in as well.
 
-Source check: the legislation.gov.uk text (current to 14 December 2026)
-still cross-refers to rr 24.4–24.6 with the pre-October-2023 headings; no
-amending instrument has updated r 53.5(2). -/
+Modelling choice: the list is recorded by number, as printed; which content
+is meant is left open. -/
 def appliedPart24Rules : List String := ["24.4", "24.5", "24.6"]
+
+/-- r 53.5(2): the description printed in brackets after each rule number. -/
+def bracketedDescription : String → String
+  | "24.4" => "procedure"
+  | "24.5" => "evidence"
+  | "24.6" => "directions"
+  | _ => ""
+
+/-- The heading each of those rules bears in Part 24 as substituted from
+1 October 2023. -/
+def currentPart24Heading : String → String
+  | "24.4" => "Timing of applications and hearing"
+  | "24.5" => "Application notice and evidence"
+  | "24.6" => "Disposal of applications"
+  | _ => ""
+
+/-- **r 53.5(2)** [QA r53-5-2]: none of the three bracketed descriptions is
+the current heading of the rule it describes. -/
+theorem descriptions_stale :
+    ∀ r ∈ appliedPart24Rules, bracketedDescription r ≠ currentPart24Heading r := by
+  decide
 
 /-- The state of any application for summary disposal under the Act. -/
 structure SummaryDisposal where

@@ -33,6 +33,12 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
    exact text (download the page and strip the HTML), not a summary. Rules
    only: practice directions are out of scope unless a rule cannot be read
    without one.
+   Every defect recorded in the Lean must be an entry in `qa/entries.json`
+   or a cosmetic line in `qa/text/b3.md`, and is cited by tag: `[QA <id>]`
+   for an entry, `[QA b3-partNN]` for a cosmetic difference. Where a defect
+   changes what a rule means, model the reading chosen (with a "Modelling
+   choice:" docstring) and add a theorem or example showing where the
+   readings part company.
 2. Open the file with a module docstring that has: the Part title; a table of
    every rule in the Part with its status: `formalised`, `partial` (say
    what is missing), `structural` (the rule only confers a discretion or

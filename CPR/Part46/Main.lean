@@ -81,6 +81,9 @@ outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
 rr 77.1A(c) and 77.2A, which do not touch Part 46). The justice.gov.uk text
 served on 14 December 2026 contains every amendment shown on
 legislation.gov.uk (despite its 2023 footer); no differences of substance.
+Cosmetic differences [QA b3-part46]: "district judge" in lower case,
+"sub-sections", "(a )£5,000" spacing in rr 46.26 and 46.28, and footnote
+numbers run into Act years.
 Recent amendments, all modelled: r 46.2(3) (rr 19.4, 20.7 disapplied for
 joinder for costs only), S.I. 2025/893 r 8, 1 October 2025; r 46.7(1) and
 r 46.14(5) wording, S.I. 2024/839 r 12, 1 October 2024; r 46.4(2)(b)(ii)
@@ -95,10 +98,22 @@ text current): the £24 figure in para 3.4 was substituted for £19 by the
 amount for the time reasonably spent by a self represented litigant doing
 the work ... on or after" that date. That transitional is modelled
 (`lipHourlyRateOn`, `WorkItem.amountOn`); `lipHourlyRate` (£24) and
-`WorkItem.amount` use the current figure. The PD 46 page shows £24 with no note of
-the transitional provision (QA note: B1).
+`WorkItem.amount` use the current figure. [QA pd46-para3-4] The PD 46 page
+prints "3.4 The amount, which may be allowed to a self represented litigant
+under rule 46.5(4)(b), is £24 per hour." with no note of the transitional
+provision, so time spent before 1 October 2025 appears to be allowed at
+£24 rather than £19 an hour.
 None of the 187th–199th PD Updates amends
 PD 46 para 3.4 or the IPEC tables of para 11.1.
+
+## Points in the official text
+
+* [QA part46-contents] The contents table of Part 46 on legislation.gov.uk
+  still lists "Costs on the small claims track and fast track 46.11" and
+  "Limitation on amount court may allow where a claim allocated to the fast
+  track settles before trial 46.12", though both rules were omitted from
+  1 October 2023 by S.I. 2023/572 r 16(3), (4) and the body prints them as
+  omitted. justice.gov.uk shows "Omitted" against both in its contents.
 -/
 
 namespace CPR
@@ -367,14 +382,18 @@ for time spent on or after 1 October 2025 (see `lipHourlyRateOn`).
 (Before that date PD 46 para 3.4 gave £19 per hour.) -/
 def lipHourlyRate : Nat := 2400
 
-/-- Source check: 1 October 2025, when the 186th PD Update raised the PD 46
-para 3.4 rate from £19 to £24 an hour. -/
+/-- 1 October 2025, when the 186th PD Update raised the PD 46 para 3.4 rate
+from £19 to £24 an hour. [QA pd46-para3-4] The PD 46 page shows only the
+£24 figure, with no note that time spent before this date is still allowed
+at £19. -/
 def lipRateChangeDate : Date := Date.ofYMD 2025 10 1
 
 /-- The PD 46 para 3.4 rate for work done on day `d` (pence per hour):
 £19 before 1 October 2025, £24 from then (186th PD Update, transitional
-provision para 1: the £24 figure applies only to time spent on or after
-that date). -/
+provision 1: the £24 figure applies only to time spent on or after that
+date). [QA pd46-para3-4] The PD 46 page gives £24 alone; applied to time
+spent before 1 October 2025 it over-allows by £5 an hour (`WorkItem.amountOn`
+examples below). -/
 def lipHourlyRateOn (d : Date) : Nat :=
   if d.num < lipRateChangeDate.num then 1900 else lipHourlyRate
 
@@ -423,7 +442,8 @@ theorem WorkItem.amountOn_le (w : WorkItem) (d : Date) : w.amountOn d ≤ w.amou
     · exact Nat.le_refl _
 
 /-- Ten hours' unproven work on 30 September 2025: £190; on 1 October 2025:
-£240. -/
+£240. [QA pd46-para3-4] Read without the transitional provision, the PD 46
+page would give £240 for the September work. -/
 example : (WorkItem.mk 600 none).amountOn (Date.ofYMD 2025 9 30) = 19000 := by decide
 example : (WorkItem.mk 600 none).amountOn (Date.ofYMD 2025 10 1) = 24000 := by decide
 

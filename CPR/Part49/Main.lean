@@ -39,11 +39,11 @@ changes known to be in force on or before 14 December 2026"; the
 which are not in Part 49). The text of r 49.1 is the same on both sites; no
 amendment after S.I. 2025/106 (6 April 2025). One difference:
 
-* Part heading: legislation.gov.uk (and Sch 2 to S.I. 2022/783 as made)
-  heads the Part "Specific Proceedings"; the justice.gov.uk page and rules
-  index still say "Specialist Proceedings", the heading used before
-  S.I. 2022/783 (QA note: B1, justice.gov.uk out of date). The title above
-  follows the instrument.
+* Part heading [QA part49-heading]: legislation.gov.uk (and Sch 2 to
+  S.I. 2022/783 as made) heads the Part "SPECIFIC PROCEEDINGS"; the
+  justice.gov.uk page reads "PART 49 – SPECIALIST PROCEEDINGS" and the rules
+  index "Part 49 – Specialist Proceedings", the heading used before
+  1 October 2022. The title above follows the instrument.
 
 The list of Part 49 practice directions (`SpecialistPD`) matches the rules
 index as at 14 December 2026: PDs 49A–49H.

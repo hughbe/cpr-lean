@@ -11,8 +11,16 @@ for URLs and the rule-status table of the whole Part. This file type-checks
 on its own. Compared on 14 December 2026
 (both sites and the PD 45 page): no difference of substance in Sections IV–V or
 Tables 10–11 (r 45.40(3) reads "determine", as substituted by S.I. 2024/839
-r 11(5); r 45.37 still numbers both limbs "(i)", as in S.I. 2023/572 Sch 3
-as made: QA note A1).
+r 11(5)).
+
+## Points in the official text
+
+* [QA r45-37-a] r 45.37(a) numbers both limbs "(i)": "(i) on the papers,
+  Stage 3 Type A fixed costs; or (i) at a hearing, Stage 3 Type A and B
+  fixed costs;". The second should be "(ii)" (see `r45_37`).
+* [QA r45-59-r45-1-7-b-ii] r 45.1(7)(b)(ii) names "the Pre-action Protocol
+  for Low Value Personal Injury Claims (Employers’ Liability and Public
+  Liability) Claims", with "Claims" twice (see `Protocol.elpl`).
 
 Section IV covers claims that have been or should have been started under
 Part 8 in accordance with PD 49F (the Stage 3 Procedure) under the RTA
@@ -56,7 +64,10 @@ inductive Protocol
   Accidents ("the RTA Protocol"): Table 10. -/
   | rta
   /-- The Pre-action Protocol for Low Value Personal Injury (Employers'
-  Liability and Public Liability) Claims ("the EL/PL Protocol"): Table 11. -/
+  Liability and Public Liability) Claims ("the EL/PL Protocol"): Table 11.
+  [QA r45-59-r45-1-7-b-ii] r 45.1(7)(b)(ii) prints the title as "the
+  Pre-action Protocol for Low Value Personal Injury Claims (Employers’
+  Liability and Public Liability) Claims", with a surplus "Claims". -/
   | elpl
   deriving DecidableEq, Repr
 
@@ -318,7 +329,10 @@ theorem r45_36_offer_worth_typeA (p : Protocol) (o paid : Bool) :
 
 /-- r 45.37: where r 36.30(1)(a) applies (judgment for no more than the
 defendant's Protocol offer) the **claimant** pays Type A (papers) or Type A
-and B (hearing), plus Stage 3 disbursements.
+and B (hearing), plus Stage 3 disbursements (not computed here).
+
+[QA r45-37-a] Both limbs of r 45.37(a) are numbered "(i)" ("(i) on the
+papers, ...; or (i) at a hearing, ..."); the second is read as (a)(ii).
 
 Modelling choice: r 45.37 does not mention a child; a hearing involving a
 child is treated as a hearing (A + B), Type C not being payable. -/

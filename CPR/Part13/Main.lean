@@ -30,24 +30,33 @@ changes known to be in force on or before 14 December 2026"). The page's
 by S.I. 2026/97, which do not touch Part 13. Differences from the
 justice.gov.uk text ("Updated: Wednesday, 14 April 2021"):
 
-* r 13.4(1B)(b): the claim must have been started in the **Civil National
-  Business Centre**, not the "County Court Money Claims Centre" (substituted
-  by S.I. 2023/788, r 6, from 14 August 2023; justice.gov.uk still has the
-  old name, QA note: B1). The field is `Venue.startedInCNBC`.
-* r 13.4(1)(c): the claim must not have been "transferred or, in the County
-  Court, sent to another defendant's home court"; the words "under rule
-  14.12 ... or rule 26.2 ..." still printed on justice.gov.uk were omitted by
-  S.I. 2011/3103, r 6(a), from 19 March 2012 (QA note: B1). Any earlier transfer or sending
+* r 13.4(1B)(b) [QA r13-4-1b-b-justice]: the claim must have been started
+  in the "Civil National Business Centre" (substituted for "County Court
+  Money Claims Centre" by S.I. 2023/788, r 6, from 14 August 2023).
+  justice.gov.uk still prints "County Court Money Claims Centre". The field
+  is `Venue.startedInCNBC`.
+* r 13.4(1)(c) [QA r13-4-1-c-justice]: legislation.gov.uk reads "the claim
+  has not been transferred or, in the County Court, sent to another
+  defendant's home court ...; and". justice.gov.uk still prints after "home
+  court" the words "under rule 14.12 (admission – determination of rate of
+  payment by judge) or rule 26.2 (automatic transfer)", omitted by
+  S.I. 2011/3103, r 6(a), from 19 March 2012. Any earlier transfer or sending
   to another defendant's home court counts (`Venue.notAlreadyTransferred`).
-* r 13.1: the bracketed note on CCR Order 22 r 10, still printed on
-  justice.gov.uk, is not in the rule (words omitted by S.I. 2014/407,
-  r 9(a); QA note: B1); no effect on the model.
-* r 13.4(1C) sits after r 13.4(1B), not after r 13.4(3); no effect.
-* r 13.5 is shown as revoked by S.I. 2004/1306 (the table above says so).
-  The legislation.gov.uk contents table still lists it (QA note: A1,
-  trivial).
-* r 13.6(b) still cites "rule 12.4(3)" on both sites; since S.I. 2022/101
-  the abandonment provision is r 12.4(4) (QA note: A2). See `restored`.
+* r 13.1 [QA r13-1-note-justice]: justice.gov.uk still prints the note
+  "(CCR Order 22 r.10 sets out the procedure for varying the rate at which a
+  judgment debt must be paid)", omitted by S.I. 2014/407, r 9(a), from
+  22 April 2014; legislation.gov.uk shows the omission. No effect on the
+  model (`scope`).
+* r 13.4(1C) [QA b3-part13]: justice.gov.uk prints it after r 13.4(3);
+  legislation.gov.uk prints it after r 13.4(1B). No effect.
+* r 13.5 [QA part13-contents]: revoked by S.I. 2004/1306, r 21(a), from
+  30 June 2004, and shown as revoked in the body of the Part. The
+  legislation.gov.uk contents table still lists "Claimant’s duty to apply to
+  set aside judgment | Rule 13.5".
+* r 13.6(b) [QA r13-6-b]: both sites cite "rule 12.4(3)". Since Part 12 was
+  substituted by S.I. 2022/101 (6 April 2022) the abandonment provision is
+  r 12.4(4), and r 12.4(3) requires an application under Part 23. See
+  `restored` and `restoredLiteral_never`.
 -/
 
 namespace CPR
@@ -253,9 +262,11 @@ structure Venue where
   /-- (1)(c): the claim has not been transferred or, in the County Court,
   sent to another defendant's home court.
 
-  Source check: r 13.4(1)(c) on legislation.gov.uk has no "under rule 14.12
-  ... or rule 26.2" limitation (words omitted by S.I. 2011/3103, r 6(a));
-  any such transfer or sending counts. -/
+  [QA r13-4-1-c-justice] legislation.gov.uk has no words after "home court"
+  (the words "under rule 14.12 (admission – determination of rate of payment
+  by judge) or rule 26.2 (automatic transfer)" were omitted by
+  S.I. 2011/3103, r 6(a), from 19 March 2012); justice.gov.uk still prints
+  them. Any transfer or sending to another defendant's home court counts. -/
   notAlreadyTransferred : Bool
   /-- (1)(d), (1B)(d): the defendant is an individual. -/
   defendantIndividual : Bool
@@ -264,9 +275,10 @@ structure Venue where
   /-- (1B)(b): the claim has been started in the Civil National Business
   Centre.
 
-  Source check: r 13.4(1B)(b) as amended by S.I. 2023/788, r 6 (from
-  14 August 2023) names the Civil National Business Centre in place of the
-  County Court Money Claims Centre. -/
+  [QA r13-4-1b-b-justice] S.I. 2023/788, r 6 (from 14 August 2023)
+  substituted "Civil National Business Centre" for "County Court Money Claims
+  Centre". justice.gov.uk still prints "(b) the claim has been started in the
+  County Court Money Claims Centre;". -/
   startedInCNBC : Bool
   /-- (1B)(c): not yet sent to a County Court hearing centre. -/
   notSentToHearingCentre : Bool
@@ -304,13 +316,32 @@ aside, where (a) the claimant claimed a remedy in addition to one in
 r 12.4(1) and (b) abandoned that claim in the request for judgment
 (`Part12.Sought.otherRemedyAbandoned`).
 
-Source check: r 13.6(b) on legislation.gov.uk still refers to abandonment
-"in accordance with rule 12.4(3)"; since Part 12 was substituted by S.I.
-2022/101 the abandonment provision is r 12.4(4) (r 12.4(3) now requires an
-application). This is a stale cross-reference in the official text, on
-both sites (QA note: A2). We read the cross-reference as meaning r 12.4(4). -/
+[QA r13-6-b] r 13.6(b) on both sites reads "abandoned his claim for that
+remedy in order to obtain default judgment on request in accordance with
+rule 12.4(3)". Since Part 12 was substituted by S.I. 2022/101 (6 April
+2022), r 12.4(3) requires "an application in accordance with Part 23", and
+the abandonment provision ("abandons that claim in their request for
+judgment") is r 12.4(4). Modelling choice: the cross-reference is read as
+r 12.4(4), so the condition is that the other remedy was abandoned
+(`Part12.Sought.otherRemedyAbandoned`). `restoredLiteral_never` shows the
+literal reading. -/
 def restored (s : Part12.Sought) (setAside : Bool) : Bool :=
   additionalRemedyClaimed s && s.otherRemedyAbandoned && setAside
+
+/-- [QA r13-6-b] r 13.6(b) read literally: the other remedy was abandoned
+to obtain default judgment "on request in accordance with rule 12.4(3)".
+r 12.4(3) is the application route (`Part12.Procedure.application`), so the
+judgment must be one obtained both on request and by application. -/
+def restoredLiteral (s : Part12.Sought) (setAside : Bool) : Bool :=
+  additionalRemedyClaimed s && s.otherRemedyAbandoned
+    && (s.procedure == .request && s.procedure == .application) && setAside
+
+/-- [QA r13-6-b] Read literally, r 13.6 never restores an abandoned claim:
+no judgment is obtained on request under the paragraph that requires an
+application. -/
+theorem restoredLiteral_never (s : Part12.Sought) (b : Bool) :
+    restoredLiteral s b = false := by
+  cases h : s.procedure <;> simp [restoredLiteral, h]
 
 theorem restored_iff (s : Part12.Sought) (h1 : additionalRemedyClaimed s = true)
     (h2 : s.otherRemedyAbandoned = true) (b : Bool) : restored s b = b := by
@@ -328,7 +359,11 @@ theorem abandoned_request_restored (s : Part12.Sought) (h1 : additionalRemedyCla
 /-! ## r 13.1: scope -/
 
 /-- r 13.1: Part 13 applies to judgments entered under Part 12. Structural:
-`EnteredJudgment` is that judgment. -/
+`EnteredJudgment` is that judgment.
+
+[QA r13-1-note-justice] The note to r 13.1 on CCR Order 22 r 10 was
+omitted by S.I. 2014/407, r 9(a), from 22 April 2014; justice.gov.uk still
+prints it. -/
 def scope : String := "judgments entered under Part 12"
 
 /-! ## Examples
@@ -375,6 +410,16 @@ example : (EnteredJudgment.mk { baseClaim with defenceFiledOn := some (ofYMD 202
 the r 13.3 power still exists. -/
 example : (Application.mk (EnteredJudgment.mk baseClaim (ofYMD 2025 3 21)
     .inDefaultOfAcknowledgment false) true false true false).courtMaySetAside := by
+  decide
+
+/-- [QA r13-6-b] A claim for £5,000 and an injunction; the claimant abandons
+the injunction in a request for judgment in default of defence (r 12.4(4)),
+and the judgment is set aside. Read as r 12.4(4), the injunction claim is
+restored; read literally, it is not. -/
+example :
+    let s : Part12.Sought := ⟨.inDefaultOfDefence, ⟨true, false, false, true⟩, true,
+      .notCostsOnly, ⟨false, false, false, false, false, false, false⟩⟩
+    s.procedure = .request ∧ restored s true = true ∧ restoredLiteral s true = false := by
   decide
 
 end Part13

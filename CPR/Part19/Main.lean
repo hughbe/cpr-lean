@@ -61,39 +61,55 @@ rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch Part 19. The
 Section I–III structure and the 2023 renumbering (S.I. 2023/105 r 12) match
 this file. Differences from the justice.gov.uk text, and how the model treats them:
 
-* **r 19.2(4)**: both sites print no connector between (a) and (b), so this
-  is a point in the official text, not a difference between the sites.
-  S.I. 2023/105 r 12(2) provides "In rule 19.2(4)(a), at the end, omit
-  'and'" and inserts nothing, so the pre-6 April 2023 test was conjunctive.
-  The instrument's explanatory note and memorandum describe the Part 19
-  changes as simplification only and do not say the test was meant to
-  change, so the rule is now ambiguous on its face (QA note: A1 with A3
-  effect). The model adopts the disjunctive reading as a modelling choice and the
-  conjunctive reading is identified as the pre-2023 rule. (The
-  legislation.gov.uk annotation mislabels this as "rule 19.4(a)"; QA note:
-  A4.)
-* **r 19.13(9)**: the justice.gov.uk page drops sub-paragraph (a), a
-  justice.gov.uk error; the official text is fine (QA note: B2). The
-  legislation.gov.uk text applies (a) r 10.4 and (b) r 10.5, the latter with
-  references to the defendant read as references to the person served.
-  Modelled (`R19_13_9.applies`, `NoticeAcknowledgment`).
-* **r 19.13(7)**: "the remedy claimed" (word substituted by S.I. 2023/105
-  r 12(14)(d); justice.gov.uk still has "relief", QA note: B1); the docstring
-  follows legislation.gov.uk. r 19.13(6) reads "as if he were a party" and r 19.23(3)
-  "not binding on him" (S.I. 2023/105 changed only the other pronouns);
-  no effect on the model.
+* **r 19.2(4)** [QA r19-2-4]: both sites print no connector between (a)
+  and (b), so this is a point in the official text, not a difference
+  between the sites. S.I. 2023/105 r 12(2) provides "In rule 19.2(4)(a), at
+  the end, omit 'and'" and inserts nothing, so the test before 6 April 2023
+  was conjunctive. The instrument's explanatory note and memorandum
+  describe the Part 19 changes as simplification and do not say the test was
+  meant to change, so the rule is now ambiguous on its face. The model
+  adopts the disjunctive reading as a modelling choice (`r19_2Power`); the
+  conjunctive reading is the pre-2023 rule (`r19_2_4_conjunctive`), and
+  `substitution_readings_differ` shows a case on which they part.
+* **r 19.2, annotation F4** [QA r19-2-annotation-f4]: legislation.gov.uk
+  annotates the omission at the end of r 19.2(4)(a) as "Word in rule
+  19.4(a) omitted (6.4.2023)"; S.I. 2023/105 r 12(2) amends r 19.2(4)(a).
+  No effect on the rule.
+* **r 19.2(3)** [QA r19-2-3]: legislation.gov.uk reads "if it is not
+  desirable for that person to be party to the proceedings", as in
+  S.I. 2000/221 Sch 2 as made ("a" missing); justice.gov.uk reads "to be a
+  party" without comment. See `r19_2Power`.
+* **r 19.13(9)** [QA r19-13-9-justice]: the justice.gov.uk page drops
+  sub-paragraph (a); the official text is fine. The legislation.gov.uk text
+  applies (a) r 10.4 and (b) r 10.5, the latter with references to the
+  defendant read as references to the person served. Modelled
+  (`R19_13_9.applies`, `NoticeAcknowledgment`).
+* **r 19.13(7)** [QA r19-13-7-justice]: legislation.gov.uk reads "so as
+  substantially to alter the remedy claimed"; justice.gov.uk reads "relief".
+  The version in force on 5 April 2023 (then r 19.8A(7)) already read
+  "remedy"; S.I. 2023/105 r 12(14)(d) substituted only "them" for "him".
+  No effect on the model (`mayDirectNotBound`).
+* **r 19.13(6) and (8)(b)** [QA r19-13-6-8-b]: S.I. 2023/105 r 12(14)(c)
+  and (e)(ii)(aa) substituted "they" for "he" once in each paragraph, which
+  leaves "they will be bound by any judgment given in the claim as if he were
+  a party" in (6) and "provided they acknowledges service" in (8)(b).
+  justice.gov.uk prints "as if they were a party" in (6) and "they
+  acknowledges" in (8)(b). Grammar only (`noticeStatus`,
+  `mayApplyToSetAside`).
 * **r 19.22(2)(d)**: "Business and Property Division" / "President of the
   Business and Property Division" substituted for "Chancery Division" /
   "Chancellor of the High Court" by S.I. 2026/817 r 7, in force 1 October
   2026 (immediately after the Senior Courts (Transfer, Amendment and
   Consequential Provision) Order 2026). The justice.gov.uk page shows
-  this text and `GLO.Venue` models it; see the `Source check:` note in
+  the same text and `GLO.Venue` models it; see the `Source check:` note in
   `DerivativeAndGroup.lean`.
 * r 19.2(1) cross-reference "19.6" (S.I. 2024/106 r 5, 6 April 2024): as
-  modelled. Other differences are pronouns and punctuation only.
-* r 19.2(3) reads "for that person to be party" on legislation.gov.uk, as in
-  S.I. 2000/221 Sch 2 as made ("a" missing; QA note: A1, trivial);
-  justice.gov.uk silently reads "to be a party".
+  modelled.
+* [QA b3-part19] Other differences on justice.gov.uk are cosmetic:
+  "judgements" in the r 19.13 heading, "(GL)" for "(gl)", "them" for "him"
+  in r 19.23(3) ("not binding on him" on legislation.gov.uk), r 19.7(3) "may
+  order that person" for "may order that that person", and the layout of the
+  paragraph numbers.
 -/
 
 namespace CPR
@@ -146,19 +162,22 @@ structure Desirability where
 
 /-- r 19.2(2)–(4): when the r 19.2 power exists for each kind of change.
 
-Modelling choice: r 19.2(4)(a) and (b) are printed with no "and" or "or"
-between them. We read them as alternatives (either suffices), matching how
-para (2) is drawn; `r19_2_4_conjunctive` gives the stricter reading and
-`conjunctive_imp_disjunctive` shows every change allowed on that reading is
-allowed on ours.
+[QA r19-2-4] Modelling choice: r 19.2(4)(a) and (b) are printed with no
+"and" or "or" between them: "(a) the existing party’s interest or liability
+has passed to the new party; (b) it is desirable to substitute the new party
+so that the court can resolve the matters in dispute in the proceedings."
+S.I. 2023/105 r 12(2) omitted the "and" at the end of (a) from 6 April 2023
+and inserted nothing; the instrument's explanatory material describes the
+change as simplification and does not say the test was meant to change. The
+rule is therefore ambiguous on its face. The model reads (a) and (b) as
+alternatives, as in para (2); `r19_2_4_conjunctive` gives the stricter,
+pre-2023 reading, `conjunctive_imp_disjunctive` shows every substitution
+allowed on that reading is allowed on this one, and
+`substitution_readings_differ` shows the converse fails.
 
-Source check: legislation.gov.uk (current to 14 December 2026) and
-justice.gov.uk both have the gap. It results from S.I. 2023/105 r 12(2),
-which omitted the "and" at the end of r 19.2(4)(a) from 6 April 2023 and
-inserted nothing in its place. The instrument's explanatory material
-describes the change as simplification and does not say the test was meant
-to change, so the gap does not settle which reading is right: the rule is
-ambiguous on its face (QA note: A1 with A3 effect). -/
+[QA r19-2-3] r 19.2(3) reads "if it is not desirable for that person to be
+party to the proceedings" ("a" missing, as in S.I. 2000/221 Sch 2 as made);
+the `.remove` case models it. Wording only. -/
 def r19_2Power (d : Desirability) : Change → Bool
   | .add => d.toResolveAllMatters || (d.connectedIssue && d.toResolveConnectedIssue)
   | .remove => d.notDesirableAsParty
@@ -174,6 +193,15 @@ theorem conjunctive_imp_disjunctive (d : Desirability)
     (h : r19_2_4_conjunctive d = true) : r19_2Power d .substitute = true := by
   simp only [r19_2_4_conjunctive, Bool.and_eq_true] at h
   simp [r19_2Power, h.1]
+
+/-- [QA r19-2-4] The two readings of r 19.2(4) differ: where the claimant's
+interest has passed to an assignee ((a) met) but substitution is not needed
+to resolve the matters in dispute ((b) not met), the disjunctive reading
+allows substitution and the conjunctive reading does not. -/
+theorem substitution_readings_differ :
+    let d : Desirability := ⟨false, false, false, false, true, false⟩
+    r19_2Power d .substitute = true ∧ r19_2_4_conjunctive d = false := by
+  decide
 
 /-- r 19.6(1)(a)–(c): the enactment under which the limitation period runs. -/
 inductive Enactment where
@@ -834,6 +862,10 @@ inductive NoticeStatus where
 /-- r 19.13(5)–(6): the status of a person served with notice of a claim on
 day `served`, given when (if ever) they acknowledged service.
 
+[QA r19-13-6-8-b] r 19.13(6) reads "they will be bound by any judgment given
+in the claim as if he were a party": S.I. 2023/105 r 12(14)(c) replaced only
+the first "he". Grammar only.
+
 Modelling choice: "within 14 days" is read as within 14 days after service
 of the notice; an acknowledgment filed later is treated as no
 acknowledgment, so the person is bound under r 19.13(6) without becoming a
@@ -861,9 +893,11 @@ theorem acknowledge_in_time_party (cal : Calendar) (served a : Date)
 remedy claimed, the court may direct that the person is not bound unless
 re-served with a further notice and the amended claim form.
 
-Source check: legislation.gov.uk reads "remedy" (word substituted by
-S.I. 2023/105 r 12(14)(d)); justice.gov.uk still has "relief" (QA note: B1).
-The model is unaffected. -/
+[QA r19-13-7-justice] legislation.gov.uk reads "substantially to alter the
+remedy claimed"; justice.gov.uk reads "relief". The version in force on
+5 April 2023 (then r 19.8A(7)) already read "remedy", and S.I. 2023/105
+r 12(14)(d) substituted only "them" for "him" in this paragraph. The model
+is unaffected. -/
 abbrev mayDirectNotBound (amendedSubstantially : Bool) : Prop := amendedSubstantially = true
 
 /-- r 19.13(8)(b)(i): a person served with notice of a judgment or order on
@@ -872,7 +906,11 @@ acknowledged service by then and apply within 28 days after service.
 
 Modelling choice: the 28 days is read as attaching to the application under
 para (8)(b)(i), with the acknowledgment a precondition filed no later than the
-application. -/
+application.
+
+[QA r19-13-6-8-b] r 19.13(8)(b) reads "may, provided they acknowledges
+service": S.I. 2023/105 r 12(14)(e)(ii)(aa) substituted "they" for "he" and
+left the verb. Grammar only. -/
 abbrev mayApplyToSetAside (cal : Calendar) (served : Date) (aos : Option Date) (app : Date) :
     Prop :=
   (∃ a, aos = some a ∧ a.num ≤ app.num) ∧ withinDaysAfter cal 28 served app
@@ -885,9 +923,9 @@ theorem setAside_deadline (cal : Calendar) (served a app : Date)
 
 /-! ### r 19.13(9): Part 10 rules that apply
 
-Source check: the justice.gov.uk page prints only sub-paragraph (b) of
-r 19.13(9), a justice.gov.uk error (QA note: B2). The legislation.gov.uk text (S.I. 1998/3132 as amended, current
-to 14 December 2026) reads: "(9) The following rules of Part 10
+[QA r19-13-9-justice] The justice.gov.uk page prints only sub-paragraph
+(b) of r 19.13(9). The legislation.gov.uk text (current to 14 December 2026)
+reads: "(9) The following rules of Part 10
 (acknowledgment of service) apply— (a) rule 10.4; and (b) rule 10.5, subject
 to the modification that references to the defendant are to be read as
 references to the person served with the notice." -/
@@ -906,7 +944,8 @@ inductive Part10Rule where
   | other
   deriving DecidableEq, Repr
 
-/-- r 19.13(9): only rr 10.4 and 10.5 apply to a r 19.13 notice. -/
+/-- r 19.13(9): only rr 10.4 and 10.5 apply to a r 19.13 notice.
+[QA r19-13-9-justice] justice.gov.uk omits "(a) rule 10.4; and". -/
 def applies : Part10Rule → Bool
   | .other => false
   | _ => true

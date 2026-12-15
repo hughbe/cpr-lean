@@ -8,11 +8,13 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/86> (up to date to
 S.I. 2014/407), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-86-stakeholder-claims-and-applications>
 (page "Updated: Monday, 30 January 2017"). The legislation.gov.uk text is modelled. The two texts are
-word-for-word identical (only quotation-mark styles differ). Both print the
-heading of r 86.3 as "Powers of court hearing a stakeholder application"
-and the contents entry as "Powers of the court hearing …", and both read
-"all other persons who, so far as they are aware, asserts a claim" in
-r 86.2(5) (QA note: A1, a slip in the official text for "assert").
+word-for-word identical (only quotation-mark styles differ) [QA b3-part86].
+Both print the heading of r 86.3 as "Powers of court hearing a stakeholder
+application" and the contents entry as "Powers of the court hearing …"
+[QA r86-2-5]. Both also read "on all other persons who, so far as
+they are aware, asserts a claim to the subject matter of the stakeholder
+application" in r 86.2(5): the verb should agree with "persons" ("assert").
+The slip has no effect on the rule (see `servedEveryone`).
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -152,7 +154,11 @@ theorem existing_claim_not_part8 (a : Application) (h : a.inExistingClaim = true
   simp [Application.requiredForm, h, hf] at hform
 
 /-- r 86.2(5): the stakeholder serves everyone who, so far as it is aware,
-asserts a claim to the subject-matter. -/
+asserts a claim to the subject-matter.
+
+[QA r86-2-5] The official text reads "all other persons who, so far as they
+are aware, asserts a claim"; "asserts" is read as "assert", agreeing with
+"persons". -/
 def servedEveryone (knownClaimants served : List Nat) : Bool :=
   knownClaimants.all (fun c => served.contains c)
 

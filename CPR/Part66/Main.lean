@@ -11,8 +11,16 @@ Sources:
   (page "Updated: Thursday, 6 April 2023").
 
 Differences: none of substance. justice.gov.uk prints r 66.6(1)(b) as
-"Omitted" where legislation.gov.uk shows it as omitted (22 April 2014);
-otherwise only footnotes and amendment markers differ.
+"Omitted" where legislation.gov.uk shows it as omitted (22 April 2014), and
+ends (a) with "; and;"; otherwise only footnotes and amendment markers
+differ [QA b3-part66].
+
+## Points in the official text
+
+* r 66.7(1)(c) [QA r66-7-1-c]: the bar on sequestration of money due from the
+  Crown is tied to "an order for the appointment of a sequestrator under RSC
+  Order 45", and RSC Order 45 was omitted in 2014. See `MoneyOrder`,
+  `SequestrationSource`, `r66_7_1_c_bars_nothing`.
 
 Part 66 itself says nothing about default or summary judgment: those
 restrictions are in r 12.4(5) and r 24.4(2), which both borrow the
@@ -277,9 +285,11 @@ inductive MoneyOrder
   | thirdPartyDebt
   /-- (b) appointment of a receiver (Part 69). -/
   | receiver
-  /-- (c) appointment of a sequestrator (RSC Order 45). RSC Order 45 was
-  omitted on 6 April 2014 (S.I. 2014/407, r 37(b)); sequestration is now
-  governed by Parts 81 and 83, so the reference is stale (QA note: A2). -/
+  /-- (c) "an order for the appointment of a sequestrator under RSC Order
+  45". [QA r66-7-1-c] RSC Order 45 (Sch 1) was omitted on 6 April 2014
+  (S.I. 2014/407, r 37(b)); writs of sequestration are now governed by
+  Part 83 (rr 83.2(3)(g), 83.14A) and Part 81. Rule 66.6(1)(a) was updated to
+  refer to "Parts 69 to 73, 81, 83, 84 and 89", but r 66.7(1)(c) was not. -/
   | sequestrator
   deriving DecidableEq, Repr
 
@@ -297,6 +307,37 @@ def CrownMoney.isDueFromCrown (m : CrownMoney) : Bool :=
 /-- r 66.7(1): none of the three orders may be made, or have effect, in
 respect of money due from the Crown. -/
 abbrev mayMakeOver (_o : MoneyOrder) (m : CrownMoney) : Prop := m.isDueFromCrown = false
+
+/-- The provision under which sequestration is ordered. -/
+inductive SequestrationSource
+  /-- RSC Order 45, the provision r 66.7(1)(c) names; omitted in 2014. -/
+  | rscOrder45
+  /-- Part 81 (contempt of court). -/
+  | part81
+  /-- Part 83 (writs of sequestration, rr 83.2(3)(g), 83.14A). -/
+  | part83
+  deriving DecidableEq, Repr
+
+/-- Whether sequestration can now be ordered under the provision. -/
+def SequestrationSource.inForce : SequestrationSource → Bool
+  | .rscOrder45 => false
+  | _ => true
+
+/-- r 66.7(1)(c) read literally: it bars a sequestration over money due from
+the Crown only where the order is made "under RSC Order 45". -/
+def r66_7_1_c_bars (src : SequestrationSource) (m : CrownMoney) : Bool :=
+  src == .rscOrder45 && m.isDueFromCrown
+
+/-- [QA r66-7-1-c] Read literally, r 66.7(1)(c) bars only sequestration under
+a provision that no longer exists, so the bar attaches to nothing. -/
+theorem r66_7_1_c_bars_nothing (src : SequestrationSource) (m : CrownMoney)
+    (h : r66_7_1_c_bars src m = true) : src.inForce = false := by
+  cases src <;> simp_all [r66_7_1_c_bars, SequestrationSource.inForce]
+
+/-- [QA r66-7-1-c] A writ of sequestration under Part 83 over money due from the
+Crown is not caught by the literal words of r 66.7(1)(c). -/
+example : r66_7_1_c_bars .part83 ⟨true, false, false⟩ = false ∧
+    r66_7_1_c_bars .rscOrder45 ⟨true, false, false⟩ = true := by decide
 
 /-- r 66.7(1)(b), (2): no receiver over money merely alleged to be accruing
 due from the Crown. -/

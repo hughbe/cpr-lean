@@ -65,15 +65,27 @@ Part 3). Although dated 5 September 2023, the justice.gov.uk page already
 carries the later amendments, and the two texts agree except:
 * r 3.18(c): legislation.gov.uk cross-refers to comments under "rule 3.15(4)
   or 3.17(3)"; the justice.gov.uk page has "rule 3.17(3)" only, which never
-  was the law (QA note: B2; justice.gov.uk error).
+  was the law [QA r3-18-c-justice].
   Modelled (`CostsManagement.StandardBasisAssessment`, in `Costs.lean`).
 * r 3.16(2) omitted by S.I. 2026/817 (1 Oct 2026); both sources show it as
   omitted. Not modelled.
 * Wording only: r 3.7(8)(a) "at which a claimant" (justice.gov.uk "the
   claimant"); table-of-contents heading of r 3.5A; r 3.5(3) "deliver the
-  goods" (justice.gov.uk drops "the"); other cosmetic points (QA B3).
-* The legislation.gov.uk contents table has no entries for rr 3.6A and
-  3.15A, both in force (QA note: A1, minor); justice.gov.uk lists r 3.15A.
+  goods" (justice.gov.uk drops "the"); stray closing marks "'; and" at the
+  end of rr 3.3(8) and 3.7(5)(b); section headings in capitals; footnote
+  numbers run into Act years [QA b3-part3].
+* [QA part3-contents] The legislation.gov.uk contents table has no entries
+  for r 3.6A or r 3.15A, both in force: it runs "Setting aside judgment
+  entered after striking out | Rule 3.6" straight to "Sanctions for
+  non-payment of certain fees by the claimant | Rule 3.7", and "Costs
+  management orders | Rule 3.15" straight to "Costs management conferences
+  | Rule 3.16". justice.gov.uk lists r 3.15A ("Revision and variation of
+  costs budgets on account of significant developments ('variation costs')")
+  but not r 3.6A. Both rules are modelled (`rule36ADestination`;
+  `CostsManagement.VariationParticulars` in `Costs.lean`).
+* [QA r3-12-1-d] r 3.12(1)(d) reads "where the proceeding are the subject of
+  fixed costs or scale costs"; "proceeding" should be plural. Wording only
+  (`CostsManagement.Claim.fixedOrScaleCosts` in `Costs.lean`).
 Also confirmed against legislation.gov.uk (both sources agree):
 * r 3.1(2): (bb) renumbered (c), old (c)–(ll) renumbered (d)–(n), new (o)
   "order the parties to engage in alternative dispute resolution" and old
@@ -903,7 +915,8 @@ the civil restraint order regime is in a practice direction. -/
 inductive Section42Order | civilProceedingsOrder | allProceedingsOrder
   deriving DecidableEq, Repr
 
-/-- r 3.11(1): every such order includes provision for applying for leave. -/
+/-- r 3.11(1): every such order "shall include provision for applying to
+begin, continue or make any application in any civil proceedings". -/
 def Section42Order.includesApplicationProvision (_ : Section42Order) : Bool := true
 
 end Part03

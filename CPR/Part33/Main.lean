@@ -41,10 +41,15 @@ Checked 14 December 2026 against
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 33).
 No differences of substance (rr 33.1–33.9, incl. r 33.3(aa) and r 33.9, as
-on the page; legislation.gov.uk's table of contents omits r 33.9 but the
-rule is in the body). The omission is in the official text, not a
-legislation.gov.uk slip: S.I. 2000/2092 r 15, as made, inserted r 33.9
-without amending the table (QA note: A1).
+on the page).
+
+## Points in the official text
+
+* [QA part33-contents] The contents table ends at r 33.8 ("Evidence of
+  consent of trustee to act") and has never listed r 33.9, "Human Rights",
+  which S.I. 2000/2092 r 15 inserted (2 October 2000) without amending the
+  table; legislation.gov.uk reproduces the text faithfully. justice.gov.uk
+  lists r 33.9.
 -/
 
 namespace CPR

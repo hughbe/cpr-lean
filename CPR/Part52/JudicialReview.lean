@@ -170,20 +170,32 @@ abbrev EATTrigger.inTime (cal : Calendar) (t : EATTrigger) (applied : Date) : Pr
 that the EAT notice or direction be of no effect, but only if the permission
 test is met.
 
-Modelling choice: the rule refers to "the test for the grant of permission
-to appeal under rule 52.6(2)", but r 52.6(2) states no test (it allows
-issues to be limited and conditions imposed); the test is in r 52.6(1),
-which is what is used here.
+[QA r52-11-3] r 52.11(3) ends "but such a direction shall not be given unless
+the test for the grant of permission to appeal under rule 52.6(2) is met".
+r 52.6(2) states no test: it lets an order giving permission "limit the
+issues to be heard" and "be made subject to conditions"
+(`r52_6_paragraphStatesTest`, `r52_6_2_states_no_test`). The test is in
+r 52.6(1) ("permission to appeal may be given only where— (a) the court
+considers that the appeal would have a real prospect of success; or
+(b) there is some other compelling reason for the appeal to be heard"). The
+reference has been to r 52.6(2) since S.I. 2016/788, Sch, as made.
 
-Source check (14 December 2026): the legislation.gov.uk revised text of
-r 52.11(3) still reads "under rule 52.6(2)" (no amendment recorded), hence
-this modelling choice. The slip is
-in the official text and dates from S.I. 2016/788, Sch, as made (QA note:
-A1). -/
+Modelling choice: the r 52.6(1) test is used. -/
 abbrev mayDirectNoEffect (realProspect otherCompellingReason : Bool) : Prop :=
   realProspect = true ∨ otherCompellingReason = true
 
 theorem noEffect_needs_test : ¬ mayDirectNoEffect false false := by decide
+
+/-- Which paragraphs of r 52.6 state a test for permission to appeal:
+(1) does; (2) only allows issues to be limited and conditions imposed. -/
+def r52_6_paragraphStatesTest : Nat → Bool
+  | 1 => true
+  | _ => false
+
+/-- **r 52.11(3)** [QA r52-11-3]: the paragraph it names, r 52.6(2), states
+no test; the only test in r 52.6 is in paragraph (1). -/
+theorem r52_6_2_states_no_test :
+    r52_6_paragraphStatesTest 2 = false ∧ r52_6_paragraphStatesTest 1 = true := ⟨rfl, rfl⟩
 
 end Part52
 end CPR

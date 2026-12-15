@@ -164,6 +164,10 @@ structure ExceptionalDisbursementsApplication where
 
 /-- r 84.14(2)–(3).
 
+[QA r84-14-2-b] r 84.14(2)(b) reads "evidence that the disbursements to
+which the application relate are necessary": the subject of "relate" is
+"the application", so it should read "relates". The slip has no effect.
+
 Modelling choice: (i) r 84.14(2)(b) asks for evidence of necessity "having
 regard to all the circumstances including" (i) the sum to be recovered and
 (ii) the nature and value of the goods; the evidence is treated as
@@ -238,13 +242,32 @@ structure FeeAssessmentEvidence where
 
 /-- r 84.16(3).
 
-Modelling choice: the paragraph lists (a)–(e) joined by "or", which read
-literally means any one suffices; but (a), the amount in dispute, is needed
-whatever the dispute is about. We require (a) and at least one of (b)–(e)
-(the grounds of dispute). -/
+[QA r84-16-3] The paragraph lists (a)–(e) joined by "or" ("(d) … under
+regulation 12 of the Fees Regulations; or (e) where the dispute concerns the
+amount of the percentage fee …"), which read literally means any one
+suffices (`sufficientLiteral`); but (a), "evidence of the amount of fees or
+disbursements in dispute", is needed whatever the dispute is about, since
+under reg 16 of the Fees Regulations the court assesses the amounts
+recoverable. Items (b)–(e) are alternative grounds. (b) also speaks of "fees
+or expenses" where the rest of the rule says "fees or disbursements".
+
+Modelling choice: we require (a) and at least one of (b)–(e) (the grounds of
+dispute). -/
 def FeeAssessmentEvidence.sufficient (e : FeeAssessmentEvidence) : Bool :=
   e.amountInDispute &&
     (e.settledBeforeStage || e.regulation11 || e.regulation12 || e.sumToBeRecovered)
+
+/-- [QA r84-16-3] r 84.16(3) read literally: any one of (a)–(e) suffices. -/
+def FeeAssessmentEvidence.sufficientLiteral (e : FeeAssessmentEvidence) : Bool :=
+  e.amountInDispute || e.settledBeforeStage || e.regulation11 || e.regulation12 ||
+    e.sumToBeRecovered
+
+/-- [QA r84-16-3] An application under item (b) alone, with no evidence of
+the amount in dispute, complies with r 84.16(3) as written but not as
+modelled. -/
+theorem fee_assessment_readings_differ :
+    (FeeAssessmentEvidence.mk false true false false false).sufficientLiteral = true ∧
+      (FeeAssessmentEvidence.mk false true false false false).sufficient = false := ⟨rfl, rfl⟩
 
 /-- r 84.16(1)(a): exceptional disbursements are outside r 84.16 (they are
 dealt with under r 84.14). -/
@@ -311,16 +334,44 @@ structure Complaint where
   hearing : Date
   /-- (3) the day a copy was sent to "the applicant".
 
-  Modelling choice: r 84.17(b) gives "applicant" its meaning in reg 2 of the
-  Certification Regulations ("a person applying for a certificate"), which
-  cannot be right for a complaint under reg 9(1); the copy is taken to go to
-  the certificated person complained of (the person r 84.20(4)–(5) and
-  reg 9(4) refer to). -/
+  [QA r84-20-3] r 84.20(3) reads "A copy of the complaint must be sent to the
+  applicant at least 14 days before the hearing, and the applicant may
+  respond both in writing and at the hearing". r 84.17(b) gives "applicant"
+  its meaning in reg 2 of the Certification Regulations ("a person applying
+  for a certificate to be issued under section 64 of the Act"), who has no
+  part in a complaint under reg 9(1); reg 9(4) requires the certificated
+  person to be given a copy and an opportunity to respond, and r 84.20(4)–(5)
+  also refer to "the certificated person" (`complaintCopyRecipient`).
+  Modelling choice: the copy is taken to go to the certificated person
+  complained of. -/
   copySentOn : Date
   /-- (5)(a) the complaint discloses no reasonable grounds. -/
   noReasonableGrounds : Bool
   /-- (5)(b) the complaint is an abuse of the court's process. -/
   abuseOfProcess : Bool
+
+/-- Persons concerned in Section IV proceedings (r 84.17(b)). -/
+inductive CertificationRole
+  /-- A person applying for a certificate. -/
+  | applicant
+  /-- A person to whom a certificate has been issued. -/
+  | certificatedPerson
+  /-- A person making a complaint under reg 9(1). -/
+  | complainant
+  deriving DecidableEq, Repr
+
+/-- [QA r84-20-3] Who receives the copy of a complaint and may respond:
+`literal` for the words of r 84.20(3), otherwise the modelled reading. -/
+def complaintCopyRecipient (literal : Bool) : CertificationRole :=
+  if literal then .applicant else .certificatedPerson
+
+/-- [QA r84-20-3] Read literally, r 84.20(3) sends the copy to, and gives the
+right to respond to, an applicant for a certificate, not the certificated
+person against whom the complaint is made. -/
+theorem complaint_copy_readings_differ :
+    complaintCopyRecipient true = .applicant ∧
+      complaintCopyRecipient false = .certificatedPerson ∧
+      complaintCopyRecipient true ≠ complaintCopyRecipient false := by decide
 
 /-- r 84.20(3): copy sent "at least 14 days before the hearing". -/
 abbrev Complaint.copyInTime (cal : Calendar) (c : Complaint) : Prop :=

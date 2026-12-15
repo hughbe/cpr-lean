@@ -21,6 +21,17 @@ in Section VIII or Table 15.
 | r 45.56 | omitted (revoked): omitted on 6 April 2024 by S.I. 2024/106 r 9(7) (Source check, 14 Dec 2026) |
 
 **Money is in pence.**
+
+## Points in the official text
+
+* [QA r45-54-1] r 45.54(1) is printed "(1) ) In Table 15, the reference to
+  the number of defendants is to the number of active defendants against
+  whom the claimant obtains a settlement or an award of damages.", with a
+  stray ")".
+* [QA pd45-table15-defendants] Table 15 has columns for "1 Defendant",
+  "2 Defendants" and "3 Defendants" only, and r 45.53(1) allows only "the
+  fixed costs in Table 15". For four or more active defendants the table
+  gives no figure (`table15_no_figure_four_defendants`).
 -/
 
 namespace CPR
@@ -82,7 +93,8 @@ def Litigation.toNat : Litigation → Nat
 
 /-- **Table 15, Stage A (pre-litigation)**, pence, by number of defendants
 (`r 45.54(1)`: active defendants against whom the claimant obtains a
-settlement or award).
+settlement or award; [QA r45-54-1] the paragraph is printed with a stray
+")" after "(1)").
 
 | | 1 defendant | 2 defendants | 3 defendants |
 |---|---|---|---|
@@ -91,8 +103,9 @@ settlement or award).
 | 3A | £4,129 | £4,749 | £5,368 |
 | 3B | £4,749 | £5,368 | £5,988 |
 
-Modelling choice: the table has columns for 1, 2 and 3 defendants only;
-for any other number the result is `none` (the table is silent). -/
+[QA pd45-table15-defendants] Modelling choice: the table has columns for
+1, 2 and 3 defendants only; for any other number the result is `none` (the
+table is silent). -/
 def table15Pre (s : PreLitigation) (n : Nat) : Option Nat :=
   match s, n with
   | .s2A, 1 => some (pounds 2994)
@@ -165,6 +178,12 @@ def table15 (s : PreLitigation) (l : Litigation) (n : Nat) : Option Nat :=
       | .L2 => a1 + a2
       | .L3 => a1 + a2 + a3)
   | _, _, _, _ => none
+
+/-- [QA pd45-table15-defendants] With four active defendants Table 15 gives
+no figure at any stage, though r 45.53(1) allows only Table 15 costs. -/
+theorem table15_no_figure_four_defendants (s : PreLitigation) (l : Litigation) :
+    table15 s l 4 = none := by
+  cases s <;> cases l <;> rfl
 
 /-- r 45.53(2): additional pre-litigation advice is within Stage A and not
 separately recoverable. -/

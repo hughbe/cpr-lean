@@ -38,30 +38,37 @@ changes" box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, which do not
 touch Part 30). Differences from the justice.gov.uk page; the model follows the
 legislation.gov.uk text:
 
-* r 30.1: the note "(Rule 26.2 provides for automatic transfer in certain
-  cases)" was omitted on 19.3.2012 by S.I. 2011/3103; r 30.1(1) reads
-  "between the High Court and the County Court" (S.I. 2014/407). Docstrings
-  follow legislation.gov.uk.
-* r 30.2(2) (orders where proceedings were started in the wrong county
-  court: transfer, continue or strike out) was omitted on 22.4.2014 by
-  S.I. 2014/407, r 15(c)(iii); the page still prints it. It is not
-  modelled.
-* r 30.2(3): an application is now only "for an order under paragraph (1)"
-  (the words "or (2)" omitted by S.I. 2014/407, r 15(c)(iv)(aa)).
-* r 30.3(1)(a): "s.40(2), 41(1) or 42(2)" and "the County Court" (the page
-  has "section 40(2)" and the pre-2014 "a county court"); no difference of
-  substance.
-* r 30.8(1): the page's duplicated "of of" is a typo; no substance.
+* [QA r30-1-r30-3-1-a] r 30.1(1) reads "between the High Court and the County
+  Court" (S.I. 2014/407 r 15(b)); the page has "between the High Court and
+  the county courts". The note "(Rule 26.2 provides for automatic transfer
+  in certain cases)", omitted on 19.3.2012 by S.I. 2011/3103 r 10, is still
+  on the page, and r 26.2 no longer provides for automatic transfer. In
+  r 30.3(1)(a) the page has "(transfer between the High Court and a county
+  court)" for "(transfer between the High Court and the County Court)".
+  Docstrings follow legislation.gov.uk.
+* [QA r30-2-2-3] r 30.2(2) (orders where proceedings were started in the
+  wrong county court: transfer, continue or strike out) was omitted on
+  22.4.2014 by S.I. 2014/407 r 15(c)(iii); the page still prints it, and its
+  r 30.2(3) still reads "under paragraph (1) or (2)" (the words "or (2)"
+  were omitted by r 15(c)(iv)(aa) of the same instrument). Not modelled.
+* [QA b3-part30] r 30.3(1)(a): the page has "section 40(2)" for "s.40(2)".
+* [QA r30-8-1] r 30.8(1): the page reads "relating to the application of of
+  Chapter I or II of Part I of the Competition Act 1998" with a footnote
+  marker run into the text; legislation.gov.uk reads "the application of
+  Chapter I or II". No difference of substance.
 * The S.I. 2026/817 (1.10.2026) wording in rr 30.2(8), 30.5(4) and 30.8
   ("Business and Property Division", Competition List etc.) and the
   S.I. 2025/893 DMCCA 2024 s 101 words in r 30.8(1) are on the page
-  and are modelled. The table of contents on legislation.gov.uk still
-  calls r 30.8 "Certiorari or prohibition"; the heading in the body is
-  "Transfer of competition law claims". The stale entry is in the official
-  text, not a legislation.gov.uk slip: neither S.I. 2000/2092 (which revoked
-  the old r 30.8) nor S.I. 2004/1306 r 5 (which substituted the new one), as
-  made, amends the table (QA note: A2). justice.gov.uk's table has the new
-  heading (an editorial correction).
+  and are modelled.
+
+## Points in the official text
+
+* [QA part30-contents] The contents table still lists r 30.8 as
+  "Certiorari or prohibition", the rule revoked by S.I. 2000/2092 r 14; the
+  heading in the body is "Transfer of competition law claims" (r 30.8 as
+  substituted by S.I. 2004/1306 r 5, 1 June 2004). Neither instrument, as
+  made, amends the table; legislation.gov.uk reproduces the text faithfully.
+  justice.gov.uk's table has the body heading.
 -/
 
 namespace CPR
@@ -93,9 +100,11 @@ end Venue
 
 /-! ## r 30.1: scope
 
-Source check: the note to r 30.1 referring to r 26.2 (automatic transfer)
-was omitted on 19.3.2012 by S.I. 2011/3103, r 10; r 30.1(1) speaks of
-transfer "between the High Court and the County Court" (S.I. 2014/407). -/
+[QA r30-1-r30-3-1-a] The note to r 30.1 referring to r 26.2 (automatic
+transfer) was omitted on 19.3.2012 by S.I. 2011/3103 r 10; justice.gov.uk
+still prints it. r 30.1(1) speaks of transfer "between the High Court and the
+County Court" (S.I. 2014/407), where justice.gov.uk has "the county
+courts". -/
 
 /-- r 30.1(1): the transfers Part 30 deals with. -/
 inductive TransferKind
@@ -189,9 +198,11 @@ theorem general_needs_criteria (C : Type) [DecidableEq C] (t : CCTransfer C)
 
 /-! ## r 30.2(3): where to apply
 
-Source check: r 30.2(2) (proceedings started in the wrong county court) was
-omitted on 22.4.2014 by S.I. 2014/407, r 15(c)(iii), and is not modelled; the words
-"or (2)" in r 30.2(3) were omitted by the same instrument, r 15(c)(iv)(aa). -/
+[QA r30-2-2-3] r 30.2(2) (proceedings started in the wrong county court,
+including a power to strike out) was omitted on 22.4.2014 by S.I. 2014/407
+r 15(c)(iii), and is not modelled; the words "or (2)" in r 30.2(3) were
+omitted by the same instrument, r 15(c)(iv)(aa). justice.gov.uk still prints
+both. -/
 
 /-- r 30.2(3) and (6): an application for an order under r 30.2(1) (or, in
 a district registry, under r 30.2(4) or (5)) is made to the venue where the

@@ -146,7 +146,11 @@ example : twoDaysBeforeHearing Calendar.englandWales (ofYMD 2027 5 4) (ofYMD 202
 example : ¬ twoDaysBeforeHearing Calendar.englandWales (ofYMD 2027 5 4) (ofYMD 2027 4 29) := by
   decide
 
-/-- r 62.16: service out of the jurisdiction in Section II. -/
+/-- r 62.16: service out of the jurisdiction in Section II. Paragraph (4)
+applies rr 6.40 to 6.46 to service under paragraph (1); justice.gov.uk prints
+that sentence unnumbered and adds "(4) Omitted" [QA r62-16-4]. Paragraph (5)
+reads "out of the jursidiction" on legislation.gov.uk, a spelling slip in
+S.I. 2001/4015 as made; the sense is "jurisdiction" [QA r62-16-5]. -/
 structure OldLawServiceOut where
   /-- (1)(i). -/
   governedByEnglishLaw : Bool

@@ -31,11 +31,16 @@ Checked 14 December 2026 against
 changes in force on or before 14 December 2026). The only outstanding changes
 listed are the insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do
 not touch Part 20. **No differences of substance** from the justice.gov.uk
-text. Purely verbal differences (legislation.gov.uk first): r 20.6(2)(a)(ii)
-"if the additional claim" for "if their additional claim"; r 20.11(3)(b)
-"they wishes" (sic) for "they wish". "They wishes" is a slip in the official
-text: S.I. 2023/105 r 13(8)(b)(ii) substituted "they" for "he" and left the
-verb (QA note: A1); justice.gov.uk silently corrects it.
+text.
+
+* [QA b3-part20] Verbal differences (legislation.gov.uk first):
+  r 20.6(2)(a)(ii) "if the additional claim" for "if their additional
+  claim"; footnote numbers and layout.
+* [QA r20-11-3-b] r 20.11(3)(b) on legislation.gov.uk reads "they wishes to
+  obtain judgment for any remedy other than a contribution or indemnity":
+  S.I. 2023/105 r 13(8)(b)(ii) substituted "they" for "he" and left the
+  verb. justice.gov.uk reads "they wish" without comment. Wording only
+  (`r20_11PermissionNeeded`).
 -/
 
 namespace CPR
@@ -403,7 +408,11 @@ def r20_11ByRequestWithoutPermission (defaultJudgmentAgainstAdditionalClaimant s
     onlyContributionOrIndemnity : Bool) : Bool :=
   defaultJudgmentAgainstAdditionalClaimant && satisfied && onlyContributionOrIndemnity
 
-/-- r 20.11(3): permission needed. -/
+/-- r 20.11(3): permission needed.
+
+[QA r20-11-3-b] r 20.11(3)(b) reads "they wishes to obtain judgment for any
+remedy other than a contribution or indemnity"; the verb should agree with
+"they". No effect on the model (`onlyContributionOrIndemnity`). -/
 def r20_11PermissionNeeded (satisfied onlyContributionOrIndemnity : Bool) : Bool :=
   !satisfied || !onlyContributionOrIndemnity
 

@@ -46,19 +46,25 @@ The one difference between the two sources is r 8.9(b)(i): justice.gov.uk
 prints "rule 14.2 does apply"; legislation.gov.uk reads "rule 14.2 does not
 apply". S.I. 2024/106 r 3 substituted only "rule 14.2 does" for "rules 14.4
 to 14.7 do" and never touched "not", so the justice.gov.uk text never was
-the law (QA note: B2; justice.gov.uk error, not a problem in the rules).
+the law [QA r8-9-b-i].
 r 14.2(4)–(5) is the rule under which the claimant files a request
 for judgment on an admission, so the legislation.gov.uk text is the one that
 fits the "therefore" of r 8.9(b). The model treats judgment by request on
 an admission as unavailable (`appliesInPart8`, theorem
 `no_judgment_on_admission`). Otherwise no differences of substance.
 
-The legislation.gov.uk contents table has no entry for r 8.2A (QA note: A1,
-minor; justice.gov.uk lists it). Its entries for rr 8.1 and 8.8 ("Types of
-claim in which Part 8 procedure may be followed", "Procedure where defendant
-objects to use of Part 8 procedure") differ from the headings over the rules
-("Types of claim in which the Part 8 procedure is used", substituted with
-r 8.1 by S.I. 2022/783 r 9(1); "... use of the Part 8 procedure").
+## Points in the official text
+
+* The contents table goes from "Contents of the claim form | Rule 8.2" to
+  "Acknowledgment of service | Rule 8.3" with no entry for r 8.2A, which is
+  in force; justice.gov.uk lists "Issue of claim form without naming
+  defendants | Rule 8.2A" [QA part8-contents-r8-2a]. No effect.
+* The contents entries for rr 8.1 and 8.8 read "Types of claim in which
+  Part 8 procedure may be followed" and "Procedure where defendant objects
+  to use of Part 8 procedure". The headings over the rules read "Types of
+  claim in which the Part 8 procedure is used" (substituted with r 8.1 by
+  S.I. 2022/783 r 9(1)) and "Procedure where defendant objects to use of the
+  Part 8 procedure" [QA part8-contents-r8-1-r8-8]. No effect.
 -/
 
 namespace CPR
@@ -637,9 +643,10 @@ inductive Provision
 
 Source check: r 8.9(b)(i) reads "rule 14.2 does not apply" on
 legislation.gov.uk (words substituted (6.4.2024) by S.I. 2024/106 r 3);
-justice.gov.uk drops the "not", which is a justice.gov.uk error, not a slip
-in the rules (QA note: B2). The model follows the rule text: judgment by
-request on an admission is unavailable. -/
+justice.gov.uk prints "(i) rule 14.2 does apply; and", which contradicts
+the opening words of (b), "the claimant may not obtain judgment by request
+on an admission and therefore—" [QA r8-9-b-i]. The model follows
+legislation.gov.uk: judgment by request on an admission is unavailable. -/
 def appliesInPart8 : Provision → Bool
   | .part12DefaultJudgment => false
   | .part15Defence => false

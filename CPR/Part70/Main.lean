@@ -9,9 +9,19 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/70> (up to date to
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part70>
 (page "Updated: Tuesday, 6 April 2021"). The legislation.gov.uk text is modelled. Differences:
 
-* rr 70.2(1), 70.5(2A)(b), (5) and (8): justice.gov.uk says "Practice
-  Direction 70"; legislation.gov.uk says "Practice Direction 70A"
-  (S.I. 2021/855). Nothing turns on the name.
+* rr 70.2(1), 70.5(2A)(b), (5) and (8) [QA r70-2-1-r70-5]: justice.gov.uk
+  says "Practice Direction 70"; legislation.gov.uk says "[Practice Direction
+  70A]" (S.I. 2021/855, r 11, from 1 October 2021; the justice.gov.uk footer
+  date is earlier). Nothing turns on the name.
+
+## Points in the official text
+
+* Part heading [QA part70-heading]: legislation.gov.uk prints "GENERAL RULES
+  ABOUT ENFORCEMENT OFJUDGMENTS AND ORDERS", without a space;
+  justice.gov.uk has "ENFORCEMENT OF JUDGMENTS AND ORDERS".
+* r 70.1(2)(ca) [QA r70-1-2-ca]: "the court which made the judgment or order"
+  means "the county court or the High Court", in lower case, although the
+  paragraph was inserted in 2021; see `MakingCourt.countyCourtOrHighCourt`.
 
 The list of methods of enforcement referred to by r 70.2(1) is in Practice
 Direction 70A para 1.1 (page "Updated: Thursday, 10 August 2023"); it is
@@ -75,8 +85,11 @@ inductive MakingCourt
   /-- The court that actually gave the judgment, or that registered the award
   or made the order for its enforcement (r 70.1(2)(c)). -/
   | actualOrRegistering
-  /-- r 70.1(2)(ca): for a Judgments Regulation award, the county court or the
-  High Court. -/
+  /-- r 70.1(2)(ca): for a Judgments Regulation award, "the county court or
+  the High Court". [QA r70-1-2-ca] The paragraph, inserted on 6 April 2021 by
+  S.I. 2021/117, r 16(2), uses the lower-case "county court", which since
+  2014 names no court; everywhere else the Part says "the County Court".
+  Modelling choice: read as the County Court. -/
   | countyCourtOrHighCourt
   deriving DecidableEq, Repr
 

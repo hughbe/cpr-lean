@@ -38,6 +38,45 @@ direction list (`Part51PD`) matches the rules index as at
 with 51ZG1–51ZG3), 51ZF "for use on extension to England and Wales from
 25 November 2026", 51ZH in force 1 January 2026.
 
+## Points in the official text
+
+* Part heading [QA part51-heading]: the Part is headed "Transitional
+  Arrangements and Pilot Schemes" (substituted by S.I. 2001/2792, r 5(a),
+  15 October 2001), but r 51.1, the only transitional provision, was
+  omitted on 6 April 2021 (S.I. 2021/117, r 12(1)). What remains is r 51.2
+  (pilot schemes) and r 51.3 (coronavirus or other emergency), which the
+  heading does not mention.
+* Rule 51 / r 51.1 [QA part51-r51]: legislation.gov.uk prints two omitted
+  entries, "51. . . ." (annotation F2, "Rule 51 renumbered as rule 51.1
+  (15.10.2001)") and "51.1. . . ." (annotation F3, "Rule 51.1 omitted
+  (6.4.2021)"). Both describe one provision, renumbered and later omitted;
+  see `rule51_1Omitted`.
+* PD 51ZE (made under r 51.2; see `PD51ZE`), justice.gov.uk PD 51ZE page
+  footed "Updated: Thursday, 1 October 2026" (PD 51ZE is not on
+  legislation.gov.uk). Paragraph 4 says the modified rules "as so modified
+  are set out in the annex to this practice direction". Two places where the
+  annex and the operative paragraphs differ:
+  - [QA pd51ze-para6a-annex-r26-6-2] Paragraph 6(a) substitutes r 26.6(2) as
+    "(2) This rule— (a) applies where the only remedy claimed is, or purports
+    to be, a judgment for a specified sum of money; and (c) does not in any
+    event apply to road traffic accident or personal injury claims.”"; the
+    annex prints "(a) applies where the only remedy claimed is, or purports
+    to be, a specified sum of money; (b) does not apply to a claim which is
+    started using Online Civil Money Claims; and (c) …". For a specified-sum
+    claim started on Online Civil Money Claims after 5 November 2024 the
+    paragraph says modified r 26.6 applies and the annex says it does not
+    (`PD51ZE.para6a_annex_differ`). r 26.6 as modified is modelled in
+    Part 26, which follows the annex.
+  - [QA pd51ze-annex-r27-14] Paragraph 8 modifies r 27.14 only by inserting
+    paragraph (2A), but the annex prints r 27.14 as it stood before
+    1 October 2023: the note "(Rules 46.11 and 46.13 make provision …)",
+    (2)(a) "the fixed costs attributable to issuing the claim which– (i) are
+    payable under Part 45; or …" and (h) "the Stage 1 and, where relevant,
+    the Stage 2 fixed costs in rule 45.18 where–". S.I. 2023/572, r 9(3)
+    replaced those words (r 46.11 was omitted on the same date). The current
+    text of r 27.14, with paragraph (2A), governs pilot claims; it is
+    modelled in Part 27.
+
 The model is abstract over the type `C` of courts (a pilot may be confined
 to named hearing centres, so `Part02.Court` is too coarse) and the type `R`
 of provisions of the Rules. The contents of the individual practice
@@ -55,7 +94,14 @@ open Date
 proceedings issued before this date. -/
 def cprCommencement : Date := ofYMD 1999 4 26
 
-/-- r 51.1 was omitted with effect from this date (S.I. 2021/117). -/
+/-- r 51.1 was omitted with effect from this date (S.I. 2021/117).
+
+[QA part51-r51] legislation.gov.uk shows the provision twice, as an omitted
+"51." (annotation F2: "Rule 51 renumbered as rule 51.1 (15.10.2001)") and an
+omitted "51.1." (annotation F3: "Rule 51.1 omitted (6.4.2021)"). It is one
+provision: rule 51 until 15 October 2001, then r 51.1 until its omission.
+[QA part51-heading] With its omission the Part heading's "Transitional
+Arrangements" describes nothing that remains. -/
 def rule51_1Omitted : Date := ofYMD 2021 4 6
 
 /-! ## rr 51.2 and 51.3: the power to modify or disapply the Rules -/
@@ -335,6 +381,47 @@ theorem current_eq : Part51PD.current =
 /-- Nine of the live practice directions are titled as pilots. -/
 theorem current_pilots :
     (Part51PD.current.filter Part51PD.titleNamesPilot).length = 9 := by decide
+
+/-! ## PD 51ZE: the modified r 26.6(2) in paragraph 6(a) and in the annex -/
+
+namespace PD51ZE
+
+/-- The facts of a small claim that decide whether r 26.6, as modified by
+PD 51ZE, applies. -/
+structure ClaimFacts where
+  /-- The only remedy claimed is, or purports to be, a (judgment for a)
+  specified sum of money. -/
+  specifiedSumOnly : Bool
+  /-- The claim was started using Online Civil Money Claims. -/
+  startedOnOCMC : Bool
+  /-- A road traffic accident or personal injury claim. -/
+  rtaOrPersonalInjury : Bool
+  deriving DecidableEq, Repr
+
+/-- Modified r 26.6(2) as substituted by PD 51ZE paragraph 6(a): sub-paragraphs
+(a) and (c) only [QA pd51ze-para6a-annex-r26-6-2]. -/
+def appliesPara6a (c : ClaimFacts) : Bool :=
+  c.specifiedSumOnly && !c.rtaOrPersonalInjury
+
+/-- Modified r 26.6(2) as printed in the PD 51ZE annex, with (b) excluding
+claims started using Online Civil Money Claims
+[QA pd51ze-para6a-annex-r26-6-2]. -/
+def appliesAnnex (c : ClaimFacts) : Bool :=
+  c.specifiedSumOnly && !c.startedOnOCMC && !c.rtaOrPersonalInjury
+
+/-- **PD 51ZE** [QA pd51ze-para6a-annex-r26-6-2]: for a specified-sum claim
+started on Online Civil Money Claims, paragraph 6(a) applies modified r 26.6
+and the annex does not. -/
+theorem para6a_annex_differ :
+    appliesPara6a ⟨true, true, false⟩ = true ∧ appliesAnnex ⟨true, true, false⟩ = false := by
+  decide
+
+/-- Outside Online Civil Money Claims the two versions agree. -/
+theorem para6a_annex_agree_off_OCMC (c : ClaimFacts) (h : c.startedOnOCMC = false) :
+    appliesPara6a c = appliesAnnex c := by
+  simp [appliesPara6a, appliesAnnex, h]
+
+end PD51ZE
 
 /-! ## Examples -/
 
