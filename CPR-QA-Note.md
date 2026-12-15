@@ -2,7 +2,7 @@
 
 **Text checked:** the Civil Procedure Rules 1998 (SI 1998/3132), Parts 1–89 (with 57A and 63A) and Schedules 1–2, as published on legislation.gov.uk. That is the definitive text. Annex B gives the date to which each Part is stated to be up to date (10 to 14 December 2026).
 **Compared with:** the rules pages on justice.gov.uk.
-**Date of check:** 14 December 2026.
+**Date of check:** 14 and 15 December 2026.
 
 ## Purpose
 
@@ -57,16 +57,17 @@ These are the findings that could change what a court or a party does. The full 
 2. **r 85.9(2), controlled goods: time runs from a notice the debtor never receives.** The 7 days run from "notice under rule 85.8(3)", but that notice goes to others; the debtor gets the r 85.8(4) notification. The time limit is therefore unworkable as written. (A1, high)
 3. **r 52.3(3)(a) and r 62.10A(2), arbitration appeals.** S.I. 2026/817 added the r 62.10A carve-out to r 52.3(2) but not to r 52.3(3). So r 52.3(3)(a) still allows a "further application" to the appeal court that r 62.10A(2) rules out. (A3, high)
 4. **r 19.2(4), adding or substituting a party.** S.I. 2023/105 deleted the "and" between (a) and (b) and put nothing in its place. Before 6 April 2023 both conditions were needed; it is now unclear whether one is enough. The explanatory material describes the change only as simplification. (A1/A3)
-5. **r 57.9(4), probate counterclaims.** This cites r 3.1(2)(e) for ordering separate proceedings. Since the October 2024 relettering, that power is r 3.1(2)(f), and (e) is now the power to hold a hearing by telephone. (A2, high)
-6. **r 26.9(10)(b), track allocation.** A £5,000 clinical negligence claim with liability admitted must go to the multi-track, while the same claim at £50,000 stays on the intermediate track. The exception covers only claims that would "normally" go to the intermediate track. (A3; whether intended is a policy question)
-7. **r 44.13(2), QOCS.** "Claimant" includes "a person making a counterclaim or an additional claim", with no words limiting it to a claim to which Section II applies. *Wagenaar v Weekend Travel Ltd* [2014] EWCA Civ 1105 supplies the limit for additional claims; the rule itself does not. (A3, medium)
-8. **rr 55.15(4) and 55.44(4), accelerated possession.** Read literally, a defence filed late but before the stay date does not prevent the automatic stay. (A3, medium)
-9. **r 12.12(7) and (10), service on States.** The 2022 rewrite of Part 12 brought back Lugano Convention, Judgments Regulation and "Member State" wording that the EU Exit regulations had removed with effect from 31 December 2020. It also cites a Schedule omitted on that date. (A2, high)
-10. **Part 55 Section II and the Renters' Rights Act 2025.** Section 21 of the Housing Act 1988 was abolished for English private assured tenancies from 1 May 2026, with no new claims after 31 July 2026. Section II (the accelerated procedure) is unamended and gives no signpost. (A3)
-11. **r 48.2(2)(e), LASPO "relevant date".** The rule uses one relevant date for both s 44 (success fees) and s 46 (ATE premiums). Those sections came into force on different dates, or not at all, for the three kinds of proceedings, and the dates are stated nowhere in the rules. (A3)
-12. **r 65.10(1) and (1A).** These apply only rules omitted in 2018, so they have no effect. Sections IV and VI of Part 65 rest on repealed statutory powers. (A3/A2)
-13. **r 83.14(2)(c).** S.I. 2020/747 left a trailing semicolon, and comparison with rr 83.13(1)(c) and 83.14(1)(c) suggests a sequestration limb was lost. (A1, medium)
-14. **Wrong cross-references that a reader must correct to apply the rule:**
+5. **r 17.4(2), new claims after the limitation period.** Since 6 April 2023 the test does not parse: "as are already in issue on as a claim". S.I. 2023/105 inserted "as are already in issue on" and left the original "as" in place; Limitation Act 1980 s 35(5)(a) shows the second "as" is surplus. (A1, high)
+6. **r 57.9(4), probate counterclaims.** This cites r 3.1(2)(e) for ordering separate proceedings. Since the October 2024 relettering, that power is r 3.1(2)(f), and (e) is now the power to hold a hearing by telephone. (A2, high)
+7. **r 26.9(10)(b), track allocation.** A £5,000 clinical negligence claim with liability admitted must go to the multi-track, while the same claim at £50,000 stays on the intermediate track. The exception covers only claims that would "normally" go to the intermediate track. (A3; whether intended is a policy question)
+8. **r 44.13(2), QOCS.** "Claimant" includes "a person making a counterclaim or an additional claim", with no words limiting it to a claim to which Section II applies. *Wagenaar v Weekend Travel Ltd* [2014] EWCA Civ 1105 supplies the limit for additional claims; the rule itself does not. (A3, medium)
+9. **rr 55.15(4) and 55.44(4), accelerated possession.** Read literally, a defence filed late but before the stay date does not prevent the automatic stay. (A3, medium)
+10. **r 12.12(7) and (10), service on States.** The 2022 rewrite of Part 12 brought back Lugano Convention, Judgments Regulation and "Member State" wording that the EU Exit regulations had removed with effect from 31 December 2020. It also cites a Schedule omitted on that date. (A2, high)
+11. **Part 55 Section II and the Renters' Rights Act 2025.** Section 21 of the Housing Act 1988 was abolished for English private assured tenancies from 1 May 2026, with no new claims after 31 July 2026. Section II (the accelerated procedure) is unamended and gives no signpost. (A3)
+12. **r 48.2(2)(e), LASPO "relevant date".** The rule uses one relevant date for both s 44 (success fees) and s 46 (ATE premiums). Those sections came into force on different dates, or not at all, for the three kinds of proceedings, and the dates are stated nowhere in the rules. (A3)
+13. **r 65.10(1) and (1A).** These apply only rules omitted in 2018, so they have no effect. Sections IV and VI of Part 65 rest on repealed statutory powers. (A3/A2)
+14. **r 83.14(2)(c).** S.I. 2020/747 left a trailing semicolon, and comparison with rr 83.13(1)(c) and 83.14(1)(c) suggests a sequestration limb was lost. (A1, medium)
+15. **Wrong cross-references that a reader must correct to apply the rule:**
     - r 52.11(3) (a test "under rule 52.6(2)", which has none);
     - r 46.23(4)(a) ("paragraph (2)", meaning (3));
     - r 47.18(5) ("paragraph (3)", probably (4));
@@ -79,13 +80,11 @@ These are the findings that could change what a court or a party does. The full 
     - r 55.16(1A)(a) ("paragraph (2)", probably (1)(b));
     - r 85.8(5) (a claim "to controlled goods or to executed goods", in the rule on exempt goods);
     - r 45.51 ("stages S8 and 9", with the trial advocacy fees missing).
-15. **PD 45 Table 12, fixed costs** (a practice direction, not a rule). After issue, a lower complexity band can recover more than the band above:
+16. **PD 45 Table 12, fixed costs** (a practice direction, not a rule). After issue, a lower complexity band can recover more than the band above:
     - band 1 more than band 2 at stage B(1) below £3,615 of damages;
     - band 3 more than band 4 below £1,030.
 
     Above about £98,815, fast-track figures can also exceed intermediate-track figures. The Lean model proves these thresholds exactly.
-
-r 17.4(2), the test for adding a new claim after the limitation period, has not parsed since April 2023 ("as are already in issue on as a claim").
 
 There are also many small typographical slips in the official text, listed by Part in Section 2. Examples: "apples" (r 45.15(b)), "they wishes" (r 20.11(3)(b)), "the the court's permission" (r 21.3), "clamant" (r 77.30(1)), "jursidiction" (r 62.16(5)) and "must be way of affidavit" (r 12.12(9)).
 
@@ -731,7 +730,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)if there has been a trial, those fees appropriate in stages S8 and 9; and (b)if appropriate, those costs specified in stages S2, S7, S9, S12, S13 and S14."; (2)(c) "… in stages S8 and 9; and" with (2)(d) "… stages S9, S12, S13 and S14."
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): same.
 - **History:** S.I. 2023/572 Sch 3 as made.
-- **Issue:** "9" lacks the "S" prefix. Also, S9 (another legal representative attending trial, per PD 45 Table 14) appears in both (a) and (b). Meanwhile the trial advocacy fees, S10 ("Advocacy fee: day 1") and S11 (subsequent days), are named nowhere in r 45.51(1)–(2). This suggests the reference may have been meant to cover the advocacy stages, not merely "S9".
+- **Issue:** "9" lacks the "S" prefix. Also, S9 (another legal representative attending trial, per PD 45 Table 14) appears in both (a) and (b). The trial advocacy fees, S10 ("Advocacy fee: day 1") and S11 (subsequent days), are named nowhere in r 45.51(1)–(2). This suggests the reference may have been meant to cover the advocacy stages, not merely "S9".
 - **Suggested fix:** At minimum read "stages S8 and S9". The Committee may wish to confirm whether "stages S8, S10 and S11" (or "S8 to S11") was intended.
 - **Lean:** `CPR/Part45/Tracks.lean`: `itCostsAfterPreliminaryIssue` (the model reads "S8 and S9").
 - **Confidence:** high that the text is defective; medium on what was intended.
@@ -1756,19 +1755,19 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)in a provision headed “RSC”, the Supreme Court Act 1981; and"
 - **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): the same.
 - **History:** the rule is unchanged since 1999. The Act was renamed the Senior Courts Act 1981 by the Constitutional Reform Act 2005, Sch 11 para 1 (1.10.2009).
-- **Issue:** the rule uses the Act's old name. CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those words "wherever they occur in any enactment". If "enactment" there covers the CPR, the text has already been amended in law and the error is legislation.gov.uk's for not applying the blanket amendment (which would make it A4). The same old name appears in Part 54 (see below), while other rules use "Senior Courts Act 1981".
+- **Issue:** the rule uses the Act's old name. CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those words "wherever they occur in any enactment", and s 140(1)(c) of that Act extends "enactment" to "an enactment contained in subordinate legislation". The words in r 50(7)(a) were therefore substituted on 1 October 2009, and legislation.gov.uk has not applied the substitution. The same old name appears in Part 54 (see below), while other rules use "Senior Courts Act 1981".
 - **Suggested fix:** read "the Senior Courts Act 1981".
 - **Lean:** `CPR/Part50/Main.lean`: `Origin.theAct`, `theAct_rsc`
-- **Confidence:** medium (the text is certain; whether Sch 11 para 1(2) already reaches subordinate legislation is not settled)
+- **Confidence:** medium-high (the statute is clear; how TNA applies blanket amendments to SIs is a matter for TNA)
 
 ### Part 54
 
 #### rr 54.2(d), 54.3 and 54.19: "Supreme Court Act 1981"
 - **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text:** r 54.2(d) "an injunction under section 30 of the Supreme Court Act 1981". The notes under r 54.3: "(Section 31(2) of the Supreme Court Act 1981 sets out…)" and "(Section 31(4) of the Supreme Court Act 1981 sets out…)". The note under r 54.19(2): "(Section 31 of the Supreme Court Act 1981 enables the High Court…)".
-- **Issue:** the Act's old name is used here, while the same Part elsewhere says "Senior Courts Act 1981" (the note on s 31(3C), and r 54.11(ai) on s 31(3F)). The same blanket-amendment caveat applies as under r 50(7)(a).
+- **Issue:** the Act's old name is used here, while the same Part elsewhere says "Senior Courts Act 1981" (the note on s 31(3C), and r 54.11(ai) on s 31(3F)). For words in Part 54 on 1 October 2009, CRA 2005 Sch 11 para 1(2) has already substituted the new name, as under r 50(7)(a).
 - **Suggested fix:** read "Senior Courts Act 1981" throughout.
-- **Confidence:** medium (as for r 50(7)(a))
+- **Confidence:** medium-high (as for r 50(7)(a))
 
 ### Part 57
 
@@ -3096,7 +3095,6 @@ Practice Direction 51ZE (justice.gov.uk, "Updated: Thursday, 1 October 2026") is
 - The rule text of r 26.6 is unamended on legislation.gov.uk, which does not show practice directions. Neither the legislation.gov.uk Part 26/27 pages nor the justice.gov.uk Part 26/27 pages mention PD 51ZE.
 - A reader of either rules page would therefore not learn that, for most small claims issued since 22 May 2024, referral to mediation is automatic.
 - **Lean:** modelled alongside the rule text in `CPR/Part26/Procedure.lean` (`pilotApplies`, `referredUnderPilot` …) and `CPR/Part27/Main.lean` (`compliesUnderPilot`, `withPilotMediation`).
-- r 26.6 itself was not amended in May 2024.
 
 ### Part 35
 
