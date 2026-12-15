@@ -448,7 +448,7 @@ structure Hearing where
   /-- r 65.18(2): the claim is genuinely disputed on grounds which appear to
   be substantial. -/
   genuinelyDisputed : Bool
-  allocatedTo : Option Part26.Track
+  allocatedTo : Option Track
   /-- r 65.18(3)(b): the court has directed otherwise. -/
   courtDirectsOralEvidence : Bool
   /-- r 65.18(4): the day by which all witness statements were filed and
@@ -463,7 +463,7 @@ namespace Hearing
 
 /-- r 65.18(3)(a): the tracks on which written evidence is not automatically
 permitted. -/
-def heavyTrack : Option Part26.Track → Bool
+def heavyTrack : Option Track → Bool
   | some .fast | some .intermediate | some .multi => true
   | _ => false
 
@@ -499,7 +499,7 @@ theorem small_claims_written (h : Hearing) (ha : h.allocatedTo = some .smallClai
 
 /-- r 65.18(3)(a): once allocated to the fast, intermediate or multi-track,
 the general rule (oral evidence at trial) returns. -/
-theorem heavy_track_not_written (h : Hearing) (t : Part26.Track) (ha : h.allocatedTo = some t)
+theorem heavy_track_not_written (h : Hearing) (t : Track) (ha : h.allocatedTo = some t)
     (ht : t ≠ .smallClaims) : ¬ h.writtenEvidencePermitted := by
   rintro ⟨hh, -⟩
   cases t <;> simp_all [heavyTrack]

@@ -1,5 +1,6 @@
 import CPR.Part03.Main
 import CPR.Part06.Service
+import CPR.Part36.FixedCosts
 
 /-!
 # CPR Part 45: Fixed Costs
@@ -35,6 +36,9 @@ Court scale-costs Section in this version of Part 45.
 
 **Money is in pence** (`Nat`) in every file.
 
+This file imports `CPR.Part36.FixedCosts` for r 45.15 (Part 36 offers in
+Section VI, VII and VIII cases).
+
 ## Status of every rule
 
 | Rule | Status |
@@ -53,7 +57,7 @@ Court scale-costs Section in this version of Part 45.
 | r 45.12 | formalised: (1) FRC only; (2) costs of the assessment, structural options |
 | r 45.13 | formalised: ±50% of FRC, base excludes VAT, Part 36 additions, disbursements |
 | r 45.14 | formalised: reallocation / band reassignment applies the new table from the outset; (3) Table 1 |
-| r 45.15 | formalised: Part 36 displaces the Section (r 36.23 / r 36.24) |
+| r 45.15 | formalised: Part 36 displaces the Section; the r 36.23 / r 36.24 outcomes come from `CPR.Part36` (`FixedCosts.lean`) |
 | r 45.15A | formalised: Table 15A, £1,280 plus listed disbursements; (3) VAT on those disbursements |
 | r 45.16 | formalised in `Commencement.lean` |
 | r 45.17–45.23 | formalised in `Commencement.lean` (Tables 2–7) |
@@ -84,8 +88,8 @@ Unless stated otherwise, each of these is in S.I. 2023/572 Sch 3 as made
 and is printed the same on legislation.gov.uk and justice.gov.uk
 (14 December 2026).
 
-* ~~r 45.7(1) refers to "49.50"~~: a slip in S.I. 2023/572 Sch 3 as made,
-  corrected to "45.50" from 6 April 2026 by S.I. 2026/97 r 5(1);
+* r 45.7(1) read "49.50" for "45.50" in S.I. 2023/572 Sch 3 as made; the
+  official text has read "45.50" since 6 April 2026 (S.I. 2026/97 r 5(1)).
   justice.gov.uk still prints "49.50" (QA note: B1; see Source check).
 * r 45.37 numbers both limbs "(i)" (QA note: A1).
 * r 45.50(4) letters its limbs (a)–(d) where (b)–(c) are sub-limbs of (a)
@@ -576,7 +580,9 @@ abbrev r45_12Applies (a : EscapeApplication) (assessed : Option Nat) : Prop :=
 structure CostsBreakdown where
   /-- Fixed recoverable costs otherwise payable. -/
   frc : Nat
-  /-- Additional amounts under r 36.17 or r 36.24. -/
+  /-- Additional amounts under r 36.17 or r 36.24 (in `CPR.Part36`:
+  `Part36.JudgmentFacts.additional` for the r 36.17(4)(d) additional amount
+  and `Part36.additionalCosts` for the r 36.24(5) additional costs). -/
   part36Additional : Nat
   /-- Disbursements. -/
   disbursements : Nat
@@ -635,20 +641,32 @@ theorem reallocation_forgets_original {α : Type} (f : α → Nat) (o o' n : α)
 
 /-- r 45.14(1): a claim reallocated from the fast track to the intermediate
 track has intermediate-track costs throughout. -/
-example (f : Part03.Track → Nat) :
+example (f : Track → Nat) :
     costsOnReallocation f .fast .intermediate = f .intermediate := rfl
 
 /-! ## r 45.15: Part 36 -/
 
-/-- What has happened under Part 36 in a Section VI, VII or VIII case. -/
+/-- **r 36.1(3), r 36.22(1)**: in a case to which Section VI, VII or VIII of
+this Part applies, outside the RTA and EL/PL Protocols' Stage 3 Procedure,
+Part 36 offers are governed by Section II of Part 36 (rr 36.22–36.24). -/
+theorem part36_sectionII_governs :
+    Part36.Regime.section { part45FixedCosts := true, stage3Procedure := false } = .fixedCosts := rfl
+
+/-- What has happened under Part 36 in a Section VI, VII or VIII case, with
+the facts that r 36.23 or r 36.24 then works on. -/
 inductive Part36Event
   | none
   /-- r 45.15(a): a Part 36 offer is accepted. -/
-  | offerAccepted
-  /-- r 45.15(b): upon judgment the claimant fails to obtain a judgment more
-  advantageous than the defendant's Part 36 offer. -/
-  | claimantFailsToBeatDefendantOffer
-  deriving DecidableEq, Repr
+  | offerAccepted (a : Part36.FixedAcceptance)
+  /-- r 45.15(b): judgment is entered. -/
+  | judgmentEntered (j : Part36.FixedJudgment)
+
+/-- r 45.15(b): upon judgment being entered, the claimant fails to obtain a
+judgment more advantageous than the defendant's Part 36 offer (r 36.17(1)(a),
+compared as in r 36.17(2)). -/
+def Part36Event.claimantFailsToBeatDefendantOffer : Part36Event → Bool
+  | .judgmentEntered j => j.facts.offeror == .defendant && j.facts.comparison.failsToBeat
+  | _ => false
 
 /-- Which rule governs the costs. -/
 inductive GoverningRule
@@ -657,12 +675,70 @@ inductive GoverningRule
   | rule36_24
   deriving DecidableEq, Repr
 
-/-- r 45.15: the Part 36 rules displace the relevant Section. (Part 36 is
-formalised separately; it is not importable here.) -/
-def governingRule : Part36Event → GoverningRule
+/-- r 45.15: in a Section VI, VII or VIII case, (a) where a Part 36 offer is
+accepted r 36.23 applies instead of the relevant Section, and (b) where upon
+judgment the claimant fails to obtain a judgment more advantageous than the
+defendant's Part 36 offer, r 36.24 applies instead of the relevant Section.
+
+r 45.15 itself names no other judgment; for those the result is
+`relevantSection` (r 36.24(3)–(5), on a claimant's offer, apply by force of
+r 36.22 and r 36.24 themselves). -/
+def governingRule (e : Part36Event) : GoverningRule :=
+  match e with
   | .none => .relevantSection
-  | .offerAccepted => .rule36_23
-  | .claimantFailsToBeatDefendantOffer => .rule36_24
+  | .offerAccepted _ => .rule36_23
+  | .judgmentEntered _ => if e.claimantFailsToBeatDefendantOffer then .rule36_24 else .relevantSection
+
+/-- r 45.15: the costs position where r 36.23 or r 36.24 applies instead of
+the relevant Section (`Part36.FixedAcceptance.outcome`,
+`Part36.FixedJudgment.outcome`, over the fixed-costs table `t`); `none`
+where r 45.15 leaves the relevant Section to govern. -/
+def part36Outcome (t : Part36.FixedTable) (e : Part36Event) : Option Part36.FixedOutcome :=
+  match e with
+  | .none => none
+  | .offerAccepted a => some (a.outcome t)
+  | .judgmentEntered j => if e.claimantFailsToBeatDefendantOffer then some (j.outcome t) else none
+
+/-- r 45.15 with r 36.17(2): a judgment exactly equal to the defendant's
+money offer is not more advantageous, so r 36.24 governs. -/
+theorem equal_judgment_rule36_24 (j : Part36.FixedJudgment) (x : Nat)
+    (hd : j.facts.offeror = .defendant) (hc : j.facts.comparison = .ofMoney x x) :
+    governingRule (.judgmentEntered j) = .rule36_24 := by
+  simp [governingRule, Part36Event.claimantFailsToBeatDefendantOffer, hd, hc,
+    Part36.equal_fails_to_beat]
+
+/-- r 45.15(b) with r 36.24(2), (9): where r 36.24 governs because the
+claimant failed to beat the defendant's offer, and no exclusion or Protocol
+offer is in play, the claimant's and the defendant's fixed costs together
+are the fixed costs at judgment. -/
+theorem rule36_24_split (t : Part36.FixedTable) (j : Part36.FixedJudgment)
+    (hp : j.protocolOfferNotBeaten = false) (hd : j.facts.offeror = .defendant)
+    (hb : j.facts.comparison.failsToBeat = true) (he : j.facts.exclusions = {})
+    (hu : j.facts.unjust.defendantOrder = false) (hle : j.facts.expiry ≤ j.judgmentDay) :
+    ∃ o, part36Outcome t (.judgmentEntered j) = some o ∧
+      o.claimant + o.defendant = t.at_ j.judgmentDay j.amount := by
+  have hf : (Part36Event.judgmentEntered j).claimantFailsToBeatDefendantOffer = true := by
+    simp [Part36Event.claimantFailsToBeatDefendantOffer, hd, hb]
+  refine ⟨j.outcome t, by simp only [part36Outcome, hf, ite_true], ?_⟩
+  exact Part36.fixed_defendant_split t j hp j.facts.expiry
+    (Part36.JudgmentFacts.defendant_offer_not_beaten _ hd hb he hu) hle
+
+/-- r 45.15(b): the claimant recovers £9,999.99 against the defendant's offer
+of £10,000 (relevant period ending 29 January 2024): r 36.24 applies. -/
+example : governingRule (.judgmentEntered
+    { facts := { offeror := .defendant, expiry := Date.ofYMD 2024 1 29,
+                 comparison := .ofMoney 999999 1000000, moneyAward := some 999999 },
+      judgmentDay := Date.ofYMD 2024 9 1, amount := 999999 }) = .rule36_24 := by decide
+
+/-- ... and with £10,000.01 the claimant has beaten it: r 45.15 leaves the
+relevant Section to govern. -/
+example : governingRule (.judgmentEntered
+    { facts := { offeror := .defendant, expiry := Date.ofYMD 2024 1 29,
+                 comparison := .ofMoney 1000001 1000000, moneyAward := some 1000001 },
+      judgmentDay := Date.ofYMD 2024 9 1, amount := 1000001 }) = .relevantSection := by decide
+
+/-- r 45.15(a): any accepted Part 36 offer brings in r 36.23. -/
+example (a : Part36.FixedAcceptance) : governingRule (.offerAccepted a) = .rule36_23 := rfl
 
 /-! ## r 45.15A and Table 15A: restoration proceedings -/
 

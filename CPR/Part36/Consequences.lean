@@ -231,8 +231,8 @@ structure Exclusions where
 
   Source check: r 36.17(8) on legislation.gov.uk cross-refers to r 36.24
   (substituted by S.I. 2023/788 r 19(3)); the justice.gov.uk page still reads
-  r 36.21. The field name follows the justice.gov.uk numbering. -/
-  softTissue36_21 : Bool := false
+  r 36.21. -/
+  softTissue36_24 : Bool := false
   deriving DecidableEq, Repr
 
 /-- r 36.17(7): paragraphs (3) and (4) do not apply. -/
@@ -240,7 +240,7 @@ def Exclusions.excludesBoth (e : Exclusions) : Bool :=
   e.withdrawn || e.changedAndBeaten || (e.shortOfTrial && !e.periodAbridged)
 
 /-- r 36.17(7)–(8): paragraph (3) does not apply. -/
-def Exclusions.excludesDefendants (e : Exclusions) : Bool := e.excludesBoth || e.softTissue36_21
+def Exclusions.excludesDefendants (e : Exclusions) : Bool := e.excludesBoth || e.softTissue36_24
 
 /-- The r 36.17(7) facts read off the Section I model: whether the offer
 stood withdrawn on the day of judgment and whether it was made short of
@@ -253,7 +253,7 @@ r 36.17(7)(b) (`changedAndBeaten`) instead. -/
 def Exclusions.ofCase (c : Case) (o : Offer) (h : History) (judgmentDay : Date)
     (changedAndBeaten periodAbridged softTissue : Bool) : Exclusions :=
   { withdrawn := c.withdrawnBy o h judgmentDay, changedAndBeaten,
-    shortOfTrial := c.shortOfTrial o.made, periodAbridged, softTissue36_21 := softTissue }
+    shortOfTrial := c.shortOfTrial o.made, periodAbridged, softTissue36_24 := softTissue }
 
 /-- r 36.17(4): what the court must order in the claimant's favour, each
 limb being subject to its own "unless it considers it unjust".
@@ -277,7 +277,11 @@ structure Enhancement where
   enhancedInterestFrom : Option Date
   /-- (b) indemnity costs from expiry of the relevant period. -/
   indemnityCostsFrom : Option Date
-  /-- (c) interest on those costs at up to 10% above base rate. -/
+  /-- (c) interest on those costs at up to 10% above base rate.
+
+  Modelling choice: (c) gives "interest on those costs", the costs ordered
+  under (b). Where the court finds the (b) order unjust there are no such
+  costs, and (c) is recorded as not ordered. -/
   interestOnCosts : Bool
   /-- (d) the additional amount, in pence. -/
   additional : Nat
@@ -366,7 +370,7 @@ theorem short_offer_no_consequences (f : JudgmentFacts) (hs : f.exclusions.short
 /-- **r 36.17(8)**: in a soft tissue injury claim to which r 36.24 applies
 (Source check: r 36.24, not r 36.21, per S.I. 2023/788 r 19(3)), the
 defendant gets no r 36.17(3) order. -/
-theorem soft_tissue_no_defendant_order (f : JudgmentFacts) (h : f.exclusions.softTissue36_21 = true) :
+theorem soft_tissue_no_defendant_order (f : JudgmentFacts) (h : f.exclusions.softTissue36_24 = true) :
     ∀ d, f.outcome ≠ .defendantCosts d := by
   intro d
   cases ho : f.offeror <;>
@@ -443,8 +447,8 @@ r 36.17(4) order. -/
 /-- The costs of the period after expiry of the relevant period, assessed on
 each basis.
 
-Modelling choice (Part 44 is not yet formalised): an indemnity assessment
-never yields less than a standard one. Under r 44.3(3) the indemnity basis
+Modelling choice: an indemnity assessment never yields less than a
+standard one. Under r 44.3(3) the indemnity basis
 drops the proportionality requirement and resolves doubts in the receiving
 party's favour, so every item allowed on the standard basis is allowed on
 the indemnity basis. -/

@@ -537,7 +537,7 @@ abbrev counterclaimAllowed (general permission : Bool) : Prop :=
   general = false ∨ permission = true
 
 /-- Fund constituted Friday 5 March 2027: the claim must be commenced by
-Saturday 19 May 2027, else the fund lapses. -/
+Wednesday 19 May 2027, else the fund lapses. -/
 example : LimitationFund.commenceLastDay ⟨ofYMD 2027 3 5, none⟩ = ofYMD 2027 5 19 := by decide
 example : LimitationFund.lapsed ⟨ofYMD 2027 3 5, none⟩ (ofYMD 2027 5 20) := by decide
 example : ¬ LimitationFund.lapsed ⟨ofYMD 2027 3 5, some (ofYMD 2027 5 19)⟩ (ofYMD 2027 12 1) := by

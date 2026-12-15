@@ -1,6 +1,7 @@
 import CPR.Part02.Time
 import CPR.Part03.Main
 import CPR.Part38.Main
+import CPR.Part36.Acceptance
 
 /-!
 # CPR Part 44: rr 44.9–44.12 (deemed and silent orders, misconduct, set-off) and Section III (r 44.18)
@@ -9,12 +10,12 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/44>
 (the definitive text, up to date to 14 Dec 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs>
 (page footer "Updated: Sunday, 1 October 2023"). The rule-status table for
-the whole Part is in `CPR/Part44/Main.lean`; this file type-checks on its own
-and does not import it.
+the whole Part is in `CPR/Part44/Main.lean`, which this file imports
+through `CPR.Part36.Acceptance`.
 
 | Rule | Status here |
 |---|---|
-| r 44.9 | formalised: the list of rights, (2) pre-action Part 36 exclusion, standard basis / Part 27–45 proviso, (3) pro bono, (4) interest start; links to `Part03.FeeRule` and `Part38.CostsCase`; Part 36 facts are a local stand-in |
+| r 44.9 | formalised: the list of rights, (2) pre-action Part 36 exclusion, standard basis / Part 27–45 proviso, (3) pro bono, (4) interest start; links to `Part03.FeeRule`, `Part36.Case.acceptanceCosts` (r 36.13) and `Part38.CostsCase` |
 | r 44.10 | formalised: (1)–(2) effect of a silent order, (4) appeal, (5) transfer; (3) structural |
 | r 44.11 | formalised: when the power arises, the orders available, (3) 7-day notice |
 | r 44.12 | formalised: set-off balance preserves the net position; (1)(b) alternative |
@@ -22,12 +23,12 @@ and does not import it.
 
 Money is in **pence** (`Nat`).
 
-Part 36 is not imported: the facts
-needed for r 44.9(1)(b) are a local stand-in (`Part36Acceptance`) taken
-from the text of r 36.13 at
-<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>.
-Parts 27 and 45 are not imported; whether they "would otherwise apply" is an
-input.
+For r 44.9(1)(b) this file imports `CPR.Part36.Acceptance`: whether a right
+to costs arises under r 36.13(1) or (2) is read from
+`Part36.Case.acceptanceCosts`. Whether Part 27 or Part 45 "would otherwise
+apply" to the claim (the r 44.9(1) proviso) is an input (`part27or45`): it
+turns on the track and on the scope of the Sections of Part 45, not on
+anything in rr 44.9–44.12.
 
 ## Source check
 
@@ -118,82 +119,126 @@ theorem RightToCosts.deemed_standard (r : RightToCosts)
     r.deemed = some ⟨.standardBasis, r.eventOn, r.proBono⟩ := by
   rcases h with h | h <;> simp [RightToCosts.deemed, h, hp]
 
-/-! ### Local stand-in for Part 36 (r 36.13)
+/-! ### Part 36 acceptances (r 36.13(1)–(2))
 
-Part 36 is not imported. These are the
-facts of an acceptance that r 36.13 turns on. -/
+`Part36.Case.acceptanceCosts` models r 36.13. A right to costs "under rule
+36.13(1) or (2)" (r 44.9(1)(b)) arises where r 36.13 itself fixes the
+claimant's entitlement on acceptance within the relevant period: under (1)
+for an offer on the whole claim, under (2) for a defendant's offer on part of
+the claim accepted with the balance abandoned. Where r 36.13(4) leaves costs
+to agreement or to the court, and where r 36.13(5) requires the court to make
+an order, there is no right under (1) or (2) and so no deemed order. -/
 
+/-- An acceptance of a Part 36 offer, with the facts r 44.9 adds to those of
+Part 36. -/
 structure Part36Acceptance where
-  /-- Date notice of acceptance was served on the offeror. -/
-  acceptedOn : Date
-  /-- Accepted before proceedings were started (r 44.9(2)). -/
+  /-- r 36.1: the facts deciding which Section of Part 36 governs the offer. -/
+  regime : Part36.Regime
+  /-- The case in which the offer was made (trial date, judgment). -/
+  case_ : Part36.Case
+  offer : Part36.Offer
+  /-- The acceptance; `acceptance.on` is the day notice of acceptance was
+  served on the offeror. -/
+  acceptance : Part36.Acceptance
+  /-- r 44.9(2): the offer was accepted before proceedings were started. -/
   beforeProceedings : Bool
-  /-- Accepted within the relevant period (r 36.3(g)). -/
-  withinRelevantPeriod : Bool
-  /-- The offer relates to the whole of the claim. -/
-  wholeClaim : Bool
-  /-- The offer was the defendant's. -/
-  defendantsOffer : Bool
-  /-- r 36.13(2)(b): on accepting, the claimant abandons the balance. -/
-  claimantAbandonsBalance : Bool
-  /-- r 36.13(4)(a): the offer was made less than 21 days before trial. -/
-  madeUnder21DaysBeforeTrial : Bool
-  /-- r 36.13(1) is "subject to rule 36.23": Section II of Part 36 (claims
-  under Part 45 Sections VI–VIII) applies. -/
-  sectionIIApplies : Bool
-  deriving DecidableEq, Repr
 
-/-- r 36.13(1)–(2), (4): the r 36.13 right to costs arising on acceptance, if
-any. Where r 36.13(4) applies the court determines liability (no automatic
-right).
+/-- The date of acceptance, the event giving rise to the right (r 44.9(4)). -/
+def Part36Acceptance.acceptedOn (a : Part36Acceptance) : Date := a.acceptance.on
 
-Modelling choice: where Section II of Part 36 applies, the right arises under
-r 36.23, not r 36.13, and so is outside r 44.9(1)(b). -/
+/-- r 36.13(1)–(2): the r 36.13 right to costs arising on acceptance, if any.
+
+Modelling choice: r 36.13 is in Section I of Part 36. Where Section II
+applies the right arises under r 36.23, not r 36.13 (r 36.13(1) is "subject
+to rule 36.23"), and where Section III applies Section I does not apply at
+all (r 36.25(1)); in both cases there is no right within r 44.9(1)(b). -/
 def Part36Acceptance.right (a : Part36Acceptance) : Option RightSource :=
-  if a.sectionIIApplies || a.madeUnder21DaysBeforeTrial || !a.withinRelevantPeriod then none
-  else if a.wholeClaim then some .r36_13_1
-  else if a.defendantsOffer && a.claimantAbandonsBalance then some .r36_13_2
-  else none
+  if a.regime.section ≠ .general then none
+  else match a.case_.acceptanceCosts a.offer a.acceptance with
+    | .partOnly _ _ => some .r36_13_2
+    | .entitled _ => if a.case_.within a.offer a.acceptance.on then some .r36_13_1 else none
+    | _ => none
 
 /-- The r 44.9 deemed order arising from an acceptance. -/
 def Part36Acceptance.deemed (a : Part36Acceptance) (part27or45 proBono : Bool) :
     Option DeemedOrder :=
   a.right.bind fun s => (RightToCosts.deemed ⟨s, a.acceptedOn, a.beforeProceedings, part27or45, proBono⟩)
 
-/-- **r 44.9(1)(b) with r 36.13(1)**: acceptance of a whole-claim Part 36 offer
-within the relevant period, after proceedings have started, deems a costs
-order in the claimant's favour on the standard basis (where neither Part 27
-nor Part 45 governs), carrying interest from the date of acceptance. -/
+/-- **r 44.9(1)(b) with r 36.13(1)**: acceptance of a Section I offer on the
+whole claim, made at least 21 days before trial and accepted within the
+relevant period after proceedings have started, deems a costs order in the
+claimant's favour on the standard basis (where neither Part 27 nor Part 45
+governs), carrying interest from the date of acceptance. -/
 theorem part36_acceptance_deems_order (a : Part36Acceptance)
-    (hs : a.sectionIIApplies = false) (ht : a.madeUnder21DaysBeforeTrial = false)
-    (hw : a.withinRelevantPeriod = true) (hwc : a.wholeClaim = true)
+    (hs : a.regime.section = .general) (ht : a.case_.shortOfTrial a.offer.made = false)
+    (hwc : a.offer.scope = .whole) (hw : a.case_.within a.offer a.acceptance.on = true)
     (hb : a.beforeProceedings = false) :
     a.deemed false false = some ⟨.standardBasis, a.acceptedOn, false⟩ := by
-  simp [Part36Acceptance.deemed, Part36Acceptance.right, hs, ht, hw, hwc, RightToCosts.deemed, hb]
+  simp [Part36Acceptance.deemed, Part36Acceptance.right, Part36.Case.acceptanceCosts, hs, ht,
+    hwc, hw, RightToCosts.deemed, hb]
+
+/-- **r 44.9(1)(b) with r 36.13(2)**: a defendant's offer on part of the
+claim, accepted within the relevant period with the balance abandoned, gives
+a right under r 36.13(2). -/
+theorem part36_part_offer_right (a : Part36Acceptance)
+    (hs : a.regime.section = .general) (ht : a.case_.shortOfTrial a.offer.made = false)
+    (hd : a.offer.offeror = .defendant) (hwc : a.offer.scope ≠ .whole)
+    (hw : a.case_.within a.offer a.acceptance.on = true) (hab : a.acceptance.abandonsBalance = true) :
+    a.right = some .r36_13_2 := by
+  simp [Part36Acceptance.right, Part36.Case.acceptanceCosts, hs, ht, hd, hwc, hw, hab]
 
 /-- **r 44.9(2)**: a pre-action acceptance deems no order. -/
 theorem part36_preaction_no_order (a : Part36Acceptance) (hb : a.beforeProceedings = true)
     (x y : Bool) : a.deemed x y = none := by
-  unfold Part36Acceptance.deemed Part36Acceptance.right
-  split
-  · rfl
-  · split
-    · simp [RightToCosts.deemed, RightSource.isPart36, hb]
-    · split
-      · simp [RightToCosts.deemed, RightSource.isPart36, hb]
-      · rfl
+  unfold Part36Acceptance.deemed
+  cases h : a.right with
+  | none => rfl
+  | some s =>
+    have hs : s.isPart36 = true := by
+      unfold Part36Acceptance.right at h
+      split at h
+      · cases h
+      · split at h
+        · cases h; rfl
+        · split at h
+          · cases h; rfl
+          · cases h
+        · cases h
+    simp [RightToCosts.deemed, hs, hb]
 
 /-- **r 36.13(4)(b)**: a late acceptance gives no deemed order (the court
-determines costs, absent agreement). -/
-theorem part36_late_no_order (a : Part36Acceptance) (h : a.withinRelevantPeriod = false)
-    (x y : Bool) : a.deemed x y = none := by
-  simp [Part36Acceptance.deemed, Part36Acceptance.right, h]
+determines costs, absent agreement, or makes the r 36.13(5) order). -/
+theorem part36_late_no_order (a : Part36Acceptance)
+    (h : a.case_.within a.offer a.acceptance.on = false) (x y : Bool) : a.deemed x y = none := by
+  have : a.right = none := by
+    unfold Part36Acceptance.right Part36.Case.acceptanceCosts
+    split
+    · rfl
+    · cases hs : a.case_.shortOfTrial a.offer.made <;>
+        cases ha : a.acceptance.costsAgreed <;> cases hu : a.acceptance.unjust <;>
+        by_cases hsc : a.offer.scope = .whole <;> simp_all
+  simp [Part36Acceptance.deemed, this]
 
-/-- Dated example: notice of acceptance served Tuesday 4 March 2025 within
-the relevant period; interest on the deemed costs runs from 4 March 2025. -/
-example : (⟨Date.ofYMD 2025 3 4, false, true, true, true, false, false, false⟩ :
-    Part36Acceptance).deemed false false
-      = some ⟨.standardBasis, Date.ofYMD 2025 3 4, false⟩ := by decide
+/-- Dated example: a whole-claim offer served on Tuesday 11 February 2025 with
+a 21-day relevant period, no trial date fixed, accepted by notice served on
+Tuesday 4 March 2025 (the last day of the period); interest on the deemed
+costs runs from 4 March 2025. -/
+def exampleOffer : Part36.Offer :=
+  { offeror := .defendant, inWriting := true, statesPart36 := true, period := some 21,
+    scope := .whole, statesScope := true, statesCounterclaim := true,
+    made := Date.ofYMD 2025 2 11, sum := some 1000000 }
+
+def exampleAcceptance : Part36Acceptance :=
+  ⟨⟨false, false⟩, ⟨Calendar.englandWales, none, none⟩, exampleOffer,
+    { on := Date.ofYMD 2025 3 4 }, false⟩
+
+example : exampleAcceptance.deemed false false
+    = some ⟨.standardBasis, Date.ofYMD 2025 3 4, false⟩ := by decide
+
+/-- Accepted a day later, on Wednesday 5 March 2025, the acceptance is late
+and no order is deemed. -/
+example : { exampleAcceptance with acceptance := { on := Date.ofYMD 2025 3 5 } }.deemed false false
+    = none := by decide
 
 /-! ### Links to Parts 3 and 38 -/
 

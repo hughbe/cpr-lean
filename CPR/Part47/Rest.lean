@@ -1,4 +1,5 @@
 import CPR.Part02.Time
+import CPR.Part36.Consequences
 
 /-!
 # CPR Part 47, Sections V–VIII (rr 47.16–47.24)
@@ -18,13 +19,14 @@ in this file are:
 | r 47.17 | Final costs certificate: completed bill within 14 days; issue; withholding order; order to pay; copy to charity | formalised |
 | r 47.18 | Legal aid assessments: request within 3 months; service on client; hearing or provisional assessment; 14 days to ask for a hearing | formalised (with a gap the rule leaves; see `LegalAidRequest.firstStep`) |
 | r 47.19 | Assessment of costs payable out of another fund: 3 months; service; provisional assessment; 14 days | formalised |
-| r 47.20 | Costs of the assessment: receiving party entitled; pro bono; factors; Part 36 as modified; summary assessment; interest; independent claim | partial (Part 36 is not importable: rr 36.11(3)(d), 36.14(7), 36.17(1)–(4), (7)(a), (7)(c) are local stand-ins; r 36.17(7)(b) and the rest of Part 36 are not modelled) |
+| r 47.20 | Costs of the assessment: receiving party entitled; pro bono; factors; Part 36 as modified; summary assessment; interest; independent claim | formalised ((4) and (7) on the `CPR.Part36` model: (a)–(c), (e) by reading the Part 36 `Case` and r 36.17 facts; (d) the substituted r 36.14(7); (3) factors and (5) structural) |
 | r 47.21 | Right of any party to appeal a decision of an authorised court officer | formalised |
 | r 47.22 | Appeal lies to a costs judge or a district judge of the High Court | formalised |
 | r 47.23 | Appeal notice within 21 days; court serves it and gives notice of the hearing | formalised |
 | r 47.24 | Re-hearing; any order and directions | structural |
 
-Money is in pence.
+Money is in pence. This file imports `CPR.Part36.Consequences` for Part 36
+as applied by r 47.20(4).
 
 Source check (14 December 2026): rr 47.16–47.24 compared with
 <https://www.legislation.gov.uk/uksi/1998/3132/part/47> (current to
@@ -309,199 +311,239 @@ def OtherOrderFactors.reduction (f : OtherOrderFactors) : Nat := f.billClaimed -
 
 /-! ### r 47.20(4) and (7): Part 36 in detailed assessment
 
-Part 36 is not importable, so this is a
-**local stand-in** for the parts that r 47.20(4) modifies: r 36.11(3)(d)
-(permission to accept while a trial is in progress), r 36.14(7)
-(non-payment after acceptance), and r 36.17(1)–(4), (7)(a), (7)(c) (costs
-consequences following judgment). Read with r 47.20(4)(a)–(e): claimant =
-receiving party, defendant = paying party, trial = detailed assessment
-hearing, judgment = completion of the assessment. By r 47.20(7) the
-assessment is an independent claim for r 36.17, so the additional amount is
-computed on the assessed costs alone.
+r 47.20(4) applies Part 36 (`CPR.Part36`) to the costs of detailed
+assessment proceedings with five modifications, modelled here on the Part 36
+types:
+
+* (a) "claimant" refers to the receiving party and "defendant" to the paying
+  party: `Part36.Side.claimant` stands for the receiving party and
+  `Part36.Side.defendant` for the paying party;
+* (b)–(c) "trial" refers to the detailed assessment hearing, which is in
+  progress from its start until the bill is assessed or agreed:
+  `assessmentCase`, `hearingInProgress`, `acceptanceNeedsPermission`;
+* (d) r 36.14(7) is substituted (a final costs certificate for the unpaid
+  sum): `mayApplyForFinalCertificate`;
+* (e) "judgment being entered" is the completion of the detailed assessment,
+  and a "judgment" being advantageous is the outcome of the assessment:
+  `AssessmentOffer.judgmentFacts`.
+
+By r 47.20(7) the detailed assessment proceedings are an independent claim
+for r 36.17, so the r 36.17(4)(d) additional amount is computed on the
+assessed costs alone.
 -/
 
-/-- Who made the offer (r 47.20(4)(a)). -/
-inductive Offeror
-  /-- The receiving party (the "claimant"). -/
-  | receivingParty
-  /-- The paying party (the "defendant"). -/
-  | payingParty
-  deriving DecidableEq, Repr
+/-- r 47.20(4)(b), (c), (e): detailed assessment proceedings as a Part 36
+`Case`. The "trial" is the detailed assessment hearing (starting on
+`hearingStart`, if fixed); it is "in progress" from its start until the bill
+of costs is assessed or agreed (`assessedOrAgreed`), and that day is also the
+"judgment". -/
+def assessmentCase (hearingStart assessedOrAgreed : Option Date)
+    (cal : Calendar := Calendar.englandWales) : Part36.Case :=
+  { cal, trialStart := hearingStart, judgment := assessedOrAgreed }
 
-/-- A Part 36 offer in detailed assessment proceedings, to settle the bill at
-`amount` (pence). -/
+/-- r 47.20(4)(c): the detailed assessment hearing is in progress on day `t`
+(r 36.3(d) read with r 47.20(4)(b)–(c)).
+
+Modelling choice (that of `Part36.Case.trialInProgress`): dates only; the
+hearing is in progress on the day it starts and not on the day the bill is
+assessed or agreed. -/
+abbrev hearingInProgress (started assessedOrAgreed : Option Date) (t : Date) : Prop :=
+  (assessmentCase started assessedOrAgreed).trialInProgress t = true
+
+/-- r 36.11(3) read with r 47.20(4)(b)–(c): the court's permission is needed
+to accept the Part 36 offer `o` on day `t`. `x` gives the facts for
+r 36.11(3)(a)–(c); by r 36.11(3)(d) permission is also needed on any day on
+which the detailed assessment hearing is in progress. -/
+abbrev acceptanceNeedsPermission (o : Part36.Offer) (x : Part36.AcceptanceFacts)
+    (started assessedOrAgreed : Option Date) (t : Date) : Prop :=
+  (assessmentCase started assessedOrAgreed).permissionNeeded o x t = true
+
+/-- **r 36.11(3)(d) with r 47.20(4)(b)–(c)**: no Part 36 offer can be accepted
+without the court's permission while the detailed assessment hearing is in
+progress. -/
+theorem acceptance_needs_permission_during_hearing (o : Part36.Offer) (x : Part36.AcceptanceFacts)
+    (started assessedOrAgreed : Option Date) (t : Date) (h : hearingInProgress started assessedOrAgreed t) :
+    acceptanceNeedsPermission o x started assessedOrAgreed t :=
+  Part36.permission_needed_during_trial _ o x t h
+
+/-- A Part 36 offer in detailed assessment proceedings to settle the bill at
+`amount` pence, with the facts r 36.17 looks at. -/
 structure AssessmentOffer where
-  offeror : Offeror
+  /-- r 47.20(4)(a): `.claimant` is the receiving party and `.defendant` the
+  paying party. -/
+  offeror : Part36.Side
   amount : Nat
-  /-- r 36.17(7)(a): the offer has been withdrawn. -/
-  withdrawn : Bool
-  /-- r 36.17(7)(c) with r 47.20(4)(b): made less than 21 days before the
-  detailed assessment hearing, and the court has not abridged the relevant
-  period. -/
-  lateWithoutAbridgment : Bool
+  /-- The last day of the relevant period (r 36.3(g)). -/
+  expiry : Date
+  /-- r 36.17(7): the offer was withdrawn; or changed to be less advantageous
+  and the less advantageous offer was beaten; or made less than 21 days before
+  the detailed assessment hearing (r 47.20(4)(b)) without the court abridging
+  the relevant period. -/
+  exclusions : Part36.Exclusions := {}
   deriving DecidableEq, Repr
 
-/-- r 36.17(1)(a), (2) as modified: the receiving party "fails to obtain a
-judgment more advantageous" than the paying party's offer when the bill is
-assessed at no more than the offer ("more advantageous" means better in money
-terms by any amount, however small).
+/-- The assessment offer read off a Part 36 offer `o` in the detailed
+assessment proceedings `c` (built with `assessmentCase`): its sum, the last
+day of its relevant period, and the r 36.17(7) facts (`Part36.Exclusions.ofCase`)
+on the day `completed` on which the assessment is completed
+(r 47.20(4)(e)). `none` if `o` is not an offer of a sum of money or its
+relevant period has no known last day. -/
+def AssessmentOffer.ofPart36 (c : Part36.Case) (o : Part36.Offer) (h : Part36.History)
+    (completed : Date) (changedAndBeaten periodAbridged : Bool) : Option AssessmentOffer :=
+  match o.sum, c.lastDay o with
+  | some s, some e =>
+    some { offeror := o.offeror, amount := s, expiry := e,
+           exclusions := Part36.Exclusions.ofCase c o h completed changedAndBeaten periodAbridged false }
+  | _, _ => none
 
-Modelling choice: the assessed sum and the offer are compared on the same
-basis (the input is the figure the court treats as the outcome of the
-assessment, r 47.20(4)(e)). -/
-abbrev failsToBeat (assessed offer : Nat) : Prop := assessed ≤ offer
+/-- r 36.17 read with r 47.20(4)(e) and (7): the completed assessment, with
+the bill assessed at `assessed` pence, as the r 36.17 facts of a judgment.
+The outcome of the assessment is compared with the offer in money terms
+(r 36.17(2)), and the assessed costs are the "sum awarded" on which the
+r 36.17(4)(d) additional amount is computed, the assessment being an
+independent claim (r 47.20(7)). `unjust` records the court's findings under
+r 36.17(3)–(5); `previousAdditional` a previous order under r 36.17(4)(d).
 
-/-- r 36.17(1)(b) as modified: the outcome is at least as advantageous to the
-receiving party as its own offer. -/
-abbrev atLeastAsGood (assessed offer : Nat) : Prop := offer ≤ assessed
+Modelling choice: the completed assessment counts as the case being
+"decided" for r 36.17(4)(d), since by r 47.20(7) the assessment is a claim of
+its own and it has been completed. The assessed sum and the offer are
+compared on the same basis (the input is the figure the court treats as the
+outcome of the assessment). -/
+def AssessmentOffer.judgmentFacts (o : AssessmentOffer) (assessed : Nat)
+    (unjust : Part36.Unjust := {}) (previousAdditional : Bool := false) : Part36.JudgmentFacts :=
+  { offeror := o.offeror, expiry := o.expiry, comparison := .ofMoney assessed o.amount,
+    exclusions := o.exclusions, unjust, decided := true,
+    previousAdditionalOrder := previousAdditional, moneyAward := some assessed }
 
-/-- **r 36.17(2)**: a bill assessed at exactly the paying party's offer has
-not beaten it. -/
-theorem equal_not_beaten (x : Nat) : failsToBeat x x := Nat.le_refl x
-
-/-- r 36.17(4)(d) (local stand-in): the additional amount, 10% of the sum
-awarded up to £500,000 and 5% of any excess, capped at £75,000; by
-r 47.20(4)(e) and (7) the sum is the assessed costs (pence).
-
-Modelling choice: fractions of a penny are rounded down. -/
-def additionalAmount (x : Nat) : Nat :=
-  if x ≤ 50000000 then x / 10 else min (5000000 + (x - 50000000) / 20) 7500000
-
-/-- **r 36.17(4)(d)**: the additional amount never exceeds £75,000. -/
-theorem additionalAmount_le_cap (x : Nat) : additionalAmount x ≤ 7500000 := by
-  unfold additionalAmount
-  split <;> omega
-
-/-- **r 36.17(4)(d)(i)**: on bills up to £500,000 the additional amount is
-10%. -/
-theorem additionalAmount_small (x : Nat) (h : x ≤ 50000000) : additionalAmount x = x / 10 := by
-  simp [additionalAmount, h]
-
-/-- A bill assessed at £40,000 attracts an additional amount of £4,000; one
-at £2,000,000 hits the £75,000 cap. -/
-example : additionalAmount 4000000 = 400000 := by decide
-example : additionalAmount 200000000 = 7500000 := by decide
-
-/-- The orders r 36.17(3)–(4) require (unless unjust), as modified. -/
-structure OfferConsequences where
-  /-- r 36.17(3)(a): the paying party gets its costs from the expiry of the
-  relevant period. -/
-  payingPartyCostsFromExpiry : Bool
-  /-- r 36.17(3)(b): interest on those costs. -/
-  interestOnPayingPartyCosts : Bool
-  /-- r 36.17(4)(a): interest on the sum (excluding interest) at up to 10%
-  above base rate from expiry of the relevant period. -/
-  enhancedInterest : Bool
-  /-- r 36.17(4)(b): the receiving party's costs on the indemnity basis from
-  expiry of the relevant period. -/
-  indemnityCosts : Bool
-  /-- r 36.17(4)(c): interest on those costs at up to 10% above base rate. -/
-  interestOnIndemnityCosts : Bool
-  /-- r 36.17(4)(d): the additional amount (pence). -/
-  additional : Nat
-  deriving DecidableEq, Repr
-
-/-- No Part 36 consequences. -/
-def OfferConsequences.none : OfferConsequences := ⟨false, false, false, false, false, 0⟩
-
-/-- r 36.17 as modified by r 47.20(4): the consequences of an offer once the
-bill has been assessed at `assessed`. `unjust` records the court's finding
-under r 36.17(3)–(5); `previousAdditional` a previous order under
-r 36.17(4)(d). -/
+/-- r 36.17(1), (3), (4), (7) as modified by r 47.20(4) and (7): the
+consequences of the offer once the bill has been assessed at `assessed`
+(`Part36.JudgmentFacts.outcome`). -/
 def AssessmentOffer.consequences (o : AssessmentOffer) (assessed : Nat)
-    (unjust previousAdditional : Bool) : OfferConsequences :=
-  if o.withdrawn || o.lateWithoutAbridgment || unjust then .none
-  else match o.offeror with
-    | .payingParty =>
-      if assessed ≤ o.amount then ⟨true, true, false, false, false, 0⟩ else .none
-    | .receivingParty =>
-      if o.amount ≤ assessed then
-        ⟨false, false, true, true, true, if previousAdditional then 0 else additionalAmount assessed⟩
-      else .none
+    (unjust : Part36.Unjust := {}) (previousAdditional : Bool := false) : Part36.Outcome :=
+  (o.judgmentFacts assessed unjust previousAdditional).outcome
+
+/-- **r 36.17(2)** with r 47.20(4)(e): a bill assessed at exactly the paying
+party's offer has not beaten it. -/
+theorem equal_not_beaten (o : AssessmentOffer) (u : Part36.Unjust) (p : Bool) :
+    (o.judgmentFacts o.amount u p).comparison.failsToBeat = true :=
+  Part36.equal_fails_to_beat o.amount
+
+/-- **r 36.17(4)(d) with r 47.20(7)**: the additional amount in an assessment
+never exceeds £75,000. -/
+theorem additionalAmount_le_cap (o : AssessmentOffer) (assessed : Nat) (u : Part36.Unjust) (p : Bool) :
+    (o.judgmentFacts assessed u p).additional ≤ 7500000 :=
+  Part36.JudgmentFacts.additional_le _
+
+/-- **r 36.17(4)(d)(i) with r 47.20(7)**: on bills assessed at up to £500,000
+the additional amount is 10% of the assessed costs. -/
+theorem additionalAmount_small (o : AssessmentOffer) (assessed : Nat) (h : assessed ≤ 50000000) :
+    (o.judgmentFacts assessed).additional = assessed / 10 := by
+  simp [AssessmentOffer.judgmentFacts, Part36.JudgmentFacts.additional, Part36.additionalBase,
+    Part36.additionalAmount_low assessed h]
 
 /-- **r 36.17(1)(a), (3)** in assessment: where the bill is assessed at no
-more than the paying party's (live, timely) offer, the paying party gets its
-costs from expiry of the relevant period unless that is unjust. -/
+more than the paying party's offer, and no r 36.17(7) exclusion applies, the
+paying party gets its costs from expiry of the relevant period unless the
+court considers that unjust. -/
 theorem payingParty_offer_not_beaten (o : AssessmentOffer) (assessed : Nat)
-    (hp : o.offeror = .payingParty) (hw : o.withdrawn = false) (hl : o.lateWithoutAbridgment = false)
-    (h : failsToBeat assessed o.amount) :
-    (o.consequences assessed false false).payingPartyCostsFromExpiry = true := by
-  have h' : assessed ≤ o.amount := h
-  simp [AssessmentOffer.consequences, hp, hw, hl, h']
+    (hp : o.offeror = .defendant) (he : o.exclusions = {}) (h : assessed ≤ o.amount) :
+    o.consequences assessed = .defendantCosts o.expiry := by
+  have hb : (Part36.Comparison.ofMoney assessed o.amount).failsToBeat = true := by
+    cases hc : (Part36.Comparison.ofMoney assessed o.amount).failsToBeat
+    · have := (Part36.moreAdvantageous_iff _ _).1 hc
+      omega
+    · rfl
+  exact Part36.JudgmentFacts.defendant_offer_not_beaten (o.judgmentFacts assessed) hp hb he rfl
 
-/-- **r 36.17(7)(a)**: a withdrawn offer has no r 36.17 consequences. -/
-theorem withdrawn_no_consequences (o : AssessmentOffer) (assessed : Nat) (u p : Bool)
-    (hw : o.withdrawn = true) : o.consequences assessed u p = .none := by
-  simp [AssessmentOffer.consequences, hw]
+/-- **r 36.17(7)(a)**: a withdrawn offer has no r 36.17 consequences in an
+assessment. -/
+theorem withdrawn_no_consequences (o : AssessmentOffer) (assessed : Nat) (u : Part36.Unjust) (p : Bool)
+    (hw : o.exclusions.withdrawn = true) : o.consequences assessed u p = .notApplicable :=
+  Part36.JudgmentFacts.withdrawn_no_consequences _ hw
 
-/-- Example: the receiving party offers to accept £30,000; the bill is
-assessed at £32,000: indemnity costs, enhanced interest and an additional
-amount of £3,200. -/
-example : (AssessmentOffer.mk .receivingParty 3000000 false false).consequences 3200000 false false
-    = ⟨false, false, true, true, true, 320000⟩ := by decide
+/-- Example: the receiving party offers to accept £30,000, the relevant
+period ending on 23 September 2024; the bill is assessed at £32,000:
+enhanced interest and indemnity costs from 23 September, interest on those
+costs, and an additional amount of £3,200. -/
+example : ({ offeror := .claimant, amount := 3000000, expiry := Date.ofYMD 2024 9 23 } :
+      AssessmentOffer).consequences 3200000 =
+    .claimantEnhanced
+      { enhancedInterestFrom := some (Date.ofYMD 2024 9 23),
+        indemnityCostsFrom := some (Date.ofYMD 2024 9 23),
+        interestOnCosts := true, additional := 320000 } := by decide
 
 /-- Example: the paying party offers £25,000; the bill is assessed at exactly
-£25,000: the receiving party has failed to beat it. -/
-example : ((AssessmentOffer.mk .payingParty 2500000 false false).consequences 2500000 false
-    false).payingPartyCostsFromExpiry = true := by decide
+£25,000: the receiving party has failed to beat it and pays the paying
+party's costs from expiry of the relevant period. -/
+example : ({ offeror := .defendant, amount := 2500000, expiry := Date.ofYMD 2024 9 23 } :
+      AssessmentOffer).consequences 2500000 = .defendantCosts (Date.ofYMD 2024 9 23) := by decide
 
-/-- r 47.20(4)(c): a detailed assessment hearing is in progress from when it
-starts until the bill has been assessed or agreed.
+/-- r 36.17(4)(d) with r 47.20(7): a bill assessed at £40,000 attracts an
+additional amount of £4,000; one at £2,000,000 hits the £75,000 cap. -/
+example : (({ offeror := .claimant, amount := 3000000, expiry := Date.ofYMD 2024 9 23 } :
+      AssessmentOffer).judgmentFacts 4000000).additional = 400000 := by decide
+example : (({ offeror := .claimant, amount := 3000000, expiry := Date.ofYMD 2024 9 23 } :
+      AssessmentOffer).judgmentFacts 200000000).additional = 7500000 := by decide
 
-Modelling choice: dates only; it is in progress on the day it starts and
-not on the day the bill is assessed or agreed. -/
-abbrev hearingInProgress (started : Option Date) (assessedOrAgreed : Option Date) (t : Date) : Prop :=
-  started.any (fun s => decide (s.num ≤ t.num)) = true ∧
-    assessedOrAgreed.all (fun e => decide (t.num < e.num)) = true
+/-- A receiving party's offer to accept £30,000 in settlement of the bill,
+served on Monday 2 September 2024 with a 21-day relevant period. -/
+def exBillOffer : Part36.Offer :=
+  { offeror := .claimant, inWriting := true, statesPart36 := true, period := some 21,
+    scope := .whole, statesScope := true, statesCounterclaim := true,
+    made := Date.ofYMD 2024 9 2, sum := some 3000000 }
 
-/-- r 36.11(3)(d) with r 47.20(4)(b)–(c) (local stand-in): permission is
-needed to accept a Part 36 offer while the detailed assessment hearing is in
-progress. (The other r 36.11(3) grounds are not modelled.) -/
-abbrev acceptanceNeedsPermission (started assessedOrAgreed : Option Date) (t : Date) : Prop :=
-  hearingInProgress started assessedOrAgreed t
+/-- Dated example: the detailed assessment hearing starts on 9 October 2024
+and is adjourned part-heard to 6 November 2024, when the bill is assessed.
+The offer was made more than 21 days before the hearing, so it is a Part 36
+offer (r 36.5 with r 47.20(4)(b)) and its relevant period ends on
+23 September 2024. -/
+example : (assessmentCase (some (Date.ofYMD 2024 10 9)) (some (Date.ofYMD 2024 11 6))).isPart36
+    exBillOffer false := by decide
+example : AssessmentOffer.ofPart36 (assessmentCase (some (Date.ofYMD 2024 10 9)) (some (Date.ofYMD 2024 11 6)))
+    exBillOffer {} (Date.ofYMD 2024 11 6) false false =
+    some { offeror := .claimant, amount := 3000000, expiry := Date.ofYMD 2024 9 23 } := by decide
 
-/-- Dated example: hearing starts 9 October 2024 and is adjourned part-heard
-to 6 November 2024, when the bill is assessed. An acceptance on 21 October
-needs permission. -/
-example : acceptanceNeedsPermission (some (Date.ofYMD 2024 10 9)) (some (Date.ofYMD 2024 11 6))
+/-- The same offer made on 1 October 2024, less than 21 days before the
+hearing, has no r 36.17 consequences (r 36.17(7)(c) with r 47.20(4)(b)). -/
+example : (AssessmentOffer.ofPart36 (assessmentCase (some (Date.ofYMD 2024 10 9)) (some (Date.ofYMD 2024 11 6)))
+    { exBillOffer with made := Date.ofYMD 2024 10 1 } {} (Date.ofYMD 2024 11 6) false false).map
+      (·.consequences 3200000) = some .notApplicable := by decide
+
+/-- An acceptance on 21 October 2024, while the hearing is part-heard, needs
+permission (r 36.11(3)(d) with r 47.20(4)(c)); one on 8 October does not. -/
+example : acceptanceNeedsPermission exBillOffer {} (some (Date.ofYMD 2024 10 9)) (some (Date.ofYMD 2024 11 6))
     (Date.ofYMD 2024 10 21) := by decide
-example : ¬ acceptanceNeedsPermission (some (Date.ofYMD 2024 10 9)) (some (Date.ofYMD 2024 11 6))
-    (Date.ofYMD 2024 10 8) := by decide
-
-/-- An accepted offer in assessment proceedings (r 36.14(7) as substituted by
-r 47.20(4)(d)). -/
-structure AcceptedOffer where
-  /-- The date of acceptance. -/
-  accepted : Date
-  /-- The last day of any other period the parties agreed for payment. -/
-  agreedPeriodEnd : Option Date
-  /-- The date the sum was paid, if it has been. -/
-  paid : Option Date
-  deriving DecidableEq, Repr
-
-/-- The last day for payment: 14 days after acceptance, or the agreed
-period. -/
-def AcceptedOffer.payBy (a : AcceptedOffer) : Date := a.agreedPeriodEnd.getD (a.accepted + 14)
+example : ¬ acceptanceNeedsPermission exBillOffer {} (some (Date.ofYMD 2024 10 9))
+    (some (Date.ofYMD 2024 11 6)) (Date.ofYMD 2024 10 8) := by decide
 
 /-- r 36.14(7) as substituted by r 47.20(4)(d): if the sum is not paid within
-14 days of acceptance (or the agreed period), the receiving party may apply
-for a final costs certificate for the unpaid sum. -/
-abbrev AcceptedOffer.mayApplyForFinalCertificate (a : AcceptedOffer) (t : Date) : Prop :=
-  a.payBy.num < t.num ∧ a.paid.all (fun p => decide (a.payBy.num < p.num)) = true
+14 days of acceptance of the offer, or such other period as has been agreed,
+the receiving party may apply for a final costs certificate for the unpaid
+sum. The conditions are those of r 36.14(6)–(7)
+(`Part36.Settlement.mayEnterJudgment`); only the remedy differs. -/
+abbrev mayApplyForFinalCertificate (s : Part36.Settlement) (accepted t : Date) : Prop :=
+  s.mayEnterJudgment accepted t
 
 /-- **r 47.20(4)(d)**: if the sum is paid in time, there is no application
 for a final costs certificate. -/
-theorem AcceptedOffer.paid_in_time (a : AcceptedOffer) (p t : Date) (hp : a.paid = some p)
-    (hle : p.num ≤ a.payBy.num) : ¬ a.mayApplyForFinalCertificate t := by
-  intro ⟨_, h⟩
-  simp only [hp, Option.all_some, decide_eq_true_eq] at h
+theorem paid_in_time (s : Part36.Settlement) (a p t : Date) (hp : s.paid = some p)
+    (hle : p.num ≤ (s.paymentDue a).num) : ¬ mayApplyForFinalCertificate s a t := by
+  rintro ⟨-, -, h⟩
+  simp only [hp, Option.all_some, decide_eq_true_eq, Date.lt_iff] at h
   omega
+
+/-- **r 47.20(4)(d)**: absent another agreed period, no application for a
+final costs certificate can be made within 14 days of acceptance. -/
+theorem no_application_within_14_days (s : Part36.Settlement) (a t : Date)
+    (hp : s.agreedPeriod = none) (ho : s.order41 = none) (ht : t.num ≤ a.num + 14) :
+    ¬ mayApplyForFinalCertificate s a t :=
+  Part36.Settlement.no_judgment_within_14_days s a t hp ho ht
 
 /-- Dated example: offer accepted on 2 September 2024 and not paid: the
 receiving party may apply on 17 September 2024 but not on 16 September. -/
-example : (AcceptedOffer.mk (Date.ofYMD 2024 9 2) none none).mayApplyForFinalCertificate
+example : mayApplyForFinalCertificate { wholeClaim := true } (Date.ofYMD 2024 9 2)
     (Date.ofYMD 2024 9 17) := by decide
-example : ¬ (AcceptedOffer.mk (Date.ofYMD 2024 9 2) none none).mayApplyForFinalCertificate
+example : ¬ mayApplyForFinalCertificate { wholeClaim := true } (Date.ofYMD 2024 9 2)
     (Date.ofYMD 2024 9 16) := by decide
 
 /-- r 47.20(5): the court will usually assess the costs of the assessment

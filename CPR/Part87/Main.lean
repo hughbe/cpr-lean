@@ -9,9 +9,14 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/87> (up to date to
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-87-applications-for-writ-of-habeas-corpus>
 (page "Updated: Thursday, 6 April 2023"). Part 87 was inserted from 6 April 2015 by S.I. 2014/3299,
 replacing RSC Order 54. The legislation.gov.uk text is modelled. The two
-texts differ only in numbering the Sections: justice.gov.uk calls them I, II,
+texts differ in numbering the Sections: justice.gov.uk calls them I, II,
 III (and r 87.1(2) speaks of "Sections II and III"), legislation.gov.uk calls
-them 1, 2, 3 ("Sections 2 and 3"). The words after "Practice Form No. 89 /
+them 1, 2, 3 ("Sections 2 and 3"); justice.gov.uk also runs footnote markers
+into "Family Procedure Rules 2010" (r 87.1) and "County Courts Act 1984"
+(r 87.12(4)(a)). In both texts three contents entries differ from the rule
+headings: r 87.2 ("the writ" / "a writ"), r 87.3 ("by a judge" / "by a
+single judge") and r 87.12 ("or answer a charge" / "or to answer a
+charge"). The words after "Practice Form No. 89 /
 91 / 92" in rr 87.8(1), 87.12(2)–(3) were omitted from 1 October 2022 by
 S.I. 2022/783 in both versions.
 
@@ -491,8 +496,10 @@ abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
 /-- A paper dismissal served on Tuesday 22 December 2026: the 7 days of
-r 87.4(3) count every day, including Christmas, so the request must be filed
-by Tuesday 29 December 2026. -/
+r 87.4(3) count every day, including Christmas, so the period ends on
+Tuesday 29 December 2026. (If the court office is closed on that day,
+r 2.8(5) allows filing on the next day it is open:
+`Part02.inTimeAtCourtOffice`.) -/
 example : requestInTime ew (ymd 2026 12 22) (ymd 2026 12 29) := by decide
 example : ¬ requestInTime ew (ymd 2026 12 22) (ymd 2026 12 30) := by decide
 example : lastDayWithin ew 7 (ymd 2026 12 22) = some (ymd 2026 12 29) := by decide

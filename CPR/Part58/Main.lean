@@ -360,7 +360,7 @@ open Part12
 abbrev defaultOfAcknowledgment (c : Claim) (t : Date) : Prop :=
   c.aosBy t = false ∧ c.defenceBy t = false ∧ (aosDeadline c.claimFormServed).num < t.num
 
-/-- r 12.2, r 12.3 and r 6.17(2)(a), as modified by r 58.8(1). -/
+/-- r 12.2, r 12.3 and r 6.17(2)(b), as modified by r 58.8(1). -/
 abbrev mayObtainDefaultJudgment (c : Claim) (t : Date) : Prop :=
   c.exclusions.any = false
   ∧ (c.claimantServed = true → c.certificateOfServiceFiled = true)
@@ -606,7 +606,7 @@ theorem part8_evidence_ge_general (aos D : Date) (j : Part08.Jurisdiction)
 
 /-- r 58.13(1): every claim in the commercial list is treated as allocated
 to the multi-track (and Part 26 does not apply). -/
-def track : Part03.Track := .multi
+def track : Track := .multi
 
 theorem part29_scope : Part29.partApplies track := rfl
 

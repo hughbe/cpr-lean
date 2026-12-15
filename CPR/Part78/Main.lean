@@ -78,7 +78,8 @@ def allRules : List RuleNo :=
 
 example : allRules.length = 30 := by decide
 
-/-- IP completion day: 31 December 2020 (11 p.m.). -/
+/-- The date on which IP completion day fell: 31 December 2020 (at
+11.00 p.m.). -/
 def ipCompletionDay : Date := Date.ofYMD 2020 12 31
 
 /-- The three saved classes of case in reg 27 of S.I. 2019/521. -/
@@ -111,13 +112,16 @@ structure Matter where
   mediationDirectiveAppliedFrom : Option Date
   deriving DecidableEq, Repr
 
-/-- Whether `d` is strictly before IP completion day.
+/-- Whether something done on day `d` was done before IP completion day.
 
-Modelling choice: reg 27(3)–(4) say "before IP completion day". IP
-completion day is defined as 11 p.m. on 31 December 2020; with whole dates
-only, we treat anything dated 30 December 2020 or earlier as before it, and
-anything on 31 December as not before it. -/
-def beforeIPCompletion (d : Date) : Bool := d.num < ipCompletionDay.num
+Modelling choice: reg 27(3)–(4) say "before IP completion day", and IP
+completion day is 11.00 p.m. on 31 December 2020 (s 39(1) European Union
+(Withdrawal Agreement) Act 2020). With whole dates only, anything dated
+31 December 2020 or earlier is treated as before it: all but the last hour
+of 31 December precedes 11.00 p.m. An act in that last hour is not
+distinguished, and anything dated 1 January 2021 or later is not before
+it. -/
+def beforeIPCompletion (d : Date) : Bool := d.num ≤ ipCompletionDay.num
 
 /-- The saved cases a matter falls within. -/
 def Matter.cases (m : Matter) : List SavedCase :=
@@ -169,10 +173,14 @@ ESCP claim) apply in withdrawal-agreement proceedings. -/
 example : (Matter.mk true none none).ruleApplies ⟨5, some 'A'⟩ = true ∧
     (Matter.mk true none none).ruleApplies ⟨5, some 'B'⟩ = true := by decide
 
-/-- An MSEO application made on IP completion day itself is not saved by
-reg 27(3). -/
-example : beforeIPCompletion (Date.ofYMD 2020 12 31) = false := by decide
-example : beforeIPCompletion (Date.ofYMD 2020 12 30) = true := by decide
+/-- An MSEO application made during 31 December 2020 (before 11.00 p.m.)
+is saved by reg 27(3); one made on 1 January 2021 is not. -/
+example : beforeIPCompletion (Date.ofYMD 2020 12 31) = true := by decide
+example : beforeIPCompletion (Date.ofYMD 2021 1 1) = false := by decide
+
+example :
+    let m : Matter := ⟨false, some (Date.ofYMD 2021 1 1), none⟩
+    m.ruleApplies (r 24) = false := by decide
 
 /-- A pending MSEO application from 2020 keeps rr 78.24–78.25, but not the
 mediation evidence rules. -/

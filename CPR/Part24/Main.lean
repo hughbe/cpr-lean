@@ -24,9 +24,9 @@ residential possession exclusion in r 24.2(b) remains.
 
 Counts (6 rules): formalised 4, partial 0, structural 2, omitted/revoked 0.
 
-This file does not import Part 23 (general rules about applications), so
-an application is modelled locally by
-`Application` with only the facts Part 24 needs.
+`Application` records the facts about a summary judgment application that
+r 24.4 turns on: who applies, on what day, and the state of the claim on
+that day.
 
 ## Source check
 
@@ -169,8 +169,9 @@ theorem against_claimant_iff_grounds (p : Proceedings) (t : Target) (g : Grounds
 
 /-! ## r 24.4(1)–(3): when a claimant may apply -/
 
-/-- An application for summary judgment, with the facts relevant to timing.
-Part 23 is not modelled here; this is a minimal local application record. -/
+/-- An application for summary judgment, with the facts relevant to timing
+under r 24.4. `madeOn` is the day the application is made, which for a time
+limit is the day the court receives the application notice (r 23.5). -/
 structure Application where
   cal : Calendar
   applicant : Role

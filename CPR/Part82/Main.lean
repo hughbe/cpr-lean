@@ -1,4 +1,4 @@
-import CPR.Part01.Main
+import CPR.ClosedMaterial
 import CPR.Part12.DefaultJudgment
 import CPR.Part26.Main
 
@@ -24,6 +24,11 @@ Differences between the two texts (we model legislation.gov.uk):
   r 82.23 annotations F12 and F14 also say "rule 83.23" for "rule 82.23"
   (QA note: A4).
 * r 82.31(2)(a): "the County Court" (justice.gov.uk) / "County Court".
+* Both sources: r 82.14(2) says the court must fix a hearing for "the
+  relevant party, the Secretary of State and the special advocate"; Part 82
+  has no "relevant party" (r 82.14(1), (2)(d), (3) and (4) say "the relevant
+  person"), and `Consideration` reads it as the relevant person. r 82.32(2)(b)
+  says "Section 2 of this Part" for Section II.
 
 "The Act" is the Justice and Security Act 2013.
 
@@ -34,19 +39,19 @@ Differences between the two texts (we model legislation.gov.uk):
 | r 82.3 | Rules apply subject to Part 82; Part 31 and closed recipients | formalised (`Recipient`, `closedRecipient`) |
 | r 82.4 | Scope of Section II | structural (`sectionIIApplies`) |
 | r 82.5 | Multi-track; costs management disapplied after a s 6(2) declaration | formalised (`track`, `cmoCovers`) |
-| r 82.6 | Exclusion of a party; private hearing attended by special advocate | formalised (`ClosedHearing`) |
+| r 82.6 | Exclusion of a party; private hearing attended by special advocate | formalised (`ClosedMaterial.AttendedHearing`) |
 | r 82.7 | Notice of hearings to every party and the special advocate | formalised (`mustNotify`) |
 | r 82.8 | Proceedings to be determined at a hearing | formalised (`Matter.mustBeHeard`) |
 | r 82.9 | Notice to the Attorney General; request for appointment | formalised (`mustNotifyAttorneyGeneral`) |
-| r 82.10 | Functions of a special advocate | structural (`SAFunction`) |
-| r 82.11 | Special advocate's communications | formalised (`CommState.mayCommunicate`, `mayReply`) |
-| r 82.12 | Evidence; who may adduce evidence and cross-examine when | formalised (`partyMayAdduce`, `saMayAdduce`) |
-| r 82.13 | Sensitive material: application to withhold; reliance; amendment | formalised (`SensitiveMaterial`) |
-| r 82.14 | Consideration of closed material application or objection | formalised (`Consideration`, `nonChallengeInTime`, `mustPermitWithholding`, `consequence`) |
-| r 82.15 | Failure to comply with directions | formalised (`FailureNotice`) |
+| r 82.10 | Functions of a special advocate | structural (`ClosedMaterial.SAFunction.fourLimbList`) |
+| r 82.11 | Special advocate's communications | formalised (`CommState.mayCommunicate`, `mayReply`, `ClosedMaterial.PartyToSA`) |
+| r 82.12 | Evidence; who may adduce evidence and cross-examine when | formalised (`ClosedMaterial.EvidenceForm`, `ClosedMaterial.advocateMayAdduce`) |
+| r 82.13 | Sensitive material: application to withhold; reliance; amendment | formalised (`SensitiveMaterial`, `ClosedMaterial.mayAmendClosed`) |
+| r 82.14 | Consideration of closed material application or objection | formalised (`Consideration`, `ClosedMaterial.nonChallengeNoticeInTime`, `mustPermitWithholding`, `consequence`) |
+| r 82.15 | Failure to comply with directions | formalised (`ClosedMaterial.NonCompliance`) |
 | r 82.16 | Judgments: withheld reasons, separate written judgment | formalised (`mayWithholdReasons`, `separateJudgmentTo`) |
-| r 82.17 | Reconsideration by Secretary of State / relevant person (5 days) | formalised (`reconsiderationInTime`, `mayServeOnSRP`) |
-| r 82.18 | rr 5.4, 5.4B, 5.4C disapplied | formalised (`courtRecordsRulesApply`) |
+| r 82.17 | Reconsideration by Secretary of State / relevant person (5 days) | formalised (`ClosedMaterial.reconsiderationInTime`, `ClosedMaterial.courtMayServeParty`, `ClosedMaterial.ReconsiderationService`) |
+| r 82.18 | rr 5.4, 5.4B, 5.4C disapplied | formalised (`ClosedMaterial.part5RuleApplies`) |
 | r 82.19 | Scope of Section III | structural |
 | r 82.20 | Notification to Secretary of State; 14-day response; stay | formalised (`SoSResponse`, `responseInTime`, `stay`) |
 | r 82.21 | Notice of intention (14 days); stay; bar on default judgment (r 12.3(3)(d)) | formalised (`Intention`, `applicationInTime`, `pendingOn`, `withNotice`) |
@@ -59,7 +64,7 @@ Differences between the two texts (we model legislation.gov.uk):
 | r 82.27 | Scope of Section IV | structural |
 | r 82.28 | Revocation on court's own motion; 28-day responses | formalised (`revocationResponseInTime`) |
 | r 82.29 | Application for revocation | formalised (`RevocationApplication.complete`) |
-| r 82.30 | Formal review once pre-trial disclosure is complete | formalised (`disclosureComplete`, `formalReviewDue`) |
+| r 82.30 | Formal review once pre-trial disclosure is complete | formalised (`DisclosureState.complete`, `formalReviewDue`) |
 | r 82.31 | Review of certification under s 18 | formalised (`certificateCourt`, `CertificateReview`) |
 | r 82.32 | Appeals: Part 52 as modified; service on special advocate | formalised (`AppealModification`) |
 
@@ -68,6 +73,11 @@ Counts (33 rules, including r 82.26A): formalised 28, structural 5
 
 Files: this file covers Sections I–II (rr 82.1–82.18);
 `CPR/Part82/Declarations.lean` covers Sections III–VI (rr 82.19–82.32).
+Rules of Section II stated in the same terms as rules of Parts 76, 79, 80 or
+88 are modelled in `CPR.ClosedMaterial`; the table names the shared
+definition for each. Part 82's own persons (the relevant person, the
+Secretary of State and the specially represented party) and its national
+security test keep most of Section II here.
 -/
 
 namespace CPR
@@ -184,7 +194,7 @@ def sectionIIApplies (_ : Matter) (otherwiseIndicated : Bool) : Bool := !otherwi
 
 /-- r 82.5(1): proceedings to which Section II applies are treated as
 allocated (or re-allocated) to the multi-track, whatever their value. -/
-def track (_ : Matter) : Part26.Track := .multi
+def track (_ : Matter) : Track := .multi
 
 /-- r 82.5(2)–(3)(a): whether a costs management order covers costs incurred
 on day `incurred`, given the date (if any) of a s 6(2) declaration.
@@ -202,47 +212,41 @@ theorem post_declaration_costs_uncovered (d incurred : Date) (h : d.num < incurr
     cmoCovers (some d) incurred = false := by
   simp [cmoCovers]; omega
 
-/-! ## r 82.6: hearings in private -/
+/-! ## r 82.6: hearings in private
 
-/-- One part of a hearing. -/
-structure ClosedHearing where
-  /-- The court considers it necessary to exclude a party and its legal
-  representative so that information is not disclosed where that would
-  damage national security. -/
-  exclusionNecessary : Bool
-  /-- Any other good reason to sit in private (r 82.6(2)). -/
-  otherGoodReason : Bool
-  partyExcluded : Bool
-  inPrivate : Bool
-  specialAdvocateAttends : Bool
-  deriving DecidableEq, Repr
-
-/-- **r 82.6**: if exclusion is necessary the court must direct it and sit in
-private attended by a special advocate; a party is excluded only on that
-ground; privacy needs that ground or another good reason. -/
-abbrev ClosedHearing.complies (h : ClosedHearing) : Prop :=
-  (h.exclusionNecessary = true →
-      h.partyExcluded = true ∧ h.inPrivate = true ∧ h.specialAdvocateAttends = true)
-    ∧ (h.partyExcluded = true → h.exclusionNecessary = true)
-    ∧ (h.inPrivate = true → h.exclusionNecessary = true ∨ h.otherGoodReason = true)
-
-/-- A compliant hearing from which a party is excluded is always in private
-and attended by a special advocate to represent the excluded party. -/
-theorem excluded_party_represented (h : ClosedHearing) (hc : h.complies)
-    (hx : h.partyExcluded = true) : h.inPrivate = true ∧ h.specialAdvocateAttends = true :=
-  (hc.1 (hc.2.1 hx)).2
+r 82.6 is in the same terms as r 88.21, save that the ground for excluding a
+party is that disclosure "would be damaging to the interests of national
+security" (r 88.21(1): "contrary to the public interest"). Both are modelled
+by `ClosedMaterial.AttendedHearing.complies`: if exclusion is necessary the
+court must direct it and sit in private attended by a special advocate; a
+party is excluded only on that ground; privacy needs that ground or another
+good reason (r 82.6(2)). `ClosedMaterial.excluded_party_represented`: a
+compliant hearing from which a party is excluded is always in private and
+attended by a special advocate. -/
 
 /-! ## rr 82.7–82.8: notice of hearings; matters requiring a hearing -/
 
 /-- r 82.7: unless the court directs otherwise, notice of every hearing goes
 to every party (whether or not entitled to attend) and to the special
-advocate or those instructing them. -/
-def mustNotify (directedOtherwise : Bool) (r : Recipient) : Bool :=
+advocate or those instructing them. The Secretary of State is served as a
+party: where the Secretary of State is the relevant person or has otherwise
+become a party (for example by joinder under r 82.25).
+
+Modelling choice: the relevant person is treated as a party (the person
+who would be required to disclose the material in the proceedings). -/
+def mustNotify (directedOtherwise : Bool) (sos : SoSPosition) (r : Recipient) : Bool :=
   !directedOtherwise && (r == .specialAdvocate || r == .speciallyRepresentedParty
-    || r == .otherParty || r == .relevantPerson)
+    || r == .otherParty || r == .relevantPerson
+    || (r == .secretaryOfState && (sos.isParty || sos.isRelevantPerson)))
 
 /-- An excluded party is still notified of the hearing (r 82.7(a)). -/
-theorem excluded_party_still_notified : mustNotify false .speciallyRepresentedParty = true := rfl
+theorem excluded_party_still_notified (sos : SoSPosition) :
+    mustNotify false sos .speciallyRepresentedParty = true := rfl
+
+/-- A Secretary of State who is a party is notified of every hearing; one who
+is neither a party nor the relevant person is not within r 82.7. -/
+example : mustNotify false ⟨false, true⟩ .secretaryOfState = true ∧
+    mustNotify false ⟨false, false⟩ .secretaryOfState = false := by decide
 
 /-- r 82.8: matters (a)–(g) must be determined at a hearing unless the court
 directs otherwise. -/
@@ -281,13 +285,9 @@ theorem restricted_sa_still_notify (s : AppointmentState) (ht : s.trigger = true
 or the Secretary of State may ask the Attorney General to appoint one. -/
 def mayRequestAppointment (pending saAppointed : Bool) : Bool := pending && !saAppointed
 
-/-- r 82.10(a)–(d): the functions of a special advocate. Structural. -/
-inductive SAFunction
-  | submissionsAtClosedHearing
-  | adduceEvidenceAndCrossExamine
-  | applicationsAndDirections
-  | writtenSubmissions
-  deriving DecidableEq, Repr
+/-! r 82.10(a)–(d): the functions of a special advocate (structural):
+`ClosedMaterial.SAFunction.fourLimbList`, the same four functions as
+r 79.19 and r 88.23. -/
 
 /-! ## r 82.11: special advocate's communications -/
 
@@ -363,23 +363,21 @@ def mayReply (s : CommState) (acknowledgmentOnly : Bool) : Bool :=
 
 end CommState
 
-/-- r 82.11(6)(a): the represented party may write to the special advocate
-only in writing through its legal representative. -/
-def srpMayWrite (inWriting throughLawyer : Bool) : Bool := inWriting && throughLawyer
+/-! r 82.11(6)(a): the represented party may communicate with the special
+advocate only in writing through its legal representative:
+`ClosedMaterial.PartyToSA`.
 
-/-! ## r 82.12: evidence -/
+## r 82.12: evidence
 
-/-- r 82.12(4): a party may adduce evidence and cross-examine in any part of
-a hearing from which it is not excluded. -/
-def partyMayAdduce (partyExcluded : Bool) : Bool := !partyExcluded
-
-/-- r 82.12(5): a special advocate may do so only in a part from which the
-represented party is excluded. -/
-def saMayAdduce (partyExcluded : Bool) : Bool := partyExcluded
-
-/-- In every part of a hearing, exactly one of the represented party and the
-special advocate may adduce evidence and cross-examine. -/
-theorem evidence_rights_complementary (x : Bool) : partyMayAdduce x = !saMayAdduce x := rfl
+r 82.12(1)–(3) (oral or written evidence as the court directs, documentary
+or any other form, evidence otherwise inadmissible):
+`ClosedMaterial.EvidenceForm`. r 82.12(4)–(5): a party may adduce evidence
+and cross-examine in any part of a hearing from which it is not excluded; a
+special advocate "only during" a part from which the represented party is
+excluded: `ClosedMaterial.advocateMayAdduce` (shared with r 88.25(5)–(6)).
+In every part of a hearing exactly one of them may do so
+(`ClosedMaterial.exactly_one_adduces`). Unlike rr 76.26, 79.22, 80.22 and
+88.25, r 82.12 does not disapply Parts 31–33 (r 82.3 deals with Part 31). -/
 
 /-! ## r 82.13: sensitive material -/
 
@@ -392,7 +390,13 @@ structure SensitiveMaterial where
   deriving DecidableEq, Repr
 
 /-- r 82.13(1)(b): sensitive material may be relied on at a hearing on
-notice only once a special advocate is appointed. -/
+notice only once a special advocate is appointed.
+
+Modelling choice: r 82.13(1)(b) states only the special advocate condition.
+The application for permission (r 82.13(1)(a)) and the filing with reasons
+(r 82.13(2)) are separate duties on the relevant person; they are treated
+here as further conditions of reliance, since material relied on without
+them would be neither disclosed nor before the court for permission. -/
 def SensitiveMaterial.mayRelyAtHearingOnNotice (m : SensitiveMaterial) : Bool :=
   m.permissionApplied && m.filedWithReasons && m.saAppointed
 
@@ -400,9 +404,9 @@ theorem no_reliance_without_sa (m : SensitiveMaterial) (h : m.saAppointed = fals
     m.mayRelyAtHearingOnNotice = false := by
   simp [SensitiveMaterial.mayRelyAtHearingOnNotice, h]
 
-/-- r 82.13(3): filed material may be amended or supplemented only with the
-special advocate's agreement or the court's permission. -/
-def mayAmend (saAgrees courtPermits : Bool) : Bool := saAgrees || courtPermits
+/-! r 82.13(3): filed material may be amended or supplemented only with the
+special advocate's agreement or the court's permission:
+`ClosedMaterial.mayAmendClosed`. -/
 
 /-! ## r 82.14: consideration of closed material applications and objections -/
 
@@ -430,12 +434,10 @@ def Consideration.hearingRequired (c : Consideration) : Bool :=
 theorem hearing_by_default : (Consideration.mk false false false false).hearingRequired = true :=
   rfl
 
-/-- r 82.14(3): notice that the special advocate does not challenge must be
+/-! r 82.14(3): notice that the special advocate does not challenge must be
 given no later than the end of 14 days after service of the material or
-objection (or another period the court directs). -/
-abbrev nonChallengeInTime (cal : Calendar) (directedDays : Option Nat) (served noticeDay : Date) :
-    Prop :=
-  withinDaysAfter cal (directedDays.getD 14) served noticeDay
+objection (or another period the court directs):
+`ClosedMaterial.nonChallengeNoticeInTime`. -/
 
 /-- **r 82.14(10)** with r 82.2(2): the court must give permission to
 withhold material whose disclosure would damage national security. -/
@@ -466,20 +468,12 @@ def consequence (adverseOrSupportive : Bool) : Consequence :=
 /-- r 82.14(9)(a): the relevant person is never compelled to serve. -/
 def compelledToServe : Bool := false
 
-/-! ## rr 82.15–82.16: non-compliance; judgments -/
+/-! ## rr 82.15–82.16: non-compliance; judgments
 
-/-- r 82.15(1): the notice the court may serve on a party or special
-advocate in default. -/
-structure FailureNotice where
-  statesRespect : Bool
-  statesTimeLimit : Bool
-  warnsMayDetermineOnMaterial : Bool
-  deriving DecidableEq, Repr
-
-/-- r 82.15(2): the court may proceed to determine the proceedings on the
-material before it only after a complete notice and continued default. -/
-def mayDetermineOnMaterial (n : FailureNotice) (stillInDefault : Bool) : Bool :=
-  n.statesRespect && n.statesTimeLimit && n.warnsMayDetermineOnMaterial && stillInDefault
+r 82.15: the court may proceed to determine the proceedings on the material
+before it only after serving a notice stating the failure, a time limit and
+the consequence, and continued default after the time limit:
+`ClosedMaterial.NonCompliance.mayProceedOnMaterial`. -/
 
 /-- r 82.16(1): reasons may be withheld only to the extent they cannot be
 given without disclosing information damaging to national security. -/
@@ -495,19 +489,14 @@ def separateJudgmentTo (sos : SoSPosition) : Recipient → Bool
 
 /-! ## r 82.17: reconsideration before service on the represented party -/
 
-/-- r 82.17(2): the Secretary of State or relevant person may apply within
-5 days of being served with the court's notice. Five days or fewer, so
-r 2.8(4) excludes weekends, bank holidays, Christmas Day and Good Friday. -/
-abbrev reconsiderationInTime (cal : Calendar) (noticeServed applied : Date) : Prop :=
-  withinDaysAfter cal 5 noticeServed applied
-
-/-- **r 82.17(5)**: the court may serve the order, direction or judgment on
-the represented party on day `t` only once the time for applying has
-expired, that is, after the last day for applying. -/
-def mayServeOnSRP (cal : Calendar) (noticeServed t : Date) : Bool :=
-  match lastDayWithin cal 5 noticeServed with
-  | some last => decide (last.num < t.num)
-  | none => false
+/-! r 82.17(2): the Secretary of State or relevant person may apply within
+5 days of being served with the court's notice
+(`ClosedMaterial.reconsiderationInTime`; five days or fewer, so r 2.8(4)
+excludes weekends, bank holidays, Christmas Day and Good Friday).
+**r 82.17(5)**: the court may serve the order, direction or judgment on the
+represented party only once the time for applying has expired
+(`ClosedMaterial.courtMayServeParty`). r 82.17(3):
+`ClosedMaterial.ReconsiderationService`. -/
 
 /-- Notice served on Friday 18 December 2026: Christmas Day, the weekend and
 the substitute Boxing Day holiday (Monday 28 December) do not count, so the
@@ -515,21 +504,23 @@ last day to apply is Tuesday 29 December 2026... -/
 example : lastDayWithin Calendar.englandWales 5 (ofYMD 2026 12 18) = some (ofYMD 2026 12 29) := by
   decide
 
-example : reconsiderationInTime Calendar.englandWales (ofYMD 2026 12 18) (ofYMD 2026 12 29) := by
+example : ClosedMaterial.reconsiderationInTime Calendar.englandWales (ofYMD 2026 12 18)
+    (ofYMD 2026 12 29) := by
   decide
 
 /-- ...and the court may not serve the represented party until Wednesday
 30 December. -/
-example : mayServeOnSRP Calendar.englandWales (ofYMD 2026 12 18) (ofYMD 2026 12 29) = false ∧
-    mayServeOnSRP Calendar.englandWales (ofYMD 2026 12 18) (ofYMD 2026 12 30) = true := by
+example : ¬ ClosedMaterial.courtMayServeParty Calendar.englandWales (ofYMD 2026 12 18)
+      (ofYMD 2026 12 29) ∧
+    ClosedMaterial.courtMayServeParty Calendar.englandWales (ofYMD 2026 12 18)
+      (ofYMD 2026 12 30) := by
   decide
 
 /-! ## r 82.18: supply of court documents -/
 
-/-- r 82.18: unless the court otherwise directs, rr 5.4, 5.4B and 5.4C (the
+/-! r 82.18: unless the court otherwise directs, rr 5.4, 5.4B and 5.4C (the
 register of claims and supply of documents to parties and non-parties) do
-not apply. -/
-def courtRecordsRulesApply (courtOtherwiseDirects : Bool) : Bool := courtOtherwiseDirects
+not apply: `ClosedMaterial.part5RuleApplies`. -/
 
 end Part82
 end CPR

@@ -49,8 +49,7 @@ not in force; mesothelioma claims neither in force. Because the sections
 came in on different dates (or not at all), the model keeps a separate
 optional date for each section (`CommencementDates`), `cutOff` returns an
 `Option Date` (the s 44 date) and `cutOffInsurance` gives the s 46 date;
-`laspoRelevantDates` records the actual dates and `illustrativeDates` is
-an alias for it.
+`laspoRelevantDates` records the actual dates.
 -/
 
 namespace CPR
@@ -263,7 +262,7 @@ inductive Regime
   immediately before 1 April 2013 (with any later practice-direction
   modifications). -/
   | pre2013Rules
-  /-- The rules as now in force. -/
+  /-- The rules currently in force. -/
   | currentRules
   deriving DecidableEq, Repr
 
@@ -324,9 +323,6 @@ def laspoRelevantDates : RelevantDates :=
    ⟨some (Date.ofYMD 2019 4 6), none⟩,
    ⟨none, none⟩⟩
 
-/-- An alias for the actual dates `laspoRelevantDates`. -/
-abbrev illustrativeDates : RelevantDates := laspoRelevantDates
-
 /-- With the actual dates, a CFA made specifically for the matter, or an
 ATE policy, in a mesothelioma claim is a pre-commencement funding
 arrangement however recent (ss 44, 46 not in force for such claims). -/
@@ -352,17 +348,17 @@ def piClaim : Proceedings := ⟨.other, true, .other⟩
 /-- A CFA specifically for the matter, signed on Sunday 31 March 2013, is a
 pre-commencement funding arrangement; one signed on Monday 1 April 2013 is
 not. -/
-example : regime illustrativeDates piClaim (.cfa (Date.ofYMD 2013 3 31) true none) = .pre2013Rules := by
+example : regime laspoRelevantDates piClaim (.cfa (Date.ofYMD 2013 3 31) true none) = .pre2013Rules := by
   decide
-example : regime illustrativeDates piClaim (.cfa (Date.ofYMD 2013 4 1) true none) = .currentRules := by
+example : regime laspoRelevantDates piClaim (.cfa (Date.ofYMD 2013 4 1) true none) = .currentRules := by
   decide
 
 /-- A general retainer CFA signed in 2012, under which work on the matter
 first began on 2 April 2013, is not pre-commencement (limb (bb) fails); had
 work begun on 28 March 2013 it would be. -/
-example : regime illustrativeDates piClaim
+example : regime laspoRelevantDates piClaim
     (.cfa (Date.ofYMD 2012 6 1) false (some (Date.ofYMD 2013 4 2))) = .currentRules := by decide
-example : regime illustrativeDates piClaim
+example : regime laspoRelevantDates piClaim
     (.cfa (Date.ofYMD 2012 6 1) false (some (Date.ofYMD 2013 3 28))) = .pre2013Rules := by decide
 
 /-- An ATE policy taken out on 15 May 2013: current rules in a PI claim, but
@@ -371,9 +367,9 @@ cut-off is 6 April 2016. -/
 def liquidatorClaim : Proceedings := ⟨.liquidator, true, .other⟩
 
 example : liquidatorClaim.category = .insolvencyRelated := by decide
-example : regime illustrativeDates piClaim (.insurance (Date.ofYMD 2013 5 15)) = .currentRules := by
+example : regime laspoRelevantDates piClaim (.insurance (Date.ofYMD 2013 5 15)) = .currentRules := by
   decide
-example : regime illustrativeDates liquidatorClaim (.insurance (Date.ofYMD 2013 5 15)) = .pre2013Rules := by
+example : regime laspoRelevantDates liquidatorClaim (.insurance (Date.ofYMD 2013 5 15)) = .pre2013Rules := by
   decide
 
 /-- r 48.2(2)(a)(i): a liquidator's claim brought outside England and Wales is

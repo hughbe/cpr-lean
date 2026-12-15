@@ -1,4 +1,5 @@
 import CPR.Part03.Main
+import CPR.Part26.Main
 
 /-!
 # CPR Part 28: The Fast Track and the Intermediate Track
@@ -9,12 +10,12 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/28>
 (page "Updated: Thursday, 2 May 2024"). The 30-week standard period and the
 typical fast track timetable are not in the rules; they come from Practice
 Direction 28 (paras 3.11, 9.5, 10.1; page "Updated: Thursday, 28 March 2024")
-and are modelled in a separate, clearly marked section because r 28.2(1) (a "timetable for the steps to be taken") cannot be
-given numbers without them.
+and are modelled in a separate, clearly marked section because r 28.2(1) (a
+"timetable for the steps to be taken") cannot be given numbers without them.
 
-Tracks: this file does not import Part 26. It uses `Part03.Track` (the four
-tracks named in r 3.1A(3)) and define locally the r 26.9(6) fast track limits
-that r 28.7(1) cross-refers to (`FastTrackLimits`).
+Tracks: this file uses `CPR.Track` (the four tracks of r 26.1(2)). The
+r 26.9(6) fast track limits that the note to r 28.7(1) cross-refers to are
+`Part26.TrialEstimate.fastCriteria` (`CPR.Part26.Main`).
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -24,7 +25,7 @@ that r 28.7(1) cross-refers to (`FastTrackLimits`).
 | r 28.4 | Pre-trial check list | formalised: (1) when sent, (2) ≤ 8 weeks before trial, (3) unless order and 7-day strike out, (4) when the court may give directions |
 | r 28.5 | Fixing or confirming the trial date; directions | formalised: (1) duties, (2) ≥ 3 weeks' notice unless exceptional |
 | r 28.6 | Conduct of trial | structural |
-| r 28.7 | Fast track directions | formalised: (1) matters, local r 26.9(6) limits; (2) form is structural |
+| r 28.7 | Fast track directions | formalised: (1) matters, with the r 26.9(6) limits from Part 26; (2) form is structural |
 | r 28.8 | Fast track costs | formalised (Part 45 Sections VI and IX) |
 | r 28.9 | NIHL directions | structural (published form) |
 | r 28.10 | NIHL preliminary trial on limitation | formalised: (1) power, (2) DQ duty, (3) stay of other defendants |
@@ -48,9 +49,11 @@ No differences of substance. The Part as substituted from 1.10.2023 by
 S.I. 2023/572 (fast track and intermediate track), with the S.I. 2024/106
 changes (r 28.2(2)–(4) renumbering, "may" in r 28.12, r 28.14(3)(c)) and the
 S.I. 2024/839 changes (ADR in rr 28.7(1)(d) and 28.14(1)(f); r 28.14(3)(a)
-omitted) was already on the page and is modelled. The local `FastTrackLimits`
-stand-in matches the current r 26.9(6) (one-day trial; one expert per party
-per field; two fields).
+omitted) is on both pages and is modelled. The note to r 28.7(1)
+("Rule 26.9(6) deals with limitations in relation to expert evidence and the
+likely length of trial in fast track cases") is unchanged; r 26.9(6) itself
+(one-day trial; one expert per party per field; two fields) is modelled in
+Part 26.
 -/
 
 namespace CPR
@@ -529,17 +532,14 @@ abbrev FastTrackDirections.complete (d : FastTrackDirections) : Prop :=
   d.disclosure = true ∧ d.witnessStatements = true ∧ d.expertEvidence = true ∧
     d.adrConsidered = true
 
-/-- The r 26.9(6) criteria cross-referred to in r 28.7(1) (local stand-in
-for Part 26, which this file does not import): trial likely to last no more than one
-day; oral expert evidence limited to one expert per party in any field and
-to two fields. -/
-structure FastTrackLimits where
-  trialDays : Nat
-  maxExpertsPerPartyPerField : Nat
-  expertFields : Nat
-
-abbrev FastTrackLimits.ok (l : FastTrackLimits) : Prop :=
-  l.trialDays ≤ 1 ∧ l.maxExpertsPerPartyPerField ≤ 1 ∧ l.expertFields ≤ 2
+/-- The note to r 28.7(1) cross-refers to r 26.9(6) for the limits on
+expert evidence and the likely length of trial in fast track cases
+(`Part26.TrialEstimate.fastCriteria`): the trial is likely to last no more
+than one day, and oral expert evidence is limited to one expert per party in
+any field and to two fields. -/
+theorem fastCriteria_iff (t : Part26.TrialEstimate) :
+    t.fastCriteria = true ↔ t.days ≤ 1 ∧ t.expertsPerPartyPerField ≤ 1 ∧ t.expertFields ≤ 2 := by
+  simp [Part26.TrialEstimate.fastCriteria, and_assoc]
 
 /-- Sections of Part 45 limiting the costs power (rr 28.8, 28.11, 28.15),
 by Roman numeral as a number. -/
@@ -652,9 +652,10 @@ abbrev trialEstimateOk (days : Nat) : Prop := days ≤ 3
 
 /-- A trial within the fast track one-day limit also meets the intermediate
 track limit. -/
-theorem fast_trial_fits_intermediate (l : FastTrackLimits) (h : l.ok) :
-    trialEstimateOk l.trialDays := by
-  simp only [FastTrackLimits.ok, trialEstimateOk] at *; omega
+theorem fast_trial_fits_intermediate (t : Part26.TrialEstimate) (h : t.fastCriteria = true) :
+    trialEstimateOk t.days := by
+  have := ((fastCriteria_iff t).1 h).1
+  simp only [trialEstimateOk]; omega
 
 /-- r 28.14(3)(b): a party's witness statements and summaries total at most
 30 pages, unless the court orders otherwise. -/

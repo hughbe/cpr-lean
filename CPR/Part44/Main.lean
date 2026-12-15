@@ -13,8 +13,8 @@ of r 44.2(5)(e) and the SLAPP provisions of r 44.2(9)–(10)). The old URL
 
 This file covers rr 44.1–44.8. Rules 44.9–44.12 and Section III (r 44.18)
 are in `CPR/Part44/Orders.lean`; Section II (qualified one-way costs
-shifting, rr 44.13–44.17) is in `CPR/Part44/QOCS.lean`. Each file
-type-checks on its own and none imports another.
+shifting, rr 44.13–44.17) is in `CPR/Part44/QOCS.lean`. `Orders.lean`
+reaches the other two files through `CPR.Part36.Acceptance` and `CPR.Part38.Main`.
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -26,7 +26,7 @@ type-checks on its own and none imports another.
 | r 44.6 | Procedure for assessing costs | formalised: which procedures are available; (2) substitute judge |
 | r 44.7 | Time for complying | formalised: 14 days from the order, certificate or other date; dated examples |
 | r 44.8 | Duty to notify the party | formalised: when the duty arises; 7-day limit |
-| r 44.9 | Deemed costs orders | (`Orders.lean`) formalised: the list of rights, (2) pre-action Part 36 exclusion, basis/Part 27/45 proviso, (3) pro bono, (4) interest start; links to `Part03.FeeRule` and `Part38.CostsCase`; Part 36 facts are a local stand-in |
+| r 44.9 | Deemed costs orders | (`Orders.lean`) formalised: the list of rights, (2) pre-action Part 36 exclusion, basis/Part 27/45 proviso, (3) pro bono, (4) interest start; links to `Part03.FeeRule`, `Part36.Case.acceptanceCosts` (r 36.13) and `Part38.CostsCase` |
 | r 44.10 | Order silent as to costs | (`Orders.lean`) formalised: (1)–(2) effect, (4) appeal, (5) transfer; (3) structural |
 | r 44.11 | Misconduct | (`Orders.lean`) formalised: when the power arises, what may be ordered, 7-day notice |
 | r 44.12 | Set-off | (`Orders.lean`) formalised: the computed balance (net position preserved) |
@@ -45,8 +45,11 @@ as the table says.
 
 Money is in **pence** (`Nat`) throughout.
 
-Parts 27, 36, 45, 46 and 47 are not imported. The facts they would supply
-are inputs.
+Facts that other Parts decide are inputs in this file: whether an offer is
+one to which Part 36 costs consequences apply (r 44.2(4)(c)), whether the
+costs are fixed costs under Part 45 (r 44.6), and the date of a Part 47
+costs certificate (r 44.7(1)(b)). `CPR/Part46/Main.lean` imports this file
+for the bases of assessment (`Basis`, r 44.3).
 
 ## Source check
 

@@ -570,10 +570,20 @@ theorem balance_equal (c : Nat) : balance c c = none := by simp [balance]
 the defendant may be ordered to pay the £7,500 balance. -/
 example : balance 1000000 250000 = some (.defendant, 750000) := by decide
 
-/-- r 40.13(3): in such a case the court may make a separate costs order
-against each party. Structural. -/
-abbrev maySeparateCosts (onClaim onCounterclaim : Nat) : Prop :=
-  (balance onClaim onCounterclaim).isSome = true
+/-- r 40.13(3): "in a case to which this rule applies", that is, where the
+court gives judgment for specified amounts both for the claimant on the
+claim and against the claimant on a counterclaim (r 40.13(1)), the court may
+make a separate order as to costs against each party. The power does not
+depend on there being a balance under r 40.13(2). -/
+abbrev maySeparateCosts (judgmentForClaimantOnClaim judgmentAgainstClaimantOnCounterclaim : Bool) :
+    Prop :=
+  judgmentForClaimantOnClaim = true ∧ judgmentAgainstClaimantOnCounterclaim = true
+
+/-- r 40.13(3): where the two judgments are for equal amounts there is no
+balance to order under r 40.13(2), but the power to make separate costs
+orders remains. -/
+example (c : Nat) : balance c c = none ∧ maySeparateCosts true true :=
+  ⟨balance_equal c, rfl, rfl⟩
 
 /-! ## Section II: sale of land etc. (rr 40.15–40.19) -/
 

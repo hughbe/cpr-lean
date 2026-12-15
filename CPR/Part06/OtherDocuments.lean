@@ -309,8 +309,10 @@ structure Certified where
   includesTime : Bool
   deriving DecidableEq, Repr
 
-/-- r 6.29, the table. `none` for an alternative method: "as required by the
-court". -/
+/-- r 6.29, the table. `none` where the table fixes no particular detail:
+for an alternative method or place the table says only "As required by the
+court", and it has no row for a method permitted under the Companies Act
+2006 (r 6.20(2)(b), (3)(b)). -/
 def certified629 : DocRoute → Option Certified
   | .method .personal => some ⟨"personal service", true⟩
   | .method .firstClassPost =>

@@ -18,8 +18,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/37>
 Counts: 3 formalised, 1 structural.
 
 Whether a Part 36 offer is accepted "without needing the permission of the
-court" (r 36.11) is taken as an input (this file predates `CPR.Part36` and
-does not import it). Amounts are in pence.
+court" (r 36.11) is taken as an input (`CPR.Part36` is not imported).
+Amounts are in pence.
 
 ## Source check
 

@@ -1,5 +1,6 @@
 import CPR.Part03.Main
 import CPR.Part06.Service
+import CPR.Part44.QOCS
 
 /-!
 # CPR Part 38: Discontinuance
@@ -16,16 +17,16 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/38>
 | r 38.3 | Procedure: file and serve notice; contents; Form N279 | formalised |
 | r 38.4 | Application to set aside a notice: not more than 28 days after service | formalised |
 | r 38.5 | When discontinuance takes effect (no permission needed) | formalised |
-| r 38.6 | Liability for costs | formalised (computable liability in pence); the QOCS interaction is a simplified stand-in, superseded by `CPR.Part44.QOCS` |
+| r 38.6 | Liability for costs | formalised (computable liability in pence); in a claim within Section II of Part 44 the liability is a costs order against the claimant (deemed by r 44.9(1)(c)) subject to qualified one-way costs shifting (`Part44.QOCS.Case`) |
 | r 38.7 | Permission for a subsequent claim | formalised: when permission is needed, (2) claim proceeds only with permission, (4)–(5) route, (6) no acknowledgment until permission; (3) structural |
 | r 38.8 | Stay of the remainder where costs unpaid within 14 days | formalised (when the power exists) |
 
 Counts: 8 formalised, 0 partial, 0 structural, 0 omitted.
 
-Tracks come from `Part03.Track`. The facts supplied by Part 25 (interim
-remedies) and Part 44 (costs, including qualified one-way costs shifting) are
-inputs: `CPR.Part44.Orders` and `CPR.Part44.QOCS` import this file, so it
-cannot import them.
+Tracks come from `CPR.Track`. Qualified one-way costs shifting
+(rr 44.13–44.17) comes from `Part44.QOCS.Case` (`CPR.Part44.QOCS`). The facts
+supplied by Part 25 (interim remedies) and by the rest of Part 44 are inputs:
+`CPR.Part44.Orders` imports this file, so this file does not import it.
 
 ## Source check
 
@@ -40,8 +41,8 @@ time", r 38.2(1); r 38.2(3) omitted; "discontinued part", r 38.6(2)(a);
 substituted r 38.7; and S.I. 2023/788 r 20: "against one or more
 defendants", r 38.2(1); Form N279, r 38.3(5)). No amendment to Part 38 after
 1 October 2023 is recorded. r 38.6 itself says nothing about QOCS; the
-QOCS stand-in below is a description of Part 44, not of Part 38 (its known
-limits are stated in its docstring; `CPR.Part44.QOCS` compares against it).
+link is through Part 44 (r 44.9(1)(c) deems a costs order on a r 38.6
+liability, and r 44.14(2) brings deemed orders within the r 44.14(1) cap).
 -/
 
 namespace CPR
@@ -290,7 +291,7 @@ structure CostsCase where
   partlyDiscontinued : Bool
   /-- r 38.6(3): the track to which the claim is allocated (`none` if not
   allocated). -/
-  allocatedTrack : Option Part03.Track
+  allocatedTrack : Option Track
   /-- r 38.6(1): "unless the court orders otherwise": the sum the court has
   ordered instead (pence), if it has. -/
   courtOrderedSum : Option Nat
@@ -388,55 +389,125 @@ example : (⟨Date.ofYMD 2025 5 1, true, some .multi, none,
 example : (⟨Date.ofYMD 2025 5 1, false, some .smallClaims, none,
     [⟨Date.ofYMD 2025 2 10, 50000, true⟩]⟩ : CostsCase).liability = none := by decide
 
-/-! ### Qualified one-way costs shifting (local stand-in for Part 44)
+/-! ### r 38.6 in a claim to which qualified one-way costs shifting applies
 
-The Part 38 page does not mention QOCS. In a personal injury claim within
-Section II of Part 44 (rr 44.13–44.17) the r 38.6 liability still arises, but
-r 44.14 limits what the defendant may enforce without permission to the
-aggregate of the sums awarded or agreed in the claimant's favour, unless an
-exception in rr 44.15–44.16 applies (e.g. claim struck out as an abuse,
-fundamental dishonesty).
+r 38.6 does not mention QOCS. A right to costs under r 38.6 carries a costs
+order deemed made on the standard basis (r 44.9(1)(c)), and for Section II of
+Part 44 "orders for costs" include deemed orders against the claimant
+(r 44.14(2)). So in a claim within Section II (r 44.13, r 44.17) the r 38.6
+liability is one of the orders for costs against the claimant in
+`Part44.QOCS.Case`: it shares the r 44.14(1) cap (the aggregate of damages,
+costs and interest ordered or agreed in the claimant's favour) with every
+other costs order against the claimant, may be enforced only after the
+proceedings have concluded and the costs have been assessed or agreed
+(r 44.14(3)), and is subject to the exceptions in r 44.15 (no permission
+needed) and r 44.16 (permission needed). -/
 
-Modelling choice: this stand-in follows only the general structure of
-rr 44.14–44.16 and is right only in the simple case. Its cap (damages, interest and
-costs ordered or agreed in the claimant's favour) matches the current
-r 44.14(1), and `CPR.Part44.QOCS.part38_agrees` proves it agrees with
-r 44.14(1) where no exception is in play. But (i) a single flag
-`protectionLost` merges r 44.15 (enforcement without permission) with
-r 44.16 (permission needed, and under r 44.16(2) only to the extent just),
-so it over-enforces where r 44.16 applies and permission has not been
-given; (ii) the r 44.14(1) cap is shared by all costs orders against the
-claimant, so applying `Qocs.enforceable` to each order separately
-over-enforces; (iii) it ignores scope (r 44.13, r 44.17) and timing
-(r 44.14(3)). Use `CPR.Part44.QOCS` for anything beyond a single r 38.6
-liability with no exception. -/
+/-- The costs order against the claimant that a r 38.6 liability gives, or
+`none` where r 38.6 does not apply (small claims track, r 38.6(3)). Without a
+contrary order it is the order deemed made by r 44.9(1)(c); where the court
+has ordered otherwise under r 38.6(1), it is that order. -/
+def CostsCase.qocsOrder (c : CostsCase) : Option Part44.QOCS.OrderAgainst :=
+  c.liability.map fun s => ⟨s, c.courtOrderedSum.isNone⟩
 
-/-- Facts for a QOCS claim. -/
-structure Qocs where
-  /-- Aggregate of damages, interest and costs ordered or agreed in the
-  claimant's favour (pence). -/
-  claimantRecoveries : Nat
-  /-- An exception in rr 44.15–44.16 applies, or the court gives permission
-  to enforce in full. (Over-broad: see the modelling choice above; under
-  r 44.16 enforcement needs permission and may be partial.) -/
-  protectionLost : Bool
-  deriving DecidableEq, Repr
+/-- The QOCS case `q` with the r 38.6 order added to the other orders for
+costs against the claimant (r 44.14(1)–(2)). -/
+def CostsCase.withQocs (c : CostsCase) (q : Part44.QOCS.Case) : Part44.QOCS.Case :=
+  { q with orders := c.qocsOrder.toList ++ q.orders }
 
-/-- The amount of the r 38.6 liability enforceable without permission. -/
-def Qocs.enforceable (q : Qocs) (liability : Nat) : Nat :=
-  if q.protectionLost then liability else min liability q.claimantRecoveries
+/-- The r 38.6 order adds exactly the r 38.6 liability to the aggregate of
+the orders for costs against the claimant. -/
+theorem CostsCase.withQocs_totalAgainst (c : CostsCase) (q : Part44.QOCS.Case) :
+    (c.withQocs q).totalAgainst = (c.liability.getD 0) + q.totalAgainst := by
+  unfold CostsCase.withQocs CostsCase.qocsOrder Part44.QOCS.Case.totalAgainst
+  cases c.liability <;> simp [Part44.QOCS.sum]
 
-/-- A claimant who discontinues a QOCS claim having recovered nothing cannot
-have the r 38.6 costs order enforced against them, unless the protection is
-lost. -/
-theorem Qocs.nothing_enforceable (liability : Nat) :
-    (⟨0, false⟩ : Qocs).enforceable liability = 0 := by
-  simp [Qocs.enforceable]
+/-- **r 38.6(3)**: on the small claims track there is no r 38.6 order to add,
+so the QOCS position is unchanged. -/
+theorem CostsCase.withQocs_small_claims (c : CostsCase) (q : Part44.QOCS.Case)
+    (h : c.allocatedTrack = some .smallClaims) : c.withQocs q = q := by
+  simp [CostsCase.withQocs, CostsCase.qocsOrder, c.small_claims_excluded h]
 
-theorem Qocs.enforceable_le (q : Qocs) (liability : Nat) : q.enforceable liability ≤ liability := by
-  unfold Qocs.enforceable; split
-  · exact Nat.le_refl _
-  · exact Nat.min_le_left _ _
+/-- **r 38.6 with r 44.14(1)**: a claimant who discontinues a claim within
+Section II having recovered nothing, where no exception in rr 44.15–44.16 is
+made out, cannot have the r 38.6 costs (or any other costs order) enforced
+against them. -/
+theorem CostsCase.qocs_nothing_recovered (c : CostsCase) (q : Part44.QOCS.Case)
+    (hs : q.scope.applies) (h : q.noException) (h0 : q.cap = 0) :
+    (c.withQocs q).enforceable = 0 :=
+  Part44.QOCS.Case.nothing_recovered (c.withQocs q) hs h h0
+
+/-- **r 44.14(1)**: where no exception is made out, the r 38.6 costs and all
+the other costs orders against the claimant together are enforceable only up
+to the one aggregate cap; the r 38.6 liability does not get a cap of its
+own. -/
+theorem CostsCase.qocs_le_cap (c : CostsCase) (q : Part44.QOCS.Case)
+    (hs : q.scope.applies) (h : q.noException) :
+    (c.withQocs q).enforceable ≤ q.cap :=
+  Part44.QOCS.Case.enforceable_le_cap (c.withQocs q) hs h
+
+/-- Never more than the r 38.6 liability and the other costs orders. -/
+theorem CostsCase.qocs_le_liability (c : CostsCase) (q : Part44.QOCS.Case) :
+    (c.withQocs q).enforceable ≤ (c.liability.getD 0) + q.totalAgainst := by
+  rw [← c.withQocs_totalAgainst q]
+  exact (c.withQocs q).enforceable_le_total
+
+/-- **r 38.6(2)(b) with r 44.14(3)**: on a partial discontinuance in a
+claim within Section II, nothing is enforceable while the rest of the
+proceedings continue. -/
+theorem CostsCase.qocs_not_before_conclusion (c : CostsCase) (q : Part44.QOCS.Case)
+    (hs : q.scope.applies) (h : q.concluded = false) : (c.withQocs q).enforceable = 0 :=
+  Part44.QOCS.Case.not_before_conclusion (c.withQocs q) hs (.inl h)
+
+/-- Dated example: the defendant's £2,000 r 38.6 costs from the first worked
+example above. -/
+def qocsDiscontinuance : CostsCase :=
+  ⟨Date.ofYMD 2025 5 1, false, some .fast, none,
+    [⟨Date.ofYMD 2025 2 10, 200000, true⟩, ⟨Date.ofYMD 2025 5 2, 150000, true⟩]⟩
+
+/-- A personal injury claim within Section II, concluded by the
+discontinuance with the costs assessed, no other orders either way and no
+exception made out. -/
+def qocsPI : Part44.QOCS.Case :=
+  ⟨Part44.QOCS.piScope, [], [], true, true, none, ⟨false, [], false⟩, .none⟩
+
+/-- **r 44.14(1)**: having recovered nothing, the claimant need pay none of
+the £2,000. -/
+example : (qocsDiscontinuance.withQocs qocsPI).enforceable = 0 := by decide
+
+/-- **r 44.16(1)**: if the claim is found fundamentally dishonest, nothing is
+enforceable until the court gives permission; with permission, the full
+£2,000. -/
+example : (qocsDiscontinuance.withQocs { qocsPI with r44_16 := ⟨true, [], false⟩ }).enforceable
+    = 0 := by decide
+example : (qocsDiscontinuance.withQocs
+    { qocsPI with r44_16 := ⟨true, [], false⟩, permission := .full }).enforceable = 200000 := by
+  decide
+
+/-- **r 38.6(2) with r 44.14(1)**: one cap for all orders. The claimant
+discontinues one cause of action (the £2,000 relates to that part), is
+awarded £4,000 damages on the rest, and has a £3,000 costs order against them
+on an interim application. Once the proceedings have concluded and the costs
+are assessed, the £2,000 r 38.6 costs and the £3,000 order together are
+enforceable only up to £4,000, not £2,000 + £3,000. -/
+example : ({ qocsDiscontinuance with partlyDiscontinued := true }.withQocs
+    { qocsPI with orders := [⟨300000, false⟩],
+                  awards := [⟨.damages, 400000, false, false⟩] }).enforceable = 400000 := by
+  decide
+
+/-- ... and while the rest of the proceedings continue, nothing is
+enforceable (r 38.6(2)(b), r 44.14(3)). -/
+example : ({ qocsDiscontinuance with partlyDiscontinued := true }.withQocs
+    { qocsPI with orders := [⟨300000, false⟩], concluded := false, assessedOrAgreed := false }
+    ).enforceable = 0 := by
+  decide
+
+/-- **r 44.13(1), r 44.17**: if the claimant has a pre-commencement funding
+arrangement, Section II does not apply and the £2,000 is enforceable in
+full. -/
+example : (qocsDiscontinuance.withQocs
+    { qocsPI with scope := ⟨true, false, false, false, true⟩ }).enforceable = 200000 := by
+  decide
 
 /-! ## r 38.7: discontinuance and subsequent proceedings -/
 

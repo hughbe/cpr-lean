@@ -1,6 +1,7 @@
 import CPR.Part02.Time
 import CPR.Part03.Main
 import CPR.Part21.Main
+import CPR.Part44.Main
 
 /-!
 # CPR Part 46: Costs – Special Cases
@@ -11,8 +12,9 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/46>
 (page "Updated: Sunday, 1 October 2023"). Practice Direction 46 (page
 "Updated: Saturday, 6 April 2024") is used only where a rule cannot be applied
 without it: the hourly rate of r 46.5(4)(b) (PD 46 para 3.4), the stage
-maxima of r 46.21(3) (PD 46 para 11.1, Tables A and B), and, because the
-task asked for them, the wasted-costs conditions of PD 46 paras 5.5–5.8.
+maxima of r 46.21(3) (PD 46 para 11.1, Tables A and B), and the
+wasted-costs conditions of PD 46 paras 5.5–5.8, which say when an order
+under r 46.8 is appropriate.
 
 This file covers Sections I–IV (rr 46.1–46.14). Sections V–IX
 (rr 46.15–46.28: judicial review interveners, judicial review costs capping,
@@ -60,15 +62,14 @@ Money: **pence** (`Nat`) in Sections I–IV, because r 46.5 involves an hourly
 rate and a two-thirds fraction; **pounds** in `Review.lean`, where every sum
 is in whole pounds.
 
-Part 44 (bases of assessment, r 44.5) and Part 47 (detailed assessment) are
-not importable; the two notions needed here (`Basis`, `Assessment`) are
-defined locally. `Part03.Track` and `Part21.Party` are reused.
+The bases of assessment are those of r 44.3 (`Part44.Basis`, from
+`CPR.Part44.Main`). `CPR.Track` and `Part21.Party` are reused.
 
 **r 46.5 rate.** The rate under r 46.5(4)(b) is the one "set out in Practice
-Direction 46"; PD 46 para 3.4 as now published says **£24 per hour**. The
-long-standing figure of £19 per hour has been superseded only for time spent
-on or after 1 October 2025 (186th PD Update, transitional provision 1); time
-spent before that date is still allowed at £19 (`lipHourlyRateOn`).
+Direction 46"; PD 46 para 3.4 says **£24 per hour**. That figure applies
+only to time spent on or after 1 October 2025 (186th PD Update, transitional
+provision 1); time spent before that date is allowed at the earlier figure
+of £19 per hour (`lipHourlyRateOn`).
 `lipHourlyRate` is the £24 figure.
 
 ## Source check
@@ -104,20 +105,6 @@ namespace CPR
 namespace Part46
 
 open Date Part02
-
-/-! ## Local stand-ins (Parts 44 and 47 are not imported) -/
-
-/-- r 44.3: the two bases of assessment (local stand-in for Part 44). -/
-inductive Basis
-  | standard
-  | indemnity
-  deriving DecidableEq, Repr
-
-/-- r 44.6: the two modes of assessment (local stand-in for Part 44/47). -/
-inductive Assessment
-  | summary
-  | detailed
-  deriving DecidableEq, Repr
 
 /-- Sum of a list of amounts. -/
 def sumNat : List Nat → Nat
@@ -270,7 +257,7 @@ def Case.outOfFund (c : Case) : Nat :=
 
 /-- r 46.3(3): costs paid out of the fund are assessed on the indemnity
 basis. -/
-def basis : Basis := .indemnity
+def basis : Part44.Basis := .indemnity
 
 /-- Between the fund and the other payers, the trustee is made whole. -/
 theorem trustee_made_whole (c : Case) (h : c.applies = true) :
@@ -377,7 +364,7 @@ namespace LitigantInPerson
 
 /-- PD 46 para 3.4 (applied by r 46.5(4)(b)): **£24 per hour**, in pence,
 for time spent on or after 1 October 2025 (see `lipHourlyRateOn`).
-(The figure was formerly £19 per hour.) -/
+(Before that date PD 46 para 3.4 gave £19 per hour.) -/
 def lipHourlyRate : Nat := 2400
 
 /-- Source check: 1 October 2025, when the 186th PD Update raised the PD 46
@@ -820,7 +807,7 @@ theorem s74_cap (b : Bill) (h : b.s74_3Applies = true) (c i : Nat) :
   simp [allowedItem, h]; omega
 
 /-- r 46.9(3): the indemnity basis. -/
-def basis : Basis := .indemnity
+def basis : Part44.Basis := .indemnity
 
 /-- The facts about one item of costs relevant to the r 46.9(3) presumptions. -/
 structure Item where
@@ -1002,9 +989,9 @@ def preAllocationOrderAfterAllocation (amount : Nat) : Nat := amount
 /-- r 46.13(3): an assessment of a claim that concluded without allocation. -/
 structure UnallocatedAssessment where
   concludedWithoutAllocation : Bool
-  basis : Basis
+  basis : Part44.Basis
   /-- The track to which the claim would have been allocated. -/
-  notionalTrack : Part03.Track
+  notionalTrack : Track
   deriving Repr
 
 /-- r 46.13(3): the power to restrict costs to those allowable on the

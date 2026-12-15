@@ -12,7 +12,7 @@ from 1 October 2023: four tracks, the intermediate track, and complexity bands.
 
 | Rule | Subject | Status |
 |---|---|---|
-| r 26.1 | Scope; the four tracks | formalised (`Track`, the canonical track type) |
+| r 26.1 | Scope; the four tracks | formalised (`CPR.Track`, in `CPR/Basic/Track.lean`) |
 | r 26.2 | Automatic transfer in the High Court | formalised ((6) Production Centre variation structural) |
 | r 26.3 | Transfer of money claims within the County Court; "relevant time" | formalised ((2) court officer's discretion structural) |
 | r 26.4 | Notice of proposed allocation; directions questionnaires; 14/28 days; default | formalised ((8) Production Centre structural; (10) options listed) |
@@ -96,49 +96,16 @@ namespace Part26
 open Date Part02
 open Part16 (pounds)
 
-/-! ## r 26.1: the four tracks -/
+/-! ## r 26.1: the four tracks
 
-/-- r 26.1(2): the four case management tracks. This is the canonical track
-type; `Part08.Track` is a stand-in with the same constructors. -/
-inductive Track
-  | smallClaims
-  | fast
-  | intermediate
-  | multi
-  deriving DecidableEq, Repr
+The four tracks of r 26.1(2) are `CPR.Track` (`CPR/Basic/Track.lean`), with
+`Track.rank` ordering them by procedural weight. -/
 
-/-- The tracks in ascending order of procedural weight. -/
-def Track.rank : Track → Nat
-  | .smallClaims => 0
-  | .fast => 1
-  | .intermediate => 2
-  | .multi => 3
-
-/-- Conversion to the Part 8 stand-in. -/
-def Track.toPart08 : Track → Part08.Track
-  | .smallClaims => .smallClaims
-  | .fast => .fast
-  | .intermediate => .intermediate
-  | .multi => .multi
-
-/-- Conversion from the Part 8 stand-in. -/
-def Track.ofPart08 : Part08.Track → Track
-  | .smallClaims => .smallClaims
-  | .fast => .fast
-  | .intermediate => .intermediate
-  | .multi => .multi
-
-theorem Track.ofPart08_toPart08 (t : Track) : Track.ofPart08 t.toPart08 = t := by
-  cases t <;> rfl
-
-theorem Track.toPart08_ofPart08 (t : Part08.Track) : (Track.ofPart08 t).toPart08 = t := by
-  cases t <;> rfl
-
-/-- r 8.9(c) restated with the canonical track: a Part 8 claim is on the
-multi-track whatever Part 26 would give it. -/
+/-- r 8.9(c) read with r 26.1(2): a Part 8 claim is on the multi-track
+whatever track Part 26 would give it. -/
 theorem part8_claim_multi (s : Part08.Status) (h : s.part8Applies = true) (t : Track) :
-    Track.ofPart08 (Part08.track s t.toPart08) = .multi := by
-  rw [Part08.part8_multi_track s h]; rfl
+    Part08.track s t = .multi :=
+  Part08.part8_multi_track s h t
 
 /-! ## r 26.13(2)–(3): assessing financial value -/
 

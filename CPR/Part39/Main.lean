@@ -76,15 +76,14 @@ def Medium.simultaneous : Medium → Bool
 
 /-- An occasion before a judge. -/
 structure Occasion where
-  /-- A judge makes an interim or final decision. -/
+  /-- An interim or final decision "is or may be made by a judge" on the occasion. -/
   judgeDecides : Bool
   /-- How any person is, or is entitled to be, heard (empty if no-one is). -/
   personsHeardBy : List Medium
   deriving Repr
 
-/-- r 39.1(1)(a): a "hearing" is an occasion at which a judge decides an
-interim or final matter and at which a person is, or is entitled to be,
-heard by a simultaneous means of communication. -/
+/-- r 39.1(1)(a) "hearing": a decision "is or may be made by a judge", and a person is, or has
+the right to be, heard by a "means which permits simultaneous communication". -/
 abbrev Occasion.isHearing (o : Occasion) : Prop :=
   o.judgeDecides = true ∧ o.personsHeardBy.any Medium.simultaneous = true
 

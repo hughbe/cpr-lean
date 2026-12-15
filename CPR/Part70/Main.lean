@@ -130,8 +130,9 @@ structure Fine where
   deriving Repr
 
 /-- **r 70.1A(3)**: default in paying any one instalment may be treated as
-default in payment of the whole fine. `paid i` is the amount paid towards
-instalment `i` by its due date. -/
+default in payment of the whole fine. `paidByDue i` is the amount paid
+towards instalment `i` by its due date (`paidByDue 0` is the amount paid by
+the due date where the fine is payable in one sum). -/
 def Fine.inDefault (f : Fine) (paidByDue : Nat → Nat) (today : Date) : Bool :=
   if f.instalments.isEmpty then
     decide (f.dueDate.num < today.num) && decide (paidByDue 0 < f.amount)

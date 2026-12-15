@@ -225,6 +225,10 @@ structure AppellantsNoticeService where
   served : Date
   /-- Served as soon as practicable (r 52.12(3)(a)); a finding of fact. -/
   asSoonAsPracticable : Bool
+  /-- The notice is served by the appellant (and not by the court). The
+  14-day limit in r 52.12(3)(b) applies only "where it is served by the
+  appellant". -/
+  servedByAppellant : Bool
   /-- The appeal court ordered otherwise (r 52.12(3)). -/
   appealCourtOrderedOtherwise : Bool
   /-- r 52.12(4): appeal against refusal of an interim injunction under s 41
@@ -232,21 +236,32 @@ structure AppellantsNoticeService where
   policingAndCrimeS41 : Bool
   deriving Repr
 
-/-- r 52.12(3): as soon as practicable and in any event (where served by the
-appellant) not later than 14 days after sealing. -/
+/-- r 52.12(3): the sealed copy must be served (a) as soon as practicable
+and (b) in any event, where it is served by the appellant, not later than
+14 days after it is sealed. Where the court serves, only (a) applies. -/
 abbrev AppellantsNoticeService.complies (cal : Calendar) (s : AppellantsNoticeService) : Prop :=
   s.policingAndCrimeS41 = true ∨ s.appealCourtOrderedOtherwise = true
-    ∨ (s.asSoonAsPracticable = true ∧ withinDaysAfter cal 14 s.sealed s.served)
+    ∨ (s.asSoonAsPracticable = true
+        ∧ (s.servedByAppellant = true → withinDaysAfter cal 14 s.sealed s.served))
 
-/-- Service more than 14 days after sealing is non-compliant unless the
-appeal court ordered otherwise or r 52.12(4) applies. -/
+/-- Service by the appellant more than 14 days after sealing is
+non-compliant unless the appeal court ordered otherwise or r 52.12(4)
+applies. -/
 theorem service_late (cal : Calendar) (s : AppellantsNoticeService)
     (h1 : s.policingAndCrimeS41 = false) (h2 : s.appealCourtOrderedOtherwise = false)
+    (ha : s.servedByAppellant = true)
     (h : s.sealed.num + 14 < s.served.num) : ¬ s.complies cal := by
   rintro (h' | h' | ⟨-, hw⟩)
   · simp_all
   · simp_all
-  · rw [withinDaysAfter_long cal (by decide)] at hw; omega
+  · have hw := hw ha
+    rw [withinDaysAfter_long cal (by decide)] at hw; omega
+
+/-- The 14-day limit does not bind where the court, not the appellant,
+serves the notice: service as soon as practicable is then enough. -/
+theorem service_by_court (cal : Calendar) (s : AppellantsNoticeService)
+    (ha : s.servedByAppellant = false) (hp : s.asSoonAsPracticable = true) : s.complies cal :=
+  Or.inr (Or.inr ⟨hp, fun h => by simp_all⟩)
 
 /-! ## r 52.13: respondent's notice -/
 
@@ -616,8 +631,9 @@ inductive AppealOutcome
 Modelling choice: r 52.21(3) is read as exhaustive as well as mandatory:
 the appeal court allows the appeal if, *and only if*, the decision was wrong
 or unjust because of a serious procedural or other irregularity. (The rule
-says "will allow where"; that the two grounds are the only ones is the
-settled reading, and the review of r 52.21(1) leaves no other basis.) -/
+says "will allow where" and does not say "only where"; the two grounds are
+taken to be the only ones because r 52.21(1) limits the appeal to a review
+of the decision.) -/
 def outcome (a : LowerDecisionAssessment) : AppealOutcome :=
   if a.wrong || (a.seriousIrregularity && a.unjustBecauseOfIrregularity) then .allowed
   else .dismissed

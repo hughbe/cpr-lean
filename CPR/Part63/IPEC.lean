@@ -436,13 +436,13 @@ theorem objection_blocks (f : SmallClaimFacts) (h : f.defenceObjects = true) :
 
 /-- r 63.27(3): the tracks open after each outcome — under Part 26 the court
 chooses between the small claims track and the multi-track only. -/
-def Allocation.tracks : Allocation → List Part26.Track
+def Allocation.tracks : Allocation → List Track
   | .smallClaims => [.smallClaims]
   | .courtDecides => [.smallClaims, .multi]
   | .multi => [.multi]
 
 /-- **No IPEC claim is ever on the fast or intermediate track.** -/
-theorem never_fast_or_intermediate (f : SmallClaimFacts) (t : Part26.Track)
+theorem never_fast_or_intermediate (f : SmallClaimFacts) (t : Track)
     (h : t ∈ f.allocation.tracks) : t = .smallClaims ∨ t = .multi := by
   cases ha : f.allocation <;> rw [ha] at h <;> simp [Allocation.tracks] at h <;> simp [h]
 

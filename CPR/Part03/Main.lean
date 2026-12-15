@@ -1,4 +1,5 @@
 import CPR.Part02.Time
+import CPR.Basic.Track
 
 /-!
 # CPR Part 3: The Court's Case Management Powers
@@ -109,14 +110,6 @@ bringing an additional claim (e.g. a counterclaim) as a claimant. -/
 inductive Role
   | claimant
   | defendant
-  deriving DecidableEq, Repr
-
-/-- The tracks mentioned in r 3.1A(3). -/
-inductive Track
-  | smallClaims
-  | fast
-  | intermediate
-  | multi
   deriving DecidableEq, Repr
 
 /-- `o` happened on or before `d`. -/

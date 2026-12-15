@@ -419,6 +419,12 @@ structure Timeline where
   ipoServed : Instant
   claimHearing : Date
 
+/-- The timetable of rr 55.21–55.26 taken together.
+
+Modelling choice: the IPO is taken to be made and sealed on the day of the
+application hearing, so the 7 days of r 55.25(4) ("after the date on which
+the IPO is made") are counted from the date of sealing. The rules do not
+say that the order is sealed on the day it is made. -/
 abbrev Timeline.compliant (cal : Calendar) (t : Timeline) : Prop :=
   t.application.mayApply cal ∧ t.application.claimMade = t.issued.date ∧
     applicationServiceInTime t.issued t.applicationServed ∧

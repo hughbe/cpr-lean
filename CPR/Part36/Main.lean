@@ -85,7 +85,7 @@ legislation.gov.uk):
 * r 36.17(8): legislation.gov.uk reads "a soft tissue injury claim to which
   rule 36.24 applies" (S.I. 2023/788 r 19(3)); the justice.gov.uk page still
   says "rule 36.21" (now the court-fees rule). In `Consequences.lean` the
-  field `Exclusions.softTissue36_21` models the r 36.24 claim.
+  field `Exclusions.softTissue36_24` models the r 36.24 claim.
 * r 36.28(b): Stage 3 fixed costs are those "provided for in rule 45.29"
   (S.I. 2023/572 r 12(14)); the justice.gov.uk page says "rule 45.18".
 * r 36.13(1): legislation.gov.uk omits the cross-reference note to old
@@ -414,8 +414,10 @@ theorem relevantPeriod_ge_21 (c : Case) (o : Offer) (hv : c.validForm o)
 
 /-- The last day of a day-counted relevant period: "within `n` days" of
 the offer being made ends on day `made + n` (r 2.8, `withinDaysAfter_long`).
-For r 36.3(g)(ii) the period ends with the trial, i.e. the day judgment is
-given (if known). -/
+
+Modelling choice: r 36.3(g)(ii) says "the period up to the end of such
+trial" and does not say when a trial ends. The day judgment is given (if
+known) is taken as the end of the trial. -/
 def lastDay (c : Case) (o : Offer) : Option Date :=
   match c.relevantPeriod o with
   | .days n => some (o.made + n)
@@ -458,12 +460,22 @@ offer was made. -/
 def interestInclusiveUntil (c : Case) (o : Offer) : Date :=
   if c.shortOfTrial o.made then o.made + 21 else o.made + o.period.getD 0
 
-/-- r 36.5(5): an offer to accept money that does not provide for interest
-to accrue after the r 36.5(4) date is inclusive of all interest up to the
-date of acceptance. Returns the date up to which the sum includes interest,
-given the acceptance date. -/
+/-- r 36.5(4)–(5): the date up to which an accepted money offer includes
+interest. r 36.5(5) applies only to "A Part 36 offer to accept a sum of
+money" (a claimant's offer): if it makes no provision for interest to accrue
+"after the date specified in paragraph (4)", it is "treated as inclusive of
+all interest up to the date of acceptance if it is later accepted". An offer
+to pay, and an offer to accept that does make such provision, stay on the
+r 36.5(4) date.
+
+Modelling choice: "later accepted" is read as accepted after the r 36.5(4)
+date. An acceptance on or before that date leaves the r 36.5(4) date in
+place, so r 36.5(5) never shortens the period for which interest is
+included. -/
 def interestInclusiveOnAcceptance (c : Case) (o : Offer) (accepted : Date) : Date :=
-  if o.interestAccrues then c.interestInclusiveUntil o else accepted
+  if o.offeror = .claimant && !o.interestAccrues && decide (c.interestInclusiveUntil o < accepted)
+  then accepted
+  else c.interestInclusiveUntil o
 
 end Case
 
@@ -737,6 +749,21 @@ example : exCase.relevantPeriod exOffer = .days 21 := by decide
 example : exCase.lastDay exOffer = some (Date.ofYMD 2024 1 29) := by decide
 example : exCase.within exOffer (Date.ofYMD 2024 1 29) = true := by decide
 example : exCase.expired exOffer (Date.ofYMD 2024 1 30) = true := by decide
+
+/-- r 36.5(4)–(5): the claimant's offer made on 8 January 2024 with a 21-day
+period includes interest to 29 January 2024. Accepted on 20 February 2024
+with no provision for interest to accrue, it includes interest to 20
+February; with such provision, to 29 January. A defendant's offer to pay
+stays on 29 January (r 36.5(5) covers only an offer to accept). -/
+example : exCase.interestInclusiveUntil exOffer = Date.ofYMD 2024 1 29 := by decide
+example : exCase.interestInclusiveOnAcceptance exOffer (Date.ofYMD 2024 2 20)
+    = Date.ofYMD 2024 2 20 := by decide
+example : exCase.interestInclusiveOnAcceptance { exOffer with interestAccrues := true }
+    (Date.ofYMD 2024 2 20) = Date.ofYMD 2024 1 29 := by decide
+example : exCase.interestInclusiveOnAcceptance { exOffer with offeror := .defendant }
+    (Date.ofYMD 2024 2 20) = Date.ofYMD 2024 1 29 := by decide
+example : exCase.interestInclusiveOnAcceptance exOffer (Date.ofYMD 2024 1 15)
+    = Date.ofYMD 2024 1 29 := by decide
 
 /-- The same offer with a 14-day period is not a Part 36 offer. -/
 example : ¬ exCase.isPart36 { exOffer with period := some 14 } false := by decide

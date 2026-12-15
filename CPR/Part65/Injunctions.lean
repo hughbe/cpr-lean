@@ -436,7 +436,13 @@ def clear (r : Remand) : Nat := clearDays Calendar.noHolidays 8 r.remandedOn r.r
 theorem clear_eq (r : Remand) : r.clear = r.returnDate.num - r.remandedOn.num - 1 :=
   clearDays_long _ (by decide) _ _
 
-/-- Sch 1 para 4(1) to the 2014 Act. -/
+/-- Sch 1 para 4(1) to the 2014 Act: the 8-clear-day limit and its exceptions.
+
+Modelling choice: only the para 4(1) limit is tested. Where para 5 applies,
+para 5(2)–(3) set their own limits (an adjournment of not more than 3 weeks
+at a time in custody, 4 weeks on bail), and para 6 imports the limits of
+s 35(4)–(10) Mental Health Act 1983; those limits are not modelled, so a
+remand to which para 5 or 6 applies always satisfies this predicate. -/
 abbrev lawful (r : Remand) : Prop :=
   r.clear ≤ 8 ∨ r.medicalOrMentalHealth = true ∨ r.illnessFurtherRemand = true
     ∨ (r.kind = .bail ∧ r.personConsents = true ∧ r.applicantConsents = true)
@@ -573,7 +579,13 @@ namespace RespectService
 notice of the first hearing, personally; if listed before the r 8.3 time
 expires, at least 2 days before the hearing. Without notice: reasons; then,
 once the without-notice aspect is determined, the same papers plus any order
-made, personally. -/
+made, personally.
+
+Modelling choice: r 65.53(2) requires service of "any draft order, any order
+made and any notice of the first hearing that the defendant may attend",
+i.e. such of them as exist. The fields `draftOrder`, `noticeOfFirstHearing`
+and (without notice) `anyOrderMade` are to be read as "served, or there is
+none to serve". -/
 abbrev ok (s : RespectService) : Prop :=
   s.claimForm = true ∧ s.witnessStatement = true ∧ s.draftOrder = true
     ∧ s.noticeOfFirstHearing = true ∧ s.personally = true

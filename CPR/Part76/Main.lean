@@ -1,5 +1,4 @@
-import CPR.Part01.Main
-import CPR.Part02.Time
+import CPR.ClosedMaterial
 
 /-!
 # CPR Part 76: Proceedings under the Prevention of Terrorism Act 2005
@@ -53,8 +52,8 @@ Differences between the two sources (we follow legislation.gov.uk):
 
 | Rule | Subject | Status |
 |---|---|---|
-| r 76.1 | Scope and interpretation; open/closed material; public interest (4) | formalised (`Proceedings`, `Material`, `PublicInterestGround`); (2) structural |
-| r 76.2 | Modified overriding objective | formalised (`Step.compatible`, `governing`; linked to `Part01.governingObjective`) |
+| r 76.1 | Scope and interpretation; open/closed material; public interest (4) | formalised (`Proceedings`, `objectionTest`, `ClosedMaterial.Material`, `ClosedMaterial.PublicInterestGround`); (2) structural |
+| r 76.2 | Modified overriding objective | formalised (`ClosedMaterial.Step.compatible`, `ClosedMaterial.Step.dutiesMet`, `governing`; linked to `Part01.governingObjective`) |
 | r 76.3 | Scope of Section 2; Part 23 disapplied | formalised (`part23Applies`) |
 | r 76.4 | Application for derogating control order: what is filed | formalised (`DerogatingApplication`) |
 | r 76.5 | Further hearing within 7 days; directions for full hearing | formalised (`furtherHearingInTime`); (2)–(3) structural |
@@ -72,21 +71,21 @@ Differences between the two sources (we follow legislation.gov.uk):
 | r 76.17 | Scope of Section 5 | structural (`Proceedings`) |
 | r 76.18 | Address for issue | formalised (`issueAddress`) |
 | r 76.19 | Anonymity applications | structural (`AnonymityApplication`: either side, any time, with or without notice) |
-| r 76.20 | Notification of hearing | formalised (`mustNotify`) |
+| r 76.20 | Notification of hearing | formalised (`ClosedMaterial.mustNotify`) |
 | r 76.21 | Proceedings that must be determined at a hearing | formalised (`mustBeHeard`) |
-| r 76.22 | Hearings in private | formalised (`HearingPrivacy`) |
-| r 76.23 | Notice to the Attorney General; appointment of special advocate | formalised (`mustNotifyAG`) |
-| r 76.24 | Functions of the special advocate | formalised (`SAFunction`) |
-| r 76.25 | Special advocate: communicating about the proceedings | formalised (`SACommunication.permitted`) |
-| r 76.26 | Evidence and disclosure rules modified | formalised (`generalPartApplies`, `mayAdduceEvidence`); (2)–(4), (6) structural |
+| r 76.22 | Hearings in private | formalised (`ClosedMaterial.HearingPrivacy`) |
+| r 76.23 | Notice to the Attorney General; appointment of special advocate | formalised (`AGTrigger`, `ClosedMaterial.AGNoticeFacts.mustNotifyAG`, `ClosedMaterial.mayRequestAppointment`) |
+| r 76.24 | Functions of the special advocate | formalised (`ClosedMaterial.SAFunction.threeLimbList`) |
+| r 76.25 | Special advocate: communicating about the proceedings | formalised (`ClosedMaterial.SACommunication.permitted`, `ClosedMaterial.PartyToSA`) |
+| r 76.26 | Evidence and disclosure rules modified | formalised (`ClosedMaterial.generalPartApplies`, `ClosedMaterial.mayAdduceEvidence`); (2)–(4) structural (`ClosedMaterial.EvidenceForm`), (6) structural |
 | r 76.27 | Reasonable search for relevant material | structural |
-| r 76.28 | Closed material: permission, reliance, service on special advocate | formalised |
-| r 76.29 | Consideration of the Secretary of State's objection or application | formalised |
-| r 76.30 | Order of filing and serving material | formalised (`FilingStep`, `servedBySS`) |
-| r 76.31 | Failure to comply with directions | formalised (`mayProceedOnAvailableMaterial`) |
-| r 76.32 | Judgments: withheld reasons | formalised (`Judgment`) |
-| r 76.33 | Secretary of State's reconsideration application; 5 days | formalised (`reconsiderationInTime`, `courtMayServeParty`) |
-| r 76.34 | rr 5.4, 5.4B, 5.4C disapplied unless the court directs | formalised (`part5RuleApplies`) |
+| r 76.28 | Closed material: permission, reliance, service on special advocate | formalised (`ClosedMaterial.ClosedState`, `ClosedMaterial.ClosedFiling`, `ClosedMaterial.mayAmendClosed`) |
+| r 76.29 | Consideration of the Secretary of State's objection or application | formalised (`ClosedMaterial.IssueFacts`, `ClosedMaterial.nonChallengeNoticeInTime`, `Schedule`, `ClosedMaterial.mayAttendObjectionHearing`, `ClosedMaterial.SummaryDirection`, `availableConsequences`, `ClosedMaterial.permissionToWithhold`) |
+| r 76.30 | Order of filing and serving material | formalised (`ClosedMaterial.FilingStep`, `ClosedMaterial.servedBySS`) |
+| r 76.31 | Failure to comply with directions | formalised (`ClosedMaterial.NonCompliance.mayProceedOnMaterial`) |
+| r 76.32 | Judgments: withheld reasons | formalised (`ClosedMaterial.Judgment`) |
+| r 76.33 | Secretary of State's reconsideration application; 5 days | formalised (`ClosedMaterial.reconsiderationInTime`, `ClosedMaterial.courtMayServeParty`, `ClosedMaterial.ReconsiderationService`, `r76_29ParagraphApplies`) |
+| r 76.34 | rr 5.4, 5.4B, 5.4C disapplied unless the court directs | formalised (`ClosedMaterial.part5RuleApplies`) |
 
 Counts (34 rules): formalised 29, partial 1 (r 76.9), structural 4
 (rr 76.11, 76.17, 76.19, 76.27), omitted 0. Paragraphs marked structural
@@ -94,21 +93,22 @@ inside formalised rules are noted in the table.
 
 ## Shared closed material pattern
 
-Parts 76, 79 and 80 (and Sub-section 2 of Section 3 of Part 77) share one
-pattern: relevant material splits into *open* and *closed* material; closed
-material goes only to the court and a special advocate; the Minister needs
-the court's permission to withhold it and may not rely on it without a
-special advocate; the special advocate may not talk to the represented party
-once closed material is served; the court must hold an oral hearing on the
-Minister's objection unless one of three exceptions applies. These files
-do not import each other, so each defines the pattern locally under its own
-namespace.
+Parts 76, 79, 80, 82 and 88 share one pattern: relevant material splits
+into *open* and *closed* material; closed material goes only to the court
+and a special advocate; the Secretary of State needs the court's permission
+to withhold it and may not rely on it without a special advocate; the
+special advocate may not talk to the represented party once closed material
+is served; the court must hold an oral hearing on the Secretary of State's
+objection unless an exception applies. The rules stated in the same terms
+in several of these Parts are modelled once, in `CPR.ClosedMaterial`
+(namespace `CPR.ClosedMaterial`, opened in both Part 76 files); the table
+above names the shared definition for each such rule.
 -/
 
 namespace CPR
 namespace Part76
 
-open Date Part02
+open Date Part02 ClosedMaterial
 
 /-! ## r 76.1: scope and interpretation -/
 
@@ -122,101 +122,21 @@ inductive Proceedings
   | courtOfAppealAppeal
   deriving DecidableEq, Repr
 
-/-- r 76.1(4): the circumstances in which disclosure is contrary to the
-public interest. -/
-inductive PublicInterestGround
-  | nationalSecurity
-  | internationalRelations
-  | detectionAndPreventionOfCrime
-  /-- "any other circumstances where disclosure is likely to harm the public
-  interest". -/
-  | otherLikelyHarm
-  deriving DecidableEq, Repr
+/-- r 76.1(3)(b), (f): closed material is relevant material the Secretary of
+State objects to disclosing to a relevant party, on any ground; open
+material is the rest (contrast r 80.1(3)(b) and r 88.1(2)(b), which require
+an objection on public interest grounds). -/
+abbrev objectionTest : ObjectionTest := .anyObjection
 
-/-- An item of relevant material (r 76.1(3)(h)). -/
-structure Material where
-  /-- Whether the Secretary of State objects to disclosing it to the
-  relevant party. -/
-  ssObjects : Bool
-  /-- The r 76.1(4) grounds (if any) on which its disclosure would be
-  contrary to the public interest, as the court assesses them. -/
-  harms : List PublicInterestGround
-  /-- r 76.29(7)(b)(i): whether it, or anything required to be summarised,
-  might assist the relevant party on a matter under consideration. -/
-  mightAssistParty : Bool
-  deriving DecidableEq, Repr
+/-! ## r 76.2: modification to the overriding objective
 
-/-- r 76.1(4): disclosure is contrary to the public interest iff at least one
-ground applies. -/
-def Material.contraryToPublicInterest (m : Material) : Bool := !m.harms.isEmpty
-
-/-- r 76.1(3)(b): closed material is relevant material the Secretary of
-State objects to disclosing to a relevant party. -/
-def Material.isClosed (m : Material) : Bool := m.ssObjects
-
-/-- r 76.1(3)(f): open material is relevant material the Secretary of State
-does not object to disclosing. -/
-def Material.isOpen (m : Material) : Bool := !m.ssObjects
-
-/-- Every item of relevant material is exactly one of open and closed. -/
-theorem Material.open_xor_closed (m : Material) : m.isOpen = !m.isClosed := rfl
-
-/-- Under r 76.1(4) any single ground, e.g. international relations alone,
-makes disclosure contrary to the public interest. -/
-theorem Material.contrary_of_mem (m : Material) (g : PublicInterestGround)
-    (h : g ∈ m.harms) : m.contraryToPublicInterest = true := by
-  unfold Material.contraryToPublicInterest
-  cases hm : m.harms with
-  | nil => rw [hm] at h; cases h
-  | cons _ _ => rfl
-
-/-! ## r 76.2: modification to the overriding objective -/
-
-/-- A step the court takes (or a reading of a rule it adopts) in Part 76
-proceedings. -/
-structure Step where
-  /-- The r 1.2 function the court is performing. -/
-  function : Part01.CourtFunction
-  /-- Whether the step would cause information to be disclosed contrary to
-  the public interest (r 76.2(2)). -/
-  disclosesContrary : Bool
-  /-- Whether the court is satisfied that the material available enables it
-  properly to determine the proceedings (r 76.2(3)). -/
-  properlyDeterminable : Bool
-  deriving DecidableEq, Repr
-
-/-- r 76.2(1)–(2): the overriding objective, "and so far as relevant any
-other rule", must be read and given effect compatibly with the duty to
-ensure that information is not disclosed contrary to the public interest. -/
-abbrev Step.compatible (s : Step) : Prop := s.disclosesContrary = false
-
-/-- r 76.2(3): subject to (2), the court must satisfy itself that the
-material available enables it properly to determine proceedings. -/
-abbrev Step.dutiesMet (s : Step) : Prop :=
-  s.compatible ∧ s.properlyDeterminable = true
-
-/-- The Part 1 objective as qualified by r 76.2: the r 1.1 objective is met
-*and* the step is compatible with the non-disclosure duty. -/
-abbrev qualifiedObjectiveMet (o : Part01.Objective) (s : Step) : Prop :=
-  o.met ∧ s.compatible
-
-/-- r 76.2(2) prevails over the whole of r 1.1: however fully the ordinary
-objective is met (equal footing, r 1.1(2)(a), included), a step that
-discloses information contrary to the public interest is never in
-accordance with the qualified objective. -/
-theorem disclosure_never_justified (o : Part01.Objective) (s : Step)
-    (h : s.disclosesContrary = true) : ¬ qualifiedObjectiveMet o s := by
-  rintro ⟨-, hc⟩
-  rw [hc] at h
-  cases h
-
-/-- r 76.2(3) is "subject to paragraph (2)": proper determination can never
-license disclosure. -/
-theorem properDetermination_subordinate (s : Step) (h : s.disclosesContrary = true) :
-    ¬ s.dutiesMet := by
-  rintro ⟨hc, -⟩
-  rw [hc] at h
-  cases h
+r 76.2(1)–(3) are modelled by `ClosedMaterial.Step`,
+`ClosedMaterial.Step.compatible`, `ClosedMaterial.Step.dutiesMet` and
+`ClosedMaterial.qualifiedObjectiveMet` (r 76.2(1): "so far as relevant any
+other rule"; (3): "Subject to paragraph (2)"); the theorems
+`ClosedMaterial.disclosure_never_justified` and
+`ClosedMaterial.properDetermination_subordinate` show that the
+non-disclosure duty prevails. -/
 
 /-- The objective governing any court function in proceedings to which
 Part 76 applies.
@@ -414,15 +334,10 @@ theorem s3_6_date_unique (cal : Calendar) (anchor h₁ h₂ : Date)
 
 /-- r 76.12(2) (s 10 appeals to the High Court) and r 76.16(2) (appeals to
 the Court of Appeal): Part 52 rules that do not apply. -/
-inductive AppealCourt
-  | highCourtSection10
-  | courtOfAppeal
-  deriving DecidableEq, Repr
-
 def disappliedPart52 : AppealCourt → List String
   /- r 76.12(2): permission (52.3, 52.4, 52.6), appellant's notice (52.12),
   respondent's notice (52.13), hearing of appeals (52.21). -/
-  | .highCourtSection10 => ["52.3", "52.4", "52.6", "52.12", "52.13", "52.21"]
+  | .highCourt => ["52.3", "52.4", "52.6", "52.12", "52.13", "52.21"]
   /- r 76.16(2): appellant's and respondent's notices; rr 76.13 and 76.15
   apply instead with appropriate modifications. -/
   | .courtOfAppeal => ["52.12", "52.13"]
@@ -430,13 +345,13 @@ def disappliedPart52 : AppealCourt → List String
 /-- Every Part 52 rule disapplied in the Court of Appeal is also disapplied
 for a s 10 appeal to the High Court. -/
 theorem disapplied_ca_subset (r : String) (h : r ∈ disappliedPart52 .courtOfAppeal) :
-    r ∈ disappliedPart52 .highCourtSection10 := by
+    r ∈ disappliedPart52 .highCourt := by
   simp [disappliedPart52] at h ⊢
   rcases h with h | h <;> simp [h]
 
 /-- r 76.12(2)(a): a s 10 appeal needs no permission to appeal under
 Part 52. -/
-theorem s10_no_permission : "52.3" ∈ disappliedPart52 .highCourtSection10 := by decide
+theorem s10_no_permission : "52.3" ∈ disappliedPart52 .highCourt := by decide
 
 /-- r 76.13: the notice of appeal. -/
 structure NoticeOfAppeal where

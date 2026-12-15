@@ -16,9 +16,8 @@ page "Updated: Sunday, 1 October 2023".
 Counts: 4 formalised, 0 partial, 0 structural, 0 omitted.
 
 Practice Direction 22 (form of words, who signs for companies, etc.) is out
-of scope. Whether a party has a litigation friend is taken as a plain input
-here (Part 21 is in `CPR.Part21.Main`, which is not imported so that this
-file has no dependencies).
+of scope. Whether a party has a litigation friend (Part 21)
+is a `Bool` input to `believer`.
 
 ## Source check
 

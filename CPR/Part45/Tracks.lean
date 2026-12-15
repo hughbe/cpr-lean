@@ -79,29 +79,13 @@ def pctOf (rate x : Nat) : Nat := x * rate / 100
 /-- `rate`‰ of `x` (for 17.5% and 12.5%), rounded down to the penny. -/
 def permilleOf (rate x : Nat) : Nat := x * rate / 1000
 
-/-! ## Complexity bands (r 26.15, as used by Tables 12 and 14)
+/-! ## Complexity bands (r 26.14, as used by Tables 12 and 14)
 
-Part 26 is not imported, so the four complexity bands are defined
-locally. Which claims fall in which band (r 26.15 and its table) is a Part 26
-matter; here the band is an input. -/
-
-/-- A complexity band (bands 1–4 of Table 12 or Table 14). -/
-inductive Band
-  | one
-  | two
-  | three
-  | four
-  deriving DecidableEq, Repr
-
-/-- The number of a band, for ordering. -/
-def Band.toNat : Band → Nat
-  | .one => 1
-  | .two => 2
-  | .three => 3
-  | .four => 4
-
-/-- All four bands. -/
-def Band.all : List Band := [.one, .two, .three, .four]
+The complexity bands 1–4 of Tables 12 and 14 are `CPR.Band`
+(`CPR/Basic/Track.lean`): by r 26.14(3) the band to which a claim is assigned
+determines the costs allowed under Table 12 or Table 14. Which claims fall in
+which band (rr 26.14–26.16 and Tables 1 and 2) is a Part 26 matter; here the
+band is an input. -/
 
 /-! ## r 45.43–45.44: scope of Section VI
 
@@ -123,15 +107,26 @@ structure ScopeFacts where
   /-- Section VIII applies (noise induced hearing loss). -/
   sectionVIII : Bool
   /-- The track to which the claim is currently allocated, if any. -/
-  allocatedTo : Option Part03.Track
+  allocatedTo : Option Track
   deriving DecidableEq, Repr
 
-/-- r 45.43: Section VI applies. -/
+/-- r 45.43: Section VI applies.
+
+Modelling choice: r 45.43(2) says Section VI does not apply where Section VII
+applies, and r 45.49(2) says Section VII does not apply where Section VI
+applies. For a claim that "would normally be" allocated to one of the two
+tracks but "is" allocated to the other, each of rr 45.43(1) and 45.49(1) is
+met and each paragraph (2) points to the other Section, so the text does not
+say which Section governs. The two input flags are therefore meant to be set
+so that at most one is true (the track that governs the claim, as decided
+under Part 26 and r 45.14(1)); if both are set, neither Section is treated
+as applying. -/
 abbrev sectionVIApplies (f : ScopeFacts) : Prop :=
   f.fastTrackClaim = true ∧ f.sectionIV = false ∧ f.sectionVIII = false
     ∧ f.intermediateTrackClaim = false
 
-/-- r 45.49: Section VII applies. -/
+/-- r 45.49: Section VII applies. The same modelling choice as for
+`sectionVIApplies` governs a claim for which both track flags are set. -/
 abbrev sectionVIIApplies (f : ScopeFacts) : Prop :=
   f.intermediateTrackClaim = true ∧ f.sectionIV = false ∧ f.sectionVIII = false
     ∧ f.fastTrackClaim = false

@@ -1,4 +1,5 @@
 import CPR.Part12.DefaultJudgment
+import CPR.Part12.Rest
 
 /-!
 # CPR Part 13: setting aside or varying default judgment
@@ -17,8 +18,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/13>
 | r 13.5 | (Claimant's duty to apply to set aside judgment) | revoked (S.I. 2004/1306, r 21(a), from 30 June 2004) |
 | r 13.6 | Abandoned claim restored | formalised |
 
-r 13.6 uses a minimal local record of the abandoned remedy; this file does
-not import the r 12.4 model in `Part12/Rest.lean`.
+r 13.6 uses the r 12.4 model of the remedies sought (`Part12.Sought`,
+`CPR/Part12/Rest.lean`).
 
 ## Source check
 
@@ -32,8 +33,7 @@ justice.gov.uk text ("Updated: Wednesday, 14 April 2021"):
 * r 13.4(1B)(b): the claim must have been started in the **Civil National
   Business Centre**, not the "County Court Money Claims Centre" (substituted
   by S.I. 2023/788, r 6, from 14 August 2023; justice.gov.uk still has the
-  old name, QA note: B1). The field `Venue.startedInCCMCC`
-  means started in the CNBC.
+  old name, QA note: B1). The field is `Venue.startedInCNBC`.
 * r 13.4(1)(c): the claim must not have been "transferred or, in the County
   Court, sent to another defendant's home court"; the words "under rule
   14.12 ... or rule 26.2 ..." still printed on justice.gov.uk were omitted by
@@ -47,7 +47,7 @@ justice.gov.uk text ("Updated: Wednesday, 14 April 2021"):
   The legislation.gov.uk contents table still lists it (QA note: A1,
   trivial).
 * r 13.6(b) still cites "rule 12.4(3)" on both sites; since S.I. 2022/101
-  the abandonment provision is r 12.4(4) (QA note: A2). See `AbandonedRemedy`.
+  the abandonment provision is r 12.4(4) (QA note: A2). See `restored`.
 -/
 
 namespace CPR
@@ -92,7 +92,7 @@ instance (j : EnteredJudgment) : Decidable j.rule12_3Satisfied := by
 
 Modelling choice: r 13.2 is confined to the r 12.3 conditions and prior
 satisfaction. A judgment entered in breach of r 12.2 (excluded claims) or
-r 6.17(2)(a) (no certificate of service) is not within r 13.2 on its words
+r 6.17(2)(b) (no certificate of service) is not within r 13.2 on its words
 and is left to r 13.3 ("some other good reason"). -/
 abbrev mustSetAside (j : EnteredJudgment) : Prop :=
   ¬ j.rule12_3Satisfied ∨ j.satisfiedBeforeJudgment = true
@@ -266,8 +266,8 @@ structure Venue where
 
   Source check: r 13.4(1B)(b) as amended by S.I. 2023/788, r 6 (from
   14 August 2023) names the Civil National Business Centre in place of the
-  County Court Money Claims Centre; the field means started in the CNBC. -/
-  startedInCCMCC : Bool
+  County Court Money Claims Centre. -/
+  startedInCNBC : Bool
   /-- (1B)(c): not yet sent to a County Court hearing centre. -/
   notSentToHearingCentre : Bool
   deriving Repr
@@ -281,7 +281,7 @@ def Venue.toHomeCourt (v : Venue) : Bool :=
 /-- r 13.4(1B): the application is sent to the preferred hearing centre;
 r 13.4(1C): later correspondence goes there too. -/
 def Venue.toPreferredHearingCentre (v : Venue) : Bool :=
-  v.specifiedAmount && v.startedInCCMCC && v.notSentToHearingCentre && !v.defendantIndividual
+  v.specifiedAmount && v.startedInCNBC && v.notSentToHearingCentre && !v.defendantIndividual
 
 /-- r 13.4(1) and (1B) never both apply: one needs an individual defendant,
 the other a defendant who is not. -/
@@ -292,30 +292,38 @@ theorem venues_exclusive (v : Venue) :
 
 /-! ## r 13.6: abandoned claim restored -/
 
-/-- A remedy claimed beyond those in r 12.4(1) and abandoned (r 12.4(4)) to
-obtain judgment on request.
+/-- r 13.6(a): the claimant claimed a remedy in addition to one specified in
+r 12.4(1) (money, or goods with the alternative of paying their value). The
+remedies claimed are `Part12.Sought.remedies`. -/
+def additionalRemedyClaimed (s : Part12.Sought) : Bool :=
+  (s.remedies.specifiedAmount || s.remedies.unspecifiedAmount
+    || s.remedies.goodsWithValueAlternative) && s.remedies.otherRemedy
+
+/-- r 13.6: the abandoned claim is restored when the default judgment is set
+aside, where (a) the claimant claimed a remedy in addition to one in
+r 12.4(1) and (b) abandoned that claim in the request for judgment
+(`Part12.Sought.otherRemedyAbandoned`).
 
 Source check: r 13.6(b) on legislation.gov.uk still refers to abandonment
 "in accordance with rule 12.4(3)"; since Part 12 was substituted by S.I.
 2022/101 the abandonment provision is r 12.4(4) (r 12.4(3) now requires an
 application). This is a stale cross-reference in the official text, on
-both sites (QA note: A2). We read the cross-reference as meaning r 12.4(4). (A minimal local record: this file does not
-import the r 12.4 model in `Part12/Rest.lean`.) -/
-structure AbandonedRemedy where
-  /-- (a) claimed a remedy in addition to one in r 12.4(1). -/
-  additionalRemedyClaimed : Bool
-  /-- (b) abandoned it to obtain default judgment on request. -/
-  abandonedForRequest : Bool
-  deriving Repr
+both sites (QA note: A2). We read the cross-reference as meaning r 12.4(4). -/
+def restored (s : Part12.Sought) (setAside : Bool) : Bool :=
+  additionalRemedyClaimed s && s.otherRemedyAbandoned && setAside
 
-/-- r 13.6: the abandoned claim is restored when the default judgment is set
-aside. -/
-def restored (r : AbandonedRemedy) (setAside : Bool) : Bool :=
-  r.additionalRemedyClaimed && r.abandonedForRequest && setAside
-
-theorem restored_iff (r : AbandonedRemedy) (h1 : r.additionalRemedyClaimed = true)
-    (h2 : r.abandonedForRequest = true) (s : Bool) : restored r s = s := by
+theorem restored_iff (s : Part12.Sought) (h1 : additionalRemedyClaimed s = true)
+    (h2 : s.otherRemedyAbandoned = true) (b : Bool) : restored s b = b := by
   simp [restored, h1, h2]
+
+/-- r 13.6 with r 12.4(4): a claimant who abandoned the other remedy could
+use the request procedure (if nothing else required an application), and
+gets that remedy back if the judgment is set aside. -/
+theorem abandoned_request_restored (s : Part12.Sought) (h1 : additionalRemedyClaimed s = true)
+    (h2 : s.otherRemedyAbandoned = true) (hcost : s.costsOnly ≠ .other)
+    (hc : s.cases.required s.kind = false) :
+    s.procedure = .request ∧ restored s true = true :=
+  ⟨Part12.abandoning_other_remedy s h2 hcost hc, by simp [restored, h1, h2]⟩
 
 /-! ## r 13.1: scope -/
 

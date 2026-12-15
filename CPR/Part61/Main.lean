@@ -1,6 +1,7 @@
 import CPR.Part02.Time
 import CPR.Part07.ClaimForm
 import CPR.Part12.DefaultJudgment
+import CPR.Part58.Main
 
 /-!
 # CPR Part 61: Admiralty Claims
@@ -40,7 +41,7 @@ legislation.gov.uk except where stated):
 
 | Rule | Subject | Status |
 |---|---|---|
-| r 61.1 | Scope and interpretation | formalised ((1)–(2) as types; (3) Part 58 applies and (4) Registrar's powers are structural) |
+| r 61.1 | Scope and interpretation | formalised ((1)–(2) as types; (3) Part 58 applies, used for the r 61.9(1) defence deadline (`DefaultState.inRem`); (4) Registrar's powers are structural) |
 | r 61.2 | Claims that must / may / should be started in the Admiralty Court; transfer | formalised |
 | r 61.3 | Claims in rem: 75-day particulars, 14-day AoS, 12-month service | formalised |
 | r 61.4 | Collision claims: track data (21 / 7 days), Part 11 (2 months), collision statement of case (2 months), defence (28 days), reply (21 days), service out, stay for security, collision offers and costs | formalised (r 61.4(6) contents and r 61.4(8) are structural) |
@@ -67,9 +68,10 @@ days; `Part02.withinDaysAfter` etc. are used and reduce by the `_long` lemmas
 to arithmetic. "2 months" / "12 months" use `Date.addMonths` (r 2.10,
 corresponding date rule). Money is in pence.
 
-Concepts from Part 58 (Commercial Court), which r 61.1(3) applies, are not
-imported; the defence period in an admiralty claim is therefore taken as an
-input (`DefaultState.defenceDeadline`).
+Part 58 (Commercial Court) applies to admiralty claims through r 61.1(3).
+The "relevant time limits" of r 61.9(1) are inputs to `DefaultState`;
+`DefaultState.inRem` fills them in for a claim in rem from r 61.3(4) and
+r 58.10 (`Part58.defenceDeadline`).
 -/
 
 namespace CPR
@@ -482,8 +484,8 @@ example : ¬ { exOffer with madeOn := ofYMD 2027 2 8 }.consequencesApply := by d
 
 /-- r 61.9(1): the state of an admiralty claim on the question of default of
 acknowledgment or defence. The "relevant time limits" are inputs: in a claim
-in rem the acknowledgment deadline is r 61.3(4) (`aosLastDay`); the defence
-deadline comes from Part 58 (not imported). -/
+in rem the acknowledgment deadline is r 61.3(4) (`aosLastDay`) and the
+defence deadline is r 58.10, applied by r 61.1(3) (see `DefaultState.inRem`). -/
 structure DefaultState where
   aosFiledOn : Option Date
   aosDeadline : Date
@@ -507,6 +509,32 @@ prevents judgment in default of defence. -/
 theorem defence_before_judgment (s : DefaultState) (t d : Date)
     (h : s.defenceFiledOn = some d) (hd : d.num ≤ t.num) : ¬ s.defaultOfDefence t := by
   rintro ⟨h1, -⟩; simp [byDate, h, hd] at h1
+
+/-- r 61.9(1) in a claim in rem other than a collision claim: the
+acknowledgment deadline is r 61.3(4) (`aosLastDay`) and, Part 58 applying
+through r 61.1(3), the defence deadline is r 58.10 with any r 15.5 agreed
+extension (`Part58.defenceDeadline`). `particularsAfterAos` says whether the
+particulars of claim were served after the acknowledgment (r 58.10(2)). -/
+def inRem (s : Part58.Service) (claimFormServed particularsServed : Date)
+    (particularsAfterAos : Bool) (ext : Part15.Extension)
+    (aosFiledOn defenceFiledOn : Option Date) : DefaultState where
+  aosFiledOn := aosFiledOn
+  aosDeadline := aosLastDay claimFormServed
+  defenceFiledOn := defenceFiledOn
+  defenceDeadline := Part58.defenceDeadline s particularsServed particularsAfterAos ext
+
+/-- Claim form in rem with particulars served within the jurisdiction on
+Monday 11 January 2027, with no acknowledgment or defence: the
+acknowledgment is due by 25 January (r 61.3(4)) and the defence by
+8 February (r 58.10, 28 days after the particulars), so judgment in default
+of acknowledgment is available from 26 January and in default of defence
+from 9 February. -/
+example :
+    let st := inRem .withinJurisdiction (ofYMD 2027 1 11) (ofYMD 2027 1 11) false
+      Part15.Extension.none none none
+    ¬ st.defaultOfAos (ofYMD 2027 1 25) ∧ st.defaultOfAos (ofYMD 2027 1 26) ∧
+      ¬ st.defaultOfDefence (ofYMD 2027 2 8) ∧ st.defaultOfDefence (ofYMD 2027 2 9) := by
+  decide
 
 end DefaultState
 
@@ -614,7 +642,11 @@ example : exStatementDefault.mayObtain (ofYMD 2027 3 14) = true := by decide
 
 /-- r 61.12: on a stay of a claim in rem, property under arrest remains under
 arrest and security remains in force unless the court orders otherwise.
-Returns (still under arrest, security still in force). -/
+Returns (still under arrest, security still in force).
+
+Modelling choice: where the court orders otherwise, what happens to the
+property and the security depends on the terms of the order; the function
+then returns `(false, false)` (neither is preserved by r 61.12). -/
 def afterStay (underArrest securityInForce courtOrdersOtherwise : Bool) : Bool × Bool :=
   if courtOrdersOtherwise then (false, false) else (underArrest, securityInForce)
 

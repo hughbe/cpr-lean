@@ -1,4 +1,6 @@
 import CPR.Part12.DefaultJudgment
+import CPR.Basic.Track
+import CPR.Part20.Main
 
 /-!
 # CPR Part 8: alternative procedure for claims
@@ -17,7 +19,7 @@ modelled, compared with
 | 8.4 | Consequence of not filing an acknowledgment | formalised |
 | 8.5 | Filing and serving written evidence: the timetable | formalised |
 | 8.6 | Evidence: what may be relied on | formalised ((2)–(3) structural) |
-| 8.7 | Counterclaims and additional claims need permission | formalised (with a minimal local r 20.4(2)) |
+| 8.7 | Counterclaims and additional claims need permission | formalised (Part 20 permission rules from `Part20.permissionNeeded`) |
 | 8.8 | Defendant objecting to Part 8 | formalised |
 | 8.9 | Rules that do not apply; multi-track | formalised |
 
@@ -52,7 +54,11 @@ an admission as unavailable (`appliesInPart8`, theorem
 `no_judgment_on_admission`). Otherwise no differences of substance.
 
 The legislation.gov.uk contents table has no entry for r 8.2A (QA note: A1,
-minor; justice.gov.uk lists it).
+minor; justice.gov.uk lists it). Its entries for rr 8.1 and 8.8 ("Types of
+claim in which Part 8 procedure may be followed", "Procedure where defendant
+objects to use of Part 8 procedure") differ from the headings over the rules
+("Types of claim in which the Part 8 procedure is used", substituted with
+r 8.1 by S.I. 2022/783 r 9(1); "... use of the Part 8 procedure").
 -/
 
 namespace CPR
@@ -499,28 +505,60 @@ inductive EvidencePower
 
 /-! ## r 8.7: counterclaims and other additional claims -/
 
-/-- A proposed counterclaim or other additional claim (r 20.2). -/
+/-- A proposed counterclaim or other additional claim (r 20.2), with the
+facts Part 20 uses to decide whether permission is needed. -/
 structure AdditionalClaim where
-  /-- It is a counterclaim by a defendant filed with the defence. -/
-  counterclaimWithDefence : Bool
+  /-- Its kind under r 20.2 (`Part20.Kind`). -/
+  kind : Part20.Kind
+  /-- When the defendant making it filed an acknowledgment of service and a
+  defence, if at all. -/
+  position : Part20.DefendantPosition
+  /-- The day it is filed (r 20.4), filed and served (r 20.6) or issued
+  (r 20.7). -/
+  madeOn : Date
+  /-- r 20.6(2)(a)(ii): for a contribution notice against a party added
+  later, when that party filed their defence. -/
+  addedPartyDefence : Option Date
   /-- The court has given permission. -/
   permission : Bool
-  deriving DecidableEq, Repr
+  deriving Repr
 
-/-- When an additional claim may be made without more.
+/-- Whether the additional claim may be made.
 
-Outside Part 8 we use a minimal local version of r 20.4(2)(a) (a defendant
-may counterclaim without permission if filing it with the defence); Part 20
-is not otherwise formalised here. Other additional claims are treated as
-needing permission. In Part 8, r 8.7 requires permission in every case. -/
-abbrev AdditionalClaim.mayMake (part8 : Bool) (a : AdditionalClaim) : Prop :=
-  a.permission = true ∨ (part8 = false ∧ a.counterclaimWithDefence = true)
+Outside Part 8, Part 20 says when permission is needed: rr 20.4(2),
+20.6(2)(a) and 20.7(3), combined in `Part20.permissionNeeded`. Where the
+Part 8 procedure is used, r 8.7 applies Part 20 except that no counterclaim
+or other additional claim may be made without the court's permission. -/
+abbrev AdditionalClaim.mayMake (cal : Calendar) (part8 : Bool) (a : AdditionalClaim) : Prop :=
+  a.permission = true ∨
+    (part8 = false ∧
+      Part20.permissionNeeded cal a.kind a.position a.madeOn a.addedPartyDefence = false)
 
 /-- r 8.7: in a Part 8 claim no counterclaim or other additional claim can be
 made without the court's permission. -/
-theorem AdditionalClaim.part8_needs_permission (a : AdditionalClaim)
-    (h : a.permission = false) : ¬ a.mayMake true := by
+theorem AdditionalClaim.part8_needs_permission (cal : Calendar) (a : AdditionalClaim)
+    (h : a.permission = false) : ¬ a.mayMake cal true := by
   simp [AdditionalClaim.mayMake, h]
+
+/-- Outside Part 8, an additional claim of any kind made on the day the
+defence is filed needs no permission (rr 20.4(2)(a), 20.6(2)(a)(i),
+20.7(3)(a)); r 8.7 removes that freedom in a Part 8 claim. -/
+theorem AdditionalClaim.with_defence_outside_part8 (cal : Calendar) (a : AdditionalClaim)
+    (d : Date) (hd : a.position.defenceFiledOn = some d) (hm : a.madeOn = d) :
+    a.mayMake cal false := by
+  obtain ⟨k, ⟨aos, def_⟩, t, add, p⟩ := a
+  simp only at hd hm
+  subst hd hm
+  exact Or.inr ⟨rfl, Part20.with_defence_never_needs_permission cal k t aos add⟩
+
+/-- A counterclaim filed with the defence on 14 April 2026: no permission is
+needed in an ordinary claim, but in a Part 8 claim it needs permission. -/
+example :
+    let a : AdditionalClaim :=
+      ⟨.counterclaimAgainstClaimant, ⟨some (Date.ofYMD 2026 4 1), some (Date.ofYMD 2026 4 14)⟩,
+        Date.ofYMD 2026 4 14, none, false⟩
+    a.mayMake Calendar.englandWales false ∧ ¬ a.mayMake Calendar.englandWales true := by
+  decide
 
 /-! ## r 8.8: defendant objecting to the Part 8 procedure -/
 
@@ -614,14 +652,6 @@ def appliesInPart8 : Provision → Bool
   | .r7_5And7_6Service => true
   | .r10_3_2And10_5 => true
   | .part20AdditionalClaims => true
-
-/-- The tracks of Part 26. -/
-inductive Track
-  | smallClaims
-  | fast
-  | intermediate
-  | multi
-  deriving DecidableEq, Repr
 
 /-- r 8.9(c): a claim following the Part 8 procedure is treated as allocated
 to the multi-track, whatever track Part 26 would otherwise give it. -/

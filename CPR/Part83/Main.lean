@@ -20,7 +20,8 @@ The two texts agree in substance. Differences (we model legislation.gov.uk):
 * r 83.14(2)(c) ends with "." on justice.gov.uk and ";" on legislation.gov.uk.
   The official text's trailing semicolon may mark a lost sequestration limb
   (see `deliveryMeans` in `Writs.lean`).
-* justice.gov.uk carries footnote markers after Act names.
+* justice.gov.uk carries footnote markers after Act names, and in r 83.9(5A)
+  a stray "(4)" after "Immigration Act 2014".
 
 "The Act" is the Tribunals, Courts and Enforcement Act 2007; "TCG" means
 taking control of goods under Schedule 12 to that Act.
@@ -34,7 +35,7 @@ taking control of goods under Schedule 12 to that Act.
 | r 83.4 | Duration and priority: writs and warrants with TCG power | formalised (`tcgExpiry`, priority shared with r 83.3) |
 | r 83.5 | Separate enforcement of costs | formalised (`separateCostsWritAvailable`) |
 | r 83.6 | No execution on Sunday, Good Friday or Christmas Day | formalised (`mayExecuteOn`) |
-| r 83.7 | Stay of execution; County Court procedure | formalised (`StayApplication`, `creditorObjectionInTime`, `hearingNoticeOk`) |
+| r 83.7 | Stay of execution; County Court procedure | formalised (`StayApplication`, `StayApplication.courtMayStay`, `creditorObjectionInTime`, `hearingNoticeOk`) |
 | r 83.8 | Information about execution within 7 days | formalised (`informationInTime`) |
 | r 83.8A | Notice of eviction (14 days; further notice 7 days); delivery; trespassers | formalised (`evictionNoticeApplies`, `evictionNoticeOk`, `DeliveryMethod`) |
 | r 83.9 | Issue of writs: appropriate office; sealing conditions | formalised in `Writs.lean` (`appropriateOffice`, `SealingRequest.maySeal`) |
@@ -48,7 +49,7 @@ taking control of goods under Schedule 12 to that Act.
 | r 83.16 | Debtor's opposition and transfer | structural in `Writs.lean` (`mayTransferOnOpposition`) |
 | r 83.17 | County Court warrant on a High Court judgment | formalised in `Writs.lean` (`ccPermissionNeeded`) |
 | r 83.18 | Warrants: description of parties | formalised in `Writs.lean` (`describeParty`) |
-| r 83.19 | Creditor's request for transfer to the High Court for enforcement | formalised in `Writs.lean` (`TransferRequest`) |
+| r 83.19 | Creditor's request for transfer to the High Court for enforcement | formalised in `Writs.lean` (`TransferRequest`; the £600 and £5,000 limits of art 8 of the High Court and County Courts Jurisdiction Order 1991 are in `art8Venue`) |
 | r 83.20 | Warrants of control: bankruptcy or winding up | structural in `Writs.lean` (`InsolvencyEvent`) |
 | r 83.21 | Debtor a farmer: Land Registry certificate | formalised in `Writs.lean` (`farmerCertificateFresh`) |
 | r 83.22 | Withdrawal and suspension at the creditor's request | formalised in `Writs.lean` (`CreditorRequest`) |
@@ -97,9 +98,13 @@ namespace Process
 delivery, sequestration and fieri facias de bonis ecclesiasticis and any
 writ in aid of them, but not a writ of control.
 
-Modelling choice: a writ of sequestrari de bonis ecclesiasticis issues after
-the return of a *writ of control* (r 83.11), so it is not "in aid of" a
-listed writ and we do not count it as a writ of execution. -/
+Modelling choice: r 83.1(2)(l) lists the writ of fieri facias de bonis
+ecclesiasticis but not the writ of sequestrari de bonis ecclesiasticis
+(r 83.11(1)(b)). The latter issues after the return of a *writ of control*
+(r 83.11(2)–(3)), so it is not "in aid of" a listed writ, and it is treated
+here as not being a writ of execution. The other possible reading, that it
+is a kind of "writ of sequestration" within r 83.1(2)(l)(iii), is not
+adopted; the text does not settle the point. -/
 def isWritOfExecution : Process → Bool
   | .writOfPossession | .writOfDelivery | .writOfSequestration
   | .writOfFiFaDeBonisEcclesiasticis | .writOfRestitution => true
@@ -160,7 +165,8 @@ structure PermissionFacts where
   /-- ...other than where the condition is non-payment of money under the
   terms of a suspension of enforcement. -/
   conditionIsPaymentUnderSuspension : Bool
-  /-- (f) the writ is to be in aid of another writ of control or execution. -/
+  /-- (f) the writ sought is to be in aid of another writ of control or
+  execution. -/
   inAidOfAnotherWrit : Bool
   deriving DecidableEq, Repr
 
@@ -174,7 +180,9 @@ def sixYearsElapsed (judgment issue : Date) : Bool :=
   decide ((judgment.addMonths 72).num ≤ issue.num)
 
 /-- **r 83.2(3)**: a relevant writ or warrant of kind `p` issued on day
-`issue` needs the court's permission. -/
+`issue` needs the court's permission. Limb (f) concerns writs only ("the
+permission sought is for a writ of control or writ of execution"), so it
+never applies to a warrant. -/
 abbrev permissionRequired (p : Process) (f : PermissionFacts) (issue : Date) : Prop :=
   p.within83_2 = true ∧
     (sixYearsElapsed f.judgmentDate issue = true                        -- (a)
@@ -183,7 +191,7 @@ abbrev permissionRequired (p : Process) (f : PermissionFacts) (issue : Date) : P
       ∨ f.goodsWithReceiver = true                                      -- (d)
       ∨ (f.conditionAllegedFulfilled = true
           ∧ f.conditionIsPaymentUnderSuspension = false)                -- (e)
-      ∨ ((p.isControl || p.isWritOfExecution) = true
+      ∨ ((p = .writOfControl ∨ p.isWritOfExecution = true)
           ∧ f.inAidOfAnotherWrit = true)                                -- (f)
       ∨ p = .writOfSequestration)                                       -- (g)
 
@@ -215,6 +223,12 @@ theorem fresh_control_no_permission (f : PermissionFacts) (d : Date)
     (he : f.conditionAllegedFulfilled = false) (hf : f.inAidOfAnotherWrit = false) :
     ¬ permissionRequired .writOfControl f d := by
   rintro ⟨-, h | h | h | h | ⟨h, -⟩ | ⟨-, h⟩ | h⟩ <;> simp_all
+
+/-- A writ of control in aid of another writ needs permission; limb (f) does
+not reach a warrant of control. -/
+theorem writ_in_aid_needs_permission (f : PermissionFacts) (d : Date)
+    (h : f.inAidOfAnotherWrit = true) : permissionRequired .writOfControl f d :=
+  ⟨rfl, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨Or.inl rfl, h⟩)))))⟩
 
 /-- No grounds other than the date. -/
 def plainFacts (j : Date) : PermissionFacts := ⟨j, false, false, false, false, false, false⟩
@@ -512,27 +526,50 @@ structure StayApplication where
 
 namespace StayApplication
 
-/-- r 83.7(3), (5)–(6): the formal requirements of a later application. -/
+/-- r 83.7(3), (5)–(6): the formal requirements of an application. One made
+at the time the judgment is given or the order made needs no application
+notice; a later one must set out its grounds in the application notice,
+supported by a witness statement, which must disclose the debtor's means
+where the ground is inability to pay. -/
 abbrev formallyValid (a : StayApplication) : Prop :=
   a.atJudgment = true ∨
     (a.groundsInNotice = true ∧ a.witnessStatement = true
       ∧ (a.unableToPay = true → a.disclosesMeans = true))
 
 /-- **r 83.7(4)**: the court has power to stay execution (absolutely or on
-terms) where satisfied of special circumstances or inability to pay. -/
+terms) where satisfied of special circumstances or inability to pay. The
+power exists "notwithstanding anything in paragraph (5) or (6)", so it does
+not depend on the application meeting the formal requirements of those
+paragraphs (`formallyValid`). -/
 abbrev courtMayStay (a : StayApplication) : Prop :=
-  a.formallyValid ∧ (a.specialCircumstances = true ∨ a.unableToPay = true)
+  a.specialCircumstances = true ∨ a.unableToPay = true
 
 /-- r 83.7(5)(b): a debtor who never acknowledged service or defended may
 still apply. -/
 theorem participation_irrelevant (a : StayApplication) (b : Bool) :
-    ({ a with tookPart := b }).courtMayStay ↔ a.courtMayStay := Iff.rfl
+    (({ a with tookPart := b }).courtMayStay ↔ a.courtMayStay) ∧
+      (({ a with tookPart := b }).formallyValid ↔ a.formallyValid) :=
+  ⟨Iff.rfl, Iff.rfl⟩
 
-/-- A later application pleading inability to pay without disclosing means
-fails. -/
+/-- r 83.7(3), (6): a later application pleading inability to pay whose
+witness statement does not disclose the debtor's means does not meet the
+formal requirements. -/
 theorem means_needed (a : StayApplication) (h1 : a.atJudgment = false)
-    (h2 : a.unableToPay = true) (h3 : a.disclosesMeans = false) : ¬ a.courtMayStay := by
-  rintro ⟨h | ⟨-, -, h⟩, -⟩ <;> simp_all
+    (h2 : a.unableToPay = true) (h3 : a.disclosesMeans = false) : ¬ a.formallyValid := by
+  rintro (h | ⟨-, -, h⟩) <;> simp_all
+
+/-- r 83.7(4): the power to stay is "notwithstanding anything in paragraph
+(5) or (6)": a defect in the application notice or witness statement does
+not remove it. -/
+theorem stay_power_despite_informality (a : StayApplication) (g w m : Bool) :
+    ({ a with groundsInNotice := g, witnessStatement := w, disclosesMeans := m }).courtMayStay
+      ↔ a.courtMayStay := Iff.rfl
+
+/-- Without special circumstances or inability to pay there is no power to
+stay under r 83.7(4), however complete the application. -/
+theorem no_ground_no_stay (a : StayApplication) (h1 : a.specialCircumstances = false)
+    (h2 : a.unableToPay = false) : ¬ a.courtMayStay := by
+  rintro (h | h) <;> simp_all
 
 end StayApplication
 
@@ -594,7 +631,10 @@ notice. -/
 abbrev informationInTime (cal : Calendar) (noticeServed sent : Date) : Prop :=
   withinDaysAfter cal 7 noticeServed sent
 
-/-- r 83.8(2): on default, the party may apply for an order to comply. -/
+/-- r 83.8(2): if the information is not sent within the 7 days, the party
+who served the notice may apply for an order to comply. `sent` is the day
+the information was sent, if it has been; `today` is the day of the
+application. -/
 def mayApplyForInformationOrder (cal : Calendar) (noticeServed : Date) (sent : Option Date)
     (today : Date) : Bool :=
   match sent with
@@ -660,9 +700,13 @@ structure EvictionNotice where
 def EvictionNotice.complies (n : EvictionNotice) : Bool :=
   n.addressedToDefendants && n.addressedToOtherOccupiers && n.prescribedForm
 
-/-- r 83.8A(5): the court's power to extend or shorten time cannot postpone
-execution beyond the last date permitted by any enactment. -/
-def shorteningPermitted (newExecution statutoryLast : Option Date) : Bool :=
+/-- r 83.8A(5): the court's power under sub-paragraph (b) to extend or
+shorten the time for delivering a notice may not be used so as to postpone
+the date of execution beyond the last date permitted by or under any
+enactment. `newExecution` is the execution date that results from the
+order (if it changes); `statutoryLast` is the last date an enactment permits
+(if any). -/
+def timeVariationPermitted (newExecution statutoryLast : Option Date) : Bool :=
   match newExecution, statutoryLast with
   | some e, some l => decide (e.num ≤ l.num)
   | _, _ => true

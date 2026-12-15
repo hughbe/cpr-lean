@@ -1,6 +1,6 @@
 import CPR.Basic.Calendar
 
-/-
+/-!
 # CPR Part 6: service of documents (within the UK)
 
 * r 6.3(1): methods of serving a claim form.
@@ -8,9 +8,10 @@ import CPR.Basic.Calendar
   business day after completion of the relevant step under r 7.5(1).
 * r 6.26: deemed service of documents other than a claim form (the table).
 
-Out of scope for now: service out of the jurisdiction (Section IV), r 6.15
-alternative service (the court fixes the deemed date itself), service on
-companies under the Companies Act 2006.
+Not in this file: service out of the jurisdiction (Section IV, in
+`OutOfJurisdiction.lean`), r 6.15 alternative service (the court fixes the
+deemed date itself, in `ClaimForm.lean`), and service on companies under the
+Companies Act 2006.
 -/
 
 namespace CPR
@@ -73,9 +74,12 @@ def deemedServiceOther (cal : Calendar) : Method → Instant → Option Date
 
 /-! ## r 6.14: claim forms
 
-r 6.14 counts from "completion of the relevant step under rule 7.5(1)". The
-r 7.5(1) table has no row for fax; we treat fax as an "electronic method",
-which is how r 6.3(1)(d) groups it. This is an interpretive choice.
+r 6.14 counts from "completion of the relevant step under rule 7.5(1)".
+
+Modelling choice: the r 7.5(1) table has no row for fax (the fax row was
+removed on 1 Oct 2022 by S.I. 2022/783 r 8(2)). Fax is treated as an
+"electronic method", which is how r 6.3(1)(d) groups it ("fax or other means
+of electronic communication"), so the step is sending the fax.
 -/
 
 /-- r 6.14: the deemed date of service of a claim form served within the UK,

@@ -53,9 +53,9 @@ Counts (29 rules): formalised 27, partial 0, structural 2 (rr 25.12, 25.15),
 omitted/revoked 0. Sub-paragraphs that are structural inside formalised rules
 are noted in the table.
 
-This file does not import Part 23: where Part 25 refers to
-"the general rules about applications contained in Part 23" we record only a
-flag that the Part 23 route was used.
+Where r 25.4(1) requires an application to be made "in accordance with the
+general rules about applications contained in Part 23", the model records
+whether that route is required (`part23Required`).
 
 ## Source check
 
@@ -67,11 +67,13 @@ effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). Confirmed:
 the whole Part was substituted by S.I. 2025/106 r 1(1) and Sch. with effect
 from 6 April 2025, in the six-Section form modelled here; interim payments are
 rr 25.20–25.25 and security for costs rr 25.26–25.29. The justice.gov.uk page
-(dated 8 December 2023) already carried that text ahead of commencement.
+carries that text, although its footer still reads "Updated: Friday,
+8 December 2023", a date before S.I. 2025/106 was made.
 **No differences of substance**: rr 25.1–25.29 agree word for word apart from
 punctuation and footnote markers, including r 25.23 having no condition (d)
-and r 25.27(b)(i) having no Hague Convention carve-out. Nothing in Part 25 has
-been amended since 6 April 2025.
+and r 25.27(b)(i) having no Hague Convention carve-out. The gap in the
+lettering of r 25.23 ((a), (b), (c), (e), (f)) is in S.I. 2025/106 Sch. as
+made. Nothing in Part 25 has been amended since 6 April 2025.
 -/
 
 namespace CPR
@@ -227,8 +229,8 @@ def mustDirectCommencement (stage : Stage) (preActionDisclosureApp inappropriate
 
 /-! ### r 25.3: applications and evidence -/
 
-/-- An application for an interim remedy (a minimal local record; Part 23 is
-not modelled here). -/
+/-- An application for an interim remedy: the facts r 25.3 turns on
+(evidence, and notice to the respondent). -/
 structure InterimApplication where
   /-- r 25.3(1): supported by evidence. -/
   evidenceFiled : Bool

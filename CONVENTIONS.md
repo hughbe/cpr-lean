@@ -1,7 +1,7 @@
 # Conventions for formalising a CPR Part
 
 This project formalises the Civil Procedure Rules 1998 (England and Wales) in
-Lean 4 (v4.37.0, core library only: **no Mathlib**). Read `README.md` and skim
+Lean 4 (v4.37.0, core library only: no Mathlib). Read `README.md` and skim
 `CPR/Part02/Time.lean`, `CPR/Part06/Service.lean` and
 `CPR/Part12/DefaultJudgment.lean` for the house style before writing.
 
@@ -34,25 +34,25 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
    only: practice directions are out of scope unless a rule cannot be read
    without one.
 2. Open the file with a module docstring that has: the Part title; a table of
-   **every rule in the Part** with its status: `formalised`, `partial` (say
+   every rule in the Part with its status: `formalised`, `partial` (say
    what is missing), `structural` (the rule only confers a discretion or
    states a duty, modelled as a type/predicate with no deeper content), or
    `omitted`/`revoked` (say why); the "Source:" line, giving the
    legislation.gov.uk URL and its "up to date to" date first, then the
    justice.gov.uk URL and its "Updated" date.
 3. Cover every rule. Aim for real content wherever the rule has it:
-   - **Time limits** → reuse `Part02.withinDaysAfter` / `atLeastDaysBefore` /
+   - **Time limits**: reuse `Part02.withinDaysAfter` / `atLeastDaysBefore` /
      `atLeastDaysAfter` and their `_long` lemmas, `Date.addMonths` for months.
-   - **Conditions for a power or a step** → a `Prop` (prefer `abbrev` so it
+   - **Conditions for a power or a step**: a `Prop` (prefer `abbrev` so it
      is decidable) over a structure of facts, e.g.
      `abbrev courtMayExtend (a : Application) : Prop := ...`.
-   - **Discretions** ("the court may") → say *when the power exists*, never
+   - **Discretions** ("the court may"): say *when the power exists*, never
      what the court will do. Model factors to be considered as a structure
      of fields with docstrings.
    - **Money thresholds, fixed sums, tables** (track limits, fixed costs,
-     interest, Part 36 consequences) → computable functions on `Nat`
+     interest, Part 36 consequences): computable functions on `Nat`
      (pence, or pounds where the rule uses whole pounds; say which).
-   - **Lists of documents / contents requirements** → structures of `Bool`
+   - **Lists of documents / contents requirements**: structures of `Bool`
      fields and a `complete` predicate.
 4. Prove things. At least a few theorems per substantial Part that a lawyer
    would recognise as true consequences of the rules (e.g. "a late
@@ -66,7 +66,7 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
 6. Where the rule is ambiguous or silent and you have to choose a reading,
    say so in a docstring beginning `Modelling choice:`.
 7. No `sorry`, no `native_decide`, no new `axiom`. The file must type-check
-   with **no errors and no warnings** (fix deprecations).
+   with no errors and no warnings (fix deprecations).
 
 ## Shared API
 
@@ -78,6 +78,12 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
   `Calendar.noHolidays`, `cal.isBusinessDay`, `cal.nthBusinessDayAfter n d`,
   `cal.nextBusinessDayAfter d` (both `Option Date`), `Calendar.findAfter`,
   `goodFriday`, `easterSunday`, `UKPart`.
+- `CPR.Basic.Track`: `Track` (`smallClaims`, `fast`, `intermediate`,
+  `multi`; r 26.1(2)) with `Track.rank`; `Band` (`one`–`four`; r 26.14)
+  with `Band.toNat`, `Band.all`.
+- `CPR.ClosedMaterial`: the closed material procedure rules common to
+  Parts 76, 79, 80, 82 and 88 (special advocate, notice to the Attorney
+  General, closed filings, consideration of objections, judgments).
 - `CPR.Part02.Time` (`CPR.Part02`): `counts`, `clearDays`, `withinDaysAfter`,
   `atLeastDaysBefore`, `atLeastDaysAfter` (+ `_long` lemmas for n > 5),
   `lastDayWithin`, `lastDayBefore`, `earliestDayAfter`,
@@ -94,5 +100,5 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
 - `CPR.Part12.DefaultJudgment` (`CPR.Part12`): `Exclusions`, `Bars`, `Claim`
   (with `aosDeadline`, `defenceDeadline`, `mayObtainDefaultJudgment`).
 
-Reuse these and the types of other Parts (e.g. `Part03.Track`,
+Reuse these and the types of other Parts (e.g. `CPR.Track`,
 `Part12.Claim`, `Part02.lastDayBefore_sound`) instead of redefining them.

@@ -203,7 +203,13 @@ theorem no_stay_within_28_days (cal : Calendar) (p : PaidDefence) (t : Date)
   simp [PaidDefence.responseDeadline] at h; omega
 
 /-- r 15.10(2), (5): the response must be served on the defendant when filed;
-a wish to continue engages the Part 26 procedure. -/
+a wish to continue engages the Part 26 procedure.
+
+Modelling choice: r 15.10(5) applies "If the claimant files notice under this
+rule that they wish the proceedings to continue" and sets no time condition
+of its own. A notice filed after the 28 days of r 15.10(3), when the claim
+is already stayed, is treated here as not engaging Part 26 until the stay is
+lifted under r 15.10(4). -/
 abbrev PaidDefence.part26Engaged (cal : Calendar) (p : PaidDefence) : Prop :=
   p.respondedInTime cal ∧ p.wishesToContinue = true
 

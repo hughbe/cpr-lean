@@ -215,7 +215,7 @@ theorem unopposed_no_default_judgment (c : Part12.Claim) (cc rp : Bool)
 
 /-- An unopposed claim is treated as allocated to the multi-track
 (r 8.9(c)). -/
-theorem unopposed_multi_track (t : Part08.Track) :
+theorem unopposed_multi_track (t : Track) :
     Part08.track (part8Status .unopposed) t = .multi := by
   simp [Part08.track, part8Status, procedure, Part08.Status.part8Applies]
 
@@ -324,9 +324,8 @@ structure RHWClaim where
 
   Source check: legislation.gov.uk and S.I. 2022/783 as made read
   "section 78"; the justice.gov.uk page prints "section 78(3)", turning the
-  S.I.'s footnote marker into a subsection number (QA note: B2). The field
-  name follows the justice.gov.uk wording. -/
-  appealS78_3 : Bool
+  S.I.'s footnote marker into a subsection number (QA note: B2). -/
+  appealS78 : Bool
   deriving DecidableEq, Repr
 
 /-- r 56.5(1)(b).
@@ -335,20 +334,20 @@ Modelling choice: the final words ("and includes an appeal under section
 78") are read as bringing in every s 78 appeal, even one that would
 otherwise fall within an exclusion. -/
 abbrev RHWClaim.qualifies (c : RHWClaim) : Prop :=
-  c.appealS78_3 = true ∨
+  c.appealS78 = true ∨
     (c.underAct2016 = true ∧ c.possession = false ∧ c.prohibitedConductOrder = false ∧
       c.disrepairProtocol = false ∧ c.sameProceedingsAsExcluded = false)
 
 /-- r 56.5(1)(b)(i): Renting Homes possession claims are not Section III
 claims (they are governed by Part 55, Sections IV–V). -/
-theorem possession_excluded (c : RHWClaim) (h1 : c.possession = true) (h2 : c.appealS78_3 = false) :
+theorem possession_excluded (c : RHWClaim) (h1 : c.possession = true) (h2 : c.appealS78 = false) :
     ¬ c.qualifies := by
   rintro (h | ⟨-, h, -⟩) <;> simp_all
 
 /-- r 56.5(1)(b)(iv): a 2016 Act application joined to a disrepair claim is
 not a Renting Homes (Wales) claim. -/
 theorem joined_to_disrepair_excluded (c : RHWClaim) (h1 : c.sameProceedingsAsExcluded = true)
-    (h2 : c.appealS78_3 = false) : ¬ c.qualifies := by
+    (h2 : c.appealS78 = false) : ¬ c.qualifies := by
   rintro (h | ⟨-, -, -, -, h⟩) <;> simp_all
 
 /-- r 56.5(1)(c): "the claimant" is whoever makes the claim or application.

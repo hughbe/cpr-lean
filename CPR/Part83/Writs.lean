@@ -362,10 +362,55 @@ structure TransferSteps where
   recorded : Bool
   deriving DecidableEq, Repr
 
+/-- Where a County Court judgment or order for the payment of money may be
+enforced by execution against goods. -/
+inductive ExecutionVenue
+  | highCourtOnly
+  | countyCourtOnly
+  | either
+  deriving DecidableEq, Repr
+
+/-- Article 8(1) and (1A) of the High Court and County Courts Jurisdiction
+Order 1991 (S.I. 1991/724), which is not a CPR rule and to which r 83.19
+does not refer, but which decides when a r 83.19 transfer for execution
+against goods is needed or possible. `sum` is the sum it is sought to
+enforce, in pence: £5,000 or more, only in the High Court; less than £600,
+only in the County Court; otherwise in either. A judgment in proceedings
+arising out of an agreement regulated by the Consumer Credit Act 1974 is
+enforced only in the County Court (art 8(1A)). Article 8(3) (sums
+recoverable under ss 15(1) and 19A(3) Employment Tribunals Act 1996 are not
+subject to the £600 floor) is not modelled. -/
+def art8Venue (regulatedAgreement : Bool) (sum : Nat) : ExecutionVenue :=
+  if regulatedAgreement then .countyCourtOnly
+  else if 500000 ≤ sum then .highCourtOnly
+  else if sum < 60000 then .countyCourtOnly
+  else .either
+
+/-- £599.99 is enforced only in the County Court; £600 and £4,999.99 in
+either court; £5,000 only in the High Court; and a regulated-agreement
+judgment only in the County Court whatever its amount. -/
+example : art8Venue false 59999 = .countyCourtOnly ∧ art8Venue false 60000 = .either ∧
+    art8Venue false 499999 = .either ∧ art8Venue false 500000 = .highCourtOnly ∧
+    art8Venue true 2000000 = .countyCourtOnly := by decide
+
+/-- Below £600, and for regulated agreements, a transfer to the High Court
+for execution against goods is never available. -/
+theorem no_high_court_execution_below_600 (reg : Bool) (sum : Nat) (h : sum < 60000) :
+    art8Venue reg sum = .countyCourtOnly := by
+  have h' : ¬ 500000 ≤ sum := by omega
+  cases reg <;> simp [art8Venue, h, h']
+
 /-! ## rr 83.20–83.22 -/
 
 /-- r 83.20(3)(a)–(c): events on which the enforcement agent must notify
-the creditor and the court. Structural. -/
+the creditor and the court. Structural.
+
+As written, sub-paragraphs (a), (b) and (c) of r 83.20(3) are alternatives
+("(b) withdraws from possession of goods seized; or (c) pays over ..."), so
+each event listed here is by itself a trigger. In the rule from which
+r 83.20(3) derives (CCR Order 26 r 8(2)) the duty arose only where the
+officer both received notice of the insolvency event "and" withdrew from
+possession or paid over. -/
 inductive InsolvencyEvent
   | bankruptcyOrder
   | provisionalLiquidator
@@ -471,9 +516,13 @@ but not on Tuesday 22 December. -/
 example : warningInTime Calendar.englandWales (ofYMD 2026 12 14) (ofYMD 2026 12 23) ∧
     ¬ warningInTime Calendar.englandWales (ofYMD 2026 12 14) (ofYMD 2026 12 22) := by decide
 
-/-- Sent on Friday 18 December 2026: Sunday 20, Christmas Day, Sunday 27 and
-the substitute Boxing Day holiday (Monday 28) do not count, so the earliest
-execution is Wednesday 30 December. -/
+/-- Sent on Friday 18 December 2026: Sunday 20, Christmas Day (Friday 25),
+Sunday 27 and the bank holiday on Monday 28 do not count. Saturday
+26 December 2026 counts: the proclamation of 9 July 2025 appointed Monday
+28 December "in place of" it under s 1(2) of the Banking and Financial
+Dealings Act 1971, so it is not a bank holiday. The seven clear days are 19,
+21, 22, 23, 24, 26 and 29 December, so the earliest execution is Wednesday
+30 December. -/
 example : warningInTime Calendar.englandWales (ofYMD 2026 12 18) (ofYMD 2026 12 30) ∧
     ¬ warningInTime Calendar.englandWales (ofYMD 2026 12 18) (ofYMD 2026 12 29) := by decide
 

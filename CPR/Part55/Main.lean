@@ -99,8 +99,10 @@ substance in the rule text** other than the two justice.gov.uk errors noted
 below (r 55.11(1)(b) and r 55.41(c)(iv)). Points noted:
 
 * r 55.10A is in the body on both sites but missing from the table of
-  contents on both sites (S.I. 2005/2292, r 44, which inserted it, did not
-  amend the contents: QA note A1); no effect on the model.
+  contents on legislation.gov.uk (S.I. 2005/2292, r 44, which inserted it,
+  did not amend the contents: QA note A1). The justice.gov.uk contents
+  table lists it ("Electronic issue of certain possession claims
+  Rule 55.10A"). No effect on the model.
 * r 55.11(1)(b): "rule 55.12" (legislation.gov.uk) for "rule 55.12(1)"
   (justice.gov.uk). "55.12" was substituted on 6 April 2020 by
   S.I. 2020/82, r 8(1)(b)(ii), when r 55.12 lost its numbered paragraphs;
@@ -386,7 +388,7 @@ abbrev hearingTimetableOk (cal : Calendar) (courtVaried : Bool) (i h s : Date) :
 
 /-! ### Dated examples -/
 
-/-- Issued Monday 5 January 2026: the earliest hearing is Wednesday
+/-- Issued Monday 5 January 2026: the earliest hearing is Tuesday
 3 February 2026 and the end of the standard 8 weeks is Monday 2 March 2026. -/
 example : hearingDateOk Calendar.englandWales (Date.ofYMD 2026 1 5) (Date.ofYMD 2026 2 3) ∧
     ¬ hearingDateOk Calendar.englandWales (Date.ofYMD 2026 1 5) (Date.ofYMD 2026 2 2) ∧
@@ -550,7 +552,7 @@ abbrev directionsIncludeAllocation (genuinelyDisputedOnSubstantialGrounds
 /-- r 55.8(3): facts needing witness evidence may be proved by evidence in
 writing, unless the claim is on the fast, intermediate or multi-track or the
 court orders otherwise. -/
-def writtenEvidenceSuffices (track : Option Part03.Track) (courtOrdersOtherwise : Bool) : Bool :=
+def writtenEvidenceSuffices (track : Option Track) (courtOrdersOtherwise : Bool) : Bool :=
   !courtOrdersOtherwise &&
     match track with
     | some .fast | some .intermediate | some .multi => false
@@ -608,7 +610,7 @@ structure AllocationMatters where
 
 /-- r 55.9(2): a possession claim may be allocated to the small claims track
 only if all the parties agree. -/
-abbrev mayAllocate (allPartiesAgree : Bool) (t : Part03.Track) : Prop :=
+abbrev mayAllocate (allPartiesAgree : Bool) (t : Track) : Prop :=
   t = .smallClaims → allPartiesAgree = true
 
 /-- The costs regime on the small claims track. -/
@@ -627,7 +629,7 @@ def smallClaimsCosts (allPartiesAgree orderedR27_14 : Bool) : SmallClaimsCosts :
 /-- r 55.9(3): permissible trial costs on the small claims track under the
 fast-track regime: in the court's discretion but not exceeding the amount
 recoverable under Part 45 for a claim valued up to £3,000. `cap` is that
-Part 45 amount, a parameter here because Part 45 is not yet formalised. -/
+Part 45 amount, given as an input. -/
 abbrev trialCostsPermitted (regime : SmallClaimsCosts) (cap awarded : Nat) : Prop :=
   regime = .asFastTrack → awarded ≤ cap
 
@@ -856,7 +858,7 @@ abbrev subHolderAdded (applied entitledUnderS65_4 added : Bool) : Prop :=
   applied = true → entitledUnderS65_4 = true → added = true
 
 /-- r 55.36(1)–(3), (5): as r 55.8(1)–(3), (6). -/
-abbrev writtenEvidenceSuffices (track : Option Part03.Track) (courtOrdersOtherwise : Bool) : Bool :=
+abbrev writtenEvidenceSuffices (track : Option Track) (courtOrdersOtherwise : Bool) : Bool :=
   Part55.writtenEvidenceSuffices track courtOrdersOtherwise
 
 /-- r 55.36(4): all witness statements at least 2 days before the hearing
@@ -873,7 +875,7 @@ theorem witness_same_as_sectionI (cal : Calendar) (h : Date) (w : WitnessStateme
 abbrev AllocationMatters := Part55.AllocationMatters
 
 /-- r 55.37(2): small claims track only if all parties agree. -/
-abbrev mayAllocate (allPartiesAgree : Bool) (t : Part03.Track) : Prop :=
+abbrev mayAllocate (allPartiesAgree : Bool) (t : Track) : Prop :=
   Part55.mayAllocate allPartiesAgree t
 
 /-- r 55.37(3)–(4): costs on the small claims track, as r 55.9(3)–(4). -/

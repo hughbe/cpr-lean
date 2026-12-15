@@ -24,6 +24,20 @@ word-for-word the same on both sites; the only differences are cosmetic:
 * r 84.18(2) "Civil National Business Centre" (S.I. 2023/788) and "approved
   form" (S.I. 2022/783), r 84.20(2) "approved form" (S.I. 2022/783): same
   words on both sites; legislation.gov.uk marks them as substituted.
+* r 84.18 heading: legislation.gov.uk prints "section 64 of the 2007Act"
+  (no space), as does S.I. 2014/482 as made; justice.gov.uk "2007 Act".
+
+Both sites share these slips, all in S.I. 2014/407 or S.I. 2014/482 as made:
+r 84.2(a) "Tribunals Courts and Enforcement Act 2007" (no comma; r 84.1 and
+r 85.2(1)(a) have it); r 84.8(3)(b) "moved to be disposed of" (rr 84.4(3)(b),
+84.6(b), 84.7(b): "moved or otherwise disposed of"); the heading of r 84.9
+("Application for a warrant to enter premises – …") against its contents
+entry ("Application for a warrant allowing reasonable force to enter
+premises – …"); r 84.11(2)(a) "a explanation"; r 84.14(2)(b) "the
+disbursements to which the application relate"; rr 84.18 and 84.20 "the 2007
+Act", which Part 84 does not define (r 84.2(a) defines "the Act");
+r 84.20(3) "the applicant", where the person answering a complaint is the
+certificated person.
 
 Part 84 is applied with modifications to the Court of Protection by the
 Court of Protection Rules 2017 rr 24.2(f), 24.6(1) (legislation.gov.uk
@@ -174,7 +188,8 @@ Good Friday or Christmas Day, that day does not count. Unlike r 2.8(4),
 Saturdays count, and the exclusion applies whatever the length of the
 period. -/
 
-/-- Whether day `d` counts towards a TCG Regulations notice period. -/
+/-- Whether day `d` counts towards a TCG Regulations notice period: not a
+Sunday, bank holiday, Good Friday or Christmas Day. -/
 def tcgCounts (cal : Calendar) (d : Date) : Bool :=
   !(d.weekday == .sunday || cal.isBankHoliday d || isGoodFriday d || isChristmasDay d)
 
@@ -306,9 +321,16 @@ theorem shortening_order_only_helps (cal : Calendar) (n : NoticeOfEnforcement) (
 /-! ## rr 84.4, 84.6, 84.7, 84.8: urgent applications
 
 Each may be made without notice and must be accompanied by evidence that,
-without the order, the debtor's goods are likely to be moved or otherwise
-disposed of to avoid the enforcement agent taking control of (r 84.8:
-inspecting or removing) them. -/
+without the order, the debtor's goods are likely to be "moved or otherwise
+disposed of, in order to avoid the enforcement agent taking control of the
+goods" (rr 84.4(3)(b), 84.6(b), 84.7(b)). r 84.8(3)(b) has different words:
+"moved to be disposed of, in order to avoid the enforcement agent inspecting
+or removing the goods".
+
+Modelling choice: one field, `evidenceOfLikelyRemoval`, stands for the
+evidence each rule requires; the narrower wording of r 84.8(3)(b) ("moved to
+be disposed of", against reg 25(4)'s "moved to premises other than relevant
+premises, or otherwise disposed of") is not modelled separately. -/
 
 /-- The four orders sought by an urgent application. -/
 inductive UrgentKind
@@ -511,17 +533,21 @@ def inExtension : Option Date → Date → Bool
   | some s, d => decide (s.num ≤ d.num ∧ d.num ≤ (extensionEnd s).num)
 
 /-- regs 9(1), 9(3) and r 84.5(2): may the agent take control on day `d`
-as far as the 12-month limit goes? `ext` is the start of any extension. -/
+as far as the 12-month limit goes? `ext` is the start of any extension.
+reg 9(1) bars taking control only "after the expiry" of the period, so the
+window is every day from the date of notice of enforcement to the expiry
+(where reg 9(2) applies, the expiry is measured from the breach, but days
+between the notice and the breach are not excluded by reg 9). -/
 abbrev mayTakeControlOn (w : ControlWindow) (ext : Option Date) (d : Date) : Prop :=
-  (w.start.num ≤ d.num ∧ d.num ≤ w.expiry.num) ∨ inExtension ext d = true
+  (w.noticeDate.num ≤ d.num ∧ d.num ≤ w.expiry.num) ∨ inExtension ext d = true
 
 /-- r 84.5(2): an extension sought in time, with no later start ordered,
-leaves no gap: every day from the start of the original period to the end
+leaves no gap: every day from the date of notice of enforcement to the end
 of the extension is a day on which control may be taken. -/
 theorem in_time_extension_no_gap (w : ControlWindow) (a : ExtensionApplication)
     (o : ExtensionOrder) (d : Date)
     (hin : a.madeOn.num ≤ w.expiry.num) (hno : o.laterStart = none)
-    (h1 : w.start.num ≤ d.num) (h2 : d.num ≤ (extensionEnd w.expiry.succ).num) :
+    (h1 : w.noticeDate.num ≤ d.num) (h2 : d.num ≤ (extensionEnd w.expiry.succ).num) :
     mayTakeControlOn w (extensionStart w a o) d := by
   have hs : extensionStart w a o = some w.expiry.succ := by
     simp [extensionStart, hin, hno]
@@ -595,8 +621,10 @@ example : ¬ dec2026.periodElapsed ew (ymd 2026 12 23) := by decide
 
 /-- The same notice with a debt adviser's reg 6(1A) request: 28 clear days.
 Sundays 13, 20 and 27 December and 3 and 10 January, Christmas Day, the
-Boxing Day substitute (Monday 28 December) and New Year's Day do not count
-(Saturday 26 December does), so the 28th counting day is Tuesday 12 January
+bank holiday on Monday 28 December and New Year's Day do not count.
+Saturday 26 December 2026 counts: Monday 28 December was appointed "in place
+of" it under s 1(2) of the Banking and Financial Dealings Act 1971
+(proclamation of 9 July 2025). The 28th counting day is Tuesday 12 January
 and control may first be taken on Wednesday 13 January 2027. -/
 def dec2026Advice : NoticeOfEnforcement := ⟨ymd 2026 12 7, true, false, none⟩
 

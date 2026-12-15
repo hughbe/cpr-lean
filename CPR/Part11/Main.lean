@@ -264,8 +264,14 @@ structure FurtherProvision where
   other : Bool
   deriving Repr
 
-/-- r 11(6): further provision may be made only in an order containing a
-declaration. -/
+/-- r 11(6): further provision may be made in an order containing a
+declaration.
+
+Modelling choice: r 11(6) says only that an order containing a declaration
+"may also make further provision". It is read here as the sole source of
+the listed kinds of provision on a Part 11 application; the rule does not
+say that the court's other powers (for example the general power to stay
+under r 3.1(2)) are excluded where no declaration is made. -/
 abbrev mayMakeFurtherProvision (o : Outcome) (p : FurtherProvision) : Prop :=
   o = .declaration ∨
     (p.setAsideClaimForm = false ∧ p.setAsideService = false ∧ p.dischargePriorOrder = false

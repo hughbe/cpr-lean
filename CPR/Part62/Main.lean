@@ -31,7 +31,7 @@ The time limit for challenges and appeals is fixed by s 70(3) Arbitration Act
 1996 (28 days), which r 62.9 lets the court vary. Words in s 70(3) were
 substituted, and s 70(3A)–(3B) ("the applicable date") inserted, by
 ss 12(2)–(3) and 17(2) of the Arbitration Act 2025 from 1 August 2025
-(S.I. 2025/905 reg 2); that text was fetched from
+(S.I. 2025/905 reg 2); the text is at
 <https://www.legislation.gov.uk/ukpga/1996/23/section/70>.
 
 Under s 17(4) of the 2025 Act the amendments do not apply to arbitral
@@ -65,8 +65,8 @@ process" (text in force on 31 July 2025, from
 | r 62.17 | Section III scope | formalised |
 | r 62.18 | Enforcement: without notice; evidence; service of order; 14 days to set aside; statements | formalised ((2), (4), (8) structural) |
 | r 62.19 | Statement of interest on awards | formalised |
-| r 62.20 | Registration of foreign awards (Part 74 applied) | formalised (conditions only; Part 74 not imported) |
-| r 62.21 | ICSID awards: Part 74 applied; Part 8; evidence; stay | formalised (Part 74 not imported) |
+| r 62.20 | Registration of foreign awards (Part 74 applied) | formalised (conditions; r 74.4 evidence for a 1933 Act judgment plus the (2)(b) statement) |
+| r 62.21 | ICSID awards: Part 74 applied; Part 8; evidence; stay | formalised (r 74.4(2)(a)–(d) matters from `Part74.Evidence`) |
 
 Counts: 22 formalised, 0 partial, 0 structural, 0 omitted (sub-paragraphs
 noted as structural carry no deeper content).
@@ -320,7 +320,7 @@ example : arbitratorsMustBeDefendants 24 = true ∧ arbitratorsMustBeDefendants 
 /-! ## r 62.7: case management -/
 
 /-- r 62.7(2): arbitration claims are allocated to the multi-track. -/
-def allocatedTrack : Part26.Track := .multi
+def allocatedTrack : Track := .multi
 
 /-- r 62.7(1), (3): Part 26 (and any rule requiring a directions
 questionnaire) and Part 29 do not apply. -/
@@ -415,7 +415,10 @@ def ApplicableDate.availableUnder : S70Text → ApplicableDate → Bool
 
 /-- s 70(3): the last day of the 28 days. Modelling choice: "within 28 days
 of" the applicable date is read like r 2.8 (the day itself excluded), so the
-last day is the 28th day after it. -/
+last day is the 28th day after it. Section 80(5) of the 1996 Act applies the
+rules of court on the reckoning of periods to a requirement in Part I of the
+Act that an application or appeal be made to the court within a specified
+time. -/
 def s70LastDay (a : ApplicableDate) : Date := a.date + 28
 
 /-- A challenge (s 67 or s 68) or appeal (s 69). -/

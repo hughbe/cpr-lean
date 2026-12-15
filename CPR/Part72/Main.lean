@@ -1,5 +1,6 @@
 import CPR.Part02.Time
 import CPR.Part23.Main
+import CPR.Part70.Main
 
 /-!
 # CPR Part 72: Third Party Debt Orders
@@ -50,8 +51,8 @@ counts; the 2- and 3-day periods (rr 72.5(2)(a), 72.7(5)(a), 72.8(4)) are
 5 days or less, so weekends, bank holidays, Christmas Day and Good Friday
 do not count (r 2.8(4)).
 
-Part 70 (r 70.6, setting aside) is not imported; r 72.9(3) is stated here
-on its own terms.
+r 72.9(3) is set against r 70.6 (effect of setting aside the judgment,
+`Part70.EnforcementStep.hasEffectOn`) in `setAside_order_lapses_discharge_stands`.
 -/
 
 namespace CPR
@@ -167,7 +168,9 @@ inductive IssueCourt
   /-- In accordance with PD 70 section 2: judgments of the Civil National
   Business Centre (r 72.3(1)(b)(ii)). The rule still says "Practice
   Direction 70"; the PD is now Practice Direction 70A, as in r 71.2(2)(b)(ii)
-  (QA note: A2). -/
+  (QA note: A2). "Section 2" corresponds to Section II of that practice
+  direction, "Enforcement proceedings in the Civil National Business
+  Centre". -/
   | perPD70Section2
   deriving DecidableEq, Repr
 
@@ -486,7 +489,10 @@ structure HardshipApplication where
   statementOfTruth : Bool
   deriving DecidableEq, Repr
 
-/-- **r 72.7(1)**: when the power to make a hardship payment order exists. -/
+/-- **r 72.7(1)–(4)**: when a hardship payment order may be made: the three
+conditions of (1), on an application made in a permitted venue (2), to one
+court only (3), by a notice with detailed evidence and a statement of
+truth (4). -/
 abbrev HardshipApplication.mayMakeOrder (a : HardshipApplication) : Prop :=
   a.debtorIndividual = true ∧ a.preventedFromWithdrawing = true ∧ a.hardship = true ∧
     a.venue.validFor a.proceedings = true ∧ a.otherCourtsApplied = 0 ∧
@@ -597,6 +603,16 @@ paid.) -/
 theorem setAside_irrelevant (t p : Nat) (b : Bool) :
     (Discharge.mk t p b).stillOwed = (Discharge.mk t p false).stillOwed := rfl
 
+/-- **r 72.9(3) against r 70.6**: once the judgment is set aside, a third
+party debt order taken to enforce it ceases to have effect unless the court
+orders otherwise (r 70.6), yet a third party who has already paid stays
+discharged to the extent of the payment (r 72.9(3)). -/
+theorem setAside_order_lapses_discharge_stands (d s t : Date) (h : s.num ≤ t.num)
+    (owed paid : Nat) :
+    (Part70.EnforcementStep.mk .thirdPartyDebtOrder d).hasEffectOn (some s) false t = false ∧
+      (Discharge.mk owed paid true).stillOwed = owed - paid :=
+  ⟨Part70.setAside_ends_enforcement _ s t h, rfl⟩
+
 /-- Paying the whole debt discharges the third party entirely. -/
 theorem full_payment_discharges (x : Discharge) (h : x.debtToJudgmentDebtor ≤ x.paidOrRealised) :
     x.stillOwed = 0 := by
@@ -638,7 +654,13 @@ theorem frozen_pending (b : Bool) : mayPayOut true false = false ∧ mayPayOut f
 /-- **r 72.11**: how money recovered under an order under r 72.2 or r 72.10 is
 applied where the creditor is awarded costs: costs first, in priority to the
 judgment debt, unless the court otherwise directs. Returns (towards costs,
-towards judgment debt). -/
+towards judgment debt).
+
+Modelling choice: "unless the court otherwise directs" appears only in
+r 72.11(a) (retaining the costs out of the money recovered). Where the court
+does so direct, nothing is retained for costs, and the whole sum recovered
+is treated here as going to the judgment debt; r 72.11(b) (costs deemed paid
+first) is read as having nothing to operate on in that case. -/
 def allocate (recovered costs : Nat) (courtOtherwiseDirects : Bool) : Nat × Nat :=
   if courtOtherwiseDirects then (0, recovered)
   else (min recovered costs, recovered - min recovered costs)
@@ -669,7 +691,7 @@ private abbrev ymd := Date.ofYMD
 plus £110 fixed costs, hearing fixed for Tuesday 12 January 2027 (29 days
 later), third party served Wednesday 16 December 2026, debtor served
 Thursday 24 December 2026. -/
-def ex : InterimOrder :=
+private def ex : InterimOrder :=
   { madeOn := ymd 2026 12 14, hearing := ymd 2027 1 12
     remainingDue := 500000, fixedCosts := 11000
     servedOnThirdParty := some (ymd 2026 12 16)

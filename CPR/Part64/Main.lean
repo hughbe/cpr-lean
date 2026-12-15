@@ -145,7 +145,7 @@ theorem sectionI_part8_despite_dispute (k : ClaimKind) (h : k.sectionI = true) (
 /-- **A Section I claim (including a Beddoe application) is on the
 multi-track** while the Part 8 procedure governs it (r 64.3 with r 8.9(c)). -/
 theorem sectionI_multi_track (s : Part08.Status) (h : s.part8Applies = true)
-    (t : Part26.Track) : Part26.Track.ofPart08 (Part08.track s t.toPart08) = .multi :=
+    (t : Track) : Part08.track s t = .multi :=
   Part26.part8_claim_multi s h t
 
 /-- A Beddoe application is a Section I claim and must be issued by Part 8

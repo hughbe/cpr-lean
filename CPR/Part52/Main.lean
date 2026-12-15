@@ -43,7 +43,7 @@ imported together):
 | r 52.9 | Judicial review appeals from the Upper Tribunal | formalised (routes, 7 days) | JudicialReview |
 | r 52.10 | Planning statutory review appeals | formalised (routes, 7 days, CA may grant permission instead) | JudicialReview |
 | r 52.11 | Appeals from the Employment Appeal Tribunal | formalised (triggers, 7 days, (3) power conditional on the permission test) | JudicialReview |
-| r 52.12 | Appellant's notice | formalised (permission requested in notice; 21 days or lower-court period; r 2.8(5); 14-day service; s 41 PCA 2009 exception) | Appeal |
+| r 52.12 | Appellant's notice | formalised (permission requested in notice; 21 days or lower-court period; r 2.8(5); 14-day service where the appellant serves; s 41 PCA 2009 exception) | Appeal |
 | r 52.13 | Respondent's notice | formalised (when compulsory; 14 days from the (5) trigger date; 7-day service; (7)) | Appeal |
 | r 52.14 | Transcripts at public expense | formalised | Appeal |
 | r 52.15 | Variation of time | formalised (appeal court only; no agreed extensions) | Appeal |

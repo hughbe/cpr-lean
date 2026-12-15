@@ -414,8 +414,7 @@ theorem table7ThirdPartyDebt_mono (r r' : Nat) (h : r ≤ r') :
 theorem table7ThirdPartyDebt_le (r : Nat) : table7ThirdPartyDebt r ≤ pence 98 50 := by
   simp only [table7ThirdPartyDebt]; split <;> simp only [pounds, pence] at * <;> omega
 
-/-- r 71.2 questioning costs are monotone in time and at least £15 per
-started half hour. -/
+/-- r 71.2 questioning costs are monotone in the time taken. -/
 theorem table7Questioning_mono (m m' : Nat) (h : m ≤ m') :
     table7Questioning m ≤ table7Questioning m' := by
   simp only [table7Questioning, pounds]; omega

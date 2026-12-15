@@ -1,7 +1,7 @@
 import CPR.Part02.Time
 import CPR.Part06.Service
 
-/-
+/-!
 # CPR Part 7: the claim form (rr 7.4–7.6)
 
 * r 7.4: particulars of claim must be contained in or served with the claim
@@ -30,9 +30,11 @@ def lastDayForStep (issued : Date) : Date := issued.addMonths 4
 abbrev stepInTime (issued step : Date) : Prop :=
   step.num ≤ (lastDayForStep issued).num
 
-/-- r 7.5(2): the last day for serving out of the jurisdiction. "Within 6
-months of the date of issue" is read as on or before the corresponding date
-six calendar months later. -/
+/-- r 7.5(2): the last day for serving out of the jurisdiction.
+
+Modelling choice: "within 6 months of the date of issue" is read as on or
+before the corresponding date six calendar months later (r 2.10), the same
+reading as the r 7.5(1) period of four months "after the date of issue". -/
 def lastDayOutOfJurisdiction (issued : Date) : Date := issued.addMonths 6
 
 /-! ## r 7.4: particulars of claim -/
@@ -48,9 +50,14 @@ inductive Particulars
 /-- r 7.4: were the particulars of claim served in time?
 
 `claimFormServed` is the date of service of the claim form (its deemed date
-under r 6.14). r 7.4(2) caps service at "the latest time for serving a claim
-form"; we compare the particulars' date of service with the last day for the
-r 7.5(1) step. That reading is an interpretive choice. -/
+under r 6.14).
+
+Modelling choice: r 7.4(2) caps service at "the latest time for serving a
+claim form". The particulars' date of service is compared with the last day
+for the r 7.5(1) step (four months after issue). Where the claim form is to
+be served out of the jurisdiction the latest time is the six months of
+r 7.5(2) (`lastDayOutOfJurisdiction`); that case, and any extension under
+r 7.6, is not modelled here. -/
 abbrev particularsInTime (cal : Calendar) (issued claimFormServed : Date) : Particulars → Prop
   | .withClaimForm => True
   | .servedLater d =>

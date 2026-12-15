@@ -106,7 +106,14 @@ def minDate : Option Date → Option Date → Option Date
 /-- r 26.3(7): the relevant time is whichever first occurs of: all parties
 have filed directions questionnaires; any stay or mediation period has
 expired; and, for PD 49D claims, the defence is filed or enforcement (other
-than by warrant of control) of a default judgment is requested. -/
+than by warrant of control) of a default judgment is requested.
+
+Modelling choice: on legislation.gov.uk the closing words "whichever occurs
+first" are set at the level of sub-paragraph (c), after (c)(i)–(ii), so on
+the layout they govern only the two PD 49D events; the rule joins (a), (b)
+and (c) with "or" and does not say which prevails when more than one has
+occurred. The earliest of all the events that apply is taken as the relevant
+time. -/
 def relevantTime (allDQsFiled stayExpired : Option Date) (pd49D : Bool)
     (defenceFiled enforcementRequested : Option Date) : Option Date :=
   let base := minDate allDQsFiled stayExpired
@@ -345,8 +352,17 @@ structure PilotMediationFacts where
   /-- modified (2)(a): the only remedy claimed is, or purports to be, a
   specified sum of money. -/
   onlySpecifiedSum : Bool
-  /-- modified (2)(b): started using Online Civil Money Claims (these are
-  referred instead under PD 51R, PD 51ZE para 3(b), which is not modelled). -/
+  /-- modified (2)(b), as printed in the PD 51ZE Annex: started using Online
+  Civil Money Claims (these are referred instead under PD 51R, PD 51ZE
+  para 3(b), which is not modelled).
+
+  Modelling choice: PD 51ZE para 6(a), the operative modification, prints
+  the substituted r 26.6(2) with sub-paragraphs (a) and (c) only (and "a
+  judgment for a specified sum of money" in (a)); the Annex to the same PD
+  prints (a), (b) and (c), with (b) excluding claims started using Online
+  Civil Money Claims (and "a specified sum of money" in (a)). The Annex
+  version is followed, since para 3 treats Online Civil Money Claims as a
+  separate class of pilot claim dealt with under PD 51R. -/
   startedOnOCMC : Bool
   /-- modified (2)(c): a road traffic accident or personal injury claim. -/
   rtaOrPI : Bool
@@ -479,15 +495,10 @@ example : (PD27BClaim.mk (pounds 4000) (pounds 3000) false).trackOnIssue = some 
   decide
 example : (PD27BClaim.mk (pounds 7000) (pounds 5500) false).trackOnIssue = none := by decide
 
-/-! ## r 26.14–26.16: complexity bands -/
+/-! ## r 26.14–26.16: complexity bands
 
-/-- r 26.14(2): complexity bands 1–4, ascending allowable costs. -/
-inductive Band
-  | one
-  | two
-  | three
-  | four
-  deriving DecidableEq, Repr
+The complexity bands 1–4 of r 26.14(2) are `CPR.Band`
+(`CPR/Basic/Track.lean`). -/
 
 /-- r 26.15, Table 1: the categories of fast track claim. -/
 inductive FastCategory
@@ -575,7 +586,7 @@ def assignedBand (normal : Band) (agreed courtDirected : Option Band) : Band :=
 theorem agreed_band_stands (n a : Band) : assignedBand n (some a) none = a := rfl
 
 /-- r 26.14(1): only fast and intermediate track claims are assigned a band. -/
-def Track.hasBands : Track → Bool
+def hasBands : Track → Bool
   | .fast | .intermediate => true
   | _ => false
 
@@ -616,7 +627,11 @@ abbrev mayReassign (current to : Band) (changeOfCircumstances justifies : Bool) 
 /-! ## r 26.19: trial with a jury -/
 
 /-- r 26.19(1): an application for jury trial (other than libel or slander)
-must be made within 28 days of service of the defence. -/
+must be made within 28 days of service of the defence.
+
+This is the 28-day period itself. Where its last day is a day on which the
+court office is closed, r 2.8(5) (`Part02.inTimeAtCourtOffice`) allows the
+application to be made on the next day on which the office is open. -/
 abbrev juryApplicationInTime (cal : Calendar) (defenceServed applied : Date) : Prop :=
   withinDaysAfter cal 28 defenceServed applied
 
@@ -624,9 +639,11 @@ theorem juryApplicationInTime_iff (cal : Calendar) (s a : Date) :
     juryApplicationInTime cal s a ↔ s.num ≤ a.num ∧ a.num ≤ s.num + 28 :=
   withinDaysAfter_long cal (by decide) s a
 
-example : juryApplicationInTime Calendar.englandWales (ofYMD 2024 3 1) (ofYMD 2024 3 29) := by
+/-- Defence served Tuesday 5 March 2024: an application on Tuesday 2 April is
+in time; on 3 April it is too late. -/
+example : juryApplicationInTime Calendar.englandWales (ofYMD 2024 3 5) (ofYMD 2024 4 2) := by
   decide
-example : ¬ juryApplicationInTime Calendar.englandWales (ofYMD 2024 3 1) (ofYMD 2024 3 30) := by
+example : ¬ juryApplicationInTime Calendar.englandWales (ofYMD 2024 3 5) (ofYMD 2024 4 3) := by
   decide
 
 /-- r 26.19(2): a libel or slander claim is tried by judge alone unless, at

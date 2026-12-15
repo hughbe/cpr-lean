@@ -36,7 +36,7 @@ Money is in **pence** throughout.
 | r 47.3 | Powers of an authorised court officer and their exceptions; objection | formalised |
 | r 47.4 | Venue: appropriate office; Costs Office; other County Court hearing centre | formalised (the meaning of "appropriate office" is in PD 47 and is an input) |
 | r 47.5 | Application of Section II | formalised |
-| r 47.6 | Commencement by service of notice, bill (and breakdown); relevant persons become parties | formalised ((1)(c) confirmed from legislation.gov.uk: "a breakdown of the costs claimed for each phase of the proceedings") |
+| r 47.6 | Commencement by service of notice, bill (and breakdown); relevant persons become parties | formalised ((1)(c): "a breakdown of the costs claimed for each phase of the proceedings") |
 | r 47.7 | Table: 3 months from judgment / lifting of stay / discontinuance / dismissal of set-aside / Part 36 right to costs | formalised |
 | r 47.8 | Sanction for delay in commencing: unless order (costs), or interest only | formalised (when each sanction is available); (4)–(5) legal aid substitution formalised |
 | r 47.9 | Points of dispute within 21 days; late points; when a default costs certificate may be requested or issued | formalised |
@@ -50,25 +50,28 @@ Money is in **pence** throughout.
 | r 47.17 | Final costs certificate; completed bill within 14 days (`Rest.lean`) | formalised |
 | r 47.18 | Legal aid assessments (`Rest.lean`) | formalised (with a gap the rule leaves) |
 | r 47.19 | Assessment out of another fund (`Rest.lean`) | formalised |
-| r 47.20 | Costs of the assessment; Part 36 as modified (`Rest.lean`) | partial (Part 36 not importable: local stand-in for rr 36.11(3)(d), 36.14(7), 36.17(1)–(4), (7)(a), (7)(c) only) |
+| r 47.20 | Costs of the assessment; Part 36 as modified (`Rest.lean`) | formalised (Part 36 from `CPR.Part36`, read with the r 47.20(4) modifications) |
 | r 47.21 | Right of appeal from an authorised court officer (`Rest.lean`) | formalised |
 | r 47.22 | Appeal to a costs judge or district judge of the High Court (`Rest.lean`) | formalised |
 | r 47.23 | Appeal notice within 21 days; court's steps (`Rest.lean`) | formalised |
 | r 47.24 | Re-hearing; any order (`Rest.lean`) | structural |
 
-Counts for the whole Part (24 rules): 22 formalised, 1 partial (r 47.20),
+Counts for the whole Part (24 rules): 23 formalised, 0 partial,
 1 structural (r 47.24), 0 omitted.
 
-On the justice.gov.uk page r 47.6(1)(c) is cut off after "if required by
-Practice Direction 47,"; the r 47.6(2) wording ("the bill and, if required
-by Practice Direction 47, the breakdown") shows it is the breakdown of
-costs, which is how it is modelled. Source check: legislation.gov.uk gives
-the full text, "(c) if required by Practice Direction 47, a breakdown of the
-costs claimed for each phase of the proceedings" (words substituted by
-S.I. 2017/889 r 5(a)(ii), 1 October 2017), confirming that reading.
+r 47.6(1)(c) reads "(c) if required by Practice Direction 47, a breakdown
+of the costs claimed for each phase of the proceedings" on
+legislation.gov.uk ("if required by Practice Direction 47," substituted by
+S.I. 2017/889 r 5(a)(ii), 1 October 2017). The justice.gov.uk page cuts the
+sub-paragraph off after "if required by Practice Direction 47," (QA note:
+B2); r 47.6(2) there ("the bill and, if required by Practice Direction 47,
+the breakdown") still shows that the breakdown is meant.
 
-Parts 44 (r 44.11 misconduct), 46 (r 46.4, r 46.8) and 52 are not imported;
-where they are referred to, the facts they supply are inputs.
+Rules 44.11 (misconduct), 46.4, 46.8 (wasted costs) and 52.12 appear here
+only as the names of powers or of the time for appealing (`Power`,
+`appealTimeRunsFrom`); r 47.3 and r 47.14(7) turn on which power or which
+hearing is in question, not on the conditions of those rules, so the facts
+they decide are inputs.
 
 ## Source check
 
@@ -83,7 +86,7 @@ amendment to Part 47 shown is S.I. 2022/101 r 14 (r 47.3(1)(b)(ii),
 from justice.gov.uk:
 
 * r 47.6(1)(c): truncated on justice.gov.uk; full text on legislation.gov.uk
-  (see above). The model reads it as the breakdown.
+  (see above), which the model follows.
 * r 47.18(5): legislation.gov.uk has the same "Where paragraph (3) does not
   apply" wording (QA note: A1); see the modelling choice in `Rest.lean`.
 * Section VI heading: legislation.gov.uk reads "... LSC Funded Client or [,
@@ -280,8 +283,7 @@ structure NoticeOfCommencement where
   /-- (1)(b) a copy or copies of the bill of costs as PD 47 requires. -/
   billServed : Bool
   /-- (1)(c) PD 47 requires "a breakdown of the costs claimed for each phase
-  of the proceedings" (full text from legislation.gov.uk, current to
-  11 Dec 2026; Source check 14 Dec 2026). -/
+  of the proceedings". -/
   breakdownRequired : Bool
   /-- The breakdown was served. -/
   breakdownServed : Bool

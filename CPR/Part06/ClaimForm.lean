@@ -805,16 +805,30 @@ inductive CertifiedDetail
   | asCourtRequires
   deriving DecidableEq, Repr
 
-/-- r 6.17(3)(b), the table. -/
-def certifiedDetail617 : ClaimFormRoute → CertifiedDetail
-  | .method .personal => .dateOfPersonalService
-  | .method .firstClassPost => .dateOfPostingOrHandingToProvider
-  | .method .documentExchange => .dateOfPostingOrHandingToProvider
-  | .method .leavingAtPlace => .dateDeliveredOrLeft
-  | .method .fax => .dateTransmissionCompleted
-  | .method .otherElectronic => .dateSent
-  | .courtAuthorised => .asCourtRequires
-  | .companiesAct => .asCourtRequires
+/-- r 6.17(3)(b), the table. The table has six rows (personal service; first
+class post, document exchange or other next-business-day service; delivery
+to or leaving at a permitted place; fax; other electronic method;
+alternative method or place) and no row for service by a method permitted
+under the Companies Act 2006 (r 6.3(2)(b), (3)(b)), so the result there is
+`none`. -/
+def certifiedDetail617 : ClaimFormRoute → Option CertifiedDetail
+  | .method .personal => some .dateOfPersonalService
+  | .method .firstClassPost => some .dateOfPostingOrHandingToProvider
+  | .method .documentExchange => some .dateOfPostingOrHandingToProvider
+  | .method .leavingAtPlace => some .dateDeliveredOrLeft
+  | .method .fax => some .dateTransmissionCompleted
+  | .method .otherElectronic => some .dateSent
+  | .courtAuthorised => some .asCourtRequires
+  | .companiesAct => none
+
+/-- r 6.17(3)(b): every r 6.3(1) method, and an alternative method under
+r 6.15, has a row in the table; only the Companies Act route has none. -/
+theorem certifiedDetail617_none_iff (r : ClaimFormRoute) :
+    certifiedDetail617 r = none ↔ r = .companiesAct := by
+  cases r with
+  | method m => cases m <;> simp [certifiedDetail617]
+  | courtAuthorised => simp [certifiedDetail617]
+  | companiesAct => simp [certifiedDetail617]
 
 /-- r 6.17(3)(a): where rr 6.7–6.10 applies the certificate must also state
 the category of address at which the claimant believes it served. -/

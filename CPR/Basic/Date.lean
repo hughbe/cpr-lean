@@ -1,4 +1,4 @@
-/-
+/-!
 # Calendar dates
 
 The CPR reason about calendar days (r 2.8), calendar months (r 2.10) and
@@ -107,11 +107,11 @@ def isWeekend (d : Date) : Bool := d.weekdayIndex ≥ 5
 
 r 2.10: "month" in any judgment, order, direction or other document means a
 calendar month. The CPR do not say what happens when the corresponding day
-does not exist (e.g. one month after 31 January). We follow the
-*corresponding date rule* of *Dodds v Walker* [1981] 1 WLR 1027 (HL): the
-period ends on the corresponding date of the later month, or, where there is
-none, on the last day of that month. This is a modelling choice, recorded
-here so it can be revisited.
+does not exist (e.g. one month after 31 January).
+
+Modelling choice: the *corresponding date rule* of *Dodds v Walker* [1981]
+1 WLR 1027 (HL) is applied: the period ends on the corresponding date of the
+later month, or, where there is none, on the last day of that month.
 -/
 
 /-- The date `n` calendar months after `dt` (corresponding date rule). -/

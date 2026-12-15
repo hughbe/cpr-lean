@@ -95,7 +95,7 @@ open Date Part02
 
 /-- r 31.1(2): Part 31 applies to all claims except those on the small
 claims track. -/
-abbrev partApplies (t : Part03.Track) : Prop := t ≠ .smallClaims
+abbrev partApplies (t : Track) : Prop := t ≠ .smallClaims
 
 /-- Part 31 does not apply on the small claims track. -/
 theorem not_small_claims : ¬ partApplies .smallClaims := by decide
@@ -420,12 +420,17 @@ theorem dispense_requires_nothing (d : Document) :
 r 31.5. -/
 structure Claim where
   cal : Calendar
-  track : Part03.Track
+  track : Track
   /-- r 31.5(2): the claim includes a claim for personal injuries. -/
   includesPersonalInjury : Bool
   /-- r 31.5(2): the court has ordered that paras (3)–(8) do not apply. -/
   courtOrderedOtherwise : Bool
-  /-- Date of the first case management conference. -/
+  /-- Date of the first case management conference.
+
+  Modelling choice: r 31.5(3) says "the first case management conference,
+  if any" (words inserted by S.I. 2024/106 r 8(c)); r 31.5(5) has no "if
+  any". The rule does not say what is required when no case management
+  conference is listed, so the model covers only claims in which one is. -/
   firstCMC : Date
   report : DisclosureReport
   reportFiledOn : Option Date

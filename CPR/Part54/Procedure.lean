@@ -403,7 +403,12 @@ abbrev Response.inTime (cal : Calendar) (r : Response) : Prop :=
   r.wishesToContestOrSupport = true → actWithin cal 35 r.permissionOrderServed r.filedAndServed
 
 /-- Unlike rr 54.5, 54.8 and 54.8A, r 54.14 does not exclude agreement:
-under r 2.11 the parties may vary the 35 days by written agreement. -/
+under r 2.11 the parties may vary the 35 days by written agreement.
+
+Modelling choice: only the Rules are considered. r 2.11 applies "unless these
+Rules or a practice direction provide otherwise or the court orders
+otherwise"; whether Practice Direction 54A or an order in the particular
+claim excludes agreement is not modelled. -/
 def limit54_14 : TimeLimit :=
   { source := .rule "54.14", rulesProvideOtherwise := false, courtOrderedOtherwise := false }
 

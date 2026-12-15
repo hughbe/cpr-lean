@@ -22,7 +22,7 @@ the Part's "Source check" section, are in `CPR/Part06/ClaimForm.lean`.
 | 6.35 | Response periods where no permission needed | partial: (2) formalised (`period635`); (5) refers to PD 6B, out of scope; (3)–(4) omitted by S.I. 2019/521 |
 | 6.36 | Permission needed | formalised (`permissionRequired`, `mayServeOut`) |
 | 6.37 | Application for permission | formalised (`PermissionApplication.courtMayGrant`, `PermissionOrder`); the (5)(a) periods are in PD 6B |
-| 6.38 | Other documents | formalised (`otherDocNoPermission`) |
+| 6.38 | Other documents | formalised (`otherDocNoPermission`, `r638Applies`) |
 | 6.39 | Application notices on non-parties | structural |
 | 6.40 | Methods of service out of the jurisdiction | formalised (`methodPermitted`) |
 | 6.41 | Service in accordance with the Service Regulation | revoked: omitted (31.12.2020) by S.I. 2019/521 reg 4(19) |
@@ -407,11 +407,51 @@ def otherDocNoPermission : ClaimFormServiceBasis → Bool
   | .withoutPermission => true
   | .withPermission => true
 
-/-- r 6.38: once the claim form has been properly served on a defendant,
-permission is never needed to serve later documents on that defendant out of
-the jurisdiction. -/
+/-- r 6.38: on each of the three bases on which a claim form is properly
+served on a defendant (within the jurisdiction; out of it without permission
+under rr 6.32–6.33; out of it with permission under r 6.36), permission is
+not needed to serve later documents on that defendant out of the
+jurisdiction. The case the rule leaves out is in `r638Applies`. -/
 theorem other_docs_never_need_permission (b : ClaimFormServiceBasis) :
     otherDocNoPermission b = true := by cases b <;> rfl
+
+/-- The two facts on which r 6.38 turns. -/
+structure ClaimFormPermission where
+  /-- Permission is or was required to serve the claim form on the defendant
+  (r 6.38(b) is its negation). -/
+  permissionRequired : Bool
+  /-- r 6.38(a): the claim form has been served on the defendant out of the
+  jurisdiction with permission. -/
+  servedOutWithPermission : Bool
+  deriving DecidableEq, Repr
+
+/-- r 6.38: an application notice, order or other document may be served on
+the defendant out of the jurisdiction without permission "where (a) the
+claim form has been served on the defendant out of the jurisdiction with
+permission; or (b) permission is or was not required to serve the claim
+form (whether within or out of the jurisdiction)". -/
+abbrev r638Applies (c : ClaimFormPermission) : Prop :=
+  c.servedOutWithPermission = true ∨ c.permissionRequired = false
+
+/-- r 6.38 does not reach a defendant for whom permission to serve the claim
+form is required but on whom the claim form has not been served out of the
+jurisdiction with permission (for example, permission not yet obtained, or
+the claim form not yet served). -/
+theorem r638_not_before_permitted_service (c : ClaimFormPermission)
+    (hreq : c.permissionRequired = true) (hserved : c.servedOutWithPermission = false) :
+    ¬ r638Applies c := by
+  simp [r638Applies, hreq, hserved]
+
+/-- The facts corresponding to each `ClaimFormServiceBasis`. -/
+def ClaimFormServiceBasis.permission : ClaimFormServiceBasis → ClaimFormPermission
+  | .withinJurisdiction => ⟨false, false⟩
+  | .withoutPermission => ⟨false, false⟩
+  | .withPermission => ⟨true, true⟩
+
+/-- `otherDocNoPermission` agrees with the text of r 6.38 on each basis. -/
+theorem otherDocNoPermission_iff (b : ClaimFormServiceBasis) :
+    otherDocNoPermission b = true ↔ r638Applies b.permission := by
+  cases b <;> simp [otherDocNoPermission, r638Applies, ClaimFormServiceBasis.permission]
 
 /-! ## r 6.39 (structural): non-parties -/
 
