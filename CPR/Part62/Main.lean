@@ -34,11 +34,14 @@ ss 12(2)–(3) and 17(2) of the Arbitration Act 2025 from 1 August 2025
 (S.I. 2025/905 reg 2); that text was fetched from
 <https://www.legislation.gov.uk/ukpga/1996/23/section/70>.
 
-Scope of the model: under s 17(4) of the 2025 Act the amendments do not apply
-to arbitral proceedings commenced before 1 August 2025, or to court
-proceedings connected with them. For those, the unamended s 70(3) still runs
-the 28 days from the award or from notification of the result of an arbitral
-appeal or review. `ApplicableDate` models only the amended s 70(3A).
+Under s 17(4) of the 2025 Act the amendments do not apply to arbitral
+proceedings commenced before 1 August 2025, or to court proceedings connected
+with them. For those, the unamended s 70(3) runs the 28 days "of the date of
+the award or, if there has been any arbitral process of appeal or review, of
+the date when the applicant or appellant was notified of the result of that
+process" (text in force on 31 July 2025, from
+<https://www.legislation.gov.uk/ukpga/1996/23/section/70/2025-07-31>).
+`s70Text` picks the text from the date the arbitral proceedings commenced.
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -354,6 +357,27 @@ abbrev mayDecideAgreementQuestion (agreementInQuestion : Bool) : Prop :=
 
 /-! ## r 62.9: variation of the s 70(3) period -/
 
+/-- The day ss 12 and 17 of the Arbitration Act 2025 came into force
+(S.I. 2025/905 reg 2). -/
+def arbitrationAct2025InForce : Date := ofYMD 2025 8 1
+
+/-- Which text of s 70(3) governs. -/
+inductive S70Text
+  /-- s 70(3) as it stood before 1 August 2025. -/
+  | unamended
+  /-- s 70(3)–(3B) as amended by s 12 of the Arbitration Act 2025. -/
+  | amended
+  deriving DecidableEq, Repr
+
+/-- Arbitration Act 2025 s 17(4): the amendments do not apply to arbitral
+proceedings commenced before 1 August 2025, or to court proceedings in
+connection with them.
+
+Modelling choice: the date the arbitral proceedings commenced (s 14
+Arbitration Act 1996) is an input. -/
+def s70Text (arbitralCommenced : Date) : S70Text :=
+  if arbitralCommenced.num < arbitrationAct2025InForce.num then .unamended else .amended
+
 /-- s 70(3A) Arbitration Act 1996 (as inserted by the Arbitration Act 2025):
 "the applicable date" from which the 28 days of s 70(3) run.
 
@@ -374,6 +398,21 @@ inductive ApplicableDate
 def ApplicableDate.date : ApplicableDate → Date
   | .reviewNotified d | .materialCorrection d | .correctionRefusedNotified d | .award d => d
 
+/-- The dates each text of s 70(3) runs from. The unamended text names only
+the date of the award and notification of the result of an arbitral process
+of appeal or review; the limbs for s 57 corrections, s 70(3A)(b)–(c), exist
+only in the amended text.
+
+Modelling choice: the date of the award is an input. Whether a s 57
+correction changes "the date of the award" under the unamended text is not
+settled by its words and is not modelled. -/
+def ApplicableDate.availableUnder : S70Text → ApplicableDate → Bool
+  | .amended, _ => true
+  | .unamended, .reviewNotified _ => true
+  | .unamended, .award _ => true
+  | .unamended, .materialCorrection _ => false
+  | .unamended, .correctionRefusedNotified _ => false
+
 /-- s 70(3): the last day of the 28 days. Modelling choice: "within 28 days
 of" the applicable date is read like r 2.8 (the day itself excluded), so the
 last day is the 28th day after it. -/
@@ -382,6 +421,9 @@ def s70LastDay (a : ApplicableDate) : Date := a.date + 28
 /-- A challenge (s 67 or s 68) or appeal (s 69). -/
 structure Challenge where
   cal : Calendar
+  /-- When the arbitral proceedings commenced; this fixes which text of
+  s 70(3) governs (`s70Text`). -/
+  arbitralCommenced : Date
   applicable : ApplicableDate
   /-- The day the application or appeal is brought. Modelling choice: it is
   brought when the arbitration claim form is issued. -/
@@ -403,16 +445,24 @@ def extensionApplicationProper (c : Challenge) : Bool :=
   c.extensionAppliedOn.any fun d =>
     decide (d.num ≤ (s70LastDay c.applicable).num) || c.extensionInClaimFormWithGrounds
 
-/-- s 70(3) with r 62.9(1): the challenge is in time if brought within the 28
-days, or within the period as extended on a properly made application. -/
+/-- The applicable date relied on is one the governing text of s 70(3)
+provides. -/
+def applicableAvailable (c : Challenge) : Bool :=
+  c.applicable.availableUnder (s70Text c.arbitralCommenced)
+
+/-- s 70(3) with r 62.9(1): the challenge is in time if the 28 days run from a
+date the governing text provides and it is brought within them, or within
+the period as extended on a properly made application. -/
 abbrev inTime (c : Challenge) : Prop :=
-  withinDaysAfter c.cal 28 c.applicable.date c.issuedOn
-  ∨ (c.extensionApplicationProper = true
-      ∧ c.extendedTo.any (fun e => decide (c.issuedOn.num ≤ e.num)) = true)
+  c.applicableAvailable = true
+  ∧ (withinDaysAfter c.cal 28 c.applicable.date c.issuedOn
+    ∨ (c.extensionApplicationProper = true
+        ∧ c.extendedTo.any (fun e => decide (c.issuedOn.num ≤ e.num)) = true))
 
 /-- Without an extension, in time means on or before the 28th day. -/
 theorem inTime_no_extension (c : Challenge) (h : c.extendedTo = none) :
-    c.inTime ↔ c.applicable.date.num ≤ c.issuedOn.num
+    c.inTime ↔ c.applicableAvailable = true
+      ∧ c.applicable.date.num ≤ c.issuedOn.num
       ∧ c.issuedOn.num ≤ (s70LastDay c.applicable).num := by
   simp [inTime, h, withinDaysAfter_long c.cal (by decide : 5 < 28), s70LastDay]
 
@@ -422,7 +472,7 @@ theorem late_without_proper_application (c : Challenge)
     (hl : (s70LastDay c.applicable).num < c.issuedOn.num)
     (ha : ∀ d, c.extensionAppliedOn = some d → (s70LastDay c.applicable).num < d.num)
     (hf : c.extensionInClaimFormWithGrounds = false) : ¬ c.inTime := by
-  rintro (h | ⟨h, -⟩)
+  rintro ⟨-, h | ⟨h, -⟩⟩
   · rw [withinDaysAfter_long c.cal (by decide : 5 < 28)] at h
     simp [s70LastDay] at hl; omega
   · cases he : c.extensionAppliedOn with
@@ -430,6 +480,29 @@ theorem late_without_proper_application (c : Challenge)
     | some d =>
       have := ha d he
       simp [extensionApplicationProper, he, hf] at h; omega
+
+/-- Arbitral proceedings commenced on or after 1 August 2025: every limb of
+s 70(3A) is available. -/
+theorem amended_all_limbs (c : Challenge)
+    (h : arbitrationAct2025InForce.num ≤ c.arbitralCommenced.num) :
+    c.applicableAvailable = true := by
+  have : ¬ c.arbitralCommenced.num < arbitrationAct2025InForce.num := by omega
+  simp [applicableAvailable, s70Text, this, ApplicableDate.availableUnder]
+
+/-- Arbitral proceedings commenced before 1 August 2025: a challenge cannot
+rely on a s 57 correction, or the refusal of one, as the start of the
+28 days, whatever the dates and whatever extension is granted. -/
+theorem unamended_no_correction_limb (c : Challenge)
+    (h : c.arbitralCommenced.num < arbitrationAct2025InForce.num)
+    (hc : ∀ d, c.applicable ≠ .award d ∧ c.applicable ≠ .reviewNotified d) :
+    ¬ c.inTime := by
+  rintro ⟨ha, -⟩
+  simp only [applicableAvailable, s70Text, h, ite_true] at ha
+  cases hx : c.applicable with
+  | award d => exact (hc d).1 hx
+  | reviewNotified d => exact (hc d).2 hx
+  | materialCorrection d => simp [hx, ApplicableDate.availableUnder] at ha
+  | correctionRefusedNotified d => simp [hx, ApplicableDate.availableUnder] at ha
 
 end Challenge
 
@@ -444,11 +517,19 @@ been served when the court's order is served on that defendant. -/
 def effectiveServiceDate (claimFormServed : Date) (orderServed : Option Date) : Date :=
   orderServed.getD claimFormServed
 
-/-- Award dated Friday 5 March 2027: a s 68 challenge must be brought by
-Friday 2 April 2027 (Good Friday is 26 March 2027 and does not matter, the
-period being over 5 days). -/
-def exChallenge : Challenge :=
-  ⟨Calendar.englandWales, .award (ofYMD 2027 3 5), ofYMD 2027 4 2, none, false, none⟩
+/-- Arbitration commenced 1 September 2025; award dated Friday 5 March 2027:
+a s 68 challenge must be brought by Friday 2 April 2027 (Good Friday is
+26 March 2027 and does not matter, the period being over 5 days). -/
+def exChallenge : Challenge where
+  cal := Calendar.englandWales
+  arbitralCommenced := ofYMD 2025 9 1
+  applicable := .award (ofYMD 2027 3 5)
+  issuedOn := ofYMD 2027 4 2
+  extensionAppliedOn := none
+  extensionInClaimFormWithGrounds := false
+  extendedTo := none
+
+example : s70Text exChallenge.arbitralCommenced = .amended := by decide
 
 example : s70LastDay exChallenge.applicable = ofYMD 2027 4 2 := by decide
 example : exChallenge.inTime := by decide
@@ -471,6 +552,27 @@ example : ¬ { exChallengeExtended with extensionInClaimFormWithGrounds := false
 /-- Where the tribunal corrected the award on 19 March 2027 (s 70(3A)(b)),
 time runs from the correction: to 16 April 2027. -/
 example : s70LastDay (.materialCorrection (ofYMD 2027 3 19)) = ofYMD 2027 4 16 := by decide
+example : { exChallenge with
+    applicable := .materialCorrection (ofYMD 2027 3 19)
+    issuedOn := ofYMD 2027 4 16 }.inTime := by decide
+
+/-- The same challenge in an arbitration commenced on 31 July 2025: the
+unamended s 70(3) governs, which has no limb for s 57 corrections. -/
+def exChallengeOld : Challenge :=
+  { exChallenge with arbitralCommenced := ofYMD 2025 7 31 }
+
+example : s70Text exChallengeOld.arbitralCommenced = .unamended := by decide
+/-- Running from the award, the challenge is in time on 2 April 2027 as before. -/
+example : exChallengeOld.inTime := by decide
+/-- It cannot rely on the 19 March 2027 correction to issue on 16 April. -/
+example : ¬ { exChallengeOld with
+    applicable := .materialCorrection (ofYMD 2027 3 19)
+    issuedOn := ofYMD 2027 4 16 }.inTime := by decide
+/-- Notification of the result of an arbitral appeal on 1 April 2027: time
+runs to 29 April 2027 under either text. -/
+example : { exChallengeOld with
+    applicable := .reviewNotified (ofYMD 2027 4 1)
+    issuedOn := ofYMD 2027 4 29 }.inTime := by decide
 
 /-! ## r 62.10: hearings -/
 
