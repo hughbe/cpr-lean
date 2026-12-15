@@ -16,12 +16,12 @@ import CPR.Part15.Defence
 * r 12.3(3): bars (pending strike-out / summary judgment application; claim
   satisfied; money claim admitted with request for time to pay; pending
   application for a declaration under s 6 Justice and Security Act 2013).
-* r 6.17(2)(a): where the claimant served the claim form, no default judgment
+* r 6.17(2)(b): where the claimant served the claim form, no default judgment
   unless a certificate of service has been filed.
 
-Out of scope for now: counterclaims (r 12.3(2)(b)), the request/application
-split (r 12.4, r 12.11), and the court-office-closed rule (r 2.8(5)) for
-filings.
+Not in this file: counterclaims (r 12.3(2)(b)) and the request/application
+split (r 12.4, r 12.11), which are in `CPR/Part12/Rest.lean`; and the
+court-office-closed rule (r 2.8(5)) for filings.
 -/
 
 namespace CPR
@@ -79,7 +79,7 @@ structure Claim where
   moneyClaim : Bool
   exclusions : Exclusions
   bars : Bars
-  /-- r 6.17(2)(a): did the claimant (rather than the court) serve? -/
+  /-- r 6.17(2)(b): did the claimant (rather than the court) serve? -/
   claimantServed : Bool
   certificateOfServiceFiled : Bool
 
@@ -95,7 +95,13 @@ def defenceBy (c : Claim) (t : Date) : Bool := filedBy c.defenceFiledOn t
 def aosDeadline (c : Claim) : Date := Part10.deadline c.claimFormServed c.particulars
 
 /-- r 15.4 / r 15.5: last day for the defence, once an acknowledgment has been
-filed (the case relevant to r 12.3(2)). -/
+filed (the case relevant to r 12.3(2)).
+
+Modelling choice: r 12.3(2)(a) applies where an acknowledgment "has been
+filed", and r 15.4(1)(b) gives 28 days where the defendant "files an
+acknowledgment of service under Part 10". An acknowledgment filed after the
+r 10.3 period but before judgment is treated here as giving the 28-day
+period; the rules do not say so in terms. -/
 def defenceDeadline (c : Claim) : Date :=
   Part15.deadline c.claimFormServed c.particulars true c.defenceExtension
 
@@ -113,7 +119,7 @@ abbrev defaultOfDefence (c : Claim) (t : Date) : Prop :=
 /-- Whether the claimant may obtain default judgment on day `t`. -/
 abbrev mayObtainDefaultJudgment (c : Claim) (t : Date) : Prop :=
   c.exclusions.any = false                                   -- r 12.2
-  ∧ (c.claimantServed = true → c.certificateOfServiceFiled = true)  -- r 6.17(2)(a)
+  ∧ (c.claimantServed = true → c.certificateOfServiceFiled = true)  -- r 6.17(2)(b)
   ∧ (c.defaultOfAcknowledgment t ∨ c.defaultOfDefence t)     -- r 12.3(1)–(2)
   ∧ c.bars.any c.moneyClaim = false                          -- r 12.3(3)
 

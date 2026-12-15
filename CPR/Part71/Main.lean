@@ -94,7 +94,10 @@ inductive IssueCourt
   /-- In accordance with PD 70 section 2 (r 71.2(2)(b)(ii)): judgments made
   in the Civil National Business Centre. The rule still says "Practice
   Direction 70"; the PD is now Practice Direction 70A (S.I. 2021/855 updated
-  the name in Part 70 only), so the reference is stale (QA note: A2). -/
+  the name in Part 70 only), so the reference is stale (QA note: A2).
+  "Section 2" corresponds to Section II of that practice direction,
+  "Enforcement proceedings in the Civil National Business Centre"
+  (paras 8.1 onwards). -/
   | perPD70Section2
   deriving DecidableEq, Repr
 

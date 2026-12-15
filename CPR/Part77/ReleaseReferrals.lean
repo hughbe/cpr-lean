@@ -412,10 +412,13 @@ def isDefendantSide (p : Person) : Bool := p == .prisoner || p == .defendantLawy
 
 /-- r 77.28(1)–(4), (8): whether the communication is permitted. Unlike
 Parts 76, 79 and 80, r 77.28(4) lets the special advocate speak to the
-defendant's side with the claimant's express agreement, without the court. -/
+defendant's side with the claimant's express agreement, without the court.
+r 77.28(3)(d) covers "any other person, except for the defendant or their
+legal representative", so the administrative-purposes limb is open for every
+recipient other than the prisoner and the prisoner's lawyer. -/
 def SACommunication.permitted (c : SACommunication) : Bool :=
   !c.afterMaterialServed || c.courtDirection || freeRecipient c.recipient ||
-    (c.recipient == .other && c.administrativeOnly) ||
+    (!isDefendantSide c.recipient && c.administrativeOnly) ||
     (isDefendantSide c.recipient && (c.claimantAgrees || c.writtenAcknowledgment))
 
 /-- After service, the special advocate may speak to the prisoner only with
@@ -489,7 +492,9 @@ def part5RuleApplies (courtDirects : Bool) (rule : String) : Bool :=
 theorem register_still_applies : part5RuleApplies false "5.4" = true := rfl
 
 /-- r 77.33: Part 52 applies to appeals concerning a r 77.23(1)
-application, subject to Sub-section 2. -/
+application, subject to Sub-section 2. r 77.33(3)–(4) apply to appeals
+"in proceedings under paragraph (1)", that is, those with
+`concernsWithholding` true. -/
 structure AppealFacts where
   /-- (1)(a)–(b): the appeal is against an order on or relating to a
   r 77.23(1) application, or involves such a matter. -/
@@ -500,10 +505,15 @@ structure AppealFacts where
   directedNoHearing : Bool
   deriving DecidableEq, Repr
 
+/-- r 77.33(3): the appellant's notice is served on any special advocate. -/
 abbrev AppealFacts.compliant (a : AppealFacts) (saExists : Bool) : Prop :=
-  saExists = true → a.servedOnSA = true
+  a.concernsWithholding = true → saExists = true → a.servedOnSA = true
 
-def AppealFacts.mustBeHeard (a : AppealFacts) : Bool := !a.directedNoHearing
+/-- r 77.33(4): an appeal within r 77.33(1) must be determined at a hearing
+unless the court directs otherwise. For other appeals r 77.33 imposes no
+such requirement and Part 52 applies unmodified. -/
+def AppealFacts.mustBeHeard (a : AppealFacts) : Bool :=
+  a.concernsWithholding && !a.directedNoHearing
 
 /-! ## Examples -/
 

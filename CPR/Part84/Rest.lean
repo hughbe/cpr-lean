@@ -162,14 +162,24 @@ structure ExceptionalDisbursementsApplication where
   goodsTakenIntoControl : Bool
   withoutNotice : Bool
 
-/-- r 84.14(2)–(3). -/
+/-- r 84.14(2)–(3).
+
+Modelling choice: (i) r 84.14(2)(b) asks for evidence of necessity "having
+regard to all the circumstances including" (i) the sum to be recovered and
+(ii) the nature and value of the goods; the evidence is treated as
+sufficient only if it addresses both. (ii) r 84.14(3) says only that an
+application made before the goods are taken into control "may be made
+without notice". It is read as the only permission for a without-notice
+application under this rule, so that one made after control is taken must
+be on notice; r 23.4(2) would still let a practice direction or court order
+permit otherwise, and that is not modelled. -/
 def ExceptionalDisbursementsApplication.compliant (a : ExceptionalDisbursementsApplication) :
     Bool :=
   a.creditorConsent && a.necessity && a.addressesSum && a.addressesGoods &&
     (!a.withoutNotice || !a.goodsTakenIntoControl)
 
-/-- r 84.14(3): once goods have been taken into control, the application
-must be on notice. -/
+/-- r 84.14(3), on the reading in `compliant`: once goods have been taken
+into control, the application must be on notice. -/
 theorem after_control_on_notice (a : ExceptionalDisbursementsApplication)
     (hg : a.goodsTakenIntoControl = true) (hc : a.compliant = true) :
     a.withoutNotice = false := by
@@ -299,8 +309,13 @@ structure Complaint where
   /-- (2) on the approved form. -/
   approvedForm : Bool
   hearing : Date
-  /-- (3) the day a copy was sent to the applicant (the certificated
-  person). -/
+  /-- (3) the day a copy was sent to "the applicant".
+
+  Modelling choice: r 84.17(b) gives "applicant" its meaning in reg 2 of the
+  Certification Regulations ("a person applying for a certificate"), which
+  cannot be right for a complaint under reg 9(1); the copy is taken to go to
+  the certificated person complained of (the person r 84.20(4)–(5) and
+  reg 9(4) refer to). -/
   copySentOn : Date
   /-- (5)(a) the complaint discloses no reasonable grounds. -/
   noReasonableGrounds : Bool

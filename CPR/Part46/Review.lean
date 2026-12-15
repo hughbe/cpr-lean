@@ -343,8 +343,13 @@ structure Proposed where
   payer : Role
   /-- r 46.23(3): the court is satisfied that the conduct of the paying party
   or its legal representative, before or during the proceedings, was
-  unreasonable or improper. (The rule says "the conduct of a party"; it is
-  read as the paying party's conduct: QA note A1.) -/
+  unreasonable or improper.
+
+  Modelling choice: the rule says "an order for costs against a party if
+  satisfied that the conduct of a party or that party's legal
+  representative … was unreasonable or improper". "A party" is read as the
+  party against whom the order is made; read literally it could be any
+  party (QA note: A1). -/
   unreasonableOrImproper : Bool
   deriving Repr
 

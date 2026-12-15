@@ -3,7 +3,7 @@ import CPR.Part76.Main
 /-!
 # CPR Part 76, Section 5: general provisions (rr 76.17–76.34)
 
-Continuation of `CPR.Part76.Main`, split off for length; the module
+Continuation of `CPR.Part76.Main`; the module
 docstring of `Main.lean` has the sources, the rule table for the whole Part
 and the list of differences between justice.gov.uk and legislation.gov.uk.
 This file holds the closed material procedure proper: hearings, the special

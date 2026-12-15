@@ -598,8 +598,9 @@ inductive ApplicationRoute where
   | part23
   /-- (b)(i) Hague model-form letter of request. -/
   | hagueModelForm
-  /-- (b)(ii) letter of request via the Foreign, Commonwealth and Development
-  Office. -/
+  /-- (b)(ii) letter of request "submitted via the Foreign and Commonwealth
+  Office" (the rule's words; the department has been the Foreign,
+  Commonwealth and Development Office since September 2020). -/
   | viaFCO
   deriving DecidableEq, Repr
 

@@ -1,58 +1,57 @@
-# Civil Procedure Rules 1998 — QA note
+# Civil Procedure Rules 1998: QA note
 
-**Text checked:** the Civil Procedure Rules 1998 (SI 1998/3132), all Parts 1–89 (with 57A and 63A) and Schedules 1–2, as published on legislation.gov.uk (the definitive text), up to date to 14 December 2026 except where Annex B says otherwise.
+**Text checked:** the Civil Procedure Rules 1998 (SI 1998/3132), Parts 1–89 (with 57A and 63A) and Schedules 1–2, as published on legislation.gov.uk. That is the definitive text. Annex B gives the date to which each Part is stated to be up to date (10 to 14 December 2026).
 **Compared with:** the rules pages on justice.gov.uk.
 **Date of check:** 14 December 2026.
 
 ## Purpose
 
-This note records problems found while formalising the CPR in the Lean 4 proof assistant. Writing each rule as precise, machine-checked definitions forces every cross-reference, time period, list and condition to be read literally. Where the text does not support a single reading, or produces an odd result, the model has to say so.
+This note lists defects found by writing the rules out as definitions and theorems in the Lean 4 proof assistant. That requires every cross-reference, time period, list and condition to be read literally, so it shows where the text is wrong, out of date, or open to more than one reading.
 
-The findings fall into three groups, aimed at different people:
+The findings are grouped by who can act on them:
 
-| Section | Audience | What it contains |
+| Section | For | What it contains |
 |---|---|---|
-| 1–4 | **Civil Procedure Rule Committee** | Problems in the official text itself |
-| 5 | **The National Archives** (legislation.gov.uk) | Places where legislation.gov.uk does not correctly reflect the instruments as made |
-| 6 | **justice.gov.uk** maintainers | Places where the justice.gov.uk pages differ from the official text |
+| 1–4 | **Civil Procedure Rule Committee** | Defects in the official text (A1, A2, A3) |
+| 5 | **The National Archives** (legislation.gov.uk) | Places where legislation.gov.uk does not reflect the instruments as made (A4) |
+| 6 | **Ministry of Justice** (justice.gov.uk) | Places where the justice.gov.uk pages differ from the official text (B1, B2, B3) |
+
+Section 4 deals with "Supreme Court Act 1981". Most of its entries are A4, and it sits with the Committee's sections because the Committee may prefer to amend the words itself.
 
 ## Categories
 
 | Code | Meaning |
 |---|---|
 | **A1** | Drafting slip in the official text: wrong cross-reference, missing or duplicated word, wrong lettering, typo |
-| **A2** | Stale reference in the official text: repealed or renamed Act or body, old rule numbering, superseded PD |
-| **A3** | Anomaly in effect: the text, read as written, gives a result that may not be intended. The worked example is given |
-| **A4** | legislation.gov.uk editorial issue: an amendment applied wrongly, a mislabelled annotation, etc. |
+| **A2** | Stale reference in the official text: repealed or renamed Act or body, old rule numbering, superseded practice direction |
+| **A3** | Anomaly in effect: the text, read as written, gives a result that may not be intended. A worked example is given |
+| **A4** | legislation.gov.uk editorial issue: an amendment applied wrongly, a mislabelled annotation, and similar |
 | **B1** | justice.gov.uk out of date: shows superseded or revoked text, or omits an amendment |
 | **B2** | justice.gov.uk error: text that never was the law (misprint, dropped words, wrong number) |
 | **B3** | justice.gov.uk cosmetic difference: punctuation, footnote numbers run into the text, layout |
 
-Each entry gives:
-- the exact words of the official text, and of justice.gov.uk where it matters;
-- the amending instrument and its in-force date, where legislation.gov.uk shows them;
-- the issue and, for A items, a suggested fix;
-- a confidence rating;
-- a pointer to the Lean model (file and definition or theorem), where the model shows the point.
+Each entry gives the rule, the exact words of the official text (and of justice.gov.uk where they matter), what is wrong, a suggested fix for A items, and a confidence rating. Where the model shows the point, the entry names the Lean file and definition or theorem. Where legislation.gov.uk shows them, it also gives the amending instrument and its in-force date.
 
-For A1 and A2 items, the history line usually says whether the slip was already in the amending instrument as made. That tells the Committee whether a correcting instrument is needed or the publisher should fix it.
+For A1 and A2 items the history line usually says whether the slip is in the amending instrument as made. If it is, a correcting instrument is needed. If it is not, the publisher can fix it.
 
 ## Summary
 
-| Category | Items |
-|---|---|
-| A1 drafting slips | 78 |
-| A2 stale references | 28 |
-| A3 anomalies in effect | 9 |
-| A4 legislation.gov.uk editorial | 36 |
-| B1 justice.gov.uk out of date | 47 |
-| B2 justice.gov.uk errors | 43 |
-| **Total entries** | **241** |
-| B3 cosmetic differences | summarised in one line per Part (Section 6) |
+| Category | For | Entries |
+|---|---|---|
+| A1 drafting slips | Rule Committee | 99 |
+| A2 stale references | Rule Committee | 31 |
+| A3 anomalies in effect | Rule Committee | 10 |
+| A4 legislation.gov.uk editorial | The National Archives | 38 |
+| B1 justice.gov.uk out of date | Ministry of Justice | 46 |
+| B2 justice.gov.uk errors | Ministry of Justice | 44 |
+| **Total entries** | | **268** |
+| B3 cosmetic differences | Ministry of Justice | one line per Part, at the end of Section 6 |
+
+Some entries cover more than one rule. Each is counted once, under the first category it gives.
 
 ### Points most likely to matter in practice
 
-These are the findings that could change what a court or a party does. Fuller entries follow in Sections 1–4.
+These are the findings that could change what a court or a party does. The full entries are in Sections 1–4.
 
 1. **r 12.12(9)(d), default judgment against a State.** The rule says the time for acknowledging service "is extended to two months". Section 12(2) of the State Immunity Act 1978 says time does not *begin* to run until two months after the documents are received. Read literally, the rule lets a claimant seek default judgment against a State two weeks or more early. (A1/A3, high confidence)
 2. **r 85.9(2), controlled goods: time runs from a notice the debtor never receives.** The 7 days run from "notice under rule 85.8(3)", but that notice goes to others; the debtor gets the r 85.8(4) notification. The time limit is therefore unworkable as written. (A1, high)
@@ -60,7 +59,7 @@ These are the findings that could change what a court or a party does. Fuller en
 4. **r 19.2(4), adding or substituting a party.** S.I. 2023/105 deleted the "and" between (a) and (b) and put nothing in its place. Before 6 April 2023 both conditions were needed; it is now unclear whether one is enough. The explanatory material describes the change only as simplification. (A1/A3)
 5. **r 57.9(4), probate counterclaims.** This cites r 3.1(2)(e) for ordering separate proceedings. Since the October 2024 relettering, that power is r 3.1(2)(f), and (e) is now the power to hold a hearing by telephone. (A2, high)
 6. **r 26.9(10)(b), track allocation.** A £5,000 clinical negligence claim with liability admitted must go to the multi-track, while the same claim at £50,000 stays on the intermediate track. The exception covers only claims that would "normally" go to the intermediate track. (A3; whether intended is a policy question)
-7. **r 44.13(2), QOCS.** "Claimant" includes "a person making a counterclaim". Read literally, any defendant who counterclaims in a personal injury claim gets costs protection, whatever the counterclaim is for. (A3, medium)
+7. **r 44.13(2), QOCS.** "Claimant" includes "a person making a counterclaim or an additional claim", with no words limiting it to a claim to which Section II applies. *Wagenaar v Weekend Travel Ltd* [2014] EWCA Civ 1105 supplies the limit for additional claims; the rule itself does not. (A3, medium)
 8. **rr 55.15(4) and 55.44(4), accelerated possession.** Read literally, a defence filed late but before the stay date does not prevent the automatic stay. (A3, medium)
 9. **r 12.12(7) and (10), service on States.** The 2022 rewrite of Part 12 brought back Lugano Convention, Judgments Regulation and "Member State" wording that the EU Exit regulations had removed with effect from 31 December 2020. It also cites a Schedule omitted on that date. (A2, high)
 10. **Part 55 Section II and the Renters' Rights Act 2025.** Section 21 of the Housing Act 1988 was abolished for English private assured tenancies from 1 May 2026, with no new claims after 31 July 2026. Section II (the accelerated procedure) is unamended and gives no signpost. (A3)
@@ -76,12 +75,17 @@ These are the findings that could change what a court or a party does. Fuller en
     - rr 71.2 and 72.3 ("Practice Direction 70", now 70A);
     - r 66.7(1)(c) (RSC Order 45, omitted 2014);
     - r 39.9(4) ("rule 39(2)");
+    - r 29.8(b) (a "listing hearing under rule 29.6(3)", which has provided for no hearing since 2005);
+    - r 55.16(1A)(a) ("paragraph (2)", probably (1)(b));
+    - r 85.8(5) (a claim "to controlled goods or to executed goods", in the rule on exempt goods);
     - r 45.51 ("stages S8 and 9", with the trial advocacy fees missing).
 15. **PD 45 Table 12, fixed costs** (a practice direction, not a rule). After issue, a lower complexity band can recover more than the band above:
     - band 1 more than band 2 at stage B(1) below £3,615 of damages;
     - band 3 more than band 4 below £1,030.
 
     Above about £98,815, fast-track figures can also exceed intermediate-track figures. The Lean model proves these thresholds exactly.
+
+r 17.4(2), the test for adding a new claim after the limitation period, has not parsed since April 2023 ("as are already in issue on as a claim").
 
 There are also many small typographical slips in the official text, listed by Part in Section 2. Examples: "apples" (r 45.15(b)), "they wishes" (r 20.11(3)(b)), "the the court's permission" (r 21.3), "clamant" (r 77.30(1)), "jursidiction" (r 62.16(5)) and "must be way of affidavit" (r 12.12(9)).
 
@@ -96,19 +100,19 @@ There are also many small typographical slips in the official text, listed by Pa
   - r 27.14(1) ("unless paragraph (5) applies");
   - r 65.10(2);
   - r 74.13(1)(d) (the LSC).
-- Practice Direction 51ZE (automatic referral of small claims to mediation, 22 May 2024 to 6 April 2027) changes how rr 26.6, 27.8, 27.14 and 45.13 apply. Neither site's Part 26 or 27 page mentions it (Annex A, Part 26).
+- Practice Direction 51ZE (automatic referral of small claims to mediation, 22 May 2024 to 6 April 2027) changes how rr 26.6, 27.8, 27.14 and 45.13 apply. Neither site's Part 26 or 27 page mentions it (Annex A).
 
 ## Method and limits
 
-- Every Part was downloaded fresh from both sites on 14 December 2026. The two texts were compared word by word, and every quoted passage comes from those downloads.
+- Every Part was downloaded from both sites on 14 December 2026. The two texts were compared word by word, and every quoted passage comes from those downloads.
 - Where it mattered whether an error was in the instrument or in its publication, the amending S.I. was checked as made on legislation.gov.uk.
-- Each A item is supported by a quotation and rated for confidence. The note should still be reviewed by a lawyer before submission, particularly items marked medium.
+- Each A item is supported by a quotation and rated for confidence. A rating of medium means the point depends on a reading of the rule that the Committee may not share, or on a source that was not checked.
 - Practice directions are mostly out of scope. They appear only where a rule cannot be applied without them (PD 45 tables, PD 46 rates, PD 47 limits, PD 51ZE).
 - The B3 lists come from automated word diffs and may not be complete.
-- The Lean model is in the same project. Every "Lean:" pointer names a file under `CPR/` and a definition or theorem that a reviewer can inspect. Run `lake build` to recheck every proof.
+- The Lean model is in the same project. Each "Lean:" pointer names a file under `CPR/` and, where there is one, a definition or theorem that a reviewer can inspect. Run `lake build` to recheck every proof.
 
 
-## 1. For the Rules Committee — anomalies in effect (A3)
+## 1. For the Rule Committee: anomalies in effect (A3)
 
 ### Part 26
 
@@ -122,42 +126,53 @@ There are also many small typographical slips in the official text, listed by Pa
   - A £50,000 claim on the same facts stays on the intermediate track.
   - The smaller, admitted claim therefore gets the heavier track and costs regime.
 - **Suggested fix:** read (b)(i) as "the claim is one which would, but for this paragraph, normally be allocated to the small claims track, the fast track or the intermediate track". Alternatively, confirm that sub-£25,000 clinical negligence claims are meant to go to the multi-track.
-- **Lean:** `CPR/Part26/Main.lean`, `MultiTrackGrounds.apply` (line 343, with the "Modelling choice" docstring) and the two `example`s after "r 26.9(10)(b) read literally" (around lines 739–750): £50,000 gives `.intermediate`; £5,000 gives `.multi`.
+- **Lean:** `CPR/Part26/Main.lean`, `MultiTrackGrounds.apply` (with the "Modelling choice" docstring) and the two `example`s after "r 26.9(10)(b) read literally": £50,000 gives `.intermediate`; £5,000 gives `.multi`.
 - **Confidence:** high that this is the literal effect. Medium that it is unintended, because the policy for low-value clinical negligence may explain it; the Committee should confirm.
 
-### Part 44 — General Rules about Costs
+### Part 36
 
-#### r 44.13(2) — "claimant" includes any person "making a counterclaim or an additional claim"
+#### r 36.14(6)–(7): judgment for non-payment is timed from acceptance even where time runs from a later order
+- **Category:** A3
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(6) … that sum must be paid to the claimant within 14 days of the date of— (a)acceptance; or (b)the order when the court makes an order under rule 41.2 (order for an award of provisional damages) or rule 41.8 (order for an award of periodical payments), unless the court orders otherwise." and "(7) If such sum is not paid within 14 days of acceptance of the offer, or such other period as has been agreed, the claimant may enter judgment for the unpaid sum."
+- **justice.gov.uk** (footer "Updated: Tuesday, 17 October 2023"): the same.
+- **Issue:** Paragraph (6)(b) gives the defendant 14 days from the court's order in provisional damages and periodical payments cases. Paragraph (7) lets the claimant enter judgment 14 days after acceptance, which in those cases can be before the sum is due under (6)(b). Paragraph (7) also does not mention a period fixed by the court under the closing words of (6).
+- **Suggested fix:** read "If such sum is not paid within the period specified in paragraph (6), or such other period as has been agreed, …".
+- **Lean:** `CPR/Part36/Acceptance.lean`: `Settlement.paymentDue`, `Settlement.mayEnterJudgment` (the time for payment is taken from paragraph (6) in both cases; marked as a modelling choice)
+- **Confidence:** medium
+
+### Part 44
+
+#### r 44.13(2): "claimant" includes any person "making a counterclaim or an additional claim"
 - **Category:** A3
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "“claimant” means a person bringing a claim to which this Section applies or an estate on behalf of which such a claim is brought, and includes a person making a counterclaim or an additional claim."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): identical.
 - **History:** Unamended since Part 44 was substituted by S.I. 2013/262 (1 April 2013). legislation.gov.uk shows no annotation.
-- **Issue:** The closing words are not limited to a counterclaim or additional claim "to which this Section applies". Read literally, any defendant in proceedings that include a personal injury claim who counterclaims for anything becomes a "claimant" for Section II. An example is a counterclaim for vehicle damage only. Under r 44.14, costs orders against that defendant then become unenforceable beyond its own recoveries, including the costs of the personal injury claim it lost. This looks wider than intended, and the point has been litigated.
+- **Issue:** The closing words are not limited to a counterclaim or additional claim "to which this Section applies". Read literally, any defendant in proceedings that include a personal injury claim who counterclaims for anything becomes a "claimant" for Section II. An example is a counterclaim for vehicle damage only. Under r 44.14, costs orders against that defendant then become unenforceable beyond its own recoveries, including the costs of the personal injury claim it lost. The Court of Appeal has read rr 44.13–44.16 as concerning "claimants who are themselves making a claim for damages for personal injuries, whether in the claim itself or in a counterclaim or by an additional claim" (*Wagenaar v Weekend Travel Ltd* [2014] EWCA Civ 1105 at [38]), so a defendant's additional claim for a contribution is outside the Section. That passage does not decide how far the protection of a defendant who counterclaims for personal injury extends to the costs of the claimant's claim, and the words of the rule do not settle it.
 - **Suggested fix:** Read "… and includes a person making a counterclaim or an additional claim to which this Section applies".
-- **Lean:** `CPR/Part44/QOCS.lean` — `Position.isClaimant` and the example `Position.counterclaimant.isClaimant = true` (the model follows the literal text and does not ask what the counterclaim is for).
+- **Lean:** `CPR/Part44/QOCS.lean`: `Position.isClaimant` and the example `Position.counterclaimant.isClaimant = true` (the model follows the literal text and does not ask what the counterclaim is for).
 - **Confidence:** medium (whether the literal reading is intended is a policy question).
 
-### Part 45 — Fixed Costs
+### Part 45
 
-#### PD 45 observation — Table 12 is not monotone in complexity band below £3,615 damages
+#### PD 45 observation: Table 12 is not monotone in complexity band below £3,615 damages
 - **Category:** A3 (PD 45, not on legislation.gov.uk)
 - **PD 45 text** (justice.gov.uk PD 45 page, footer "Updated: Thursday, 28 March 2024", as served 14 Dec 2026), Table 12, row B(1) "On or after the date that the court issues the claim, but before the date that the court allocates the claim under Part 26": band 1 "£2,168"; band 2 "£1,445 + an amount equivalent to 20% of the damages"; band 3 "£3,303 + an amount equivalent to 20% of the damages"; band 4 "£3,097 + an amount equivalent to 40% of the damages + £785 per extra defendant". Row C: band 1 "£3,923"; band 2 "£3,303 + … 20% of the damages agreed or awarded".
 - **Issue:** Band 1 claims get flat sums. Below £3,615 damages, a band 2 claim that settles after issue therefore recovers less than a simpler band 1 claim settling at the same point. At £1,000 the figures are £1,645 against £2,168. The crossover is £3,615 at B(1), £1,035 at B(2), and £3,100 at B(3) and C. In the same way, below £1,030 damages with one defendant, band 4 recovers less than band 3 at B(1): at £1,000, £3,497 against £3,503. From £3,615 damages the table is monotone in band at every stage. At pre-issue stage A it is monotone at every value. Agreed damages below £3,615 are realistic for fast-track personal injury claims, because "damages" here means agreed or awarded damages, not the value claimed.
 - **Suggested fix:** If unintended, give band 2 a floor at B(1)–C of not less than the band 1 figure, e.g. "the greater of £2,168 or £1,445 + 20% of the damages" (as Table 12 A(1) band 2 already does with "the greater of £681 or …"). Treat band 4 vs band 3 likewise.
-- **Lean:** `CPR/Part45/Tracks.lean` — `table12_band1_exceeds_band2`, `table12_band3_exceeds_band4`, `table12_band_threshold_sharp` (£3,614 still inverted), and `table12_mono_band` (monotone from £3,615).
+- **Lean:** `CPR/Part45/Tracks.lean`: `table12_band1_exceeds_band2`, `table12_band3_exceeds_band4`, `table12_band_threshold_sharp` (£3,614 still inverted), and `table12_mono_band` (monotone from £3,615).
 - **Confidence:** high on the arithmetic; whether it matters is a policy question.
 
-#### PD 45 observation — fast track figures can exceed intermediate track figures (band 4, high damages)
+#### PD 45 observation: fast track figures can exceed intermediate track figures (band 4, high damages)
 - **Category:** A3 (PD 45, not on legislation.gov.uk)
 - **PD 45 text** (justice.gov.uk PD 45 page, as served 14 Dec 2026): Table 12 band 4 A(1)–(3) "£2,684 + an amount equivalent to 15% of the damages + £526 per extra defendant"; C "£8,155 + an amount equivalent to 40% of the damages agreed or awarded + £785 per extra defendant". Table 14 band 4 S1 "£9,601 + an amount equivalent to 8% of the damages"; S8 "£29,938 + an amount equivalent to 22% of the damages, less £1,445 if that party did not prepare the trial bundle".
 - **Issue:** With £100,000 damages and one defendant, fast track pre-issue settlement (A) gives £17,684 but intermediate track S1 only £17,601. The inversion starts at about £98,815, because 15% outruns 8%. At trial with £100,000 damages and three extra defendants, fast track C gives £50,510 against intermediate S8 (no bundle) £50,493. Within the fast track's own value range (damages up to £25,000), the intermediate figures are never lower (`it_S1_ge_ft_A`, with up to 9 extra defendants). For one defendant and damages up to £100,000, S8 is never below C (`it_trial_ge_ft_trial`). So the inversion arises only where a fast-track claim produces damages far above the £25,000 track limit. Its practical significance is therefore low, but it shows the percentages are not coordinated across the two tables.
 - **Suggested fix:** None proposed beyond noting it for any review of the tables.
-- **Lean:** `CPR/Part45/Tracks.lean` — `ft_A_can_exceed_it_S1`, `ft_trial_can_exceed_it_trial` (cf. `it_S1_ge_ft_A`, `it_trial_ge_ft_trial`).
+- **Lean:** `CPR/Part45/Tracks.lean`: `ft_A_can_exceed_it_S1`, `ft_trial_can_exceed_it_trial` (cf. `it_S1_ge_ft_A`, `it_trial_ge_ft_trial`).
 - **Confidence:** high on the arithmetic; low practical importance.
 
-### Part 48 — LASPO transitional provision for pre-commencement funding arrangements
+### Part 48
 
-#### r 48.2(2)(e) — one "relevant date" for ss 44 and 46, which commenced separately; dates not stated
+#### r 48.2(2)(e): one "relevant date" for ss 44 and 46, which commenced separately; dates not stated
 - **Category:** A3
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "“the relevant date” is the date on which sections 44 and 46 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012 came into force in relation to proceedings of the sort in question."
 - **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): identical.
@@ -167,12 +182,12 @@ There are also many small typographical slips in the official text, listed by Pa
   - mesothelioma claims: neither section in force.
 - **Issue:** The definition assumes one date on which both sections came into force. For publication and privacy proceedings the sections have different dates, s 46 never commenced, and the definition yields no single "relevant date". For mesothelioma claims there is no date at all. The rule can only be applied by inferring that the CFA limb (r 48.2(1)(b)(i)) runs from the s 44 date and the insurance limb ((b)(ii)) from the s 46 date. The operative dates also appear nowhere in Part 48 or its PD, so users must trace them through LASPO commencement orders.
 - **Suggested fix:** Define the relevant date separately for each limb ("in relation to paragraph (1)(b)(i), the date on which section 44 …; in relation to paragraph (1)(b)(ii), the date on which section 46 …"), or add a note giving the dates.
-- **Lean:** `CPR/Part48/Main.lean` — `CommencementDates`, `laspoRelevantDates`, `mesothelioma_always_pre`, `publication_insurance_always_pre`.
+- **Lean:** `CPR/Part48/Main.lean`: `CommencementDates`, `laspoRelevantDates`, `mesothelioma_always_pre`, `publication_insurance_always_pre`.
 - **Confidence:** high on the facts; medium on whether the Committee regards it as a defect rather than a reading question.
 
-### Part 52 — Appeals
+### Part 52
 
-#### r 52.3(3) — r 62.10A carve-out added to (2) but not to (3); conflict with r 62.10A(2)
+#### r 52.3(3): r 62.10A carve-out added to (2) but not to (3); conflict with r 62.10A(2)
 - **Category:** A3
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): r 52.3(2) "Unless the appeal is within paragraph (1)(c) [or the appeal is of a decision that is within rule 62.10A], an application for permission to appeal may be made—". r 52.3(3) "Unless the appeal is within paragraph (1)(c), where the lower court refuses an application for permission to appeal— (a) a further application for permission may be made to the appeal court".
 - **History:** S.I. 2026/817, r 11(1) (in force 1.10.2026), as made: "In rule 52.3(2), after “paragraph (1)(c)” insert “or the appeal is of a decision that is within rule 62.10A”." The same instrument inserted r 62.10A(2): "Any application for permission to appeal against a decision within this rule must be made to the court which made that decision".
@@ -181,9 +196,9 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part52/Main.lean`: `venueAllowedArb`, `arb_not_appeal_notice`, `furtherApplicationAvailable`, `RefusalOrder.complies`
 - **Confidence:** medium (the textual conflict is certain; whether it was intended is for the Committee)
 
-### Part 55 — Possession Claims
+### Part 55
 
-#### Section II (rr 55.11–55.19) — accelerated s 21 procedure after the Renters' Rights Act 2025
+#### Section II (rr 55.11–55.19): accelerated s 21 procedure after the Renters' Rights Act 2025
 - **Category:** A3
 - **Official text:** r 55.11(1)(a) "the claim is brought under section 21 of the 1988 Act to recover possession of residential property let under an assured shorthold tenancy [other than a demoted assured shorthold tenancy]". No amendment to Part 55 has been recorded since 1.10.2023, and no outstanding change affects it.
 - **Statutory context (verified on legislation.gov.uk):**
@@ -196,15 +211,15 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part55/Accelerated.lean`: `S21Facts.rraPermitsS21Claim`, `S21Facts.no_private_claim_after_cutOff`, `S21Facts.no_notice_after_commencement`, `S21Facts.social_unaffected`, `Claim.maySectionIIInForce`, examples on `rraSample`
 - **Confidence:** high on the commencement facts; medium on what, if anything, the Committee should do
 
-#### rr 55.15(4) and 55.44(4) — a late defence does not prevent the automatic stay
+#### rr 55.15(4) and 55.44(4): a late defence does not prevent the automatic stay
 - **Category:** A3
-- **Official text:** r 55.15(3): "Where the defence is received after the period set out in rule 55.14 has expired but before a request is filed in accordance with paragraph (2), paragraph (1) will still apply." r 55.15(4): "Where— (a) the period set out in rule 55.14 has expired without the defendant filing a defence; and (b) the claimant has not made a request for an order for possession under paragraph (2) within 3 months after the expiry of the period…, the claim will be stayed." r 55.44(3)–(4) (Wales) is the same apart from "must".
+- **Official text:** r 55.15(3): "Where the defence is received after the period set out in rule 55.14 has expired but before a request is filed in accordance with paragraph (2), paragraph (1) will still apply." r 55.15(4): "Where— (a) the period set out in rule 55.14 has expired without the defendant filing a defence; and (b) the claimant has not made a request for an order for possession under paragraph (2) within 3 months after the expiry of the period…, the claim will be stayed." r 55.44(3)–(4) (Wales) is in the same terms, with references to rule 55.43.
 - **Issue:** read literally, (4)(a) is met whenever no defence was filed within the 14-day period, even if a late defence was later filed and the claim and defence were referred to a judge under (3) and (1). Worked example: claim served 1 March; the 14 days end on 15 March; the defence is filed on 20 March and referred to a judge. If the judge has not yet acted and the claimant (who has no reason to file a (2) request) makes no request by 15 June, the claim is stayed under (4). It is unclear whether that is intended. The phrase "without the defendant filing a defence" also appears in (2)(a), where (3) displaces it. Nothing displaces it in (4).
 - **Suggested fix:** in r 55.15(4)(a) and r 55.44(4)(a), read "the period … has expired and no defence has been filed", or add "and paragraph (3) does not apply".
 - **Lean:** `CPR/Part55/Accelerated.lean`: `Accelerated.Progress.stayedOn` (the literal reading, see its "Modelling choice"), `Progress.mayRequest`, `defence_in_time_no_stay`; Welsh `AcceleratedWales.stayedOn`
 - **Confidence:** medium (the result is clear from the literal text; the courts may read the words "without the defendant filing a defence" as "without any defence on file")
 
-### Part 65: Proceedings relating to anti-social behaviour and harassment
+### Part 65
 
 #### r 65.10(1) and (1A): apply only rules that were omitted in 2018
 - **Category:** A3
@@ -213,50 +228,62 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** r 65.10(1) as made (S.I. 2004/1306). (1A) inserted 1 Oct 2007 by S.I. 2007/2204, r 19(f). Rules 65.2–65.7 (Section I) were omitted 1 Oct 2018 by S.I. 2018/975, r 6(a). r 65.10 was left as it was. Section 91 of the Anti-social Behaviour Act 2003 has also been repealed for England (6 Apr 2007, Police and Justice Act 2006, Sch 15 Pt 3). Section 27 of the Police and Justice Act 2006 is still in force.
 - **Issue:** Read as written, r 65.10 now does nothing. Every provision it applies has gone, so a local-authority injunction with a power of arrest under s 27(3) PJA 2006 has no CPR procedure for the arrested person: no delivery to the police, no hearing after arrest and no recognizance. Worked example: a constable arrests D under s 27(4) PJA 2006. r 65.10(1A)(b) applies "paragraphs (1), (2), (4) and (5) of rule 65.6", but r 65.6 no longer exists, so no rule governs the hearing within 24 hours. Only s 27(6) and Sch 10 of the 2006 Act do. The 2018 amendment may have meant this result, but leaving the rule in place suggests an oversight.
 - **Suggested fix:** either omit r 65.10(1) and (1A) (and consider whether Section II is still needed), or restate the needed provisions in r 65.10, as Section VIII does in rr 65.44–65.48.
-- **Lean:** `CPR/Part65/Main.lean` — `r65_10_applies_only_revoked_rules`
+- **Lean:** `CPR/Part65/Main.lean`: `r65_10_applies_only_revoked_rules`
 - **Confidence:** high
 
 
-## 2. For the Rules Committee — drafting slips and stale references (A1, A2), by Part
+## 2. For the Rule Committee: drafting slips and stale references (A1, A2), by Part
 
 ### Part 1
 
-#### r 1.1(2) — no "and" before the last item since (f) was inserted
+#### r 1.1(2): no "and" before the last item since (f) was inserted
 - **Category:** A1 (trivial)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(e)allotting to it an appropriate share of the court's resources, …; (f)promoting or using alternative dispute resolution; (g)enforcing compliance with rules, practice directions and orders."
 - **justice.gov.uk** (footer "Updated: Tuesday, 1 October 2024"): "f) promoting or using alternative dispute resolution; and (g) enforcing compliance…". This adds an "and" that is not in the official text.
 - **History:** S.I. 2024/839 r 3(1) (1.10.2024): "(a)at the end of sub-paragraph (e), omit 'and'; (b)…insert— '(f)promoting or using alternative dispute resolution;'". The "and" falls outside the inserted words, so the list now has no conjunction.
 - **Issue:** The list of elements has lost its closing "and". The meaning is clear (the list is inclusive), but the text is untidy.
 - **Suggested fix:** at the end of r 1.1(2)(f), read "; and".
-- **Lean:** `CPR/Part01/Main.lean` — `Element` (models the list; no effect)
+- **Lean:** `CPR/Part01/Main.lean`: `Element` (models the list; no effect)
 - **Confidence:** high
 
 ### Part 2
 
-#### r 2.1(2) Table, row 6 — entry now begins with "or"
+#### r 2.1(2) Table, row 6: entry now begins with "or"
 - **Category:** A1 (trivial)
 - **Official text** (legislation.gov.uk, current to 13 Dec 2026): "6. Adoption proceedings | ... or Adoption and Children Act 2002, s.141 or Courts Act 2003, s.75"
 - **History:** Row 6 originally read "Adoption Act 1976, s.66", and S.I. 2005/3515 added "or Adoption and Children Act 2002, s.141". S.I. 2011/1045 art 18(b)(i) says "omit 'Adoption Act 1976, s.66(1) or'". Those words (with "(1)" and "or") do not match the text, so legislation.gov.uk took out only "Adoption Act 1976, s.66" and left the leading "or".
 - **Issue:** The enactments column starts with a stray "or".
 - **Suggested fix:** read "Adoption and Children Act 2002, s.141 or Courts Act 2003, s.75".
-- **Lean:** `CPR/Part02/Interpretation.lean` — `ExcludedKind.enactments` (models the intended list)
+- **Lean:** `CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments` (models the intended list)
 - **Confidence:** medium (the result depends on how the mismatched omission is read)
+
+### Part 3
+
+#### r 3.12(1)(d): "the proceeding are"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(d)where the proceeding are the subject of fixed costs or scale costs; or"
+- **justice.gov.uk** (footer "Updated: Tuesday, 5 September 2023"): the same.
+- **History:** r 3.12(1)(c)–(e) substituted by S.I. 2016/234 r 5 (6.4.2016); the slip is in the instrument as made.
+- **Issue:** "proceeding" should be plural.
+- **Suggested fix:** read "the proceedings are".
+- **Lean:** not modelled (wording only)
+- **Confidence:** high
 
 ### Part 5
 
-#### r 5.5(2) — no "and" before the new (d)
+#### r 5.5(2): no "and" before the new (d)
 - **Category:** A1 (trivial)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(b)provide that particular provisions only apply in specific courts; (c)specify the requirements … by such means; (d)modify or disapply any provision of these rules …"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 July 2023"): "(c) … by such means; and (d) modify or disapply …". This adds an "and" that is not in the official text.
 - **History:** S.I. 2025/893 r 4(b) (1.10.2025): "(i)in sub-paragraph (b), at the end; omit 'and'; (ii)in sub-paragraph (c), at the end, for '.' substitute ';'". It inserts no "and".
 - **Issue:** The same pattern as r 1.1(2): the list of powers has no closing conjunction. No effect on meaning.
 - **Suggested fix:** at the end of r 5.5(2)(c), read "; and".
-- **Lean:** `CPR/Part05/Main.lean` — `ElectronicFilingPD`
+- **Lean:** `CPR/Part05/Main.lean`: `ElectronicFilingPD`
 - **Confidence:** high
 
 ### Part 6
 
-#### r 6.2(d) — dangling "; and" after paragraph (e) was omitted
+#### r 6.2(d): dangling "; and" after paragraph (e) was omitted
 - **Category:** A1 (trivial)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(d)'solicitor' includes … (within the meaning of that Act); and (e). . . ."
 - **History:** "; and" substituted for the full stop by S.I. 2011/88 r 4(b)(ii); (e) ("European Lawyer") omitted by S.I. 2019/521 reg 4(3) (31.12.2020), which did not omit the "and".
@@ -265,17 +292,17 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** n/a
 - **Confidence:** high
 
-#### r 6.7(2) — no connector between (a) and (aa)
+#### r 6.7(2): no connector between (a) and (aa)
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)the defendant has given in writing the business address in Scotland or Northern Ireland of a solicitor …; (aa)a solicitor acting for the defendant has notified the claimant in writing …; (b). . . (c). . . the claim form must be served at the business address of that solicitor."
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): the same; (b) and (c) are shown as "[Omitted]".
 - **History:** Before 31.12.2020 the list read "(a)…; (aa)…; (b)…; or (c)…". S.I. 2019/521 reg 4(8)(b) omitted (b) and (c), and with them the only "or".
 - **Issue:** This is the same kind of gap as r 19.2(4). Read in parallel with r 6.7(1) ("(a)…; or (b)…"), (a) and (aa) are clearly alternatives, but the text no longer says so.
 - **Suggested fix:** at the end of r 6.7(2)(a), read "; or".
-- **Lean:** `CPR/Part06/ClaimForm.lean` — `ServiceLocation.scotlandOrNISolicitor` (treated as alternatives)
+- **Lean:** `CPR/Part06/ClaimForm.lean`: `ServiceLocation.scotlandOrNISolicitor` (treated as alternatives)
 - **Confidence:** high (fact); low practical risk
 
-#### r 6.40 (note after paragraph (4)) — Foreign and Commonwealth Office and a dead fco.gov.uk link
+#### r 6.40 (note after paragraph (4)): Foreign and Commonwealth Office and a dead fco.gov.uk link
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(The texts of the Civil Procedure Treaties … may be found on the Foreign and Commonwealth Office website at http://www.fco.gov.uk/en/publications-and-documents/treaties/lists-treaties/bilateral-civil-procedure.)"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): the same.
@@ -283,73 +310,73 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Issue:** The department has been renamed, and the fco.gov.uk site was closed when government sites moved to gov.uk.
 - **Suggested fix:** refer to the Foreign, Commonwealth and Development Office and its current gov.uk page, or delete the URL.
 - **Lean:** n/a
-- **Confidence:** high (that the department name is stale); medium (that the URL is dead — not fetched)
+- **Confidence:** high (that the department name is stale); medium (that the URL is dead: it was not fetched)
 
 ### Part 10
 
-#### r 10.5(1) — "and" after (b) instead of after (c)
+#### r 10.5(1): "and" after (b) instead of after (c)
 - **Category:** A1 (trivial)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(b)be signed by the defendant or their legal representative or litigation friend; and (c)include the defendant's address for service; (d)set out the defendant's name in full."
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): the same.
 - **History:** Part 10 substituted by S.I. 2022/101 Sch 1 (6.4.2022) in this form.
 - **Issue:** The "and" sits before (c), and (d) follows with nothing joining it. All four are plainly required, so this is drafting tidiness only.
 - **Suggested fix:** read "(b)…; (c)…; and (d)…".
-- **Lean:** `CPR/Part10/Acknowledgment.lean`, `CPR/Part10/Rest.lean` (all four treated as required)
+- **Lean:** `CPR/Part10/Rest.lean`: `Contents.complete` (all four treated as required)
 - **Confidence:** high
 
 ### Part 12
 
-#### r 12.11(b)(i) — parenthetical describes only one of the two rules cited
+#### r 12.11(b)(i): parenthetical describes only one of the two rules cited
 - **Category:** A1 (minor)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(i)against a defendant who has been served with the claim out of the jurisdiction under rule 6.32(1) or 6.33(2B); (service where permission of the court is not required under the Civil Jurisdiction and Judgments Act 1982);"
 - **justice.gov.uk** (footer "Updated: Friday, 17 November 2023"): the same.
 - **History:** Part 12 substituted by S.I. 2022/101 Sch 2 (6.4.2022); the text is the same as made.
 - **Issue:** There is a stray semicolon before the parenthesis. Also, r 6.33(2B) is service under the 2005 Hague Convention or a jurisdiction clause, not under the 1982 Act, so the description covers only r 6.32(1).
 - **Suggested fix:** "…under rule 6.32(1) or 6.33(2B) (service where permission of the court is not required);".
-- **Lean:** `CPR/Part12/Rest.lean` — `ApplicationCases`
+- **Lean:** `CPR/Part12/Rest.lean`: `ApplicationCases`
 - **Confidence:** medium
 
-#### r 12.12(7) and (10) — EU-regime wording reintroduced after IP completion day
+#### r 12.12(7) and (10): EU-regime wording reintroduced after IP completion day
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(7)…served with the claim either— (a)outside the jurisdiction without leave under the Civil Jurisdiction and Judgments Act 1982, the 2005 Hague Convention, the Lugano Convention or the Judgments Regulation; or (b)…in any other Convention territory or Member State". Also (10)(a)(ii): "in relation to a Member State, in accordance with the Judgments Regulation and paragraphs 9 to 12 of Schedule 1 to the Civil Jurisdiction and Judgments Order 2001"; (10)(e): "'the Judgments Regulation' means Council Regulation (EC) No. 44/2001…".
 - **justice.gov.uk** (footer "Updated: Friday, 17 November 2023"): the same.
 - **History:** The old r 12.11 had these definitions (r 12.11(6)(a), (b), (e), (f)) and the references to them. S.I. 2019/521 omitted them from 31.12.2020; the version of r 12.11 in force on 5.4.2022 shows them as omitted. S.I. 2022/101 Sch 2 (6.4.2022), when it substituted Part 12, brought the pre-Brexit wording back as r 12.12(7) and (10). Schedule 1 to the Civil Jurisdiction and Judgments Order 2001 was itself omitted on 31.12.2020 (S.I. 2019/479 reg 75(5)). Regulation 44/2001 had already been replaced by Regulation 1215/2012 in 2015. "Without leave" has elsewhere been "without permission" since 1999.
 - **Issue:** The current rule tests default-judgment applications against regimes (Lugano, Brussels I, Brussels Conventions, Member State domicile) that ceased to apply on 31 Dec 2020, apart from transitional cases. It also cites a revoked Schedule. This looks like old text carried over when PD 12 material was moved into the rules, undoing the EU Exit amendments.
 - **Suggested fix:** recast r 12.12(7) and (10) on the post-2020 basis (1982 Act Sch 4, the 2005 Hague Convention, jurisdiction clauses — compare r 6.33(2B)). Keep any transitional wording expressly, or rely on S.I. 2019/521 reg 19.
-- **Lean:** `CPR/Part12/Rest.lean` — `ApplicationFacts` (r 12.12(7) fields)
+- **Lean:** `CPR/Part12/Rest.lean`: `ApplicationFacts` (r 12.12(7) fields)
 - **Confidence:** high
 
-#### r 12.12(9) — "must be way of affidavit"
+#### r 12.12(9): "must be way of affidavit"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(9) On an application against a State, the evidence must be way of affidavit and must—"
 - **justice.gov.uk** (footer "Updated: Friday, 17 November 2023"): the same.
 - **History:** S.I. 2022/101 Sch 2 as made has the same words (checked).
 - **Issue:** The word "by" is missing.
 - **Suggested fix:** read "must be by way of affidavit".
-- **Lean:** `CPR/Part12/Rest.lean` — `ApplicationFacts.affidavit`, `state_needs_affidavit`
+- **Lean:** `CPR/Part12/Rest.lean`: `ApplicationFacts.affidavit`, `state_needs_affidavit`
 - **Confidence:** high
 
-#### r 12.12(9)(c)–(d) — "Foreign and Commonwealth Office"
+#### r 12.12(9)(c)–(d): "Foreign and Commonwealth Office"
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(c)establish that the claim was sent through the Foreign and Commonwealth Office to the Ministry of Foreign Affairs of the State…"; (d) "…when the claim is sent through the Foreign and Commonwealth Office…"
 - **justice.gov.uk** (footer "Updated: Friday, 17 November 2023"): the same.
 - **History:** The FCO became the Foreign, Commonwealth and Development Office in 2020. S.I. 2020/942 amended SIA 1978 s 12(1) and CPR rr 6.43–6.50 accordingly. This text dates from S.I. 2022/101 (6.4.2022).
 - **Issue:** The 2022 text uses the department's old name.
 - **Suggested fix:** read "Foreign, Commonwealth and Development Office" in both places.
-- **Lean:** `CPR/Part12/Rest.lean` — `ApplicationFacts` (`serviceThroughFCOShown`)
+- **Lean:** `CPR/Part12/Rest.lean`: `ApplicationFacts` (`serviceThroughFCOShown`)
 - **Confidence:** high
 
-#### r 12.12(9)(d) — the time "is extended to two months" misstates SIA 1978 s 12(2)
+#### r 12.12(9)(d): the time "is extended to two months" misstates SIA 1978 s 12(2)
 - **Category:** A1 (with A3 effect)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(d)establish that the time for acknowledging service (which is extended to two months by section 12(2) of the Act when the claim is sent through the Foreign and Commonwealth Office…) has expired."
 - **justice.gov.uk** (footer "Updated: Friday, 17 November 2023"): the same.
 - **History:** S.I. 2022/101 Sch 2 (6.4.2022). SIA 1978 s 12(2): "Any time for entering an appearance … shall begin to run two months after the date on which the writ or document is received". Section 12(4) speaks of that time "as extended by subsection (2)".
 - **Issue:** The statute does not make the time two months. It delays the start of the ordinary period by two months after receipt at the Ministry. Worked example: the claim is received on 31 Dec 2025. On the rule's wording the time has expired after 28 Feb 2026. Under s 12(2) the ordinary period (at least 14 days, more under PD 6B for service abroad) only starts running then. So an applicant relying on the parenthesis could seek default judgment two weeks or more early.
 - **Suggested fix:** read "(which, by section 12(2) of the Act, begins to run two months after the date on which the claim is received at the Ministry of Foreign Affairs of the State)".
-- **Lean:** `CPR/Part12/Rest.lean` — `stateAosLastDay` (models the rule's wording; `example : stateAosLastDay (ofYMD 2025 12 31) = ofYMD 2026 2 28`)
+- **Lean:** `CPR/Part12/Rest.lean`: `stateAosLastDay` (models the rule's wording; `example : stateAosLastDay (ofYMD 2025 12 31) = ofYMD 2026 2 28`); `stateAosLastDayStatute`, `stateAosLastDay_before_statute` (the s 12(2) date is always later than the date the rule's wording gives)
 - **Confidence:** high (the statute is clear)
 
-#### r 12.12(10)(e)–(g) — "and" misplaced; (g) run on
+#### r 12.12(10)(e)–(g): "and" misplaced; (g) run on
 - **Category:** A1 (trivial)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(e)'the Judgments Regulation' means …; and (f)'the Lugano Convention' means … signed by the European Community on 30th October 2007; (g) 'the 2005 Hague Convention' means…"
 - **justice.gov.uk** (footer "Updated: Friday, 17 November 2023"): the same.
@@ -361,41 +388,74 @@ There are also many small typographical slips in the official text, listed by Pa
 
 ### Part 13
 
-#### r 13.6(b) — cross-reference to r 12.4(3) is out of date
+#### r 13.6(b): cross-reference to r 12.4(3) is out of date
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(b)the claimant abandoned his claim for that remedy in order to obtain default judgment on request in accordance with rule 12.4(3); and"
 - **justice.gov.uk** (footer "Updated: Wednesday, 14 April 2021"): the same.
 - **History:** Before 6.4.2022, r 12.4(3) was the abandonment provision ("Where a claimant (a) claims any other remedy … but (b) abandons that claim in his request for judgment…"). After the substitution of Part 12 by S.I. 2022/101, that provision is r 12.4(4), and r 12.4(3) now requires an application under Part 23. Part 13 was not updated.
 - **Issue:** r 13.6(b) now points to the rule that requires an application, not the one that allows abandonment in a request.
 - **Suggested fix:** read "rule 12.4(4)" (and, if wished, "their claim").
-- **Lean:** `CPR/Part13/Main.lean` — `AbandonedRemedy`, `restored`, `restored_iff` (read as r 12.4(4))
+- **Lean:** `CPR/Part13/Main.lean`: `additionalRemedyClaimed`, `restored`, `restored_iff`, `abandoned_request_restored` (read as r 12.4(4))
+- **Confidence:** high
+
+### Part 16
+
+#### r 16.3(6)(d): bracket in the wrong place in the name of the 1997 Act
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 10 Dec 2026): "(d)that the defendant may (under section 6 of the Social Security (Recovery of Benefits Act 1997) be liable to pay direct to the Secretary of State part of any award of money made by the court to the claimant against the defendant."
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): the same.
+- **Issue:** The Act is the Social Security (Recovery of Benefits) Act 1997. As printed, the bracket opened before "under" is never closed. Separately, r 16.3(3A) reads "pain suffering and loss of amenity" with no comma after "pain", where r 16.3(3) has "pain, suffering and loss of amenity".
+- **Suggested fix:** read "(under section 6 of the Social Security (Recovery of Benefits) Act 1997)".
+- **Lean:** not modelled (wording only)
+- **Confidence:** high
+
+### Part 17
+
+#### r 17.4(2): "as are already in issue on as a claim"
+- **Category:** A1
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(2) The court may allow an amendment whose effect will be to add or substitute a new claim, but only if the new claim arises out of the same facts or substantially the same facts as are already in issue on as a claim in respect of which the party applying for permission has already claimed a remedy in the proceedings."
+- **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): the same.
+- **History:** The words "as are already in issue on" were inserted by S.I. 2023/105 r 11(4)(b) (6.4.2023). The original "as" before "a claim" was left in.
+- **Issue:** The sentence does not parse. Limitation Act 1980 s 35(5)(a) has "the same facts or substantially the same facts as are already in issue on any claim previously made in the original action", so the second "as" is the surplus word.
+- **Suggested fix:** omit the second "as", so that the paragraph reads "… as are already in issue on a claim in respect of which …".
+- **Lean:** `CPR/Part17/Main.lean`: `LateAmendment` (read without the second "as")
 - **Confidence:** high
 
 ### Part 19
 
-#### r 19.2(3) — "for that person to be party"
+#### r 19.2(3): "for that person to be party"
 - **Category:** A1 (trivial)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(3) The court may order any person to cease to be a party if it is not desirable for that person to be party to the proceedings."
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "…for that person to be a party to the proceedings." (silently corrected)
 - **History:** as substituted by S.I. 2000/221 Sch 2 (2.5.2000); the instrument as made reads "to be party" (checked).
 - **Issue:** The word "a" is missing.
 - **Suggested fix:** read "to be a party".
-- **Lean:** `CPR/Part19/Main.lean` — `r19_2Power` (`.remove`)
+- **Lean:** `CPR/Part19/Main.lean`: `r19_2Power` (`.remove`)
 - **Confidence:** high
 
-#### r 19.2(4) — no connector between (a) and (b) since 2023
+#### r 19.2(4): no connector between (a) and (b) since 2023
 - **Category:** A1 (with A3 effect: the result is ambiguous)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(4) The court may order a new party to be substituted for an existing one if— (a)the existing party's interest or liability has passed to the new party; (b)it is desirable to substitute the new party so that the court can resolve the matters in dispute in the proceedings."
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): the same (no connector).
 - **History:** Until 5.4.2023, (a) ended "; and" (version of r 19.2 as at 5.4.2023, checked). S.I. 2023/105 r 12(2) (6.4.2023): "In rule 19.2(4)(a), at the end, omit 'and'". Nothing was inserted. The explanatory note puts the Part 19 changes under the duty to make rules "simple and simply expressed", and the explanatory memorandum (paras 7.2–7.3) calls them a review "for duplication, clarity and modernisation". Neither says the substitution test was meant to change.
 - **Issue:** Before 2023 both conditions were required. After the bare omission, a reader cannot tell whether (a) and (b) are now alternatives (compare para (2), "(a)…; or (b)…") or still cumulative. Worked example: an assignee to whom the claimant's interest has passed, where substitution is not needed to resolve the matters in dispute. On a disjunctive reading (a) alone lets the court substitute; on the conjunctive reading it cannot. If the omission was meant to change the law, it is a substantive change made in a simplification exercise. If it was not, the "and" (or an "or") needs restoring.
 - **Suggested fix:** decide the intended test and insert "; and" or "; or" at the end of r 19.2(4)(a).
-- **Lean:** `CPR/Part19/Main.lean` — `r19_2Power` (disjunctive), `r19_2_4_conjunctive` (pre-2023 test), `conjunctive_imp_disjunctive`
+- **Lean:** `CPR/Part19/Main.lean`: `r19_2Power` (disjunctive), `r19_2_4_conjunctive` (pre-2023 test), `conjunctive_imp_disjunctive`
 - **Confidence:** high on the facts; medium on which reading was intended
+
+#### r 19.13(6) and (8)(b): "they … as if he were a party"; "they acknowledges"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(6) If a person served with notice of a claim does not acknowledge service of the notice they will be bound by any judgment given in the claim as if he were a party." and "(b)may, provided they acknowledges service—"
+- **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "as if they were a party" in (6); "they acknowledges" in (8)(b).
+- **History:** S.I. 2023/105 r 12(14)(c) and (e)(ii)(aa) (6.4.2023) substituted "they" for "he" once in each paragraph. The second "he" in (6) and the verb in (8)(b) were not changed.
+- **Issue:** Grammar only.
+- **Suggested fix:** read "as if they were a party" and "provided they acknowledge service".
+- **Lean:** not modelled (wording only)
+- **Confidence:** high
 
 ### Part 20
 
-#### r 20.11(3)(b) — "they wishes"
+#### r 20.11(3)(b): "they wishes"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(3) An additional claimant may not enter judgment under paragraph (2)(b) without the court's permission if— (a)they have not satisfied the default judgment…; or (b)they wishes to obtain judgment for any remedy other than a contribution or indemnity."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(b) they wish to obtain judgment…" (silently corrected)
@@ -407,7 +467,7 @@ There are also many small typographical slips in the official text, listed by Pa
 
 ### Part 21
 
-#### r 21.3(2) and (3) — "without the the court's permission"
+#### r 21.3(2) and (3): "without the the court's permission"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): r 21.3(2) "A person may not, without the the court's permission—"; r 21.3(3) "no party may take any further step in the proceedings without the the court's permission until the protected party has a litigation friend."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "without the court's permission" in both places (silently corrected)
@@ -417,26 +477,45 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part21/Main.lean` (r 21.3 model; no effect)
 - **Confidence:** high
 
-#### r 21.12(10)(h)(ii) — "Compensation Recovery Unit or the Department for Work and Pensions"
+#### r 21.12(10)(h)(ii): "Compensation Recovery Unit or the Department for Work and Pensions"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(ii)damages for past financial loss, net of any sums recoverable by the Compensation Recovery Unit or the Department for Work and Pensions."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): the same.
 - **History:** r 21.12(10) inserted by S.I. 2023/105 r 14(13)(i) (6.4.2023), with this wording (checked). r 21.12(8), which (10)(h) follows, reads "…recoverable by the Compensation Recovery Unit of the Department for Work and Pensions".
 - **Issue:** The CRU is part of the DWP. "or" makes it look like two bodies and does not match para (8).
 - **Suggested fix:** read "Compensation Recovery Unit of the Department for Work and Pensions".
-- **Lean:** `CPR/Part21/Main.lean` — r 21.12(10) witness-statement checklist (no effect)
+- **Lean:** `CPR/Part21/Main.lean`: r 21.12(10) witness-statement checklist (no effect)
 - **Confidence:** high
+
+#### r 21.11(9)(a) and (e): a fund of exactly £100,000
+- **Category:** A1
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)if the amount is £100,000 or more, subject to (b) below, the court shall direct the litigation friend to apply to the Court of Protection for the appointment of a deputy …" and "(e)if the Court of Protection so decides, on its own initiative or at the request of the judge hearing the application for investment, an amount exceeding £100,000 may be retained in court and invested in the same way as the fund of a child."
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): the same.
+- **Issue:** Sub-paragraph (a) sends a fund of exactly £100,000 to the Court of Protection. Sub-paragraph (e), which lets that court decide that the money stays in court, covers only an amount "exceeding £100,000". On the words, a fund of exactly £100,000 falls under (a) but outside (e).
+- **Suggested fix:** read "an amount of £100,000 or more" in (e).
+- **Lean:** `CPR/Part21/Main.lean`: `mayRetainInCourt` (treats £100,000 as within (e); marked as a modelling choice)
+- **Confidence:** medium
 
 ### Part 25
 
 #### r 25.14(1) and r 25.18(1): model order "approved in accordance with rule 4(1)"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 12 Dec 2026): r 25.14(1) reads "the model order in the form approved in accordance with rule 4(1), modified as appropriate". r 25.18(1) has the same words for the model search and imaging order.
-- **History:** Part 25 substituted by S.I. 2025/106 (6.4.2025). Same text on justice.gov.uk.
+- **History:** Part 25 substituted by S.I. 2025/106 (6.4.2025). The same instrument (r 5) renumbered r 4(1)–(6) as (2)–(7) and inserted a new r 4(1), so "rule 4(1)" is the number the approval provision had before that renumbering. Same text on justice.gov.uk.
 - **Issue:** Part 4 is a single rule. r 4(1) only says that "“forms” includes model orders". Approval of forms by the Rule Committee is in r 4(2). The cross-reference probably means r 4(2), or r 4 as a whole.
 - **Suggested fix:** read "rule 4(2)" (or "rule 4").
 - **Lean:** not modelled.
 - **Confidence:** medium. A reader could take r 4(1) as the provision that brings model orders within "forms" that are then approved under r 4(2). Committee to decide.
+
+#### r 25.23: conditions lettered (a), (b), (c), (e), (f)
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 12 Dec 2026): "25.23. The court may only make an interim payment order where any of the following conditions are satisfied— (a)the defendant against whom the order is sought has admitted liability … (c)it is satisfied that, if the claim went to trial, the claimant would obtain judgment for a substantial amount of money … (e)the claimant is seeking an order for possession of land …" and "(f)there are two or more defendants …"
+- **justice.gov.uk** (footer "Updated: Friday, 8 December 2023"): the same lettering.
+- **History:** Part 25 was substituted by S.I. 2025/106 (6.4.2025). The lettering follows the former r 25.7(1), whose sub-paragraph (d) had been revoked.
+- **Issue:** There is no sub-paragraph (d) in a rule made in 2025.
+- **Suggested fix:** re-letter (e) and (f) as (d) and (e), with the consequential change in the closing words of the rule.
+- **Lean:** `CPR/Part25/PaymentsAndSecurity.lean`: `Conditions` (keeps the printed letters)
+- **Confidence:** high
 
 ### Part 26
 
@@ -474,7 +553,7 @@ There are also many small typographical slips in the official text, listed by Pa
   - The parenthesis now closes at the end of the third bullet as well as the fourth.
   - The third bullet describes the damages test as damages "in respect of those repairs or other work". The operative rule, r 26.9(1)(b)(iii), says "the value of any other claim for damages", and the new fourth bullet uses that wording too.
 - **Suggested fix:** read "Renting Homes"; delete ")" after the third bullet; in the third bullet read "the financial value of any other claim for damages is not more than £1,000".
-- **Lean:** `CPR/Part27/Main.lean`, `## Source check` (lines 60–64). The operative test is modelled by `Part26.Claim.repairWithinSmall`.
+- **Lean:** `CPR/Part27/Main.lean`, `## Source check`. The operative test is modelled by `Part26.Claim.repairWithinSmall`.
 - **Confidence:** high
 
 #### Note after r 27.14: stale reference to r 26.7(3) consent allocation
@@ -485,8 +564,39 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** the note has been in the text since 1999, when r 26.7(3) required consent to allocate above a track's limit. Part 26 was substituted by S.I. 2023/572 (1.10.2023). The new Part 26 has no consent rule, and r 26.7(3) is now about allocation after mediation. Consent-to-small-claims in r 27.14(5)–(6) was removed in 2013 (S.I. 2013/262 r 9(c)).
 - **Issue:** The note points to a power that no longer exists and could mislead parties into thinking that consent allows allocation above a track's limit, or is needed for it. Under the current rules, the parties' views are only a factor (r 26.13(1)(h)).
 - **Suggested fix:** omit the note.
-- **Lean:** `CPR/Part26/Main.lean`, `Claim.mayAllocate` (line 810, docstring); `CPR/Part27/Main.lean` `## Source check`. The note is not modelled as law.
+- **Lean:** `CPR/Part26/Main.lean`, `Claim.mayAllocate` (docstring); `CPR/Part27/Main.lean` `## Source check`. The note is not modelled as law.
 - **Confidence:** high
+
+#### r 27.15(1), r 45.14(1) and (2): "as if the claim been allocated"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): r 27.15(1) "… the costs which may be allowed are those applicable to the track to which the claim is reallocated, as if the claim been allocated to that track at the outset." r 45.14(1) has the same closing words, and r 45.14(2) has "as if the claim been assigned to that band at the outset."
+- **justice.gov.uk** (footers "Updated: Sunday, 1 October 2023" for Part 27 and "Updated: Saturday, 6 April 2024" for Part 45): the same.
+- **History:** Substituted or inserted on 1.10.2023 by S.I. 2023/572.
+- **Issue:** "had" is missing in all three places.
+- **Suggested fix:** read "as if the claim had been allocated" and "as if the claim had been assigned".
+- **Lean:** `CPR/Part45/Main.lean`: `costsOnReallocation`
+- **Confidence:** high
+
+### Part 29
+
+#### r 29.1: a paragraph "(2)" with no "(1)"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "29.1 This Part contains general provisions about management of cases allocated to the multi-track and applies only to cases allocated to that track. … (2) When drafting case management directions both the parties and the court should take as their starting point any relevant model directions and standard directions …"
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): the same.
+- **Issue:** The first paragraph is not numbered.
+- **Suggested fix:** number the first paragraph "(1)".
+- **Lean:** not modelled (numbering only)
+- **Confidence:** high
+
+#### r 29.8(b): "a listing hearing under rule 29.6(3)"
+- **Category:** A2
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "29.8 As soon as practicable after— (a)each party has filed a completed pre-trial check list; (b)the court has held a listing hearing under rule 29.6(3); or (c)the court has held a pre-trial review under rule 29.7, the court will—"
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): the same.
+- **History:** r 29.6(3) was substituted by S.I. 2005/2292 r 33(a) (1.10.2005). It now reads "(3) If no party files the completed pre-trial checklist by the date specified, the court will order that unless a completed pre-trial checklist is filed within 7 days from service of that order, the claim, defence and any counterclaim will be struck out without further order of the court." The power to hold a hearing where one party files and another does not is in r 29.6(4).
+- **Issue:** r 29.6(3) has provided for no hearing since 2005, so limb (b) refers to a hearing that the cited paragraph does not provide for.
+- **Suggested fix:** read "the court has held a hearing under rule 29.6(4)".
+- **Lean:** `CPR/Part29/Main.lean`: `ListingEvents`
+- **Confidence:** high (the reference is out of date); medium (the fix)
 
 ### Part 31
 
@@ -501,7 +611,7 @@ There are also many small typographical slips in the official text, listed by Pa
   - Since S.I. 2024/106 r 8 (6.4.2024), r 31.5(2) also covers intermediate-track claims, which the note does not mention.
 - **Issue:** The note's cross-reference to r 28.3 has been wrong since 1 October 2023.
 - **Suggested fix:** read "under rule 28.2, rule 28.7 or rule 28.14, which deal with directions in relation to cases on the fast track and the intermediate track, and under rule 29.2 …", or omit the note.
-- **Lean:** `CPR/Part31/Main.lean`, `## Source check` (lines 79–82); not modelled.
+- **Lean:** `CPR/Part31/Main.lean`, `## Source check`; not modelled.
 - **Confidence:** high
 
 #### r 31.23 heading: "False, disclosure statements"
@@ -514,33 +624,55 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** n/a
 - **Confidence:** medium. It is on the legislation.gov.uk transcription of the S.I. as made; the printed copy was not checked.
 
+### Part 34
+
+#### r 34.17(2)(b)(ii): "Foreign and Commonwealth Office"
+- **Category:** A2
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(ii)the requesting state is not a party to the Hague Evidence Convention, by a Letter of Request submitted via the Foreign and Commonwealth Office."
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): the same.
+- **History:** r 34.17 was substituted by S.I. 2020/747 r 9(4) with effect from 31.12.2020. The Foreign, Commonwealth and Development Office had replaced the Foreign and Commonwealth Office in September 2020.
+- **Issue:** The department's old name. The same point arises on r 12.12(9)(c)–(d) and the note to r 6.40.
+- **Suggested fix:** read "Foreign, Commonwealth and Development Office".
+- **Lean:** not modelled (wording only)
+- **Confidence:** high
+
 ### Part 39
 
 #### r 39.9(4): "rule 39(2)" (both sites)
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 13 Dec 2026): "(4) Where the person requiring the transcript or transcripts is not a party to the proceedings and the hearing or any part of it was held in private under rule 39(2), paragraph (3) of this rule does not apply unless the court so orders."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): identical ("under rule 39(2)").
-- **History:** rr 39.8–39.10 inserted by S.I. 2019/342 r 9 (6.4.2019). Not amended since.
+- **History:** rr 39.8–39.10 inserted by S.I. 2019/342 r 9 (6.4.2019). Not amended since. The slip is in S.I. 2019/342 r 9 as made.
 - **Issue:** There is no "rule 39"; the CPR number rules "39.N". The power to sit in private is in r 39.2(3), so the intended reference is to r 39.2.
 - **Suggested fix:** read "under rule 39.2" (or "rule 39.2(3)").
-- **Lean:** `CPR/Part39/Main.lean`, `TranscriptRequest.entitled` (line 613, "Modelling choice" docstring reading it as r 39.2), `nonparty_private_needs_order` (line 617).
+- **Lean:** `CPR/Part39/Main.lean`, `TranscriptRequest.entitled` ("Modelling choice" docstring reading it as r 39.2), `nonparty_private_needs_order`.
 - **Confidence:** high
 
-### Part 41 — Damages
+#### r 39.1(1)(a): "has the right be, heard"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 13 Dec 2026): "(a)“hearing” means the occasion on which any interim or final decision is or may be made by a judge, at which a person is, or has the right be, heard in person, by telephone, by video or by any other means which permits simultaneous communication; and"
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): the same.
+- **History:** Substituted by S.I. 2023/788 r 21(1) (1.10.2023).
+- **Issue:** "to" is missing and the comma is misplaced.
+- **Suggested fix:** read "is, or has the right to be, heard".
+- **Lean:** not modelled (wording only)
+- **Confidence:** high
 
-#### r 41.3A(3)(a) — "control of money received by a child or patient"
+### Part 41
+
+#### r 41.3A(3)(a): "control of money received by a child or patient"
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "when it gives directions under rule 21.11 (control of money received by a child or patient)"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): same.
 - **History:** r 41.3A was inserted by S.I. 2006/3435 r 9 (in force 6 April 2007). Part 21 was substituted by S.I. 2007/2204 (in force 1 October 2007), which replaced "patient" with "protected party". r 21.11's heading is now "Control of money recovered by or on behalf of a child or protected party".
 - **Issue:** The gloss on r 21.11 uses the pre-Mental Capacity Act word "patient" and an old heading. It was not updated when Part 21 was replaced six months after r 41.3A was made.
 - **Suggested fix:** Read "(control of money recovered by or on behalf of a child or protected party)".
-- **Lean:** `CPR/Part41/Main.lean` — `ApportionmentOccasion.rule21_11Directions` (docstring).
+- **Lean:** `CPR/Part41/Main.lean`: `ApportionmentOccasion.rule21_11Directions` (docstring).
 - **Confidence:** high.
 
-### Part 42 — Change of Solicitor
+### Part 42
 
-#### r 42.4(1)(a)(iii) — "has ceased to practice"
+#### r 42.4(1)(a)(iii): "has ceased to practice"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(iii)has ceased to practice; or"
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): same.
@@ -550,113 +682,123 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** not modelled.
 - **Confidence:** high (low importance).
 
-### Part 44 — General Rules about Costs
+### Part 44
 
-#### r 44.1(1) "authorised court officer", head (iii) — "the the Family Court"
+#### r 44.1(1) "authorised court officer", head (iii): "the the Family Court"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(iii) the the Family Court;"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(iii) the Family Court;"
 - **History:** As substituted by S.I. 2013/262, head (iii) read "the Principal Registry of the Family Division; or". S.I. 2014/407 r 18(a), as made, says: "for “Principal Registry of the Family Division; or” substitute “the Family Court;”" (in force 22 April 2014). The "the" before the replaced words survives.
 - **Issue:** The amending instrument itself doubles the article, so legislation.gov.uk has applied it correctly. justice.gov.uk silently corrects it.
 - **Suggested fix:** Read "the Family Court;".
-- **Lean:** `CPR/Part44/Main.lean` — `CostsOfficer`.
+- **Lean:** `CPR/Part44/Main.lean`: `CostsOfficer`.
 - **Confidence:** high.
 
-### Part 45 — Fixed Costs
+### Part 45
 
-#### r 45.15(b) — "apples"
+#### r 45.15(b): "apples"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "rule 36.24 apples instead of the relevant Section."
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): same.
 - **History:** S.I. 2023/572 r 15 and Sch 3 (Part 45 substituted, 1 October 2023). The misprint is in Sch 3 as made.
 - **Issue:** Typo.
 - **Suggested fix:** Read "applies".
-- **Lean:** `CPR/Part45/Main.lean` — `governingRule`; module docstring "Points where the printed text is defective".
+- **Lean:** `CPR/Part45/Main.lean`: `governingRule`; module docstring "Points where the printed text is defective".
 - **Confidence:** high.
 
-#### r 45.37(a) — both limbs numbered "(i)"
+#### r 45.37(a): both limbs numbered "(i)"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(i)on the papers, Stage 3 Type A fixed costs; or (i)at a hearing, Stage 3 Type A and B fixed costs;"
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): same.
 - **History:** S.I. 2023/572 Sch 3 as made, which has the same duplicate. In the lead-in, "36.30" was substituted for "36.29" by S.I. 2024/106 r 9(6) (6 April 2024).
 - **Issue:** Wrong numbering. Compare r 45.30(b)(i)–(iii).
 - **Suggested fix:** Renumber the second limb "(ii)".
-- **Lean:** `CPR/Part45/Protocols.lean` — `r45_37`.
+- **Lean:** `CPR/Part45/Protocols.lean`: `r45_37`.
 - **Confidence:** high.
 
-#### r 45.50(4) — lettering of the specialist-advice conditions
+#### r 45.50(4): lettering of the specialist-advice conditions
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)legal advice is obtained from, or a statement of case is drafted by— (b)a specialist legal representative … ; or (c)the intended trial advocate; and (d)the use of that person … is justified."
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): same.
 - **History:** S.I. 2023/572 Sch 3 as made. The parallel r 45.46(2) in the same Schedule is correctly structured as (a)(i), (a)(ii), (b).
 - **Issue:** (b) and (c) are sub-limbs of (a) and should be (i) and (ii). As printed, (a) is an incomplete sentence and the "or"/"and" structure is unclear.
 - **Suggested fix:** Re-letter as in r 45.46(2): (a) "… drafted by—" (i) specialist …; or (ii) intended trial advocate; and (b) "the use of that person … is justified".
-- **Lean:** `CPR/Part45/Tracks.lean` — `itSpecialistStageAllowed`.
+- **Lean:** `CPR/Part45/Tracks.lean`: `itSpecialistStageAllowed`.
 - **Confidence:** high.
 
-#### r 45.51(1)(a) and (2)(c) — "stages S8 and 9"
+#### r 45.51(1)(a) and (2)(c): "stages S8 and 9"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)if there has been a trial, those fees appropriate in stages S8 and 9; and (b)if appropriate, those costs specified in stages S2, S7, S9, S12, S13 and S14."; (2)(c) "… in stages S8 and 9; and" with (2)(d) "… stages S9, S12, S13 and S14."
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): same.
 - **History:** S.I. 2023/572 Sch 3 as made.
 - **Issue:** "9" lacks the "S" prefix. Also, S9 (another legal representative attending trial, per PD 45 Table 14) appears in both (a) and (b). Meanwhile the trial advocacy fees, S10 ("Advocacy fee: day 1") and S11 (subsequent days), are named nowhere in r 45.51(1)–(2). This suggests the reference may have been meant to cover the advocacy stages, not merely "S9".
 - **Suggested fix:** At minimum read "stages S8 and S9". The Committee may wish to confirm whether "stages S8, S10 and S11" (or "S8 to S11") was intended.
-- **Lean:** `CPR/Part45/Tracks.lean` — `itCostsAfterPreliminaryIssue` (the model reads "S8 and S9").
+- **Lean:** `CPR/Part45/Tracks.lean`: `itCostsAfterPreliminaryIssue` (the model reads "S8 and S9").
 - **Confidence:** high that the text is defective; medium on what was intended.
 
-#### r 45.54(1) — stray ")"
+#### r 45.54(1): stray ")"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "45.54.—(1) ) In Table 15, the reference to the number of defendants is to the number of active defendants …"
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): same.
 - **History:** S.I. 2023/572 Sch 3 as made, which has the same stray parenthesis.
 - **Issue:** Typographical error.
 - **Suggested fix:** Delete the second ")".
-- **Lean:** `CPR/Part45/NoiseInducedHearingLoss.lean` — Table 15 docstrings (`r 45.54(1)`).
+- **Lean:** `CPR/Part45/NoiseInducedHearingLoss.lean`: Table 15 docstrings (`r 45.54(1)`).
 - **Confidence:** high.
 
-#### PD 45 observation — Table 1 row A "complexity bands 1, 2 of 3"
-- **Category:** A1-type (PD 45, not on legislation.gov.uk)
+#### PD 45 observation: Table 1 row A "complexity bands 1, 2 of 3"
+- **Category:** A1 (PD 45, not on legislation.gov.uk)
 - **PD 45 text** (justice.gov.uk PD 45 page, as served 14 Dec 2026): "A. A claim which would normally be or is assigned to complexity bands 1, 2 of 3 of Table 12"
 - **Issue:** Typo for "1, 2 or 3".
 - **Suggested fix:** Read "complexity bands 1, 2 or 3".
-- **Lean:** `CPR/Part45/Tracks.lean` — `table1`.
+- **Lean:** `CPR/Part45/Tracks.lean`: `table1`.
 - **Confidence:** high.
 
-### Part 46 — Costs: Special Cases
+#### r 45.59: "of a type in mentioned in"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "45.59. Subject to rule 45.15A, in a claim to which Section VI applies, the court may allow a claim for a disbursement of a type in mentioned in paragraphs (a) and (b)—"
+- **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): the same.
+- **History:** Words substituted by S.I. 2024/839 r 11(9) (1.10.2024).
+- **Issue:** Surplus "in". Separately, r 45.1(7)(b)(ii) names "the Pre-action Protocol for Low Value Personal Injury Claims (Employers’ Liability and Public Liability) Claims", with "Claims" twice.
+- **Suggested fix:** read "of a type mentioned in"; in r 45.1(7)(b)(ii) omit the first "Claims".
+- **Lean:** not modelled (wording only)
+- **Confidence:** high
 
-#### r 46.23(4)(a) — "an order under paragraph (2)"
+### Part 46
+
+#### r 46.23(4)(a): "an order under paragraph (2)"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)the court makes an order under paragraph (2) against a legally represented party; and"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): same.
 - **History:** Section VIII (r 46.23) was inserted by S.I. 2022/783 r 18(2), in force 1 October 2022. The cross-reference is in the instrument as made.
 - **Issue:** Paragraph (2) confers no power; it says no party "is entitled to an order for costs". The power to make a costs order is in paragraph (3). As printed, the notification duty attaches to an order that cannot be made. Compare r 44.8, which (4) copies.
 - **Suggested fix:** Read "an order under paragraph (3)".
-- **Lean:** `CPR/Part46/Review.lean` — `EnvironmentalReview.notifiedInTime` (modelling choice reads (3)).
+- **Lean:** `CPR/Part46/Review.lean`: `EnvironmentalReview.notifiedInTime` (modelling choice reads (3)).
 - **Confidence:** high.
 
-#### r 46.23(3) — "the conduct of a party"
+#### r 46.23(3): "the conduct of a party"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "The court may make an order for costs against a party if satisfied that the conduct of a party or that party’s legal representative, before or during the proceedings, was unreasonable or improper."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): same.
 - **History:** S.I. 2022/783 r 18(2) as made (1 October 2022).
 - **Issue:** The second "a party" is indefinite. Read literally, unreasonable conduct by any party (or its lawyer) would allow a costs order against any other party in an environmental review claim. The evident intent is that the paying party's own conduct must justify the order.
 - **Suggested fix:** Read "if satisfied that the conduct of that party or that party’s legal representative …".
-- **Lean:** `CPR/Part46/Review.lean` — `EnvironmentalReview.Proposed.mayOrder` (the `unreasonableOrImproper` field is the paying party's conduct, i.e. the intended reading).
+- **Lean:** `CPR/Part46/Review.lean`: `EnvironmentalReview.Proposed.mayOrder` (the `unreasonableOrImproper` field is the paying party's conduct, i.e. the intended reading).
 - **Confidence:** medium (the drafting is ambiguous rather than plainly wrong).
 
-### Part 47 — Procedure for Detailed Assessment of Costs and Default Provisions
+### Part 47
 
-#### r 47.18(5) — "Where paragraph (3) does not apply"
+#### r 47.18(5): "Where paragraph (3) does not apply"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 11 Dec 2026): "(5) Where paragraph (3) does not apply, the court will, on receipt of the request for assessment provisionally assess the costs without the attendance of the solicitor, unless it considers that a hearing is necessary."
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): same.
-- **History:** The same words appear in old r 47.17(5) (legislation.gov.uk point-in-time text for 2010). They were re-enacted unchanged as r 47.18 by S.I. 2013/262 Sch 1. S.I. 2013/534 Sch para 2(e)–(f) amended only (1) and (3).
+- **History:** The same words appear in old r 47.17(5) (legislation.gov.uk point-in-time text for 2010). They were re-enacted unchanged as r 47.18 by S.I. 2013/262 Sch. S.I. 2013/534 Sch para 2(e)–(f) amended only (1) and (3).
 - **Issue:** Paragraph (3) applies whenever notice of the client's interest has been given. Paragraph (4) gives a hearing only where the solicitor certifies that the client wishes to attend. So where notice of interest has been given but there is no (4) certificate, neither (4) nor (5) says what the court does. The usual case, provisional assessment, is then unprovided for. "Paragraph (4)" would close the gap. Compare r 47.19(4), which makes provisional assessment the default.
 - **Suggested fix:** Read "Where paragraph (4) does not apply".
-- **Lean:** `CPR/Part47/Rest.lean` — `LegalAidRequest.firstStep` (returns `notSpecified` for that case), `LegalAidRequest.attend_means_hearing`.
+- **Lean:** `CPR/Part47/Rest.lean`: `LegalAidRequest.firstStep` (returns `notSpecified` for that case), `LegalAidRequest.attend_means_hearing`.
 - **Confidence:** medium (long-standing wording; the gap is real but the intended reference is inferred).
 
-#### r 47.8(4) — "the paying party were the Legal Services Commission"
+#### r 47.8(4): "the paying party were the Legal Services Commission"
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 11 Dec 2026): "Where the costs to be assessed in a detailed assessment are payable out of the Community Legal Service Fund, this rule applies as if the receiving party were the solicitor to whom the costs are payable and the paying party were the Legal Services Commission."
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): same.
@@ -666,7 +808,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** not modelled.
 - **Confidence:** medium (the retention may be deliberate for legacy cases, but the named body is defunct).
 
-#### r 47.18 heading and (1) — "Community Legal Services Fund"
+#### r 47.18 heading and (1): "Community Legal Services Fund"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 11 Dec 2026): r 47.18(1) "… which are payable out of the Community Legal Services Fund …"; but r 47.8(4), the Section VI heading and r 47.19(1) say "Community Legal Service Fund".
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): same.
@@ -676,21 +818,21 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** not modelled.
 - **Confidence:** high (low importance).
 
-### Part 48 — LASPO transitional provision for pre-commencement funding arrangements
+### Part 48
 
-#### r 48.2(2)(c)(v) and (d) — unclosed parenthesis and wrong punctuation
+#### r 48.2(2)(c)(v) and (d): unclosed parenthesis and wrong punctuation
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(v)harassment, where the defendant is a news publisher." and "(d)“a mesothelioma claim” is a claim for damages in respect of diffuse mesothelioma (within the meaning of the Pneumoconiosis etc. (Workers’ Compensation) Act 1979; and"
 - **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): same.
-- **History:** S.I. 2013/262 Sch 1 as made has the same text.
+- **History:** S.I. 2013/262 Sch as made has the same text.
 - **Issue:** The parenthesis opened before "within the meaning" is never closed. Definition (c) ends with a full stop in the middle of the list.
 - **Suggested fix:** Read "… Act 1979); and" in (d) and "news publisher;" in (c)(v).
 - **Lean:** not modelled.
 - **Confidence:** high (low importance).
 
-### Part 51 — Transitional Arrangements and Pilot Schemes
+### Part 51
 
-#### Part 51 heading — "Transitional Arrangements" with no transitional rule left
+#### Part 51 heading: "Transitional Arrangements" with no transitional rule left
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 12 Dec 2026): "PART 51 [Transitional Arrangements and Pilot Schemes]"; "51.1. . . . ." (omitted).
 - **History:** the heading was substituted on 15.10.2001 by S.I. 2001/2792, r 5(a). r 51.1, the only transitional provision, was omitted on 6.4.2021 by S.I. 2021/117, r 12(1). What remains is r 51.2 (pilot schemes) and r 51.3 (coronavirus or other emergency).
@@ -699,9 +841,9 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part51/Main.lean`: module docstring (status table, r 51.1 omitted)
 - **Confidence:** medium (harmless, and a matter of tidiness)
 
-### Part 52 — Appeals
+### Part 52
 
-#### r 52.11(3) — "the test … under rule 52.6(2)"
+#### r 52.11(3): "the test … under rule 52.6(2)"
 - **Category:** A1
 - **Official text:** "…such a direction shall not be given unless the test for the grant of permission to appeal under rule 52.6(2) is met."
 - **justice.gov.uk** (footer 1 October 2023): the same.
@@ -711,9 +853,9 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part52/JudicialReview.lean`: `mayDirectNoEffect`, `noEffect_needs_test`
 - **Confidence:** high
 
-### Part 53 — Media and Communications Claims
+### Part 53
 
-#### r 53.5(2) — headings of rr 24.4–24.6 cited in brackets are from the old Part 24
+#### r 53.5(2): headings of rr 24.4–24.6 cited in brackets are from the old Part 24
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "In proceedings for summary disposal under sections 8 and 9 of the Act, rules 24.4 (procedure), 24.5 (evidence) and 24.6 (directions) apply."
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): the same.
@@ -723,9 +865,9 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part53/Main.lean`: `appliedPart24Rules`
 - **Confidence:** high (that the descriptions are stale); medium (whether any substantive change is wanted)
 
-### Part 54 — Judicial Review and Statutory Review
+### Part 54
 
-#### Part 54 heading — "and Statutory Review" with no statutory review Section
+#### Part 54 heading: "and Statutory Review" with no statutory review Section
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "PART 54 [JUDICIAL REVIEW AND STATUTORY REVIEW]". The Sections are "I JUDICIAL REVIEW", "II - PLANNING COURT" and "III ENVIRONMENTAL REVIEW UNDER THE ENVIRONMENT ACT 2021".
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): the same heading.
@@ -735,7 +877,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part54/Main.lean`: module docstring.
 - **Confidence:** medium (the facts are certain; whether the heading should change is a judgement for the Committee)
 
-#### r 54.5(7) — "public services contract"
+#### r 54.5(7): "public services contract"
 - **Category:** A1
 - **Official text:** "…a failure by a competent authority to comply with the Public Service Obligations in Transport Regulations 2023 in deciding to enter into a public services contract or make a general rule, the claim form must be filed within the applicable time period specified in regulation 24(1) of those Regulations."
 - **History:** inserted on 6.4.2024 by S.I. 2024/106, r 10(2)(b). The words "public services contract" appear in the S.I. as made. The Regulations are S.I. 2023/1369. Reg 2 defines "public service contract", and reg 24(1) refers to "deciding to enter into a public service contract or make a general rule".
@@ -744,9 +886,9 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part54/Main.lean`: `Kind.transportPSO`
 - **Confidence:** high (the effect is trivial)
 
-### Part 55 — Possession Claims
+### Part 55
 
-#### r 55.45 — no paragraph (4); no "or" in (3)
+#### r 55.45: no paragraph (4); no "or" in (3)
 - **Category:** A1
 - **Official text:** r 55.45(3)(a) "…has been made (and not disposed of) in connection with the occupation contract…;" (b) "…where the issue of retaliatory possession has been raised under section 217 of the 2016 Act;" (c) "…where a defence based on the defendant’s Convention rights is raised." The text then continues "(5) The court is to give all parties not less than 14 days’ notice…"
 - **History:** inserted on 1.12.2022 by S.I. 2022/783. The printed S.I. has the same gap from (3) to (5) and no conjunction between (3)(b) and (3)(c).
@@ -755,7 +897,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part55/Accelerated.lean`: r 55.45 block (status table: "the page has no paragraph (4)")
 - **Confidence:** high
 
-#### rr 55.A1 and 55.29 — spent coronavirus provisions
+#### rr 55.A1 and 55.29: spent coronavirus provisions
 - **Category:** A2
 - **Official text:** r 55.29(1): possession proceedings "…are stayed until [20 September 2020]". r 55.A1(1): "Practice Direction 55C makes provision for how claims under this Part (including appeals) are to proceed following the expiry of the stay provided for by rule 55.29."
 - **History:** r 55.29 was inserted on 25.6.2020 (S.I. 2020/582), and r 55.A1 on 23.8.2020 (S.I. 2020/751).
@@ -764,7 +906,26 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part55/Main.lean`: r 55.29 block (`stayEnds`)
 - **Confidence:** medium (it is a judgement whether any residual claims still need them)
 
-### Part 57: Probate, inheritance, presumption of death and guardianship of missing persons
+#### r 55.10(3)–(3A): "paragraph 2(b)"; no contents prescribed for the notice to a chargee
+- **Category:** A1
+- **Official text** (legislation.gov.uk, current to 12 Dec 2026): "(3) The notice referred to in paragraph (2)(a) must— (a)state that a possession claim for the property has started; (b)show the name and address of the claimant, the defendant and the court which issued the claim form; and (c)give details of the hearing." and "(3A) The notice referred to in paragraph 2(b) must contain the information in paragraph (3) and must state the full address of the property."
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): the same.
+- **History:** Paragraph (3A) was inserted by S.I. 2009/2092 r 11(c) (1.10.2009). Paragraph (2)(c) (notice to any registered proprietor of a registered charge) was added later.
+- **Issue:** "paragraph 2(b)" should be "paragraph (2)(b)". More substantially, paragraphs (3) and (3A) prescribe the contents of the notices under (2)(a) and (2)(b) only. Nothing says what the notice to a chargee under (2)(c) must contain.
+- **Suggested fix:** read "paragraph (2)(b) or (c)" in (3A).
+- **Lean:** `CPR/Part55/Main.lean`: `NoticeContents`
+- **Confidence:** high (the typographical point); medium (the gap for (2)(c))
+
+#### r 55.16(1A)(a): "in accordance either with paragraph (2) or rule 55.18(1)"
+- **Category:** A1
+- **Official text** (legislation.gov.uk, current to 12 Dec 2026): "(1A) If— (a)the judge directs that a date be fixed for hearing in accordance either with paragraph (2) or rule 55.18(1); and (b)the claim has not been brought in the County Court hearing centre which serves the address where the land is situated, …"
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): the same.
+- **Issue:** The power to direct that a date be fixed for a hearing is in r 55.16(1)(b)(i). Paragraph (2) lists the matters of which the judge must be satisfied and contains no such power.
+- **Suggested fix:** read "in accordance either with paragraph (1)(b) or rule 55.18(1)".
+- **Lean:** `CPR/Part55/Accelerated.lean` (docstring)
+- **Confidence:** medium to high
+
+### Part 57
 
 #### r 57.4(4): "Rule 15(4)"
 - **Category:** A1
@@ -773,7 +934,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** Wording as made: Part 57 inserted 15 Oct 2001 by S.I. 2001/1388, Sch (checked as made). Never amended.
 - **Issue:** There is no "rule 15(4)". The rule meant is r 15.4, which the same sentence goes on to name.
 - **Suggested fix:** read "Rule 15.4".
-- **Lean:** `CPR/Part57/Main.lean` — `defenceDeadline` (read as r 15.4)
+- **Lean:** `CPR/Part57/Main.lean`: `defenceDeadline` (read as r 15.4)
 - **Confidence:** high
 
 #### r 57.9(4): "rule 3.1(2)(e)" now points to the wrong power
@@ -783,7 +944,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** On 1 Oct 2024 S.I. 2024/839, r 5(1)(a), relettered r 3.1(2): old (bb) became (c), and old (c)–(ll) became (d)–(n). The power to "direct that part of any proceedings (such as a counterclaim) be dealt with as separate proceedings" is now r 3.1(2)(f). Current r 3.1(2)(e) is "hold a hearing and receive evidence by telephone…". S.I. 2026/817, r 13(4), amended r 57.9(4)(a)–(b) from 1 Oct 2026 but did not change this reference.
 - **Issue:** The cross-reference names the telephone-hearing power, not the power to order separate proceedings.
 - **Suggested fix:** read "rule 3.1(2)(f)".
-- **Lean:** `CPR/Part57/Main.lean` — `ApplicationOutcome`
+- **Lean:** `CPR/Part57/Main.lean`: `ApplicationOutcome`
 - **Confidence:** high
 
 #### r 57.15(2): "Family Proceedings Rules 1991"
@@ -793,10 +954,19 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** Section IV was inserted 2 Dec 2002 by S.I. 2002/2058. The words "Practice Direction 40B" were substituted by S.I. 2009/3390 (6 Apr 2010), and the 1991 reference was never updated. The Family Proceedings Rules 1991 were replaced by the Family Procedure Rules 2010 (S.I. 2010/2955) from 6 Apr 2011. The parallel provisions added later already cite the 2010 Rules: r 57.18(2) (2014) and r 57.26(2) (2019).
 - **Issue:** The official text points to revoked rules. justice.gov.uk has updated the text unofficially, but it gives the wrong title: no instrument called "Family Proceedings Rules 2010" exists.
 - **Suggested fix:** read "Part 29 of the Family Procedure Rules 2010", as in r 57.26(2).
-- **Lean:** `CPR/Part57/OtherSections.lean` — `OrdersRegime`
+- **Lean:** `CPR/Part57/OtherSections.lean`: `OrdersRegime`
 - **Confidence:** high
 
-### Part 59: Circuit Commercial Courts
+#### r 57.17(2): "the Presumption of Death Act 2013 Act"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(2) In this Section, terms used in the Presumption of Death Act 2013 Act have the meaning given by that Act, and—"
+- **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): the same.
+- **Issue:** "Act" is printed twice.
+- **Suggested fix:** omit the second "Act".
+- **Lean:** not modelled (wording only)
+- **Confidence:** high
+
+### Part 59
 
 #### r 59.7(1): "rules 12.10 and 12.11" (pre-2022 Part 12 numbering)
 - **Category:** A2
@@ -805,10 +975,10 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** Wording as made (S.I. 2001/4015, Sch 3). Part 12 was substituted from 6 Apr 2022 by S.I. 2022/101, Sch 2. The rule on default judgment by application (old r 12.10) is now r 12.11, and the supplementary provisions (old r 12.11) are now r 12.12. Current r 12.10 is "Procedure for obtaining a default judgment for costs only". The consequential update was made in r 58.8(2) (S.I. 2022/783, r 24, 1 Oct 2022) and in r 59.4(3) and r 59.8 (S.I. 2023/788, r 28), but not here.
 - **Issue:** Paragraphs (2)–(3) (application needed where no particulars and no acknowledgment; application may be made without notice) are said to modify the costs-only rule and the application rule, instead of the application rule and the supplementary rule.
 - **Suggested fix:** read "rules 12.11 and 12.12".
-- **Lean:** `CPR/Part59/Main.lean` — `procedure`, `no_particulars_needs_application` (r 59.7(2) read as modifying current r 12.11)
+- **Lean:** `CPR/Part59/Main.lean`: `procedure`, `no_particulars_needs_application` (r 59.7(2) read as modifying current r 12.11)
 - **Confidence:** high
 
-### Part 61: Admiralty claims
+### Part 61
 
 #### r 61.4(6): "A collision statement case must—"
 - **Category:** A1
@@ -830,7 +1000,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** none
 - **Confidence:** medium (the meaning is clear in context; this is a drafting tidy-up)
 
-### Part 62: Arbitration claims
+### Part 62
 
 #### r 62.16(5): "jursidiction"
 - **Category:** A1
@@ -842,7 +1012,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part62/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 64: Estates, trusts and charities
+### Part 64
 
 #### r 64.5(2), r 64.6: Charities Act 1993 s 33 and "the Charity Commissioners"
 - **Category:** A2
@@ -851,10 +1021,10 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** Section II as made (S.I. 2002/2058). The Charities Act 1993 was repealed and consolidated by the Charities Act 2011 (Sch 10, from 14 Mar 2012). Section 33 is now s 115, and "charity proceedings" is defined in s 115(8). Section 115(5) now gives leave to "one of the judges of the High Court attached to the Business and Property Division" (S.I. 2026/723, from 1 Oct 2026). The Charity Commissioners were replaced by the Charity Commission (Charities Act 2006, s 6; now Charities Act 2011, s 13).
 - **Issue:** Section II of Part 64 refers to a repealed Act and an abolished body. It still works through the Interpretation Act 1978 and the transitional provisions, but r 64.6(3)–(5) require "the Commissioners" to be made defendants and to file reasons, and no body of that name exists.
 - **Suggested fix:** read "the Charities Act 2011", "section 115(8)", "section 115(5)", and "the Charity Commission for England and Wales" (with "the Commission" for "the Commissioners" throughout r 64.6).
-- **Lean:** `CPR/Part64/Main.lean` — r 64.5(2) note and `CharityApplication` (module docstring)
+- **Lean:** `CPR/Part64/Main.lean`: r 64.5(2) note and `CharityApplication` (module docstring)
 - **Confidence:** high
 
-### Part 65: Proceedings relating to anti-social behaviour and harassment
+### Part 65
 
 #### r 65.28(2): "(a)(i) or (ii)" and the note about "the property"
 - **Category:** A1
@@ -863,7 +1033,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** Inserted 22 Apr 2014 by S.I. 2014/407, r 28(e)(iv). Both slips are in the S.I. as made. The wording follows r 65.43(2A), whose limbs really are (b)(i) and (ii), and the r 65.14(1) note on demotion claims, which concern property.
 - **Issue:** Paragraph (2) has limbs (a) and (b), not (a)(i) and (ii). A harassment claim under s 3 of the 1997 Act concerns no property, so the note's test does not fit. The paragraph also says "the application" for what is a "claim".
 - **Suggested fix:** read "the address at (a) or (b)". In the note, read "…which serves the address where the defendant or the claimant resides or carries on business."
-- **Lean:** `CPR/Part65/Main.lean` — `mustSendOn`
+- **Lean:** `CPR/Part65/Main.lean`: `mustSendOn`
 - **Confidence:** high
 
 #### r 65.42(2)(a): stray closing quotation mark
@@ -871,7 +1041,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)"the 2009 Act" means the Policing and Crime Act 2009"; and"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(a) 'the 2009 Act' means the Policing and Crime Act 200921; and" (no stray quote; the "21" is a footnote number).
 - **History:** Paragraph (2) substituted 1 Oct 2014 by S.I. 2014/2044, r 11(c)(ii). The stray mark is in the S.I. as made.
-- **Issue:** Typographical slip. (Sub-paragraph (b) also spells the 2014 Act "Anti-Social" where its short title is "Anti-social".)
+- **Issue:** Typographical slip. (Sub-paragraph (b) also spells the 2014 Act "Anti-Social" where its short title is "Anti-social". So do r 65.1(i) and r 65.50(2), inserted by S.I. 2026/817, while r 65.50(1) and the Section IX heading have "Anti-social". justice.gov.uk has the same spellings.)
 - **Suggested fix:** delete the closing quotation mark after "2009", and read "Anti-social" in (b).
 - **Lean:** none
 - **Confidence:** high
@@ -886,19 +1056,19 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** none
 - **Confidence:** medium (whether any saved applications can still arise was not checked in detail)
 
-### Part 66: Crown proceedings
+### Part 66
 
 #### r 66.7(1)(c): "RSC Order 45"
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(1) None of the following orders— … (c)an order for the appointment of a sequestrator under RSC Order 45, may be made or have effect in respect of any money due from the Crown."
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): same.
-- **History:** RSC Order 45 (Sch 1) was omitted 6 Apr 2014 by S.I. 2014/407, r 37(b). Writs of sequestration are now governed by Part 83 (rr 83.2A, 83.14A) and Part 81. r 66.6(1)(a) was updated to refer to "Parts 69 to 73, 81, 83, 84 and 89", but r 66.7(1)(c) was not.
+- **History:** RSC Order 45 (Sch 1) was omitted 6 Apr 2014 by S.I. 2014/407, r 37(b). Writs of sequestration are now governed by Part 83 (rr 83.2(3)(g), 83.14A) and Part 81. r 66.6(1)(a) was updated to refer to "Parts 69 to 73, 81, 83, 84 and 89", but r 66.7(1)(c) was not.
 - **Issue:** The paragraph refers to a revoked Order. Read literally, the bar on sequestration of money due from the Crown now attaches to nothing.
 - **Suggested fix:** read "(c) a writ of sequestration or an order for the appointment of a sequestrator under Part 81 or Part 83,".
-- **Lean:** `CPR/Part66/Main.lean` — r 66.7(1) orders (constructor `sequestrator`, docstring "RSC Order 45")
+- **Lean:** `CPR/Part66/Main.lean`: r 66.7(1) orders (constructor `sequestrator`, docstring "RSC Order 45")
 - **Confidence:** high
 
-### Part 67: Proceedings relating to solicitors
+### Part 67
 
 #### r 67.3(1), note: "transfer the proceedings to another County Court"
 - **Category:** A1
@@ -920,7 +1090,18 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** none
 - **Confidence:** high (that the reference is stale); medium on what should replace it (PDs are out of scope)
 
-### Part 70: General rules about enforcement of judgments and orders
+### Part 68
+
+#### r 68.2(3): stray ")"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(3) ) If the court is considering under section 6A(2)(a) of the Act whether to make a reference under section 6A(1), it must invite the parties to the proceedings to make representations."
+- **justice.gov.uk** (footer "Updated: Tuesday, 1 October 2024"): the same.
+- **Issue:** A second closing bracket after the paragraph number.
+- **Suggested fix:** omit it.
+- **Lean:** not modelled (punctuation only)
+- **Confidence:** high
+
+### Part 70
 
 #### r 70.1(2)(ca): "the county court"
 - **Category:** A1
@@ -932,19 +1113,19 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** none
 - **Confidence:** medium (the meaning is clear; this is a tidy-up)
 
-### Part 71: Orders to obtain information from judgment debtors
+### Part 71
 
 #### r 71.2(2)(b)(ii): "section 2 of Practice Direction 70"
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(ii)subject to subparagraph (b)(i), if it is to enforce a judgment made in [the [Civil National Business Centre]], it must be issued in accordance with section 2 of Practice Direction 70."
 - **justice.gov.uk** (footer "Updated: Monday, 14 August 2023"): same.
-- **History:** S.I. 2021/855, r 11 (1 Oct 2021) renamed the reference "Practice Direction 70A" in Part 70 only. The words in (b)(ii) were last amended 14 Aug 2023 (S.I. 2023/788, r 29) without fixing the PD reference. The PD is published as "Practice Direction 70A", alongside a separate PD 70B. Its section 2 as published (page "Updated: Thursday, 10 August 2023") contains para 2.1 and "2.2 Omitted".
-- **Issue:** The reference is to a practice direction by its old number. It may also point to content (para 2.2) that has been removed.
-- **Suggested fix:** read "section 2 of Practice Direction 70A", and check that the PD still makes the intended provision.
-- **Lean:** `CPR/Part71/Main.lean` — `issueCourt`
-- **Confidence:** high (stale PD number); medium (whether the PD content survives, as PDs are out of scope)
+- **History:** S.I. 2021/855, r 11 (1 Oct 2021) renamed the reference "Practice Direction 70A" in Part 70 only. The words in (b)(ii) were last amended 14 Aug 2023 (S.I. 2023/788, r 29) without fixing the PD reference. The PD is published as "Practice Direction 70A", alongside a separate PD 70B. As published (page "Updated: Thursday, 10 August 2023") it is divided into "SECTION I – GENERAL" and "SECTION II – ENFORCEMENT PROCEEDINGS IN THE CIVIL NATIONAL BUSINESS CENTRE".
+- **Issue:** The reference is to a practice direction by its old number, and to "section 2" where the practice direction numbers its Sections I and II. Section II is plainly meant and still exists.
+- **Suggested fix:** read "Section II of Practice Direction 70A".
+- **Lean:** `CPR/Part71/Main.lean`: `issueCourt`
+- **Confidence:** high
 
-### Part 72: Third party debt orders
+### Part 72
 
 #### r 72.3(1)(b)(ii): "section 2 of Practice Direction 70"
 - **Category:** A2
@@ -952,11 +1133,20 @@ There are also many small typographical slips in the official text, listed by Pa
 - **justice.gov.uk** (footer "Updated: Monday, 14 August 2023"): same.
 - **History:** As for r 71.2(2)(b)(ii). The words in (b)(ii) were last amended 14 Aug 2023 by S.I. 2023/788, r 30.
 - **Issue:** Same stale PD number as r 71.2(2)(b)(ii).
-- **Suggested fix:** read "section 2 of Practice Direction 70A".
+- **Suggested fix:** read "Section II of Practice Direction 70A".
 - **Lean:** `CPR/Part72/Main.lean` (docstring at the r 72.3 issuing-court type)
 - **Confidence:** high
 
-### Part 73: Charging orders, stop orders and stop notices
+#### r 72.2(2): "an order under paragraph 1"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(2) The court will not make an order under paragraph 1 without first making an order (an “interim third party debt order”) as provided by rule 72.4(2)."
+- **justice.gov.uk** (footer "Updated: Monday, 14 August 2023"): the same.
+- **Issue:** The paragraph number has no brackets.
+- **Suggested fix:** read "paragraph (1)".
+- **Lean:** not modelled (wording only)
+- **Confidence:** high
+
+### Part 73
 
 #### r 73.7(2): "judgement"
 - **Category:** A1
@@ -978,7 +1168,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** none
 - **Confidence:** high
 
-### Part 74: Enforcement of judgments in different jurisdictions
+### Part 74
 
 #### r 74.2(1)(f): "any further writ in favour of any such writs"
 - **Category:** A1
@@ -990,7 +1180,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part74/Main.lean`: `Writ.inAid` (modelled as "a further writ in aid of" one of the other writs, the evident meaning).
 - **Confidence:** medium (the meaning is still recoverable)
 
-### Part 75: Traffic enforcement
+### Part 75
 
 #### r 75.9(3)(b): defined term not used
 - **Category:** A1
@@ -1004,16 +1194,16 @@ There are also many small typographical slips in the official text, listed by Pa
 
 ### Parts 76, 79, 80 and 88: notice to the Attorney General
 
-#### r 76.23(2)(a), r 79.18(2)(a), r 80.19(2)(a), r 88.22(2)(a) — "does not intend to— (i) oppose …; or (ii) withhold …"
+#### r 76.23(2)(a), r 79.18(2)(a), r 80.19(2)(a), r 88.22(2)(a): "does not intend to— (i) oppose …; or (ii) withhold …"
 - **Category:** A1 (with A3 effect: the result is ambiguous)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026), r 88.22(2): "Paragraph (1) applies unless— (a)the Secretary of State does not intend to— (i)oppose the application, claim or appeal; or (ii)withhold closed material from a relevant party; or (b)a special advocate has already been appointed …". rr 76.23(2) and 80.19(2) are in the same words. r 79.18(2)(a)(ii) reads "apply for permission to withhold closed material from a party and that party's legal representative".
 - **justice.gov.uk:** the same.
 - **Issue:** A negative followed by alternatives can be read two ways. Read as "intends neither to oppose nor to withhold", notice to the Attorney General is needed whenever the Secretary of State (or appropriate Minister) intends either. Read limb by limb ("does not intend to oppose", or "does not intend to withhold"), notice is needed only where both are intended. Worked example: the Secretary of State opposes an appeal but has no closed material to withhold. On the first reading the Attorney General must be notified; on the second, not.
 - **Suggested fix:** state the test expressly, e.g. "(a) the Secretary of State intends neither to oppose … nor to withhold …" or "(a) the Secretary of State does not intend both to oppose … and to withhold …".
-- **Lean:** `CPR/ClosedMaterial.lean` — `AGNoticeFacts.mustNotifyAG` (limb-by-limb reading), `mustNotifyAG_of`
+- **Lean:** `CPR/ClosedMaterial.lean`: `AGNoticeFacts.mustNotifyAG` (limb-by-limb reading), `mustNotifyAG_of`
 - **Confidence:** high that the words bear both readings; the purpose (a special advocate is needed only where closed material is withheld) favours the limb-by-limb reading
 
-### Part 77: Provision in support of criminal justice
+### Part 77
 
 #### r 77.30(1): "clamant"
 - **Category:** A1
@@ -1025,7 +1215,19 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part77/ReleaseReferrals.lean` (module docstring; modelled as "claimant").
 - **Confidence:** high
 
-### Part 82: Closed material procedure
+### Part 80
+
+#### r 80.7 and its contents entry: "section 16 of the Act"; "section 53"
+- **Category:** A1
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): r 80.7 "Rules 80.8 to 80.11 apply to an appeal under section 16 of the Act (appeals relating to a TPIM notice) or section 52 of the National Security Act (appeals relating to a Part 2 notice)." Contents table: "Appeals under section 16 of the TPIM Act or section 53 of the National Security Act | 80.7". Heading over the rule: "Appeals under section 16 of the TPIM Act or section 52 of the National Security Act".
+- **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): the page has none of the S.I. 2023/1397 amendments (see Section 6).
+- **History:** S.I. 2023/1397 r 12 (20.12.2023) amended the heading and inserted the National Security Act words. The same instrument replaced the definition of "the Act" in r 80.1(3)(a) with a definition of "the TPIM Act".
+- **Issue:** "the Act" in r 80.7 is no longer a defined term. The contents entry cites section 53 where the rule and its heading cite section 52.
+- **Suggested fix:** read "section 16 of the TPIM Act" in r 80.7 and "section 52" in the contents entry.
+- **Lean:** `CPR/Part80/Main.lean`: `disappliedPart52` (docstring)
+- **Confidence:** high
+
+### Part 82
 
 #### r 82.23(1A)(b): paragraph ends with a semicolon
 - **Category:** A1
@@ -1037,7 +1239,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** none
 - **Confidence:** high (cosmetic)
 
-### Part 83: Writs and warrants – general provisions
+### Part 83
 
 #### r 83.14(2)(c): possible lost sequestration limb
 - **Category:** A1
@@ -1049,7 +1251,17 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part83/Writs.lean`: `deliveryMeans` (models the text as written: sequestration only where there is no assessed-value alternative).
 - **Confidence:** medium (the policy intent is not known)
 
-### Part 84: Enforcement by taking control of goods
+#### r 83.7(15): "a warrant of execution"
+- **Category:** A2
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(15) Where an order is made by the District Judge suspending a warrant of execution, the debtor may be ordered to pay the costs of the warrant and any fees or expenses incurred before its suspension …"
+- **justice.gov.uk** (footer "Updated: Monday, 14 August 2023"): the same.
+- **History:** In S.I. 2014/407 as made (6.4.2014). The wording comes from the former CCR Order 25 r 8.
+- **Issue:** Since 6 April 2014 the County Court warrant against goods has been the "warrant of control" (r 83.1(2)), and the rest of r 83.7 speaks of "a writ of control or a warrant". "Warrant of execution" is not a term Part 83 defines or otherwise uses for this. Separately, r 83.26(4) reads "the land which is subject of the judgment or order", without "the" before "subject".
+- **Suggested fix:** read "suspending a warrant of control".
+- **Lean:** `CPR/Part83/Main.lean`: `StayApplication`
+- **Confidence:** medium to high
+
+### Part 84
 
 #### r 84.7: "those Regulations-—"
 - **Category:** A1
@@ -1061,7 +1273,16 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part84/Main.lean` docstring.
 - **Confidence:** high (cosmetic)
 
-### Part 85: Claims on controlled goods and executed goods
+#### r 84.8(3)(b) and r 84.11(2)(a): "moved to be disposed of"; "a explanation"
+- **Category:** A1 (trivial)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): r 84.8(3)(b) "(b)must be accompanied by evidence demonstrating that if the order is not made, it is likely that goods of the debtor will be moved to be disposed of, in order to avoid the enforcement agent inspecting or removing the goods." r 84.11(2)(a) "(a)a list of the name and address of every other creditor that the enforcement agent has reason to believe has an exercisable enforcement power against the debtor or co-owner and a explanation of why the enforcement agent has such a belief; and"
+- **justice.gov.uk** (footer "Updated: Monday, 14 August 2023"): the same.
+- **Issue:** rr 84.6(b) and 84.7(b) have "moved or otherwise disposed of". "Moved to be disposed of" in r 84.8(3)(b) is narrower and is probably a slip for the same words. "a explanation" should be "an explanation".
+- **Suggested fix:** read "moved or otherwise disposed of"; read "an explanation".
+- **Lean:** not modelled (wording only)
+- **Confidence:** high ("a explanation"); medium ("moved to be disposed of")
+
+### Part 85
 
 #### r 85.9(2): time runs from a notice the debtor never receives
 - **Category:** A1
@@ -1083,7 +1304,17 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part85/Main.lean` docstring.
 - **Confidence:** high
 
-### Part 86: Stakeholder claims and applications
+#### r 85.8(5): "a claim to controlled goods or to executed goods" in the rule on exempt goods
+- **Category:** A1
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(5) A creditor who gives notice in accordance with paragraph (3) admitting a claim to controlled goods or to executed goods is not liable to the enforcement agent or officer for any fees and expenses incurred by the enforcement agent or officer after receipt of that notice by the enforcement agent or officer."
+- **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): the same.
+- **History:** In S.I. 2014/407 as made. The wording matches r 85.4(4), which deals with claims to controlled goods and executed goods.
+- **Issue:** r 85.8 is about a debtor's claim that goods are exempt. The notice under r 85.8(3) says "whether the claim to exempt goods is admitted or disputed". Paragraph (5) should refer to that claim.
+- **Suggested fix:** read "admitting a claim to exempt goods".
+- **Lean:** `CPR/Part85/Main.lean`: `creditorLiableForFee`
+- **Confidence:** medium to high
+
+### Part 86
 
 #### r 86.2(5): "persons who … asserts"
 - **Category:** A1
@@ -1095,7 +1326,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part86/Main.lean` docstring.
 - **Confidence:** high
 
-### Part 87: Applications for writ of habeas corpus
+### Part 87
 
 #### r 87.1: first paragraph not numbered
 - **Category:** A1
@@ -1108,33 +1339,35 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Confidence:** high (cosmetic)
 
 
-### Part 88: Counter-Terrorism and Security Act 2015
+### Part 88
 
-#### r 88.28(6)–(8) — "sensitive material"
+#### r 88.28(6)–(8): "sensitive material"
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(6) Where the court gives permission to the Secretary of State to withhold sensitive material, the court must— …"; (7) and (8) also say "sensitive material".
 - **justice.gov.uk:** the same.
+- **History:** In S.I. 2015/406 as made. S.I. 2015/877 r 9(d) amended r 88.28(1), (3) and (6)(a) but left "sensitive material".
 - **Issue:** Part 88 defines and elsewhere uses "closed material" (r 88.1(2)(b)). "Sensitive material" is the term of Part 82 (Justice and Security Act 2013) and is not defined for Part 88.
 - **Suggested fix:** read "closed material".
-- **Lean:** `CPR/ClosedMaterial.lean` — `permissionToWithhold` (read as closed material)
+- **Lean:** `CPR/ClosedMaterial.lean`: `permissionToWithhold` (read as closed material)
 - **Confidence:** high
 
-#### r 88.32 heading and r 88.32(5) — "the Secretary of State or relevant person"
+#### r 88.32(5) and the contents entry for r 88.32: "the Secretary of State or relevant person"
 - **Category:** A1
-- **Official text** (legislation.gov.uk, current to 14 Dec 2026): heading "Application by the Secretary of State or relevant person for reconsideration of decision"; r 88.32(5): "… before the time for the Secretary of State or relevant person to make an application under paragraph (2) has expired."
-- **justice.gov.uk:** the same.
-- **Issue:** Part 88 has no "relevant person"; its term is "relevant party" (r 88.1(2)(g)). "Relevant person" is a Part 82 term.
-- **Suggested fix:** read "relevant party".
-- **Lean:** `CPR/ClosedMaterial.lean` — `reconsiderationInTime`
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): contents table "Application by the Secretary of State or relevant person for reconsideration of decision"; r 88.32(5): "… before the time for the Secretary of State or relevant person to make an application under paragraph (2) has expired." The heading over the rule itself reads "Application by the Secretary of State for reconsideration of decision".
+- **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): the same.
+- **History:** In S.I. 2015/406 as made (27 Feb 2015). S.I. 2015/877 r 9 (17 Apr 2015) replaced "relevant person" in rr 88.24(2), 88.28(3)(a) and 88.28(6)(a) but not here.
+- **Issue:** Part 88 has no "relevant person"; that is a Part 82 term. Only the Secretary of State may apply under r 88.32(2).
+- **Suggested fix:** omit "or relevant person" in both places.
+- **Lean:** `CPR/ClosedMaterial.lean`: `reconsiderationInTime`
 - **Confidence:** high
 
-## 3. For the Rules Committee — contents tables that no longer match the rules
+## 3. For the Rule Committee: contents tables that no longer match the rules
 
 Each Part opens with a table of contents, and that table is part of the instrument. When rules were inserted, renamed or revoked, the amending instruments often did not update the table. In every case checked, the instrument as made left the table alone. These gaps are therefore in the official text, not editorial slips by legislation.gov.uk, and correcting them would need an amending instrument. They are low priority but numerous, so they are grouped here. Where legislation.gov.uk itself is at fault, the entry is marked A4.
 
 ### Part 3
 
-#### Contents of Part 3 — no entries for rr 3.6A and 3.15A
+#### Contents of Part 3: no entries for rr 3.6A and 3.15A
 - **Category:** A1 (minor; contents table)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): the table goes from "Setting aside judgment entered after striking out | Rule 3.6" to "Sanctions for non-payment of certain fees by the claimant | Rule 3.7", and from "Costs management orders | Rule 3.15" to "Costs management conferences | Rule 3.16".
 - **justice.gov.uk** (footer "Updated: Tuesday, 5 September 2023"): lists "Revision and variation of costs budgets on account of significant developments ('variation costs') | Rule 3.15A" (but not r 3.6A).
@@ -1146,7 +1379,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 
 ### Part 7
 
-#### Contents of Part 7 — no entries for rr 7.2A, 7.11 and 7.12
+#### Contents of Part 7: no entries for rr 7.2A, 7.11 and 7.12
 - **Category:** A1 (minor; contents table)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): the table ends "Production Centre for claims | Rule 7.10" and has no r 7.2A entry. The body contains r 7.2A (S.I. 2006/1689), r 7.11 ("Human Rights") and r 7.12 ("Electronic issue of claims", S.I. 2003/3361).
 - **justice.gov.uk** (footer "Updated: Monday, 11 March 2024"): lists "Human Rights | Rule 7.11" and "Electronic issue of claims | Rule 7.12" (not r 7.2A).
@@ -1158,7 +1391,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 
 ### Part 8
 
-#### Contents of Part 8 — no entry for r 8.2A
+#### Contents of Part 8: no entry for r 8.2A
 - **Category:** A1 (minor; contents table)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): the table goes from "Contents of the claim form | Rule 8.2" to "Acknowledgment of service | Rule 8.3". The body has r 8.2A ("A practice direction may set out the circumstances in which a claim form may be issued under this Part without naming a defendant").
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): lists "Issue of claim form without naming defendants | Rule 8.2A".
@@ -1167,9 +1400,18 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** n/a
 - **Confidence:** medium
 
+#### Contents of Part 8: entries for rr 8.1 and 8.8 differ from the rule headings
+- **Category:** A1 (trivial; contents table)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): contents "Types of claim in which Part 8 procedure may be followed | Rule 8.1"; heading over the rule "Types of claim in which the Part 8 procedure is used". Contents "Procedure where defendant objects to use of Part 8 procedure | Rule 8.8".
+- **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): contents "Types of claim in which Part 8 procedure is used" and "Procedure where defendant objects to use of the Part 8 procedure".
+- **Issue:** The contents entry for r 8.1 keeps the heading the rule had before it was substituted.
+- **Suggested fix:** bring the contents entries into line with the rule headings.
+- **Lean:** n/a
+- **Confidence:** high
+
 ### Part 13
 
-#### Contents of Part 13 — entry for revoked r 13.5
+#### Contents of Part 13: entry for revoked r 13.5
 - **Category:** A1 (trivial; contents table)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "Claimant's duty to apply to set aside judgment | Rule 13.5". The body shows r 13.5 as revoked.
 - **History:** r 13.5 revoked by S.I. 2004/1306 r 21(a) (30.6.2004). The contents entry was not removed.
@@ -1191,13 +1433,13 @@ Each Part opens with a table of contents, and that table is part of the instrume
   - legislation.gov.uk records no amendment to the Part 29 contents table.
 - **Issue:** The contents table still shows the pre-2002 and pre-2013 headings. (The r 29.9 entry "Conduct of the trial" against the body "Conduct of trial" is trivial.)
 - **Suggested fix:** update the contents entries to match the body headings.
-- **Lean:** `CPR/Part29/Main.lean`, `## Source check` (lines 38–40).
+- **Lean:** `CPR/Part29/Main.lean`, `## Source check`.
 - **Confidence:** high (no table annotation on legislation.gov.uk)
 
 ### Part 30
 
 #### Contents table: r 30.8 still listed as "Certiorari or prohibition"
-- **Category:** A2. The stale entry is in the official text, not a legislation.gov.uk contents issue.
+- **Category:** A2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): the contents table reads "Certiorari or prohibition | Rule 30.8". The body heading is "Transfer of competition law claims".
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "Transfer of competition law claims | Rule 30.8". This is an editorial correction by the publisher.
 - **History:**
@@ -1206,7 +1448,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
   - Both instruments were checked as made: neither amends the Part 30 contents table. legislation.gov.uk shows only the S.I. 2014/407 amendment to the r 30.2 entry.
 - **Issue:** The official contents table still names a rule revoked in 2000. legislation.gov.uk is reproducing the text faithfully.
 - **Suggested fix:** in the contents table, for "Certiorari or prohibition" substitute "Transfer of competition law claims".
-- **Lean:** `CPR/Part30/Main.lean`, `## Source check` (lines 53–55).
+- **Lean:** `CPR/Part30/Main.lean`, `## Source check`.
 - **Confidence:** high
 
 ### Part 31
@@ -1239,13 +1481,13 @@ Each Part opens with a table of contents, and that table is part of the instrume
 ### Part 33
 
 #### Contents table: r 33.9 missing
-- **Category:** A1 (omission in the official table, not a legislation.gov.uk contents issue).
+- **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): the table ends "Evidence of consent of trustee to act | Rule 33.8". The body contains r 33.9, "Human Rights".
 - **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): lists "Human Rights | Rule 33.9" (editorial).
 - **History:** r 33.9 inserted by S.I. 2000/2092 r 15 (2.10.2000). Checked as made: the instrument does not amend the Part 33 table.
 - **Issue:** The official contents table has never listed r 33.9. legislation.gov.uk reproduces the text faithfully.
 - **Suggested fix:** insert "Human Rights | Rule 33.9".
-- **Lean:** `CPR/Part33/Main.lean`, `## Source check` (lines 40–42). The rule is modelled from line 409.
+- **Lean:** `CPR/Part33/Main.lean`, `## Source check`.
 - **Confidence:** high
 
 ### Part 34
@@ -1268,17 +1510,17 @@ Each Part opens with a table of contents, and that table is part of the instrume
 ### Part 40
 
 #### Contents table: r 40.20 (Section III, declaratory judgments) missing
-- **Category:** A2
+- **Category:** A1
 - **Official text** (legislation.gov.uk, current to 12 Dec 2026): the table (substituted by S.I. 2000/221 Sch. 4) ends "Party may object to report | Rule 40.19". The body contains "III DECLARATORY JUDGMENTS … 40.20 The court may make binding declarations whether or not any other remedy is claimed."
 - **justice.gov.uk:** lists "Declaratory Judgments | Rule 40.20" (editorial).
-- **History:** Section III inserted by S.I. 2001/256 r 13 (26.3.2001). No later amendment to the table is recorded.
+- **History:** Section III inserted by S.I. 2001/256 r 13 (26.3.2001). S.I. 2014/407 r 16(a) amended the table on 6.4.2014; no amendment adds an entry for r 40.20.
 - **Suggested fix:** insert "III Declaratory judgments" and "Declaratory judgments | Rule 40.20". (Trivially, the r 40.10 entry says "acknowledgement" where the body says "acknowledgment".)
 - **Lean:** n/a
 - **Confidence:** high
 
-### Part 45 — Fixed Costs
+### Part 45
 
-#### Part 45 contents table — seven entries differ from the rule headings
+#### Part 45 contents table: seven entries differ from the rule headings
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026). Contents table vs heading:
   - r 45.6: "Defendants’ costs - assessment" vs "Defendants’ costs"
@@ -1294,9 +1536,20 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** not modelled.
 - **Confidence:** high (low importance).
 
-### Part 47 — Procedure for Detailed Assessment of Costs and Default Provisions
+### Part 46
 
-#### Contents table — Section VI and r 47.18 entries not updated in 2013
+#### Contents of Part 46: entries for omitted rr 46.11 and 46.12
+- **Category:** A2
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): contents "Costs on the small claims track and fast track | 46.11" and "Limitation on amount court may allow where a claim allocated to the fast track settles before trial | 46.12". In the body both rules are shown as omitted: "Rule 46.11 omitted (1.10.2023) by virtue of The Civil Procedure (Amendment No. 2) Rules 2023 (S.I. 2023/572), rules 1(1), 16(3)".
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): contents show "Omitted" against both rule numbers.
+- **Issue:** The official contents table still lists two rules omitted in 2023.
+- **Suggested fix:** omit the two entries.
+- **Lean:** n/a
+- **Confidence:** high
+
+### Part 47
+
+#### Contents table: Section VI and r 47.18 entries not updated in 2013
 - **Category:** A2
 - **Official text** (legislation.gov.uk, current to 11 Dec 2026): contents entry "SECTION VI – DETAILED ASSESSMENT PROCEDURE FOR COSTS OF A LSC FUNDED CLIENT OR AN ASSISTED PERSON WHERE COSTS ARE PAYABLE OUT OF THE COMMUNITY LEGAL SERVICE FUND"; r 47.18 entry "Detailed assessment procedure where costs are payable out of the community legal service fund"
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): contents table shows the amended heading ("… OR PERSON TO WHOM LEGAL AID IS MADE AVAILABLE … OR BY THE LORD CHANCELLOR UNDER PART 1 OF [LASPO 2012]").
@@ -1306,9 +1559,9 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** not modelled.
 - **Confidence:** high (low importance).
 
-### Part 54 — Judicial Review and Statutory Review
+### Part 54
 
-#### Part 54 contents table — no entries for rr 54.8A and 54.11A
+#### Part 54 contents table: no entries for rr 54.8A and 54.11A
 - **Category:** A1
 - **Official text:** the contents table runs "Acknowledgment of service Rule 54.8 / Failure to file acknowledgment of service Rule 54.9 / … Service of order giving or refusing permission Rule 54.11 / Permission decision without a hearing Rule 54.12".
 - **History:** r 54.11A was inserted on 13.4.2015 (S.I. 2015/670, r 10) and r 54.8A on 6.4.2024 (S.I. 2024/106, r 10(4)). Neither instrument amended the contents table (S.I. 2024/106, r 10 as made contains no amendment to the contents).
@@ -1317,18 +1570,20 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Suggested fix:** add the two entries at the next amendment.
 - **Confidence:** high (trivial)
 
-### Part 55 — Possession Claims
+### Part 55
 
-#### Part 55 contents table — no entry for r 55.10A
+#### Part 55 contents table: no entry for r 55.10A
 - **Category:** A1
 - **Official text:** the contents table goes from "Possession claims relating to mortgaged residential property Rule 55.10" straight to Section II. r 55.10A ("Electronic issue of certain possession claims") is in the body.
 - **History:** r 55.10A was inserted on 1.10.2005 by S.I. 2005/2292, r 44. That instrument as made does not amend the Part 55 contents table.
-- **Issue:** the official contents table is incomplete (justice.gov.uk has the same omission).
+- **justice.gov.uk:** its contents table does list "Electronic issue of certain possession claims | Rule 55.10A".
+- **Issue:** the official contents table is incomplete.
+- **Suggested fix:** insert an entry for r 55.10A.
 - **Confidence:** high (trivial)
 
-### Part 56 — Landlord and Tenant Claims and Miscellaneous Provisions about Land and Claims under the Renting Homes (Wales) Act 2016
+### Part 56
 
-#### Part 56 contents table — old heading for r 56.3
+#### Part 56 contents table: old heading for r 56.3
 - **Category:** A1
 - **Official text:** contents entry "Claims under section 24 of the Landlord and Tenant Act 1954 Rule 56.3". The heading of the rule itself is "Claims for a new tenancy under section 24 and for the termination of a tenancy under section 29(2) of the Landlord and Tenant Act 1954". The contents table also reads "I–LANDLORD AND TENANTS CLAIMS", while the Section heading reads "LANDLORD AND TENANT CLAIMS".
 - **History:** r 56.3 was substituted with its new heading on 1.6.2004 by S.I. 2004/1306, r 16. That instrument as made does not amend the contents table (r 15 amends r 56.2, r 16 substitutes r 56.3).
@@ -1336,7 +1591,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Issue:** the official contents table was not updated in 2004.
 - **Confidence:** high (trivial)
 
-### Part 57: Probate, inheritance, presumption of death and guardianship of missing persons
+### Part 57
 
 #### Part 57 contents table: r 57.7 heading
 - **Category:** A1
@@ -1348,7 +1603,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** none
 - **Confidence:** high
 
-### Part 57A: The Business and Property Division
+### Part 57A
 
 #### rr 57.A1–57.A3: body numbering does not match the contents table
 - **Category:** A1
@@ -1360,7 +1615,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** `CPR/Part57A/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 59: Circuit Commercial Courts
+### Part 59
 
 #### Part 59 contents table: rr 59.6 and 59.7 headings swapped
 - **Category:** A1
@@ -1372,7 +1627,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** `CPR/Part59/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 65: Proceedings relating to anti-social behaviour and harassment
+### Part 65
 
 #### Part 65 contents table: "Rule 56.41"
 - **Category:** A1
@@ -1384,7 +1639,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** none
 - **Confidence:** high
 
-### Part 72: Third party debt orders
+### Part 72
 
 #### Part 72 contents table: r 72.9 heading
 - **Category:** A1
@@ -1396,7 +1651,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** none
 - **Confidence:** high
 
-### Part 73: Charging orders, stop orders and stop notices
+### Part 73
 
 #### Part 73 table of contents: r 73.15 entry and r 73.22
 - **Category:** A1
@@ -1408,7 +1663,16 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** none
 - **Confidence:** medium (the origin of the old entries was not traced further back than 2016)
 
-### Part 77: Provision in support of criminal justice
+#### Contents of Part 73: r 73.9 entry
+- **Category:** A1 (trivial; contents table)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): contents "Effect of interim charging order in relation to funds in court | Rule 73.9"; heading over the rule "Effect of interim order in relation to funds in court".
+- **justice.gov.uk** (footer "Updated: Monday, 14 August 2023"): the same contents entry.
+- **Issue:** The two do not match.
+- **Suggested fix:** use one form in both places.
+- **Lean:** n/a
+- **Confidence:** high
+
+### Part 77
 
 #### Part 77 table of contents: r 77.29 entry cites r 77.27(7)(b)
 - **Category:** A1
@@ -1420,19 +1684,19 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Lean:** none
 - **Confidence:** high
 
-### Part 83: Writs and warrants – general provisions
+### Part 83
 
 #### Part 83 table of contents: r 83.8A missing
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): the contents go from "83.8 | Writs and warrants – information about execution of the writ or warrant" to "SECTION III WRITS"; the body has "Notice of execution of writs and warrants of possession 83.8A".
 - **justice.gov.uk** (footer "Updated: Monday, 14 August 2023"): lists "Notice of execution of writs and warrants of possession | Rule 83.8A".
-- **History:** r 83.8A inserted by S.I. 2020/747 r 16(1) (in force 23 Aug 2020). The S.I. amended the contents tables of other Parts (rr 5, 9, 12) but not that of Part 83.
+- **History:** r 83.8A inserted by S.I. 2020/747 r 16(1) (in force 20 Sep 2020: r 1(3), as amended by S.I. 2020/889 r 3(a)). The S.I. amended the contents tables of other Parts (rr 5, 9, 12) but not that of Part 83.
 - **Issue:** The contents table is incomplete.
 - **Suggested fix:** add the entry for r 83.8A.
 - **Lean:** none
 - **Confidence:** high
 
-### Part 84: Enforcement by taking control of goods
+### Part 84
 
 #### Part 84 table of contents: Section IV missing
 - **Category:** A1
@@ -1445,38 +1709,38 @@ Each Part opens with a table of contents, and that table is part of the instrume
 - **Confidence:** high
 
 
-## 4. Cross-cutting — references to the "Supreme Court Act 1981"
+## 4. For the Rule Committee and The National Archives: references to the "Supreme Court Act 1981"
 
-The official text still refers to the "Supreme Court Act 1981" in about a dozen places, some of them alongside "Senior Courts Act 1981" (r 61.1(2)). Constitutional Reform Act 2005 Sch 11 para 1(2) provides: "For the words "Supreme Court Act 1981" wherever they occur in any enactment substitute "Senior Courts Act 1981"". That is a textual substitution, not a read-as rule. Section 140(1)(c) of the 2005 Act defines "enactment" to include an enactment contained in subordinate legislation, so it covers the CPR. The provision was in force from 1 October 2009. Wherever the old words were in the CPR on that date, the law therefore already reads "Senior Courts Act 1981", and legislation.gov.uk has not applied the substitution. That is an editorial point for The National Archives (A4), not something the Committee needs to amend. Only words inserted into the CPR after 1 October 2009 would be a genuine stale reference (A2). The insertion date of each occurrence has not been checked one by one. Either way the references have no legal effect, and justice.gov.uk already prints "Senior Courts Act" in some places. (Checked on legislation.gov.uk, CRA 2005 Sch 11 para 1 and s 140, 14 Dec 2026.)
+The official text still refers to the "Supreme Court Act 1981" in about a dozen places, some of them alongside "Senior Courts Act 1981" (r 61.1(2)). Constitutional Reform Act 2005 Sch 11 para 1(2) provides: "For the words "Supreme Court Act 1981" wherever they occur in any enactment substitute "Senior Courts Act 1981"". That is a textual substitution, not a read-as rule. Section 140(1)(c) of the 2005 Act defines "enactment" to include an enactment contained in subordinate legislation, so it covers the CPR. The provision was in force from 1 October 2009. Wherever the old words were in the CPR on that date, the law therefore already reads "Senior Courts Act 1981", and legislation.gov.uk has not applied the substitution. That is an editorial point for The National Archives (A4), not something the Committee needs to amend. Only words inserted into the CPR after 1 October 2009 would be a stale reference for the Committee (A2). The insertion date of each occurrence has not been checked one by one. Either way the references have no legal effect, and justice.gov.uk already prints "Senior Courts Act" in some places. (Checked on legislation.gov.uk, CRA 2005 Sch 11 para 1 and s 140, 14 Dec 2026.)
 
 ### Part 2
 
-#### r 2.1(2) Table, row 2 — "Supreme Court Act 1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
+#### r 2.1(2) Table, row 2: "Supreme Court Act 1981"
+- **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text** (legislation.gov.uk, current to 13 Dec 2026): "2. Non-contentious or common form probate proceedings | Supreme Court Act 1981(2), s.127"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "Supreme Court Act 19812, s.127" (the same, with the footnote number run in)
 - **History:** Constitutional Reform Act 2005 Sch 11 para 1(2): "For the words 'Supreme Court Act 1981' wherever they occur in any enactment substitute 'Senior Courts Act 1981'." Section 140(1)(c) of the 2005 Act says "enactment" includes "an enactment contained in subordinate legislation". legislation.gov.uk shows the paragraph in force from 1 Oct 2009. Elsewhere the CPR already say "Senior Courts Act 1981" (rr 3.11(1), 12.7(1)(b)).
 - **Issue:** The statutory amendment has already changed the words, but legislation.gov.uk has not applied it to the CPR. The same applies in r 5.4A(1) (see Part 5).
 - **Suggested fix:** (for TNA) apply CRA 2005 Sch 11 para 1(2). If the Committee prefers, it could make the change expressly at the next tidy-up.
-- **Lean:** `CPR/Part02/Interpretation.lean` — `ExcludedKind.enactments`
+- **Lean:** `CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments`
 - **Confidence:** medium-high (the statute is clear; how TNA applies blanket amendments to SIs is a matter for TNA)
 
 ### Part 5
 
-#### r 5.4A(1) — "Supreme Court Act 1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
+#### r 5.4A(1): "Supreme Court Act 1981"
+- **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "an application under section 42 of the Supreme Court Act 1981 or section 33 of the Employment Tribunals Act 1996"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 July 2023"): "section 42 of the Senior Courts Act 1981". This is correct.
 - **History:** r 5.4A inserted by S.I. 2004/1306 (1.6.2004). The words were then substituted by CRA 2005 Sch 11 para 1(2) with s 140(1)(c) (1.10.2009). See Part 2, row 2.
 - **Issue:** legislation.gov.uk has not applied the statutory renaming.
 - **Suggested fix:** (for TNA) read "Senior Courts Act 1981".
-- **Lean:** `CPR/Part05/Main.lean` — `VexatiousPower.s42SeniorCourtsAct1981`
+- **Lean:** `CPR/Part05/Main.lean`: `VexatiousPower.s42SeniorCourtsAct1981`
 - **Confidence:** medium-high
 
-### Part 41 — Damages
+### Part 41
 
-#### r 41.1(2)(a) and Section I heading — "Supreme Court Act 1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
+#### r 41.1(2)(a) and Section I heading: "Supreme Court Act 1981"
+- **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "“SCA s.32A” means section 32A of the Supreme Court Act 1981"; Section I heading: "PROCEEDINGS TO WHICH SECTION 32A OF THE SUPREME COURT ACT 1981 OR SECTION 51 OF THE COUNTY COURTS ACT 1984 APPLIES"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): same ("Supreme Court Act 1981").
 - **History:** The Act was renamed the Senior Courts Act 1981 by the Constitutional Reform Act 2005, Sch 11 para 1 (from 1 October 2009). Para 1(2) substitutes the new name "wherever they occur in any enactment". Neither r 41.1 nor the heading has been amended. Other Parts in this range use the new name (e.g. r 44.13(1), r 46.8).
@@ -1485,10 +1749,10 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** not modelled (docstring only).
 - **Confidence:** high (that the name is stale; it has no effect on meaning).
 
-### Part 50 — Application of the Schedules (with Schedules 1 and 2)
+### Part 50
 
-#### r 50(7)(a) — "Supreme Court Act 1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
+#### r 50(7)(a): "Supreme Court Act 1981"
+- **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(a)in a provision headed “RSC”, the Supreme Court Act 1981; and"
 - **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): the same.
 - **History:** the rule is unchanged since 1999. The Act was renamed the Senior Courts Act 1981 by the Constitutional Reform Act 2005, Sch 11 para 1 (1.10.2009).
@@ -1497,38 +1761,31 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part50/Main.lean`: `Origin.theAct`, `theAct_rsc`
 - **Confidence:** medium (the text is certain; whether Sch 11 para 1(2) already reaches subordinate legislation is not settled)
 
-### Part 54 — Judicial Review and Statutory Review
+### Part 54
 
-#### rr 54.2(d), 54.3 and 54.19 — "Supreme Court Act 1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
+#### rr 54.2(d), 54.3 and 54.19: "Supreme Court Act 1981"
+- **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text:** r 54.2(d) "an injunction under section 30 of the Supreme Court Act 1981". The notes under r 54.3: "(Section 31(2) of the Supreme Court Act 1981 sets out…)" and "(Section 31(4) of the Supreme Court Act 1981 sets out…)". The note under r 54.19(2): "(Section 31 of the Supreme Court Act 1981 enables the High Court…)".
 - **Issue:** the Act's old name is used here, while the same Part elsewhere says "Senior Courts Act 1981" (the note on s 31(3C), and r 54.11(ai) on s 31(3F)). The same blanket-amendment caveat applies as under r 50(7)(a).
 - **Suggested fix:** read "Senior Courts Act 1981" throughout.
 - **Confidence:** medium (as for r 50(7)(a))
 
-#### Note under r 54.3 — "Supreme Court Act" without "1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
-- **Official text:** "(Section 31(4) of the Supreme Court Act 1981 sets out the circumstances in which the court may award damages…)"
-- **justice.gov.uk:** "(Section 31(4) of the Supreme Court Act sets out the circumstances…)"
-- **Issue:** a dropped word (in a note only).
-- **Confidence:** high
-
-### Part 57: Probate, inheritance, presumption of death and guardianship of missing persons
+### Part 57
 
 #### r 57.1(2)(a): "Supreme Court Act 1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
+- **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(Section 128 of the Supreme Court Act 1981 defines non-contentious (or common form) probate business.)"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): same.
 - **History:** Wording as made (S.I. 2001/1388). The Act became the Senior Courts Act 1981 under the Constitutional Reform Act 2005, Sch 11, para 1(1), from 1 Oct 2009. Para 1(2) substitutes the new name "wherever they occur in any enactment", but legislation.gov.uk has not applied it to the CPR. Elsewhere the Committee has used the new name in its own amendments, for example r 12.7(1)(b) (S.I. 2022/783) and r 61.1(2)(bb)–(c) (S.I. 2019/342). The same stale name appears in r 60.1(4), r 61.1(2)(a) and (d), r 61.4(7)(a), r 61.11(5)(a) and r 72.2(3) (see those Parts).
-- **Issue:** The text uses the Act's former name. The reference still works, but it is out of date and inconsistent with the rest of the CPR.
+- **Issue:** Sch 11 para 1(2) has already substituted "Senior Courts Act 1981" in these words, and legislation.gov.uk has not applied the substitution. The printed text is inconsistent with the rest of the CPR.
 - **Suggested fix:** read "Senior Courts Act 1981" (and the same at each site listed).
-- **Lean:** `CPR/Part57/Main.lean` — `ClaimNature`
-- **Confidence:** medium. The name is stale beyond doubt. It is not clear whether CRA 2005 Sch 11 para 1(2) has already amended the CPR text (whether "enactment" there covers rules made by S.I.). If it has, this is an A4 item for The National Archives.
+- **Lean:** `CPR/Part57/Main.lean`: `ClaimNature`
+- **Confidence:** medium to high (the statute is clear; how blanket amendments are applied to statutory instruments is a matter for The National Archives)
 
-### Part 60: Technology and Construction Court claims
+### Part 60
 
 #### r 60.1(4): "Supreme Court Act 1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
+- **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(4) TCC claims include all official referees' business referred to in section 68(1)(a) of the Supreme Court Act 1981."
 - **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): same, with footnote "1981 c.54".
 - **History:** Wording as made (S.I. 2001/4015, Sch 4). The Act was renamed the Senior Courts Act 1981 from 1 Oct 2009 (CRA 2005, Sch 11, para 1); see the Part 57 entry for r 57.1(2)(a).
@@ -1537,22 +1794,22 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part60/Main.lean` (module docstring)
 - **Confidence:** medium (same caveat as the r 57.1(2)(a) entry)
 
-### Part 61: Admiralty claims
+### Part 61
 
 #### r 61.1(2)(a), (d), r 61.4(7)(a), r 61.11(5)(a): "Supreme Court Act 1981" beside "Senior Courts Act 1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
+- **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): r 61.1(2)(a) "…as set out in section 20 of the Supreme Court Act 1981;"; (d) "…within section 20(3)(b) of the Supreme Court Act 1981;". The same paragraph uses "Senior Courts Act 1981" in (bb), (bc) and (c). r 61.4(7)(a) and r 61.11(5)(a): "section 22(2)(a), (b) or (c) of the Supreme Court Act 1981".
 - **justice.gov.uk** (footer "Updated: Wednesday, 12 April 2023"): r 61.1(2)(a) and (d) read "Senior Courts Act 1981"; r 61.4(7)(a) and r 61.11(5)(a) read "Supreme Court Act 1981".
-- **History:** (a), (d) and r 61.4(7)(a) as made (S.I. 2001/4015). (bb)–(c) were added by S.I. 2019/342 using the new name. Renaming: CRA 2005, Sch 11, para 1 (see the Part 57 entry).
+- **History:** (a), (d), r 61.4(7)(a) and r 61.11(5)(a) as made (S.I. 2001/4015). (bb) and (bc) were inserted, and words inserted in (c), by S.I. 2019/342 r 10, using the new name. Renaming: CRA 2005, Sch 11, para 1 (see the Part 57 entry).
 - **Issue:** One definition paragraph uses both names for the same Act. justice.gov.uk has modernised two of the four sites without authority on the face of the text.
 - **Suggested fix:** read "Senior Courts Act 1981" at all four sites.
 - **Lean:** `CPR/Part61/Main.lean` (module docstring)
 - **Confidence:** medium (same caveat as the r 57.1(2)(a) entry)
 
-### Part 72: Third party debt orders
+### Part 72
 
 #### r 72.2(3) and note: "Supreme Court Act 1981"
-- **Category:** A4 (for words in the CPR on 1 October 2009; see above)
+- **Category:** A4 (for words in the CPR on 1 October 2009; see the introduction to this Section)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "…an account to which section 40 of the Supreme Court Act 1981 or section 108 of the County Courts Act 1984 relates…" and "(Section 40(3) of the Supreme Court Act 1981 and section 108(3) of the County Courts Act 1984 contain a list of other conditions…)".
 - **justice.gov.uk** (footer "Updated: Monday, 14 August 2023"): same.
 - **History:** As made (S.I. 2001/2792, Sch 3). For the renaming, see the Part 57 entry.
@@ -1562,11 +1819,11 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Confidence:** medium (same caveat as the r 57.1(2)(a) entry)
 
 
-## 5. For The National Archives — legislation.gov.uk editorial issues (A4)
+## 5. For The National Archives: legislation.gov.uk editorial issues (A4)
 
 ### Part 2
 
-#### r 2.5 (note after paragraph (2)) — "before" lost on legislation.gov.uk
+#### r 2.5 (note after paragraph (2)): "before" lost on legislation.gov.uk
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 13 Dec 2026): "(Rule 3.2 allows a court officer to refer a matter for judicial decision taking any step)"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(Rule 3.2 allows a court officer to refer a matter for judicial decision before taking any step)". This is correct.
@@ -1578,7 +1835,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 
 ### Part 6
 
-#### r 6.26 — inserted words placed in the wrong position on legislation.gov.uk
+#### r 6.26: inserted words placed in the wrong position on legislation.gov.uk
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "A document, other than a claim form within the United Kingdom, served in accordance with these Rules or any relevant practice direction is deemed to be served on the day shown…"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "A document, other than a claim form, served within the United Kingdom in accordance with these Rules…". This is correct.
@@ -1588,19 +1845,27 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** n/a
 - **Confidence:** high
 
-#### r 6.43(5)(c)(iii) — "the Hague Convention" not deleted on legislation.gov.uk
+#### r 6.43(5)(c)(iii): "the Hague Convention" not deleted on legislation.gov.uk
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(iii)the authority designated in respect of that country under the Hague Convention a Civil Procedure Convention or Treaty,"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "(iii) the authority designated in respect of that country under the a Civil Procedure Convention or Treaty,"
 - **History:** S.I. 2011/88 r 4(t)(v) (6.4.2011): "in paragraph (5), for 'the Hague Convention' substitute 'a Civil Procedure Convention or Treaty'". The correct text is "…under a Civil Procedure Convention or Treaty,".
 - **Issue:** legislation.gov.uk annotates the words as "substituted" but shows them added after the old words, which are still there. justice.gov.uk deleted "Hague Convention" but left "the" (B2, see below).
 - **Suggested fix:** (for TNA) remove "the Hague Convention".
-- **Lean:** `CPR/Part06/OutOfJurisdiction.lean` — r 6.43(5)–(6) certificate model (not affected)
+- **Lean:** `CPR/Part06/OutOfJurisdiction.lean`: r 6.43(5)–(6) certificate model (not affected)
+- **Confidence:** high
+
+### Part 16
+
+#### Annotation F1 to r 16.2: "rule 16(1)(c)-(d)"
+- **Category:** A4
+- **Official text** (legislation.gov.uk, current to 10 Dec 2026): annotation "F1 Rule 16.2(1)(c)-(e) substituted for rule 16(1)(c)-(d) (1.10.2022) by The Civil Procedure (Amendment No. 2) Rules 2022 (S.I. 2022/783), rules 1(1), 12(1)".
+- **Issue:** The annotation should read "rule 16.2(1)(c)-(d)".
 - **Confidence:** high
 
 ### Part 19
 
-#### Annotation F4 to r 19.2 — mislabelled "rule 19.4(a)"
+#### Annotation F4 to r 19.2: mislabelled "rule 19.4(a)"
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): annotation F4, attached to the omission marker at the end of r 19.2(4)(a): "Word in rule 19.4(a) omitted (6.4.2023) by virtue of The Civil Procedure (Amendment) Rules 2023 (S.I. 2023/105), rules 1(1), 12(2)"
 - **History:** S.I. 2023/105 r 12(2) amends r 19.2(4)(a).
@@ -1619,6 +1884,12 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **History:** r 23.8 substituted by S.I. 2023/788 r 14(8) (1.10.2023, immediately after S.I. 2023/572).
 - **Issue:** The substituted r 23.8 carries the heading "…decided without a hearing". legislation.gov.uk still shows the pre-2023 words "dealt with" in the body heading, even though it has annotated the whole rule as substituted. This is an editorial slip for The National Archives.
 - **Lean:** `CPR/Part23/Main.lean`, module docstring `## Source check` (docstring only; no declaration is affected).
+- **Confidence:** high
+
+#### Annotation F17 to r 23.2: "Rrule"
+- **Category:** A4
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): annotation "F17 Rrule 23.2(5) renumbered as rule 23.2(6) (1.10.2023 immediately after S.I. 2023/572 comes into force) by The Civil Procedure (Amendment No. 3) Rules 2023 (S.I. 2023/788), rules 1(1), 14(3)(c)".
+- **Issue:** "Rrule" for "Rule".
 - **Confidence:** high
 
 ### Part 27
@@ -1642,31 +1913,31 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** n/a
 - **Confidence:** high
 
-### Part 42 — Change of Solicitor
+### Part 42
 
-#### r 42.2(6) lead-in — "… is provided is revoked or withdrawn"
+#### r 42.2(6) lead-in: "… is provided is revoked or withdrawn"
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "Where the determination that a person qualifies for civil legal services under Part 1 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012 is provided is revoked or withdrawn—"
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): "Where the determination that a person qualifies for civil legal services under Part 1 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012 is –" (see B2 below)
 - **History:** Before 6 April 2025 the lead-in read "Where the certificate of a person to whom legal aid is provided is revoked or withdrawn—" (legislation.gov.uk point-in-time text for 5 April 2025; also S.I. 2013/534 Sch para 13(a)(i)). S.I. 2025/106 r 8(a)(i), as made, says: "for “certificate of a person to whom legal aid is provided is revoked or”, substitute “determination that a person qualifies for civil legal services under Part 1 of the [LASPO 2012] is”" (in force 6 April 2025).
 - **Issue:** The instrument's words match the old text exactly. Applied correctly, the result is "Where the determination that … under Part 1 of the [2012 Act] is withdrawn—". legislation.gov.uk replaced only "certificate of a person to whom legal aid is" and left "provided is revoked or" in place. So the garble comes from the consolidation, not from the Rules. This is for The National Archives.
-- **Lean:** `CPR/Part42/Main.lean` — `History.retainerDeterminedOn` (docstring; the model reads "is withdrawn").
+- **Lean:** `CPR/Part42/Main.lean`: `History.retainerDeterminedOn` (docstring; the model reads "is withdrawn").
 - **Confidence:** high.
 
-### Part 44 — General Rules about Costs
+### Part 44
 
-#### r 44.1(1) "authorised court officer" — heads numbered (i), (ii), (iii), (iiia), (v)
+#### r 44.1(1) "authorised court officer": heads numbered (i), (ii), (iii), (iiia), (v)
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(iiia) the High Court; or (v) the Costs Office,"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(iiia) the High Court; or (iv) the Costs Office,"
 - **History:** In S.I. 2013/262 as made, and on legislation.gov.uk's point-in-time text for 21 April 2014, the Costs Office head is "(iv)". S.I. 2014/407 r 18 only substituted words in (iii) and inserted (iiia). No instrument renumbers (iv), and no annotation is attached to "(v)".
 - **Issue:** legislation.gov.uk prints "(v)" where the made text is "(iv)", leaving a gap in the numbering. This looks like an editorial renumbering error, for The National Archives.
-- **Lean:** `CPR/Part44/Main.lean` — module `## Source check` (noted; no effect on the model).
+- **Lean:** `CPR/Part44/Main.lean`: module `## Source check` (noted; no effect on the model).
 - **Confidence:** medium-high (no amendment found that renumbers it; legislation.gov.uk shows no annotation).
 
-### Part 47 — Procedure for Detailed Assessment of Costs and Default Provisions
+### Part 47
 
-#### Section VI heading — "LSC Funded Client or , an Assisted Person …"
+#### Section VI heading: "LSC Funded Client or , an Assisted Person …"
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 11 Dec 2026): "Detailed Assessment Procedure for Costs of A LSC Funded Client or [, an Assisted Person or Person to Whom Legal Aid is Made Available] where Costs are Payable …"
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): "… FOR COSTS OF A LSC FUNDED CLIENT, AN ASSISTED PERSON OR PERSON TO WHOM LEGAL AID IS MADE AVAILABLE WHERE COSTS ARE PAYABLE …"
@@ -1675,7 +1946,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** not modelled.
 - **Confidence:** high.
 
-### Part 51 — Transitional Arrangements and Pilot Schemes
+### Part 51
 
 #### Phantom omitted "rule 51" entry
 - **Category:** A4
@@ -1683,9 +1954,9 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Issue:** legislation.gov.uk shows two omitted rules, "51" and "51.1", for what is one provision that was renumbered and later omitted.
 - **Confidence:** high
 
-### Part 54 — Judicial Review and Statutory Review
+### Part 54
 
-#### r 54.21(2)(a)(ix) — "considers appropriate" printed twice
+#### r 54.21(2)(a)(ix): "considers appropriate" printed twice
 - **Category:** A4
 - **Official text** (legislation.gov.uk revised): "(ix)any other matter the judge appointed under rule 54.22(2) [considers appropriate] considers appropriate; and"
 - **justice.gov.uk:** "(ix) any other matter the judge appointed under rule 54.22(2) considers appropriate; and". This is correct.
@@ -1694,17 +1965,17 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part54/PlanningAndEnvironmental.lean`: the (ix) field (modelled correctly, once)
 - **Confidence:** high
 
-### Part 55 — Possession Claims
+### Part 55
 
-#### Parts 55 and 56 marginal citations — footnotes attached to the wrong Acts
+#### Parts 55 and 56 marginal citations: footnotes attached to the wrong Acts
 - **Category:** A4
 - **Official text** (legislation.gov.uk): in Part 55, the footnote marker after "section 21 of the 1988 Act" in r 55.11(1)(a) links to "1984 c. 28. Section 69 was amended by the Courts and Legal Services Act 1990…". The marker after "section 89 of the Housing Act 1980" (r 55.18) links to "1968 c. 48; 1981 c. 9". The markers after "section 59" (r 55.30) and "section 170" (r 55.41(c)(i)) link to the same two notes. In Part 56, r 56.1(1)(a) "Landlord and Tenant Act 1927(1)" links to "1978 c. 33". Footnote (2) is "1981 c. 54. Section 35A was inserted…", footnote (6), for the Chancel Repairs Act 1932, is "1995 c. 21", and footnote (7), for the Leasehold Reform Act 1967, is "1980 c. 58".
 - **Issue:** the marginal citations in Parts 55–56 belong to other provisions (they look like Part 16 notes on interest and limitation). The markers also make "section 59(1)" and "section 170(2)" read like subsection references.
 - **Confidence:** high
 
-### Part 56 — Landlord and Tenant Claims and Miscellaneous Provisions about Land and Claims under the Renting Homes (Wales) Act 2016
+### Part 56
 
-#### r 56.2(3) — "Practice Direction 55A"
+#### r 56.2(3): "Practice Direction 55A"
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(3) [Practice Direction 55A] refers to circumstances which may justify starting the claim in the High Court." Annotation F11: "Words in rule 56.2(3) substituted (6.4.2010) by … S.I. 2009/3390, rules 1(2), 31(a)".
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "Practice Direction 56 refers to circumstances…"
@@ -1713,7 +1984,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part56/Main.lean`: `Start.proper`
 - **Confidence:** high
 
-### Part 57: Probate, inheritance, presumption of death and guardianship of missing persons
+### Part 57
 
 #### Footnotes to Part 57 on legislation.gov.uk belong to other provisions
 - **Category:** A4
@@ -1724,7 +1995,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** none
 - **Confidence:** high
 
-### Part 58: Commercial Court
+### Part 58
 
 #### r 58.4(2): "Rule 30.5 applies applies"
 - **Category:** A4
@@ -1735,7 +2006,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part58/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 59: Circuit Commercial Courts
+### Part 59
 
 #### r 59.3: "Rule 30.5 applies applies"
 - **Category:** A4
@@ -1754,7 +2025,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** none
 - **Confidence:** high
 
-### Part 64: Estates, trusts and charities
+### Part 64
 
 #### Footnotes to Part 64 on legislation.gov.uk belong to other provisions
 - **Category:** A4
@@ -1765,7 +2036,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** none
 - **Confidence:** high
 
-### Part 67: Proceedings relating to solicitors
+### Part 67
 
 #### Footnotes to Part 67 on legislation.gov.uk belong to other provisions
 - **Category:** A4
@@ -1776,7 +2047,16 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part67/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 74: Enforcement of judgments in different jurisdictions
+### Part 70
+
+#### Part 70 title: "OFJUDGMENTS"
+- **Category:** A4
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): the Part heading is printed "PART 70 GENERAL RULES ABOUT ENFORCEMENT OFJUDGMENTS AND ORDERS".
+- **justice.gov.uk:** "… ENFORCEMENT OF JUDGMENTS AND ORDERS".
+- **Issue:** A space is missing in the heading. The S.I. inserting Part 70 was not checked as made, so the category assumes the slip is in publication.
+- **Confidence:** medium (as to category)
+
+### Part 74
 
 #### r 74.5(1)(b): S.I. 2024/595 instruction inverted (editorial note)
 - **Category:** A4
@@ -1786,18 +2066,18 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** none
 - **Confidence:** high
 
-### Part 76: Proceedings under the Prevention of Terrorism Act 2005
+### Part 76
 
 #### r 76.12(2)(b)–(c): legislation.gov.uk drops the word "rule"
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(b)[F5 52.12] (appellant's notice); (c)[F6 52.13] (respondent's notice); and (d)rule [F7 52.21]"
 - **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): "(b) rule 52.12 (appellant's notice); (c) rule 52.13 (respondent's notice)"
-- **History:** S.I. 2016/788 r 13(1)(b)–(c) as made: "for '52.4' substitute '52.12'" and "for '52.5' substitute '52.13'". Only the numbers were replaced; the pre-2016 text read "rule 52.4" and "rule 52.5".
+- **History:** S.I. 2016/788 r 13(1)(b)–(c) as made: "for '52.4' substitute '52.12'" and "for '52.5' substitute '52.13'" (the instrument as made prints a stray quotation mark before "52.13"). Only the numbers were replaced; the pre-2016 text read "rule 52.4" and "rule 52.5".
 - **Issue:** legislation.gov.uk has lost the word "rule" from (b) and (c). Compare (d), and r 76.16(2)(a)–(b), which keep it. Also for TNA: S.I. 2016/788 r 13(2) amends "sub-paragraph (b)" and "(c)" of r 76.16(2), which has only (a) and (b). legislation.gov.uk has applied the amendments to (a) and (b) (annotations F13–F14), which is the evident intention.
 - **Lean:** `CPR/Part76/Main.lean`: `disappliedPart52`, `s10_no_permission`.
 - **Confidence:** high
 
-### Part 79: Counter-Terrorism Act 2008, Terrorist Asset-Freezing etc. Act 2010 and Sanctions and Anti-Money Laundering Act 2018
+### Part 79
 
 #### Part 79 table of contents: notification order rule numbered "79.30"
 - **Category:** A4
@@ -1808,14 +2088,14 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part79/Main.lean` docstring.
 - **Confidence:** high
 
-### Part 82: Closed material procedure
+### Part 82
 
 #### r 82.23(1A)–(1C): placed inside paragraph (1) on legislation.gov.uk
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(c)the special advocate, (1A) If the court considers … (1C) A draft closed defence is not a statement of case. and must give directions for a directions hearing unless it considers that the application can be determined on the papers …"
 - **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): "(c) the special advocate, and must give directions for a directions hearing unless … (1A) If the court considers …"
 - **History:** S.I. 2025/893 r 11(2) (12 Sep 2025): "In rule 82.23, after paragraph (1) insert" (1A)–(1C).
-- **Issue:** The closing words "and must give directions …" belong to paragraph (1). legislation.gov.uk has put the new paragraphs between (1)(c) and those words, which splits paragraph (1). justice.gov.uk has it right.
+- **Issue:** The closing words "and must give directions …" belong to paragraph (1). legislation.gov.uk has put the new paragraphs between (1)(c) and those words, which splits paragraph (1). justice.gov.uk has it right. legislation.gov.uk also carries no annotation for the omission of the original paragraph (2) by S.I. 2025/106 r 17(2)(a).
 - **Lean:** `CPR/Part82/Main.lean` docstring.
 - **Confidence:** high
 
@@ -1826,7 +2106,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** none
 - **Confidence:** high
 
-### Part 83: Writs and warrants – general provisions
+### Part 83
 
 #### Part 83 table of contents: "Writsand"
 - **Category:** A4
@@ -1836,38 +2116,38 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Confidence:** high
 
 
-## 6. justice.gov.uk out of step with legislation.gov.uk (B1, B2)
+## 6. For the Ministry of Justice: justice.gov.uk out of step with legislation.gov.uk (B1, B2, B3)
 
 ### Part 2
 
-#### r 2.1(1) and (4); r 2.3(1) "Online Procedure Rules" — S.I. 2026/97 changes missing
+#### r 2.1(1) and (4); r 2.3(1) "Online Procedure Rules": S.I. 2026/97 changes missing
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 13 Dec 2026): r 2.1(1) "Subject to paragraph (2) and (4)"; r 2.1(4) "Where proceedings are governed by Online Procedure Rules, these Rules do not apply to those proceedings except as provided by—"; r 2.3(1) "'Online Procedure Rules' means the rules made under Chapter 2 of the Judicial Review and Courts Act 2022"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "Subject to paragraph (2), these Rules apply…". There is no r 2.1(4) and no definition.
 - **History:** S.I. 2026/97 rr 3(1)–(2), in force 7.9.2026 (S.I. 2026/716).
 - **Issue:** justice.gov.uk does not show an amendment that has been in force since 7 Sep 2026.
-- **Lean:** `CPR/Part02/Interpretation.lean` — `Proceedings.governedByOPR`, `rulesApply`
+- **Lean:** `CPR/Part02/Interpretation.lean`: `Proceedings.governedByOPR`, `rulesApply`
 - **Confidence:** high
 
-#### r 2.1(2) Table, rows 5 and 6 — pre-2011 enactments
+#### r 2.1(2) Table, rows 5 and 6: pre-2011 enactments
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 13 Dec 2026): row 5 "Courts Act 2003, s.75"; row 6 "… or Adoption and Children Act 2002, s.141 or Courts Act 2003, s.75"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): row 5 "Matrimonial and Family Proceedings Act 19845, s.40"; row 6 "Adoption Act 19766, s.66 or Adoption and Children Act 2002, s.141(c)7."
 - **History:** S.I. 2011/1045 art 18 (6.4.2011).
 - **Issue:** justice.gov.uk prints the table as it stood before 2011, and has a stray "(c)" after "s.141".
-- **Lean:** `CPR/Part02/Interpretation.lean` — `ExcludedKind.enactments`
+- **Lean:** `CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments`
 - **Confidence:** high
 
-#### r 2.3(1) — revoked definition of "designated money claim" still printed
+#### r 2.3(1): revoked definition of "designated money claim" still printed
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 13 Dec 2026): the definition has been removed (shown as "…").
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "'designated money claim' means any claim which – (a) is started in a county court under Part 7; …"
 - **History:** omitted by S.I. 2022/783 r 3(3)(a) (1.10.2022).
 - **Issue:** justice.gov.uk still prints a definition that was revoked in 2022.
-- **Lean:** `CPR/Part02/Interpretation.lean` — `MoneyClaimFacts.designated` (marked revoked)
+- **Lean:** `CPR/Part02/Interpretation.lean`: `MoneyClaimFacts.designated` (marked revoked)
 - **Confidence:** high
 
-#### r 2.3(1) — definition of "justices' legal adviser" missing
+#### r 2.3(1): definition of "justices' legal adviser" missing
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 13 Dec 2026): "'justices' legal adviser' means a person nominated by the Lord Chancellor who is authorised to exercise functions under section 28(1) of the Courts Act 2003;"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): not printed. The list goes straight from "jurisdiction" to "legal representative".
@@ -1878,18 +2158,18 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 
 ### Part 3
 
-#### r 3.18(c) — "rule 3.15(4) or" dropped on justice.gov.uk
+#### r 3.18(c): "rule 3.15(4) or" dropped on justice.gov.uk
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(c)take into account any comments made pursuant to rule 3.15(4) or 3.17(3) and recorded on the face of the order"
 - **justice.gov.uk** (footer "Updated: Tuesday, 5 September 2023"): "(c) take into account any comments made pursuant to rule 3.17(3) and recorded on the face of the order."
 - **History:** r 3.18(c) inserted by S.I. 2017/95; S.I. 2020/747 r 4(6) substituted "3.17(3)" for "paragraph 7.4 of Practice Direction 3E", so the reference to r 3.15(4) has always been there.
 - **Issue:** justice.gov.uk drops the reference to comments recorded under r 3.15(4). Its wording never was the law. This is not a problem in the rules.
-- **Lean:** `CPR/Part03/Costs.lean` — `RecordedComment`, `StandardBasisAssessment`, `ignoring_r3_15_4_comment`
+- **Lean:** `CPR/Part03/Costs.lean`: `RecordedComment`, `StandardBasisAssessment`, `ignoring_r3_15_4_comment`
 - **Confidence:** high
 
 ### Part 6
 
-#### r 6.31(c) — garbled definition of "Civil Procedure Convention"
+#### r 6.31(c): garbled definition of "Civil Procedure Convention"
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "'Civil Procedure Convention' means any Convention (including the Hague Convention) entered into by the United Kingdom regarding service out of the jurisdiction;"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "'Civil Procedure Convention' means any and any other Convention (including the Hague Convention) …"
@@ -1897,25 +2177,25 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** not modelled
 - **Confidence:** high
 
-#### r 6.37(4)(b)(ii) — "county courts" in Northern Ireland
+#### r 6.37(4)(b)(ii): "county courts" in Northern Ireland
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "the Sheriff court in Scotland or the County Court or courts of summary jurisdiction in Northern Ireland"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "the Sheriff court in Scotland or the county courts or courts of summary jurisdiction in Northern Ireland"
 - **History:** S.I. 2014/407 r 4(a)(iii) (22.4.2014).
 - **Issue:** justice.gov.uk shows the text before the 2014 amendment.
-- **Lean:** `CPR/Part06/OutOfJurisdiction.lean` — docstring only
+- **Lean:** `CPR/Part06/OutOfJurisdiction.lean`: docstring only
 - **Confidence:** high
 
-#### r 6.37(5)(b) — old and new text spliced together
+#### r 6.37(5)(b): old and new text spliced together
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(b)it may give directions about the method of service."
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "(b) it may give directions about the method of service- (i) give directions about the method of service; and (ii) give permission for other documents in the proceedings to be served out of the jurisdiction."
 - **History:** words substituted by S.I. 2022/783 r 7(5) (1.10.2022). Under r 6.38 as substituted by r 7(6), other documents need no permission.
 - **Issue:** justice.gov.uk adds the new words but keeps the old limbs (i)–(ii) underneath. The result never was the law, and limb (ii) contradicts r 6.38.
-- **Lean:** `CPR/Part06/OutOfJurisdiction.lean` — `PermissionOrder` (`methodDirectionsGiven`), `other_docs_never_need_permission`
+- **Lean:** `CPR/Part06/OutOfJurisdiction.lean`: `PermissionOrder` (`methodDirectionsGiven`), `other_docs_never_need_permission`, `r638Applies`
 - **Confidence:** high
 
-#### rr 6.43(4)(b), 6.44(3)–(5), 6.46, 6.50(a)(ii) — "Foreign and Commonwealth Office"
+#### rr 6.43(4)(b), 6.44(3)–(5), 6.46, 6.50(a)(ii): "Foreign and Commonwealth Office"
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): e.g. r 6.43(4)(b) "to the Foreign, Commonwealth and Development Office with a request that it arranges…"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "to the Foreign and Commonwealth Office with a request that it…" (also in rr 6.44, 6.46 and 6.50 ("Secretary of State for Foreign and Commonwealth Affairs"))
@@ -1924,7 +2204,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** none affected (the model uses FCDO)
 - **Confidence:** high
 
-#### r 6.43(5)(c)(iii) — "under the a Civil Procedure Convention or Treaty"
+#### r 6.43(5)(c)(iii): "under the a Civil Procedure Convention or Treaty"
 - **Category:** B2
 - **Official text:** see the A4 entry above. The correct text, from S.I. 2011/88 r 4(t)(v), is "under a Civil Procedure Convention or Treaty".
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "under the a Civil Procedure Convention or Treaty,"
@@ -1934,29 +2214,29 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 
 ### Part 8
 
-#### r 8.9(b)(i) — "not" dropped on justice.gov.uk
+#### r 8.9(b)(i): "not" dropped on justice.gov.uk
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(b)the claimant may not obtain judgment by request on an admission and therefore— (i)rule 14.2 does not apply; and"
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "(i) rule 14.2 does apply; and"
 - **History:** S.I. 2024/106 r 3 (6.4.2024): "for 'rules 14.4 to 14.7 do' substitute 'rule 14.2 does'". The "not" was never touched.
 - **Issue:** justice.gov.uk prints the opposite of the rule, which also contradicts the opening words of (b). This is not a problem in the rules.
-- **Lean:** `CPR/Part08/Main.lean` — `appliesInPart8`, `no_judgment_on_admission`
+- **Lean:** `CPR/Part08/Main.lean`: `appliesInPart8`, `no_judgment_on_admission`
 - **Confidence:** high
 
 ### Part 12
 
-#### r 12.12(6)(d) — wording
+#### r 12.12(6)(d): wording
 - **Category:** B2 (no difference in meaning)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(d)the defendant has not admitted liability to pay all the money claimed and requested time to pay."
 - **justice.gov.uk** (footer "Updated: Friday, 17 November 2023"): "(d) the defendant has not admitted liability to pay all the money claimed but has requested time to pay."
 - **History:** S.I. 2023/788 r 5(2) (1.10.2023) substituted exactly "admitted liability to pay all the money claimed and requested time to pay". (r 5(1) used "but has requested" for r 12.3(3)(c)(ii), and justice.gov.uk seems to have copied that.)
 - **Issue:** justice.gov.uk wording never was the law. No difference in substance.
-- **Lean:** `CPR/Part12/Rest.lean` — `courtSatisfied`
+- **Lean:** `CPR/Part12/Rest.lean`: `courtSatisfied`
 - **Confidence:** high
 
 ### Part 13
 
-#### r 13.1 — note on CCR Order 22 r 10 still printed
+#### r 13.1: note on CCR Order 22 r 10 still printed
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): the note has been removed (shown as "…").
 - **justice.gov.uk** (footer "Updated: Wednesday, 14 April 2021"): "(CCR Order 22 r.10 sets out the procedure for varying the rate at which a judgment debt must be paid)"
@@ -1965,45 +2245,46 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** n/a
 - **Confidence:** high
 
-#### r 13.4(1)(c) — words omitted in 2012 still printed
+#### r 13.4(1)(c): words omitted in 2012 still printed
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(c)the claim has not been transferred or, in the County Court, sent to another defendant's home court; and"
 - **justice.gov.uk** (footer "Updated: Wednesday, 14 April 2021"): "…sent to another defendant's home court under rule 14.12 (admission – determination of rate of payment by judge) or rule 26.2 (automatic transfer); and"
 - **History:** words omitted by S.I. 2011/3103 r 6(a) (19.3.2012).
 - **Issue:** justice.gov.uk narrows the condition to two routes (one of them, r 14.12, no longer exists). Any transfer or sending now counts.
-- **Lean:** `CPR/Part13/Main.lean` — `Venue.notAlreadyTransferred`
+- **Lean:** `CPR/Part13/Main.lean`: `Venue.notAlreadyTransferred`
 - **Confidence:** high
 
-#### r 13.4(1B)(b) — "County Court Money Claims Centre"
+#### r 13.4(1B)(b): "County Court Money Claims Centre"
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(b)the claim has been started in the Civil National Business Centre ;"
 - **justice.gov.uk** (footer "Updated: Wednesday, 14 April 2021"): "(b) the claim has been started in the County Court Money Claims Centre;"
 - **History:** S.I. 2023/788 r 6 (14.8.2023).
 - **Issue:** justice.gov.uk uses the old name.
-- **Lean:** `CPR/Part13/Main.lean` — `Venue.startedInCCMCC` (now means the CNBC)
+- **Lean:** `CPR/Part13/Main.lean`: `Venue.startedInCNBC`
 - **Confidence:** high
 
 ### Part 19
 
-#### r 19.13(7) — "relief" for "remedy"
-- **Category:** B1
-- **Official text** (legislation.gov.uk, current to 14 Dec 2026): r 19.13(7) uses "the remedy claimed" (word substituted by S.I. 2023/105 r 12(14)(d), 6.4.2023).
-- **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "relief".
-- **Issue:** justice.gov.uk shows the word as it was before April 2023. No difference in substance.
-- **Lean:** `CPR/Part19/Main.lean` — docstring only
+#### r 19.13(7): "relief" for "remedy"
+- **Category:** B2
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(7) If, after service of a notice of a claim on a person, the claim form is amended so as substantially to alter the remedy claimed, the court may direct…"
+- **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "…substantially to alter the relief claimed…"
+- **History:** The version in force on 5.4.2023 (then r 19.8A(7)) already read "remedy". S.I. 2023/105 r 12(14)(d) (6.4.2023) changed only "him" to "them" in this paragraph.
+- **Issue:** justice.gov.uk has "relief" where the official text has "remedy", as it did before April 2023. No difference in substance.
+- **Lean:** `CPR/Part19/Main.lean` (docstring only)
 - **Confidence:** high
 
-#### r 19.13(9) — sub-paragraph (a) missing on justice.gov.uk
+#### r 19.13(9): sub-paragraph (a) missing on justice.gov.uk
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(9) The following rules of Part 10 (acknowledgment of service) apply— (a)rule 10.4; and (b)rule 10.5, subject to the modification that references to the defendant are to be read as references to the person served with the notice."
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "(9) The following rules of Part 10 (acknowledgment of service) apply – (b) rule 10.5, subject to the modification…"
 - **Issue:** justice.gov.uk drops (a). The official text is fine, and its references (r 10.4 notice to claimant, r 10.5 contents) still fit the 2022 Part 10.
-- **Lean:** `CPR/Part19/Main.lean` — `R19_13_9.applies`, `NoticeAcknowledgment`
+- **Lean:** `CPR/Part19/Main.lean`: `R19_13_9.applies`, `NoticeAcknowledgment`
 - **Confidence:** high
 
 ### Part 21
 
-#### r 21.9(6) — "If" dropped
+#### r 21.9(6): "If" dropped
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(6) If that party does not serve the notice required by paragraph (4) within 28 days after the day on which the appointment … ceases the court may…"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(6) that party does not serve the notice required by paragraph (4) within 28 days…"
@@ -2011,27 +2292,27 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part21/Main.lean` (r 21.9 model)
 - **Confidence:** high
 
-#### r 21.12(7) — "Subject to paragraph (7)"
+#### r 21.12(7): "Subject to paragraph (7)"
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(7) Subject to paragraph (8), where the claim is settled or compromised, or judgment is given, on terms that an amount not exceeding £5,000 is paid…"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(7) Subject to paragraph (7), where the claim is settled…"
 - **History:** S.I. 2023/105 r 14(13)(d) and (f) (6.4.2023) renumbered the paragraphs, and "in paragraph (7) as renumbered, for 'paragraph (7)' substitute 'paragraph (8)'".
 - **Issue:** justice.gov.uk shows the new numbering with the old cross-reference, so the paragraph refers to itself. This is not a problem in the rules.
-- **Lean:** `CPR/Part21/Main.lean` — `withinBothCaps`
+- **Lean:** `CPR/Part21/Main.lean`: `withinBothCaps`
 - **Confidence:** high
 
-#### r 21.12(8) — closing words "net of any sums recoverable by the CRU" dropped
+#### r 21.12(8): closing words "net of any sums recoverable by the CRU" dropped
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(b)damages for past financial loss, net of any sums recoverable by the Compensation Recovery Unit of the Department for Work and Pensions."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(b) damages for past financial loss" (ends there)
 - **History:** Before 2023, (b) read "damages for pecuniary loss other than future pecuniary loss," followed by the full-out words "net of any sums…". S.I. 2023/105 r 14(13)(g) replaced only the words from "pecuniary" to the end of (b).
 - **Issue:** justice.gov.uk drops the words that lower the base for the 25% cap on costs. On its text the cap is higher than the law allows whenever CRU-recoverable sums exist.
-- **Lean:** `CPR/Part21/Main.lean` — `withinCostsCapNet`, `withinCostsCapNet_zero`, `costsCapNet_le_gross`
+- **Lean:** `CPR/Part21/Main.lean`: `withinCostsCapNet`, `withinCostsCapNet_zero`, `costsCapNet_le_gross`
 - **Confidence:** high
 
 ### Part 22
 
-#### r 22.4(1) — word order
+#### r 22.4(1): word order
 - **Category:** B2 (no difference in meaning)
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(1) The court may order a person who has failed to verify a document in accordance with rule 22.1 to do so."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(1) The court may order a person who has failed to do so in accordance with rule 22.1 to verify the document."
@@ -2048,7 +2329,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "( Rule 27.14(3)(d) provides for the payment of an expert’s fees)".
 - **History:** words omitted by S.I. 2012/2208 r 4(a) (1.10.2012). The provision is now r 27.14(2)(f).
 - **Issue:** justice.gov.uk prints a revoked note with a cross-reference that no longer works.
-- **Lean:** `CPR/Part27/Main.lean`, `## Source check` (lines 65–67); not modelled.
+- **Lean:** `CPR/Part27/Main.lean`, `## Source check`; not modelled.
 - **Confidence:** high
 
 #### r 27.14(1): "unless paragraph (5) applies" (justice.gov.uk relic)
@@ -2057,7 +2338,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(1) This rule applies to any case which has been allocated to the small claims track unless paragraph (5) applies".
 - **History:** words omitted, with r 27.14(5)–(6), by S.I. 2013/262 r 9(c) (1.4.2013). The PD 51ZE annex prints r 27.14(1) without the words as well.
 - **Issue:** This is not a slip in the rules. The dangling "(5)" exists only on justice.gov.uk, which has kept words revoked in 2013.
-- **Lean:** `CPR/Part27/Main.lean`, `r27_14Applies` (line 441), `r27_14Applies_iff`.
+- **Lean:** `CPR/Part27/Main.lean`, `r27_14Applies`, `r27_14Applies_iff`.
 - **Confidence:** high
 
 ### Part 30
@@ -2070,7 +2351,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
   - "the County Court" substituted by S.I. 2014/407 r 4(a) (22.4.2014).
   - The note was omitted by S.I. 2011/3103 r 10 (19.3.2012). r 26.2 (automatic transfer) no longer exists in that form.
 - **Issue:** superseded pre-2014 wording, and a revoked note with a dead cross-reference.
-- **Lean:** `CPR/Part30/Main.lean`, `## Source check` (lines 38–41) and the r 30.1 section docstring; docstring only.
+- **Lean:** `CPR/Part30/Main.lean`, `## Source check` and the r 30.1 section docstring; docstring only.
 - **Confidence:** high
 
 #### r 30.2(2)–(3): wrong-county-court power still printed
@@ -2079,7 +2360,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "(2) If proceedings have been started in the wrong county court, a judge of the county court may order that the proceedings – (a) be transferred … (b) continue … or (c) be struck out." and "(3) An application for an order under paragraph (1) or (2) must be made…".
 - **History:** r 30.2(2) omitted by S.I. 2014/407 r 15(c)(iii). The words "or (2)" in r 30.2(3) were omitted by r 15(c)(iv)(aa) of the same instrument (22.4.2014).
 - **Issue:** justice.gov.uk prints a power that has not existed since 2014, including a power to strike out.
-- **Lean:** `CPR/Part30/Main.lean`, section docstring before `applicationVenue` (line 191).
+- **Lean:** `CPR/Part30/Main.lean`, section docstring before `applicationVenue`.
 - **Confidence:** high
 
 #### r 30.8(1): "of of"
@@ -2087,7 +2368,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "raises an issue relating to the application of Chapter I or II of Part I of the Competition Act 1998".
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "relating to the application of of Chapter I or II of Part I of the Competition Act 1998[2]or to a claim under section 101…".
 - **Issue:** a duplicated word, and a footnote marker run into the text. These are misprints on justice.gov.uk only.
-- **Lean:** `CPR/Part30/Main.lean`, `## Source check` (line 49).
+- **Lean:** `CPR/Part30/Main.lean`, `## Source check`.
 - **Confidence:** high
 
 ### Part 31
@@ -2106,7 +2387,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "no longer in his control"; "claim that he has a right … (a) that he has such a right or duty; and (b) the grounds on which he claims that right or duty".
 - **History:** substituted by S.I. 2026/817 r 10(11)(b) and r 10(12) (1.10.2026). justice.gov.uk applies the other S.I. 2026/817 substitutions in Part 31, including r 31.17(4)(b).
 - **Issue:** partial update. There is no change of substance.
-- **Lean:** `CPR/Part31/Main.lean`, `## Source check` (lines 68–71, 85–86). Its statement that the page carried the gender-neutral wording "throughout" is not quite right.
+- **Lean:** `CPR/Part31/Main.lean`, `## Source check`
 - **Confidence:** high
 
 #### r 31.23(2): Attorney General / permission limb still printed
@@ -2115,7 +2396,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "2 Proceedings under this rule may be brought only – a by the Attorney General; or b with the permission of the court."
 - **History:** r 31.23(2) omitted by S.I. 2012/2208 r 5(b) (1.10.2012). Permission now comes from r 81.3(5)(b) for any applicant.
 - **Issue:** justice.gov.uk prints a limb revoked in 2012. It suggests that the Attorney General needs no permission, and it drops the paragraph brackets.
-- **Lean:** `CPR/Part31/Applications.lean`, `FalseStatement` (line 347), `FalseStatement.applicationMayProceed` (line 365), `needs_permission` (line 377).
+- **Lean:** `CPR/Part31/Applications.lean`, `FalseStatement`, `FalseStatement.applicationMayProceed`, `needs_permission`.
 - **Confidence:** high
 
 ### Part 34
@@ -2137,7 +2418,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Monday, 31 May 2021"): r 35.4(3A) is followed directly by (3B). There is no note.
 - **History:** "Rule 35.4(3A) and words inserted" by S.I. 2009/2092 r 5(g) (1.10.2009).
 - **Issue:** a note that has been in the official text since 2009 is missing.
-- **Lean:** `CPR/Part35/Main.lean`, `## Source check` (lines 38–41).
+- **Lean:** `CPR/Part35/Main.lean`, `## Source check`.
 - **Confidence:** high
 
 ### Part 36
@@ -2148,7 +2429,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Tuesday, 17 October 2023"): "(Rule 36.20 makes provision for the costs consequences of accepting a Part 36 offer in certain personal injury claims where the claim no longer proceeds under the RTA or EL/PL Protocol.)"
 - **History:** words omitted by S.I. 2023/572 r 12(6) (1.10.2023). r 36.20 is now "Deduction of benefits and lump sum payments".
 - **Issue:** a revoked note pointing to the wrong rule.
-- **Lean:** `CPR/Part36/Main.lean`, `## Source check` (lines 92–93).
+- **Lean:** `CPR/Part36/Main.lean`, `## Source check`.
 - **Confidence:** high
 
 #### r 36.17(8): cross-reference r 36.21 (should be r 36.24)
@@ -2157,7 +2438,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Tuesday, 17 October 2023"): "(8) Paragraph (3) does not apply to a soft tissue injury claim to which rule 36.21 applies."
 - **History:** word substituted by S.I. 2023/788 r 19(3) (1.10.2023, immediately after S.I. 2023/572). r 36.21 is now "Cases in which the offeror’s costs have been limited to court fees".
 - **Issue:** justice.gov.uk has the pre-renumbering cross-reference.
-- **Lean:** `CPR/Part36/Consequences.lean`, field `Exclusions.softTissue36_21` (line 235).
+- **Lean:** `CPR/Part36/Consequences.lean`, field `Exclusions.softTissue36_24`.
 - **Confidence:** high
 
 #### r 36.28(b): cross-reference r 45.18 (should be r 45.29)
@@ -2177,7 +2458,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "4) The court must order … in order to protect the interests of that person."
 - **History:** words substituted by S.I. 2023/788 r 21(2) (1.10.2023, immediately after S.I. 2023/572).
 - **Issue:** This is a change of substance missing from justice.gov.uk. Under the official text, the person protected need not be the person whose identity is withheld. (The paragraph also lacks its opening bracket.)
-- **Lean:** `CPR/Part39/Main.lean`, `AnonymityApplication` (line 213) and `AnonymityApplication.mustOrder` (line 225).
+- **Lean:** `CPR/Part39/Main.lean`, `AnonymityApplication` and `AnonymityApplication.mustOrder`.
 - **Confidence:** high
 
 #### r 39.4: descriptive parentheticals out of date
@@ -2188,7 +2469,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
   - "28.5" substituted and words ("– fast track") omitted by S.I. 2023/572 r 13 (1.10.2023).
   - "fixing or" in the r 29.8 parenthetical omitted by S.I. 2013/1974 r 16 (1.10.2013).
 - **Issue:** Both sites cite rr 28.5 and 29.8, and those references are correct; there is no A item. justice.gov.uk has the "fixing or" words the wrong way round between the two parentheticals.
-- **Lean:** `CPR/Part39/Main.lean`, `## Source check` (lines 47–50); no effect on the model.
+- **Lean:** `CPR/Part39/Main.lean`, `## Source check`; no effect on the model.
 - **Confidence:** high
 
 ### Part 40
@@ -2199,40 +2480,40 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(Paragraph 4.3B of Practice Direction 52 deals with the court’s power to adjourn a hearing where a judgment or order is handed down and no application for permission to appeal is made at that hearing)".
 - **History:** omitted by S.I. 2012/2208 r 7 (1.10.2012). PD 52 itself was replaced by PDs 52A–52E in 2012. The adjournment power is now in r 40.2(3) ("or any adjournment of that hearing", S.I. 2021/855 r 8).
 - **Issue:** justice.gov.uk prints a revoked note pointing to a practice direction that no longer exists.
-- **Lean:** `CPR/Part40/Main.lean`, `## Source check` (lines 61–64); notes not modelled.
+- **Lean:** `CPR/Part40/Main.lean`, `## Source check`; notes not modelled.
 - **Confidence:** high
 
-### Part 42 — Change of Solicitor
+### Part 42
 
-#### r 42.2(6)(a) — references to the 2000 and 1989 legal aid regulations
+#### r 42.2(6)(a): references to the 2000 and 1989 legal aid regulations
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "as soon as the solicitor’s retainer is determined under regulation … 41 of the Civil Legal Aid (Procedure) Regulations 2012; and"
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): "as soon as his retainer is determined – (i) under regulation 4 of the Community Legal Service (Costs) Regulations 2000; or (ii) under regulation 83 of the Civil Legal Aid (General) Regulations 1989; and"
 - **History:** (6)(a) was substituted by S.I. 2013/534 Sch para 13(a)(i) (1 April 2013). "24 or" was omitted by S.I. 2025/106 r 8(a)(ii) (6 April 2025). r 42.2(7) was omitted by S.I. 2025/106 r 8(b).
 - **Issue:** justice.gov.uk prints the pre-April-2013 version of (6)(a), which is more than a decade out of date.
-- **Lean:** `CPR/Part42/Main.lean` — module `## Source check`.
+- **Lean:** `CPR/Part42/Main.lean`: module `## Source check`.
 - **Confidence:** high.
 
-#### r 42.2(6) lead-in on justice.gov.uk — no verb
+#### r 42.2(6) lead-in on justice.gov.uk: no verb
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): see the A4 entry above (intended: "… under Part 1 of [LASPO 2012] is withdrawn—").
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): "Where the determination that a person qualifies for civil legal services under Part 1 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012 is –"
 - **Issue:** justice.gov.uk has taken the 2025 wording of the lead-in but dropped the verb, so the sentence has no condition. This text was never the law. The page's footer (April 2022) is also older than the words it prints.
-- **Lean:** `CPR/Part42/Main.lean` — module `## Source check`.
+- **Lean:** `CPR/Part42/Main.lean`: module `## Source check`.
 - **Confidence:** high.
 
-### Part 45 — Fixed Costs
+### Part 45
 
-#### r 45.7(1) — justice.gov.uk still prints "49.50"
+#### r 45.7(1): justice.gov.uk still prints "49.50"
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "rules 45.5, 45.6, 45.9, 45.10, 45.11, 45.12, 45.13, 45.43, 45.45, 45.46, 45.49 and 45.50 shall apply as if the counterclaim were a claim."
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "… 45.46, 45.49 and 49.50 shall apply as if the counterclaim were a claim."
 - **History:** "49.50" was an A1 slip in S.I. 2023/572 Sch 3 as made. S.I. 2026/97 r 5(1) corrected it, in force 6 April 2026 (r 1(2)(a)). The instrument describes the place as "rule 45.7(1)(b), in the full-out", and legislation.gov.uk's annotation copies that. The words are in the closing words of r 45.7(1), not in (b).
 - **Issue:** The official slip has been fixed. justice.gov.uk has not taken the correction.
-- **Lean:** `CPR/Part45/Main.lean` — `counterclaimRules` (read as r 45.50); module `## Source check`.
+- **Lean:** `CPR/Part45/Main.lean`: `counterclaimRules` (read as r 45.50); module `## Source check`.
 - **Confidence:** high.
 
-#### r 45.58(e)(ii)(bb) — "the Motor Insurance Database"
+#### r 45.58(e)(ii)(bb): "the Motor Insurance Database"
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(bb)Navigate (Motor Insurance Policy Database); and"
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "(bb)the Motor Insurance Database; and"
@@ -2241,39 +2522,39 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part45/Disbursements.lean` (docstring).
 - **Confidence:** high.
 
-#### r 45.2 — "fixed in costs"
+#### r 45.2: "fixed in costs"
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "VAT may be recovered in addition to the amount of fixed costs in rules 45.8 and 45.15A and Section IV, Section VI, Section VII, Section VIII or Section X of this Part"
 - **justice.gov.uk** (footer "Updated: Saturday, 6 April 2024"): "VAT may be recovered in addition to the amount of fixed in costs rules 45.8 and 45.15A and in Section IV, Section VI, …"
 - **History:** Words inserted by S.I. 2024/106 r 9 and S.I. 2024/839 r 11.
 - **Issue:** justice.gov.uk has transposed "in costs", which garbles the sentence. This wording never was the law.
-- **Lean:** `CPR/Part45/Main.lean` — module `## Source check`.
+- **Lean:** `CPR/Part45/Main.lean`: module `## Source check`.
 - **Confidence:** high.
 
-### Part 46 — Costs: Special Cases
+### Part 46
 
-#### PD 46 observation — para 3.4 £24 rate shown without its transitional provision
+#### PD 46 observation: para 3.4 £24 rate shown without its transitional provision
 - **Category:** B1 (PD 46, not on legislation.gov.uk)
 - **PD 46 text** (justice.gov.uk PD 46 page, footer "Updated: Saturday, 6 April 2024"): "3.4 The amount, which may be allowed to a self represented litigant under rule 46.5(4)(b), is £24 per hour."
 - **History:** The 186th PD Update (signed 16 July 2025; PD 46 change in force 1 October 2025) says: "In paragraph 3.4 for “£19” substitute “£24”." Its transitional provision 1 says the amendment "applies only to an amount for the time reasonably spent by a self represented litigant doing the work … on or after the date that the amendment comes into force."
 - **Issue:** The PD page shows the new figure with no note that time spent before 1 October 2025 is still paid at £19 an hour. The page footer (April 2024) is also older than the October 2025 content. A reader assessing a litigant in person's costs that span the change would over-allow pre-October-2025 time.
-- **Lean:** `CPR/Part46/Main.lean` — `LitigantInPerson.lipHourlyRateOn`, `WorkItem.amountOn`, `lipRateChangeDate`.
+- **Lean:** `CPR/Part46/Main.lean`: `LitigantInPerson.lipHourlyRateOn`, `WorkItem.amountOn`, `lipRateChangeDate`.
 - **Confidence:** medium (transitional provisions normally sit in the Update rather than the PD text, but nothing on the PD page signals one).
 
-### Part 47 — Procedure for Detailed Assessment of Costs and Default Provisions
+### Part 47
 
-#### r 47.6(1)(c) — truncated on justice.gov.uk
+#### r 47.6(1)(c): truncated on justice.gov.uk
 - **Category:** B2
 - **Official text** (legislation.gov.uk, current to 11 Dec 2026): "(c)if required by Practice Direction 47, a breakdown of the costs claimed for each phase of the proceedings"
 - **justice.gov.uk** (footer "Updated: Wednesday, 6 April 2022"): "(c) if required by Practice Direction 47," and nothing follows.
 - **History:** Words substituted by S.I. 2017/889 r 5(a)(ii) (1 October 2017).
 - **Issue:** justice.gov.uk drops the object of (c), so the page never says what must be served.
-- **Lean:** `CPR/Part47/Main.lean` — `NoticeOfCommencement` (docstring).
+- **Lean:** `CPR/Part47/Main.lean`: `NoticeOfCommencement.breakdownRequired`.
 - **Confidence:** high.
 
-### Part 49 — Specific Proceedings
+### Part 49
 
-#### Part 49 heading — "Specialist" vs "Specific" Proceedings
+#### Part 49 heading: "Specialist" vs "Specific" Proceedings
 - **Category:** B1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "PART 49 SPECIFIC PROCEEDINGS"; rule heading "Practice directions for specific proceedings".
 - **justice.gov.uk** (footer "Updated: Saturday, 1 October 2022"): "PART 49 – SPECIALIST PROCEEDINGS". The rules index also says "Part 49 – Specialist Proceedings".
@@ -2282,9 +2563,9 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part49/Main.lean`: the module title follows the instrument.
 - **Confidence:** high
 
-### Part 50 — Application of the Schedules (with Schedules 1 and 2)
+### Part 50
 
-#### r 50(4)(c) — "county court"
+#### r 50(4)(c): "county court"
 - **Category:** B1
 - **Official text:** "applies only to proceedings in the [County Court]"
 - **justice.gov.uk** (footer 30 January 2017): "applies only to proceedings in the county court."
@@ -2292,7 +2573,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Issue:** justice.gov.uk does not show the 2014 amendment.
 - **Confidence:** high
 
-#### Schedule 1 page and side menu — revoked RSC and CCR Orders still published
+#### Schedule 1 page and side menu: revoked RSC and CCR Orders still published
 - **Category:** B1
 - **Official text** (legislation.gov.uk Sch 1 and Sch 2, current to 14 Dec 2026): "Sch. 1 RSC Order 54 omitted (6.4.2015) by virtue of … S.I. 2014/3299, rules 2(c), 16". RSC Orders 17, 46 and 47 were omitted on 6.4.2014 (S.I. 2014/407, r 37). CCR Orders 22, 24, 25, 26 and 33 were omitted on 6.4.2014 (S.I. 2014/407, r 38), CCR Order 16 on 22.4.2014 (S.I. 2014/867, r 20), and CCR Order 27 on 6.4.2016 (S.I. 2016/234, r 22).
 - **justice.gov.uk** (Schedule 1 page, footer "Updated: Monday, 30 January 2017"): the page lists "RSC Order 54 Applications for Writ of Habeas Corpus" and "RSC Order 54 Practice Direction", and the RSC Order 54 page prints the full Order. The site-wide side menu still links RSC Orders 17, 46, 47 and 54 and CCR Orders 16, 22, 24, 25, 26, 27 and 33.
@@ -2300,7 +2581,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part50/Main.lean`: `MenuOrder`, `menuOrders_not_in_force`, `habeasCorpus_not_in_schedule`
 - **Confidence:** high
 
-#### RSC Orders 79, 109 and 115 pages — "Queen's Bench Division"
+#### RSC Orders 79, 109 and 115 pages: "Queen's Bench Division"
 - **Category:** B1
 - **Official text:** RSC Order 79 r 8(1): "No recognizance acknowledged in or removed into the [King's] Bench Division…". RSC Order 115 r 2: "…by a judge of the [Business and Property Division] or of the [King’s] Bench Division".
 - **justice.gov.uk** (Order pages, footer 30 January 2017): Order 79 r 8(1) "…removed into the Queen’s Bench Division…". Order 115 r 2 "…a judge of the Business and Property Division or of the Queen’s Bench Division."
@@ -2308,23 +2589,23 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Issue:** the justice.gov.uk pages include the 2026 amendment but not the 2023 one, so the Order 115 page mixes 2026 wording with pre-2023 wording. All three pages still show the 2017 footer date.
 - **Confidence:** high
 
-#### Schedule 2 page — "CCR Order 1 Interpleader"
+#### Schedule 2 page: "CCR Order 1 Interpleader"
 - **Category:** B2
 - **Official text:** "CCR ORDER 1 CITATION, APPLICATION AND INTERPRETATION". Only r 6 remains in force.
 - **justice.gov.uk** (Schedule 2 page, footer 30 January 2017): link text "CCR Order 1 Interpleader".
 - **Issue:** wrong title. Interpleader was CCR Order 33, which was omitted in 2014.
 - **Confidence:** high
 
-#### Side menu and Order page — CCR Order 27 headed "CCR ORDER 26"
+#### Side menu and Order page: CCR Order 27 headed "CCR ORDER 26"
 - **Category:** B2
 - **Official text:** "Sch. 2 CCR Order 27 omitted (6.4.2016) by virtue of … S.I. 2016/234" (Attachment of earnings). CCR Order 26 was "Warrants of execution, delivery and possession".
 - **justice.gov.uk:** the menu entry and the page at `/sched_ccr/ccrorder27` are both headed "CCR ORDER 26 – ATTACHMENT OF EARNINGS". The menu therefore shows two different "CCR ORDER 26" entries.
 - **Issue:** wrong Order number, on a page for an Order that has also been revoked (see the B1 entry above).
 - **Confidence:** high
 
-### Part 52 — Appeals
+### Part 52
 
-#### r 52.3(2)–(3) — S.I. 2026/817 words placed in the wrong paragraph
+#### r 52.3(2)–(3): S.I. 2026/817 words placed in the wrong paragraph
 - **Category:** B2
 - **Official text:** r 52.3(2) "Unless the appeal is within paragraph (1)(c) or the appeal is of a decision that is within rule 62.10A, an application…". r 52.3(3) "Unless the appeal is within paragraph (1)(c), where the lower court refuses…"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): r 52.3(2) "Unless the appeal is within paragraph (1)(c), an application…". r 52.3(3) "Unless the appeal is within paragraph (1)(c) or the appeal is of a decision that is within rule 62.10A, where the lower court refuses…"
@@ -2333,7 +2614,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part52/Main.lean`: `venueAllowedArb`
 - **Confidence:** high
 
-#### r 52.4(4) — "Business and Property Division lists"
+#### r 52.4(4): "Business and Property Division lists"
 - **Category:** B2
 - **Official text:** "…nominated to hear cases in the [Business and Property Division]."
 - **justice.gov.uk** (footer 1 October 2023): "…nominated to hear cases in the Business and Property Division lists."
@@ -2341,25 +2622,25 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Issue:** justice.gov.uk keeps the word "lists", which the substitution removed.
 - **Confidence:** high
 
-### Part 54 — Judicial Review and Statutory Review
+### Part 54
 
-#### r 54.6(1)(b) — revoked "and" still printed
+#### r 54.6(1)(b): revoked "and" still printed
 - **Category:** B1
 - **Official text:** "(b)that he is requesting permission to proceed with a claim for judicial review; [F38]..."
 - **justice.gov.uk:** "(b) that he is requesting permission to proceed with a claim for judicial review; and"
 - **Issue:** justice.gov.uk prints the "and" that was omitted when (d) was added (F38). There are now two "and"s, after (b) and after (c).
 - **Confidence:** high (cosmetic in effect)
 
-#### Note under r 54.3 — "Supreme Court Act" without "1981"
+#### Note under r 54.3: "Supreme Court Act" without "1981"
 - **Category:** B2
 - **Official text:** "(Section 31(4) of the Supreme Court Act 1981 sets out the circumstances in which the court may award damages…)"
 - **justice.gov.uk:** "(Section 31(4) of the Supreme Court Act sets out the circumstances…)"
 - **Issue:** a dropped word (in a note only).
 - **Confidence:** high
 
-### Part 55 — Possession Claims
+### Part 55
 
-#### r 55.11(1)(b) — "rule 55.12(1)"
+#### r 55.11(1)(b): "rule 55.12(1)"
 - **Category:** B1
 - **Official text:** "(b) . . . all the conditions listed in [rule [55.12]] are satisfied."
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(b) all the conditions listed in rule 55.12(1) are satisfied."
@@ -2368,25 +2649,25 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part55/Accelerated.lean`: `Claim.maySectionII` (docstring)
 - **Confidence:** high
 
-#### r 55.41(c)(iv) — "section 19" for "section 191"
+#### r 55.41(c)(iv): "section 19" for "section 191"
 - **Category:** B2
 - **Official text:** "(iv)section 192 (if the claim is brought under section 191 of that Act); or"
 - **justice.gov.uk** (footer 1 October 2023): "(iv) section 192 (if the claim is brought under section 19<sup>24</sup> of that Act); or". The final "1" is lost, and footnote 24 follows directly.
 - **Issue:** a wrong section number on the face of the page. Section 191 of the Renting Homes (Wales) Act 2016 is the break-clause possession claim.
 - **Confidence:** high
 
-### Part 56 — Landlord and Tenant Claims and Miscellaneous Provisions about Land and Claims under the Renting Homes (Wales) Act 2016
+### Part 56
 
-#### r 56.5(1)(b) — "section 116(2)" and "section 78(3)"
+#### r 56.5(1)(b): "section 116(2)" and "section 78(3)"
 - **Category:** B2
 - **Official text:** "(ii)for a prohibited conduct standard contract order under section 116 of the 2016 Act;" and "and includes an appeal under section 78 of the 2016 Act;"
 - **justice.gov.uk** (footer 1 October 2023): "(ii) for a prohibited conduct standard contract order under section 116(2) of the 2016 Act;" and "and includes an appeal under section 78(3) of the 2016 Act;"
 - **History:** S.I. 2022/783 (printed) reads "section 116(b)" and "section 78(c)", where (b) and (c) are footnote markers.
 - **Issue:** these are not just cosmetic run-ins. justice.gov.uk turned the S.I.'s footnote letters into plain-text subsection numbers, so the page cites s 116(2) and s 78(3), which the rule does not. The rule refers to the whole sections.
-- **Lean:** `CPR/Part56/Main.lean`: `RHWClaim.prohibitedConductOrder`, `RHWClaim.appealS78_3`
+- **Lean:** `CPR/Part56/Main.lean`: `RHWClaim.prohibitedConductOrder`, `RHWClaim.appealS78`
 - **Confidence:** high
 
-### Part 57: Probate, inheritance, presumption of death and guardianship of missing persons
+### Part 57
 
 #### r 57.1(1)(d): "Family Dependents"
 - **Category:** B2
@@ -2394,10 +2675,10 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "(d) claims under the Inheritance (Provision for Family Dependents) Act 1975(3);"
 - **History:** r 57.1(1)(d) inserted 2 Dec 2002 by S.I. 2002/2058.
 - **Issue:** justice.gov.uk misnames the Act: it drops "and" and misspells "Dependants". The same page has the title right in r 57.14.
-- **Lean:** `CPR/Part57/Main.lean` — `Proceeding.inheritanceAct`
+- **Lean:** `CPR/Part57/Main.lean`: `Proceeding.inheritanceAct`
 - **Confidence:** high
 
-### Part 59: Circuit Commercial Courts
+### Part 59
 
 #### r 59.9(2) and r 59.10: "mercantile"
 - **Category:** B1
@@ -2417,7 +2698,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part59/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 61: Admiralty claims
+### Part 61
 
 #### r 61.10(1)–(2): the 2021 amendment applied to the wrong paragraph
 - **Category:** B2
@@ -2425,7 +2706,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Wednesday, 12 April 2023"): "(1) An application for an order for the survey, appraisement or sale of a ship must set be made in a claim in rem…" and "(2) Unless the court is satisfied…, it may – (a) a time within which notice of claims…"
 - **History:** S.I. 2021/855, r 10 (1 Oct 2021), as made: "In rule 61.10(2)— … (b) for "may" substitute "must set"; (c) in sub-paragraph (a), omit "set"".
 - **Issue:** justice.gov.uk made the "may" → "must set" change in paragraph (1) instead of (2). Paragraph (1) is garbled as a result. Paragraph (2) reads "it may – (a) a time…", which has no verb, and it turns the court's duty into a discretion.
-- **Lean:** `CPR/Part61/Arrest.lean` — `SaleOrder.compliant` (models "must set")
+- **Lean:** `CPR/Part61/Arrest.lean`: `SaleOrder.compliant` (models "must set")
 - **Confidence:** high
 
 #### r 61.4(7) and r 61.11(5): "unless; or"
@@ -2434,10 +2715,10 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Wednesday, 12 April 2023"): "(7) A claim form in a collision claim in personam may not be served out of the jurisdiction unless; or … the court gives permission in accordance with Section IV of Part 6. (c) rule 6.33 applies." r 61.11(5) likewise: "unless; or … Section IV of Part 6. (d) rule 6.33 applies".
 - **History:** S.I. 2019/342, rr 12(a) and 15(a) (6 Apr 2019) put "; or" after "Part 6" and added the r 6.33 limb.
 - **Issue:** justice.gov.uk puts the "; or" after "unless" and keeps the full stop after "Part 6". The r 6.33 limb is left unconnected to the rest.
-- **Lean:** `CPR/Part61/Main.lean` — `ServiceOut.allowed`
+- **Lean:** `CPR/Part61/Main.lean`: `ServiceOut.allowed`
 - **Confidence:** high
 
-### Part 62: Arbitration claims
+### Part 62
 
 #### r 62.16(4): shown as "Omitted"
 - **Category:** B2
@@ -2448,7 +2729,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part62/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 63: Intellectual property claims
+### Part 63
 
 #### r 63.18(1)(b): "or" missing
 - **Category:** B2
@@ -2459,7 +2740,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part63/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 63A: Financial List
+### Part 63A
 
 #### r 63A.2(1): "in London"
 - **Category:** B2
@@ -2467,10 +2748,10 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Monday, 30 January 2017"): "Claims in the Financial List must be commenced in the Business and Property Division at the Rolls Building in London."
 - **History:** S.I. 2026/817, r 21(1)(a)(ii) (1 Oct 2026): 'for "Commercial Court or the Chancery Division in London" substitute "Business and Property Division at the Rolls Building"'. The old text ended "…in the Commercial Court or the Chancery Division in London."
 - **Issue:** justice.gov.uk replaced the old words but left "in London" in place, so its text never was the law. There is no difference of substance, since r 57A.1(a) puts the Rolls Building in London.
-- **Lean:** `CPR/Part63A/Main.lean` — `properlyCommenced`
+- **Lean:** `CPR/Part63A/Main.lean`: `properlyCommenced`
 - **Confidence:** high
 
-### Part 65: Proceedings relating to anti-social behaviour and harassment
+### Part 65
 
 #### r 65.10(2): still printed
 - **Category:** B1
@@ -2496,7 +2777,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(c) a justices' clerk;"
 - **History:** Substituted 6 Apr 2020 by S.I. 2020/100, reg 1(2), Sch para 5(3).
 - **Issue:** justice.gov.uk shows the wording before 2020.
-- **Lean:** `CPR/Part65/Injunctions.lean` — r 65.48(1) type (constructor `justicesLegalAdviser`)
+- **Lean:** `CPR/Part65/Injunctions.lean`: r 65.48(1) type (constructor `justicesLegalAdviser`)
 - **Confidence:** high
 
 #### r 65.11(1)(c), (2)(bb), (2)(bc): footnote numbers printed as subsection numbers
@@ -2523,10 +2804,10 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "(a) must be made in accordance with Part 23; and (a) may be made without notice."
 - **History:** Wording as made (S.I. 2004/1306).
 - **Issue:** Wrong lettering on justice.gov.uk.
-- **Lean:** `CPR/Part65/Main.lean` — `WarrantApplication`, `without_notice_permitted`
+- **Lean:** `CPR/Part65/Main.lean`: `WarrantApplication`, `without_notice_permitted`
 - **Confidence:** high
 
-### Part 67: Proceedings relating to solicitors
+### Part 67
 
 #### r 67.3(1)(a)(i) and note: "a county court"
 - **Category:** B1
@@ -2537,7 +2818,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part67/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 70: General rules about enforcement of judgments and orders
+### Part 70
 
 #### rr 70.2(1), 70.5(2A)(b), (5), (8): "Practice Direction 70"
 - **Category:** B1
@@ -2548,7 +2829,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part70/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 72: Third party debt orders
+### Part 72
 
 #### r 72.7(2)(b): "County Court hearing centre proceedings"
 - **Category:** B2
@@ -2559,7 +2840,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part72/Main.lean` (module docstring)
 - **Confidence:** high
 
-### Part 74: Enforcement of judgments in different jurisdictions
+### Part 74
 
 #### r 74.1(4B)(a): revoked limb still printed
 - **Category:** B1
@@ -2588,7 +2869,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part74/Main.lean` docstring (the legislation.gov.uk layout is modelled).
 - **Confidence:** high
 
-### Part 75: Traffic enforcement
+### Part 75
 
 #### r 75.7: heading
 - **Category:** B1
@@ -2599,7 +2880,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part75/Main.lean` docstring.
 - **Confidence:** high
 
-### Part 76: Proceedings under the Prevention of Terrorism Act 2005
+### Part 76
 
 #### r 76.12(2)(a): "rule 52.12 (permission)"
 - **Category:** B2
@@ -2610,7 +2891,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part76/Main.lean`: `disappliedPart52`.
 - **Confidence:** high
 
-### Part 77: Provision in support of criminal justice
+### Part 77
 
 #### r 77.1: paragraph (c) missing on justice.gov.uk
 - **Category:** B1
@@ -2630,7 +2911,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part77/Main.lean` docstring.
 - **Confidence:** high
 
-### Part 79: Counter-Terrorism Act 2008, Terrorist Asset-Freezing etc. Act 2010 and Sanctions and Anti-Money Laundering Act 2018
+### Part 79
 
 #### r 79.11(4): "the appropriate Minister" printed twice
 - **Category:** B2
@@ -2659,7 +2940,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** none
 - **Confidence:** high
 
-### Part 80: Terrorism Prevention and Investigation Measures Act 2011 (and NSA 2023 Part 2)
+### Part 80
 
 #### Whole Part: S.I. 2023/1397 amendments missing
 - **Category:** B1
@@ -2679,7 +2960,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part80/Main.lean` docstring.
 - **Confidence:** high
 
-### Part 81: Contempt of court
+### Part 81
 
 #### r 81.8(8): "that judgment i transcribed"
 - **Category:** B2
@@ -2690,7 +2971,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part81/Main.lean` docstring.
 - **Confidence:** high
 
-### Part 82: Closed material procedure
+### Part 82
 
 #### r 82.1(2)(da): definition of "Secretary of State" missing
 - **Category:** B1
@@ -2701,7 +2982,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Lean:** `CPR/Part82/Main.lean` docstring.
 - **Confidence:** high
 
-### Part 83: Writs and warrants – general provisions
+### Part 83
 
 #### r 83.8A(3)–(4): "must each must"
 - **Category:** B2
@@ -2724,32 +3005,34 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 
 ### Cosmetic differences (B3), one line per Part
 
-- **Part 1:** r 1.1(2)(f) is printed "f)" and has an added "and" (see above); r 1.2(b) reads "76.2, 79.2 and 80.2, 82.2 and 88.2" for "76.2, 79.2, 80.2, 82.2 and 88.2"; r 1.5(1) has footnote numbers run into the Act names.
+These do not affect meaning. The lists come from automated word comparisons and may not be complete.
+
+- **Part 1:** r 1.1(2)(f) is printed "f)" and has an added "and" (see Section 2); r 1.2(b) reads "76.2, 79.2 and 80.2, 82.2 and 88.2" for "76.2, 79.2, 80.2, 82.2 and 88.2"; r 1.5(1) has footnote numbers run into the Act names.
 - **Part 2:** "unless the context requires otherwise" for "otherwise requires" (definition of "jurisdiction"); "fees order" for "Fees Order" (r 2.5(2)); missing space in "followed by'(GL)'" (r 2.2); footnote numbers run into Act years in the r 2.1 table; contents heading "Meaning of 'month'" quote style.
 - **Part 3:** the contents entry for r 3.5A reads "Automatic Transfer"; amending-instrument closing marks "'; and" are left at the end of r 3.3(8) and r 3.7(5)(b); "the claimant" for "a claimant" in r 3.7(8)(a); r 3.5(3) drops "the" before "goods"; section headings in capitals; footnote numbers run into Act years.
-- **Part 4:** No A or B items. B3: the heading is printed twice ("PART 4 – FORMS PART 4 – FORMS").
-- **Part 5:** "This part" for "This Part" (r 5.1); omitted paragraphs shown as "Revoked"/"omitted"; r 5.4C(1B) not shown as omitted; added "and" in r 5.5(2)(c) (above).
+- **Part 4:** the heading is printed twice ("PART 4 – FORMS PART 4 – FORMS").
+- **Part 5:** "This part" for "This Part" (r 5.1); omitted paragraphs shown as "Revoked"/"omitted"; r 5.4C(1B) not shown as omitted; added "and" in r 5.5(2)(c) (see Section 2).
 - **Part 6:** the contents entry and heading of r 6.7 read "Service on a solicitor or within the United Kingdom" (the "or" is left from the omitted "or European Lawyer"); r 6.8 has "6.7 except" for "6.7, and except"; the cross-reference note after r 6.8 is placed differently; omitted provisions are labelled "Omitted" and some (rr 6.31(i), 6.33(2)(b)(iv)–(v)) are not shown at all; footnote numbers run into Act years; "Date of personal service" table headings are formatted differently.
 - **Part 7:** the notes "(Part 16 sets out what the particulars of claim must include)" and "(Part 22 requires particulars of claim to be verified…)" after r 7.4 are not printed; the contents table reads "Application by defendant for service of claim form" (drops "a"); "1b" for "1B"; a stray closing quote after r 7.1B.
-- **Part 8:** the contents entry for r 8.1 reads "is used" for "may be followed"; the "and" at the end of r 8.9(a)(iii) is missing; the r 8.5 omitted paragraph is shown as "Omitted".
+- **Part 8:** the "and" at the end of r 8.9(a)(iii) is missing; the omitted r 8.3(4) is shown as "Omitted"; the heading of r 8.1 is printed "Types of claim in which Part 8 procedure is used" (without "the").
 - **Part 10:** the contents column heading reads "Number" for "Rule number".
-- **Part 11:** No A or B items. B3: an omitted paragraph is shown as "Omitted"; one comma differs.
+- **Part 11:** an omitted paragraph is shown as "Omitted"; one comma differs.
 - **Part 12:** "t he" (r 12.3(1)(a)); "County court money claims" heading case (r 12.6); r 12.3 paragraph numbers formatted differently; the contents column heading reads "Number"; footnote number run into "1974".
 - **Part 13:** r 13.4(1C) is printed after r 13.4(3); "(d) the defendant is an individual; and" has a stray "and"; the heading of revoked r 13.5 is replaced by "Omitted".
-- **Part 14:** No A or B items (Part 14 as substituted by S.I. 2023/788; texts agree). B3: the contents column heading reads "No." for "Rule number".
-- **Part 15:** No A or B items. B3: stray text "of not filing a defence" after the r 15.2 note; the contents column heading.
-- **Part 16:** No A or B items. B3: "paragraph (3A) and (3AA)" for "paragraphs" (r 16.3(3)); "the claimant expects" for "they expect" (r 16.3(3A)); r 16.2(1A1) is printed after (1A); "Content" for "Contents".
-- **Part 17:** No A or B items. B3: footnote numbers run into Act years.
-- **Part 19:** "judgements" in the r 19.13 heading (the contents table on legislation.gov.uk has the same spelling); "(GL)" for "(gl)"; "they"/"them" for "he"/"him" in rr 19.13(6) and 19.23(3) (the official text keeps "he"/"him"); r 19.7(3) "may order that person" for "may order that that person"; paragraph numbering formatted differently.
+- **Part 14:** the contents column heading reads "No." for "Rule number".
+- **Part 15:** stray text "of not filing a defence" after the r 15.2 note; the contents column heading.
+- **Part 16:** "paragraph (3A) and (3AA)" for "paragraphs" (r 16.3(3)); "the claimant expects" for "they expect" (r 16.3(3A)); r 16.2(1A1) is printed after (1A); "Content" for "Contents".
+- **Part 17:** footnote numbers run into Act years.
+- **Part 19:** "judgements" in the r 19.13 heading (the contents table on legislation.gov.uk has the same spelling); "(GL)" for "(gl)"; "they" for the remaining "he" in r 19.13(6) (see Section 2) and "them" for "him" in r 19.23(3), where the official text keeps "him"; r 19.7(3) "may order that person" for "may order that that person"; paragraph numbering formatted differently.
 - **Part 20:** "their additional claim" for "the additional claim" (r 20.6(2)(a)(ii)); footnote numbers; layout.
 - **Part 21:** r 21.7 heading "to prevent person acting" (the contents table on legislation.gov.uk reads "a person"; the body on both sites lacks "a"); r 21.8(3)(a) drops "or" before "appearing to act as such"; "their litigation friend" for "his litigation friend" (r 21.9(4)(a)); "rule 44.4(3) and 46.9" for "rule 44.4(3) and rule 46.9" (r 21.12(5)); r 21.12(2)(b) ends "," for "; or"; footnote numbers.
 - **Part 22:** layout and footnote numbers only.
 - **Part 23:** straight/curly quotation marks around the definitions in r 23.1; stray `".` after r 23.8(5); stray "with" in the contents entry for r 23.8; glossary marker "(gl)" lower case on legislation.gov.uk in r 23.10(1).
-- **Part 24:** No A or B items. Word-for-word agreement apart from punctuation. The r 24.4 contents entry ("Timing of application and hearing") differs from the body ("Timing of applications and hearing"), but both come from S.I. 2023/788 Sch. 2 and the difference is trivial.  **B3 (Part 24):** "t o be filed" split word in r 24.5; footnote "1196c.31" for 1996 c. 31.  ---
+- **Part 24:** "t o be filed" split word in r 24.5; footnote "1196c.31" for 1996 c. 31.
 - **Part 25:** footnote markers "(opens in a new tab)" run into the text after Act names.
 - **Part 26:** footnote markers run into the text; the tables in rr 26.15–26.16 are laid out differently (same words).
-- **Part 27:** - r 27.2(1)(h) missing ")" after "proceedings". - r 27.14(2)(g) still ends "; and" on justice.gov.uk, although "and" was omitted by S.I. 2012/2208 r 4(b)(i). This is strictly superseded text, but the meaning is unchanged. - rr 27.12–27.13 shown as "Rules 27.12 and 27.13 are revoked". - Single quotation marks used around "the RTA Protocol".
-- **Part 28:** No A or B items. The 2023 substitution and the S.I. 2024/106 and S.I. 2024/839 changes are on both sites.  **B3 (Part 28):** r 28.2(2) printed "2)"; r 28.14(3)(a) printed "Omitted".  ---
+- **Part 27:** r 27.2(1)(h) has no ")" after "proceedings"; r 27.14(2)(g) still ends "; and", although "and" was omitted by S.I. 2012/2208 r 4(b)(i) (superseded text, but the meaning is unchanged); rr 27.12–27.13 are shown as "Rules 27.12 and 27.13 are revoked"; single quotation marks around "the RTA Protocol".
+- **Part 28:** r 28.2(2) printed "2)"; r 28.14(3)(a) printed "Omitted".
 - **Part 30:** "section 40(2)" for "s.40(2)" in r 30.3(1)(a); "1998or".
 - **Part 31:** r 31.14 note "(Rule 35.10(4) …)" placed after (2) rather than after (1)(e); "(e) Revoked" shown; straight quotation marks around "document" and "copy".
 - **Part 32:** none of note (glossary markers only).
@@ -2757,120 +3040,69 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Part 34:** footnote numbers run into the text ("20023", "Section5"); r 34.1(1)(a) "or to produce" for "or produce"; Section III headings shown without the dotted omissions.
 - **Part 35:** "1984as".
 - **Part 36:** footnote numbers run into years ("19342", "19964"); Section and sub-heading capitalisation differs. (Trivially, the legislation.gov.uk contents entry for r 36.20 reads "Lump sum payments" with a capital L.)
-- **Part 37:** No A or B items.  **B3 (Part 37):** justice.gov.uk numbers the single paragraph of r 37.3 "(1)". legislation.gov.uk prints "37.3 Money paid into court … except where— (a) … (b) …".  ---
-- **Part 38:** No A or B items.  **B3 (Part 38):** r 38.5(2) drops "the": justice.gov.uk "Subject to rule 38.4, claim is brought to an end" against legislation.gov.uk "Subject to rule 38.4, the claim is brought to an end". The meaning is unchanged.  ---
+- **Part 37:** justice.gov.uk numbers the single paragraph of r 37.3 "(1)". legislation.gov.uk prints "37.3 Money paid into court … except where— (a) … (b) …".
+- **Part 38:** r 38.5(2) drops "the": justice.gov.uk "Subject to rule 38.4, claim is brought to an end" against legislation.gov.uk "Subject to rule 38.4, the claim is brought to an end". The meaning is unchanged.
 - **Part 39:** stray `".` after r 39.10(2); "(opens in a new tab)" after www.judiciary.uk; footnote marker after "Contempt of Court Act 1981".
 - **Part 40:** footnote numbers run into years ("18381", "19842", "19783"); r 40.2(4)(a) printed "omitted"; straight/single quotation marks around defined terms.
-- **Part 41 — Damages:** justice.gov.uk runs footnote numbers into the Act years ("Supreme Court Act 19811", "Damages Act 19963") and uses single quotes. The official text itself prints "28 days written notice" (r 41.3(4)–(5)) without the apostrophe; justice.gov.uk has "28 days' written notice". This is trivial. No other differences.
-- **Part 42 — Change of Solicitor:** quote style ('solicitor'); footnote markers run into the regulation years ("Regulations 20001").
-- **Part 44 — General Rules about Costs:** footer date older than the content (the ADR limb of r 44.2(5)(e) and SLAPP r 44.2(9)–(10) are present); single quotes; footnote numbers run into Act years ("Senior Courts Act 19819or"); r 44.3(5)(d) ends with "," where the official text has ";".
-- **Part 45 — Fixed Costs:** The rules page footer (6 April 2024) is older than its content, which already includes the October 2024 and April 2025 amendments but not April 2026. The PD 45 page footer "Updated: Thursday, 28 March 2024" is older than its content: it already includes the 171st PD Update (in force 1 October 2024), which omits Table 1 Section D and Table 15A para (3) and inserts Table 17 (the page shows "Costs which the court may allow for a fixed costs determination | £500"). In r 45.5(8) justice.gov.uk has "entitled either to … or to both" where the official text has "entitled to either …, or to both" (same sense). Other B3 points: Section X heading punctuation ("Section X:"); r 45.16(2)(a)(iii) shown as "(iii) Omitted" rather than dots.
-- **Part 46 — Costs: Special Cases:** rules page footer (1 October 2023) older than content (r 46.2(3), S.I. 2025/893, 1 October 2025, is present); "district judge" lower case; "sub-sections"; "(a )£5,000" spacing in r 46.26 and r 46.28; footnote numbers run into Act years.
-- **Part 47 — Procedure for Detailed Assessment of Costs and Default Provisions:** "district judge" lower case (official text: "District Judge") in rr 47.3, 47.22; headings in a different case; single quotes; footnote numbers run into Act years.
-- **Part 48 — LASPO transitional provision for pre-commencement funding arrangements:** single quotes; footnote numbers run into Act years ("Insolvency Act 19862").
-- **Part 52 — Appeals:** r 52.3(1)(a)(ii) on justice.gov.uk drops the "or" after "habeas corpus;"; r 52.22(1)(a) drops "; or"; r 52.24(1)(a) prints "a barrister; or" although the "or" was omitted (F51); footnote numbers run into the text ("Access to Justice Act 19995", "Senior Courts Act 19816", "Pension Schemes Act 199311"); the contents table and Section headings are formatted differently.
-- **Part 53 — Media and Communications Claims:** none of substance; the contents table is formatted differently.
-- **Part 54 — Judicial Review and Statutory Review:** footnote numbers run into the text ("Supreme Court Act 19811", "19814"); r 54.1(2)(b)–(d) are shown as "Revoked" instead of "Omitted"; r 54.19(3) and r 54.32(2)–(3) are left out silently; r 54.1A(1)(a) "a barrister," for "a barrister;"; the contents table reads "Transfer RuleRule 54.20".
-- **Part 55 — Possession Claims:** footnote numbers run into the text ("Housing Act 19882", "1988 Act3", "Housing Act 19806", "Criminal Law Act 19777"); r 55.29 opening words not numbered (1); the contents table is formatted differently.
-- **Part 56 — Landlord and Tenant Claims and Miscellaneous Provisions about Land and Claims under the Renting Homes (Wales) Act 2016:** footnote numbers run into the text ("Landlord and Tenant Act 19271", "19854", "19875", "Housing Act 20046", "Chancel Repairs Act 19328", "199311"); a stray link text "#fn10" after r 56.4(c); r 56.2(4) (omitted 1.6.2004) is left out silently (r 56.3(3)(b), omitted 1.10.2008, is correctly shown as "(b) Omitted.").
-- **Part 57: Probate, inheritance, presumption of death and guardianship of missing persons:** justice.gov.uk drops the ")" closing the parenthesis in r 57.9(2), runs footnote numbers into the text ("Act 20131", "Rules 20107"), adds "(a)" after "Family Procedure Rules 2010" in rr 57.18(2) and 57.26(2), prints Section headings in different case, and adds "To the top" links. (legislation.gov.uk's own contents table omits "Rule" before the r 57.17–57.23 numbers; trivial, not counted.)
-- **Part 58: Commercial Court:** justice.gov.uk numbers the single paragraph of r 58.9 "(1)", prints no body heading for r 58.16 (the contents table has "Enforcement"), and differs from legislation.gov.uk in punctuation: the dash in the r 58.14 heading and the full stop inside the bracketed note to r 58.4.
-- **Part 59: Circuit Commercial Courts:** justice.gov.uk numbers the single paragraph of r 59.8 "(1)". It uses single quotes for the r 59.1(3) definitions and differs in punctuation in the note to r 59.3.
-- **Part 60: Technology and Construction Court claims:** justice.gov.uk punctuates r 60.1(5) differently ("will be dealt with:", "otherwise, or") and ends r 60.5(b) with "parties;". It ends r 60.8 with a stray closing quotation mark (".”.") and prints no body heading for r 60.8.
-- **Part 61: Admiralty claims:** justice.gov.uk has "n a claim" for "in a claim" in r 61.9(3)(b) and a stray ")" in r 61.9(1)(a)(ii) ("(ii) )the relevant time limit"). (legislation.gov.uk itself starts r 61.8(6) with a lower-case "the court"; trivial, not counted.) It shows "Omitted" where legislation.gov.uk shows dots, has no body heading for r 61.14, and runs footnote numbers into the text ("Act 19811").
-- **Part 62: Arbitration claims:** justice.gov.uk has a stray footnote marker in the contents entry for r 62.10A ("Decisions under the 1996 Act (1) where…"), prints no body heading for r 62.10A, has "Applications to Judge" in the contents (legislation.gov.uk: "Application to Judge"), prints "2A)" for "(2A)", and runs footnote numbers into the text.
-- **Part 63: Intellectual property claims:** The justice.gov.uk contents table misprints the r 63.19 heading as "Enterprise judges and District Judges judge"; the body heading and legislation.gov.uk have "Enterprise judges and District Judges". justice.gov.uk also heads omitted r 63.4 "Omitted" (legislation.gov.uk keeps "Patents judge"), heads Section V "V" rather than "SECTION V", prints r 63.14(2)(a)(i) as "the United Kingdom Patent Office;" without the omission marker, and runs footnote numbers into the text. (legislation.gov.uk's currency statement for this Part is 13 Dec 2026, one day behind the other Parts. Its text of r 63.27(3) also lacks the final full stop, which justice.gov.uk has; trivial, not counted.)
-- **Part 63A: Financial List:** none beyond "To the top" links and contents-table formatting.
-- **Part 64: Estates, trusts and charities:** Section headings ("SECTION I:" on legislation.gov.uk, "I" on justice.gov.uk) and contents-table formatting only.
-- **Part 65: Proceedings relating to anti-social behaviour and harassment:** justice.gov.uk still letters the r 65.28(1) venue limb "(b)" and prints "; and –" (S.I. 2014/407 removed the "(b)" label). It adds "MADE" to the Section IV heading and duplicates "or suspension claims" in the contents entry for r 65.12. It does not show the omitted r 65.47(5), leaves "(opens in a new tab)" link artefacts in the Section IX contents entry and in r 65.50(1), and runs footnote numbers into the text ("Act 199614was").
-- **Part 66: Crown proceedings:** justice.gov.uk prints "Omitted" for r 66.6(1)(b) and ends (a) with "; and;".
-- **Part 67: Proceedings relating to solicitors:** justice.gov.uk adds table-cell separators in the r 67.4(5) table. Footnotes differ (see the A4 item).
-- **Part 70: General rules about enforcement of judgments and orders:** The justice.gov.uk contents table gives no rule number for "Application for order" (r 70.1A). justice.gov.uk also omits the ";" at the end of r 70.2A(3)(a) and runs footnote numbers into the text.
-- **Part 71: Orders to obtain information from judgment debtors:** justice.gov.uk inserts "[ ]" in the r 71.2(7) penal notice ("If you [ ] the within-named"); legislation.gov.uk has the closing "." after the quotation.
-- **Part 72: Third party debt orders:** Contents-table and "To the top" formatting only.
-- **Part 73: Charging orders, stop orders and stop notices:** justice.gov.uk does not show spent r 73.3(8) (moved to r 73.7(8)), has no full stop at the end of r 73.7(8), adds a comma after "Civil National Business Centre" in r 73.3(2), prints the contents entry "Rule 73.22 | Rule 73.22", and sets Section headings as "SECTION I – CHARGING ORDERS".
-- **Part 74: Enforcement of judgments in different jurisdictions:** "section VI of Part 25" in r 74.5(1) (legislation.gov.uk "Section VI", S.I. 2025/106); an extra "and" after r 74.2(1)(d); omitted provisions printed as "Omitted"; footnote markers run into Act names ("Act 19201"); the footer date (14 April 2021) is older than the 2024–25 amendments the page already contains.
-- **Part 75: Traffic enforcement:** r 75.5 numbered "(1)" although it has one paragraph; "The centre" in the contents and r 75.2 heading; "district judge" (lower case) in r 75.5A(1); the footnote marker "(1 (opens in a new tab))" in r 75.1(2)(ba). rr 75.10–75.11 are absent from justice.gov.uk, which is correct: they were replaced by r 75.9 from 1 Oct 2026.
-- **Part 76: Proceedings under the Prevention of Terrorism Act 2005:** Sections numbered I–V (legislation.gov.uk 1–5); Section 2 heading "APPLICATION" (legislation.gov.uk "Applications"); r 76.15 numbered "(1)" although it has one paragraph; omitted r 76.1(3)(g) not shown; closing ")" missing after "Practice Directions 52A to 52E" in rr 76.12(3) and 76.16(3).
-- **Part 77: Provision in support of criminal justice:** Sections numbered I/II (legislation.gov.uk "SECTION 1 –", "SECTION 2"); footnote markers run into Act names ("Act 20071"); the footer date (6 April 2023) is older than Section 3 (31 Dec 2025), which the page prints. The S.I. 2026/97 interim-SCPO amendments are not yet in force and are correctly absent from both sites.
-- **Part 79: Counter-Terrorism Act 2008, Terrorist Asset-Freezing etc. Act 2010 and Sanctions and Anti-Money Laundering Act 2018:** Sections numbered I–V; Section 4 heading "THAT APPLY TO" (the legislation.gov.uk body says "APPLICABLE TO", although its contents say "THAT APPLY TO"); r 79.23 shows "(iii) omitted" rather than gaps for (1)(b)(iii) and (1A); r 79.29 heading "by the appropriate Minister" (legislation.gov.uk "by appropriate Minister"). On legislation.gov.uk (for TNA), r 79.1(2)(aa) lacks the opening quotation mark before "the 2010 Act", and rr 79.12(4) and 79.29(3) begin with a lower-case "the appropriate Minister" (as substituted by S.I. 2019/147).
-- **Part 80: Terrorism Prevention and Investigation Measures Act 2011 (and NSA 2023 Part 2):** "section IV" for "section 4" in rr 80.8(1)(b) and 80.12(1)(b); "rule 52.3, 52.4 and 52.6" for "rules …" in r 80.8(2)(a); closing ")" missing after "52A to 52E" in rr 80.8(3) and 80.12(3); Sections numbered I–IV. On legislation.gov.uk (for TNA), the Part title runs words together: "Act 2011and Part 2".
-- **Part 81: Contempt of court:** none beyond rule-number layout. Otherwise the two texts agree word for word.
-- **Part 82: Closed material procedure:** "Scope of this section" (lower case) in the contents and the rr 82.4, 82.19 and 82.27 headings; Section headings in capitals; r 82.31(2)(a) "or the County Court" (legislation.gov.uk "or County Court").
-- **Part 83: Writs and warrants – general provisions:** r 83.9(1)(b) has no closing semicolon; r 83.14(2)(c) ends with "." (legislation.gov.uk ";"); footnote markers run into Act names; Section headings in capitals; the footer date (14 August 2023) is older than the S.I. 2026/817 text the page contains.
-- **Part 84: Enforcement by taking control of goods:** footnote markers run into the text ("Act 20071", "Schedule 125for" in r 84.13(1)); Section headings in capitals. On legislation.gov.uk (for TNA), the r 84.18 heading reads "section 64 of the 2007Act".
-- **Part 85: Claims on controlled goods and executed goods:** footnote markers run into the text ("Act 20071", "Schedule 122", "Schedule 125", "Regulations4" and others). Otherwise the two texts agree word for word.
-- **Part 86: Stakeholder claims and applications:** quotation-mark style only.
-- **Part 87: Applications for writ of habeas corpus:** Sections numbered I, II, III, and "Sections II and III" in r 87.1(2) (legislation.gov.uk 1, 2, 3). (The r 87.3 contents entry "by a judge" against the heading "by a single judge" is the same on legislation.gov.uk, so it is a cosmetic mismatch in the official text, not a justice.gov.uk difference.)
-- **Part 88: Counter-Terrorism and Security Act 2015:** No A or B findings. r 88.28(3)(a) is not a defect: the ". . ." after "the date on which" on legislation.gov.uk is TNA's usual marker for words omitted by S.I. 2015/877, and justice.gov.uk correctly prints the amended text without them.  **B3 (Part 88):** stray closing quotation mark at the end of r 88.33 (".”"); Section headings "I APPLICATION OF THIS PART" and so on, in capitals.  ---
-- **Part 89: Attachment of earnings:** No A or B findings.  **B3 (Part 89):** stray opening quotation mark before r 89.17(4); Sections "SECTION I / II / III" (legislation.gov.uk "Section 1 / 2 / 3"); the index links Part 89 at the URL slug `…/civil/rules/art-89-attachment-of-earnings` ("art-89" for "part-89").  ---
+- **Part 41:** justice.gov.uk runs footnote numbers into the Act years ("Supreme Court Act 19811", "Damages Act 19963") and uses single quotes. The official text itself prints "28 days written notice" (r 41.3(3)) without the apostrophe; justice.gov.uk has "28 days' written notice". This is trivial. No other differences.
+- **Part 42:** quote style ('solicitor'); footnote markers run into the regulation years ("Regulations 20001").
+- **Part 44:** footer date older than the content (the ADR limb of r 44.2(5)(e) and SLAPP r 44.2(9)–(10) are present); single quotes; footnote numbers run into Act years ("Senior Courts Act 19819or"); r 44.3(5)(d) ends with "," where the official text has ";".
+- **Part 45:** The rules page footer (6 April 2024) is older than its content, which already includes the October 2024 and April 2025 amendments but not April 2026. The PD 45 page footer "Updated: Thursday, 28 March 2024" is older than its content: it already includes the 171st PD Update (in force 1 October 2024), which omits Table 1 Section D and Table 15A para (3) and inserts Table 17 (the page shows "Costs which the court may allow for a fixed costs determination | £500"). In r 45.5(8) justice.gov.uk has "entitled either to … or to both" where the official text has "entitled to either …, or to both" (same sense). Other B3 points: Section X heading punctuation ("Section X:"); r 45.16(2)(a)(iii) shown as "(iii) Omitted" rather than dots.
+- **Part 46:** rules page footer (1 October 2023) older than content (r 46.2(3), S.I. 2025/893, 1 October 2025, is present); "district judge" lower case; "sub-sections"; "(a )£5,000" spacing in r 46.26 and r 46.28; footnote numbers run into Act years.
+- **Part 47:** "district judge" lower case (official text: "District Judge") in rr 47.3, 47.22; headings in a different case; single quotes; footnote numbers run into Act years.
+- **Part 48:** single quotes; footnote numbers run into Act years ("Insolvency Act 19862").
+- **Part 52:** r 52.3(1)(a)(ii) on justice.gov.uk drops the "or" after "habeas corpus;"; r 52.22(1)(a) drops "; or"; r 52.24(1)(a) prints "a barrister; or" although the "or" was omitted (F51); footnote numbers run into the text ("Access to Justice Act 19995", "Senior Courts Act 19816", "Pension Schemes Act 199311"); the contents table and Section headings are formatted differently.
+- **Part 53:** none of substance; the contents table is formatted differently.
+- **Part 54:** footnote numbers run into the text ("Supreme Court Act 19811", "19814"); r 54.1(2)(b)–(d) are shown as "Revoked" instead of "Omitted"; r 54.19(3) and r 54.32(2)–(3) are left out silently; r 54.1A(1)(a) "a barrister," for "a barrister;"; the contents table reads "Transfer RuleRule 54.20".
+- **Part 55:** footnote numbers run into the text ("Housing Act 19882", "1988 Act3", "Housing Act 19806", "Criminal Law Act 19777"); r 55.29 opening words not numbered (1); the contents table is formatted differently.
+- **Part 56:** footnote numbers run into the text ("Landlord and Tenant Act 19271", "19854", "19875", "Housing Act 20046", "Chancel Repairs Act 19328", "199311"); a stray link text "#fn10" after r 56.4(c); r 56.2(4) (omitted 1.6.2004) is left out silently (r 56.3(3)(b), omitted 1.10.2008, is correctly shown as "(b) Omitted.").
+- **Part 57:** justice.gov.uk drops the ")" closing the parenthesis in r 57.9(2), runs footnote numbers into the text ("Act 20131", "Rules 20107"), adds "(a)" after "Family Procedure Rules 2010" in rr 57.18(2) and 57.26(2), prints Section headings in different case, and adds "To the top" links. (legislation.gov.uk's own contents table omits "Rule" before the r 57.17–57.23 numbers; trivial, not counted.)
+- **Part 58:** justice.gov.uk numbers the single paragraph of r 58.9 "(1)", prints no body heading for r 58.16 (the contents table has "Enforcement"), and differs from legislation.gov.uk in punctuation: the dash in the r 58.14 heading and the full stop inside the bracketed note to r 58.4.
+- **Part 59:** justice.gov.uk numbers the single paragraph of r 59.8 "(1)". It uses single quotes for the r 59.1(3) definitions and differs in punctuation in the note to r 59.3.
+- **Part 60:** justice.gov.uk punctuates r 60.1(5) differently ("will be dealt with:", "otherwise, or") and ends r 60.5(b) with "parties;". It ends r 60.8 with a stray closing quotation mark (".”.") and prints no body heading for r 60.8.
+- **Part 61:** justice.gov.uk has "n a claim" for "in a claim" in r 61.9(3)(b) and a stray ")" in r 61.9(1)(a)(ii) ("(ii) )the relevant time limit"). (legislation.gov.uk itself starts r 61.8(6) with a lower-case "the court"; trivial, not counted.) It shows "Omitted" where legislation.gov.uk shows dots, has no body heading for r 61.14, and runs footnote numbers into the text ("Act 19811").
+- **Part 62:** justice.gov.uk has a stray footnote marker in the contents entry for r 62.10A ("Decisions under the 1996 Act (1) where…"), prints no body heading for r 62.10A, has "Applications to Judge" in the contents (legislation.gov.uk: "Application to Judge"), prints "2A)" for "(2A)", and runs footnote numbers into the text.
+- **Part 63:** The justice.gov.uk contents table misprints the r 63.19 heading as "Enterprise judges and District Judges judge"; the body heading and legislation.gov.uk have "Enterprise judges and District Judges". justice.gov.uk also heads omitted r 63.4 "Omitted" (legislation.gov.uk keeps "Patents judge"), heads Section V "V" rather than "SECTION V", prints r 63.14(2)(a)(i) as "the United Kingdom Patent Office;" without the omission marker, and runs footnote numbers into the text. (legislation.gov.uk's currency statement for this Part is 13 Dec 2026, one day behind the other Parts. Its text of r 63.27(3) also lacks the final full stop, which justice.gov.uk has; trivial, not counted.)
+- **Part 63A:** none beyond "To the top" links and contents-table formatting.
+- **Part 64:** Section headings ("SECTION I:" on legislation.gov.uk, "I" on justice.gov.uk) and contents-table formatting only.
+- **Part 65:** justice.gov.uk still letters the r 65.28(1) venue limb "(b)" and prints "; and –" (S.I. 2014/407 removed the "(b)" label). It adds "MADE" to the Section IV heading and duplicates "or suspension claims" in the contents entry for r 65.12. It does not show the omitted r 65.47(5), leaves "(opens in a new tab)" link artefacts in the Section IX contents entry and in r 65.50(1), and runs footnote numbers into the text ("Act 199614was").
+- **Part 66:** justice.gov.uk prints "Omitted" for r 66.6(1)(b) and ends (a) with "; and;".
+- **Part 67:** justice.gov.uk adds table-cell separators in the r 67.4(5) table. Footnotes differ (see the A4 item).
+- **Part 70:** The justice.gov.uk contents table gives no rule number for "Application for order" (r 70.1A). justice.gov.uk also omits the ";" at the end of r 70.2A(3)(a) and runs footnote numbers into the text.
+- **Part 71:** in the r 71.2(7) penal notice, legislation.gov.uk has a full stop after the closing quotation mark and justice.gov.uk has none.
+- **Part 72:** Contents-table and "To the top" formatting only.
+- **Part 73:** justice.gov.uk does not show spent r 73.3(8) (moved to r 73.7(8)), has no full stop at the end of r 73.7(8), adds a comma after "Civil National Business Centre" in r 73.3(2), prints the contents entry "Rule 73.22 | Rule 73.22", and sets Section headings as "SECTION I – CHARGING ORDERS".
+- **Part 74:** "section VI of Part 25" in r 74.5(1) (legislation.gov.uk "Section VI", S.I. 2025/106); an extra "and" after r 74.2(1)(d); omitted provisions printed as "Omitted"; footnote markers run into Act names ("Act 19201"); the footer date (14 April 2021) is older than the 2024–25 amendments the page already contains.
+- **Part 75:** r 75.5 numbered "(1)" although it has one paragraph; "The centre" in the contents and r 75.2 heading; "district judge" (lower case) in r 75.5A(1); the footnote marker "(1 (opens in a new tab))" in r 75.1(2)(ba). rr 75.10–75.11 are absent from justice.gov.uk, which is correct: they were replaced by r 75.9 from 1 Oct 2026.
+- **Part 76:** Sections numbered I–V (legislation.gov.uk 1–5); Section 2 heading "APPLICATION" (legislation.gov.uk "Applications"); r 76.15 numbered "(1)" although it has one paragraph; omitted r 76.1(3)(g) not shown; closing ")" missing after "Practice Directions 52A to 52E" in rr 76.12(3) and 76.16(3).
+- **Part 77:** Sections numbered I/II (legislation.gov.uk "SECTION 1 –", "SECTION 2"); footnote markers run into Act names ("Act 20071"); the footer date (6 April 2023) is older than Section 3 (31 Dec 2025), which the page prints. The S.I. 2026/97 interim-SCPO amendments are not yet in force and are correctly absent from both sites.
+- **Part 79:** Sections numbered I–V; Section 4 heading "THAT APPLY TO" (the legislation.gov.uk body says "APPLICABLE TO", although its contents say "THAT APPLY TO"); r 79.23 shows "(iii) omitted" rather than gaps for (1)(b)(iii) and (1A); r 79.29 heading "by the appropriate Minister" (legislation.gov.uk "by appropriate Minister"). On legislation.gov.uk (for TNA), r 79.1(2)(aa) lacks the opening quotation mark before "the 2010 Act", and rr 79.12(4) and 79.29(3) begin with a lower-case "the appropriate Minister" (as substituted by S.I. 2019/147).
+- **Part 80:** "section IV" for "section 4" in rr 80.8(1)(b) and 80.12(1)(b); "rule 52.3, 52.4 and 52.6" for "rules …" in r 80.8(2)(a); closing ")" missing after "52A to 52E" in rr 80.8(3) and 80.12(3); Sections numbered I–IV. On legislation.gov.uk (for TNA), the Part title runs words together: "Act 2011and Part 2".
+- **Part 81:** none beyond rule-number layout. Otherwise the two texts agree word for word.
+- **Part 82:** "Scope of this section" (lower case) in the contents and the rr 82.4, 82.19 and 82.27 headings; Section headings in capitals; r 82.31(2)(a) "or the County Court" (legislation.gov.uk "or County Court").
+- **Part 83:** r 83.9(1)(b) has no closing semicolon; r 83.14(2)(c) ends with "." (legislation.gov.uk ";"); footnote markers run into Act names; Section headings in capitals; the footer date (14 August 2023) is older than the S.I. 2026/817 text the page contains.
+- **Part 84:** footnote markers run into the text ("Act 20071", "Schedule 125for" in r 84.13(1)); Section headings in capitals. The r 84.18 heading reads "2007 Act" (legislation.gov.uk "2007Act", as in S.I. 2014/482 as made).
+- **Part 85:** footnote markers run into the text ("Act 20071", "Schedule 122", "Schedule 125", "Regulations4" and others). Otherwise the two texts agree word for word.
+- **Part 86:** quotation-mark style only.
+- **Part 87:** Sections numbered I, II, III, and "Sections II and III" in r 87.1(2) (legislation.gov.uk 1, 2, 3). (The r 87.3 contents entry "by a judge" against the heading "by a single judge" is the same on legislation.gov.uk, so it is a cosmetic mismatch in the official text, not a justice.gov.uk difference.)
+- **Part 88:** stray closing quotation mark at the end of r 88.33 (".”"); Section headings "I APPLICATION OF THIS PART" and so on, in capitals.
+- **Part 89:** r 89.17(4) is printed with an opening quotation mark in place of the bracket ("“4)"); Sections "SECTION I / II / III" (legislation.gov.uk "Section 1 / 2 / 3"); the index links Part 89 at the URL slug `…/civil/rules/art-89-attachment-of-earnings` ("art-89" for "part-89").
 
-## Annex A — Observations by Part
-
-### Part 9
-
-No A or B items. Texts identical apart from layout.
-
-### Part 18
-
-No A or B items. Texts are the same word for word.
+## Annex A: Observations that are not findings
 
 ### Part 26
 
-**Observation: PD 51ZE (not a discrepancy).** Practice Direction 51ZE (justice.gov.uk, "Updated: Thursday, 1 October 2026") is made under r 51.2. It runs a small claims automatic-referral-to-mediation pilot "from 22 May 2024 to 6 April 2027" for claims issued on or after 22 May 2024 (para 2). For pilot claims it modifies rr 26.6, 27.8 (new (7)), 27.14 (new (2A)) and 45.13 (new (2A)), and sets out the modified rules in an annex (paras 4–10).
+Practice Direction 51ZE (justice.gov.uk, "Updated: Thursday, 1 October 2026") is made under r 51.2. It runs a small claims automatic-referral-to-mediation pilot "from 22 May 2024 to 6 April 2027" for claims issued on or after 22 May 2024 (para 2). For pilot claims it modifies rr 26.6, 27.8 (new (7)), 27.14 (new (2A)) and 45.13 (new (2A)), and sets out the modified rules in an annex (paras 4–10).
 - The rule text of r 26.6 is unamended on legislation.gov.uk, which does not show practice directions. Neither the legislation.gov.uk Part 26/27 pages nor the justice.gov.uk Part 26/27 pages mention PD 51ZE.
 - A reader of either rules page would therefore not learn that, for most small claims issued since 22 May 2024, referral to mediation is automatic.
-- Lean: modelled alongside the rule text in `CPR/Part26/Procedure.lean` (`pilotApplies`, `referredUnderPilot` …) and `CPR/Part27/Main.lean` (`compliesUnderPilot`, `withPilotMediation`).
+- **Lean:** modelled alongside the rule text in `CPR/Part26/Procedure.lean` (`pilotApplies`, `referredUnderPilot` …) and `CPR/Part27/Main.lean` (`compliesUnderPilot`, `withPilotMediation`).
 - r 26.6 itself was not amended in May 2024.
 
 ### Part 35
 
-No A items. r 35.4(3A) and r 35.5(2) still name only the small claims and fast tracks. That looks deliberate, given r 26.9(7)(c)(ii) (up to two experts per party on the intermediate track), so it is not flagged.
+r 35.4(3A) and r 35.5(2) still name only the small claims and fast tracks. That looks deliberate, given r 26.9(7)(c)(ii) (up to two experts per party on the intermediate track), so it is not flagged.
 
-### Part 36
-
-No A items. Section II is rr 36.22–36.24 and Section III is rr 36.25–36.31 on both sites.
-
-### Part 44 — General Rules about Costs
-
-**B (Part 44):** none of substance. The justice.gov.uk text is current despite its 2023 footer, and is better than legislation.gov.uk on the two r 44.1 points above.
-
-### Part 46 — Costs: Special Cases
-
-**B (Part 46 rules):** none of substance. The justice.gov.uk rules text is current despite its 2023 footer.
-
-### Part 47 — Procedure for Detailed Assessment of Costs and Default Provisions
-
-legislation.gov.uk states that this Part is current only to 11 December 2026, not 14 December like the neighbouring Parts.
-
-### Part 48 — LASPO transitional provision for pre-commencement funding arrangements
-
-**B (Part 48):** none; the justice.gov.uk text is identical in substance.
-
-### Part 56 — Landlord and Tenant Claims and Miscellaneous Provisions about Land and Claims under the Renting Homes (Wales) Act 2016
-
-(The Part 56 marginal-citation error on legislation.gov.uk is recorded with Part 55 above and counted there.)
-
-### Part 68: Proceedings under the European Union (Withdrawal) Act 2018
-
-No findings. The rule text is identical on both sites, except that justice.gov.uk formats the contents table differently and adds a footnote on the 2018 and 2023 Acts.
-
----
-
-### Part 69: Court's power to appoint a receiver
-
-No findings. The rule text is identical on both sites.
-
----
-
-### Part 78: European procedures (revoked)
-
-No findings. legislation.gov.uk prints only the heading "PART 78 EUROPEAN ... PROCEDURES" and a dotted line, with the annotation "Pt. 78 revoked (31.12.2020) by … S.I. 2019/521 … (with reg. 27)". The justice.gov.uk index lists "Part 78 – European Procedures – REVOKED" without a link, and `/part78` returns 404. That is consistent with the revocation, so the missing page is not a defect.
-
----
-
-
-## Annex B — Currency of sources
+## Annex B: Currency of sources
 
 Both sites were downloaded on 14 December 2026. The second column gives the date to which legislation.gov.uk says each Part is up to date. The third gives the "Updated" footer on the justice.gov.uk page. That footer does not show how current a page is: many pages carry amendments made after their footer date.
 
@@ -2967,7 +3199,7 @@ Both sites were downloaded on 14 December 2026. The second column gives the date
 | 88 | 14 Dec 2026 | Monday, 30 January 2017 |
 | 89 | 14 Dec 2026 | Monday, 14 August 2023 |
 
-## Annex C — Points considered and not raised
+## Annex C: Points considered and not raised
 
 These were checked against the official text and are not defects.
 

@@ -308,7 +308,14 @@ structure ForeignWhiplash where
   firstReportByRecognisedLocalExpert : Bool
   deriving DecidableEq, Repr
 
-/-- r 35.4(3D): (3C) (fixed cost reports) applies. -/
+/-- r 35.4(3D): (3C) (fixed cost reports) applies.
+
+Modelling choice: (3C) is expressed to apply to every claim for a whiplash
+injury, and (3D) says only that it applies where a claimant living outside
+England and Wales chooses to be examined in England or Wales. (3D) and
+"Unless paragraph (3D) applies" in (3F) are read as implying that (3C) does
+not govern the first report of a claimant who lives outside England and
+Wales and is examined abroad; (3F) governs it instead. -/
 abbrev ForeignWhiplash.rule3CApplies (f : ForeignWhiplash) : Prop :=
   f.livesOutsideEW = false ∨ f.examinedInEW = true
 

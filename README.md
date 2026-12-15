@@ -1,22 +1,27 @@
 # The Civil Procedure Rules in Lean 4
 
 A formalisation of the Civil Procedure Rules 1998 (England and Wales) in
-Lean 4 (v4.37.0), using only Lean's core library (no Mathlib).
+Lean 4 (v4.37.0), using only Lean's core library (no Mathlib). Its purpose is
+quality assurance of the rules: writing each rule as a checked definition shows
+where the text has a drafting slip, a stale reference or an odd result. The
+findings are in [CPR-QA-Note.md](CPR-QA-Note.md).
+
+## Build and check
 
 ```bash
-lake build
+lake build --wfail                       # build everything; warnings are errors
 lake env lean scripts/CheckAxioms.lean   # every declaration uses only the standard axioms
 ```
 
-CI runs both on every push and pull request, with warnings treated as errors.
+CI runs both on pushes to `main` and on pull requests.
 
-## At a glance
+## Coverage
 
 - Every Part, 1–89, including 57A and 63A. Part 43 does not exist (revoked in 2013).
   Part 78 is revoked; only its saving provision is modelled.
-- 144 Lean files, about 74,000 lines.
-- 2,181 theorems and 1,356 dated worked examples, all checked by the Lean kernel.
-- No `sorry`, no `native_decide`, no new axioms. All 48,509 declarations
+- 144 Lean files under `CPR/`, about 74,000 lines.
+- 2,192 theorems and 1,373 worked examples, all checked by the Lean kernel.
+- No `sorry`, no `native_decide`, no new axioms. All 48,595 declarations
   were checked: they use only Lean's three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`).
 - Each Part's main file opens with a table listing every rule in the Part and
@@ -27,36 +32,28 @@ CI runs both on every push and pull request, with warnings treated as errors.
 
 Every Part follows the official text on legislation.gov.uk (SI 1998/3132,
 up to date to 14 Dec 2026; a few Parts to 10–13 Dec), compared word for word
-with the justice.gov.uk rules pages. Each Part's main file has a
-`## Source check` section recording where justice.gov.uk differs.
+with the justice.gov.uk rules pages. The header of each Part's main file
+records where justice.gov.uk differs, in most Parts under a `## Source check`
+heading.
 
 The justice.gov.uk pages are not reliable as the current text: some still
 print rules revoked years ago, and the "Updated" footer dates do not show how
 current a page is.
 
-## QA note for the Rule Committee
+## Findings
 
-[CPR-QA-Note.md](CPR-QA-Note.md) collects every problem the formalisation
-found, in three groups:
+[CPR-QA-Note.md](CPR-QA-Note.md) lists every defect found, in three groups:
 
 - **for the Civil Procedure Rule Committee:** anomalies in effect, drafting
   slips, stale references and out-of-date contents tables in the official text;
-- **for The National Archives:** places where legislation.gov.uk misapplies an
-  amendment;
-- **for justice.gov.uk:** where its pages differ from the official text.
+- **for The National Archives:** places where legislation.gov.uk does not
+  reflect the instruments as made;
+- **for the Ministry of Justice:** places where the justice.gov.uk pages
+  differ from the official text.
 
-Each entry quotes the text, gives the amending instrument, rates confidence and
-points to the Lean definition or theorem that shows the point.
-
-Where a rule cannot be applied without a statute or practice direction, the
-figures needed are modelled and labelled as "statutory context". Examples:
-
-- the PD 45 fixed-costs tables;
-- PD 47's £75,000 limit for provisional assessment;
-- Taking Control of Goods Regulations 2013 reg 6, with 14 clear days' notice from 1 May 2026;
-- the remand limits in Sch 1 to the Anti-social Behaviour, Crime and Policing Act 2014;
-- s 14 Contempt of Court Act 1981;
-- s 70(3A) Arbitration Act 1996.
+Each entry quotes the text, says what is wrong, suggests a fix, rates
+confidence and, where the model shows the point, names the Lean definition or
+theorem.
 
 ## Layout
 
@@ -76,7 +73,7 @@ Parts are linked by import, not by copying. For example:
 - Part 87 habeas corpus appeals use Part 52's permission rules.
 - Part 82 closed-material notices bar default judgment through Part 12.
 
-## A sample of results
+## Examples of what is proved
 
 **Time and service**
 - For periods over 5 days, the r 2.8 counting phrases reduce to plain date arithmetic.
@@ -107,7 +104,7 @@ Parts are linked by import, not by copying. For example:
 ## Modelling choices and points to review
 
 Every reading the text does not settle is marked `Modelling choice:` in the
-source; there are several hundred (`grep -rn "Modelling choice" CPR`). Highlights:
+source; there are about 500 (`grep -rn "Modelling choice" CPR`). The main ones:
 
 **Readings and conventions**
 - **Months:** when the later month has no matching day, the period ends on the last day of that month (*Dodds v Walker*).
@@ -115,15 +112,26 @@ source; there are several hundred (`grep -rn "Modelling choice" CPR`). Highlight
 - **"*n* months beginning with" a day:** the period ends the day before the corresponding date; where there is none, on the last day of the later month (12 months beginning with 29 Feb 2028 end on 28 Feb 2029). One shared definition, `Date.lastDayOfMonthsBeginning`, is used everywhere.
 - **Fixed-costs figures:** Part 45 uses the PD 45 figures in force since April 2024; they had not been uprated as of 14 Dec 2026.
 
-**Open questions**
-- **Problems in the rules themselves:** drafting slips, stale references and odd results are listed in [CPR-QA-Note.md](CPR-QA-Note.md).
+**Points to review**
 - **Small claims mediation:** compulsory referral comes from the PD 51ZE pilot (22 May 2024 to 6 April 2027), not from an amendment to r 26.6. Both are modelled.
 - **Arbitration time limits (Part 62):** s 70(3) Arbitration Act 1996 is modelled in both texts. The text depends on when the arbitral proceedings commenced (Arbitration Act 2025 s 17(4)): before 1 August 2025, time runs only from the award or from notification of the result of an arbitral appeal or review; from that date, from any of the s 70(3A) dates.
-- **Unverified dates:**
-  - one-off bank holidays (hand-listed for 1999–2023);
-  - only England and Wales holidays are modelled.
+- **Bank holidays:** only England and Wales holidays are modelled, for
+  1999–2029. The dates for 2021–2029 agree with the gov.uk bank holiday list
+  as read on 15 December 2026. Earlier years are listed by hand and were not
+  compared with a published list.
 
 ## Out of scope
 
-Practice directions (except where a rule cannot be applied without them),
-pre-action protocols, and the substantive statutes the rules refer to.
+Practice directions, pre-action protocols, and the substantive statutes the
+rules refer to.
+
+The exception is where a rule cannot be applied without a statute or practice
+direction. The figures needed are then modelled and labelled as "statutory
+context". Examples:
+
+- the PD 45 fixed-costs tables;
+- PD 47's £75,000 limit for provisional assessment;
+- Taking Control of Goods Regulations 2013 reg 6, with 14 clear days' notice from 1 May 2026;
+- the remand limits in Sch 1 to the Anti-social Behaviour, Crime and Policing Act 2014;
+- s 14 Contempt of Court Act 1981;
+- s 70(3A) Arbitration Act 1996.

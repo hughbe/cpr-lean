@@ -201,7 +201,14 @@ theorem scheduleInTime_iff (cal : Calendar) (hearing d : Date) :
     scheduleInTime cal hearing d ↔ d.num + 8 ≤ hearing.num :=
   atLeastDaysBefore_long cal (by decide) hearing d
 
-/-- rr 79.21(4), 79.26(4): who may attend the hearing. -/
+/-- rr 79.21(4), 79.26(4): the hearing "must take place in the absence of
+the specially represented party and that party's legal representative".
+
+Modelling choice: the rules name only the specially represented party. A
+hearing under these rules is fixed "for the appropriate Minister and the
+special advocate to make oral representations" (rr 79.21(1), 79.26(1)) and
+concerns closed material, so any other party (other than the Minister) is
+treated as absent too. -/
 def mayAttendObjectionHearing : Person → Bool
   | .claimant | .claimantLawyer | .otherParty => false
   | _ => true

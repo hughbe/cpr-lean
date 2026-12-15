@@ -153,14 +153,22 @@ structure AssessmentClaim where
   bill : Nat
   deriving DecidableEq, Repr
 
-/-- r 67.3(1): the courts in which the claim may be made. -/
+/-- r 67.3(1): the courts in which the claim may be made.
+
+Modelling choice: r 67.3(1)(a) says a claim within (i) and (ii) "may be
+made in the County Court", and (b) that "in every other case" the claim
+"must be made in the High Court". The rule does not say whether a claim
+within (a) may also be made in the High Court. "May" is read as permissive
+(s 69(3) of the Act lets the County Court exercise the High Court's powers
+for such a bill; it does not remove them from the High Court), so both
+courts are listed. -/
 def AssessmentClaim.permittedCourts (c : AssessmentClaim) : List Court :=
   if c.contentiousInCountyCourt && decide (c.bill ≤ countyCourtLimit) then
     [.countyCourt, .highCourt]
   else [.highCourt]
 
-/-- r 67.3(1)(a): "may be made in the County Court" — permissive, so the
-High Court is always available. -/
+/-- r 67.3(1)(a), on the permissive reading of "may be made in the County
+Court" adopted in `permittedCourts`: the High Court is always available. -/
 theorem highCourt_always (c : AssessmentClaim) : Court.highCourt ∈ c.permittedCourts := by
   unfold AssessmentClaim.permittedCourts; split <;> simp
 

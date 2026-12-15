@@ -13,8 +13,8 @@ of r 44.2(5)(e) and the SLAPP provisions of r 44.2(9)–(10)). The old URL
 
 This file covers rr 44.1–44.8. Rules 44.9–44.12 and Section III (r 44.18)
 are in `CPR/Part44/Orders.lean`; Section II (qualified one-way costs
-shifting, rr 44.13–44.17) is in `CPR/Part44/QOCS.lean`. Each file
-type-checks on its own and none imports another.
+shifting, rr 44.13–44.17) is in `CPR/Part44/QOCS.lean`. `Orders.lean`
+reaches the other two files through `CPR.Part36.Acceptance` and `CPR.Part38.Main`.
 
 | Rule | Subject | Status |
 |---|---|---|

@@ -35,7 +35,7 @@ Security Act 2015 ("the Act").
 | r 88.7 | Review applications under Part 8; Part 8 rules disapplied | formalised (`part8Disapplied`) |
 | r 88.8 | Review claim form: contents and documents | formalised (`ReviewClaimForm`) |
 | r 88.9 | Directions hearing 14–28 days after issue | formalised (`directionsHearingInWindow`) |
-| r 88.10 | Court serves the claim form and notice of the hearing | structural (`courtServesOn`) |
+| r 88.10 | Court serves the claim form and notice of the hearing | structural (`courtServesClaimFormOn`) |
 | r 88.11 | Acknowledgment of service copied to the special advocate | structural |
 | r 88.12 | Case management directions at the directions hearing | structural (`DirectionTopic`) |
 | r 88.13 | Secretary of State's response; further information | formalised (`Response`, `furtherInformationPower`) |

@@ -322,8 +322,12 @@ abbrev receiverResponded (o : Objection) : Prop :=
   o.acceptedOn.any o.respondsInTime = true ∨ o.appliedOn.any o.respondsInTime = true
 
 /-- r 69.8(5): if the receiver fails to comply with (3)(c), any party may
-apply for an examination of the contested item. -/
-abbrev partyMayApply (o : Objection) : Prop := o.inTime ∧ ¬ o.receiverResponded
+apply for an examination of the contested item. The receiver has failed to
+comply only once the 14 days after receipt of the notice have run without
+either response, so the test is applied on a day `today` after the 14th day
+after receipt. -/
+abbrev partyMayApply (o : Objection) (today : Date) : Prop :=
+  o.inTime ∧ o.noticeReceived.num + 14 < today.num ∧ ¬ o.receiverResponded
 
 theorem inTime_deadline (o : Objection) (h : o.inTime) :
     o.noticeServed.num ≤ o.accountsServed.num + 14 :=
@@ -333,19 +337,26 @@ theorem inTime_deadline (o : Objection) (h : o.inTime) :
 theorem late_objection (o : Objection) (h : o.accountsServed.num + 14 < o.noticeServed.num) :
     ¬ o.inTime := fun h' => by have := inTime_deadline o h'; omega
 
-/-- r 69.8(3)(c), (5): a receiver who does nothing exposes himself to a
-party's application. -/
+/-- r 69.8(3)(c), (5): a receiver who does nothing for 14 days after
+receiving the notice exposes himself to a party's application. -/
 theorem silence_lets_party_apply (o : Objection) (h : o.inTime) (ha : o.acceptedOn = none)
-    (hp : o.appliedOn = none) : o.partyMayApply := by
-  refine ⟨h, ?_⟩
+    (hp : o.appliedOn = none) (today : Date) (ht : o.noticeReceived.num + 14 < today.num) :
+    o.partyMayApply today := by
+  refine ⟨h, ht, ?_⟩
   simp [receiverResponded, ha, hp]
+
+/-- r 69.8(3)(c), (5): while the receiver's 14 days are still running there
+is no failure to comply, and no party may yet apply under r 69.8(5). -/
+theorem no_party_application_within_14_days (o : Objection) (today : Date)
+    (ht : today.num ≤ o.noticeReceived.num + 14) : ¬ o.partyMayApply today := by
+  rintro ⟨-, h, -⟩; omega
 
 /-- r 69.8(3)(c), (5): a receiver who applies for examination within 14 days
 of receipt shuts out a party's r 69.8(5) application. -/
 theorem prompt_application_shuts_out (o : Objection) (d : Date) (hp : o.appliedOn = some d)
-    (hd : o.noticeReceived.num ≤ d.num) (hd' : d.num ≤ o.noticeReceived.num + 14) :
-    ¬ o.partyMayApply := by
-  rintro ⟨-, hn⟩
+    (hd : o.noticeReceived.num ≤ d.num) (hd' : d.num ≤ o.noticeReceived.num + 14)
+    (today : Date) : ¬ o.partyMayApply today := by
+  rintro ⟨-, -, hn⟩
   apply hn
   right
   simp only [hp, Option.any_some, respondsInTime, decide_eq_true_eq]
@@ -416,15 +427,17 @@ private def ymd := Date.ofYMD
 
 /-- Accounts served on Monday 1 February 2027: an objection may be served
 up to Monday 15 February; if received that day, the receiver has until
-Monday 1 March 2027 to accept it or apply. -/
+Monday 1 March 2027 to accept it or apply; if he does neither, a party may
+apply for an examination from Tuesday 2 March. -/
 private def obj (served : Date) (applied : Option Date) : Objection :=
   ⟨Calendar.englandWales, ymd 2027 2 1, served, served, true, none, applied⟩
 
 example : (obj (ymd 2027 2 15) none).inTime := by decide
 example : ¬ (obj (ymd 2027 2 16) none).inTime := by decide
-example : (obj (ymd 2027 2 15) none).partyMayApply := by decide
-example : ¬ (obj (ymd 2027 2 15) (some (ymd 2027 3 1))).partyMayApply := by decide
-example : (obj (ymd 2027 2 15) (some (ymd 2027 3 2))).partyMayApply := by decide
+example : ¬ (obj (ymd 2027 2 15) none).partyMayApply (ymd 2027 3 1) := by decide
+example : (obj (ymd 2027 2 15) none).partyMayApply (ymd 2027 3 2) := by decide
+example : ¬ (obj (ymd 2027 2 15) (some (ymd 2027 3 1))).partyMayApply (ymd 2027 3 2) := by decide
+example : (obj (ymd 2027 2 15) (some (ymd 2027 3 2))).partyMayApply (ymd 2027 3 2) := by decide
 
 end Examples
 

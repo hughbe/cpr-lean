@@ -6,9 +6,10 @@ import CPR.Part02.Time
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/30>
 (the definitive text, up to date to 14 Dec 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part30>
-(page "Updated: Thursday, 6 April 2023"; the text on the page already
-refers to s 101 of the Digital Markets, Competition and Consumers Act 2024 in
-r 30.8(1); the model follows legislation.gov.uk).
+(page "Updated: Thursday, 6 April 2023", although the text on the page
+includes later amendments, such as the reference to s 101 of the Digital
+Markets, Competition and Consumers Act 2024 in r 30.8(1); the model follows
+legislation.gov.uk).
 
 The rules' geography (which hearing centre, which district registry) is
 abstract: `C` is a type of County Court hearing centres and `R` a type of
@@ -247,10 +248,10 @@ abbrev mayTransferAssessmentBetweenRegistries {R : Type} [DecidableEq R]
 r 30.3(1)(a) applies the criteria to orders under ss 40(2), 41(1) and 42(2)
 of the County Courts Act 1984; the powers themselves are in that Act.
 
-Modelling choice: the direction of each section (s 40: High Court orders
-transfer to the County Court; s 41: High Court orders transfer to itself;
-s 42: the County Court orders transfer to the High Court) is recorded from
-the Act, not from the rule text, and should be checked. -/
+The direction of each section (s 40(2): the High Court orders transfer to the
+County Court; s 41(1): the High Court orders transfer to itself; s 42(2): the
+County Court orders transfer to the High Court) comes from the Act; the rule
+does not restate it. -/
 inductive CCAOrder
   | s40_2
   | s41_1
@@ -332,8 +333,8 @@ theorem crown_criterion_required :
       [.value, .convenience, .specialistJudge, .complexity, .publicImportance, .facilities,
         .humanRightsDeclaration] := by decide
 
-/-- r 30.3(3): the County Court must transfer to the High Court where it is
-satisfied there is a real possibility that a party would be required to
+/-- r 30.3(3): the County Court must transfer to the High Court where it
+considers that there is a real possibility that a party would be required to
 disclose material whose disclosure would be damaging to national security. -/
 abbrev mustTransferForNationalSecurity {C R : Type} (at_ : Venue C R)
     (realPossibilityDamagingDisclosure : Bool) : Prop :=
@@ -341,7 +342,7 @@ abbrev mustTransferForNationalSecurity {C R : Type} (at_ : Venue C R)
 
 /-- A transfer decision of the County Court. -/
 structure CCDecision where
-  /-- The court is satisfied of the r 30.3(3) real possibility. -/
+  /-- The court considers that there is the r 30.3(3) real possibility. -/
   nationalSecurityRisk : Bool
   transferredToHighCourt : Bool
 

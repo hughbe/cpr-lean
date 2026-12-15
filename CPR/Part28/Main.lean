@@ -10,8 +10,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/28>
 (page "Updated: Thursday, 2 May 2024"). The 30-week standard period and the
 typical fast track timetable are not in the rules; they come from Practice
 Direction 28 (paras 3.11, 9.5, 10.1; page "Updated: Thursday, 28 March 2024")
-and are modelled in a separate, clearly marked section because r 28.2(1) (a "timetable for the steps to be taken") cannot be
-given numbers without them.
+and are modelled in a separate, clearly marked section because r 28.2(1) (a
+"timetable for the steps to be taken") cannot be given numbers without them.
 
 Tracks: this file uses `CPR.Track` (the four tracks of r 26.1(2)). The
 r 26.9(6) fast track limits that the note to r 28.7(1) cross-refers to are
@@ -49,7 +49,7 @@ No differences of substance. The Part as substituted from 1.10.2023 by
 S.I. 2023/572 (fast track and intermediate track), with the S.I. 2024/106
 changes (r 28.2(2)–(4) renumbering, "may" in r 28.12, r 28.14(3)(c)) and the
 S.I. 2024/839 changes (ADR in rr 28.7(1)(d) and 28.14(1)(f); r 28.14(3)(a)
-omitted) was already on the page and is modelled. The note to r 28.7(1)
+omitted) is on both pages and is modelled. The note to r 28.7(1)
 ("Rule 26.9(6) deals with limitations in relation to expert evidence and the
 likely length of trial in fast track cases") is unchanged; r 26.9(6) itself
 (one-day trial; one expert per party per field; two fields) is modelled in

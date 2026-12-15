@@ -12,8 +12,9 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/46>
 (page "Updated: Sunday, 1 October 2023"). Practice Direction 46 (page
 "Updated: Saturday, 6 April 2024") is used only where a rule cannot be applied
 without it: the hourly rate of r 46.5(4)(b) (PD 46 para 3.4), the stage
-maxima of r 46.21(3) (PD 46 para 11.1, Tables A and B), and, because the
-task asked for them, the wasted-costs conditions of PD 46 paras 5.5–5.8.
+maxima of r 46.21(3) (PD 46 para 11.1, Tables A and B), and the
+wasted-costs conditions of PD 46 paras 5.5–5.8, which say when an order
+under r 46.8 is appropriate.
 
 This file covers Sections I–IV (rr 46.1–46.14). Sections V–IX
 (rr 46.15–46.28: judicial review interveners, judicial review costs capping,
@@ -65,10 +66,10 @@ The bases of assessment are those of r 44.3 (`Part44.Basis`, from
 `CPR.Part44.Main`). `CPR.Track` and `Part21.Party` are reused.
 
 **r 46.5 rate.** The rate under r 46.5(4)(b) is the one "set out in Practice
-Direction 46"; PD 46 para 3.4 as now published says **£24 per hour**. The
-long-standing figure of £19 per hour has been superseded only for time spent
-on or after 1 October 2025 (186th PD Update, transitional provision 1); time
-spent before that date is still allowed at £19 (`lipHourlyRateOn`).
+Direction 46"; PD 46 para 3.4 says **£24 per hour**. That figure applies
+only to time spent on or after 1 October 2025 (186th PD Update, transitional
+provision 1); time spent before that date is allowed at the earlier figure
+of £19 per hour (`lipHourlyRateOn`).
 `lipHourlyRate` is the £24 figure.
 
 ## Source check
@@ -363,7 +364,7 @@ namespace LitigantInPerson
 
 /-- PD 46 para 3.4 (applied by r 46.5(4)(b)): **£24 per hour**, in pence,
 for time spent on or after 1 October 2025 (see `lipHourlyRateOn`).
-(The figure was formerly £19 per hour.) -/
+(Before that date PD 46 para 3.4 gave £19 per hour.) -/
 def lipHourlyRate : Nat := 2400
 
 /-- Source check: 1 October 2025, when the 186th PD Update raised the PD 46

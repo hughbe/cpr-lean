@@ -3,7 +3,7 @@ import CPR.Part12.DefaultJudgment
 /-!
 # CPR Part 12: default judgment (rr 12.1, 12.4–12.12)
 
-rr 12.2 and 12.3 (with r 6.17(2)(a)) are in `CPR/Part12/DefaultJudgment.lean`;
+rr 12.2 and 12.3 (with r 6.17(2)(b)) are in `CPR/Part12/DefaultJudgment.lean`;
 this file covers the rest of the Part.
 
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/12>
@@ -487,13 +487,25 @@ structure ApplicationFacts where
   reasonStated : Bool
   deriving Repr
 
-/-- r 12.12(5): the application may be made without notice. -/
+/-- r 12.12(5): the application may be made without notice. Applications
+against a State are dealt with separately by r 12.12(8)(a); see
+`ApplicationFacts.stateWithoutNotice`. -/
 def ApplicationFacts.withoutNotice (a : ApplicationFacts) : Bool :=
   a.servedUnderConventionRules && a.kind == .inDefaultOfAcknowledgment
     && !a.noticeRequiredElsewhere
 
+/-- r 12.12(8)(a): an application against a State for judgment in default of
+acknowledgment of service may be made without notice (the court may still
+direct that the application notice be served on the State). -/
+def ApplicationFacts.stateWithoutNotice (a : ApplicationFacts) : Bool :=
+  a.cases.state && a.kind == .inDefaultOfAcknowledgment
+
 /-- r 12.12(3), (4), (7), (9), (12): whether the court has power to give
-judgment on the application. -/
+judgment on the application.
+
+r 12.12(9) applies "On an application against a State" without limiting
+itself to default of acknowledgment (contrast r 12.12(8)), so the State limb
+here applies to both kinds of default. -/
 abbrev ApplicationFacts.courtMayGiveJudgment (a : ApplicationFacts) : Prop :=
   -- (3) evidence for child / protected party / spouses in tort
   ((a.cases.childOrProtectedParty || a.cases.tortBetweenSpouses) = false ∨ a.evidence = true)
@@ -503,7 +515,7 @@ abbrev ApplicationFacts.courtMayGiveJudgment (a : ApplicationFacts) : Prop :=
   ∧ ((a.conventionServiceCase && a.kind == .inDefaultOfAcknowledgment) = false ∨
       (a.powerToHear && a.noExclusiveJurisdictionElsewhere && a.properlyServedUnderConvention) = true)
   -- (9) States
-  ∧ ((a.cases.state && a.kind == .inDefaultOfAcknowledgment) = false ∨
+  ∧ (a.cases.state = false ∨
       (a.affidavit && a.groundsSetOut && a.immunityExceptionShown && a.serviceThroughFCOShown
         && a.timeExpiredShown) = true)
   -- (12) specific delivery of goods
@@ -518,9 +530,10 @@ theorem child_needs_litigation_friend (a : ApplicationFacts)
   rintro ⟨-, h, -⟩
   simp_all
 
-/-- r 12.12(9): against a State, evidence not on affidavit is fatal. -/
+/-- r 12.12(9): against a State, evidence not on affidavit is fatal,
+whichever kind of default is relied on. -/
 theorem state_needs_affidavit (a : ApplicationFacts) (hs : a.cases.state = true)
-    (hk : a.kind = .inDefaultOfAcknowledgment) (haff : a.affidavit = false) :
+    (haff : a.affidavit = false) :
     ¬ a.courtMayGiveJudgment := by
   rintro ⟨-, -, -, h, -⟩
   simp_all
@@ -540,6 +553,23 @@ relying on the rule's wording could seek judgment too early. -/
 def stateAosLastDay (receivedAtMinistry : Date) : Date := receivedAtMinistry.addMonths 2
 
 example : stateAosLastDay (ofYMD 2025 12 31) = ofYMD 2026 2 28 := by decide
+
+/-- s 12(2) State Immunity Act 1978: the time for acknowledging service
+"shall begin to run two months after" the date of receipt, so the ordinary
+period of `periodDays` days (fixed under Part 6 for service out of the
+jurisdiction) is counted from the end of the two months. -/
+def stateAosLastDayStatute (receivedAtMinistry : Date) (periodDays : Nat) : Date :=
+  receivedAtMinistry.addMonths 2 + periodDays
+
+/-- The statutory last day is later than the day the wording of
+r 12.12(9)(d) gives, by the whole of the ordinary period. -/
+theorem stateAosLastDay_before_statute (d : Date) (n : Nat) (h : 0 < n) :
+    (stateAosLastDay d).num < (stateAosLastDayStatute d n).num := by
+  simp only [stateAosLastDay, stateAosLastDayStatute, Date.add_num]; omega
+
+/-- Received 31 December 2025 with a 22-day period: the rule's wording gives
+28 February 2026, the statute 22 March 2026. -/
+example : stateAosLastDayStatute (ofYMD 2025 12 31) 22 = ofYMD 2026 3 22 := by decide
 
 /-- r 12.12(2): evidence need not be served on a party who has failed to
 acknowledge service. -/

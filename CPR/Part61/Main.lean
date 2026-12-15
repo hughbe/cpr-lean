@@ -642,7 +642,11 @@ example : exStatementDefault.mayObtain (ofYMD 2027 3 14) = true := by decide
 
 /-- r 61.12: on a stay of a claim in rem, property under arrest remains under
 arrest and security remains in force unless the court orders otherwise.
-Returns (still under arrest, security still in force). -/
+Returns (still under arrest, security still in force).
+
+Modelling choice: where the court orders otherwise, what happens to the
+property and the security depends on the terms of the order; the function
+then returns `(false, false)` (neither is preserved by r 61.12). -/
 def afterStay (underArrest securityInForce courtOrdersOtherwise : Bool) : Bool × Bool :=
   if courtOrdersOtherwise then (false, false) else (underArrest, securityInForce)
 

@@ -16,8 +16,12 @@ presentational:
 
 * Section numbering: justice.gov.uk "SECTION I / II / III" (and "SECTION 1"
   in its table of contents), legislation.gov.uk "Section 1 / 2 / 3".
-* r 89.17(4): justice.gov.uk prints a stray opening quotation mark before
-  "(4)" (a relic of the 2020 substitution).
+* r 89.17(4): justice.gov.uk prints "“4)" for "(4)": an opening quotation
+  mark in place of the bracket (a relic of the 2020 substitution).
+
+Both sites share a slip in the official text: r 89.2 has a sub-paragraph
+"(a)" followed by an unlettered line "issue a certificate of the result of
+the search." The "(b)" is missing in S.I. 2016/234 as made.
 
 "The 1971 Act" is the Attachment of Earnings Act 1971. Money is in pence.
 The normal deduction rate and protected earnings rate (which the order
@@ -439,9 +443,19 @@ def mustOfferHearing (courtThinksUnnecessary : Bool) : Bool := !courtThinksUnnec
 /-! ### rr 89.15–89.17 -/
 
 /-- r 89.15(1): transfer for consolidation applies where a consolidated
-order is considered at one hearing centre but the attachment order was made
-elsewhere (another centre, or the Civil National Business Centre). -/
-def transferApplies (consideredAt madeAt : Venue) : Bool := consideredAt != madeAt
+order is being considered at one County Court hearing centre but the
+attachment order was made at another hearing centre or at the Civil National
+Business Centre. The rule does not apply where the question is being
+considered at the Civil National Business Centre itself. -/
+def transferApplies (consideredAt madeAt : Venue) : Bool :=
+  consideredAt != .civilNationalBusinessCentre && consideredAt != madeAt
+
+/-- r 89.15(1): an order made at the Civil National Business Centre, with
+consolidation being considered at the debtor's home court, may be
+transferred there; nothing is transferred to the Centre under this rule. -/
+example : transferApplies .debtorsHomeCourt .civilNationalBusinessCentre = true ∧
+    transferApplies .civilNationalBusinessCentre (.hearingCentre "Leeds") = false ∧
+    transferApplies (.hearingCentre "Leeds") (.hearingCentre "Leeds") = false := by decide
 
 /-- r 89.16: an order under s 14(1) of the 1971 Act. -/
 structure Section14Order where

@@ -17,6 +17,9 @@ Both sites share the following slips in the official text: r 85.2(1)(u)
 numbers two items "(vi)" (modelled as written; QA note: A1); r 85.9(2) runs
 the debtor's 7 days from "receiving the notice under rule 85.8(3)", a notice
 the debtor never receives (see `exemptApplicationInTime`; QA note: A1).
+r 85.8(5) protects a creditor "admitting a claim to controlled goods or to
+executed goods", although the notice under r 85.8(3) admits or disputes a
+claim to exempt goods (see `creditorLiableForFee`).
 r 85.9(4)(b)–(c) speak of "any other claimant to controlled goods" and "the
 enforcement agent", not executed goods or the enforcement officer. That is
 not a slip: paragraph (4) applies only in the County Court, where there are
@@ -307,7 +310,13 @@ officer received the admission.
 
 Modelling choice: (i) the protection is given only by an admission of the
 whole claim (every item claimed); (ii) a fee incurred on the day of receipt
-is treated as incurred before it. -/
+is treated as incurred before it; (iii) the rules protect a creditor who
+gives notice "in accordance with paragraph (3)", which could be read as
+requiring the notice to be given within the 7 days; an admission is treated
+as protecting the creditor whenever it is given; (iv) r 85.8(5) speaks of a
+creditor "admitting a claim to controlled goods or to executed goods", but
+the r 85.8(3) notice concerns a claim to exempt goods; it is read as
+protecting a creditor who admits the claim to exempt goods. -/
 def creditorLiableForFee (claimed : List Nat) (creditor : Respondent) (feeOn : Date) : Bool :=
   match creditor.reply with
   | some x => !(claimed.all x.admits) || decide (feeOn.num ≤ x.receivedOn.num)
@@ -348,11 +357,17 @@ theorem exempt_directions_county_court_only (home : HomeCourts)
       mayApplyExemptDirections .enactment home home.highCourt = false := by
   simp [mayApplyDisputed, mayApplyExemptDirections, HomeCourts.isHomeCourt, hd]
 
-/-- Where there is a writ or warrant, every venue rule sends the application
-to the issuing court and nowhere else. -/
+/-- Where there is a writ or warrant, rr 85.5(5) and 85.9(5) send the
+application to the issuing court and nowhere else. -/
 theorem instrument_issuing_court (i : Court) (home : HomeCourts) (c : Court) :
     mayApplyDisputed (.instrument i) home c = true ↔ c = i := by
   simp [mayApplyDisputed]
+
+/-- The same holds for an agent's or officer's application for directions
+under r 85.8(8). -/
+theorem instrument_issuing_court_directions (i : Court) (home : HomeCourts) (c : Court) :
+    mayApplyExemptDirections (.instrument i) home c = true ↔ c = i := by
+  simp [mayApplyExemptDirections]
 
 /-! ## Service: rr 85.5(3)–(4), 85.7(3), 85.9(3)–(4) -/
 

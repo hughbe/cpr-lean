@@ -176,7 +176,13 @@ def paymentDue (s : Settlement) (accepted : Date) : Date :=
   s.order41.getD accepted + s.agreedPeriod.getD 14
 
 /-- r 36.14(7): the claimant may enter judgment for the unpaid sum on day
-`d` if the time for payment has passed and the sum was not paid in time. -/
+`d` if the time for payment has passed and the sum was not paid in time.
+
+Modelling choice: r 36.14(7) says "not paid within 14 days of acceptance of
+the offer, or such other period as has been agreed" and does not mention the
+r 36.14(6)(b) case, where the 14 days run from the r 41.2 or r 41.8 order.
+The time for payment is taken from r 36.14(6) in both cases (`paymentDue`),
+so that judgment cannot be entered before the sum is due. -/
 abbrev mayEnterJudgment (s : Settlement) (accepted d : Date) : Prop :=
   s.singleSum = true ∧ s.paymentDue accepted < d
     ∧ (s.paid.all fun p => decide (s.paymentDue accepted < p)) = true

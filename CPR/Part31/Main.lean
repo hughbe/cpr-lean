@@ -425,7 +425,12 @@ structure Claim where
   includesPersonalInjury : Bool
   /-- r 31.5(2): the court has ordered that paras (3)–(8) do not apply. -/
   courtOrderedOtherwise : Bool
-  /-- Date of the first case management conference. -/
+  /-- Date of the first case management conference.
+
+  Modelling choice: r 31.5(3) says "the first case management conference,
+  if any" (words inserted by S.I. 2024/106 r 8(c)); r 31.5(5) has no "if
+  any". The rule does not say what is required when no case management
+  conference is listed, so the model covers only claims in which one is. -/
   firstCMC : Date
   report : DisclosureReport
   reportFiledOn : Option Date

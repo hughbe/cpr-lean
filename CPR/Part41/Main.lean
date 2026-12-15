@@ -170,8 +170,11 @@ structure FurtherApplication where
   insurersKnown : Bool
   /-- r 41.3(4): date of written notice to the insurers, if given. -/
   noticeToInsurers : Option Date
-  /-- r 41.3(5): date of the application for directions (the application
-  for further damages). -/
+  /-- r 41.3(1), (5): date of the application.
+
+  Modelling choice: r 41.3(1) speaks of "an application for further damages"
+  and r 41.3(5) of applying "for directions"; the rule does not say whether
+  these are one step or two. A single date is recorded for both. -/
   appliedOn : Date
   deriving Repr, DecidableEq
 
@@ -193,12 +196,14 @@ def noticePeriodEnds (a : FurtherApplication) : Date :=
 (2) the first application for this disease or deterioration;
 (3), (4) at least 28 days' written notice to the defendant and, if known,
 the insurers;
-(5) the application for directions is made within 21 days after the end of
-the 28-day notice period. -/
+(5) the application for directions is made after the end of the 28-day
+notice period (so that the notice is of "at least 28 days", which by
+r 2.8(2)–(3) are clear days) and within 21 days after that end. -/
 abbrev valid (cal : Calendar) (a : FurtherApplication) : Prop :=
   a.appliedOn.num ≤ a.item.deadline.num
     ∧ a.previousApplications = 0
     ∧ (a.insurersKnown = true → a.noticeToInsurers.isSome = true)
+    ∧ a.noticePeriodEnds.num < a.appliedOn.num
     ∧ withinDaysAfter cal 21 a.noticePeriodEnds a.appliedOn
 
 /-- r 41.3(2): only one application for further damages may be made for
@@ -215,12 +220,14 @@ theorem out_of_time_barred (cal : Calendar) (a : FurtherApplication)
   rintro ⟨h1, -⟩
   omega
 
-/-- r 41.3(3), (5): notice to the defendant must be given at least 28 days
-before the end of the period in the award (as extended): a claimant who
-leaves notice later than that can never make a valid application. -/
+/-- r 41.3(1), (3), (5), on the reading that the application of r 41.3(1) is
+the one made under r 41.3(5) (see `appliedOn`): notice to the defendant must
+be given at least 28 clear days before the end of the period in the award
+(as extended); a claimant who leaves notice later than that can never make
+a valid application. -/
 theorem notice_at_least_28_days_before_deadline (cal : Calendar) (a : FurtherApplication)
-    (h : a.valid cal) : a.noticeToDefendant.num + 28 ≤ a.item.deadline.num := by
-  obtain ⟨h1, -, -, h4⟩ := h
+    (h : a.valid cal) : a.noticeToDefendant.num + 28 < a.item.deadline.num := by
+  obtain ⟨h1, -, -, h5, h4⟩ := h
   rw [withinDaysAfter_long cal (by decide)] at h4
   have : a.noticeToDefendant.num + 28 ≤ a.noticePeriodEnds.num := by
     unfold noticePeriodEnds
@@ -229,16 +236,16 @@ theorem notice_at_least_28_days_before_deadline (cal : Calendar) (a : FurtherApp
     · simp only [Date.add_num]; omega
   omega
 
-/-- r 41.3(5): the application for directions comes no earlier than 28 and
-no later than 49 days after the notice to the defendant, where only the
-defendant is notified. -/
+/-- r 41.3(3), (5): the application for directions comes no earlier than
+the 29th and no later than the 49th day after the notice to the defendant,
+where only the defendant is notified. -/
 theorem directions_window (cal : Calendar) (a : FurtherApplication)
     (hi : a.noticeToInsurers = none) (h : a.valid cal) :
-    a.noticeToDefendant.num + 28 ≤ a.appliedOn.num ∧
+    a.noticeToDefendant.num + 29 ≤ a.appliedOn.num ∧
       a.appliedOn.num ≤ a.noticeToDefendant.num + 49 := by
-  obtain ⟨-, -, -, h4⟩ := h
+  obtain ⟨-, -, -, h5, h4⟩ := h
   rw [withinDaysAfter_long cal (by decide)] at h4
-  simp only [noticePeriodEnds, hi, Date.add_num] at h4
+  simp only [noticePeriodEnds, hi, Date.add_num] at h4 h5
   omega
 
 end FurtherApplication
@@ -255,6 +262,19 @@ example : (FurtherApplication.mk meso 0 (ofYMD 2030 11 1) false none
 
 example : ¬ (FurtherApplication.mk meso 0 (ofYMD 2030 12 10) false none
     (ofYMD 2031 1 8)).valid Calendar.englandWales := by decide
+
+/-- Notice on Friday 1 November 2030: the 28-day notice period ends on
+Friday 29 November. An application on 29 November gives only 27 clear days'
+notice and is too early; Saturday 30 November is the first possible day and
+Friday 20 December 2030 (21 days after 29 November) the last. -/
+example : ¬ (FurtherApplication.mk meso 0 (ofYMD 2030 11 1) false none
+    (ofYMD 2030 11 29)).valid Calendar.englandWales := by decide
+example : (FurtherApplication.mk meso 0 (ofYMD 2030 11 1) false none
+    (ofYMD 2030 11 30)).valid Calendar.englandWales := by decide
+example : (FurtherApplication.mk meso 0 (ofYMD 2030 11 1) false none
+    (ofYMD 2030 12 20)).valid Calendar.englandWales := by decide
+example : ¬ (FurtherApplication.mk meso 0 (ofYMD 2030 11 1) false none
+    (ofYMD 2030 12 21)).valid Calendar.englandWales := by decide
 
 /-- With an extension to 31 December 2032 (r 41.2(3)), the same late notice
 becomes valid. -/

@@ -376,7 +376,7 @@ theorem takenAsAdmitted_iff (m : Bool) (a : Pleaded) :
   rcases a with ⟨r, c, amt⟩
   cases r <;> cases c <;> cases m <;> cases amt <;> simp [Pleaded.status]
 
-/-- The formulation asked for: an allegation the defendant neither admits,
+/-- r 16.5(3) and (5): an allegation the defendant neither admits,
 denies nor requires to be proved, and on whose issue the defence sets out no
 case, is taken as admitted, provided r 16.5(4) does not apply to it. -/
 theorem unanswered_allegation_admitted (m : Bool) (a : Pleaded)

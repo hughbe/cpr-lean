@@ -207,7 +207,12 @@ inductive Recipient
   deriving DecidableEq, Repr
 
 /-- r 68.5(2): a person listed in (1) who wishes to intervene must apply
-to the Court of Appeal under Part 23. -/
+to the Court of Appeal under Part 23.
+
+Modelling choice: r 68.5(2) provides only for applications by the persons
+listed in r 68.5(1). It does not say whether anyone else may apply to
+intervene; this predicate covers only the applications the rule provides
+for, so it is false for other persons. -/
 abbrev mayApplyToIntervene (r : Recipient) (part23 : Bool) : Prop :=
   r ≠ .other ∧ part23 = true
 

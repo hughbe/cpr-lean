@@ -10,8 +10,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/44>
 (the definitive text, up to date to 14 Dec 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs>
 (page footer "Updated: Sunday, 1 October 2023"). The rule-status table for
-the whole Part is in `CPR/Part44/Main.lean`; this file type-checks on its own
-and does not import it.
+the whole Part is in `CPR/Part44/Main.lean`, which this file imports
+through `CPR.Part36.Acceptance`.
 
 | Rule | Status here |
 |---|---|

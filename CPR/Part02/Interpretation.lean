@@ -1,6 +1,6 @@
 import CPR.Part21.Main
 
-/-
+/-!
 # CPR Part 2: application and interpretation of the Rules (rr 2.1–2.7)
 
 The time rules of this Part (rr 2.8–2.11) are in `CPR/Part02/Time.lean`;
@@ -541,7 +541,9 @@ structure MoneyClaimFacts where
   /-- (a) Started in the County Court under Part 7. -/
   startedInCountyCourtUnderPart7 : Bool
   remedies : List Remedy
-  /-- (c) The rules provide special procedures for this claim. -/
+  /-- (c) Special procedures are provided for this claim in the Rules (the
+  definition, as it stood, excluded a claim "for which special procedures are
+  provided in these Rules"). -/
   specialProcedure : Bool
   deriving DecidableEq, Repr
 

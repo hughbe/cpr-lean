@@ -110,12 +110,23 @@ structure ScopeFacts where
   allocatedTo : Option Track
   deriving DecidableEq, Repr
 
-/-- r 45.43: Section VI applies. -/
+/-- r 45.43: Section VI applies.
+
+Modelling choice: r 45.43(2) says Section VI does not apply where Section VII
+applies, and r 45.49(2) says Section VII does not apply where Section VI
+applies. For a claim that "would normally be" allocated to one of the two
+tracks but "is" allocated to the other, each of rr 45.43(1) and 45.49(1) is
+met and each paragraph (2) points to the other Section, so the text does not
+say which Section governs. The two input flags are therefore meant to be set
+so that at most one is true (the track that governs the claim, as decided
+under Part 26 and r 45.14(1)); if both are set, neither Section is treated
+as applying. -/
 abbrev sectionVIApplies (f : ScopeFacts) : Prop :=
   f.fastTrackClaim = true ∧ f.sectionIV = false ∧ f.sectionVIII = false
     ∧ f.intermediateTrackClaim = false
 
-/-- r 45.49: Section VII applies. -/
+/-- r 45.49: Section VII applies. The same modelling choice as for
+`sectionVIApplies` governs a claim for which both track flags are set. -/
 abbrev sectionVIIApplies (f : ScopeFacts) : Prop :=
   f.intermediateTrackClaim = true ∧ f.sectionIV = false ∧ f.sectionVIII = false
     ∧ f.fastTrackClaim = false

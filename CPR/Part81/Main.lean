@@ -534,7 +534,10 @@ Modelling choice: an objection made more than seven days after receipt does
 not undo service on the representative; r 81.5(2)(a) makes the right to
 serve the representative yield only to an objection "within seven days".
 Where the representative objects in time, service on the representative is
-not good and the issue goes to a judge on the papers (r 81.5(2)(c)). -/
+treated as not good: the issue of service goes to a judge on the papers
+(r 81.5(2)(c)), whose decision (which may be that service on the
+representative stands, or a direction under r 81.5(1)) is entered as
+`courtDirectedOtherwise` with the route `directedByCourt`. -/
 def good (cal : Calendar) (sv : Service) : Bool :=
   match sv.route with
   | .personal => true

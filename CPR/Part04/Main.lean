@@ -1,4 +1,4 @@
-/-
+/-!
 # CPR Part 4: forms
 
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/4>
@@ -87,10 +87,13 @@ abbrev variationPermitted (p : Production) : Prop :=
 abbrev royalArmsOk (p : Production) : Prop :=
   ∀ f, p.form = some f → f.marksRoyalArms = true → p.royalArmsReplicaAtHead = true
 
-/-- Overall compliance of a document with Part 4. -/
+/-- Overall compliance of a document with Part 4: the mandatory provisions
+r 4.1(2), (4)–(5) and (6). r 4.1(3) is permissive ("may be used as
+appropriate") and forbids nothing, so where no approved form applies a
+document produced without a form, or on a form that is not published by
+HMCTS, does not contravene Part 4. -/
 abbrev compliant (approvedFormApplies : Bool) (p : Production) : Prop :=
   mustUseApprovedForm approvedFormApplies p
-    ∧ (∀ f, p.form = some f → f.mayBeUsed)
     ∧ variationPermitted p ∧ royalArmsOk p
 
 /-- r 4.1(7): the court must supply a paper copy of a form, with relevant
@@ -107,7 +110,7 @@ require it. -/
 theorem no_omission_unless_model_order (b : Bool) (p : Production) (f : Form)
     (hf : p.form = some f) (hm : f.isModelOrder = false) (hv : p.varied = true)
     (ho : p.omitsInformationOrGuidance = true) : ¬ compliant b p := by
-  rintro ⟨-, -, hvar, -⟩
+  rintro ⟨-, hvar, -⟩
   obtain ⟨g, hg, hgm⟩ := (hvar hv).2 ho
   rw [hf] at hg; cases hg; simp_all
 
@@ -115,7 +118,7 @@ theorem no_omission_unless_model_order (b : Bool) (p : Production) (f : Form)
 permitted, even for a model order. -/
 theorem variation_needs_circumstances (b : Bool) (p : Production) (hv : p.varied = true)
     (hr : p.variationRequiredByCircumstances = false) : ¬ compliant b p := by
-  rintro ⟨-, -, hvar, -⟩
+  rintro ⟨-, hvar, -⟩
   simp_all
 
 /-- r 4.1(2): where an approved form applies, a document produced without a
@@ -131,15 +134,22 @@ example : compliant true
     { form := some ⟨true, true, true, false⟩, varied := true,
       variationRequiredByCircumstances := true, omitsInformationOrGuidance := true,
       royalArmsReplicaAtHead := false } := by
-  refine ⟨fun _ => ⟨_, rfl, rfl, rfl⟩, ?_, fun _ => ⟨rfl, fun _ => ⟨_, rfl, rfl⟩⟩, ?_⟩
-  · intro f hf; cases hf; rfl
-  · intro f hf; cases hf; intro h; cases h
+  refine ⟨fun _ => ⟨_, rfl, rfl, rfl⟩, fun _ => ⟨rfl, fun _ => ⟨_, rfl, rfl⟩⟩, ?_⟩
+  intro f hf; cases hf; intro h; cases h
+
+/-- r 4.1(2)–(3): where no approved form applies, a document produced without
+using any form complies with Part 4. -/
+example : compliant false
+    { form := none, varied := false, variationRequiredByCircumstances := false,
+      omitsInformationOrGuidance := false, royalArmsReplicaAtHead := false } := by
+  refine ⟨fun h => (by cases h), fun h => (by cases h), ?_⟩
+  intro f hf; cases hf
 
 /-- A "Royal Arms" form without the replica at the head of the first page
 does not comply. -/
 theorem royal_arms_required (b : Bool) (p : Production) (f : Form) (hf : p.form = some f)
     (hr : f.marksRoyalArms = true) (hn : p.royalArmsReplicaAtHead = false) : ¬ compliant b p := by
-  rintro ⟨-, -, -, hra⟩
+  rintro ⟨-, -, hra⟩
   simp_all
 
 end Part04

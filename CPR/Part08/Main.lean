@@ -54,7 +54,11 @@ an admission as unavailable (`appliesInPart8`, theorem
 `no_judgment_on_admission`). Otherwise no differences of substance.
 
 The legislation.gov.uk contents table has no entry for r 8.2A (QA note: A1,
-minor; justice.gov.uk lists it).
+minor; justice.gov.uk lists it). Its entries for rr 8.1 and 8.8 ("Types of
+claim in which Part 8 procedure may be followed", "Procedure where defendant
+objects to use of Part 8 procedure") differ from the headings over the rules
+("Types of claim in which the Part 8 procedure is used", substituted with
+r 8.1 by S.I. 2022/783 r 9(1); "... use of the Part 8 procedure").
 -/
 
 namespace CPR

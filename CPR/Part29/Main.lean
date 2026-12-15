@@ -34,12 +34,24 @@ Checked 14 December 2026 against
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 29).
 No differences of substance: r 29.1 "or intermediate track" (S.I. 2023/572)
-and r 29.2(1A) (ADR, S.I. 2024/839, 1.10.2024) were already on the page and
-are modelled. legislation.gov.uk's table of contents uses older headings
+and r 29.2(1A) (ADR, S.I. 2024/839, 1.10.2024) are on both pages and are
+modelled. legislation.gov.uk's table of contents uses older headings
 ("Listing questionnaire", "fixing or confirming") but the rule text is the
 same. The stale entries are in the official text, not a legislation.gov.uk
 slip: S.I. 2002/2058 r 10 and S.I. 2013/1974 r 12 changed the body headings
 of rr 29.6 and 29.8, and no amendment to the table is recorded (QA note: A2).
+
+Three points in the official text, the same on both sites:
+
+* r 29.8(b) refers to "a listing hearing under rule 29.6(3)". Since
+  S.I. 2005/2292 r 33 (1 October 2005) r 29.6(3) is the "unless" order, and
+  the hearing limb is r 29.6(4)(c). See `ListingEvents.listingHearingHeld`.
+* r 29.1 has an unnumbered first paragraph followed by "(2)": S.I. 2013/262
+  r 10(a) inserted paragraph (2) "after the parentheses that follow rule
+  29.1" without numbering the existing text.
+* r 29.2(1) reads "the court will— (a) give directions ...; or may (b) fix—"
+  ("may" inserted "at the end of rule 29.2(1)(a), after 'or'" by S.I. 2013/262
+  r 10(b)). The meaning is clear: the court will do (a) or may do (b).
 -/
 
 namespace CPR
@@ -49,7 +61,7 @@ open Date Part02 Part03
 
 /-! ## r 29.1: scope -/
 
-/-- r 29.1(1): Part 29 governs cases allocated to the multi-track only. -/
+/-- r 29.1 (first, unnumbered, paragraph): Part 29 governs cases allocated to the multi-track only. -/
 abbrev partApplies (t : Track) : Prop := t = .multi
 
 theorem not_fast_or_intermediate : ¬ partApplies .fast ∧ ¬ partApplies .intermediate := by

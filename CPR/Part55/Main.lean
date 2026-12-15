@@ -99,8 +99,10 @@ substance in the rule text** other than the two justice.gov.uk errors noted
 below (r 55.11(1)(b) and r 55.41(c)(iv)). Points noted:
 
 * r 55.10A is in the body on both sites but missing from the table of
-  contents on both sites (S.I. 2005/2292, r 44, which inserted it, did not
-  amend the contents: QA note A1); no effect on the model.
+  contents on legislation.gov.uk (S.I. 2005/2292, r 44, which inserted it,
+  did not amend the contents: QA note A1). The justice.gov.uk contents
+  table lists it ("Electronic issue of certain possession claims
+  Rule 55.10A"). No effect on the model.
 * r 55.11(1)(b): "rule 55.12" (legislation.gov.uk) for "rule 55.12(1)"
   (justice.gov.uk). "55.12" was substituted on 6 April 2020 by
   S.I. 2020/82, r 8(1)(b)(ii), when r 55.12 lost its numbered paragraphs;
@@ -386,7 +388,7 @@ abbrev hearingTimetableOk (cal : Calendar) (courtVaried : Bool) (i h s : Date) :
 
 /-! ### Dated examples -/
 
-/-- Issued Monday 5 January 2026: the earliest hearing is Wednesday
+/-- Issued Monday 5 January 2026: the earliest hearing is Tuesday
 3 February 2026 and the end of the standard 8 weeks is Monday 2 March 2026. -/
 example : hearingDateOk Calendar.englandWales (Date.ofYMD 2026 1 5) (Date.ofYMD 2026 2 3) ∧
     ¬ hearingDateOk Calendar.englandWales (Date.ofYMD 2026 1 5) (Date.ofYMD 2026 2 2) ∧

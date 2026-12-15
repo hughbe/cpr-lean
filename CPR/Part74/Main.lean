@@ -690,7 +690,11 @@ inductive NoticeMethod
   | registeredLetter
   deriving DecidableEq, Repr
 
-/-- r 74.47: the method depends on where the person causing the risk resides. -/
+/-- r 74.47: the method depends on where the person causing the risk resides.
+The argument here is that person's place of residence (not the State where
+the measure was ordered): r 74.47(2) applies where that person "resides in
+a Member State of the European Union other than the United Kingdom or in a
+country outside the European Union", and r 74.47(1) otherwise. -/
 def article11Method : Origin → NoticeMethod
   | .unitedKingdom => .part6SectionIII
   | _ => .registeredLetter

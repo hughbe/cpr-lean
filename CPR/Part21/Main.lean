@@ -718,10 +718,17 @@ example : mustDirectCoPApplication 100000 false = true := by decide
 example : mustDirectCoPApplication 99999 false = false := by decide
 example : mustDirectCoPApplication 250000 true = false := by decide
 
-/-- r 21.11(9)(e): more than £100,000 may be kept in court only if the Court
-of Protection so decides. -/
+/-- r 21.11(9)(a), (e): a fund within r 21.11(9)(a) may be kept in court only
+if the Court of Protection so decides.
+
+Modelling choice: r 21.11(9)(a) applies where "the amount is £100,000 or
+more", but r 21.11(9)(e) speaks of "an amount exceeding £100,000", so the
+two sub-paragraphs do not meet at exactly £100,000. The threshold of
+sub-paragraph (a) is used here: a fund of exactly £100,000 is to be "dealt
+with as directed by the Court of Protection" and so needs that court's
+decision before it is retained. -/
 def mayRetainInCourt (amountPounds : Nat) (copDecided : Bool) : Bool :=
-  decide (amountPounds ≤ 100000) || copDecided
+  decide (amountPounds < 100000) || copDecided
 
 /-- r 21.11(5): where the child or protected beneficiary is publicly funded,
 an investment order must direct the s 25 LASPO 2012 statutory charge. -/

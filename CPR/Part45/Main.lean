@@ -88,8 +88,8 @@ Unless stated otherwise, each of these is in S.I. 2023/572 Sch 3 as made
 and is printed the same on legislation.gov.uk and justice.gov.uk
 (14 December 2026).
 
-* ~~r 45.7(1) refers to "49.50"~~: a slip in S.I. 2023/572 Sch 3 as made,
-  corrected to "45.50" from 6 April 2026 by S.I. 2026/97 r 5(1);
+* r 45.7(1) read "49.50" for "45.50" in S.I. 2023/572 Sch 3 as made; the
+  official text has read "45.50" since 6 April 2026 (S.I. 2026/97 r 5(1)).
   justice.gov.uk still prints "49.50" (QA note: B1; see Source check).
 * r 45.37 numbers both limbs "(i)" (QA note: A1).
 * r 45.50(4) letters its limbs (a)–(d) where (b)–(c) are sub-limbs of (a)

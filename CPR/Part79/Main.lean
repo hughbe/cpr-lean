@@ -47,6 +47,12 @@ Sources:
   "by the appropriate Minister" (justice); rr 79.12(4) and 79.29(3) begin
   with a lower-case "the appropriate Minister" on legislation.gov.uk. No
   other wording differences.
+* Both sources: r 79.11(7) reads "the information sought is— (a) necessary
+  ...; and (b) may be provided ..." (the "is" does not fit (b); r 88.13(7)
+  has "the information sought— (a) is necessary ...; and (b) may be
+  provided"), and r 79.22(4) reads "from which a party and that party's
+  legal representative are not excluded" (rr 76.26(5), 80.22(5): "from which
+  he / that party ... are not excluded").
 
 ## Rule table
 
@@ -62,7 +68,7 @@ Sources:
 | r 79.8 | Court serves claim form; notice of directions hearing | formalised (`courtServes`) | Main |
 | r 79.9 | Acknowledgment of service on special advocate | formalised (`aosServedOnSA`) | Main |
 | r 79.10 | Directions hearing: case management directions | structural (`DirectionTopic`) | Main |
-| r 79.11 | Minister's response; further information | formalised (`Response`, `mayOrderFurtherInformation`) | Main |
+| r 79.11 | Minister's response; further information | formalised (`Response`, `FurtherInfoApplication.mayOrder`) | Main |
 | r 79.12 | Filing and service of evidence | formalised (`evidenceRecipients`) | Main |
 | r 79.13 | Part 52 for Court of Appeal appeals | structural | Main |
 | r 79.14 | Appellant's notice on special advocate | formalised (`AppealService`) | Main |

@@ -245,7 +245,8 @@ inductive Person
 /-! ## Hearings (rr 76.20, 76.22, 80.16, 80.18, 82.6, 88.19, 88.21) -/
 
 /-- r 76.20, r 80.16, r 88.19: unless the court orders (r 76.20) or directs
-(rr 80.16, 88.19) otherwise, it must serve notice of a hearing on every
+(rr 80.16, 88.19) otherwise, it must (r 80.16: "will") serve notice of a
+hearing on every
 party "whether or not entitled to attend that hearing" and, if one has been
 appointed for the purposes of the hearing, on the special advocate or those
 instructing them. -/
@@ -968,7 +969,8 @@ theorem no_service_in_window (cal : Calendar) (e d : Date)
   fun ⟨_, h'⟩ => h' h
 
 /-- r 2.8(4) can only lengthen the window: the court can never serve the
-represented party within 6 calendar days of serving the notice. -/
+represented party earlier than the sixth calendar day after the day on which
+it served the notice. -/
 theorem courtMayServe_late (cal : Calendar) (e d : Date)
     (h : courtMayServeParty cal e d) : e.num + 6 ≤ d.num := by
   rcases h with ⟨h1, h2⟩

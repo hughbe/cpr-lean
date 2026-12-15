@@ -465,7 +465,9 @@ parent, child or sibling. Interested persons such as insurers are not on
 these lists (contrast r 57.20).
 
 Modelling choice: as for r 57.20, "no persons within (i) to (iv)" means none
-exists, whether or not their address is known. -/
+exists, whether or not their address is known. The claimant or applicant
+is not required to send notice to themselves, although rr 57.29 and 57.30
+(unlike r 57.20) do not say "where not the claimant". -/
 def mustNotify2017 (people : List Person) (p : Person) : Bool :=
   !p.isClaimant && p.identityAndAddressKnown &&
     match p.relation with

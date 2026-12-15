@@ -24,6 +24,11 @@ Differences between the two texts (we model legislation.gov.uk):
   r 82.23 annotations F12 and F14 also say "rule 83.23" for "rule 82.23"
   (QA note: A4).
 * r 82.31(2)(a): "the County Court" (justice.gov.uk) / "County Court".
+* Both sources: r 82.14(2) says the court must fix a hearing for "the
+  relevant party, the Secretary of State and the special advocate"; Part 82
+  has no "relevant party" (r 82.14(1), (2)(d), (3) and (4) say "the relevant
+  person"), and `Consideration` reads it as the relevant person. r 82.32(2)(b)
+  says "Section 2 of this Part" for Section II.
 
 "The Act" is the Justice and Security Act 2013.
 
@@ -59,7 +64,7 @@ Differences between the two texts (we model legislation.gov.uk):
 | r 82.27 | Scope of Section IV | structural |
 | r 82.28 | Revocation on court's own motion; 28-day responses | formalised (`revocationResponseInTime`) |
 | r 82.29 | Application for revocation | formalised (`RevocationApplication.complete`) |
-| r 82.30 | Formal review once pre-trial disclosure is complete | formalised (`disclosureComplete`, `formalReviewDue`) |
+| r 82.30 | Formal review once pre-trial disclosure is complete | formalised (`DisclosureState.complete`, `formalReviewDue`) |
 | r 82.31 | Review of certification under s 18 | formalised (`certificateCourt`, `CertificateReview`) |
 | r 82.32 | Appeals: Part 52 as modified; service on special advocate | formalised (`AppealModification`) |
 
@@ -223,13 +228,25 @@ attended by a special advocate. -/
 
 /-- r 82.7: unless the court directs otherwise, notice of every hearing goes
 to every party (whether or not entitled to attend) and to the special
-advocate or those instructing them. -/
-def mustNotify (directedOtherwise : Bool) (r : Recipient) : Bool :=
+advocate or those instructing them. The Secretary of State is served as a
+party: where the Secretary of State is the relevant person or has otherwise
+become a party (for example by joinder under r 82.25).
+
+Modelling choice: the relevant person is treated as a party (the person
+who would be required to disclose the material in the proceedings). -/
+def mustNotify (directedOtherwise : Bool) (sos : SoSPosition) (r : Recipient) : Bool :=
   !directedOtherwise && (r == .specialAdvocate || r == .speciallyRepresentedParty
-    || r == .otherParty || r == .relevantPerson)
+    || r == .otherParty || r == .relevantPerson
+    || (r == .secretaryOfState && (sos.isParty || sos.isRelevantPerson)))
 
 /-- An excluded party is still notified of the hearing (r 82.7(a)). -/
-theorem excluded_party_still_notified : mustNotify false .speciallyRepresentedParty = true := rfl
+theorem excluded_party_still_notified (sos : SoSPosition) :
+    mustNotify false sos .speciallyRepresentedParty = true := rfl
+
+/-- A Secretary of State who is a party is notified of every hearing; one who
+is neither a party nor the relevant person is not within r 82.7. -/
+example : mustNotify false ⟨false, true⟩ .secretaryOfState = true ∧
+    mustNotify false ⟨false, false⟩ .secretaryOfState = false := by decide
 
 /-- r 82.8: matters (a)–(g) must be determined at a hearing unless the court
 directs otherwise. -/
@@ -373,7 +390,13 @@ structure SensitiveMaterial where
   deriving DecidableEq, Repr
 
 /-- r 82.13(1)(b): sensitive material may be relied on at a hearing on
-notice only once a special advocate is appointed. -/
+notice only once a special advocate is appointed.
+
+Modelling choice: r 82.13(1)(b) states only the special advocate condition.
+The application for permission (r 82.13(1)(a)) and the filing with reasons
+(r 82.13(2)) are separate duties on the relevant person; they are treated
+here as further conditions of reliance, since material relied on without
+them would be neither disclosed nor before the court for permission. -/
 def SensitiveMaterial.mayRelyAtHearingOnNotice (m : SensitiveMaterial) : Bool :=
   m.permissionApplied && m.filedWithReasons && m.saAppointed
 

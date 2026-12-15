@@ -1,6 +1,6 @@
 import CPR.Basic.Calendar
 
-/-
+/-!
 # CPR Part 2: time (rr 2.8–2.11)
 
 r 2.8(2)–(3): a period expressed as a number of days is computed as *clear
@@ -19,8 +19,8 @@ predicate saying whether doing the act on a given day complies:
 
 Source check (14 Dec 2026): rr 2.8–2.11 compared with
 <https://www.legislation.gov.uk/uksi/1998/3132/part/2> (up to date to
-13 Dec 2026). No differences of substance. Wording only: r 2.8(5) now opens "When the period specified"
-("When" substituted for "Where" by S.I. 2025/893, 1 Oct 2025); the r 2.11
+13 Dec 2026). No differences of substance. Wording only: r 2.8(5) opens
+"When the period specified" ("When" substituted for "Where" by S.I. 2025/893, 1 Oct 2025); the r 2.11
 note cites r 28.3 as covering the fast track and intermediate track
 (S.I. 2023/572). The rest of Part 2 and its source check are in
 `CPR/Part02/Interpretation.lean`.
@@ -169,9 +169,9 @@ inductive LimitSource
 
 structure TimeLimit where
   source : LimitSource
-  /-- The Rules or a practice direction provide otherwise (r 2.11(a)). -/
+  /-- The Rules or a practice direction provide otherwise (r 2.11). -/
   rulesProvideOtherwise : Bool
-  /-- The court has ordered otherwise (r 2.11(b)). -/
+  /-- The court has ordered otherwise (r 2.11). -/
   courtOrderedOtherwise : Bool
 
 /-- Rules named in the explanatory note to r 2.11 whose limits the parties

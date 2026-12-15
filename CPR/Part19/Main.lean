@@ -245,7 +245,12 @@ namespace Proposal
 
 /-- r 19.6(1): the case is one of a change of parties after the end of a
 limitation period. r 19.6 speaks only of adding or substituting, so a removal
-is never within it. -/
+is never within it.
+
+Modelling choice: whether the period has ended is tested on the date of the
+proposed order (`orderDate`). r 19.6(1) speaks of a change of parties "after
+the end of a period of limitation" without saying whether the date of the
+application or of the order is the one that counts. -/
 def afterLimitation (p : Proposal) : Bool :=
   p.change != .remove && p.limitation.any (fun l => l.lastDay.num < p.orderDate.num)
 
@@ -975,7 +980,9 @@ example : ¬ ({ mistakeCase with change := .add } : Proposal).courtMayChange := 
 /-- Issued one day after limitation expired: no substitution. -/
 example : ¬ ({ mistakeCase with started := Date.ofYMD 2024 3 11 } : Proposal).courtMayChange := by
   decide
-/-- Before limitation expires, r 19.2(4)(b) governs. -/
+/-- Before limitation expires, r 19.2(4)(b) governs. This example depends on
+the disjunctive reading of r 19.2(4) (see `r19_2Power`): sub-paragraph (b)
+alone is taken to be enough. -/
 example : ({ mistakeCase with orderDate := Date.ofYMD 2024 3 5 } : Proposal).courtMayChange := by
   decide
 

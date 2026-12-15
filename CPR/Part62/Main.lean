@@ -31,7 +31,7 @@ The time limit for challenges and appeals is fixed by s 70(3) Arbitration Act
 1996 (28 days), which r 62.9 lets the court vary. Words in s 70(3) were
 substituted, and s 70(3A)–(3B) ("the applicable date") inserted, by
 ss 12(2)–(3) and 17(2) of the Arbitration Act 2025 from 1 August 2025
-(S.I. 2025/905 reg 2); that text was fetched from
+(S.I. 2025/905 reg 2); the text is at
 <https://www.legislation.gov.uk/ukpga/1996/23/section/70>.
 
 Under s 17(4) of the 2025 Act the amendments do not apply to arbitral
@@ -415,7 +415,10 @@ def ApplicableDate.availableUnder : S70Text → ApplicableDate → Bool
 
 /-- s 70(3): the last day of the 28 days. Modelling choice: "within 28 days
 of" the applicable date is read like r 2.8 (the day itself excluded), so the
-last day is the 28th day after it. -/
+last day is the 28th day after it. Section 80(5) of the 1996 Act applies the
+rules of court on the reckoning of periods to a requirement in Part I of the
+Act that an application or appeal be made to the court within a specified
+time. -/
 def s70LastDay (a : ApplicableDate) : Date := a.date + 28
 
 /-- A challenge (s 67 or s 68) or appeal (s 69). -/

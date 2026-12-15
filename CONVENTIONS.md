@@ -41,18 +41,18 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
    legislation.gov.uk URL and its "up to date to" date first, then the
    justice.gov.uk URL and its "Updated" date.
 3. Cover every rule. Aim for real content wherever the rule has it:
-   - **Time limits** → reuse `Part02.withinDaysAfter` / `atLeastDaysBefore` /
+   - **Time limits**: reuse `Part02.withinDaysAfter` / `atLeastDaysBefore` /
      `atLeastDaysAfter` and their `_long` lemmas, `Date.addMonths` for months.
-   - **Conditions for a power or a step** → a `Prop` (prefer `abbrev` so it
+   - **Conditions for a power or a step**: a `Prop` (prefer `abbrev` so it
      is decidable) over a structure of facts, e.g.
      `abbrev courtMayExtend (a : Application) : Prop := ...`.
-   - **Discretions** ("the court may") → say *when the power exists*, never
+   - **Discretions** ("the court may"): say *when the power exists*, never
      what the court will do. Model factors to be considered as a structure
      of fields with docstrings.
    - **Money thresholds, fixed sums, tables** (track limits, fixed costs,
-     interest, Part 36 consequences) → computable functions on `Nat`
+     interest, Part 36 consequences): computable functions on `Nat`
      (pence, or pounds where the rule uses whole pounds; say which).
-   - **Lists of documents / contents requirements** → structures of `Bool`
+   - **Lists of documents / contents requirements**: structures of `Bool`
      fields and a `complete` predicate.
 4. Prove things. At least a few theorems per substantial Part that a lawyer
    would recognise as true consequences of the rules (e.g. "a late

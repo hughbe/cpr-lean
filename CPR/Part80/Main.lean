@@ -25,6 +25,15 @@ Sources:
   repeats (2)(a) by mistake). justice.gov.uk also prints "section IV" for
   "section 4" in rr 80.8(1)(b), 80.12(1)(b), and "rule 52.3, 52.4 and 52.6"
   for "rules ..." in r 80.8(2)(a).
+* Points in the legislation.gov.uk text itself: r 80.7 still says "an appeal
+  under section 16 of the Act", although since S.I. 2023/1397 r 80.1(3)(a)
+  defines "the TPIM Act" and no longer "the Act" (r 12 of that S.I. amended
+  the heading and added the National Security Act words but left "the Act");
+  the table of contents entry for r 80.7 says "section 53 of the National
+  Security Act" (S.I. 2023/1397 r 5(b)) where the heading and the rule say
+  section 52; r 80.1(3)(a) has a stray comma in "Terrorism, Prevention and
+  Investigation Measures Act 2011"; r 80.19(3) reads "may request the
+  Attorney General appoints".
 
 ## Files
 

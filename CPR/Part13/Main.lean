@@ -33,8 +33,7 @@ justice.gov.uk text ("Updated: Wednesday, 14 April 2021"):
 * r 13.4(1B)(b): the claim must have been started in the **Civil National
   Business Centre**, not the "County Court Money Claims Centre" (substituted
   by S.I. 2023/788, r 6, from 14 August 2023; justice.gov.uk still has the
-  old name, QA note: B1). The field `Venue.startedInCCMCC`
-  means started in the CNBC.
+  old name, QA note: B1). The field is `Venue.startedInCNBC`.
 * r 13.4(1)(c): the claim must not have been "transferred or, in the County
   Court, sent to another defendant's home court"; the words "under rule
   14.12 ... or rule 26.2 ..." still printed on justice.gov.uk were omitted by
@@ -93,7 +92,7 @@ instance (j : EnteredJudgment) : Decidable j.rule12_3Satisfied := by
 
 Modelling choice: r 13.2 is confined to the r 12.3 conditions and prior
 satisfaction. A judgment entered in breach of r 12.2 (excluded claims) or
-r 6.17(2)(a) (no certificate of service) is not within r 13.2 on its words
+r 6.17(2)(b) (no certificate of service) is not within r 13.2 on its words
 and is left to r 13.3 ("some other good reason"). -/
 abbrev mustSetAside (j : EnteredJudgment) : Prop :=
   ¬ j.rule12_3Satisfied ∨ j.satisfiedBeforeJudgment = true
@@ -267,8 +266,8 @@ structure Venue where
 
   Source check: r 13.4(1B)(b) as amended by S.I. 2023/788, r 6 (from
   14 August 2023) names the Civil National Business Centre in place of the
-  County Court Money Claims Centre; the field means started in the CNBC. -/
-  startedInCCMCC : Bool
+  County Court Money Claims Centre. -/
+  startedInCNBC : Bool
   /-- (1B)(c): not yet sent to a County Court hearing centre. -/
   notSentToHearingCentre : Bool
   deriving Repr
@@ -282,7 +281,7 @@ def Venue.toHomeCourt (v : Venue) : Bool :=
 /-- r 13.4(1B): the application is sent to the preferred hearing centre;
 r 13.4(1C): later correspondence goes there too. -/
 def Venue.toPreferredHearingCentre (v : Venue) : Bool :=
-  v.specifiedAmount && v.startedInCCMCC && v.notSentToHearingCentre && !v.defendantIndividual
+  v.specifiedAmount && v.startedInCNBC && v.notSentToHearingCentre && !v.defendantIndividual
 
 /-- r 13.4(1) and (1B) never both apply: one needs an individual defendant,
 the other a defendant who is not. -/

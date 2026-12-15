@@ -39,8 +39,8 @@ changes known to be in force on or before 14 December 2026"; Part 14 as
 substituted by S.I. 2023/788, Sch. 1, from 1 October 2023, with no later
 amendment). The page's "outstanding changes" box lists only the insertion of
 rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch Part 14. No
-differences of substance from the justice.gov.uk text. In particular
-legislation.gov.uk confirms the note above: the current Part 14 sets no
+differences of substance from the justice.gov.uk text. In particular, on
+legislation.gov.uk the current Part 14 sets no
 period for making an admission; the only 14-day period is r 14.6(5).
 -/
 

@@ -1,6 +1,6 @@
 import CPR.Basic.Date
 
-/-
+/-!
 # Holidays and business days
 
 * r 6.2(a): "bank holiday" means a bank holiday under the Banking and Financial
@@ -11,10 +11,17 @@ import CPR.Basic.Date
 * r 2.8(4) excludes the same five kinds of day from short periods.
 
 Bank holidays differ between the parts of the UK and are partly fixed by
-royal proclamation, so the model takes a `Calendar` as a parameter. We supply
-`Calendar.englandWales`, computed from the standing rules plus the one-off
-changes listed in `ewOneOffAdded` / `ewOneOffRemoved`. Those lists should be
-checked against gov.uk before the calendar is relied on.
+royal proclamation, so the model takes a `Calendar` as a parameter.
+`Calendar.englandWales` is computed from the standing rules plus the one-off
+changes listed in `ewOneOffAdded` / `ewOneOffRemoved`, which cover 1999 to
+2029. For 2021 to 2029 the result agrees day for day with the list published
+at <https://www.gov.uk/bank-holidays.json> (read 15 Dec 2026). A bank holiday
+appointed by a later proclamation has to be added to those lists.
+
+Where 26 December falls on a Saturday, the proclamation for the year appoints
+the following Monday "in place of" it under s 1(2) of the 1971 Act (for 2026:
+proclamation of 9 July 2025, appointing Monday 28 December), so the Saturday
+is not a bank holiday and only the Monday is recorded.
 -/
 
 namespace CPR
@@ -66,6 +73,8 @@ def weekdayOnOrAfter (d : Date) : Date :=
 /-- One-off additional bank holidays in England and Wales (by proclamation). -/
 def ewOneOffAdded : List Date :=
   [ Date.ofYMD 1999 12 31   -- Millennium
+  , Date.ofYMD 2002 6 3     -- Golden Jubilee
+  , Date.ofYMD 2002 6 4     -- Spring bank holiday moved (Golden Jubilee)
   , Date.ofYMD 2011 4 29    -- Royal wedding
   , Date.ofYMD 2012 6 4     -- Spring bank holiday moved (Diamond Jubilee)
   , Date.ofYMD 2012 6 5     -- Diamond Jubilee
@@ -77,14 +86,16 @@ def ewOneOffAdded : List Date :=
 
 /-- Standing-rule bank holidays displaced in particular years. -/
 def ewOneOffRemoved : List Date :=
-  [ Date.ofYMD 2012 5 28, Date.ofYMD 2020 5 4, Date.ofYMD 2022 5 30 ]
+  [ Date.ofYMD 2002 5 27, Date.ofYMD 2012 5 28, Date.ofYMD 2020 5 4, Date.ofYMD 2022 5 30 ]
 
 /-- Bank holidays in England and Wales in year `y` under the standing rules
 (Banking and Financial Dealings Act 1971, Sch 1, plus the customary
 substitute days and the May and August Mondays). Christmas Day and Good
 Friday are common-law holidays rather than bank holidays in England and
 Wales; they are excluded separately by r 6.2(b), so it does not matter that
-the Christmas pair below may include 25 December itself. -/
+the Christmas pair below may include 25 December itself. Where 26 December
+is a Saturday the pair is 25 and 28 December: the Monday is appointed in
+place of the Saturday (1971 Act s 1(2)). -/
 def ewStandingHolidays (y : Nat) : List Date :=
   let newYear := weekdayOnOrAfter (Date.ofYMD y 1 1)
   let easterMonday := easterSunday y + 1

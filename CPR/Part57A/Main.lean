@@ -11,7 +11,7 @@ Property Division" (formerly "Business and Property Courts").
 
 Cross-checked against
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-57a-business-and-property-courts>
-(page "Updated: Monday, 1 October 2018"; the old URL `.../rules/part57a`
+(page "Updated: Monday, 1 October 2018"; the address `.../rules/part57a`
 returns 404). The rule text on that page already matches the 2026
 substitution word for word; only presentation differs (it numbers the rules
 "57.A1"–"57.A3", as does the legislation.gov.uk body text, while both tables
@@ -29,10 +29,8 @@ Counts: 2 formalised, 0 partial, 1 structural, 0 omitted.
 
 **The lists.** The current Part 57A does not itself create or name any
 list: the lists of the Division (and which proceedings belong in each) are
-in Practice Direction 57AA, which is out of scope (and could not be fetched:
-no PD 57AA page is linked from the justice.gov.uk index). `BPDList` below
-therefore names only the lists and courts that the *rules themselves* refer
-to as being of the Business and Property Division (r 57.2(2), r 57.13(2),
+in Practice Direction 57AA, which is out of scope. `BPDList` below names
+only the lists and courts that the *rules themselves* refer to as being of the Business and Property Division (r 57.2(2), r 57.13(2),
 r 57.15(1)(a), r 57.18(1)(a), r 57.26(1)(a); r 30.8(3)), with a catch-all
 for the rest.
 -/

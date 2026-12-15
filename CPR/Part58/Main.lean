@@ -360,7 +360,7 @@ open Part12
 abbrev defaultOfAcknowledgment (c : Claim) (t : Date) : Prop :=
   c.aosBy t = false ∧ c.defenceBy t = false ∧ (aosDeadline c.claimFormServed).num < t.num
 
-/-- r 12.2, r 12.3 and r 6.17(2)(a), as modified by r 58.8(1). -/
+/-- r 12.2, r 12.3 and r 6.17(2)(b), as modified by r 58.8(1). -/
 abbrev mayObtainDefaultJudgment (c : Claim) (t : Date) : Prop :=
   c.exclusions.any = false
   ∧ (c.claimantServed = true → c.certificateOfServiceFiled = true)
