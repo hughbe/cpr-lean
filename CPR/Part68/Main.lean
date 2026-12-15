@@ -8,12 +8,12 @@ the 2018 Act) and the Court of Appeal's decisions whether to depart from
 assimilated case law (s 6C).
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-68-proceedings-under-the-european-union-withdrawal-act-2018>
-  (page "Updated: Tuesday, 1 October 2024"; the short URL `.../rules/part68`
-  returns 404);
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/68> (up to date to
   14 December 2026; Part 68 inserted with effect from 1 October 2024 by
   S.I. 2024/839). **This file models the legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-68-proceedings-under-the-european-union-withdrawal-act-2018>
+  (page "Updated: Tuesday, 1 October 2024"; the short URL `.../rules/part68`
+  returns 404).
 
 Differences: none in the rule text (justice.gov.uk adds a footnote on the
 2018 Act and the Retained EU Law (Revocation and Reform) Act 2023).

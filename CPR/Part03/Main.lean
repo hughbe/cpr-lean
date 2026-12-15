@@ -3,17 +3,19 @@ import CPR.Part02.Time
 /-!
 # CPR Part 3: The Court's Case Management Powers
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part03>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/3>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part03>
 (page "Updated: Tuesday, 5 September 2023"; the text on the page already
 includes later amendments such as the intermediate track in r 3.1A(3) and the
-SLAPP ground in r 3.4(2)(d), and is modelled as it stands).
+SLAPP ground in r 3.4(2)(d); the model follows legislation.gov.uk).
 
 This file covers Section I (case management, rr 3.1–3.11). Sections II and
 III (costs management, rr 3.12–3.18, and costs capping, rr 3.19–3.21) are in
 `CPR/Part03/Costs.lean`, which type-checks on its own. The table below covers
 the whole Part.
 
-Part 1 is not yet a built module, so this file does not import it; where a
+This file does not import Part 1; where a
 rule refers to the overriding objective we say so in the docstring only.
 
 | Rule | Subject | Status | Where |
@@ -61,17 +63,21 @@ outstanding changes listed are rr 77.1A(c) and 77.2A, S.I. 2026/97, outside
 Part 3). Although dated 5 September 2023, the justice.gov.uk page already
 carries the later amendments, and the two texts agree except:
 * r 3.18(c): legislation.gov.uk cross-refers to comments under "rule 3.15(4)
-  or 3.17(3)"; the justice.gov.uk page has "rule 3.17(3)" only. Now
-  modelled (`CostsManagement.StandardBasisAssessment`, in `Costs.lean`).
+  or 3.17(3)"; the justice.gov.uk page has "rule 3.17(3)" only, which never
+  was the law (QA note: B2; justice.gov.uk error).
+  Modelled (`CostsManagement.StandardBasisAssessment`, in `Costs.lean`).
 * r 3.16(2) omitted by S.I. 2026/817 (1 Oct 2026); both sources show it as
-  omitted. Never modelled; only docstrings changed.
+  omitted. Not modelled.
 * Wording only: r 3.7(8)(a) "at which a claimant" (justice.gov.uk "the
-  claimant"); table-of-contents heading of r 3.5A.
-Confirmed against legislation.gov.uk, no change needed:
+  claimant"); table-of-contents heading of r 3.5A; r 3.5(3) "deliver the
+  goods" (justice.gov.uk drops "the"); other cosmetic points (QA B3).
+* The legislation.gov.uk contents table has no entries for rr 3.6A and
+  3.15A, both in force (QA note: A1, minor); justice.gov.uk lists r 3.15A.
+Also confirmed against legislation.gov.uk (both sources agree):
 * r 3.1(2): (bb) renumbered (c), old (c)–(ll) renumbered (d)–(n), new (o)
   "order the parties to engage in alternative dispute resolution" and old
   (m) renumbered (p), all by S.I. 2024/839 (1 Oct 2024); r 3.1(3A) now
-  cites (2)(c). `Power` already follows this lettering.
+  cites (2)(c). `Power` follows this lettering.
 * r 3.4(2)(d) (SLAPP claim within s 195 Economic Crime and Corporate
   Transparency Act 2023 and claimant not shown more likely than not to
   succeed at trial) inserted by S.I. 2025/106, in force 18 Jun 2025
@@ -595,7 +601,7 @@ costs unless the court orders otherwise (rr 3.7(4)(ii), 3.7A1(7)–(8),
 
 Source check: under rr 3.7A1(7)–(8) the liability is for "the defendant's
 costs in accordance with rule 44.9(1)" (S.I. 2024/839); the flag is
-unchanged. -/
+`true`. -/
 def FeeRule.costsConsequence : FeeRule → Bool
   | .r37 | .r37A1 | .r37B _ => true
   | .r37A | .r37AA => false

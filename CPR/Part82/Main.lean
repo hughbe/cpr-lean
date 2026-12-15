@@ -8,16 +8,21 @@ import CPR.Part26.Main
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/82> (stated to be
 up to date to 14 December 2026), cross-checked against
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-82-closed-material-procedure>
-(no "Updated" date found on the page; its text already includes the
-amendments of 6 April 2026, S.I. 2026/97).
+(footer "Updated: Monday, 30 January 2017", although its text already
+includes the amendments of 6 April 2026, S.I. 2026/97).
 
 Differences between the two texts (we model legislation.gov.uk):
 * r 82.1(2)(da) ("Secretary of State" construed under s 14(1) of the Act,
   inserted 3 May 2023 by S.I. 2023/424) is missing from justice.gov.uk.
 * r 82.23(1): the closing words "and must give directions for a directions
   hearing unless it considers that the application can be determined on the
-  papers ..." follow sub-paragraph (1)(c) on justice.gov.uk but follow
-  paragraph (1C) on legislation.gov.uk. The meaning is unchanged.
+  papers ..." follow sub-paragraph (1)(c) on justice.gov.uk, which is right:
+  S.I. 2025/893 r 11(2) inserts (1A)–(1C) "after paragraph (1)".
+  legislation.gov.uk puts (1A)–(1C) before those closing words, which splits
+  paragraph (1). We model the closing words as part of paragraph (1). (QA
+  note: A4, legislation.gov.uk editorial error.) On legislation.gov.uk the
+  r 82.23 annotations F12 and F14 also say "rule 83.23" for "rule 82.23"
+  (QA note: A4).
 * r 82.31(2)(a): "the County Court" (justice.gov.uk) / "County Court".
 
 "The Act" is the Justice and Security Act 2013.

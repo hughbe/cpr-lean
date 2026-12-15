@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 32: evidence
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part32>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/32>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part32>
 (page "Updated: Wednesday, 14 April 2021").
 
 | Rule | Subject | Status |
@@ -34,7 +36,7 @@ Counts by rule number: formalised 17 (32.1, 32.2, 32.4–32.7, 32.9–32.15,
 directions-only paragraphs r 32.4(3), r 32.13(4) and r 32.18(4) are
 structural within otherwise formalised rules.
 
-Part 22 (statements of truth) and Part 31 (disclosure) are not yet built, so
+Part 22 (statements of truth) and Part 31 (disclosure) are not imported, so
 the facts this Part needs from them (whether a document is verified by a
 statement of truth; whether, and when, a document was disclosed under Part
 31) are taken as plain fields.
@@ -46,8 +48,8 @@ Checked 14 December 2026 against
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 32).
 No differences of substance (r 32.7's omitted closing words, S.I. 2019/521,
-were already absent from the page). Parts 22 and 31 are now built, but the
-plain-field stand-ins are kept: `Statement.verified` /
+are absent from the page). The model uses plain-field stand-ins for Parts 22
+and 31: `Statement.verified` /
 `FalseStatementFacts.verifiedByStatementOfTruth` (Part 22 statement of
 truth) and `DisclosedDoc.underPart31` / `disclosedOn` (Part 31 disclosure)
 are bare facts and remain accurate for the current text of those Parts. The

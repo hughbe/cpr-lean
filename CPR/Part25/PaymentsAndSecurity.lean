@@ -4,7 +4,9 @@ import CPR.Part03.Main
 /-!
 # CPR Part 25, Sections V–VI: interim payments and security for costs
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part25>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/25>
+(the definitive text, up to date to 12 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part25>
 (page "Updated: Friday, 8 December 2023"). The rule-status table for the
 whole of Part 25 is in `CPR/Part25/Main.lean`; this file covers
 rr 25.20–25.29 and type-checks on its own (it does not import `Main`).

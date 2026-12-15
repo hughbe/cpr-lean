@@ -3,9 +3,9 @@ import CPR.Part36.Consequences
 /-!
 # CPR Part 36, Sections II and III: fixed-costs claims and Protocol offers
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>,
-page "Updated: Tuesday, 17 October 2023", re-checked against
-legislation.gov.uk on 14 December 2026 (see "Source check" in
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/36>, compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>
+(page "Updated: Tuesday, 17 October 2023") on 14 December 2026 (see "Source check" in
 `CPR/Part36/Main.lean`). Section II is rr 36.22–36.24 and Section III
 rr 36.25–36.31 on both sites (inserted and renumbered by S.I. 2023/572
 r 12(10)–(17) and S.I. 2023/788 r 19, from 1 October 2023). The
@@ -142,9 +142,8 @@ liability for the defendant's costs; the rule does not say what replaces
 Source check (legislation.gov.uk, 14 December 2026): r 36.23(4) applies
 where the claimant accepts the defendant's Protocol offer "after the date on
 which the claim leaves the Protocol"; unlike r 36.23(3) it is not limited to
-acceptance after the relevant period. It is therefore now tested before the
-within-period branch (previously a Protocol offer accepted within a relevant
-period fell under r 36.23(1)).
+acceptance after the relevant period. It is therefore tested before the
+within-period branch.
 
 Modelling choice: r 36.23(3) deals only with late acceptance of a
 *defendant's* offer; for late acceptance of a claimant's offer the rule is

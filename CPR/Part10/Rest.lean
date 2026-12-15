@@ -6,7 +6,9 @@ import CPR.Part12.DefaultJudgment
 r 10.3 (the period) is in `CPR/Part10/Acknowledgment.lean`; this file covers
 the rest of the Part.
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part10>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/10>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part10>
 (page "Updated: Thursday, 6 April 2023").
 
 | Rule | Subject | Status |
@@ -26,8 +28,11 @@ changes known to be in force on or before 14 December 2026"; Part 10 as
 substituted by S.I. 2022/101, with the r 10.5(1) cross-reference to r 19.13
 substituted by S.I. 2023/105). The page's "outstanding changes" box lists only
 the insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch
-Part 10. No differences of substance from the justice.gov.uk text this file
-(and `Acknowledgment.lean`, r 10.3) was written from.
+Part 10. No differences of substance from the justice.gov.uk text (for this
+file and for `Acknowledgment.lean`, r 10.3). In r 10.5(1) both
+sites put the "and" after (b) and nothing between (c) and (d), as in
+S.I. 2022/101 (QA note: A1, trivial); all four requirements are modelled
+as cumulative.
 -/
 
 namespace CPR

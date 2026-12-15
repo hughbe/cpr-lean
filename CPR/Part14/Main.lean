@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 14: Admissions
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part14>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/14>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part14>
 (page "Updated: Sunday, 1 October 2023"; this is the Part as substituted with
 effect from 1 October 2023).
 

@@ -4,10 +4,10 @@ import CPR.Part02.Interpretation
 /-!
 # CPR Part 73: Charging Orders, Stop Orders and Stop Notices
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part73>
-(page "Updated: Monday, 14 August 2023"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/73> (stated to be up to
-date to 14 December 2026). The two texts agree in substance; the differences
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/73> (stated to be up to
+date to 14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part73>
+(page "Updated: Monday, 14 August 2023"). The two texts agree in substance; the differences
 are listed at the end of this docstring.
 
 The order for sale which older editions numbered r 73.10 has been r 73.10C
@@ -76,7 +76,8 @@ Money is in pence throughout.
   73.7(8)" by S.I. 2023/105); the justice.gov.uk page omits it silently.
 * r 73.7(8): justice.gov.uk lacks the final full stop. No difference in
   substance.
-* Both print "judgement" in r 73.7(2).
+* Both print "judgement" in r 73.7(2) (QA note: A1, a slip in the official
+  text).
 -/
 
 namespace CPR

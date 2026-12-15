@@ -3,13 +3,15 @@ import CPR.Part02.Time
 /-!
 # CPR Part 45, Section IX: disbursements
 
-Sources: Part 45 (page "Updated: Saturday, 6 April 2024") and PD 45
+Sources: Part 45 on legislation.gov.uk (up to date to 14 December 2026),
+compared with the justice.gov.uk Part 45 page ("Updated: Saturday, 6 April
+2024"), and PD 45
 Table 16 (page "Updated: Thursday, 28 March 2024"); see
 `CPR/Part45/Main.lean` for URLs and the rule-status table of the whole
-Part. This file type-checks on its own. Re-checked 14 Dec 2026 against
-legislation.gov.uk and the current PD 45 page: r 45.58(e)(ii)(bb) renamed
-(S.I. 2026/97) and the S.I. 2025/106 transitional for r 45.62 added; Table 16
-unchanged.
+Part. This file type-checks on its own. Compared on 14 December 2026
+(both sites and the PD 45 page): r 45.58(e)(ii)(bb) as
+amended by S.I. 2026/97 r 5(2) and the S.I. 2025/106 r 2(1) transitional
+provision for r 45.62 are modelled; no difference in Table 16.
 
 | Rule / table | Status here |
 |---|---|
@@ -62,7 +64,7 @@ inductive Kind
 
   Source check: "the Motor Insurance Database" was replaced by "Navigate
   (Motor Insurance Policy Database)" from 6 April 2026 by S.I. 2026/97
-  r 5(2). The constructor name `midSearch` is kept for stability. -/
+  r 5(2). The constructor name `midSearch` reflects the former wording. -/
   | midSearch
   /-- r 45.58(f): any other disbursement reasonably incurred due to a
   particular feature of the dispute or any requirement of the Rules. -/

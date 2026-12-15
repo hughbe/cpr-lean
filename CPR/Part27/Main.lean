@@ -3,7 +3,9 @@ import CPR.Part26.Main
 /-!
 # CPR Part 27: The Small Claims Track
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part27>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/27>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part27>
 (page "Updated: Sunday, 1 October 2023").
 
 | Rule | Subject | Status |
@@ -61,7 +63,12 @@ from the justice.gov.uk page:
   value of any claim for damages in respect of those repairs or other work"
   where justice.gov.uk has "any other claim for damages". This is a note, not
   rule text. The operative test is r 26.9(1)(b)(iii) ("any other claim for
-  damages"), which is what `Part26.Claim.repairWithinSmall` models.
+  damages"), which is what `Part26.Claim.repairWithinSmall` models. The
+  legislation.gov.uk wording is the note as made in 1998; the justice.gov.uk
+  wording was never the text of the note (QA note: B2). The official note
+  also misnames the "Renting Home (Wales) Act 2016" in its fourth bullet and
+  closes its parenthesis after both the third and fourth bullets (QA note:
+  A1; present in S.I. 2023/105 r 19(b) as made).
 * The note to r 27.5 referring to "Rule 27.14(3)(d)" appears on
   justice.gov.uk but is omitted on legislation.gov.uk (S.I. 2012/2208
   r 4(a)). Not modelled.
@@ -71,7 +78,7 @@ from the justice.gov.uk page:
 The PD 51ZE small claims mediation pilot (22 May 2024 to 6 April 2027)
 adds r 27.8(7) and r 27.14(2A) for pilot claims. These are modelled
 separately at the end of the r 27.8 and r 27.14 sections (`pilot…`
-declarations), leaving the rule-text model unchanged. Source: PD 51ZE paras
+declarations), apart from the rule-text model. Source: PD 51ZE paras
 7–8, justice.gov.uk page "Updated: Thursday, 1 October 2026".
 -/
 

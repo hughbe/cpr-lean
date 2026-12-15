@@ -5,10 +5,10 @@ import CPR.Part24.Main
 # CPR Part 66: Crown Proceedings
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part66>
-  (page "Updated: Thursday, 6 April 2023");
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/66> (up to date to
   14 December 2026). **This file models the legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part66>
+  (page "Updated: Thursday, 6 April 2023").
 
 Differences: none of substance. justice.gov.uk prints r 66.6(1)(b) as
 "Omitted" where legislation.gov.uk shows it as omitted (22 April 2014);
@@ -277,7 +277,9 @@ inductive MoneyOrder
   | thirdPartyDebt
   /-- (b) appointment of a receiver (Part 69). -/
   | receiver
-  /-- (c) appointment of a sequestrator (RSC Order 45). -/
+  /-- (c) appointment of a sequestrator (RSC Order 45). RSC Order 45 was
+  omitted on 6 April 2014 (S.I. 2014/407, r 37(b)); sequestration is now
+  governed by Parts 81 and 83, so the reference is stale (QA note: A2). -/
   | sequestrator
   deriving DecidableEq, Repr
 

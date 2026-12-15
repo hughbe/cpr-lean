@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 19: parties and group litigation (Sections I–II, rr 19.1–19.13)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part19>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/19>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part19>
 (page "Updated: Saturday, 6 April 2024").
 
 This file covers rr 19.1–19.13. Derivative claims (rr 19.14–19.20) and group
@@ -57,32 +59,41 @@ changes in force on or before 14 December 2026; amendments shown up to
 1 October 2026). The only outstanding changes listed are the insertion of
 rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch Part 19. The
 Section I–III structure and the 2023 renumbering (S.I. 2023/105 r 12) match
-this file. Differences from the justice.gov.uk text, and what changed here:
+this file. Differences from the justice.gov.uk text, and how the model treats them:
 
-* **r 19.2(4)**: legislation.gov.uk also prints no connector between (a) and
-  (b). S.I. 2023/105 r 12(2) provides "In rule 19.2(4)(a), at the end, omit
-  'and'", so the pre-6 April 2023 test was conjunctive and the amendment
-  deliberately removed the conjunction without inserting "or". The
-  disjunctive reading is kept (now supported by the amending instrument) and
-  the conjunctive reading is identified as the pre-2023 rule. (The
-  legislation.gov.uk annotation mislabels this as "rule 19.4(a)".)
-* **r 19.13(9)**: the justice.gov.uk page drops sub-paragraph (a). The
+* **r 19.2(4)**: both sites print no connector between (a) and (b), so this
+  is a point in the official text, not a difference between the sites.
+  S.I. 2023/105 r 12(2) provides "In rule 19.2(4)(a), at the end, omit
+  'and'" and inserts nothing, so the pre-6 April 2023 test was conjunctive.
+  The instrument's explanatory note and memorandum describe the Part 19
+  changes as simplification only and do not say the test was meant to
+  change, so the rule is now ambiguous on its face (QA note: A1 with A3
+  effect). The model adopts the disjunctive reading as a modelling choice and the
+  conjunctive reading is identified as the pre-2023 rule. (The
+  legislation.gov.uk annotation mislabels this as "rule 19.4(a)"; QA note:
+  A4.)
+* **r 19.13(9)**: the justice.gov.uk page drops sub-paragraph (a), a
+  justice.gov.uk error; the official text is fine (QA note: B2). The
   legislation.gov.uk text applies (a) r 10.4 and (b) r 10.5, the latter with
-  references to the defendant read as references to the person served. Now
-  modelled (`R19_13_9.applies`, `NoticeAcknowledgment`).
-* **r 19.13(7)**: "the remedy claimed" (justice.gov.uk: "relief");
-  docstring updated. r 19.13(6) reads "as if he were a party" and r 19.23(3)
+  references to the defendant read as references to the person served.
+  Modelled (`R19_13_9.applies`, `NoticeAcknowledgment`).
+* **r 19.13(7)**: "the remedy claimed" (word substituted by S.I. 2023/105
+  r 12(14)(d); justice.gov.uk still has "relief", QA note: B1); the docstring
+  follows legislation.gov.uk. r 19.13(6) reads "as if he were a party" and r 19.23(3)
   "not binding on him" (S.I. 2023/105 changed only the other pronouns);
   no effect on the model.
 * **r 19.22(2)(d)**: "Business and Property Division" / "President of the
   Business and Property Division" substituted for "Chancery Division" /
   "Chancellor of the High Court" by S.I. 2026/817 r 7, in force 1 October
   2026 (immediately after the Senior Courts (Transfer, Amendment and
-  Consequential Provision) Order 2026). The justice.gov.uk page already shows
-  this text and `GLO.Venue` already models it; a `Source check:` note is
-  added in `DerivativeAndGroup.lean`.
+  Consequential Provision) Order 2026). The justice.gov.uk page shows
+  this text and `GLO.Venue` models it; see the `Source check:` note in
+  `DerivativeAndGroup.lean`.
 * r 19.2(1) cross-reference "19.6" (S.I. 2024/106 r 5, 6 April 2024): as
   modelled. Other differences are pronouns and punctuation only.
+* r 19.2(3) reads "for that person to be party" on legislation.gov.uk, as in
+  S.I. 2000/221 Sch 2 as made ("a" missing; QA note: A1, trivial);
+  justice.gov.uk silently reads "to be a party".
 -/
 
 namespace CPR
@@ -141,10 +152,13 @@ para (2) is drawn; `r19_2_4_conjunctive` gives the stricter reading and
 `conjunctive_imp_disjunctive` shows every change allowed on that reading is
 allowed on ours.
 
-Source check: legislation.gov.uk (current to 14 December 2026) has the same
-gap. It results from S.I. 2023/105 r 12(2), which omitted the "and" at the
-end of r 19.2(4)(a) from 6 April 2023 and inserted nothing in its place.
-Removing the conjunction supports the disjunctive reading. -/
+Source check: legislation.gov.uk (current to 14 December 2026) and
+justice.gov.uk both have the gap. It results from S.I. 2023/105 r 12(2),
+which omitted the "and" at the end of r 19.2(4)(a) from 6 April 2023 and
+inserted nothing in its place. The instrument's explanatory material
+describes the change as simplification and does not say the test was meant
+to change, so the gap does not settle which reading is right: the rule is
+ambiguous on its face (QA note: A1 with A3 effect). -/
 def r19_2Power (d : Desirability) : Change → Bool
   | .add => d.toResolveAllMatters || (d.connectedIssue && d.toResolveConnectedIssue)
   | .remove => d.notDesirableAsParty
@@ -842,8 +856,9 @@ theorem acknowledge_in_time_party (cal : Calendar) (served a : Date)
 remedy claimed, the court may direct that the person is not bound unless
 re-served with a further notice and the amended claim form.
 
-Source check: legislation.gov.uk reads "remedy" (justice.gov.uk:
-"relief"); the model is unaffected. -/
+Source check: legislation.gov.uk reads "remedy" (word substituted by
+S.I. 2023/105 r 12(14)(d)); justice.gov.uk still has "relief" (QA note: B1).
+The model is unaffected. -/
 abbrev mayDirectNotBound (amendedSubstantially : Bool) : Prop := amendedSubstantially = true
 
 /-- r 19.13(8)(b)(i): a person served with notice of a judgment or order on
@@ -866,7 +881,7 @@ theorem setAside_deadline (cal : Calendar) (served a app : Date)
 /-! ### r 19.13(9): Part 10 rules that apply
 
 Source check: the justice.gov.uk page prints only sub-paragraph (b) of
-r 19.13(9). The legislation.gov.uk text (S.I. 1998/3132 as amended, current
+r 19.13(9), a justice.gov.uk error (QA note: B2). The legislation.gov.uk text (S.I. 1998/3132 as amended, current
 to 14 December 2026) reads: "(9) The following rules of Part 10
 (acknowledgment of service) apply— (a) rule 10.4; and (b) rule 10.5, subject
 to the modification that references to the defendant are to be read as

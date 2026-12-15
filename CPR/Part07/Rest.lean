@@ -6,10 +6,9 @@ import CPR.Part07.ClaimForm
 Rules 7.4(1)–(2), 7.5 and 7.6 are in `CPR/Part07/ClaimForm.lean`; this file
 covers the remaining rules, including r 7.4(3)–(4), which that file leaves out.
 
-Source: first written from
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/7>, compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part07>, page
-"Updated: Monday, 11 March 2024"; re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/7> (see "Source check").
+"Updated: Monday, 11 March 2024" (see "Source check").
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -38,7 +37,7 @@ Checked 14 December 2026 against legislation.gov.uk (SI 1998/3132, Part 7
 "up to date with all changes known to be in force on or before 14 December
 2026"; the "outstanding changes" box lists only S.I. 2026/97 insertions in
 Part 77). No differences of substance from the justice.gov.uk page. The
-2023–2026 amendments to Part 7 are both already in that page and in this
+2023–2026 amendments to Part 7 are both in that page and in this
 formalisation:
 
 * r 7.4(4): "Civil National Business Centre" substituted (14.8.2023) by S.I.
@@ -49,7 +48,11 @@ formalisation:
 No 2025–2026 instrument amends Part 7. The r 7.5(1) table on
 legislation.gov.uk has no fax row and reads "Electronic method" (S.I. 2022/783
 r 8(2)), as `CPR/Part06/Service.lean` assumes. `CPR/Part07/ClaimForm.lean`
-(rr 7.4(1)–(2), 7.5, 7.6) was checked and is unchanged.
+(rr 7.4(1)–(2), 7.5, 7.6) matches the legislation.gov.uk text.
+
+The legislation.gov.uk contents table has no entries for rr 7.2A, 7.11 and
+7.12, all in force (QA note: A1, minor; justice.gov.uk lists rr 7.11 and
+7.12).
 -/
 
 namespace CPR

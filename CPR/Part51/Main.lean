@@ -3,9 +3,9 @@ import CPR.Basic.Date
 /-!
 # CPR Part 51: Transitional Arrangements and Pilot Schemes
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part51>
-(page "Updated: Tuesday, 6 April 2021"), checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/rule/51.1>, `.../rule/51.2`
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/rule/51.1>, compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part51>
+(page "Updated: Tuesday, 6 April 2021"), `.../rule/51.2`
 and `.../rule/51.3`. The Part 51 practice directions are those listed under
 Part 51 on the rules index
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules> (fetched
@@ -33,8 +33,8 @@ changes known to be in force on or before 12 December 2026"; the
 which are not in Part 51). **No differences of substance**: r 51.1 is
 omitted (S.I. 2021/117) and rr 51.2–51.3 are worded as on the justice.gov.uk
 page. No amendment to Part 51 since 6 April 2021. The Part 51 practice
-direction list (`Part51PD`) was re-checked against the rules index on
-14 December 2026 and is unchanged: 12 listed as live (51R, 51Y, 51ZA–51ZH,
+direction list (`Part51PD`) matches the rules index as at
+14 December 2026: 12 listed as live (51R, 51Y, 51ZA–51ZH,
 with 51ZG1–51ZG3), 51ZF "for use on extension to England and Wales from
 25 November 2026", 51ZH in force 1 January 2026.
 

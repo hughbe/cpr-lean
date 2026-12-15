@@ -4,10 +4,10 @@ import CPR.Part12.DefaultJudgment
 /-!
 # CPR Part 55, Sections II and V: accelerated possession claims
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part55>
-(page "Updated: Sunday, 1 October 2023"), re-checked on 14 December 2026
-against <https://www.legislation.gov.uk/uksi/1998/3132/part/55> (see the
-"Source check" in `CPR/Part55/Main.lean`). The status table for the whole of
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/55> (see the
+"Source check" in `CPR/Part55/Main.lean`), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part55>
+(page "Updated: Sunday, 1 October 2023"). The status table for the whole of
 Part 55 is in `CPR/Part55/Main.lean`; this file type-checks on its own.
 
 * Section II (rr 55.11–55.19): accelerated possession claims of property let
@@ -90,7 +90,9 @@ abbrev Claim.conditions (c : Claim) : Prop :=
 
 Source check: legislation.gov.uk r 55.11(1)(b) refers to "the conditions
 listed in rule 55.12" (justice.gov.uk: "rule 55.12(1)"; r 55.12, as
-substituted by S.I. 2020/82, has no numbered paragraphs). No change. For
+substituted by S.I. 2020/82, has no numbered paragraphs, and "55.12" was
+substituted in r 55.11(1)(b) by S.I. 2020/82, r 8(1)(b)(ii), which
+justice.gov.uk does not show: QA note B1). For
 the effect of the Renters' Rights Act 2025 on the s 21 gateway see
 `Claim.maySectionIIInForce`. -/
 abbrev Claim.maySectionII (c : Claim) : Prop :=
@@ -262,7 +264,8 @@ def lastRequestDay (p : Progress) : Date := p.deadline.addMonths 3
 /-- r 55.15(4): the claim is stayed on day `t`.
 
 Modelling choice: (4)(a) is read literally, as the period having expired
-without a defence filed within it; a late defence does not prevent the stay. -/
+without a defence filed within it; a late defence does not prevent the stay
+(QA note: A3, an apparently unintended result of the official text). -/
 abbrev stayedOn (p : Progress) (t : Date) : Prop :=
   p.defenceInPeriod = false ∧ filedBy p.requestFiledOn p.lastRequestDay = false ∧
     p.lastRequestDay.num < t.num
@@ -440,7 +443,7 @@ Source check (14 December 2026): no Civil Procedure amendment rules made in
 2025 or 2026 (S.I. 2025/106, 2025/893, 2025/1229, 2026/97, 2026/817) touch
 Part 55, and the legislation.gov.uk revised text of Part 55 (current to
 12 December 2026) records no amendment after 1 October 2023. Rules
-55.11–55.19 therefore read as before and are modelled unchanged above.
+55.11–55.19 therefore read as before and are modelled as printed above.
 
 What has changed is the statute behind r 55.11(1)(a). Section 2(b) of the
 Renters' Rights Act 2025 omits Chapter 2 of Part 1 of the Housing Act 1988
@@ -457,7 +460,8 @@ rules in Sch 6 paras 3–4 to the 2025 Act are:
   period". That is the six months beginning with the date of the notice
   (four months beginning with the date specified in the notice, in the
   s 21(4E) case), or, if it ends sooner, the three months beginning with
-  1 May 2026, which end on 31 July 2026 (para 4, substituting s 21(4D)–(4EB)).
+  1 May 2026, which end on 31 July 2026 (para 4(2): s 21 has effect as if
+  new subsections (4D)–(4EB) were substituted for (4D) and (4E)).
 
 So by 14 December 2026 the accelerated procedure can no longer be started
 for an English private-sector tenancy. It remains available for English
@@ -466,8 +470,9 @@ commencement regulations for them had been made by 14 December 2026) and for
 claims requested in time under the transitional provisions. Later
 commencement regulations (S.I. 2026/638, 2026/1231) do not affect s 21.
 
-This block is statutory context, not CPR text. Nothing here changes
-`Claim.maySectionII`; `Claim.maySectionIIInForce` combines the two. -/
+This block is statutory context, not CPR text: Section II does not signpost
+the change (QA note: A3). Nothing here changes `Claim.maySectionII`;
+`Claim.maySectionIIInForce` combines the two. -/
 
 /-- 1 May 2026: commencement of Chapter 1 of Part 1 of the Renters' Rights
 Act 2025 for assured tenancies that are not social housing assured
@@ -486,8 +491,7 @@ that day and ends on the day before the corresponding date in the n-th
 month after it (the corresponding date rule used throughout the project,
 via `Date.addMonths`).
 
-Source check (coordinator, 14 Dec 2026): now delegates to
-`Date.lastDayOfMonthsBeginning`, which ends a period beginning on a day with
+It is `Date.lastDayOfMonthsBeginning`, which ends a period beginning on a day with
 no corresponding date (e.g. 29 February) on the last day of the later month,
 not the day before it. -/
 def lastDayOfMonthsBeginning (d : Date) (n : Nat) : Date := Date.lastDayOfMonthsBeginning d n

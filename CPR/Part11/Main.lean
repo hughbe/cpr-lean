@@ -5,7 +5,9 @@ import CPR.Part15.Defence
 
 Part 11 consists of a single rule, r 11, in ten paragraphs.
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part11>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/11>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part11>
 (page "Updated: Monday, 30 January 2017").
 
 | Rule | Subject | Status |

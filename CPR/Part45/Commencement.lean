@@ -3,11 +3,13 @@ import CPR.Part02.Time
 /-!
 # CPR Part 45, Sections II and III: commencement, entry of judgment, enforcement; HMRC claims
 
-Sources: Part 45 (page "Updated: Saturday, 6 April 2024") and PD 45 Tables
+Sources: Part 45 on legislation.gov.uk (up to date to 14 December 2026),
+compared with the justice.gov.uk Part 45 page ("Updated: Saturday, 6 April
+2024"), and PD 45 Tables
 2–9 (page "Updated: Thursday, 28 March 2024"); see `CPR/Part45/Main.lean`
 for URLs and the rule-status table of the whole Part. This file type-checks
-on its own. Re-checked 14 Dec 2026 against legislation.gov.uk and the
-current PD 45 page: no difference of substance in Sections II–III or
+on its own. Compared on 14 December 2026
+(both sites and the PD 45 page): no difference of substance in Sections II–III or
 Tables 2–9.
 
 | Rule / table | Status here |

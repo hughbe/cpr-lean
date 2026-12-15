@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 31: Disclosure and Inspection of Documents (rr 31.16–31.23)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part31>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/31>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part31>
 (page "Updated: Saturday, 6 April 2024").
 
 This file covers pre-action and non-party disclosure (rr 31.16–31.18),
@@ -25,8 +27,8 @@ not import Main) so that it type-checks on its own.
 | r 31.23 | formalised: (1); (2) omitted (S.I. 2012/2208), the permission requirement now in r 81.3(5)(b) |
 
 Source check (14 Dec 2026, legislation.gov.uk current to 14 Dec 2026): see
-the `## Source check` section of `CPR/Part31/Main.lean`. The only change in
-this file is r 31.23(2), omitted since 1.10.2012.
+the `## Source check` section of `CPR/Part31/Main.lean`. The only difference
+in this file's rules is r 31.23(2), omitted since 1.10.2012.
 -/
 
 namespace CPR
@@ -338,11 +340,11 @@ def RestrictionApplicant.mayApply : RestrictionApplicant → Bool
 
 Source check: r 31.23(2) (proceedings "only (a) by the Attorney General; or
 (b) with the permission of the court") was omitted on 1.10.2012 by
-S.I. 2012/2208, r 5(b); the page still printed it. Permission is now
+S.I. 2012/2208, r 5(b); the justice.gov.uk page still prints it. Permission is
 required by r 81.3(5)(b) for any contempt application alleging a knowingly
-false statement in a disclosure statement, whoever brings it, so the
-`byAttorneyGeneral` field is removed and `courtPermission` is recorded as the
-Part 81 requirement. r 31.23(1) reads "if they make, or cause to be made"
+false statement in a disclosure statement, whoever brings it, so the model
+has no Attorney General field and records `courtPermission` as the Part 81
+requirement. r 31.23(1) reads "if they make, or cause to be made"
 (S.I. 2026/817, gender-neutral wording only). -/
 structure FalseStatement where
   /-- (1) the person made, or caused to be made, a false disclosure

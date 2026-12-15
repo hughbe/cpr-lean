@@ -4,10 +4,10 @@ import CPR.Part08.Main
 # CPR Part 67: Proceedings relating to Solicitors
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part67>
-  (page "Updated: Monday, 30 January 2017");
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/67> (up to date to
   14 December 2026). **This file models the legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part67>
+  (page "Updated: Monday, 30 January 2017").
 
 Differences (justice.gov.uk → legislation.gov.uk):
 * r 67.3(1)(a)(i): "contentious business done in a county court" → "in the

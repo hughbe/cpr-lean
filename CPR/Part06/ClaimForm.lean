@@ -4,15 +4,14 @@ import CPR.Part06.Service
 /-!
 # CPR Part 6: Service of Documents — Sections I and II (rr 6.1–6.19)
 
-Source: first written from
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/6>, whose text
+is the one modelled, compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06>, page
-"Updated: Thursday, 6 April 2023"; re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/6> (see "Source check"
-below), whose text is the one modelled.
+"Updated: Thursday, 6 April 2023" (see "Source check" below).
 
 Part 6 is split over four files, each of which type-checks on its own:
 
-* `CPR/Part06/Service.lean` (pre-existing): rr 6.3, 6.14, 6.26;
+* `CPR/Part06/Service.lean`: rr 6.3, 6.14, 6.26;
 * `CPR/Part06/ClaimForm.lean` (this file): Sections I–II, rr 6.1–6.19;
 * `CPR/Part06/OtherDocuments.lean`: Section III, rr 6.20–6.29;
 * `CPR/Part06/OutOfJurisdiction.lean`: Sections IV–V, rr 6.30–6.52.
@@ -100,30 +99,55 @@ service in PD 6A, or to PD 6B, are outside the rules and out of scope.
 
 Differences between the justice.gov.uk page and legislation.gov.uk:
 
-* r 6.37(5)(b): justice.gov.uk still prints the pre-October 2022 limb
-  "(ii) give permission for other documents in the proceedings to be served
-  out of the jurisdiction". legislation.gov.uk reads only "it may give
-  directions about the method of service" (words substituted by S.I.
-  2022/783 r 7(5), 1.10.2022; r 6.38 as substituted by r 7(6) makes such
-  permission unnecessary). `PermissionOrder` in `OutOfJurisdiction.lean` is
-  changed accordingly.
+* r 6.37(5)(b): legislation.gov.uk reads only "it may give directions about
+  the method of service" (words substituted by S.I. 2022/783 r 7(5),
+  1.10.2022; r 6.38 as substituted by r 7(6) makes permission for other
+  documents unnecessary). justice.gov.uk prints those new words and then
+  keeps the old limbs "(i) give directions about the method of service; and
+  (ii) give permission for other documents in the proceedings to be served
+  out of the jurisdiction": a splice of old and new text that never was the
+  law (QA note: B2; justice.gov.uk error, not a problem in the rules). `PermissionOrder` in `OutOfJurisdiction.lean`
+  follows legislation.gov.uk.
 * rr 6.43(4)(b), 6.44, 6.46, 6.50(a)(ii): "Foreign and Commonwealth Office"
-  is "Foreign, Commonwealth and Development Office" (S.I. 2020/942). The
-  Lean already said FCDO; no change of substance.
+  is "Foreign, Commonwealth and Development Office" (S.I. 2020/942, 30 Sep
+  2020); justice.gov.uk still has the old name (QA note: B1). The model
+  uses the current name.
 * r 6.37(4)(b)(ii): "county courts" in Northern Ireland reads "County Court"
-  (S.I. 2014/407). Docstring only.
+  (S.I. 2014/407); justice.gov.uk shows the pre-2014 text (QA note: B1).
+  Docstrings follow legislation.gov.uk.
 * r 6.31(c): justice.gov.uk garbles the definition of "Civil Procedure
   Convention" ("any and any other Convention"); legislation.gov.uk: "any
   Convention (including the Hague Convention) entered into by the United
-  Kingdom regarding service out of the jurisdiction". Not modelled.
+  Kingdom regarding service out of the jurisdiction". The justice.gov.uk
+  text never was the law (QA note: B2). Not modelled.
 * Paragraphs shown as "Omitted" (rr 6.2(e), 6.7(2)(b)–(c), 6.7(3),
   6.23(2)(b), 6.23(2)(c)(ii), 6.31(d)–(e), (g)–(j), 6.33(1), (2)(b)(i), (iv),
   (v), (2A), 6.35(3)–(4), 6.40(3)(a)(i), 6.41, 6.48(b)) were all omitted on
   31 December 2020 by S.I. 2019/521 (EU Exit). justice.gov.uk does not print
-  r 6.31(i) or r 6.33(2)(b)(iv)–(v) at all; docstrings corrected.
+  r 6.31(i) or r 6.33(2)(b)(iv)–(v) at all; docstrings here follow
+  legislation.gov.uk.
+* r 6.26: S.I. 2011/88 r 4(p) inserted "within the United Kingdom" after
+  "claim form, served". justice.gov.uk has this right; legislation.gov.uk
+  puts the words after "claim form", so that they qualify the excluded claim
+  form instead of where the document is served (QA note: A4). `Service.lean`
+  follows the correct text.
+* r 6.43(5)(c)(iii): S.I. 2011/88 r 4(t)(v) substituted "a Civil Procedure
+  Convention or Treaty" for "the Hague Convention". legislation.gov.uk
+  keeps the old words as well ("under the Hague Convention a Civil Procedure
+  Convention or Treaty"; QA note: A4); justice.gov.uk prints "under the a
+  Civil Procedure Convention or Treaty" (QA note: B2). Not modelled.
+
+Points in the official text itself (QA notes), none affecting the model:
+* r 6.2(d) ends "; and" with nothing after it, since (e) was omitted by
+  S.I. 2019/521 (A1, trivial).
+* r 6.7(2): no "or" between (a) and (aa), since S.I. 2019/521 omitted
+  (b)–(c) and with them the only "or" (A1). `ServiceLocation` treats (a)
+  and (aa) as alternatives.
+* r 6.40 note after (4): still names the Foreign and Commonwealth Office and
+  gives an fco.gov.uk link (A2).
 
 Sections I–III (this file, `Service.lean`, `OtherDocuments.lean`): no
-differences of substance. `Service.lean` is unchanged; its reading of the
+differences of substance, apart from the r 6.26 placement point above. `Service.lean`'s reading of the
 r 7.5(1) table (no fax row) matches legislation.gov.uk, where the fax row was
 omitted and "Other electronic method" became "Electronic method" by S.I.
 2022/783 r 8(2).

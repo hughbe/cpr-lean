@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 44: General rules about costs
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/44>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs>
 (page footer "Updated: Sunday, 1 October 2023"; the text served on
 14 December 2026 nevertheless already contains later amendments: the ADR limb
 of r 44.2(5)(e) and the SLAPP provisions of r 44.2(9)–(10)). The old URL
@@ -43,8 +45,8 @@ as the table says.
 
 Money is in **pence** (`Nat`) throughout.
 
-Parts 27, 36, 45, 46 and 47 are not built (Part 36 is being written in
-parallel). The facts they would supply are inputs.
+Parts 27, 36, 45, 46 and 47 are not imported. The facts they would supply
+are inputs.
 
 ## Source check
 
@@ -53,9 +55,9 @@ Checked 14 December 2026 against
 all changes known to be in force on or before 14 December 2026"; the
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
 rr 77.1A(c) and 77.2A, which do not touch Part 44). The justice.gov.uk text
-served on 14 December 2026 already contains every amendment shown on
+served on 14 December 2026 contains every amendment shown on
 legislation.gov.uk, despite its 2023 footer, so there are no differences of
-substance between the two. The recent amendments, all already modelled, are:
+substance between the two. The recent amendments, all modelled, are:
 
 * r 44.1(1) "summary assessment" ("decided"; "or where rule 44.6(2)
   applies") and r 44.6(1)(b), (2), (3): S.I. 2025/893 r 7, in force
@@ -68,12 +70,14 @@ substance between the two. The recent amendments, all already modelled, are:
 * r 44.1(1) "fixed costs": S.I. 2023/572 r 14, 1 October 2023;
 * r 44.14 (QOCS): S.I. 2023/105 r 24, 6 April 2023, but only for
   proceedings issued on or after that date (r 1(3) of that instrument):
-  this transitional provision is now modelled in `QOCS.lean`.
+  this transitional provision is modelled in `QOCS.lean`.
 
 legislation.gov.uk numbers the "authorised court officer" heads in r 44.1(1)
-(i), (ii), (iii), (iiia), (v) (no (iv)) and prints "the the Family Court";
-the `CostsOfficer` docstring is unaffected. No definition or theorem in this
-file changed.
+(i), (ii), (iii), (iiia), (v) (no (iv); the made text has "(iv)", so this is
+a legislation.gov.uk error: QA note A4) and prints "the the Family Court"
+(QA note: A1; present in S.I. 2014/407 r 18(a) as made; justice.gov.uk
+silently corrects both points);
+the `CostsOfficer` docstring is unaffected.
 -/
 
 namespace CPR

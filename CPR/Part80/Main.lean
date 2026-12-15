@@ -5,11 +5,11 @@ import CPR.Part02.Time
 # CPR Part 80: Proceedings under the Terrorism Prevention and Investigation Measures Act 2011 and Part 2 of the National Security Act 2023
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part80>
-  (page "Updated: Monday, 30 January 2017");
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/80> (up to date with
-  changes in force on or before 14 December 2026). **We model the
+  changes in force on or before 14 December 2026). **This file models the
   legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part80>
+  (page "Updated: Monday, 30 January 2017").
 
 ## Differences between the sources (we follow legislation.gov.uk)
 

@@ -4,10 +4,10 @@ import CPR.Part23.Main
 /-!
 # CPR Part 71: Orders to Obtain Information from Judgment Debtors
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part71>
-(page "Updated: Monday, 14 August 2023"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/71> (up to date to
-14 December 2026). The two texts are the same in substance; the
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/71> (up to date to
+14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part71>
+(page "Updated: Monday, 14 August 2023"). The two texts are the same in substance; the
 legislation.gov.uk text is modelled. (legislation.gov.uk prints the r 71.2(7)
 notice with closing "." after the quotation; nothing turns on it.)
 
@@ -92,7 +92,9 @@ inductive IssueCourt
   (r 71.2(2)(b)(i)). -/
   | transfereeCourt
   /-- In accordance with PD 70 section 2 (r 71.2(2)(b)(ii)): judgments made
-  in the Civil National Business Centre. -/
+  in the Civil National Business Centre. The rule still says "Practice
+  Direction 70"; the PD is now Practice Direction 70A (S.I. 2021/855 updated
+  the name in Part 70 only), so the reference is stale (QA note: A2). -/
   | perPD70Section2
   deriving DecidableEq, Repr
 

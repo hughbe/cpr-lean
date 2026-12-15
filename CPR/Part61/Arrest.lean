@@ -7,7 +7,7 @@ import CPR.Part12.DefaultJudgment
 Rules 61.5–61.8, 61.10 and 61.11. The module docstring of `CPR.Part61.Main`
 holds the source, the comparison with justice.gov.uk and the rule-status table
 for the whole Part. This file type-checks on its own (it does not import
-`CPR.Part61.Main`, which is not yet built); "on or before" for optional dates
+`CPR.Part61.Main`); "on or before" for optional dates
 uses `Part12.Claim.filedBy`.
 -/
 

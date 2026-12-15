@@ -3,17 +3,19 @@ import CPR.Part02.Time
 /-!
 # CPR Part 54: Judicial Review and Statutory Review — Section I, rr 54.1–54.7A
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part54>
-(page "Updated: Saturday, 6 April 2024"), re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/54> (see "Source check").
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/54> (see "Source check"), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part54>
+(page "Updated: Saturday, 6 April 2024").
 
 Despite its title, the Part as printed has three Sections: I Judicial Review
 (rr 54.1–54.20), II Planning Court (rr 54.21–54.24) and III Environmental
 Review under the Environment Act 2021 (rr 54.25–54.35). There is no
-statutory review section (the old Section II on s 103A Nationality,
-Immigration and Asylum Act 2002 review has gone) and no rule on transfer to
-the Upper Tribunal: r 54.20 is a general transfer power, with a note pointing
-to Part 30.
+statutory review section (the old Section II, on review under s 101(2)
+Nationality, Immigration and Asylum Act 2002, was omitted on 6 April 2008 by
+S.I. 2007/3543, r 7(d), and the old Section III, on review under s 103A of
+that Act, on 15 February 2010 by S.I. 2009/3390, r 29(c)) and no rule on
+transfer to the Upper Tribunal: r 54.20 is a general transfer power, with a
+note pointing to Part 30.
 
 The Part is split into three files, each type-checking on its own:
 
@@ -81,28 +83,31 @@ Checked 14 December 2026 against the legislation.gov.uk revised text of
 Part 54 ("up to date with all changes known to be in force on or before
 14 December 2026"; the "outstanding changes" box lists only rr 77.1A(c) and
 77.2A, S.I. 2026/97, which are not in Part 54). **No differences of
-substance** from the justice.gov.uk text the files were written from; the
-justice.gov.uk page (although dated 6 April 2024) already carries the
-2026 amendments. Points confirmed:
+substance** from the justice.gov.uk text; the
+justice.gov.uk page (although dated 6 April 2024) carries the
+2026 amendments. Points noted:
 
 * Structure: legislation.gov.uk has the same three Sections (I Judicial
   Review, II Planning Court, III Environmental Review under the Environment
   Act 2021) and **no statutory review Section**, although the Part is still
-  headed "Judicial Review and Statutory Review".
+  headed "Judicial Review and Statutory Review" (QA note: A2).
 * r 54.5(4) and (6A): word inserted and para (6A) (Procurement Act 2023
   s 106(1)–(2)) inserted with effect from 6 April 2026 by S.I. 2026/97,
   r 6; r 54.5(7) (Transport PSO Regulations 2023) inserted 6 April 2024 by
-  S.I. 2024/106, r 10(2)(b). Both already modelled.
+  S.I. 2024/106, r 10(2)(b). Both modelled.
 * r 54.8(1), (4) (renumbering) and r 54.8A (reply) from 6 April 2024
   (S.I. 2024/106, r 10); r 54.6(1) words substituted 1 October 2023
-  (S.I. 2023/572, r 18). Already modelled.
+  (S.I. 2023/572, r 18). Modelled.
 * r 54.19(3) (omitted 2008) and r 54.32(2)–(3) (omitted 6 April 2023,
   S.I. 2023/105, r 28(4)) appear on legislation.gov.uk as omitted
   paragraphs; the justice.gov.uk page simply leaves them out. Recorded in
   the table only.
 * Wording only: r 54.1A(1)(a) "a barrister;" (justice.gov.uk "a
   barrister,"); r 54.21(2)(a)(ix) on legislation.gov.uk repeats the words
-  "considers appropriate" (an apparent printing slip); no change.
+  "considers appropriate", an editorial duplication: S.I. 2014/2044, r 9
+  inserted the words, which legislation.gov.uk's "as made" text of
+  S.I. 2014/610 already contains (the printed S.I. lacks them); the law has
+  them once (QA note: A4); no effect on the model.
 * No 2024–2026 instrument has added any other Planning Court or
   environmental review rule.
 
@@ -356,7 +361,9 @@ inductive Kind
   | procurementAct (knowledge : Date) (setAsideContractDate : Option Date)
   /-- r 54.5(7): failure to comply with the Public Service Obligations in
   Transport Regulations 2023; `lastDay` is the last day under reg 24(1) of
-  those Regulations, which this project does not model. -/
+  those Regulations (S.I. 2023/1369), which this project does not model.
+  The rule says "public services contract"; the Regulations define "public
+  service contract" (QA note: A1). -/
   | transportPSO (lastDay : Date)
   deriving DecidableEq, Repr
 
@@ -380,8 +387,7 @@ before the corresponding date `n` months later (so six months beginning with
 1 January ends on 30 June). Where the later month has no corresponding date,
 the period ends on the last day of that month.
 
-Source check (coordinator, 14 Dec 2026): now delegates to
-`Date.lastDayOfMonthsBeginning`, which ends a period beginning on a day with
+It is `Date.lastDayOfMonthsBeginning`, which ends a period beginning on a day with
 no corresponding date (e.g. 29 February) on the last day of the later month,
 not the day before it. -/
 def lastDayOfMonthsBeginningWith (n : Nat) (d : Date) : Date := Date.lastDayOfMonthsBeginning d n

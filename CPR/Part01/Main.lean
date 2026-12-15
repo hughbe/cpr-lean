@@ -1,7 +1,9 @@
 /-!
 # CPR Part 1: The Overriding Objective
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part01>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/1>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part01>
 (page "Updated: Tuesday, 1 October 2024").
 
 Part 1 states the purpose of the whole code rather than any procedure, so
@@ -37,7 +39,9 @@ the justice.gov.uk page. Differences of wording only:
   80.2, 82.2 and 88.2". Same five rules.
 * r 1.1(2)(e)–(g): the "and" after (e) was omitted, (f) (ADR) inserted and
   the old (f) renumbered (g) by S.I. 2024/839 (in force 1 Oct 2024); both
-  sources agree on the resulting list, which is what `Element` models.
+  sources agree on the resulting list, which is what `Element` models. The
+  amendment left the list with no "and" before (g) on legislation.gov.uk
+  (QA note: A1, trivial); the justice.gov.uk page adds "; and" after (f).
 * r 1.4(2)(e) (ordering or encouraging ADR) substituted by S.I. 2024/839;
   both sources agree.
 -/

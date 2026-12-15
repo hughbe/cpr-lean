@@ -21,14 +21,24 @@ r 62.10A). Differences, all resolved in favour of legislation.gov.uk:
 * r 62.16: justice.gov.uk prints the "Rules 6.40 to 6.46 apply" sentence
   unnumbered and shows "(4) Omitted"; the legislation text numbers that
   sentence (4). No substantive difference.
-* Punctuation and typography only elsewhere (e.g. "(2A)" printed "2A)",
-  "jursidiction" in the legislation text of r 62.16(5)).
+* r 62.16(5): the legislation text misspells "jursidiction"
+  (justice.gov.uk "jurisdiction"). The slip is in S.I. 2001/4015 Sch 6 as
+  made (QA note: A1).
+* Punctuation and typography only elsewhere (e.g. "(2A)" printed "2A)" on
+  justice.gov.uk).
 
 The time limit for challenges and appeals is fixed by s 70(3) Arbitration Act
-1996 (28 days), which r 62.9 lets the court vary. Section 70(3) was amended,
-and s 70(3A)–(3B) inserted, by the Arbitration Act 2025 from 1 August 2025
-("the applicable date"); that text was fetched from
+1996 (28 days), which r 62.9 lets the court vary. Words in s 70(3) were
+substituted, and s 70(3A)–(3B) ("the applicable date") inserted, by
+ss 12(2)–(3) and 17(2) of the Arbitration Act 2025 from 1 August 2025
+(S.I. 2025/905 reg 2); that text was fetched from
 <https://www.legislation.gov.uk/ukpga/1996/23/section/70>.
+
+Scope of the model: under s 17(4) of the 2025 Act the amendments do not apply
+to arbitral proceedings commenced before 1 August 2025, or to court
+proceedings connected with them. For those, the unamended s 70(3) still runs
+the 28 days from the award or from notification of the result of an arbitral
+appeal or review. `ApplicableDate` models only the amended s 70(3A).
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -52,8 +62,8 @@ and s 70(3A)–(3B) inserted, by the Arbitration Act 2025 from 1 August 2025
 | r 62.17 | Section III scope | formalised |
 | r 62.18 | Enforcement: without notice; evidence; service of order; 14 days to set aside; statements | formalised ((2), (4), (8) structural) |
 | r 62.19 | Statement of interest on awards | formalised |
-| r 62.20 | Registration of foreign awards (Part 74 applied) | formalised (conditions only; Part 74 not built) |
-| r 62.21 | ICSID awards: Part 74 applied; Part 8; evidence; stay | formalised (Part 74 not built) |
+| r 62.20 | Registration of foreign awards (Part 74 applied) | formalised (conditions only; Part 74 not imported) |
+| r 62.21 | ICSID awards: Part 74 applied; Part 8; evidence; stay | formalised (Part 74 not imported) |
 
 Counts: 22 formalised, 0 partial, 0 structural, 0 omitted (sub-paragraphs
 noted as structural carry no deeper content).

@@ -4,9 +4,9 @@ import CPR.Part03.Main
 /-!
 # CPR Part 55: possession claims
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part55>
-(page "Updated: Sunday, 1 October 2023"), re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/55> (see "Source check").
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/55> (see "Source check"), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part55>
+(page "Updated: Sunday, 1 October 2023").
 
 The Part as printed has five Sections, plus r 55.A1:
 
@@ -24,7 +24,7 @@ issue is the subject of r 55.10A and r 55.38 only, which hand the detail to a
 practice direction (PD 55B, out of scope).
 
 The Part is split across three files, each of which type-checks on its own
-(none imports another, since none is built yet):
+(none imports another):
 
 * `CPR/Part55/Main.lean` (this file): r 55.A1, Section I, r 55.29, Section IV;
 * `CPR/Part55/Accelerated.lean`: Sections II and V;
@@ -78,7 +78,7 @@ The Part is split across three files, each of which type-checks on its own
 | r 55.42 | Claim form (Section V) | formalised | Accelerated |
 | r 55.43 | Defence within 14 days (Section V) | formalised | Accelerated |
 | r 55.44 | Claim referred to judge (Section V) | formalised | Accelerated |
-| r 55.45 | Consideration of the claim (Section V) | formalised (the page has no paragraph (4)) | Accelerated |
+| r 55.45 | Consideration of the claim (Section V) | formalised (there is no paragraph (4), on either site or in S.I. 2022/783 as made: QA note A1) | Accelerated |
 | r 55.46 | Possession order (Section V) | formalised | Accelerated |
 | r 55.47 | Postponement of possession (Section V) | formalised | Accelerated |
 | r 55.48 | Set aside or vary (Section V) | formalised | Accelerated |
@@ -95,17 +95,23 @@ Part 55 ("up to date with all changes known to be in force on or before
 77.2A, S.I. 2026/97, which are not in Part 55). The latest amendment to
 Part 55 recorded there takes effect on 1 October 2023 (S.I. 2023/572 and
 2023/788), and the justice.gov.uk page already has it. **No differences of
-substance in the rule text.** Points noted:
+substance in the rule text** other than the two justice.gov.uk errors noted
+below (r 55.11(1)(b) and r 55.41(c)(iv)). Points noted:
 
-* r 55.10A is in the body on both sites but missing from the
-  legislation.gov.uk table of contents; no change.
+* r 55.10A is in the body on both sites but missing from the table of
+  contents on both sites (S.I. 2005/2292, r 44, which inserted it, did not
+  amend the contents: QA note A1); no effect on the model.
 * r 55.11(1)(b): "rule 55.12" (legislation.gov.uk) for "rule 55.12(1)"
-  (justice.gov.uk). r 55.12 has had no numbered paragraphs since S.I. 2020/82,
-  so this is a cross-reference correction only; docstring noted, no change to
-  definitions. (Apparent differences such as "section 59(1)" or "section
-  170(2)" are footnote markers on legislation.gov.uk, not subsections.)
+  (justice.gov.uk). "55.12" was substituted on 6 April 2020 by
+  S.I. 2020/82, r 8(1)(b)(ii), when r 55.12 lost its numbered paragraphs;
+  justice.gov.uk does not show the amendment (QA note: B1). (Apparent differences such as "section 59(1)" or
+  "section 170(2)" are footnote markers on legislation.gov.uk, not
+  subsections; the footnotes themselves belong to other Acts: QA note A4.)
+* r 55.41(c)(iv): justice.gov.uk prints "section 19" for "section 191"
+  (the final "1" lost before a footnote number; QA note: B2). The model
+  uses s 191 (`AcceleratedWales.Ground.s191`).
 * r 55.29: legislation.gov.uk numbers the opening words as paragraph (1);
-  the model already treats them as (1).
+  the model treats them as (1).
 * **Renters' Rights Act 2025.** No CPR amendment made in 2025 or 2026
   (S.I. 2025/106, 2025/893, 2025/1229, 2026/97, 2026/817) amends Part 55.
   No such amendment has been made and not yet brought into force, and none
@@ -118,7 +124,9 @@ substance in the rule text.** Points noted:
   paras 3–4. That statutory context is modelled in `CPR/Part55/Accelerated.lean`
   (`S21Facts`, `rraPermitsS21Claim`, `Claim.maySectionIIInForce`):
   for English private-sector tenancies no new s 21 claim can be started
-  after 31 July 2026. Its commencement for social housing assured tenancies
+  after 31 July 2026 (the end of the three months beginning with 1 May 2026:
+  Sch 6 para 4). Section II does not signpost this (QA note: A3). Its
+  commencement for social housing assured tenancies
   has not been made, and is recorded as not yet in force.
   Possession-claim PD changes (PD 55A/55B) are out of scope.
 * Renting Homes (Wales) Sections IV–V: no amendment since 1 December 2022

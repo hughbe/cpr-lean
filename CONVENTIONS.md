@@ -9,49 +9,37 @@ Lean 4 (v4.37.0, core library only: **no Mathlib**). Read `README.md` and skim
 
 ```bash
 export PATH="$HOME/.elan/bin:$PATH"
+lake build --wfail                     # build everything; warnings are errors
 lake env lean CPR/PartNN/Main.lean     # type-check one file
+lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are used
 ```
-
-**Never run `lake build`, `lake clean` or anything that writes to `.lake/`**:
-several agents work in this folder at once and only the coordinator builds.
-`lake env lean <file>` is read-only and safe. It can only import modules that
-are already built (listed under "Existing API" below); if you need a concept
-from another Part that is not built yet, define a minimal local version in
-your own namespace and say so in your report.
 
 ## Files
 
 - One folder per Part: `CPR/PartNN/` (two digits: `Part01`, `Part57A`,
   `Part63A`). Main file `CPR/PartNN/Main.lean`; split into more files only if
   it passes ~800 lines, and then each file must type-check on its own.
-- Where a Part already has files (Parts 02, 06, 07, 10, 12, 15), **do not edit
-  them**. Put the rest of that Part in a new file, e.g.
-  `CPR/Part06/Rest.lean`, importing the existing one.
-- Do not edit `CPR.lean`, `README.md`, `lakefile.toml` or any file outside
-  your own Part folders. The coordinator integrates.
+- Every module is imported by `CPR.lean`.
 - Namespace `CPR.PartNN` (e.g. `namespace CPR` / `namespace Part36`).
 
 ## Content
 
-1. Fetch the Part with `curl -s <url>` and strip the HTML (e.g. with a short
-   `python3 -I` script reading the saved file), so you read the **exact rule
-   text**: the WebFetch tool only returns paraphrase. Save downloads under
-   your scratchpad, not in the project. The page is
+1. **Source.** The definitive text is legislation.gov.uk,
+   `https://www.legislation.gov.uk/uksi/1998/3132/part/NN` (no leading zero;
+   e.g. `part/57A`). Model that text, word for word, then compare it with the
+   justice.gov.uk page
    `https://www.justice.gov.uk/courts/procedure-rules/civil/rules/partNN`
-   (two digits; check the index page
-   `https://www.justice.gov.uk/courts/procedure-rules/civil/rules` if a URL
-   fails). Rules only: practice directions are out of scope unless a rule
-   cannot be read without one.
-   **Cross-check against legislation.gov.uk**, which is kept current (it
-   states the CPR are up to date to 14 December 2026) while justice.gov.uk
-   pages can lag by years: `https://www.legislation.gov.uk/uksi/1998/3132/part/NN`
-   (no leading zero; e.g. `part/57A`). Where the two differ, model the
-   legislation.gov.uk text and list every difference in your report.
+   and record every difference in a `## Source check` section. Read the
+   exact text (download the page and strip the HTML), not a summary. Rules
+   only: practice directions are out of scope unless a rule cannot be read
+   without one.
 2. Open the file with a module docstring that has: the Part title; a table of
    **every rule in the Part** with its status: `formalised`, `partial` (say
    what is missing), `structural` (the rule only confers a discretion or
    states a duty, modelled as a type/predicate with no deeper content), or
-   `omitted`/`revoked` (say why); the page's "Updated" date.
+   `omitted`/`revoked` (say why); the "Source:" line, giving the
+   legislation.gov.uk URL and its "up to date to" date first, then the
+   justice.gov.uk URL and its "Updated" date.
 3. Cover every rule. Aim for real content wherever the rule has it:
    - **Time limits** → reuse `Part02.withinDaysAfter` / `atLeastDaysBefore` /
      `atLeastDaysAfter` and their `_long` lemmas, `Date.addMonths` for months.
@@ -80,7 +68,7 @@ your own namespace and say so in your report.
 7. No `sorry`, no `native_decide`, no new `axiom`. The file must type-check
    with **no errors and no warnings** (fix deprecations).
 
-## Existing API (already built, importable)
+## Shared API
 
 - `CPR.Basic.Date`: `Date` (`.num : Nat` day number), `Date.ofYMD y m d`,
   `d + n`, `d - n`, `.succ`, `.pred`, `.toYMD`, `.year/.month/.day`,
@@ -106,54 +94,5 @@ your own namespace and say so in your report.
 - `CPR.Part12.DefaultJudgment` (`CPR.Part12`): `Exclusions`, `Bars`, `Claim`
   (with `aosDeadline`, `defenceDeadline`, `mayObtainDefaultJudgment`).
 
-**Every module already built is importable.** List them with
-`ls .lake/build/lib/lean/CPR/*/*.olean` and read the header docstring of any
-that touch your Part, and reuse their types (e.g. `Part03.Track`,
-`Part12.Claim`, `Part23` applications, `Part02.lastDayBefore_sound` in
-`CPR.Part23.Main`) instead of redefining them.
-
-## Report back
-
-Reply with: files written; the rule-status table (counts of formalised /
-partial / structural / omitted); the theorems proved (one line each); every
-`Modelling choice:`; anything you could not fetch or check; and confirmation
-that `lake env lean` reports no errors or warnings for each file.
-
-## Re-check pass (Parts 1–56)
-
-Parts 1–56 were first written from justice.gov.uk only. The re-check pass
-brings them up to the legislation.gov.uk text (SI 1998/3132, current to
-14 Dec 2026). For each of your Parts:
-
-1. Fetch `https://www.legislation.gov.uk/uksi/1998/3132/part/NN` with curl
-   (strip HTML; keep downloads in your own scratchpad subfolder). Note the
-   "up to date with all changes known to be in force on or before" date and
-   any "outstanding changes not yet made" box. Also fetch the justice.gov.uk
-   page the existing file was written from (URL in its docstring, or find it
-   from the rules index) so you can tell which differences are new.
-2. Read every existing file for the Part. Compare rule by rule, paragraph by
-   paragraph: wording, numbering, time periods, money limits, cross-references,
-   rules inserted, substituted or revoked. Pay particular attention to
-   amendments from 2023–2026 (e.g. S.I. 2024/…, 2025/…, 2026/97, 2026/366,
-   2026/817).
-3. Fix the Lean so it models the legislation.gov.uk text: update definitions,
-   theorems, examples, docstrings and the rule-status table; add any rule that
-   is missing; mark revoked rules. Every change gets a `Source check:` comment
-   naming the rule and the amending instrument where legislation.gov.uk gives it.
-4. **Keep public names and types stable** where the law allows: other Parts
-   import these files. Before renaming or changing the type of a declaration,
-   `grep -rn <name> CPR/` to find users. If a legally necessary change breaks a
-   signature used in another Part's file, make the change in your own file and
-   list every affected file and declaration in your report — do not edit
-   files outside your Parts.
-5. Add a short `## Source check` section to the Part's main module docstring:
-   date checked (14 Dec 2026), the legislation.gov.uk currency date, and either
-   "no differences of substance" or a list of what changed.
-6. Every edited file must still pass `lake env lean <file>` with no errors or
-   warnings. Files that import a sibling you edited can't see your edit until
-   the coordinator rebuilds; if you need to check them, compile oleans into
-   your own scratchpad subfolder (never `.lake/`) and use `LEAN_PATH`.
-
-Report: per Part, the differences found (justice.gov.uk vs legislation.gov.uk),
-what you changed, any theorem whose statement changed or was removed, any
-cross-Part breakage to fix, and anything you could not resolve.
+Reuse these and the types of other Parts (e.g. `Part03.Track`,
+`Part12.Claim`, `Part02.lastDayBefore_sound`) instead of redefining them.

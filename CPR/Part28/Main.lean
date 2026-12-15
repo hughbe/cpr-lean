@@ -3,15 +3,16 @@ import CPR.Part03.Main
 /-!
 # CPR Part 28: The Fast Track and the Intermediate Track
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part28>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/28>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part28>
 (page "Updated: Thursday, 2 May 2024"). The 30-week standard period and the
 typical fast track timetable are not in the rules; they come from Practice
 Direction 28 (paras 3.11, 9.5, 10.1; page "Updated: Thursday, 28 March 2024")
-and are modelled in a separate, clearly marked section because the brief asks
-for them and r 28.2(1) (a "timetable for the steps to be taken") cannot be
+and are modelled in a separate, clearly marked section because r 28.2(1) (a "timetable for the steps to be taken") cannot be
 given numbers without them.
 
-Tracks: Part 26 is not yet a built module. We reuse `Part03.Track` (the four
+Tracks: this file does not import Part 26. It uses `Part03.Track` (the four
 tracks named in r 3.1A(3)) and define locally the r 26.9(6) fast track limits
 that r 28.7(1) cross-refers to (`FastTrackLimits`).
 
@@ -529,7 +530,7 @@ abbrev FastTrackDirections.complete (d : FastTrackDirections) : Prop :=
     d.adrConsidered = true
 
 /-- The r 26.9(6) criteria cross-referred to in r 28.7(1) (local stand-in
-for Part 26, which is not yet built): trial likely to last no more than one
+for Part 26, which this file does not import): trial likely to last no more than one
 day; oral expert evidence limited to one expert per party in any field and
 to two fields. -/
 structure FastTrackLimits where

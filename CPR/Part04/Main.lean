@@ -1,7 +1,9 @@
 /-
 # CPR Part 4: forms
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part04>,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/4>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part04>,
 page "Updated: Thursday, 6 April 2023". The Part consists of a single rule,
 printed on the page as "4." with paragraphs (1)–(7) (cited here as r 4.1).
 

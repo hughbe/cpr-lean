@@ -3,9 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 40 (continued): County Court payment rules, set-off, part owners, certificates
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part40>
-(page "Updated: Sunday, 1 October 2023"), re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/40> on 14 December 2026:
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/40>, compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part40>
+(page "Updated: Sunday, 1 October 2023") on 14 December 2026:
 no differences in rr 40.9A–40.14B (see "Source check" in
 `CPR/Part40/Main.lean`).
 

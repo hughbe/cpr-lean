@@ -4,18 +4,24 @@ import CPR.Part23.Main
 /-!
 # CPR Part 72: Third Party Debt Orders
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part72>
-(page "Updated: Monday, 14 August 2023"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/72> (up to date to
-14 December 2026). The legislation.gov.uk text is modelled. Differences:
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/72> (up to date to
+14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part72>
+(page "Updated: Monday, 14 August 2023"). The legislation.gov.uk text is modelled. Differences:
 
 * r 72.7(2)(b): justice.gov.uk reads "in County Court hearing centre
   proceedings, to any County Court hearing centre"; legislation.gov.uk reads
   "in County Court proceedings, to any County Court hearing centre". Nothing
   in the model turns on it.
 
-r 72.2(3) refers to s 40 Senior Courts Act 1981 and s 108 County Courts Act
-1984; the conditions they list (s 40(3), s 108(3), checked on
+r 72.2(3) refers to s 40 Senior Courts Act 1981 (printed on both sites under
+its former name, "Supreme Court Act 1981"; CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those
+words "wherever they occur in any enactment", and s 140(1)(c) makes
+"enactment" include subordinate legislation; so where the words were in
+the CPR on 1 Oct 2009 the law already reads "Senior Courts Act 1981" and
+legislation.gov.uk has not applied the change (QA note: A4). Words
+inserted after that date would be a stale reference (A2).) and s 108
+County Courts Act 1984; the conditions they list (s 40(3), s 108(3), checked on
 legislation.gov.uk) are modelled because r 72.2(3) cannot be read without
 them. Neither the current text nor Part 72 as made (S.I. 2001/2792, Sch 3)
 contains any "minimum balance" rule for building society accounts: the only
@@ -44,8 +50,8 @@ counts; the 2- and 3-day periods (rr 72.5(2)(a), 72.7(5)(a), 72.8(4)) are
 5 days or less, so weekends, bank holidays, Christmas Day and Good Friday
 do not count (r 2.8(4)).
 
-Part 70 (r 70.6, setting aside) is not imported, because `CPR.Part70.Main`
-is not yet built; r 72.9(3) is stated here on its own terms.
+Part 70 (r 70.6, setting aside) is not imported; r 72.9(3) is stated here
+on its own terms.
 -/
 
 namespace CPR
@@ -159,7 +165,9 @@ inductive IssueCourt
   /-- The court to which the proceedings were transferred (r 72.3(1)(b)(i)). -/
   | transfereeCourt
   /-- In accordance with PD 70 section 2: judgments of the Civil National
-  Business Centre (r 72.3(1)(b)(ii)). -/
+  Business Centre (r 72.3(1)(b)(ii)). The rule still says "Practice
+  Direction 70"; the PD is now Practice Direction 70A, as in r 71.2(2)(b)(ii)
+  (QA note: A2). -/
   | perPD70Section2
   deriving DecidableEq, Repr
 

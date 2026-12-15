@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 52, Section IV: additional rules (rr 52.12–52.22)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52>,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/52>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52>,
 page "Updated: Sunday, 1 October 2023". The rule-status table for the whole
 Part is in `CPR/Part52/Main.lean`; this file type-checks on its own and
 shares no definitions with it (names are kept distinct so the files can be

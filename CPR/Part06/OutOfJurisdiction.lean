@@ -6,11 +6,10 @@ import CPR.Part15.Defence
 Section IV: service of the claim form and other documents out of the
 jurisdiction. Section V: service in England and Wales of documents from
 foreign courts or tribunals. (The current Part 6 has no Section VI.)
-Source: first written from
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/6> (current to
+14 December 2026), whose text is modelled, compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06>, page
-"Updated: Thursday, 6 April 2023"; re-checked on 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/6> (current to 14 December
-2026), whose text is modelled. The status table for the whole of Part 6, and
+"Updated: Thursday, 6 April 2023". The status table for the whole of Part 6, and
 the Part's "Source check" section, are in `CPR/Part06/ClaimForm.lean`.
 
 | Rule | Subject | Status |
@@ -341,7 +340,8 @@ structure ScotlandNIFactors where
   Northern Ireland.
 
   Source check: legislation.gov.uk reads "County Court" (S.I. 2014/407) where
-  justice.gov.uk reads "county courts"; docstring only. -/
+  justice.gov.uk reads "county courts"; the docstring follows
+  legislation.gov.uk. -/
   localCourtPowers : String
   deriving DecidableEq, Repr
 
@@ -362,10 +362,12 @@ theorem no_permission_unless_proper_place (a : PermissionApplication)
 Source check: r 6.37(5)(b) now reads only "it may give directions about the
 method of service" (words substituted by S.I. 2022/783 r 7(5), 1.10.2022).
 The former limb (5)(b)(ii), permission to serve other documents out of the
-jurisdiction, still printed on justice.gov.uk, is gone: under r 6.38 (as
-substituted by S.I. 2022/783 r 7(6)) such documents need no permission. The
-field `otherDocumentsPermitted` is therefore replaced by
-`methodDirectionsGiven`. -/
+jurisdiction, is gone: under r 6.38 (as substituted by S.I. 2022/783
+r 7(6)) such documents need no permission. justice.gov.uk prints the new
+words followed by the old limbs (i)–(ii), a splice that never was the law
+(QA note: B2; justice.gov.uk error). The
+model therefore has `methodDirectionsGiven` and no field for permission to
+serve other documents. -/
 structure PermissionOrder where
   aosPeriod : Option Nat
   admissionPeriod : Option Nat

@@ -3,14 +3,14 @@ import CPR.Part03.Main
 /-!
 # CPR Part 29: The Multi-track
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part29>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/29>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part29>
 (page "Updated: Sunday, 1 October 2023").
 
-Tracks: Part 26 is not yet a built module; we reuse `Part03.Track`. Part 28
-is being integrated at the same time and is not importable, so the r 29.5
-variation machinery below parallels (and is proved independently of) the
-r 28.3 machinery in `CPR/Part28/Main.lean`; the coordinator may wish to
-merge them.
+Tracks: this file uses `Part03.Track` and does not import Part 26 or
+Part 28. The r 29.5 variation machinery below parallels (and is proved
+independently of) the r 28.3 machinery in `CPR/Part28/Main.lean`.
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -37,7 +37,9 @@ No differences of substance: r 29.1 "or intermediate track" (S.I. 2023/572)
 and r 29.2(1A) (ADR, S.I. 2024/839, 1.10.2024) were already on the page and
 are modelled. legislation.gov.uk's table of contents uses older headings
 ("Listing questionnaire", "fixing or confirming") but the rule text is the
-same.
+same. The stale entries are in the official text, not a legislation.gov.uk
+slip: S.I. 2002/2058 r 10 and S.I. 2013/1974 r 12 changed the body headings
+of rr 29.6 and 29.8, and no amendment to the table is recorded (QA note: A2).
 -/
 
 namespace CPR

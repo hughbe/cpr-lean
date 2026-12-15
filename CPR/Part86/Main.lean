@@ -3,16 +3,16 @@ import CPR.Part02.Time
 /-!
 # CPR Part 86: Stakeholder Claims and Applications
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-86-stakeholder-claims-and-applications>
-(page "Updated: Monday, 30 January 2017"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/86> (up to date to
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/86> (up to date to
 14 December 2026; Part 86 has a single version, inserted 6 April 2014 by
-S.I. 2014/407). The legislation.gov.uk text is modelled. The two texts are
+S.I. 2014/407), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-86-stakeholder-claims-and-applications>
+(page "Updated: Monday, 30 January 2017"). The legislation.gov.uk text is modelled. The two texts are
 word-for-word identical (only quotation-mark styles differ). Both print the
 heading of r 86.3 as "Powers of court hearing a stakeholder application"
 and the contents entry as "Powers of the court hearing …", and both read
 "all other persons who, so far as they are aware, asserts a claim" in
-r 86.2(5).
+r 86.2(5) (QA note: A1, a slip in the official text for "assert").
 
 | Rule | Subject | Status |
 |---|---|---|

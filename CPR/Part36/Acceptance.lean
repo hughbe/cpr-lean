@@ -4,9 +4,9 @@ import CPR.Part36.Main
 # CPR Part 36, rr 36.13–36.16: consequences of acceptance, offers by some
 defendants, restriction on disclosure
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>,
-page "Updated: Tuesday, 17 October 2023", re-checked against
-legislation.gov.uk on 14 December 2026 (see "Source check" in
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/36>, compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>
+(page "Updated: Tuesday, 17 October 2023") on 14 December 2026 (see "Source check" in
 `CPR/Part36/Main.lean`; no differences of substance in rr 36.13–36.16).
 The rule-status table for the whole Part is in `CPR/Part36/Main.lean`.
 Money is in pence.

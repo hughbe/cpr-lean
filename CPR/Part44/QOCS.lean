@@ -3,7 +3,9 @@ import CPR.Part38.Main
 /-!
 # CPR Part 44, Section II: qualified one-way costs shifting (rr 44.13–44.17)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/44>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs>
 (page footer "Updated: Sunday, 1 October 2023"). The rule-status table for
 the whole Part is in `CPR/Part44/Main.lean`; this file type-checks on its own
 and does not import it (it imports `CPR.Part38.Main` only to compare the
@@ -21,8 +23,8 @@ The text served reflects the 2023 amendments (S.I. 2023/105 r 24, from
 6 April 2023): the r 44.14(1) cap now counts orders for, *and agreements to
 pay or settle a claim for*, damages, **costs** and interest in the
 claimant's favour; deemed orders count (r 44.14(2)); and set-off is
-permitted (r 44.14(4)). (The earlier text counted only orders for damages
-and interest.) "Claimant" has included a person making a counterclaim or
+permitted (r 44.14(4)). (Before those amendments r 44.14(1) counted only
+orders for damages and interest.) "Claimant" has included a person making a counterclaim or
 additional claim (r 44.13(2)) since 2013.
 
 ## Source check
@@ -30,13 +32,12 @@ additional claim (r 44.13(2)) since 2013.
 Checked 14 December 2026 against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/44> (current to
 14 December 2026): Section II text identical to the justice.gov.uk text.
-Added: the S.I. 2023/105 r 1(3) transitional provision ("The amendments
+The model includes the S.I. 2023/105 r 1(3) transitional provision ("The amendments
 made by rule 24 ... apply only to claims where proceedings are issued on or
 after 6th April 2023"), shown on legislation.gov.uk as "(with rule 1(3))"
 against each r 44.14 amendment. See `qocs2023Date`, `Case.capFor`,
-`Case.enforceableFor` and `Case.enforceableFor_le`. Corrected the note that
-r 44.13(2) (counterclaimants) was a 2023 amendment. No existing definition
-or theorem changed.
+`Case.enforceableFor` and `Case.enforceableFor_le`. r 44.13(2)
+(counterclaimants) dates from 1 April 2013 (S.I. 2013/262).
 
 Money is in **pence** (`Nat`).
 -/
@@ -82,9 +83,10 @@ inductive Position
   /-- A person making a counterclaim.
 
   Source check: r 44.13(2) carries no amendment annotation on
-  legislation.gov.uk; it has included counterclaims and additional claims
-  since Part 44 was substituted (S.I. 2013/262), so it is not a 2023
-  amendment as earlier stated. -/
+  legislation.gov.uk; its wording has been in place since Part 44 was
+  substituted by S.I. 2013/262 (1 April 2013). Its closing words ("includes a person making a counterclaim or
+  an additional claim") are not limited to a counterclaim or additional
+  claim to which Section II applies (QA note: A3). -/
   | counterclaimant
   /-- A person making an additional claim. -/
   | additionalClaimant
@@ -97,8 +99,10 @@ def Position.isClaimant : Position → Bool
   | .defendantOnly => false
   | _ => true
 
-/-- **r 44.13(2)**: a defendant counterclaiming for personal injury has QOCS
-protection as a "claimant". -/
+/-- **r 44.13(2)**: a person making a counterclaim is a "claimant" for
+Section II. Read literally this is any counterclaim, not only one for
+personal injury (e.g. a counterclaim for vehicle damage only); the model
+follows the literal text (QA note: A3). -/
 example : Position.counterclaimant.isClaimant = true := rfl
 
 /-- **r 44.17**: a claimant with a pre-commencement funding arrangement has
@@ -559,7 +563,7 @@ example : example1.enforceableFor (Date.ofYMD 2023 4 6) = 1650000 := by decide
 
 /-! ## Comparison with the provisional `Part38.Qocs` stand-in
 
-`Part38.Qocs` was written before this Part, from memory. It treats one r 38.6
+`Part38.Qocs` is a simplified stand-in. It treats one r 38.6
 liability; its cap is "damages, interest and costs ordered or agreed in the
 claimant's favour", which matches the current r 44.14(1). But it has a single
 flag `protectionLost` covering both r 44.15 (no permission needed) and r 44.16

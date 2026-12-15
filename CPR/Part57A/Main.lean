@@ -16,6 +16,8 @@ returns 404). The rule text on that page already matches the 2026
 substitution word for word; only presentation differs (it numbers the rules
 "57.A1"–"57.A3", as does the legislation.gov.uk body text, while both tables
 of contents say "Rule 57A.1"–"57A.3"; this file cites them as r 57A.1–57A.3).
+The mismatch is in S.I. 2026/817 Sch 1 as made, so it is a slip in the
+official text, not a presentation point of either website (QA note: A1).
 
 | Rule | Subject | Status |
 |---|---|---|

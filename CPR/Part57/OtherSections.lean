@@ -95,9 +95,10 @@ theorem PRSubstitution.not_familyDivision (s : PRSubstitution) (seat : Part57A.H
 inductive OrdersRegime
   /-- CPR Part 40 and PD 40B. -/
   | cprPart40
-  /-- The family rules (r 57.15(2): "Family Proceedings Rules 1991" on
-  legislation.gov.uk, "2010" on justice.gov.uk; r 57.18(2): Family
-  Procedure Rules 2010; r 57.26(2): Part 29 of those Rules). -/
+  /-- The family rules (r 57.15(2): "Family Proceedings Rules 1991", revoked,
+  on legislation.gov.uk; "Family Proceedings Rules 2010", a misnomer, on
+  justice.gov.uk; r 57.18(2): Family Procedure Rules 2010; r 57.26(2):
+  Part 29 of those Rules). -/
   | familyRules
   deriving DecidableEq, Repr
 

@@ -5,11 +5,11 @@ import CPR.Part02.Time
 # CPR Part 76: Proceedings under the Prevention of Terrorism Act 2005
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part76>
-  (page "Updated: Monday, 30 January 2017");
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/76> (stated to be up to
   date with all changes in force on or before 14 December 2026). **This file
   models the legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part76>
+  (page "Updated: Monday, 30 January 2017").
 
 ## Status of the Part
 
@@ -25,11 +25,20 @@ modelled. Everything below is the rule text as it stands.
 Differences between the two sources (we follow legislation.gov.uk):
 * r 76.12(2)(a): justice.gov.uk prints "rule 52.12 (permission)";
   legislation.gov.uk has "rules 52.3, 52.4 and 52.6 (permission)" (S.I.
-  2016/788). justice.gov.uk therefore lists r 52.12 twice.
+  2016/788). justice.gov.uk therefore lists r 52.12 twice. (QA note: B2,
+  justice.gov.uk error.)
+* r 76.12(2)(b)–(c): legislation.gov.uk prints "52.12 (appellant's notice)"
+  and "52.13 (respondent's notice)" without the word "rule", which
+  justice.gov.uk keeps. S.I. 2016/788 r 13(1)(b)–(c) replaced only the
+  numbers, so "rule" should still be there. (QA note: A4, legislation.gov.uk
+  editorial error.)
 * r 76.1(3)(g) (omitted 2008) is shown as a gap only on legislation.gov.uk.
 * r 76.15: justice.gov.uk numbers the single paragraph "(1)".
+* rr 76.12(3) and 76.16(3): justice.gov.uk lacks the ")" after "Practice
+  Directions 52A to 52E".
 * Section headings: "application" (justice) / "applications" (legislation)
-  in the Section 2 heading. No other wording differences.
+  in the Section 2 heading; justice.gov.uk numbers the Sections I–V. No
+  other wording differences.
 
 ## Files
 
@@ -92,8 +101,8 @@ the court's permission to withhold it and may not rely on it without a
 special advocate; the special advocate may not talk to the represented party
 once closed material is served; the court must hold an oral hearing on the
 Minister's objection unless one of three exceptions applies. These files
-cannot import each other until they are built, so each defines the pattern
-locally under its own namespace.
+do not import each other, so each defines the pattern locally under its own
+namespace.
 -/
 
 namespace CPR

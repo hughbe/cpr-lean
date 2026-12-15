@@ -1,7 +1,9 @@
 /-!
 # CPR Part 22: Statements of Truth
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part22>,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/22>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part22>,
 page "Updated: Sunday, 1 October 2023".
 
 | Rule | Subject                                              | Status |
@@ -30,6 +32,8 @@ one verbal difference is in r 22.4(1): legislation.gov.uk reads "order a
 person who has failed to verify a document in accordance with rule 22.1 to do
 so" where justice.gov.uk reads "order a person who has failed to do so in
 accordance with rule 22.1 to verify the document"; the meaning is the same.
+The legislation.gov.uk words follow S.I. 2023/788 r 13(4)(a), so the
+justice.gov.uk word order never was the law (QA note: B2).
 -/
 
 namespace CPR

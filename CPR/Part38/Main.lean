@@ -4,7 +4,9 @@ import CPR.Part06.Service
 /-!
 # CPR Part 38: Discontinuance
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part38>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/38>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part38>
 (page "Updated: Sunday, 1 October 2023").
 
 | Rule | Subject | Status |
@@ -39,8 +41,7 @@ substituted r 38.7; and S.I. 2023/788 r 20: "against one or more
 defendants", r 38.2(1); Form N279, r 38.3(5)). No amendment to Part 38 after
 1 October 2023 is recorded. r 38.6 itself says nothing about QOCS; the
 QOCS stand-in below is a description of Part 44, not of Part 38 (its known
-limits are now stated in its docstring; the code is unchanged because
-`CPR.Part44.QOCS` compares against it).
+limits are stated in its docstring; `CPR.Part44.QOCS` compares against it).
 -/
 
 namespace CPR
@@ -396,9 +397,8 @@ aggregate of the sums awarded or agreed in the claimant's favour, unless an
 exception in rr 44.15–44.16 applies (e.g. claim struck out as an abuse,
 fundamental dishonesty).
 
-Modelling choice: this stand-in was written before Part 44 was formalised,
-from the general structure of rr 44.14–44.16. Source check (14 December
-2026): it is right only in the simple case. Its cap (damages, interest and
+Modelling choice: this stand-in follows only the general structure of
+rr 44.14–44.16 and is right only in the simple case. Its cap (damages, interest and
 costs ordered or agreed in the claimant's favour) matches the current
 r 44.14(1), and `CPR.Part44.QOCS.part38_agrees` proves it agrees with
 r 44.14(1) where no exception is in play. But (i) a single flag

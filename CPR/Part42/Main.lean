@@ -3,7 +3,9 @@ import CPR.Basic.Date
 /-!
 # CPR Part 42: Change of Solicitor
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part42>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/42>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part42>
 (page "Updated: Wednesday, 6 April 2022").
 
 | Rule | Subject | Status |
@@ -22,29 +24,29 @@ Checked 14 December 2026 against
 all changes known to be in force on or before 14 December 2026"; the
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), which insert
 rr 77.1A(c) and 77.2A and do not touch Part 42). Differences from the
-justice.gov.uk page (which still shows the pre-2025 r 42.2(6)(a)):
+justice.gov.uk page (which still shows the pre-April-2013 r 42.2(6)(a)):
 
 * r 42.2(6) lead-in: words substituted by S.I. 2025/106 r 8(a)(i) (in force
   6 April 2025). The justice.gov.uk text breaks off after "is –" (no verb);
   legislation.gov.uk reads "... under Part 1 of the Legal Aid, Sentencing and
-  Punishment of Offenders Act 2012 is provided is revoked or withdrawn"
-  (the editors' application of an amendment whose words did not match). The
-  amending rule itself substitutes for "certificate of a person to whom legal
-  aid is provided is revoked or" the words "determination that a person
-  qualifies for civil legal services under Part 1 of [LASPO 2012] is", so the
-  intended trigger is that the LASPO determination "is withdrawn". The verb is
-  therefore present on legislation.gov.uk.
+  Punishment of Offenders Act 2012 is provided is revoked or withdrawn".
+  That garble is a legislation.gov.uk error, not a slip in the Rules: S.I.
+  2025/106 r 8(a)(i) substitutes for "certificate of a person to whom legal
+  aid is provided is revoked or" (words that matched the old text exactly)
+  the words "determination that a person qualifies for civil legal services
+  under Part 1 of [LASPO 2012] is", but legislation.gov.uk applied the
+  amendment only in part, leaving "provided is revoked or" in place. Applied
+  correctly, the lead-in reads "... is withdrawn" (QA note: A4; justice.gov.uk
+  dropping the verb is B2).
 * r 42.2(6)(a): now refers only to determination of the retainer under
   "regulation 41 of the Civil Legal Aid (Procedure) Regulations 2012" ("24 or"
   omitted by S.I. 2025/106 r 8(a)(ii)); the justice.gov.uk references to reg 4
   of the Community Legal Service (Costs) Regulations 2000 and reg 83 of the
   Civil Legal Aid (General) Regulations 1989 are not in the current text.
-* r 42.2(7) omitted by S.I. 2025/106 r 8(b) (it was not modelled).
+* r 42.2(7) omitted by S.I. 2025/106 r 8(b) (not modelled).
 * r 42.1(2) (inserted by S.I. 2014/407: "solicitor" has the r 6.2(d) meaning)
   and minor wording ("a solicitor acting", "the solicitor's retainer") are
-  as on legislation.gov.uk; no change of substance to the model.
-
-Only docstrings changed; no definition, theorem or example changed.
+  as on legislation.gov.uk; no difference of substance.
 
 Events are recorded as `Option Date` (the day the event happened, if it
 has); "by day `t`" means on or before `t`.
@@ -161,10 +163,12 @@ structure History where
 
   Source check: r 42.2(6) as amended by S.I. 2025/106 r 8(a) (6 April 2025).
   The lead-in now has its verb ("is withdrawn" per the amending rule;
-  legislation.gov.uk prints "is provided is revoked or withdrawn"), and (a)
+  legislation.gov.uk prints "is provided is revoked or withdrawn" because it
+  applied the exact-match substitution only in part: QA note A4), and (a)
   refers only to reg 41 of the 2012 Regulations; the references to the
   Community Legal Service (Costs) Regulations 2000 and the Civil Legal Aid
-  (General) Regulations 1989 on justice.gov.uk are no longer in force.
+  (General) Regulations 1989 on justice.gov.uk were replaced by S.I.
+  2013/534 from 1 April 2013 (QA note: B1).
 
   Modelling choice: the solicitor ceases to act "as soon as" the retainer
   is determined, so the operative date is the determination of the

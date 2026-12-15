@@ -4,10 +4,10 @@ import CPR.Part06.Service
 /-!
 # CPR Part 36: offers to settle
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>,
-page "Updated: Tuesday, 17 October 2023"; re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/36> (see "Source check"
-below), whose text is the one modelled.
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/36> (see "Source check"
+below), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>
+(page "Updated: Tuesday, 17 October 2023"). The legislation.gov.uk text is modelled.
 
 The Part is split over four files:
 
@@ -77,27 +77,26 @@ S.I. 2023/788; the "outstanding changes" box lists only rr 77.1A(c) and
 77.2A inserted by S.I. 2026/97, which are not in Part 36). The justice.gov.uk
 page (17 October 2023) already carries the 2023 fixed recoverable costs
 restructuring (Section II = rr 36.22–36.24; Section III renumbered
-rr 36.25–36.31; old r 36.20 omitted and rr 36.22, 36.23 renumbered 36.20,
-36.21). The r 36.17(4)(d) additional amount (10% / 5% bands, £75,000 cap)
-is unchanged. Differences found and fixed:
+rr 36.25–36.31; old rr 36.20 and 36.21 omitted and rr 36.22, 36.23
+renumbered 36.20, 36.21). The r 36.17(4)(d) additional amount (10% / 5% bands, £75,000 cap)
+is unchanged. Differences between the two sites (the model follows
+legislation.gov.uk):
 
 * r 36.17(8): legislation.gov.uk reads "a soft tissue injury claim to which
   rule 36.24 applies" (S.I. 2023/788 r 19(3)); the justice.gov.uk page still
-  says "rule 36.21" (now the court-fees rule). Docstrings corrected in
-  `Consequences.lean`; the field name `Exclusions.softTissue36_21` is kept
-  for stability.
+  says "rule 36.21" (now the court-fees rule). In `Consequences.lean` the
+  field `Exclusions.softTissue36_21` models the r 36.24 claim.
 * r 36.28(b): Stage 3 fixed costs are those "provided for in rule 45.29"
   (S.I. 2023/572 r 12(14)); the justice.gov.uk page says "rule 45.18".
-  Docstring corrected in `FixedCosts.lean`.
 * r 36.13(1): legislation.gov.uk omits the cross-reference note to old
   r 36.20 (S.I. 2023/572 r 12(6)); no effect on the model.
 
-Corrections to the model not caused by a text difference:
+Modelling of r 36.23(4):
 
-* r 36.23(4): the claimant's acceptance of a defendant's Protocol offer
-  after the claim has left the RTA or EL/PL Protocol now attracts (4)
+* the claimant's acceptance of a defendant's Protocol offer
+  after the claim has left the RTA or EL/PL Protocol attracts (4)
   whenever it happens, not only after a relevant period has expired; the
-  theorem `fixed_within_period` gains the hypothesis
+  theorem `fixed_within_period` has the hypothesis
   `a.protocolOfferAfterLeaving = false` (see `FixedCosts.lean`).
 -/
 

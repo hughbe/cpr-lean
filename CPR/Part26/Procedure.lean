@@ -353,8 +353,8 @@ structure PilotMediationFacts where
   /-- modified (4): all parties have filed their directions questionnaires. -/
   allDQsFiled : Bool
   /-- Each party's indication on its questionnaire whether it agrees to
-  mediation. Under the modified rule this no longer matters; kept so that
-  this can be stated and proved. -/
+  mediation. Under the modified rule this does not affect referral; the
+  field lets this be stated and proved. -/
   agreements : List Bool
   deriving DecidableEq, Repr
 

@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 23: General Rules about Applications for Court Orders
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part23>,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/23>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part23>,
 page "Updated: Sunday, 1 October 2023".
 
 | Rule  | Subject                                                  | Status |
@@ -35,7 +37,7 @@ Checked 14 December 2026 against
 all changes known to be in force on or before 14 December 2026" (the only
 outstanding effects listed, rr 77.1A(c) and 77.2A inserted by S.I. 2026/97,
 are not in Part 23). **No differences of substance** from the justice.gov.uk
-text modelled here. Amendments since 2023, all already reflected:
+text modelled here. Amendments since 2023, all modelled:
 
 * r 23.8(3) opening words substituted by S.I. 2025/106 r 6 (6 April 2025):
   the r 23.8(3) right arises where the court decides under (1)(c) and the
@@ -47,8 +49,12 @@ text modelled here. Amendments since 2023, all already reflected:
   (`PaperOrder.statedTotallyWithoutMerit`, `PaperOrder.oralHearing`).
 * The rest of the Part as amended by S.I. 2023/788 r 14 (1 October 2023).
 
-Only drafting differences remain (the r 23.8 heading reads "dealt with"
-in the body and "decided" in the table of contents on both sites).
+Only drafting differences remain. The r 23.8 heading substituted by
+S.I. 2023/788 r 14(8) reads "Applications which may be decided without a
+hearing". legislation.gov.uk still prints "dealt with" in the body heading
+but "decided" in the table of contents (QA note: A4, an editorial slip on
+legislation.gov.uk). justice.gov.uk reads "decided" in both places, with a
+stray "with" ("decided with without a hearing").
 -/
 
 namespace CPR
@@ -446,8 +452,8 @@ merit.
 
 Source check: r 23.8(4)–(5) as amended by S.I. 2026/817 r 8 (words "under
 paragraph (1)" inserted, 1 October 2026) refer expressly to the application
-under paragraph (1), i.e. the original application; the model already read
-them that way. -/
+under paragraph (1), i.e. the original application; the model reads them
+that way. -/
 def oralHearing (o : PaperOrder) : Bool := !o.statedTotallyWithoutMerit
 
 /-- r 23.8(2): where the parties agreed to dispense with a hearing, a party

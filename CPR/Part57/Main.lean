@@ -21,8 +21,10 @@ the 2026 wording). Differences found (legislation.gov.uk modelled):
   "(Provision for Family and Dependants)".
 * r 57.15(2): justice.gov.uk refers to the "Family Proceedings Rules 2010";
   legislation.gov.uk to the "Family Proceedings Rules 1991" (the
-  revoked predecessor of the Family Procedure Rules 2010). Not substantive
-  for this model (`OrdersRegime.familyRules` covers both).
+  revoked predecessor of the Family Procedure Rules 2010). No instrument is
+  called the "Family Proceedings Rules 2010", so the justice.gov.uk wording
+  is itself a misnomer (QA note: A2; the official text cites revoked rules).
+  Not substantive for this model (`OrdersRegime.familyRules` covers both).
 * Section headings and punctuation differ trivially (e.g. "57.17" vs
   "57.17."; missing ")" in r 57.9(2) on justice.gov.uk).
 
@@ -100,7 +102,9 @@ structure ClaimNature where
   /-- The r 57.1(2)(a) remedies claimed. -/
   probateRemedies : List ProbateRemedy
   /-- The claim is non-contentious (common form) probate business (s 128
-  Senior Courts Act 1981, cited in the rule as the Supreme Court Act 1981). -/
+  Senior Courts Act 1981; both sites print the rule with the Act's former
+  name, "Supreme Court Act 1981"; see CRA 2005 Sch 11 para 1(2), QA note
+  Section 4). -/
   nonContentious : Bool
   deriving DecidableEq, Repr
 
@@ -637,7 +641,10 @@ theorem counterclaim_in_lieu_needs_permission (cal : Calendar) (i s : Date) (o :
 /-! ## r 57.9: probate counterclaim in other proceedings -/
 
 /-- Outcome of an application under r 3.1(2)(e) or r 3.4 about the probate
-counterclaim. -/
+counterclaim (as r 57.9(4) puts it). Since 1 October 2024 (S.I. 2024/839,
+r 5(1)(a), which relettered r 3.1(2)) the power to order separate
+proceedings is r 3.1(2)(f); r 3.1(2)(e) is now the telephone-hearing power,
+so r 57.9(4) points to the wrong power (QA note: A2). -/
 inductive ApplicationOutcome
   | notDecided
   | refused

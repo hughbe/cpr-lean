@@ -3,11 +3,11 @@ import CPR.Part23.Main
 /-!
 # CPR Part 89: Attachment of Earnings
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/art-89-attachment-of-earnings>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/89> (up to date to
+14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/art-89-attachment-of-earnings>
 (the index links Part 89 at this "art-89" address), page "Updated: Monday,
-14 August 2023", cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/89> (up to date to
-14 December 2026). Part 89 was inserted from 6 April 2016 by S.I. 2016/234,
+14 August 2023". Part 89 was inserted from 6 April 2016 by S.I. 2016/234,
 replacing CCR Order 27, and amended by S.I. 2020/747 (rr 89.16(2), 89.17(4)–(8)),
 S.I. 2021/117 (r 89.1(1)) and S.I. 2023/788 (Civil National Business
 Centre in rr 89.3, 89.15(1), 89.19(4)(a)). The legislation.gov.uk text is
@@ -20,9 +20,10 @@ presentational:
   "(4)" (a relic of the 2020 substitution).
 
 "The 1971 Act" is the Attachment of Earnings Act 1971. Money is in pence.
-The normal deduction rate and protected earnings rate, and the employer's
-duty to make deductions, are set by the 1971 Act (s 6 and Sch 3), not by
-Part 89, and are not modelled; the employer's obligations that *are* in the
+The normal deduction rate and protected earnings rate (which the order
+specifies under s 6(5) of the 1971 Act), and the employer's duty to make
+deductions (s 6(1) and Sch 3), come from the 1971 Act, not from Part 89, and
+are not modelled; the employer's obligations that *are* in the
 Part (statement of earnings, r 89.6; service, r 89.11; request for a
 consolidated order, r 89.19(9)) are.
 

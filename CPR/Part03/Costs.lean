@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 3, Sections II and III: costs management and costs capping
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part03>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/3>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part03>
 (page "Updated: Tuesday, 5 September 2023"). Section I (rr 3.1–3.11) and the
 rule-status table for the whole Part are in `CPR/Part03/Main.lean`; this
 file type-checks on its own and does not import it.
@@ -356,8 +358,8 @@ inductive VariationOutcome | approve | vary | disallow | listFurtherHearing
 
 Source check: r 3.16(2) ("Where practicable, costs management conferences
 should be conducted by telephone or in writing") was omitted by
-S.I. 2026/817 r 5, in force 1 Oct 2026 (legislation.gov.uk). It was never
-modelled here, so no declaration changes; only r 3.16(1) remains. -/
+S.I. 2026/817 r 5, in force 1 Oct 2026 (legislation.gov.uk). It is not
+modelled; only r 3.16(1) remains. -/
 
 inductive HearingPurpose | costsManagement | caseManagement | other
   deriving DecidableEq, Repr
@@ -441,7 +443,10 @@ recorded on the face of the order to engage r 3.18(c).
 Source check: legislation.gov.uk reads "any comments made pursuant to rule
 3.15(4) or 3.17(3)" (r 3.18(c) inserted by S.I. 2017/95; "3.17(3)"
 substituted by S.I. 2020/747 r 4(6)). The justice.gov.uk page reads only
-"rule 3.17(3)", dropping r 3.15(4). We model the legislation.gov.uk text. -/
+"rule 3.17(3)", dropping r 3.15(4). The reference to r 3.15(4) has been in
+r 3.18(c) since it was inserted, so the justice.gov.uk wording never was the
+law (QA note: B2; justice.gov.uk error, not a problem in the rules). We
+model the legislation.gov.uk text. -/
 inductive RecordedComment
   /-- r 3.15(4): comments about incurred costs recorded on the face of a
   case management order (whether or not a costs management order is made). -/

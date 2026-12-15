@@ -9,11 +9,11 @@ periods shared by the whole Part. Sections VI–IX (rr 65.31–65.55) are in
 `CPR/Part65/Injunctions.lean`, which imports this file.
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part65>
-  (page "Updated: Sunday, 1 October 2023", although it already carries
-  Section IX, inserted with effect from 26 October 2026);
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/65> (up to date to
   14 December 2026). **This file models the legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part65>
+  (page "Updated: Sunday, 1 October 2023", although it already carries
+  Section IX, inserted with effect from 26 October 2026).
 
 Differences between the two (justice.gov.uk → legislation.gov.uk):
 * r 65.10(2) ("CCR Order 29, rule 1 shall apply …") is still printed on
@@ -24,7 +24,9 @@ Differences between the two (justice.gov.uk → legislation.gov.uk):
   related proceedings and applications (in England) to suspend the right
   to buy" (S.I. 2022/783).
 * r 65.11(1)(c), (2)(bb), (2)(bc): "section 116(4)", "116(6)(5)", "116(6)"
-  → "section 116", "116(6)", "116".
+  → "section 116", "116(6)", "116". In S.I. 2022/783 as made, "(4)", "(5)"
+  and "(6)" are footnote markers 4–6; justice.gov.uk prints them as
+  subsection numbers, so its references are wrong (QA note: B2).
 * r 65.12(1): "made in the County Court in accordance with rule 55.3(1)"
   → "made in accordance with rule 55.3(1)".
 * Section IV heading: justice.gov.uk adds the word "made".
@@ -647,7 +649,9 @@ was commenced.
 Modelling choice: the paragraph applies where the centre serves the
 address of *neither* the defendant nor the claimant (a centre serving the
 claimant's own address is not displaced in favour of the defendant's); the
-destination is then whichever of the two centres is appropriate. -/
+destination is then whichever of the two centres is appropriate. The rule
+says "the address at (a)(i) or (ii)", but paragraph (2) has only limbs (a)
+and (b); it is read as (a) or (b) (QA note: A1; in S.I. 2014/407 as made). -/
 def mustSendOn {Centre : Type} [DecidableEq Centre] (madeAt defendantCentre claimantCentre : Centre) :
     Bool :=
   madeAt ≠ defendantCentre && madeAt ≠ claimantCentre

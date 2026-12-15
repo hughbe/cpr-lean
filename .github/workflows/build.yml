@@ -1,0 +1,35 @@
+name: Build and check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build library (toolchain from lean-toolchain)
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail"
+
+      - name: Check source for sorry or native_decide
+        run: |
+          if grep -rnwE 'sorry|native_decide' --include='*.lean' CPR CPR.lean; then
+            echo "::error::sorry or native_decide found"; exit 1
+          fi
+
+      - name: Check axioms
+        run: lake env lean scripts/CheckAxioms.lean
+
+      - name: Check CPR.lean imports every module
+        run: |
+          missing=0
+          for f in $(find CPR -name '*.lean' | sort); do
+            m=$(echo "${f%.lean}" | tr '/' '.')
+            grep -qx "import $m" CPR.lean || { echo "::error::CPR.lean does not import $m"; missing=1; }
+          done
+          exit $missing

@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 41: Damages
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part41>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/41>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part41>
 (page "Updated: Thursday, 6 April 2023").
 
 | Rule | Subject | Status |
@@ -38,10 +40,10 @@ all changes known to be in force on or before 14 December 2026"; the
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
 rr 77.1A(c) and 77.2A, which do not touch Part 41). No differences of
 substance from the justice.gov.uk text: the last amendment to Part 41 is
-S.I. 2023/105 r 23 (Section IA heading, 6 April 2023), already reflected.
+S.I. 2023/105 r 23 (Section IA heading, 6 April 2023), also on that page.
 Only punctuation differs ("28 days written notice" without apostrophe on
 legislation.gov.uk). r 41.3A(3)(a) still describes r 21.11 as "control of
-money received by a child or patient"; the docstring below now quotes that.
+money received by a child or patient"; the docstring below quotes that.
 -/
 
 namespace CPR

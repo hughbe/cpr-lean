@@ -203,7 +203,15 @@ inductive DeliveryMeans
   deriving DecidableEq, Repr
 
 /-- `alternative`: the judgment allows payment of the assessed value
-instead; `courtOrdered`: an order under r 83.14(2)(b). -/
+instead; `courtOrdered`: an order under r 83.14(2)(b).
+
+Modelled as written: r 83.14(2), as substituted by S.I. 2020/747 r 16(3),
+ends "(c)proceedings for contempt of court under Part 81;" with no
+sequestration limb, unlike r 83.14(1)(c) and r 83.13(1)(c). So sequestration
+is available only where there is no assessed-value alternative. The trailing
+semicolon suggests that a limb "(d) where no such proceedings are brought,
+by a writ of sequestration" may have been lost (QA note: A1, medium
+confidence: the policy intent is not known). -/
 def deliveryMeans (alternative courtOrdered contemptBrought : Bool) : DeliveryMeans → Bool
   | .specificDelivery => !alternative || courtOrdered
   | .deliveryOrValue => alternative

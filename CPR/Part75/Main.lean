@@ -3,10 +3,10 @@ import CPR.Part02.Time
 /-!
 # CPR Part 75: Traffic Enforcement
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part75>
-(page "Updated: Thursday, 1 October 2026"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/75> (stated to be up to
-date to 14 December 2026). Both include the amendments made by the Civil
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/75> (stated to be up to
+date to 14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part75>
+(page "Updated: Thursday, 1 October 2026"). Both include the amendments made by the Civil
 Procedure (Amendment No. 2) Rules 2026 (S.I. 2026/817, in force
 1 October 2026), which introduced "order for recovery", substituted
 r 75.7(5)–(7) and replaced rr 75.9–75.11 by a new r 75.9.
@@ -58,8 +58,9 @@ The period length is a parameter (default 21) because other specified debts
   legislation.gov.uk has "Local authority warrant of control" (S.I.
   2014/407). No difference in the rule text.
 * r 75.5: justice.gov.uk numbers the single sentence "(1)".
-* rr 75.10–75.11: shown as revoked on legislation.gov.uk; absent from the
-  justice.gov.uk page.
+* rr 75.10–75.11: shown on legislation.gov.uk as dotted lines (r 75.9 was
+  substituted for rr 75.9–75.11 by S.I. 2026/817 r 25(7)); absent from the
+  justice.gov.uk page. Both are correct.
 -/
 
 namespace CPR
@@ -315,7 +316,9 @@ is given, but only for the rest of the 12 months beginning with the date of
 issue.
 
 Modelling choice: 12 months "beginning with" the issue date end on the day
-before the corresponding date 12 months later. -/
+before the corresponding date 12 months later or, where there is no
+corresponding date (issue on 29 February), on the last day of the later
+month (`Date.lastDayOfMonthsBeginning`). -/
 def warrantLastValidDay (issued : Date) : Date := Date.lastDayOfMonthsBeginning issued 12
 
 abbrev validAfterMove (issued : Date) (newNoticeGiven : Bool) (d : Date) : Prop :=
@@ -417,7 +420,9 @@ structure PerOrderCertification where
   controlAttempted : Bool
   /-- (a) the reason why no attempt was made. -/
   reasonGiven : Bool
-  /-- (b) there has been no relevant return of the warrant of control. -/
+  /-- (b) there has been no relevant return of the warrant of control. The
+  rule does not use the expression defined in r 75.1(2)(b), "no relevant
+  return to the warrant" (QA note: A1, a slip in the official text). -/
   noRelevantReturnCertified : Bool
   /-- (c) the date on which the order for recovery was served. -/
   serviceDateGiven : Bool

@@ -3,7 +3,9 @@ import CPR.Part12.DefaultJudgment
 /-!
 # CPR Part 13: setting aside or varying default judgment
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part13>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/13>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part13>
 (page "Updated: Wednesday, 14 April 2021").
 
 | Rule | Subject | Status |
@@ -15,8 +17,8 @@ Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part13>
 | r 13.5 | (Claimant's duty to apply to set aside judgment) | revoked (S.I. 2004/1306, r 21(a), from 30 June 2004) |
 | r 13.6 | Abandoned claim restored | formalised |
 
-`Part12/Rest.lean` (r 12.4) is not yet built, so r 13.6 uses a minimal local
-record of the abandoned remedy.
+r 13.6 uses a minimal local record of the abandoned remedy; this file does
+not import the r 12.4 model in `Part12/Rest.lean`.
 
 ## Source check
 
@@ -29,20 +31,23 @@ justice.gov.uk text ("Updated: Wednesday, 14 April 2021"):
 
 * r 13.4(1B)(b): the claim must have been started in the **Civil National
   Business Centre**, not the "County Court Money Claims Centre" (substituted
-  by S.I. 2023/788, r 6, from 14 August 2023). `Venue.startedInCCMCC` keeps
-  its name for stability but now means the CNBC.
+  by S.I. 2023/788, r 6, from 14 August 2023; justice.gov.uk still has the
+  old name, QA note: B1). The field `Venue.startedInCCMCC`
+  means started in the CNBC.
 * r 13.4(1)(c): the claim must not have been "transferred or, in the County
   Court, sent to another defendant's home court"; the words "under rule
   14.12 ... or rule 26.2 ..." still printed on justice.gov.uk were omitted by
-  S.I. 2011/3103, r 6(a), from 19 March 2012. Any earlier transfer or sending
-  to another defendant's home court now counts (`Venue.notAlreadyTransferred`
-  docstring updated; the definition is unchanged).
-* r 13.1: the bracketed note on CCR Order 22 r 10 is not in the rule (words
-  omitted by S.I. 2014/407, r 9(a)); no effect on the model.
+  S.I. 2011/3103, r 6(a), from 19 March 2012 (QA note: B1). Any earlier transfer or sending
+  to another defendant's home court counts (`Venue.notAlreadyTransferred`).
+* r 13.1: the bracketed note on CCR Order 22 r 10, still printed on
+  justice.gov.uk, is not in the rule (words omitted by S.I. 2014/407,
+  r 9(a); QA note: B1); no effect on the model.
 * r 13.4(1C) sits after r 13.4(1B), not after r 13.4(3); no effect.
-* r 13.5 is shown as revoked by S.I. 2004/1306 (the table now says so).
-
-No definition, theorem or example changed.
+* r 13.5 is shown as revoked by S.I. 2004/1306 (the table above says so).
+  The legislation.gov.uk contents table still lists it (QA note: A1,
+  trivial).
+* r 13.6(b) still cites "rule 12.4(3)" on both sites; since S.I. 2022/101
+  the abandonment provision is r 12.4(4) (QA note: A2). See `AbandonedRemedy`.
 -/
 
 namespace CPR
@@ -261,7 +266,7 @@ structure Venue where
 
   Source check: r 13.4(1B)(b) as amended by S.I. 2023/788, r 6 (from
   14 August 2023) names the Civil National Business Centre in place of the
-  County Court Money Claims Centre; the field name is kept for stability. -/
+  County Court Money Claims Centre; the field means started in the CNBC. -/
   startedInCCMCC : Bool
   /-- (1B)(c): not yet sent to a County Court hearing centre. -/
   notSentToHearingCentre : Bool
@@ -293,8 +298,9 @@ obtain judgment on request.
 Source check: r 13.6(b) on legislation.gov.uk still refers to abandonment
 "in accordance with rule 12.4(3)"; since Part 12 was substituted by S.I.
 2022/101 the abandonment provision is r 12.4(4) (r 12.4(3) now requires an
-application). We read the cross-reference as meaning r 12.4(4). (A minimal local record: the r 12.4 model in
-`Part12/Rest.lean` is not yet built.) -/
+application). This is a stale cross-reference in the official text, on
+both sites (QA note: A2). We read the cross-reference as meaning r 12.4(4). (A minimal local record: this file does not
+import the r 12.4 model in `Part12/Rest.lean`.) -/
 structure AbandonedRemedy where
   /-- (a) claimed a remedy in addition to one in r 12.4(1). -/
   additionalRemedyClaimed : Bool

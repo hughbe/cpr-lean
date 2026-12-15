@@ -3,11 +3,13 @@ import CPR.Part02.Time
 /-!
 # CPR Part 45, Section VIII: claims for noise induced hearing loss
 
-Sources: Part 45 (page "Updated: Saturday, 6 April 2024") and PD 45
+Sources: Part 45 on legislation.gov.uk (up to date to 14 December 2026),
+compared with the justice.gov.uk Part 45 page ("Updated: Saturday, 6 April
+2024"), and PD 45
 Table 15 (page "Updated: Thursday, 28 March 2024"); see
 `CPR/Part45/Main.lean` for URLs and the rule-status table of the whole
-Part. This file type-checks on its own. Re-checked 14 Dec 2026 against
-legislation.gov.uk and the current PD 45 page: no difference of substance
+Part. This file type-checks on its own. Compared on 14 December 2026
+(both sites and the PD 45 page): no difference of substance
 in Section VIII or Table 15.
 
 | Rule / table | Status here |

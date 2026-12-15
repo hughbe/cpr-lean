@@ -4,9 +4,9 @@ import CPR.Part36.Acceptance
 # CPR Part 36, rr 36.17–36.21: consequences following judgment, personal
 injury offers, deduction of benefits, offerors limited to court fees
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>,
-page "Updated: Tuesday, 17 October 2023", re-checked against
-legislation.gov.uk on 14 December 2026 (see "Source check" in
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/36>, compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>
+(page "Updated: Tuesday, 17 October 2023") on 14 December 2026 (see "Source check" in
 `CPR/Part36/Main.lean`). The rule-status table for the whole Part is in
 `CPR/Part36/Main.lean`.
 
@@ -231,7 +231,7 @@ structure Exclusions where
 
   Source check: r 36.17(8) on legislation.gov.uk cross-refers to r 36.24
   (substituted by S.I. 2023/788 r 19(3)); the justice.gov.uk page still reads
-  r 36.21. The field keeps its old name so that the public API is stable. -/
+  r 36.21. The field name follows the justice.gov.uk numbering. -/
   softTissue36_21 : Bool := false
   deriving DecidableEq, Repr
 

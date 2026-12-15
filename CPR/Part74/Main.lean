@@ -5,10 +5,10 @@ import CPR.Part25.PaymentsAndSecurity
 /-!
 # CPR Part 74: Enforcement of Judgments in Different Jurisdictions
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part74>
-(page "Updated: Wednesday, 14 April 2021"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/74> (stated to be up to
-date to 14 December 2026). Where they differ the legislation.gov.uk text is
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/74> (stated to be up to
+date to 14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part74>
+(page "Updated: Wednesday, 14 April 2021"). Where they differ the legislation.gov.uk text is
 modelled; the differences are listed at the end of this docstring.
 
 Sections on the page: I (foreign judgments registered in England and Wales,
@@ -81,10 +81,12 @@ the registration order itself and is a parameter here.
   client, as defined in rule 43.2(1)(h) and (i)"; legislation.gov.uk reads "a
   person to whom legal aid, as defined in rule 44.1, was provided" (S.I.
   2013/534). The legislation.gov.uk wording is modelled.
-* r 74.3(1): the two texts place "for the registration of foreign judgments
-  for enforcement in England and Wales" differently (after (c) on
-  justice.gov.uk, after (d) on legislation.gov.uk). On the legislation.gov.uk
-  layout the words govern all four heads; modelled that way.
+* r 74.3(1): justice.gov.uk puts (d) ("section 4C of the 1982 Act") after
+  the closing words "for the registration of foreign judgments for
+  enforcement in England and Wales" and drops the "and" after (c).
+  legislation.gov.uk has the closing words after (d), as S.I. 2024/595 r 4(3)
+  requires, so they govern all four heads; modelled that way. (QA note: B2,
+  justice.gov.uk error.)
 * r 74.5(1): "section VI" (justice.gov.uk) / "Section VI" (legislation.gov.uk,
   S.I. 2025/106). No difference in substance.
 * The S.I. 2024/595 amendments (2019 Hague Convention; omission of r 74.8)
@@ -142,7 +144,10 @@ inductive Writ
   | delivery
   | sequestration
   | fieriFaciasDeBonisEcclesiasticis
-  /-- A further writ in aid of one of the above. -/
+  /-- A further writ in aid of one of the above. The official text of
+  r 74.2(1)(f) says "any further writ in favour of any such writs", which
+  appears to be a slip for "in aid of", the wording of rr 83.1(2) and
+  85.2(1)(s) (QA note: A1; in S.I. 2014/407 as made). -/
   | inAid
   | control
   deriving DecidableEq, Repr
@@ -185,10 +190,12 @@ def withoutNoticePermitted : Bool := true
 came into force: the day the 2019 Convention entered into force for the
 United Kingdom (S.I. 2024/595 r 1(1)).
 
-Modelling choice: legislation.gov.uk does not state the date; 1 July 2025 is
-taken from the Convention's own entry-into-force rule (Art 28(2)(a): the
-first day of the month after twelve months from the UK's ratification of
-27 June 2024). Check before relying on it. Applications under s 4B made
+legislation.gov.uk does not state the date. 1 July 2025 follows from the
+Convention's entry-into-force rule (Art 28(2)(a): the first day of the month
+after twelve months from the UK's ratification of 27 June 2024), and is the
+UK entry-into-force date shown in the HCCH status table (checked
+14 Dec 2026: <https://www.hcch.net/en/instruments/conventions/status-table/?cid=137>).
+Applications under s 4B made
 before this day continue under the old text (S.I. 2024/595 r 2). -/
 def hague2019From : Date := ofYMD 2025 7 1
 

@@ -7,7 +7,7 @@ import CPR.Part06.Service
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/83> (stated to be
 up to date to 14 December 2026), cross-checked against
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-83-writs-and-warrants-general-provisions>
-(page "Updated: Monday, 30 January 2017", though its text in fact already
+(page "Updated: Monday, 14 August 2023", though its text in fact already
 includes later amendments, down to the substitution in r 83.9(1)(ca) made
 with effect from 1 October 2026 by S.I. 2026/817).
 
@@ -18,6 +18,8 @@ The two texts agree in substance. Differences (we model legislation.gov.uk):
   "in any other part". r 83.9(1)(b) lacks its closing semicolon on
   justice.gov.uk.
 * r 83.14(2)(c) ends with "." on justice.gov.uk and ";" on legislation.gov.uk.
+  The official text's trailing semicolon may mark a lost sequestration limb
+  (see `deliveryMeans` in `Writs.lean`).
 * justice.gov.uk carries footnote markers after Act names.
 
 "The Act" is the Tribunals, Courts and Enforcement Act 2007; "TCG" means
@@ -316,14 +318,11 @@ theorem durations_exclusive (w : Writ) : !(w.under83_3 && w.under83_4) = true :=
 /-- The last day of a period of 12 months beginning with day `start`.
 
 Modelling choice: "12 months beginning with" a day ends on the day before
-the corresponding date 12 months later (so a writ issued on 15 January 2026
-is valid until 14 January 2027; one issued on 29 February 2028 until
-28 February 2029).
-
-Source check (coordinator, 14 Dec 2026): now delegates to
-`Date.lastDayOfMonthsBeginning`, which ends a period beginning on a day with
-no corresponding date (e.g. 29 February) on the last day of the later month,
-not the day before it. -/
+the corresponding date 12 months later or, where there is no corresponding
+date (e.g. 29 February), on the last day of the later month
+(`Date.lastDayOfMonthsBeginning`). So a writ issued on 15 January 2026 is
+valid until 14 January 2027, and one issued on 29 February 2028 until
+28 February 2029. -/
 def lastDayOf12Months (start : Date) : Date := start.lastDayOfMonthsBeginning 12
 
 /-- **r 83.3(3)**: a writ or warrant is valid for 12 months beginning with
