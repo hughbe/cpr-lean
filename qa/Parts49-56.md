@@ -329,7 +329,7 @@ B3 (Part 55): footnote numbers run into the text ("Housing Act 19882", "1988 Act
 - **Lean:** `CPR/Part56/Main.lean`: `RHWClaim.prohibitedConductOrder`, `RHWClaim.appealS78_3` (docstrings already corrected)
 - **Confidence:** high
 
-B3 (Part 56): footnote numbers run into the text ("Landlord and Tenant Act 19271", "19854", "19875", "Housing Act 20046", "Chancel Repairs Act 19328", "199311"); a stray link text "#fn10" after r 56.4(c); r 56.2(4) (omitted 1.6.2004) and r 56.3(3)(b) (omitted 2008) are left out silently.
+B3 (Part 56): footnote numbers run into the text ("Landlord and Tenant Act 19271", "19854", "19875", "Housing Act 20046", "Chancel Repairs Act 19328", "199311"); a stray link text "#fn10" after r 56.4(c); r 56.2(4) (omitted 1.6.2004) is left out silently (r 56.3(3)(b), omitted 1.10.2008, is correctly shown as "(b) Omitted.").
 
 ---
 

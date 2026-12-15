@@ -221,7 +221,7 @@ B3 (Part 5): "This part" for "This Part" (r 5.1); omitted paragraphs shown as "R
 - **History:** Before 31.12.2020 the list read "(a)…; (aa)…; (b)…; or (c)…". S.I. 2019/521 reg 4(8)(b) omitted (b) and (c), and with them the only "or".
 - **Issue:** This is the same kind of gap as r 19.2(4). Read in parallel with r 6.7(1) ("(a)…; or (b)…"), (a) and (aa) are clearly alternatives, but the text no longer says so.
 - **Suggested fix:** at the end of r 6.7(2)(a), read "; or".
-- **Lean:** `CPR/Part06/ClaimForm.lean` — `Target.scotlandOrNISolicitor` (treated as alternatives)
+- **Lean:** `CPR/Part06/ClaimForm.lean` — `ServiceLocation.scotlandOrNISolicitor` (treated as alternatives)
 - **Confidence:** high (fact); low practical risk
 
 ### r 6.26 — inserted words placed in the wrong position on legislation.gov.uk

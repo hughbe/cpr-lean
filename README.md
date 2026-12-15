@@ -5,7 +5,10 @@ Lean 4 (v4.37.0), using only Lean's core library (no Mathlib).
 
 ```bash
 lake build
+lake env lean scripts/CheckAxioms.lean   # every declaration uses only the standard axioms
 ```
+
+CI runs both on every push and pull request, with warnings treated as errors.
 
 ## At a glance
 
@@ -113,14 +116,16 @@ collected in [PROGRESS.md](PROGRESS.md). Highlights:
 **Readings and conventions**
 - **Months:** when the later month has no matching day, the period ends on the last day of that month (*Dodds v Walker*).
 - **"Within *n* days of":** read throughout as "within *n* days after".
+- **"*n* months beginning with" a day:** the period ends the day before the corresponding date; where there is none, on the last day of the later month (12 months beginning with 29 Feb 2028 end on 28 Feb 2029). One shared definition, `Date.lastDayOfMonthsBeginning`, is used everywhere. Parts 54, 55, 75 and 83 previously ended such periods one day early.
 - **Fixed-costs figures:** Part 45 uses the PD 45 figures in force since April 2024; they had not been uprated as of 14 Dec 2026.
 
 **Open questions**
-- **"*n* months beginning with" a day:** the period ends the day before the corresponding date; where there is none, on the last day of the later month (12 months beginning with 29 Feb 2028 end on 28 Feb 2029). One shared definition, `Date.lastDayOfMonthsBeginning`, is used everywhere. Parts 54, 55, 75 and 83 previously ended such periods one day early.
 - **Problems in the rules themselves** (drafting slips, stale references, odd results) are now in [CPR-QA-Note.md](CPR-QA-Note.md).
 - **Small claims mediation:** compulsory referral comes from the PD 51ZE pilot (22 May 2024 to 6 April 2027), not from an amendment to r 26.6. Both are modelled.
+- **Known gaps in the model:**
+  - Part 62: only the amended s 70(3)–(3A) Arbitration Act 1996 is modelled; arbitral proceedings commenced before 1 August 2025 keep the old 28-day rule (Arbitration Act 2025 s 17(4)).
+  - Part 78: the saved Part 78 includes rr 78.5A and 78.5B (S.I. 2017/889), which `allRules` does not list.
 - **Unverified dates:**
-  - the start of the 2019 Hague Convention for the UK (assumed 1 July 2025);
   - one-off bank holidays (hand-listed for 1999–2023);
   - only England and Wales holidays are modelled.
 

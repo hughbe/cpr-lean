@@ -39,7 +39,7 @@ On every Part, the only outstanding effects listed on legislation.gov.uk are rr 
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): the body heading reads "Applications which may be dealt with without a hearing". The contents entry reads "Applications which may be decided without a hearing".
 - **S.I. 2023/788 as made:** r 14(1)(b): "in the entry for rule 23.8, for “dealt with” substitute “decided”". r 14(8): "For rule 23.8 substitute— Applications which may be decided without a hearing".
-- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): body heading "Applications which may be decided with without a hearing" (correct, apart from a stray "with" in the contents entry, which is B3).
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): body heading and contents entry both read "Applications which may be decided with without a hearing": "decided" is correct, but a stray "with" appears in both places (B3).
 - **History:** r 23.8 substituted by S.I. 2023/788 r 14(8) (1.10.2023, immediately after S.I. 2023/572).
 - **Issue:** The substituted r 23.8 carries the heading "…decided without a hearing". legislation.gov.uk still shows the pre-2023 words "dealt with" in the body heading, even though it has annotated the whole rule as substituted. This is an editorial slip for The National Archives.
 - **Lean:** `CPR/Part23/Main.lean`, module docstring `## Source check` (lines 50–51). Its statement that the body heading reads "dealt with" "on both sites" is wrong for justice.gov.uk, which reads "decided". It is docstring only; no declaration is affected.

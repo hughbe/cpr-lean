@@ -17,7 +17,7 @@ legislation.gov.uk (`/uksi/YYYY/NNN/...made`).
 | 79 | 10 Dec 2026 | Updated: Monday, 6 September 2021 | 1 | 3 |
 | 80 | 14 Dec 2026 | Updated: Monday, 30 January 2017 | 0 | 2 |
 | 81 | 14 Dec 2026 | Updated: Saturday, 6 April 2024 | 0 | 1 |
-| 82 | 14 Dec 2026 | Updated: Monday, 30 January 2017 (text includes 2025 changes) | 3 | 1 |
+| 82 | 14 Dec 2026 | Updated: Monday, 30 January 2017 (text includes 2025 and 2026 changes, incl. S.I. 2026/97: r 82.26A and words in r 82.23) | 3 | 1 |
 | 83 | 14 Dec 2026 | Updated: Monday, 14 August 2023 (text includes S.I. 2026/817) | 3 | 2 |
 | 84 | 14 Dec 2026 | Updated: Monday, 14 August 2023 | 2 | 0 |
 | 85 | 14 Dec 2026 | Updated: Monday, 30 January 2017 | 2 | 0 |
@@ -75,7 +75,7 @@ Totals: 22 A items (A1: 16, A4: 6; there are no A2 or A3 items) and 16 B items.
 - **History:** inserted by S.I. 2014/407 r 34(b)(iii) (6 Apr 2014). "In favour of" is the wording of the S.I. as made.
 - **Issue:** The same S.I. inserted the same definition of "writ of execution" in r 83.1(2) and r 85.2(1)(s), and both of those say "any further writ in aid of any such writs" (a writ in aid is the term of art). "In favour of" appears to be a slip.
 - **Suggested fix:** read "in aid of".
-- **Lean:** `CPR/Part74/Main.lean`: `Writ` (the definition is modelled without the "further writ" limb).
+- **Lean:** `CPR/Part74/Main.lean`: `Writ.inAid` (modelled as "a further writ in aid of" one of the other writs, the evident meaning).
 - **Confidence:** medium (the meaning is still recoverable)
 
 ### r 74.5(1)(b): S.I. 2024/595 instruction inverted (editorial note)
@@ -172,7 +172,7 @@ Totals: 22 A items (A1: 16, A4: 6; there are no A2 or A3 items) and 16 B items.
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "Where the clamant or special advocate fails to comply with a direction of the court, the court may serve on the claimant or the special advocate a notice"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "Where the claimant or special advocate fails …" (silently corrected).
-- **History:** Section 3 (rr 77.18–77.33) inserted 31 Dec 2025 by S.I. 2025/1229. "Clamant" is in the S.I. as made.
+- **History:** Section 3 (rr 77.16–77.33) inserted 31 Dec 2025 by S.I. 2025/1229. "Clamant" is in the S.I. as made.
 - **Issue:** Typing slip for "claimant".
 - **Suggested fix:** read "claimant".
 - **Lean:** `CPR/Part77/ReleaseReferrals.lean` (module docstring; modelled as "claimant").
@@ -469,7 +469,7 @@ No findings. legislation.gov.uk prints only the heading "PART 78 EUROPEAN ... PR
 - **Lean:** none
 - **Confidence:** high (cosmetic)
 
-**B3 (Part 87):** Sections numbered I, II, III, and "Sections II and III" in r 87.1(2) (legislation.gov.uk 1, 2, 3); the contents entry for r 87.3 is "by a judge" (heading "by a single judge").
+**B3 (Part 87):** Sections numbered I, II, III, and "Sections II and III" in r 87.1(2) (legislation.gov.uk 1, 2, 3). (The r 87.3 contents entry "by a judge" against the heading "by a single judge" is the same on legislation.gov.uk, so it is a cosmetic mismatch in the official text, not a justice.gov.uk difference.)
 
 ---
 

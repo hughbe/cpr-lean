@@ -58,7 +58,7 @@ These are the findings that could change what a court or a party does. Fuller en
 2. **r 85.9(2), controlled goods: time runs from a notice the debtor never receives.** The 7 days run from "notice under rule 85.8(3)", but that notice goes to others; the debtor gets the r 85.8(4) notification. The time limit is therefore unworkable as written. (A1, high)
 3. **r 52.3(3)(a) and r 62.10A(2), arbitration appeals.** S.I. 2026/817 added the r 62.10A carve-out to r 52.3(2) but not to r 52.3(3). So r 52.3(3)(a) still allows a "further application" to the appeal court that r 62.10A(2) rules out. (A3, high)
 4. **r 19.2(4), adding or substituting a party.** S.I. 2023/105 deleted the "and" between (a) and (b) and put nothing in its place. Before 6 April 2023 both conditions were needed; it is now unclear whether one is enough. The explanatory material describes the change only as simplification. (A1/A3)
-5. **r 57.9(4), probate counterclaims.** This cites r 3.1(2)(e) for ordering separate proceedings. Since the October 2024 relettering, that power is r 3.1(2)(f), and (e) is now the power to hold a hearing by telephone. (A1, high)
+5. **r 57.9(4), probate counterclaims.** This cites r 3.1(2)(e) for ordering separate proceedings. Since the October 2024 relettering, that power is r 3.1(2)(f), and (e) is now the power to hold a hearing by telephone. (A2, high)
 6. **r 26.9(10)(b), track allocation.** A £5,000 clinical negligence claim with liability admitted must go to the multi-track, while the same claim at £50,000 stays on the intermediate track. The exception covers only claims that would "normally" go to the intermediate track. (A3; whether intended is a policy question)
 7. **r 44.13(2), QOCS.** "Claimant" includes "a person making a counterclaim". Read literally, any defendant who counterclaims in a personal injury claim gets costs protection, whatever the counterclaim is for. (A3, medium)
 8. **rr 55.15(4) and 55.44(4), accelerated possession.** Read literally, a defence filed late but before the stay date does not prevent the automatic stay. (A3, medium)
@@ -272,7 +272,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** Before 31.12.2020 the list read "(a)…; (aa)…; (b)…; or (c)…". S.I. 2019/521 reg 4(8)(b) omitted (b) and (c), and with them the only "or".
 - **Issue:** This is the same kind of gap as r 19.2(4). Read in parallel with r 6.7(1) ("(a)…; or (b)…"), (a) and (aa) are clearly alternatives, but the text no longer says so.
 - **Suggested fix:** at the end of r 6.7(2)(a), read "; or".
-- **Lean:** `CPR/Part06/ClaimForm.lean` — `Target.scotlandOrNISolicitor` (treated as alternatives)
+- **Lean:** `CPR/Part06/ClaimForm.lean` — `ServiceLocation.scotlandOrNISolicitor` (treated as alternatives)
 - **Confidence:** high (fact); low practical risk
 
 #### r 6.40 (note after paragraph (4)) — Foreign and Commonwealth Office and a dead fco.gov.uk link
@@ -987,7 +987,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **History:** inserted by S.I. 2014/407 r 34(b)(iii) (6 Apr 2014). "In favour of" is the wording of the S.I. as made.
 - **Issue:** The same S.I. inserted the same definition of "writ of execution" in r 83.1(2) and r 85.2(1)(s), and both of those say "any further writ in aid of any such writs" (a writ in aid is the term of art). "In favour of" appears to be a slip.
 - **Suggested fix:** read "in aid of".
-- **Lean:** `CPR/Part74/Main.lean`: `Writ` (the definition is modelled without the "further writ" limb).
+- **Lean:** `CPR/Part74/Main.lean`: `Writ.inAid` (modelled as "a further writ in aid of" one of the other writs, the evident meaning).
 - **Confidence:** medium (the meaning is still recoverable)
 
 ### Part 75: Traffic enforcement
@@ -1008,7 +1008,7 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Category:** A1
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "Where the clamant or special advocate fails to comply with a direction of the court, the court may serve on the claimant or the special advocate a notice"
 - **justice.gov.uk** (footer "Updated: Thursday, 6 April 2023"): "Where the claimant or special advocate fails …" (silently corrected).
-- **History:** Section 3 (rr 77.18–77.33) inserted 31 Dec 2025 by S.I. 2025/1229. "Clamant" is in the S.I. as made.
+- **History:** Section 3 (rr 77.16–77.33) inserted 31 Dec 2025 by S.I. 2025/1229. "Clamant" is in the S.I. as made.
 - **Issue:** Typing slip for "claimant".
 - **Suggested fix:** read "claimant".
 - **Lean:** `CPR/Part77/ReleaseReferrals.lean` (module docstring; modelled as "claimant").
@@ -1416,7 +1416,7 @@ Each Part opens with a table of contents, and that table is part of the instrume
 
 ## 4. Cross-cutting — references to the "Supreme Court Act 1981"
 
-The official text still refers to the "Supreme Court Act 1981" in about a dozen places, some of them alongside "Senior Courts Act 1981" (r 61.1(2)). The Constitutional Reform Act 2005, Sch 11 para 1 (in force 1 October 2009), renamed the Act and provides for existing references to be read as references to the Senior Courts Act 1981. The statutory basis is set out in the entries for r 2.1(2) and r 5.4A(1) below. If that provision operates as a textual amendment of instruments, legislation.gov.uk has not applied it (A4). If it does not, these are stale references the Committee may wish to tidy (A2). Either way the references have no legal effect, and justice.gov.uk already shows "Senior Courts Act" in some places. The range agents classified these entries inconsistently, so they are grouped here.
+The official text still refers to the "Supreme Court Act 1981" in about a dozen places, some of them alongside "Senior Courts Act 1981" (r 61.1(2)). Constitutional Reform Act 2005 Sch 11 para 1(2) provides: "For the words \"Supreme Court Act 1981\" wherever they occur in any enactment substitute \"Senior Courts Act 1981\"". That is a textual substitution, not a read-as rule. Section 140(1)(c) of the 2005 Act defines "enactment" to include an enactment contained in subordinate legislation, so it covers the CPR. The provision was in force from 1 October 2009. Wherever the old words were in the CPR on that date, the law therefore already reads "Senior Courts Act 1981", and legislation.gov.uk has not applied the substitution. That is an editorial point for The National Archives (A4), not something the Committee needs to amend. Only words inserted into the CPR after 1 October 2009 would be a genuine stale reference (A2). The insertion date of each occurrence has not been checked one by one. Either way the references have no legal effect, and justice.gov.uk already prints "Senior Courts Act" in some places. The range agents classified these entries inconsistently (A2 or A4). This paragraph supersedes the category given in each entry below. (Checked on legislation.gov.uk, CRA 2005 Sch 11 para 1 and s 140, 14 Dec 2026.)
 
 ### Part 2
 
@@ -1584,7 +1584,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Category:** A4
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): the body heading reads "Applications which may be dealt with without a hearing". The contents entry reads "Applications which may be decided without a hearing".
 - **S.I. 2023/788 as made:** r 14(1)(b): "in the entry for rule 23.8, for “dealt with” substitute “decided”". r 14(8): "For rule 23.8 substitute— Applications which may be decided without a hearing".
-- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): body heading "Applications which may be decided with without a hearing" (correct, apart from a stray "with" in the contents entry, which is B3).
+- **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): body heading and contents entry both read "Applications which may be decided with without a hearing": "decided" is correct, but a stray "with" appears in both places (B3).
 - **History:** r 23.8 substituted by S.I. 2023/788 r 14(8) (1.10.2023, immediately after S.I. 2023/572).
 - **Issue:** The substituted r 23.8 carries the heading "…decided without a hearing". legislation.gov.uk still shows the pre-2023 words "dealt with" in the body heading, even though it has annotated the whole rule as substituted. This is an editorial slip for The National Archives.
 - **Lean:** `CPR/Part23/Main.lean`, module docstring `## Source check` (lines 50–51). Its statement that the body heading reads "dealt with" "on both sites" is wrong for justice.gov.uk, which reads "decided". It is docstring only; no declaration is affected.
@@ -2741,7 +2741,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Part 53 — Media and Communications Claims:** none of substance; the contents table is formatted differently.
 - **Part 54 — Judicial Review and Statutory Review:** footnote numbers run into the text ("Supreme Court Act 19811", "19814"); r 54.1(2)(b)–(d) are shown as "Revoked" instead of "Omitted"; r 54.19(3) and r 54.32(2)–(3) are left out silently; r 54.1A(1)(a) "a barrister," for "a barrister;"; the contents table reads "Transfer RuleRule 54.20".
 - **Part 55 — Possession Claims:** footnote numbers run into the text ("Housing Act 19882", "1988 Act3", "Housing Act 19806", "Criminal Law Act 19777"); r 55.29 opening words not numbered (1); the contents table is formatted differently.
-- **Part 56 — Landlord and Tenant Claims and Miscellaneous Provisions about Land and Claims under the Renting Homes (Wales) Act 2016:** footnote numbers run into the text ("Landlord and Tenant Act 19271", "19854", "19875", "Housing Act 20046", "Chancel Repairs Act 19328", "199311"); a stray link text "#fn10" after r 56.4(c); r 56.2(4) (omitted 1.6.2004) and r 56.3(3)(b) (omitted 2008) are left out silently.
+- **Part 56 — Landlord and Tenant Claims and Miscellaneous Provisions about Land and Claims under the Renting Homes (Wales) Act 2016:** footnote numbers run into the text ("Landlord and Tenant Act 19271", "19854", "19875", "Housing Act 20046", "Chancel Repairs Act 19328", "199311"); a stray link text "#fn10" after r 56.4(c); r 56.2(4) (omitted 1.6.2004) is left out silently (r 56.3(3)(b), omitted 1.10.2008, is correctly shown as "(b) Omitted.").
 - **Part 57: Probate, inheritance, presumption of death and guardianship of missing persons:** justice.gov.uk drops the ")" closing the parenthesis in r 57.9(2), runs footnote numbers into the text ("Act 20131", "Rules 20107"), adds "(a)" after "Family Procedure Rules 2010" in rr 57.18(2) and 57.26(2), prints Section headings in different case, and adds "To the top" links. (legislation.gov.uk's own contents table omits "Rule" before the r 57.17–57.23 numbers; trivial, not counted.)
 - **Part 58: Commercial Court:** justice.gov.uk numbers the single paragraph of r 58.9 "(1)", prints no body heading for r 58.16 (the contents table has "Enforcement"), and differs from legislation.gov.uk in punctuation: the dash in the r 58.14 heading and the full stop inside the bracketed note to r 58.4.
 - **Part 59: Circuit Commercial Courts:** justice.gov.uk numbers the single paragraph of r 59.8 "(1)". It uses single quotes for the r 59.1(3) definitions and differs in punctuation in the note to r 59.3.
@@ -2770,7 +2770,7 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Part 84: Enforcement by taking control of goods:** footnote markers run into the text ("Act 20071", "Schedule 125for" in r 84.13(1)); Section headings in capitals. On legislation.gov.uk (for TNA), the r 84.18 heading reads "section 64 of the 2007Act".
 - **Part 85: Claims on controlled goods and executed goods:** footnote markers run into the text ("Act 20071", "Schedule 122", "Schedule 125", "Regulations4" and others). Otherwise the two texts agree word for word.
 - **Part 86: Stakeholder claims and applications:** quotation-mark style only.
-- **Part 87: Applications for writ of habeas corpus:** Sections numbered I, II, III, and "Sections II and III" in r 87.1(2) (legislation.gov.uk 1, 2, 3); the contents entry for r 87.3 is "by a judge" (heading "by a single judge").
+- **Part 87: Applications for writ of habeas corpus:** Sections numbered I, II, III, and "Sections II and III" in r 87.1(2) (legislation.gov.uk 1, 2, 3). (The r 87.3 contents entry "by a judge" against the heading "by a single judge" is the same on legislation.gov.uk, so it is a cosmetic mismatch in the official text, not a justice.gov.uk difference.)
 - **Part 88: Counter-Terrorism and Security Act 2015:** No A or B findings. The r 88.28(3)(a) candidate is rejected: the ". . ." after "the date on which" on legislation.gov.uk is TNA's usual marker for words omitted by S.I. 2015/877, and justice.gov.uk correctly prints the amended text without them.  **B3 (Part 88):** stray closing quotation mark at the end of r 88.33 (".”"); Section headings "I APPLICATION OF THIS PART" and so on, in capitals.  ---
 - **Part 89: Attachment of earnings:** No A or B findings.  **B3 (Part 89):** stray opening quotation mark before r 89.17(4); Sections "SECTION I / II / III" (legislation.gov.uk "Section 1 / 2 / 3"); the index links Part 89 at the URL slug `…/civil/rules/art-89-attachment-of-earnings` ("art-89" for "part-89").  ---
 
@@ -3062,7 +3062,7 @@ legislation.gov.uk (`/uksi/YYYY/NNN/...made`).
 | 79 | 10 Dec 2026 | Updated: Monday, 6 September 2021 | 1 | 3 |
 | 80 | 14 Dec 2026 | Updated: Monday, 30 January 2017 | 0 | 2 |
 | 81 | 14 Dec 2026 | Updated: Saturday, 6 April 2024 | 0 | 1 |
-| 82 | 14 Dec 2026 | Updated: Monday, 30 January 2017 (text includes 2025 changes) | 3 | 1 |
+| 82 | 14 Dec 2026 | Updated: Monday, 30 January 2017 (text includes 2025 and 2026 changes, incl. S.I. 2026/97: r 82.26A and words in r 82.23) | 3 | 1 |
 | 83 | 14 Dec 2026 | Updated: Monday, 14 August 2023 (text includes S.I. 2026/817) | 3 | 2 |
 | 84 | 14 Dec 2026 | Updated: Monday, 14 August 2023 | 2 | 0 |
 | 85 | 14 Dec 2026 | Updated: Monday, 30 January 2017 | 2 | 0 |
