@@ -29,9 +29,11 @@ Checked 14 December 2026 against
 changes in force on or before 14 December 2026). The only outstanding changes
 listed are the insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do
 not touch Part 20. **No differences of substance** from the justice.gov.uk
-text. Purely verbal differences: r 20.6(2)(a)(ii) "if the additional claim"
-for "if their additional claim"; r 20.11(3)(b) "they wishes" (sic) for "they
-wish".
+text. Purely verbal differences (legislation.gov.uk first): r 20.6(2)(a)(ii)
+"if the additional claim" for "if their additional claim"; r 20.11(3)(b)
+"they wishes" (sic) for "they wish". "They wishes" is a slip in the official
+text: S.I. 2023/105 r 13(8)(b)(ii) substituted "they" for "he" and left the
+verb (QA note: A1); justice.gov.uk silently corrects it.
 -/
 
 namespace CPR

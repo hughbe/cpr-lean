@@ -71,7 +71,10 @@ substance between the two. The recent amendments, all already modelled, are:
   this transitional provision is now modelled in `QOCS.lean`.
 
 legislation.gov.uk numbers the "authorised court officer" heads in r 44.1(1)
-(i), (ii), (iii), (iiia), (v) (no (iv)) and prints "the the Family Court";
+(i), (ii), (iii), (iiia), (v) (no (iv); the made text has "(iv)", so this is
+a legislation.gov.uk error: QA note A4) and prints "the the Family Court"
+(QA note: A1; present in S.I. 2014/407 r 18(a) as made; justice.gov.uk
+silently corrects both points);
 the `CostsOfficer` docstring is unaffected. No definition or theorem in this
 file changed.
 -/

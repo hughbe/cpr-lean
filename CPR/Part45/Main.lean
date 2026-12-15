@@ -80,15 +80,24 @@ r 45.48(4) / r 45.51(6), are not modelled), **3 structural** (rr 45.2,
 
 ## Points where the printed text is defective
 
-* ~~r 45.7(1) refers to "49.50"~~: corrected to "45.50" from 6 April 2026
-  by S.I. 2026/97 r 5(1) (see Source check).
-* r 45.37 numbers both limbs "(i)".
-* r 45.50(4) letters its limbs (a)–(d) where (b)–(c) are sub-limbs of (a).
-* r 45.51(1)(a), (2)(c) say "stages S8 and 9"; read as S8 and S9.
-* Table 1 row A says "complexity bands 1, 2 of 3"; read as "1, 2 or 3".
-* r 45.15(b) "apples" for "applies" (still so printed on legislation.gov.uk,
-  14 December 2026).
-* r 45.54(1) begins ") In Table 15" (stray parenthesis; legislation.gov.uk).
+Unless stated otherwise, each of these is in S.I. 2023/572 Sch 3 as made
+and is printed the same on legislation.gov.uk and justice.gov.uk
+(14 December 2026).
+
+* ~~r 45.7(1) refers to "49.50"~~: a slip in S.I. 2023/572 Sch 3 as made,
+  corrected to "45.50" from 6 April 2026 by S.I. 2026/97 r 5(1);
+  justice.gov.uk still prints "49.50" (QA note: B1; see Source check).
+* r 45.37 numbers both limbs "(i)" (QA note: A1).
+* r 45.50(4) letters its limbs (a)–(d) where (b)–(c) are sub-limbs of (a)
+  (QA note: A1).
+* r 45.51(1)(a), (2)(c) say "stages S8 and 9"; read as S8 and S9. More than
+  a missing "S": S9 is already named in (1)(b) and (2)(d), and the trial
+  advocacy fees S10 and S11 are named nowhere in r 45.51(1)–(2), so S8, S10
+  and S11 may have been intended (QA note: A1).
+* Table 1 row A says "complexity bands 1, 2 of 3"; read as "1, 2 or 3"
+  (PD 45 text on justice.gov.uk; not on legislation.gov.uk).
+* r 45.15(b) "apples" for "applies" (QA note: A1).
+* r 45.54(1) begins ") In Table 15" (stray parenthesis; QA note: A1).
 
 ## Source check
 
@@ -103,12 +112,16 @@ legislation.gov.uk only as follows; all are now modelled on the
 legislation.gov.uk text:
 
 * r 45.7(1): "49.50" substituted by "45.50" (6 April 2026, S.I. 2026/97
-  r 5(1)). `counterclaimRules` already read it as r 45.50; docstrings updated.
+  r 5(1)); justice.gov.uk still prints "49.50" (QA note: B1).
+  `counterclaimRules` already read it as r 45.50; docstrings updated.
 * r 45.58(e)(ii)(bb): "the Motor Insurance Database" substituted by "Navigate
   (Motor Insurance Policy Database)" (6 April 2026, S.I. 2026/97 r 5(2));
-  docstring in `Disbursements.lean` updated (constructor name kept).
-* (Typographical only, no change: justice.gov.uk r 45.2 reads "fixed in costs",
-  legislation.gov.uk "fixed costs in"; r 45.5(8) word order.)
+  justice.gov.uk omits this amendment (QA note: B1); docstring in
+  `Disbursements.lean` updated (constructor name kept).
+* (No change to the model: justice.gov.uk r 45.2 reads "the amount of fixed
+  in costs rules 45.8 ...", where legislation.gov.uk has "the amount of fixed
+  costs in rules 45.8 ...", a justice.gov.uk garble (QA note: B2); r 45.5(8)
+  word order (cosmetic).)
 
 Amendments of 2023–2025 already reflected in the files and confirmed on
 legislation.gov.uk: S.I. 2023/788 r 23 (rr 45.12(2)(b)(i), 45.16(2)(a)(ii)–(iii),
@@ -136,7 +149,9 @@ listed on the justice.gov.uk civil page (to December 2026) contain no
 amendment to PD 45, and the CPRC minutes of 8 May 2026 still quote the
 Table 1 figures £250 / £333 / £750; the Government's promised 2026
 inflation review of the FRC figures had produced no amendment by
-14 December 2026. So the April 2024 figures remain current.
+14 December 2026 (the minutes and the review were not re-verified in the
+14 December 2026 comment pass; the absence of any PD 45 amendment in the
+172nd–199th Updates was). So the April 2024 figures remain current.
 -/
 
 namespace CPR
@@ -458,8 +473,10 @@ def defendantCosts (fixedCosts disbursements : Nat) : Nat := fixedCosts + disbur
 a Section VI or VII case: rr 45.5, 45.6, 45.9–45.13, 45.43, 45.45, 45.46,
 45.49 and 45.50.
 
-Source check: r 45.7(1) printed "49.50" until S.I. 2026/97 r 5(1)
-substituted "45.50" from 6 April 2026; the list was already read that way. -/
+Source check: r 45.7(1) printed "49.50" (a slip in S.I. 2023/572 Sch 3 as
+made) until S.I. 2026/97 r 5(1) substituted "45.50" from 6 April 2026; the
+list was already read that way. justice.gov.uk still prints "49.50" (QA
+note: B1). -/
 def counterclaimRules : List String :=
   ["45.5", "45.6", "45.9", "45.10", "45.11", "45.12", "45.13", "45.43", "45.45", "45.46",
    "45.49", "45.50"]

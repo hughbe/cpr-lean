@@ -609,7 +609,7 @@ court so orders.
 
 Modelling choice: r 39.9(4) cross-refers to "rule 39(2)" (so on both
 justice.gov.uk and legislation.gov.uk); we read that as a reference to
-r 39.2 (a hearing in private). -/
+r 39.2 (a hearing in private). (QA note: A1, a slip in the official text.) -/
 abbrev TranscriptRequest.entitled (r : TranscriptRequest) : Prop :=
   r.chargesPaid = true ∧
     (r.requesterIsParty = false ∧ r.hearingInPrivate = true → r.courtOrdered = true)

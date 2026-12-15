@@ -791,9 +791,10 @@ theorem itS1Allowed_le (b : Band) (d : Nat) (pi : Bool) (a : Nat) :
     itS1Allowed b d pi a ≤ table14 .S1 b d true := by
   cases pi <;> simp only [itS1Allowed, Bool.false_eq_true, ↓reduceIte] <;> omega
 
-/-- r 45.50(4) (whose lettering is garbled on the page: it lists "(a) legal
-advice is obtained from ... — (b) a specialist ...; or (c) the intended
-trial advocate; and (d) the use ... is justified"): the S2, S7 and S14 costs
+/-- r 45.50(4) (whose lettering is garbled: it lists "(a) legal advice is
+obtained from ... — (b) a specialist ...; or (c) the intended trial
+advocate; and (d) the use ... is justified", as in S.I. 2023/572 Sch 3 as
+made and on both sites; QA note: A1): the S2, S7 and S14 costs
 are allowed only where the advice / drafting / attendance is by a
 specialist legal representative within their expertise or by the intended
 trial advocate, and the use of that person is justified. -/
@@ -877,7 +878,13 @@ example : itS1Allowed .two (pounds 40000) true (pounds 3000) = pounds 7562 := by
 
 /-- r 45.51(2): the further (or only) fixed costs on conclusion of the
 claim at cumulative stage `s`: the stage amount less the S3 amount (to
-which trial fees and S9, S12–S14 are added as the rule says). -/
+which trial fees and S9, S12–S14 are added as the rule says).
+
+Source check: r 45.51(1)(a) and (2)(c) print "stages S8 and 9", as in
+S.I. 2023/572 Sch 3 as made (QA note: A1). Besides the missing "S", S9 is
+named again in (1)(b) and (2)(d), and the trial advocacy fees S10 and S11
+are named nowhere in r 45.51(1)–(2), so S8, S10 and S11 may have been
+intended. Read here as "S8 and S9". -/
 def itCostsAfterPreliminaryIssue (s : ITStage) (b : Band) (d : Nat) (bundle : Bool) : Nat :=
   table14 s b d bundle - table14 .S3 b d true
 
@@ -974,8 +981,8 @@ B. band 4 of Table 12 or a Table 14 or 15 claim: £333; C. summary judgment,
 interim payment or interim injunction: £750. Any court fee is added.
 
 Modelling choice: row C is read as overriding rows A and B (it is the
-specific row for those applications). Row A's printed "bands 1, 2 of 3" is
-read as "bands 1, 2 or 3". -/
+specific row for those applications). Row A's printed "bands 1, 2 of 3" (a
+PD 45 typo; PD 45 is not on legislation.gov.uk) is read as "bands 1, 2 or 3". -/
 def table1 (c : Table1Claim) (k : ApplicationKind) : Nat :=
   match k, c with
   | .summaryJudgmentInterimPaymentOrInjunction, _ => pounds 750

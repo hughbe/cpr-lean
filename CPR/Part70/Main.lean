@@ -14,8 +14,9 @@ Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part70>
   (S.I. 2021/855). Nothing turns on the name.
 
 The list of methods of enforcement referred to by r 70.2(1) is in Practice
-Direction 70 para 1.1 (page "Updated: Thursday, 10 August 2023"); it is
-modelled because r 70.2 cannot be read without it.
+Direction 70A para 1.1 (page "Updated: Thursday, 10 August 2023"); it is
+modelled because r 70.2 cannot be read without it. "PD 70" in this file
+means that practice direction, formerly Practice Direction 70.
 
 | Rule | Subject | Status |
 |---|---|---|

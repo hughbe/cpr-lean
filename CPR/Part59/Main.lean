@@ -28,6 +28,12 @@ Differences between the two texts:
 * The legislation.gov.uk contents table gives r 59.6 as "Default judgment"
   and r 59.7 as "Disputing the court's jurisdiction"; the body (and the
   justice.gov.uk table) has them the other way round. We follow the body.
+  The swap is in S.I. 2001/4015 Sch 3 as made, so it is a slip in the
+  official text, not a legislation.gov.uk editorial point (QA note: A1).
+* r 59.3: legislation.gov.uk reads "Rule 30.5 applies applies";
+  justice.gov.uk "Rule 30.5 applies", which is the law (S.I. 2005/3515,
+  r 15, substituted the whole phrase "Rule 30.5(3) applies"). A
+  legislation.gov.uk editorial error, as in r 58.4(2) (QA note: A4).
 * r 59.8: justice.gov.uk numbers the single paragraph "(1)".
 * r 59.11(2)(a): legislation.gov.uk records the omission of the word "and"
   (2025); the justice.gov.uk text already reads that way.
@@ -322,8 +328,9 @@ failed to acknowledge, the claimant must apply; otherwise Part 12 decides
 (r 12.4, r 12.10, r 12.11).
 
 Modelling choice: r 59.7(1) still cites "rules 12.10 and 12.11", the
-numbering before S.I. 2022/783; r 59.7(2) is read as adding a case to the
-current r 12.11 (cases needing an application). -/
+numbering before Part 12 was substituted from 6 April 2022 by S.I. 2022/101,
+Sch 2 (the rules meant are now rr 12.11 and 12.12; QA note: A2); r 59.7(2) is
+read as adding a case to the current r 12.11 (cases needing an application). -/
 def procedure (s : Sought) (part7 particularsServed : Bool) : Procedure :=
   if part7 && !particularsServed && s.kind == .inDefaultOfAcknowledgment then .application
   else s.procedure

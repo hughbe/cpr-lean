@@ -67,8 +67,11 @@ changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 31).
 The page this file was first written from already carried r 31.12A
 (inserted 6.4.2026 by S.I. 2026/97), the S.I. 2024/106 changes to r 31.5
-(intermediate track; "if any"; r 31.5(1) omitted) and the S.I. 2026/817
-gender-neutral wording (1.10.2026) throughout. Differences found:
+(intermediate track; "if any"; r 31.5(1) omitted) and most of the
+S.I. 2026/817 gender-neutral wording (1.10.2026). It does not have that
+wording in r 31.17(5)(a) ("his control") or r 31.19(3) ("he has a right",
+"he claims"), substituted by S.I. 2026/817 r 10(11)(b) and r 10(12)
+(QA note: B1). Differences found:
 
 * r 31.23(2) (Attorney General or court permission) was omitted on
   1.10.2012 by S.I. 2012/2208, r 5(b), but was still on the page. Modelled

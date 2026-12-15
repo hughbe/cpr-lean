@@ -29,15 +29,22 @@ Sources:
 * r 79.15: justice.gov.uk reads "specified in rule in Sections 2 and 3";
   legislation.gov.uk "specified in Sections 2 and 3".
 * Section 4 heading: "that apply to" (justice) / "applicable to"
-  (legislation).
+  (legislation.gov.uk body; its contents table also says "that apply to").
 * r 79.23: legislation.gov.uk shows the omitted (1)(b)(iii) and (1A) as
   dotted gaps; justice.gov.uk shows "(iii) omitted" only.
 * Table of contents: legislation.gov.uk lists the notification order rule as
-  "Rule 79.30" (a slip: the rule is numbered 79.31 in its text and on
-  justice.gov.uk).
+  "Rule 79.30". This is a legislation.gov.uk transcription error: S.I.
+  2009/2092 r 18(a) as made reads "Rule 79.31", as do the rule itself and
+  justice.gov.uk (QA note: A4).
+* Table of contents on justice.gov.uk: the r 79.26 entry still reads
+  "Consideration of the Treasury's application" (superseded by S.I. 2019/147;
+  QA note: B1) and the r 79.29 entry reads "by appropriate Minister's" (QA
+  note: B2). The body headings there are correct.
 * r 79.1(2)(aa): legislation.gov.uk omits the opening quotation mark before
   "the 2010 Act"; r 79.29 heading "by appropriate Minister" (legislation) /
-  "by the appropriate Minister" (justice). No other wording differences.
+  "by the appropriate Minister" (justice); rr 79.12(4) and 79.29(3) begin
+  with a lower-case "the appropriate Minister" on legislation.gov.uk. No
+  other wording differences.
 
 ## Rule table
 

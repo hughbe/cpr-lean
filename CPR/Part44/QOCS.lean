@@ -82,9 +82,11 @@ inductive Position
   /-- A person making a counterclaim.
 
   Source check: r 44.13(2) carries no amendment annotation on
-  legislation.gov.uk; it has included counterclaims and additional claims
-  since Part 44 was substituted (S.I. 2013/262), so it is not a 2023
-  amendment as earlier stated. -/
+  legislation.gov.uk; its wording has been in place since Part 44 was
+  substituted by S.I. 2013/262 (1 April 2013), so it is not a 2023
+  amendment. Its closing words ("includes a person making a counterclaim or
+  an additional claim") are not limited to a counterclaim or additional
+  claim to which Section II applies (QA note: A3). -/
   | counterclaimant
   /-- A person making an additional claim. -/
   | additionalClaimant
@@ -97,8 +99,10 @@ def Position.isClaimant : Position → Bool
   | .defendantOnly => false
   | _ => true
 
-/-- **r 44.13(2)**: a defendant counterclaiming for personal injury has QOCS
-protection as a "claimant". -/
+/-- **r 44.13(2)**: a person making a counterclaim is a "claimant" for
+Section II. Read literally this is any counterclaim, not only one for
+personal injury (e.g. a counterclaim for vehicle damage only); the model
+follows the literal text (QA note: A3). -/
 example : Position.counterclaimant.isClaimant = true := rfl
 
 /-- **r 44.17**: a claimant with a pre-commencement funding arrangement has

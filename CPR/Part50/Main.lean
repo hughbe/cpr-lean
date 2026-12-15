@@ -53,8 +53,10 @@ Checked 14 December 2026 against
 `.../schedule/2` (all "up to date with all changes known to be in force on or
 before 14 December 2026"; the "outstanding changes" box lists only
 rr 77.1A(c) and 77.2A, S.I. 2026/97). Rule 50 has the same wording on both
-sites (legislation.gov.uk capitalises "County Court" in r 50(4)(c), S.I.
-2014/407; r 50(7)(a) still says "Supreme Court Act 1981"). Changes:
+sites, except that in r 50(4)(c) legislation.gov.uk has "County Court"
+(substituted for "county court" on 22.4.2014 by S.I. 2014/407), which the
+justice.gov.uk page does not show (QA note: B1). Both sites print "Supreme
+Court Act 1981" in r 50(7)(a) (see `Origin.theAct`). Changes:
 
 * `InForceOrder.rulesInForce` for CCR Order 28 now includes r A1
   (interpretation, inserted 6.4.2014 by S.I. 2014/407, r 40(a)), which is in
@@ -112,9 +114,14 @@ def defaultCourt : Origin → Court
 /-- r 50(7): what "the Act" means in a provision with this heading unless
 otherwise stated.
 
-The rule still says "the Supreme Court Act 1981"; that Act has been called
-the Senior Courts Act 1981 since 1 October 2009 (Constitutional Reform Act
-2005, Sch 11 para 1). -/
+legislation.gov.uk prints "the Supreme Court Act 1981"; that Act has been
+called the Senior Courts Act 1981 since 1 October 2009 (Constitutional Reform
+Act 2005, Sch 11 para 1(1)). CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those
+words "wherever they occur in any enactment", and s 140(1)(c) makes
+"enactment" include subordinate legislation; so where the words were in
+the CPR on 1 Oct 2009 the law already reads "Senior Courts Act 1981" and
+legislation.gov.uk has not applied the change (QA note: A4). Words
+inserted after that date would be a stale reference (A2). -/
 def theAct : Origin → String
   | rsc => "Supreme Court Act 1981"
   | ccr => "County Courts Act 1984"

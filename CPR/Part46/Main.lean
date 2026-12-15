@@ -64,8 +64,10 @@ defined locally. `Part03.Track` and `Part21.Party` are reused.
 
 **r 46.5 rate.** The rate under r 46.5(4)(b) is the one "set out in Practice
 Direction 46"; PD 46 para 3.4 as now published says **£24 per hour**. The
-long-standing figure of £19 per hour has been superseded, and `lipHourlyRate`
-uses £24.
+long-standing figure of £19 per hour has been superseded only for time spent
+on or after 1 October 2025 (186th PD Update, transitional provision 1); time
+spent before that date is still allowed at £19 (`lipHourlyRateOn`).
+`lipHourlyRate` is the £24 figure.
 
 ## Source check
 
@@ -90,7 +92,9 @@ text current): the £24 figure in para 3.4 was substituted for £19 by the
 amount for the time reasonably spent by a self represented litigant doing
 the work ... on or after" that date. That transitional is now modelled
 (`lipHourlyRateOn`, `WorkItem.amountOn`); `lipHourlyRate` (£24) and
-`WorkItem.amount` are unchanged. None of the 187th–199th PD Updates amends
+`WorkItem.amount` are unchanged. The PD 46 page shows £24 with no note of
+the transitional provision (QA note: B1).
+None of the 187th–199th PD Updates amends
 PD 46 para 3.4 or the IPEC tables of para 11.1.
 -/
 

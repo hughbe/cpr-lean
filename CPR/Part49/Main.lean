@@ -41,8 +41,9 @@ amendment after S.I. 2025/106 (6 April 2025). One difference:
 
 * Part heading: legislation.gov.uk (and Sch 2 to S.I. 2022/783 as made)
   heads the Part "Specific Proceedings"; the justice.gov.uk page and rules
-  index say "Specialist Proceedings". The title above now follows the
-  instrument. No definition changes.
+  index still say "Specialist Proceedings", the heading used before
+  S.I. 2022/783 (QA note: B1, justice.gov.uk out of date). The title above
+  now follows the instrument. No definition changes.
 
 The list of Part 49 practice directions (`SpecialistPD`) was re-checked
 against the rules index on 14 December 2026: still PDs 49A–49H, unchanged.

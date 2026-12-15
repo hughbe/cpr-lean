@@ -190,7 +190,8 @@ structure RelevantDates where
   deriving DecidableEq, Repr
 
 /-- The dates for a category; in ordinary proceedings both sections came
-into force on 1 April 2013 (S.I. 2013/77 arts 2(1)(a), (c), 3), matching
+into force on 1 April 2013 (S.I. 2013/77 art 3(a), (c), with art 4; art 2(1)
+had brought them in on 19 January 2013 only for making rules), matching
 r 48.2(1)(a). -/
 def RelevantDates.forCategory (rd : RelevantDates) : Category → CommencementDates
   | .general => ⟨some commencementDate, some commencementDate⟩
@@ -322,9 +323,9 @@ to LASPO ss 44 and 46 on legislation.gov.uk (checked 14 Dec 2026):
 * insolvency-related proceedings: ss 44 and 46 in force 6 April 2016
   (LASPO (Commencement No. 12) Order 2016, S.I. 2016/345, art 2; its
   description of the proceedings is the one in r 48.2(2)(a));
-* publication and privacy proceedings: s 44 (by s 44(3)) in force 6 April
-  2019 (LASPO (Commencement No. 13) Order 2018, S.I. 2018/1287, art 2);
-  s 46 not in force for them;
+* publication and privacy proceedings: s 44 in force 6 April 2019 (LASPO
+  (Commencement No. 13) Order 2018, S.I. 2018/1287, art 2); s 46 not in
+  force for them;
 * mesothelioma claims: neither s 44 nor s 46 in force.
 
 Source check: replaces the earlier illustrative dates (6 April 2016 /

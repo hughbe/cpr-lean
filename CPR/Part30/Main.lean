@@ -45,14 +45,20 @@ written from, all now modelled on the legislation.gov.uk text:
   (`WrongCentreOrder`, `mayMakeWrongCentreOrder`) is removed.
 * r 30.2(3): an application is now only "for an order under paragraph (1)"
   (the words "or (2)" omitted by S.I. 2014/407, r 15(c)(iv)(aa)).
-* r 30.3(1)(a): "s.40(2), 41(1) or 42(2)" and "the County Court" (cosmetic).
+* r 30.3(1)(a): "s.40(2), 41(1) or 42(2)" and "the County Court" (the page
+  had "section 40(2)" and the pre-2014 "a county court"); no change of
+  substance.
 * r 30.8(1): the page's duplicated "of of" is a typo; no substance.
 * The S.I. 2026/817 (1.10.2026) wording in rr 30.2(8), 30.5(4) and 30.8
   ("Business and Property Division", Competition List etc.) and the
   S.I. 2025/893 DMCCA 2024 s 101 words in r 30.8(1) were already on the page
-  and are already modelled. legislation.gov.uk's own table of contents still
+  and are already modelled. The table of contents on legislation.gov.uk still
   calls r 30.8 "Certiorari or prohibition"; the heading in the body is
-  "Transfer of competition law claims".
+  "Transfer of competition law claims". The stale entry is in the official
+  text, not a legislation.gov.uk slip: neither S.I. 2000/2092 (which revoked
+  the old r 30.8) nor S.I. 2004/1306 r 5 (which substituted the new one), as
+  made, amends the table (QA note: A2). justice.gov.uk's table has the new
+  heading (an editorial correction).
 -/
 
 namespace CPR

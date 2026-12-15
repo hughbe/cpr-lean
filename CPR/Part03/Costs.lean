@@ -441,7 +441,10 @@ recorded on the face of the order to engage r 3.18(c).
 Source check: legislation.gov.uk reads "any comments made pursuant to rule
 3.15(4) or 3.17(3)" (r 3.18(c) inserted by S.I. 2017/95; "3.17(3)"
 substituted by S.I. 2020/747 r 4(6)). The justice.gov.uk page reads only
-"rule 3.17(3)", dropping r 3.15(4). We model the legislation.gov.uk text. -/
+"rule 3.17(3)", dropping r 3.15(4). The reference to r 3.15(4) has been in
+r 3.18(c) since it was inserted, so the justice.gov.uk wording never was the
+law (QA note: B2; justice.gov.uk error, not a problem in the rules). We
+model the legislation.gov.uk text. -/
 inductive RecordedComment
   /-- r 3.15(4): comments about incurred costs recorded on the face of a
   case management order (whether or not a costs management order is made). -/

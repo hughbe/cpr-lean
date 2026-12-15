@@ -116,7 +116,7 @@ def mayRequestReview : CADecisionMaker → Bool
 
 /-- A single judge's paper decision on permission to appeal cannot be
 reconsidered under r 52.24(6) (consistent with s 54(4) Access to Justice
-Act 1999: no appeal from a single judge on permission). -/
+Act 1999: no appeal against a decision to give or refuse permission). -/
 theorem no_reconsideration_of_permission (r : Bool) :
     mayRequestReview (.singleJudgeOnPaper r true) = false := by simp [mayRequestReview]
 

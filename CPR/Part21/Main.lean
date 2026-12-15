@@ -32,13 +32,16 @@ corresponding-date rule of `Date.addMonths` (see `eighteenthBirthday`).
 Checked 14 December 2026 against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/21> (up to date with all
 changes in force on or before 14 December 2026). The latest amendment to
-Part 21 shown there is of 1 October 2023 (S.I. 2023/572, r 21.12(9)); there
+Part 21 shown there is of 1 October 2023 (S.I. 2023/572, rr 21.10(6) and
+21.12(9); S.I. 2023/788, r 21.5(2)(b)); there
 are **no 2024–2026 amendments to Part 21**, and the only outstanding changes
 listed (rr 77.1A(c), 77.2A by S.I. 2026/97) do not touch it. Differences from
 the justice.gov.uk text:
 
 * **r 21.12(7)** opens "Subject to paragraph (8)" (S.I. 2023/105
-  r 14(13)(f)); justice.gov.uk prints "paragraph (7)". The earlier
+  r 14(13)(f)); justice.gov.uk prints "paragraph (7)", which pairs the new
+  numbering with the old cross-reference and never was the law (QA note:
+  B2; justice.gov.uk error, not a slip in the rules). The earlier
   `Modelling choice:` treating this as a slip is replaced by a `Source check:`
   note; the caps still apply together, now as the text requires.
 * **r 21.12(8)**: the base for the 25% costs cap is general damages for
@@ -46,12 +49,22 @@ the justice.gov.uk text:
   the Compensation Recovery Unit of the Department for Work and Pensions"
   (closing words of para (8), kept when S.I. 2023/105 r 14(13)(g)
   substituted "past financial loss" in sub-para (b)). justice.gov.uk omits
-  these words. Added `withinCostsCapNet`; `withinCostsCap` is kept (same
+  these words, so its text never was the law (QA note: B2). Added `withinCostsCapNet`; `withinCostsCap` is kept (same
   signature) as the case with nothing recoverable by the CRU
   (`withinCostsCapNet_zero`).
 * Verbal only: r 21.8(3)(a) "or appearing to act as such"; r 21.9(4)(a)
   "his litigation friend"; r 21.12(5) "rule 44.4(3) and rule 46.9";
   r 21.12(2)(b) ends "; or".
+* r 21.9(6): justice.gov.uk drops the opening "If" (QA note: B2).
+
+Slips in the official text itself (QA notes; justice.gov.uk agrees unless
+stated):
+* r 21.3(2) and (3): "without the the court's permission". S.I. 2023/105
+  r 14(4) substituted "the court's permission" for "permission of the court"
+  and left the original "the" (A1); justice.gov.uk silently corrects it.
+* r 21.12(10)(h)(ii): "Compensation Recovery Unit or the Department for Work
+  and Pensions", where para (8) has "of the Department" (A1; as inserted by
+  S.I. 2023/105 r 14(13)(i)).
 -/
 
 namespace CPR
@@ -742,7 +755,8 @@ directs) at most 50%.
 
 Source check: legislation.gov.uk reads "Subject to paragraph (8)" (S.I.
 2023/105 r 14(13)(f), 6 April 2023, substituting "(8)" for "(7)" when the
-paragraphs were renumbered); justice.gov.uk still prints "paragraph (7)". So
+paragraphs were renumbered); justice.gov.uk prints "paragraph (7)" with the
+new numbering, a combination that never was the law (QA note: B2). So
 the (7) cap operates subject to the r 21.12(8) costs cap, and the two are
 applied together (`withinBothCaps`). -/
 abbrev withinSmallSumCap (sumPence recoveredPence : Nat) (courtDirectsOtherwise : Bool) : Prop :=
@@ -763,7 +777,7 @@ Source check: the closing words "net of any sums recoverable by the
 Compensation Recovery Unit of the Department for Work and Pensions" are in
 the legislation.gov.uk text (they survived S.I. 2023/105 r 14(13)(g), which
 substituted "past financial loss" in sub-para (b)) but are missing from
-justice.gov.uk.
+justice.gov.uk (QA note: B2; justice.gov.uk error).
 
 Modelling choice: the closing words follow both sub-paragraphs, so the CRU
 sums are deducted from the total of (a) and (b) (truncated subtraction, so

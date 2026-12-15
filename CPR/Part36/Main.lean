@@ -77,8 +77,8 @@ S.I. 2023/788; the "outstanding changes" box lists only rr 77.1A(c) and
 77.2A inserted by S.I. 2026/97, which are not in Part 36). The justice.gov.uk
 page (17 October 2023) already carries the 2023 fixed recoverable costs
 restructuring (Section II = rr 36.22–36.24; Section III renumbered
-rr 36.25–36.31; old r 36.20 omitted and rr 36.22, 36.23 renumbered 36.20,
-36.21). The r 36.17(4)(d) additional amount (10% / 5% bands, £75,000 cap)
+rr 36.25–36.31; old rr 36.20 and 36.21 omitted and rr 36.22, 36.23
+renumbered 36.20, 36.21). The r 36.17(4)(d) additional amount (10% / 5% bands, £75,000 cap)
 is unchanged. Differences found and fixed:
 
 * r 36.17(8): legislation.gov.uk reads "a soft tissue injury claim to which

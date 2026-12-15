@@ -27,7 +27,10 @@ substituted by S.I. 2022/101, with the r 10.5(1) cross-reference to r 19.13
 substituted by S.I. 2023/105). The page's "outstanding changes" box lists only
 the insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch
 Part 10. No differences of substance from the justice.gov.uk text this file
-(and `Acknowledgment.lean`, r 10.3) was written from.
+(and `Acknowledgment.lean`, r 10.3) was written from. In r 10.5(1) both
+sites put the "and" after (b) and nothing between (c) and (d), as in
+S.I. 2022/101 (QA note: A1, trivial); all four requirements are modelled
+as cumulative.
 -/
 
 namespace CPR

@@ -26,27 +26,39 @@ Checked 14 Dec 2026 against
 Part 2 is "up to date with all changes known to be in force on or before
 13 December 2026" (the other Parts checked say 14 December 2026). The only
 outstanding changes listed are rr 77.1A(c) and 77.2A (S.I. 2026/97), outside
-Part 2. Differences from the justice.gov.uk page (Updated 1 October 2023),
-all now modelled on the legislation.gov.uk text:
+Part 2. Differences from the justice.gov.uk page (Updated 1 October 2023)
+and other points; what is modelled follows the legislation.gov.uk text:
 * r 2.1(1), (4): "and (4)" and the new r 2.1(4) (proceedings governed by
   Online Procedure Rules) inserted by S.I. 2026/97, in force 7 Sep 2026
-  (S.I. 2026/716). New fields `Proceedings.governedByOPR` and
-  `Proceedings.appliedByOPRProvision`; `rulesApply` changed.
+  (S.I. 2026/716); not on the justice.gov.uk page (QA note: B1). New fields
+  `Proceedings.governedByOPR` and `Proceedings.appliedByOPRProvision`;
+  `rulesApply` changed.
 * r 2.1(2) table: row 5 (family) enactment is s 75 Courts Act 2003 (not
   s 40 Matrimonial and Family Proceedings Act 1984), and row 6 (adoption)
   is s 141 Adoption and Children Act 2002 or s 75 Courts Act 2003 (the
   Adoption Act 1976 s 66 alternative omitted), both by S.I. 2011/1045.
-  `ExcludedKind.enactments` changed.
+  `ExcludedKind.enactments` changed. On legislation.gov.uk row 6 now begins
+  with a stray "or" (QA note: A1, trivial).
+* r 2.1(2) table, row 2: both sources print "Supreme Court Act 1981". By
+  Constitutional Reform Act 2005 Sch 11 para 1(2) and s 140(1)(c) the words
+  have read "Senior Courts Act 1981" since 1 Oct 2009; legislation.gov.uk
+  has not applied the change (QA note: A4, medium-high confidence).
 * r 2.3(1): "designated money claim" omitted by S.I. 2022/783 (1 Oct 2022);
   the justice.gov.uk page still prints it. Marked revoked below.
 * r 2.3(1): "Online Procedure Rules" defined (rules made under Chapter 2 of
-  the Judicial Review and Courts Act 2022), S.I. 2026/97 (7 Sep 2026).
+  the Judicial Review and Courts Act 2022), S.I. 2026/97 (7 Sep 2026); not
+  on the justice.gov.uk page (QA note: B1).
+* r 2.3(1): "justices' legal adviser" (inserted by S.I. 2020/100 Sch
+  para 5(2), in force 6 Apr 2020) is not on the justice.gov.uk page (QA
+  note: B1). Not modelled.
 * r 2.3(1): "Business and Property Division at the Rolls Building", "BPD DR"
   and "Business and Property Division" (meanings in r 57A.1) inserted by
   S.I. 2026/817 (1 Oct 2026); already on the justice.gov.uk page.
 * r 2.5 note: "refer a matter for judicial decision taking any step"
   (legislation.gov.uk) vs "... before taking any step" (justice.gov.uk);
-  note text only.
+  note text only. justice.gov.uk is right: S.I. 2022/783 r 3(6) substituted
+  only "to a judge", so legislation.gov.uk has dropped "before" (QA note:
+  A4).
 * rr 2.3 ("judge") and 2.4(1)(a) (ICC Judge) as substituted by
   S.I. 2024/839: both sources agree.
 -/
@@ -120,7 +132,18 @@ art 18 substituted "Courts Act 2003, s.75" in row 5 (for s 40 Matrimonial
 and Family Proceedings Act 1984), omitted the Adoption Act 1976 s 66
 alternative in row 6 and added "or Courts Act 2003, s.75" there; row 6
 cites s 141 of the 2002 Act (S.I. 2005/3515), not s 141(c). The
-justice.gov.uk page still prints the pre-2011 table. -/
+justice.gov.uk page still prints the pre-2011 table. On legislation.gov.uk
+row 6 now begins with a stray "or" (art 18(b)(i) omits "Adoption Act 1976,
+s.66(1) or", which does not match the text; QA note: A1); the list here is
+the intended one.
+
+Row 2: both sites print "Supreme Court Act 1981", and the string above
+follows that printed wording. Constitutional Reform Act 2005 Sch 11
+para 1(2), read with s 140(1)(c), substituted "Senior Courts Act 1981" for
+those words in any enactment, including subordinate legislation, from
+1 Oct 2009, so the current text reads "Senior Courts Act 1981" and
+legislation.gov.uk has not applied the change (QA note: A4, medium-high
+confidence). -/
 def enactments : ExcludedKind → List Enactment
   | insolvency => [⟨"Insolvency Act", 1986, "ss 411 and 412"⟩]
   | nonContentiousProbate => [⟨"Supreme Court Act", 1981, "s 127"⟩]
@@ -606,7 +629,7 @@ def Actor.isJudge : Actor → Bool
 including a Master, Admiralty Registrar, ICC Judge or District Judge".
 
 Modelling choice: puisne and deputy High Court judges and judges of the
-Court of Appeal (who may sit as High Court judges, s 4 Senior Courts Act
+Court of Appeal (who may sit as High Court judges, s 9(1) Senior Courts Act
 1981) count; circuit judges and recorders are treated as not being High
 Court judges unless authorised (an authorised person is modelled as holding
 the office they are authorised to act in). -/
@@ -619,7 +642,7 @@ def JudicialOffice.ofHighCourt : JudicialOffice → Bool
 Court", s 5 County Courts Act 1984).
 
 Modelling choice: every office listed here is treated as being a judge of
-the County Court, as s 5(2) County Courts Act 1984 provides for the senior
+the County Court, as s 5(1)–(2) County Courts Act 1984 provide for the senior
 judiciary, circuit judges, recorders, masters, registrars and district
 judges (this file does not reproduce the statutory list). -/
 def JudicialOffice.ofCountyCourt : JudicialOffice → Bool
@@ -756,7 +779,7 @@ def Territory.inJurisdiction : Territory → Bool
 example : Territory.inJurisdiction .scotland = false := rfl
 
 /-- r 2.3(1): "child" has the meaning given by r 21.1(2), a person under 18
-(local version; Part 21 is not yet formalised). -/
+(local version; this file does not import `CPR/Part21/Main.lean`). -/
 abbrev isChild (ageInYears : Nat) : Prop := ageInYears < 18
 
 /-- r 2.3(3): where the context requires, "the court" means the County

@@ -13,10 +13,14 @@ word-for-word the same on both sites; the only differences are footnote
 markers that justice.gov.uk runs into the text ("Act 20071",
 "Schedule 122", "Regulations4", "Schedule 128", "Schedule 129",
 "Regulations10", "Regulations 201411", "Regulations 200412").
-Both sites share the following slips, which are modelled as written:
-r 85.2(1)(u) numbers two items "(vi)"; r 85.9(4)(b)–(c) speak of "any other
-claimant to controlled goods" and "the enforcement agent" even where the
-goods are executed goods.
+Both sites share the following slips in the official text: r 85.2(1)(u)
+numbers two items "(vi)" (modelled as written; QA note: A1); r 85.9(2) runs
+the debtor's 7 days from "receiving the notice under rule 85.8(3)", a notice
+the debtor never receives (see `exemptApplicationInTime`; QA note: A1).
+r 85.9(4)(b)–(c) speak of "any other claimant to controlled goods" and "the
+enforcement agent", not executed goods or the enforcement officer. That is
+not a slip: paragraph (4) applies only in the County Court, where there are
+no executed goods (QA: candidate checked and not raised).
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -460,7 +464,8 @@ abbrev writValidityExtendedUntil (conclusion : Date) : Date := Part83.part85Expi
 
 Modelling choice: the debtor never receives the r 85.8(3) notice itself
 (it goes to the agent or officer); the period runs from the debtor's receipt
-of the r 85.8(4) notification that the claim is disputed. -/
+of the r 85.8(4) notification that the claim is disputed. Read literally, the
+debtor's 7 days never start (QA note: A1, a slip in the official text). -/
 abbrev exemptApplicationInTime (cal : Calendar) (notified applied : Date) : Prop :=
   withinDaysAfter cal 7 notified applied
 

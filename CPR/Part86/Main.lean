@@ -12,7 +12,7 @@ word-for-word identical (only quotation-mark styles differ). Both print the
 heading of r 86.3 as "Powers of court hearing a stakeholder application"
 and the contents entry as "Powers of the court hearing …", and both read
 "all other persons who, so far as they are aware, asserts a claim" in
-r 86.2(5).
+r 86.2(5) (QA note: A1, a slip in the official text for "assert").
 
 | Rule | Subject | Status |
 |---|---|---|

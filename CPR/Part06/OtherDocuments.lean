@@ -9,7 +9,9 @@ Source: first written from
 "Updated: Thursday, 6 April 2023". Source check (14 December 2026): rr
 6.20–6.29 compared with <https://www.legislation.gov.uk/uksi/1998/3132/part/6>
 (current to 14 December 2026); no differences of substance and no amendment
-after S.I. 2023/105 (which omitted words in r 6.23). The status table for the
+after S.I. 2023/105 (which omitted words in r 6.23), except that in r 6.26
+legislation.gov.uk misplaces the words "within the United Kingdom" inserted
+by S.I. 2011/88 (QA note: A4; justice.gov.uk is right). The status table for the
 whole of Part 6, and its "Source check" section, are in
 `CPR/Part06/ClaimForm.lean`.
 

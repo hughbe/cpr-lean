@@ -30,12 +30,19 @@ Checked 14 Dec 2026 against
 changes known to be in force on or before 14 December 2026"; outstanding
 changes listed are only rr 77.1A(c) and 77.2A, S.I. 2026/97). No differences
 of substance. Wording only:
-* r 5.4A(1): legislation.gov.uk keeps the original words "section 42 of the
-  Supreme Court Act 1981"; the justice.gov.uk page has "Senior Courts Act
-  1981", the Act's name since 1 Oct 2009. Same provision.
-* r 5.5: (1)(a) "the use of an electronic filing and case management
-  system" and new (2)(d) inserted by S.I. 2025/893 (1 Oct 2025); both
-  sources agree and `ElectronicFilingPD` already models (2)(d).
+* r 5.4A(1): legislation.gov.uk prints "section 42 of the Supreme Court Act
+  1981"; the justice.gov.uk page has "Senior Courts Act 1981", which is
+  right. Constitutional Reform Act 2005 Sch 11 para 1(2), read with
+  s 140(1)(c), substituted "Senior Courts Act 1981" for those words in any
+  enactment, including subordinate legislation, from 1 Oct 2009, and
+  legislation.gov.uk has not applied the change (QA note: A4, medium-high
+  confidence). Same provision either way.
+* r 5.5: words in (1)(a) ("the use of an electronic filing and case
+  management system") substituted and new (2)(d) inserted by S.I. 2025/893
+  (1 Oct 2025); both sources agree in substance and `ElectronicFilingPD`
+  already models (2)(d). S.I. 2025/893 omitted the "and" after (2)(b) and
+  inserted none, so on legislation.gov.uk the list has no "and" before (d)
+  (QA note: A1, trivial); the justice.gov.uk page adds one after (c).
 -/
 
 namespace CPR
@@ -151,8 +158,11 @@ end FileDocument
 
 /-- The two statutory powers to restrict vexatious proceedings. -/
 inductive VexatiousPower
-  /-- s 42 Senior Courts Act 1981 (cited in r 5.4A(1) on legislation.gov.uk
-  by its former name, the Supreme Court Act 1981). -/
+  /-- s 42 Senior Courts Act 1981. legislation.gov.uk prints r 5.4A(1) with
+  the former name, "Supreme Court Act 1981", but CRA 2005 Sch 11 para 1(2)
+  (with s 140(1)(c)) changed those words from 1 Oct 2009; legislation.gov.uk
+  has not applied the change, and justice.gov.uk's "Senior Courts Act 1981"
+  is right (QA note: A4, medium-high confidence). -/
   | s42SeniorCourtsAct1981
   /-- s 33 Employment Tribunals Act 1996. -/
   | s33EmploymentTribunalsAct1996

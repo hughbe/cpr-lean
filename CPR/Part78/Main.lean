@@ -50,7 +50,8 @@ CPR, and the pre-revocation text is out of scope).
 | r 78.25 | MSEOs: foreign currency | revoked (saved: reg 27(1), (3), (4)) |
 | rr 78.26–78.28 | Mediation evidence | revoked (saved: reg 27(1), (4)) |
 
-Counts (28 rules): revoked 28; the saving is formalised (`savedRules`).
+Counts (28 rule numbers; rr 78.5A and 78.5B, inserted by S.I. 2017/889, are
+not counted separately): revoked 28; the saving is formalised (`savedRules`).
 
 Modelling choices are flagged below. Nothing could not be fetched; the
 content of Article 67 of the withdrawal agreement was not fetched and is

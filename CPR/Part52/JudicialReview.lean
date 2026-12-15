@@ -175,7 +175,9 @@ which is what is used here.
 
 Source check (14 December 2026): the legislation.gov.uk revised text of
 r 52.11(3) still reads "under rule 52.6(2)" (no amendment recorded), so the
-cross-reference is unchanged and this modelling choice stands. -/
+cross-reference is unchanged and this modelling choice stands. The slip is
+in the official text and dates from S.I. 2016/788, Sch, as made (QA note:
+A1). -/
 abbrev mayDirectNoEffect (realProspect otherCompellingReason : Bool) : Prop :=
   realProspect = true ∨ otherCompellingReason = true
 

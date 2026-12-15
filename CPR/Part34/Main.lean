@@ -62,7 +62,12 @@ changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 34).
 No differences of substance: rr 34.1–34.21 incl. r 34.7A and r 34.13A match
 the page (r 34.13(1)(b) and the EU words in r 34.16(1) omitted by
-S.I. 2019/521 were already absent). Parts 23 and 32 are now built, but the
+S.I. 2019/521 were already absent). The page prints the r 34.16(2)
+definition of "the Hague Evidence Convention" without its letter "(b)" and
+the preceding "and", and its footnote says S.I. 2019/521 omitted that
+sub-paragraph; legislation.gov.uk shows it in force as r 34.16(2)(b), with
+words inserted by S.I. 2020/747 r 9(3) (31.12.2020) (QA note: B1; no effect
+on the model). Parts 23 and 32 are now built, but the
 plain-field stand-ins (the r 34.17(2)(a) Part 23 application notice with
 written evidence; the r 34.8(7) witness statement or summary) are kept and
 match the current text.

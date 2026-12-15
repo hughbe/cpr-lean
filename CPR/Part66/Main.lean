@@ -277,7 +277,9 @@ inductive MoneyOrder
   | thirdPartyDebt
   /-- (b) appointment of a receiver (Part 69). -/
   | receiver
-  /-- (c) appointment of a sequestrator (RSC Order 45). -/
+  /-- (c) appointment of a sequestrator (RSC Order 45). RSC Order 45 was
+  omitted on 6 April 2014 (S.I. 2014/407, r 37(b)); sequestration is now
+  governed by Parts 81 and 83, so the reference is stale (QA note: A2). -/
   | sequestrator
   deriving DecidableEq, Repr
 

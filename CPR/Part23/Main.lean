@@ -47,8 +47,12 @@ text modelled here. Amendments since 2023, all already reflected:
   (`PaperOrder.statedTotallyWithoutMerit`, `PaperOrder.oralHearing`).
 * The rest of the Part as amended by S.I. 2023/788 r 14 (1 October 2023).
 
-Only drafting differences remain (the r 23.8 heading reads "dealt with"
-in the body and "decided" in the table of contents on both sites).
+Only drafting differences remain. The r 23.8 heading substituted by
+S.I. 2023/788 r 14(8) reads "Applications which may be decided without a
+hearing". legislation.gov.uk still prints "dealt with" in the body heading
+but "decided" in the table of contents (QA note: A4, an editorial slip on
+legislation.gov.uk). justice.gov.uk reads "decided" in both places, with a
+stray "with" ("decided with without a hearing").
 -/
 
 namespace CPR

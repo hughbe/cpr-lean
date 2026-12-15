@@ -9,7 +9,8 @@ for URLs and the rule-status table of the whole Part. This file type-checks
 on its own. Re-checked 14 Dec 2026 against legislation.gov.uk and the
 current PD 45 page: no difference of substance in Sections IV–V or
 Tables 10–11 (r 45.40(3) reads "determine", as substituted by S.I. 2024/839
-r 11(5); r 45.37 still numbers both limbs "(i)").
+r 11(5); r 45.37 still numbers both limbs "(i)", as in S.I. 2023/572 Sch 3
+as made: QA note A1).
 
 Section IV covers claims that have been or should have been started under
 Part 8 in accordance with PD 49F (the Stage 3 Procedure) under the RTA

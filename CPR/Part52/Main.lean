@@ -78,23 +78,29 @@ Checked 14 December 2026 against the legislation.gov.uk revised text of
 Part 52 ("up to date with all changes known to be in force on or before
 14 December 2026"). Its "outstanding changes" box lists only rr 77.1A(c)
 and 77.2A (S.I. 2026/97), which are not in Part 52. Differences from the
-justice.gov.uk page (updated 1 October 2023, but already carrying the 2024
-and 2025 amendments) and changes made:
+justice.gov.uk page (updated 1 October 2023, but already carrying the
+2024–2026 amendments) and changes made:
 
 * r 52.3(2)–(3): legislation.gov.uk has the words "or the appeal is of a
   decision that is within rule 62.10A" in r 52.3(2) (inserted 1.10.2026 by
-  S.I. 2026/817, r 11(1)); justice.gov.uk has them in r 52.3(3). Modelled
-  as in legislation.gov.uk: new `venueAllowedArb`, and
+  S.I. 2026/817, r 11(1)); justice.gov.uk has them in r 52.3(3).
+  legislation.gov.uk is right: S.I. 2026/817, r 11(1) as made amends
+  r 52.3(2) (QA note: B2, justice.gov.uk error). The words are not in
+  r 52.3(3), which therefore still offers a further application to the
+  appeal court for a r 62.10A decision (QA note: A3). Modelled as in
+  legislation.gov.uk: new `venueAllowedArb`, and
   `furtherApplicationAvailable` no longer depends on its (retained)
   r 62.10A argument.
 * r 52.4(4): "Business and Property Division" (S.I. 2026/817, r 11(2),
-  1.10.2026; justice.gov.uk: "Business and Property Division lists");
+  1.10.2026; justice.gov.uk: "Business and Property Division lists",
+  keeping the word "lists" that the substitution removed: QA note B2);
   docstring only.
 * r 52.3A(2): omitted 1.10.2024 (S.I. 2024/839, r 13(2)); the
   justice.gov.uk page already omits it and the model never used it.
 * r 52.11(3) (in `JudicialReview.lean`): legislation.gov.uk still refers to
   "the test for the grant of permission to appeal under rule 52.6(2)"; the
-  existing modelling choice (use the r 52.6(1) test) stands.
+  existing modelling choice (use the r 52.6(1) test) stands (QA note: A1;
+  present in S.I. 2016/788, Sch, as made).
 * r 52.12(2) "Except where rule 62.10A(3) applies" (words substituted
   1.10.2026 by S.I. 2026/817, r 11(3)) and r 52.12(3) as amended by
   S.I. 2025/893 (1.10.2025): same on both sites; no change.
@@ -412,7 +418,8 @@ for which the permission of the court that made it is required).
 Source check: r 52.3(2), words "or the appeal is of a decision that is
 within rule 62.10A" inserted with effect from 1 October 2026 by
 S.I. 2026/817, rr 1(3), 11(1). legislation.gov.uk places these words in
-r 52.3(2); the justice.gov.uk page places them in r 52.3(3). The
+r 52.3(2), as r 11(1) of the instrument as made directs; the justice.gov.uk
+page wrongly places them in r 52.3(3) (QA note: B2). The
 legislation.gov.uk text is modelled: r 52.3(2) does not apply to a
 r 62.10A decision, and r 62.10A(2) instead requires the application to be
 made to the court which made the decision (at the decision hearing or an
@@ -443,7 +450,8 @@ by S.I. 2026/817, r 11(1) are in r 52.3(2), not here (the justice.gov.uk page
 puts them in r 52.3(3)). The `within6210A` argument is kept so that the
 signature is stable, and no longer affects the result. (In practice a
 r 62.10A decision needs the permission of the court that made it, so no
-"further application" arises; but r 52.3(3) itself does not say so.) -/
+"further application" arises; but r 52.3(3) itself does not say so, and
+read literally it conflicts with r 62.10A(2): QA note A3.) -/
 def furtherApplicationAvailable (d : Decision) (_within6210A : Bool) : Bool :=
   !d.within1c
 

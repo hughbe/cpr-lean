@@ -43,12 +43,18 @@ Part 77). The 2023–2026 amendments to Part 8 are:
 
 The one difference between the two sources is r 8.9(b)(i): justice.gov.uk
 prints "rule 14.2 does apply"; legislation.gov.uk reads "rule 14.2 does not
-apply". r 14.2(4)–(5) is the rule under which the claimant files a request
+apply". S.I. 2024/106 r 3 substituted only "rule 14.2 does" for "rules 14.4
+to 14.7 do" and never touched "not", so the justice.gov.uk text never was
+the law (QA note: B2; justice.gov.uk error, not a problem in the rules).
+r 14.2(4)–(5) is the rule under which the claimant files a request
 for judgment on an admission, so the legislation.gov.uk text is the one that
 fits the "therefore" of r 8.9(b). The model already treated judgment by
 request on an admission as unavailable; only the docstring of
 `appliesInPart8` changes and the theorem `no_judgment_on_admission` is
 added. Otherwise no differences of substance.
+
+The legislation.gov.uk contents table has no entry for r 8.2A (QA note: A1,
+minor; justice.gov.uk lists it).
 -/
 
 namespace CPR
@@ -595,7 +601,8 @@ inductive Provision
 
 Source check: r 8.9(b)(i) reads "rule 14.2 does not apply" on
 legislation.gov.uk (words substituted (6.4.2024) by S.I. 2024/106 r 3);
-justice.gov.uk drops the "not". The earlier modelling choice (judgment by
+justice.gov.uk drops the "not", which is a justice.gov.uk error, not a slip
+in the rules (QA note: B2). The earlier modelling choice (judgment by
 request on an admission is unavailable) is now simply the rule text. -/
 def appliesInPart8 : Provision → Bool
   | .part12DefaultJudgment => false

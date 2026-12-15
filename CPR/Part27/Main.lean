@@ -61,7 +61,12 @@ from the justice.gov.uk page:
   value of any claim for damages in respect of those repairs or other work"
   where justice.gov.uk has "any other claim for damages". This is a note, not
   rule text. The operative test is r 26.9(1)(b)(iii) ("any other claim for
-  damages"), which is what `Part26.Claim.repairWithinSmall` models.
+  damages"), which is what `Part26.Claim.repairWithinSmall` models. The
+  legislation.gov.uk wording is the note as made in 1998; the justice.gov.uk
+  wording was never the text of the note (QA note: B2). The official note
+  also misnames the "Renting Home (Wales) Act 2016" in its fourth bullet and
+  closes its parenthesis after both the third and fourth bullets (QA note:
+  A1; present in S.I. 2023/105 r 19(b) as made).
 * The note to r 27.5 referring to "Rule 27.14(3)(d)" appears on
   justice.gov.uk but is omitted on legislation.gov.uk (S.I. 2012/2208
   r 4(a)). Not modelled.

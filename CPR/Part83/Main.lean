@@ -7,7 +7,7 @@ import CPR.Part06.Service
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/83> (stated to be
 up to date to 14 December 2026), cross-checked against
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-83-writs-and-warrants-general-provisions>
-(page "Updated: Monday, 30 January 2017", though its text in fact already
+(page "Updated: Monday, 14 August 2023", though its text in fact already
 includes later amendments, down to the substitution in r 83.9(1)(ca) made
 with effect from 1 October 2026 by S.I. 2026/817).
 
@@ -18,6 +18,8 @@ The two texts agree in substance. Differences (we model legislation.gov.uk):
   "in any other part". r 83.9(1)(b) lacks its closing semicolon on
   justice.gov.uk.
 * r 83.14(2)(c) ends with "." on justice.gov.uk and ";" on legislation.gov.uk.
+  The official text's trailing semicolon may mark a lost sequestration limb
+  (see `deliveryMeans` in `Writs.lean`).
 * justice.gov.uk carries footnote markers after Act names.
 
 "The Act" is the Tribunals, Courts and Enforcement Act 2007; "TCG" means

@@ -20,9 +20,10 @@ presentational:
   "(4)" (a relic of the 2020 substitution).
 
 "The 1971 Act" is the Attachment of Earnings Act 1971. Money is in pence.
-The normal deduction rate and protected earnings rate, and the employer's
-duty to make deductions, are set by the 1971 Act (s 6 and Sch 3), not by
-Part 89, and are not modelled; the employer's obligations that *are* in the
+The normal deduction rate and protected earnings rate (which the order
+specifies under s 6(5) of the 1971 Act), and the employer's duty to make
+deductions (s 6(1) and Sch 3), come from the 1971 Act, not from Part 89, and
+are not modelled; the employer's obligations that *are* in the
 Part (statement of earnings, r 89.6; service, r 89.11; request for a
 consolidated order, r 89.19(9)) are.
 

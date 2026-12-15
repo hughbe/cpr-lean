@@ -61,12 +61,16 @@ outstanding changes listed are rr 77.1A(c) and 77.2A, S.I. 2026/97, outside
 Part 3). Although dated 5 September 2023, the justice.gov.uk page already
 carries the later amendments, and the two texts agree except:
 * r 3.18(c): legislation.gov.uk cross-refers to comments under "rule 3.15(4)
-  or 3.17(3)"; the justice.gov.uk page has "rule 3.17(3)" only. Now
+  or 3.17(3)"; the justice.gov.uk page has "rule 3.17(3)" only, which never
+  was the law (QA note: B2; justice.gov.uk error). Now
   modelled (`CostsManagement.StandardBasisAssessment`, in `Costs.lean`).
 * r 3.16(2) omitted by S.I. 2026/817 (1 Oct 2026); both sources show it as
   omitted. Never modelled; only docstrings changed.
 * Wording only: r 3.7(8)(a) "at which a claimant" (justice.gov.uk "the
-  claimant"); table-of-contents heading of r 3.5A.
+  claimant"); table-of-contents heading of r 3.5A; r 3.5(3) "deliver the
+  goods" (justice.gov.uk drops "the"); other cosmetic points (QA B3).
+* The legislation.gov.uk contents table has no entries for rr 3.6A and
+  3.15A, both in force (QA note: A1, minor); justice.gov.uk lists r 3.15A.
 Confirmed against legislation.gov.uk, no change needed:
 * r 3.1(2): (bb) renumbered (c), old (c)–(ll) renumbered (d)–(n), new (o)
   "order the parties to engage in alternative dispute resolution" and old

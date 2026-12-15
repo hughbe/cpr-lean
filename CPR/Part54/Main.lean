@@ -10,10 +10,12 @@ Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part54>
 Despite its title, the Part as printed has three Sections: I Judicial Review
 (rr 54.1–54.20), II Planning Court (rr 54.21–54.24) and III Environmental
 Review under the Environment Act 2021 (rr 54.25–54.35). There is no
-statutory review section (the old Section II on s 103A Nationality,
-Immigration and Asylum Act 2002 review has gone) and no rule on transfer to
-the Upper Tribunal: r 54.20 is a general transfer power, with a note pointing
-to Part 30.
+statutory review section (the old Section II, on review under s 101(2)
+Nationality, Immigration and Asylum Act 2002, was omitted on 6 April 2008 by
+S.I. 2007/3543, r 7(d), and the old Section III, on review under s 103A of
+that Act, on 15 February 2010 by S.I. 2009/3390, r 29(c)) and no rule on
+transfer to the Upper Tribunal: r 54.20 is a general transfer power, with a
+note pointing to Part 30.
 
 The Part is split into three files, each type-checking on its own:
 
@@ -88,7 +90,7 @@ justice.gov.uk page (although dated 6 April 2024) already carries the
 * Structure: legislation.gov.uk has the same three Sections (I Judicial
   Review, II Planning Court, III Environmental Review under the Environment
   Act 2021) and **no statutory review Section**, although the Part is still
-  headed "Judicial Review and Statutory Review".
+  headed "Judicial Review and Statutory Review" (QA note: A2).
 * r 54.5(4) and (6A): word inserted and para (6A) (Procurement Act 2023
   s 106(1)–(2)) inserted with effect from 6 April 2026 by S.I. 2026/97,
   r 6; r 54.5(7) (Transport PSO Regulations 2023) inserted 6 April 2024 by
@@ -102,7 +104,10 @@ justice.gov.uk page (although dated 6 April 2024) already carries the
   the table only.
 * Wording only: r 54.1A(1)(a) "a barrister;" (justice.gov.uk "a
   barrister,"); r 54.21(2)(a)(ix) on legislation.gov.uk repeats the words
-  "considers appropriate" (an apparent printing slip); no change.
+  "considers appropriate", an editorial duplication: S.I. 2014/2044, r 9
+  inserted the words, which legislation.gov.uk's "as made" text of
+  S.I. 2014/610 already contains (the printed S.I. lacks them); the law has
+  them once (QA note: A4); no change.
 * No 2024–2026 instrument has added any other Planning Court or
   environmental review rule.
 
@@ -356,7 +361,9 @@ inductive Kind
   | procurementAct (knowledge : Date) (setAsideContractDate : Option Date)
   /-- r 54.5(7): failure to comply with the Public Service Obligations in
   Transport Regulations 2023; `lastDay` is the last day under reg 24(1) of
-  those Regulations, which this project does not model. -/
+  those Regulations (S.I. 2023/1369), which this project does not model.
+  The rule says "public services contract"; the Regulations define "public
+  service contract" (QA note: A1). -/
   | transportPSO (lastDay : Date)
   deriving DecidableEq, Repr
 

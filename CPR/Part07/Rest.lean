@@ -50,6 +50,10 @@ No 2025–2026 instrument amends Part 7. The r 7.5(1) table on
 legislation.gov.uk has no fax row and reads "Electronic method" (S.I. 2022/783
 r 8(2)), as `CPR/Part06/Service.lean` assumes. `CPR/Part07/ClaimForm.lean`
 (rr 7.4(1)–(2), 7.5, 7.6) was checked and is unchanged.
+
+The legislation.gov.uk contents table has no entries for rr 7.2A, 7.11 and
+7.12, all in force (QA note: A1, minor; justice.gov.uk lists rr 7.11 and
+7.12).
 -/
 
 namespace CPR

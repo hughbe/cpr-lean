@@ -39,7 +39,10 @@ changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 33).
 No differences of substance (rr 33.1–33.9, incl. r 33.3(aa) and r 33.9, as
 on the page; legislation.gov.uk's table of contents omits r 33.9 but the
-rule is in the body). Part 32 is now built; the witness-statement deadline
+rule is in the body). The omission is in the official text, not a
+legislation.gov.uk slip: S.I. 2000/2092 r 15, as made, inserted r 33.9
+without amending the table (QA note: A1). Part 32 is now built; the
+witness-statement deadline
 stand-in is kept as a plain field and matches the current text.
 -/
 

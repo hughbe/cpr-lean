@@ -11,13 +11,16 @@ Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-84en
 word-for-word the same on both sites; the only differences are cosmetic:
 
 * r 84.7: legislation.gov.uk prints "those Regulations-—" (stray hyphen
-  before the dash); justice.gov.uk "those Regulations—".
+  before the dash); justice.gov.uk "those Regulations—". The hyphen is in
+  S.I. 2014/407 as made, so it is a slip in the official text (QA note: A1).
 * justice.gov.uk prints footnote markers run into the text (e.g.
   "Act 20071", "Schedule 125for" in r 84.13(1)); legislation.gov.uk has
   none, and has "Schedule 12 for".
 * legislation.gov.uk's contents table lists only rr 84.1–84.16 (Section IV,
   rr 84.17–84.20, inserted by S.I. 2014/482, is in the body but not the
-  table); justice.gov.uk's table lists all twenty rules.
+  table); justice.gov.uk's table lists all twenty rules. S.I. 2014/482 did
+  not amend the contents table, so the gap is in the official text, not a
+  legislation.gov.uk error (QA note: A1).
 * r 84.18(2) "Civil National Business Centre" (S.I. 2023/788) and "approved
   form" (S.I. 2022/783), r 84.20(2) "approved form" (S.I. 2022/783): same
   words on both sites; legislation.gov.uk marks them as substituted.

@@ -10,14 +10,16 @@ date to 14 December 2026). The texts agree; the justice.gov.uk page already
 reads "a Property, Trusts and Probate List of the Business and Property
 Division" in r 64.1(3) (the wording substituted from 1 October 2026 by
 S.I. 2026/817). The only differences are the section headings ("SECTION I:"
-on legislation.gov.uk, "I" on justice.gov.uk).
+on legislation.gov.uk, "I" on justice.gov.uk) and the footnotes: none of the
+three legislation.gov.uk footnotes matches its marker (QA note: A4).
 
 Both texts still refer to "the Charities Act 1993" and "the Charity
 Commissioners for England and Wales" (r 64.5(2)). The 1993 Act has been
 replaced by the Charities Act 2011 (s 115 now governs charity proceedings)
-and the Commissioners by the Charity Commission; that is a matter of
-statutory interpretation outside the rule text, which is modelled as it
-stands.
+and the Commissioners by the Charity Commission; the references still work
+through the Interpretation Act 1978 and transitional provisions, but they
+are stale references in the official text (QA note: A2). The rule text is
+modelled as it stands.
 
 **Beddoe applications.** The rules do not mention them. A trustee's
 application for directions whether to bring, defend or pursue litigation is

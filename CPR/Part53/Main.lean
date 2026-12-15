@@ -40,11 +40,11 @@ justice.gov.uk text the file was written from:
   the justice.gov.uk page and this file already use that wording.
 * r 53.5(2): legislation.gov.uk still reads "rules 24.4 (procedure), 24.5
   (evidence) and 24.6 (directions)", with no amendment recorded since Part 24
-  was substituted on 1 October 2023 (S.I. 2023/572). The headings remain
-  those of the old Part 24 (current headings: 24.4 "Timing of applications
-  and hearing", 24.5 "Application notice and evidence", 24.6 "Disposal of
-  applications"); the existing modelling choice on `appliedPart24Rules`
-  stands.
+  was substituted on 1 October 2023 (S.I. 2023/788, r 1(1), Sch 2). The
+  headings remain those of the old Part 24 (current headings: 24.4 "Timing
+  of applications and hearing", 24.5 "Application notice and evidence",
+  24.6 "Disposal of applications"); the existing modelling choice on
+  `appliedPart24Rules` stands (QA note: A2).
 -/
 
 namespace CPR

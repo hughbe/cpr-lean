@@ -21,9 +21,11 @@ the text modelled) cross-checked against
 r 58.16 inserted from 1 October 2026 by S.I. 2026/817).
 
 Differences between the two texts (none of substance):
-* r 58.4(2): legislation.gov.uk reads "Rule 30.5 applies applies" (an
-  editorial artefact of the 2006 substitution); justice.gov.uk "Rule 30.5
-  applies".
+* r 58.4(2): legislation.gov.uk reads "Rule 30.5 applies applies";
+  justice.gov.uk "Rule 30.5 applies", which is the law. S.I. 2005/3515, r 14
+  (6 April 2006), substituted "Rule 30.5 applies" for the whole phrase "Rule
+  30.5(3) applies", so the second "applies" is a legislation.gov.uk editorial
+  error (QA note: A4; the same error is in r 59.3).
 * r 58.9: justice.gov.uk numbers the single paragraph "(1)"; legislation.gov.uk
   has no paragraph number.
 * r 58.16: justice.gov.uk prints no heading in the body (the contents table

@@ -84,9 +84,15 @@ from justice.gov.uk:
   (see above). The model already read it as the breakdown; docstrings
   updated, no definition changed.
 * r 47.18(5): legislation.gov.uk has the same "Where paragraph (3) does not
-  apply" wording, so the modelling choice in `Rest.lean` stands.
+  apply" wording (QA note: A1), so the modelling choice in `Rest.lean` stands.
+* Section VI heading: legislation.gov.uk reads "... LSC Funded Client or [,
+  an Assisted Person or Person to Whom Legal Aid is Made Available] ...". S.I.
+  2013/534 Sch para 2(c)(i) substituted those words for "or an Assisted
+  Person", but legislation.gov.uk kept the replaced "or": a legislation.gov.uk
+  error, not a slip in the Rules (QA note: A4). justice.gov.uk applies the
+  amendment correctly.
 * Otherwise only typography (headings in title case, "District Judge"
-  capitalised, Section VI heading punctuation). No differences of substance.
+  capitalised). No differences of substance.
 
 PD 47 (justice.gov.uk page, still "Updated: Wednesday, 6 April 2022"):
 para 14.1 (£75,000) and para 10.7 (£80 plus the court fee) unchanged; none
@@ -273,8 +279,8 @@ structure NoticeOfCommencement where
   /-- (1)(b) a copy or copies of the bill of costs as PD 47 requires. -/
   billServed : Bool
   /-- (1)(c) PD 47 requires "a breakdown of the costs claimed for each phase
-  of the proceedings" (full text from legislation.gov.uk; Source check
-  14 Dec 2026). -/
+  of the proceedings" (full text from legislation.gov.uk, current to
+  11 Dec 2026; Source check 14 Dec 2026). -/
   breakdownRequired : Bool
   /-- The breakdown was served. -/
   breakdownServed : Bool
@@ -554,7 +560,8 @@ example : (jan2024.commencementDelay
 /-- r 47.8(4)–(5): where the costs are payable out of the Community Legal
 Service Fund or by the Lord Chancellor under LASPO Part 1, r 47.8 applies with
 the solicitor as receiving party and the Commission or the Lord Chancellor as
-paying party. -/
+paying party. (r 47.8(4) still names the Legal Services Commission, abolished
+on 1 April 2013 by LASPO s 38: QA note A2.) -/
 inductive LegalAidPayer
   | legalServicesCommission
   | lordChancellor

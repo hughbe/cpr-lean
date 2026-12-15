@@ -362,8 +362,10 @@ theorem no_permission_unless_proper_place (a : PermissionApplication)
 Source check: r 6.37(5)(b) now reads only "it may give directions about the
 method of service" (words substituted by S.I. 2022/783 r 7(5), 1.10.2022).
 The former limb (5)(b)(ii), permission to serve other documents out of the
-jurisdiction, still printed on justice.gov.uk, is gone: under r 6.38 (as
-substituted by S.I. 2022/783 r 7(6)) such documents need no permission. The
+jurisdiction, is gone: under r 6.38 (as substituted by S.I. 2022/783
+r 7(6)) such documents need no permission. justice.gov.uk prints the new
+words followed by the old limbs (i)–(ii), a splice that never was the law
+(QA note: B2; justice.gov.uk error). The
 field `otherDocumentsPermitted` is therefore replaced by
 `methodDirectionsGiven`. -/
 structure PermissionOrder where

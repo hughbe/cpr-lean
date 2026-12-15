@@ -60,7 +60,7 @@ flag that the Part 23 route was used.
 Checked 14 December 2026 against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/25>, which for this
 Part states it is "up to date with all changes known to be in force on or
-before **12** December 2026" (two days short of the other Parts; outstanding
+before **12** December 2026" (two days short of most other Parts; outstanding
 effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). Confirmed:
 the whole Part was substituted by S.I. 2025/106 r 1(1) and Sch. with effect
 from 6 April 2025, in the six-Section form modelled here; interim payments are

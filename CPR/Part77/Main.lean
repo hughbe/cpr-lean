@@ -37,8 +37,9 @@ nothing on either source page concerns them.
   (a), although the page prints Section 3 itself.
 * r 77.6(3)(d)(ii): justice.gov.uk says "justices' clerk"; legislation.gov.uk
   "justices' legal adviser" (S.I. 2020/100, from 6 April 2020).
-* r 77.30(1): legislation.gov.uk prints "the clamant"; justice.gov.uk
-  "the claimant". We read "claimant".
+* r 77.30(1): legislation.gov.uk prints "the clamant", as in S.I. 2025/1229
+  as made; justice.gov.uk silently corrects it to "the claimant". We read
+  "claimant". (QA note: A1, a slip in the official text.)
 * Prospective, **not modelled**: S.I. 2026/97 r 7 (interim SCPOs: new
   r 77.1A(c) and r 77.2A, words in rr 77.1(a) and 77.3) comes into force only
   when s 56 of the Border Security, Asylum and Immigration Act 2025 is in

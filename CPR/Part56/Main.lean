@@ -38,16 +38,23 @@ substance**, except:
 
 * r 56.2(3): legislation.gov.uk prints "Practice Direction 55A";
   justice.gov.uk and the amending S.I. 2009/3390, r 31(a), as made, say
-  "Practice Direction 56". Kept as PD 56 (see `Start.proper`); structural.
+  "Practice Direction 56". This is a legislation.gov.uk editorial error,
+  probably taken from r 30 of the same instrument, which substitutes
+  "Practice Direction 55A" in Part 55 (QA note: A4). Kept as PD 56 (see
+  `Start.proper`); structural.
 * r 56.2(4) (omitted 1.6.2004) appears as an omitted paragraph on
   legislation.gov.uk only.
 * r 56.5(1)(b)(ii) and the closing words: "section 116" and "section 78"
   (legislation.gov.uk and S.I. 2022/783) where justice.gov.uk shows
-  "116(2)" and "78(3)" (footnote numbers run into the text). Docstrings
-  corrected; the model is unchanged.
-* Contents table: legislation.gov.uk abbreviates the r 56.3 entry to
-  "Claims under section 24 of the Landlord and Tenant Act 1954"; the rule
-  heading itself is unchanged.
+  "116(2)" and "78(3)": the footnote markers "(b)" and "(c)" of the printed
+  S.I. rendered as plain-text subsection numbers, so the page cites
+  provisions the rule does not (QA note: B2). Docstrings corrected; the
+  model is unchanged.
+* Contents table: legislation.gov.uk still gives the pre-2004 entry
+  "Claims under section 24 of the Landlord and Tenant Act 1954" for r 56.3,
+  because S.I. 2004/1306, r 16, which substituted r 56.3 with its present
+  heading, did not amend the contents table (QA note: A1). The rule heading
+  itself, and the justice.gov.uk contents table, carry the current heading.
 -/
 
 namespace CPR
@@ -114,8 +121,8 @@ S.I. 2009/3390, r 31(a)), but S.I. 2009/3390 r 31(a) as made substitutes
 "Practice Direction 56", which is what the justice.gov.uk page prints.
 
 Modelling choice: we follow the amending instrument as made (PD 56) and
-treat the legislation.gov.uk wording as an editorial slip. Nothing turns on
-it in the model, which leaves r 56.2(3) structural. -/
+treat the legislation.gov.uk wording as an editorial slip (QA note: A4).
+Nothing turns on it in the model, which leaves r 56.2(3) structural. -/
 abbrev Start.proper (s : Start) : Prop :=
   match s.court with
   | .countyCourt => s.enactmentOtherwiseCountyCourt = false
@@ -305,8 +312,8 @@ structure RHWClaim where
   s 116 of the 2016 Act.
 
   Source check: legislation.gov.uk and S.I. 2022/783 as made read
-  "section 116"; the "(2)" on the justice.gov.uk page is a footnote number
-  run into the text. -/
+  "section 116"; the justice.gov.uk page prints "section 116(2)", turning
+  the S.I.'s footnote marker into a subsection number (QA note: B2). -/
   prohibitedConductOrder : Bool
   /-- (1)(b)(iii) one to which the Pre-Action Protocol for Housing
   Disrepair Cases applies. -/
@@ -316,8 +323,9 @@ structure RHWClaim where
   /-- (1)(b) an appeal under s 78 of the 2016 Act.
 
   Source check: legislation.gov.uk and S.I. 2022/783 as made read
-  "section 78"; the "(3)" on the justice.gov.uk page is a footnote number.
-  The field name is kept for stability. -/
+  "section 78"; the justice.gov.uk page prints "section 78(3)", turning the
+  S.I.'s footnote marker into a subsection number (QA note: B2). The field
+  name is kept for stability. -/
   appealS78_3 : Bool
   deriving DecidableEq, Repr
 

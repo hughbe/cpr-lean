@@ -41,7 +41,28 @@ S.I. 2023/105; "admitted liability to pay all the money claimed ..." in
 r 12.3(3)(c)(ii) and r 12.12(6)(d), S.I. 2023/788). The only wording
 difference is r 12.12(6)(d): legislation.gov.uk reads "admitted liability to
 pay all the money claimed and requested time to pay" where justice.gov.uk
-has "but has requested"; `courtSatisfied` already models it that way.
+has "but has requested"; `courtSatisfied` already models it that way. The
+legislation.gov.uk words are exactly those substituted by S.I. 2023/788
+r 5(2), so the justice.gov.uk wording never was the law (QA note: B2; same
+meaning).
+
+Points in the official text itself (QA notes; the same on both sites, and
+present in S.I. 2022/101 Sch 2 as made where noted):
+* r 12.11(b)(i): a stray ";" before the parenthesis, which describes only
+  r 6.32(1) service, not r 6.33(2B) (A1, minor; as made).
+* r 12.12(7) and (10): wording about the Lugano Convention, the Judgments
+  Regulation (Reg 44/2001), Member States and Sch 1 to the Civil Jurisdiction
+  and Judgments Order 2001 that S.I. 2019/521 had removed from the old
+  r 12.11 from 31 Dec 2020 came back in S.I. 2022/101 (A2).
+* r 12.12(9): "the evidence must be way of affidavit" ("by" missing; A1, as
+  made).
+* r 12.12(9)(c)–(d): "Foreign and Commonwealth Office", although the
+  department has been the FCDO since 2020 (A2).
+* r 12.12(9)(d): the time "is extended to two months by section 12(2)"
+  misstates SIA 1978 s 12(2), under which the time begins to run two months
+  after receipt (A1 with A3 effect; see `stateAosLastDay`).
+* r 12.12(10)(e)–(g): "and" after (e) instead of (f), and (g) run on after
+  (f) (A1, trivial; as made).
 -/
 
 namespace CPR
@@ -502,15 +523,18 @@ theorem state_needs_affidavit (a : ApplicationFacts) (hs : a.cases.state = true)
   rintro ⟨-, -, -, h, -⟩
   simp_all
 
-/-- r 12.12(9)(d): where the claim is sent through the FCO, the time for
-acknowledging service is two months; we compute it from the date the claim
-is received at the State's Ministry of Foreign Affairs.
+/-- r 12.12(9)(d): where the claim is sent through the FCO, the rule says the
+time for acknowledging service "is extended to two months"; we compute that
+from the date the claim is received at the State's Ministry of Foreign
+Affairs.
 
-Modelling choice: the rule's parenthesis says the time "is extended to two
-months" by s 12(2) SIA 1978; we read that as ending on the corresponding
-date two months after receipt (r 2.10). (Section 12(2) itself says time
-"begin[s] to run" two months after receipt, which would add the ordinary
-period on top; we follow the rule's wording.) -/
+Modelling choice: this follows the rule's wording, reading it as ending on
+the corresponding date two months after receipt (r 2.10). That wording
+misstates s 12(2) SIA 1978, under which the time "shall begin to run two
+months after" receipt, so the ordinary period runs on top of the two months
+(QA note: A1 with A3 effect; text from S.I. 2022/101 Sch 2). Under the
+statute the last day is later than the date computed here, so an applicant
+relying on the rule's wording could seek judgment too early. -/
 def stateAosLastDay (receivedAtMinistry : Date) : Date := receivedAtMinistry.addMonths 2
 
 example : stateAosLastDay (ofYMD 2025 12 31) = ofYMD 2026 2 28 := by decide

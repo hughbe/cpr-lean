@@ -21,7 +21,12 @@ Differences between the two texts (none of substance):
   "Enforcement".
 * r 60.1(4): both texts still say "Supreme Court Act 1981" (renamed the
   Senior Courts Act 1981 by the Constitutional Reform Act 2005, Sch 11);
-  justice.gov.uk attaches footnote "1981 c.54".
+  justice.gov.uk attaches footnote "1981 c.54". CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those
+  words "wherever they occur in any enactment", and s 140(1)(c) makes
+  "enactment" include subordinate legislation; so where the words were in
+  the CPR on 1 Oct 2009 the law already reads "Senior Courts Act 1981" and
+  legislation.gov.uk has not applied the change (QA note: A4). Words
+  inserted after that date would be a stale reference (A2).
 
 Practice Direction 60 is out of scope (it lists the County Court hearing
 centres of r 60.4(c), examples of TCC claims, and the variations of Part 29

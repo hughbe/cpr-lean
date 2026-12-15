@@ -10,7 +10,8 @@ Inserted by the Civil Procedure (Amendment No. 3) Rules 2025 (S.I.
 14 December 2026), checked against
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part77>
 (the two agree on Section 3 except that legislation.gov.uk prints "clamant"
-in r 77.30(1); we read "claimant"). Sources, prospective amendments and the
+in r 77.30(1), a slip in S.I. 2025/1229 as made that justice.gov.uk silently
+corrects; we read "claimant". QA note: A1). Sources, prospective amendments and the
 table for Sections 1–2 are in `CPR/Part77/Main.lean`; this file shares no
 definitions with it.
 

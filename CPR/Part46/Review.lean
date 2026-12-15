@@ -20,7 +20,8 @@ Checked 14 December 2026 against
 14 December 2026): Sections V–IX are identical in substance to the text
 modelled here (Section IX inserted by S.I. 2023/572 r 16(6), 1 October 2023).
 r 46.23(4)(a) still reads "an order under paragraph (2)" on
-legislation.gov.uk, so the modelling choice below stands. The IPEC overall
+legislation.gov.uk (QA note: A1; present in S.I. 2022/783 r 18(2) as made),
+so the modelling choice below stands. The IPEC overall
 caps (r 46.21(1): £60,000 / £30,000) and the PD 46 para 11.1 Tables A and B
 were rechecked against the current PD 46 page: unchanged. No definition or
 theorem changed.
@@ -341,7 +342,8 @@ structure Proposed where
   payer : Role
   /-- r 46.23(3): the court is satisfied that the conduct of the paying party
   or its legal representative, before or during the proceedings, was
-  unreasonable or improper. -/
+  unreasonable or improper. (The rule says "the conduct of a party"; it is
+  read as the paying party's conduct: QA note A1.) -/
   unreasonableOrImproper : Bool
   deriving Repr
 
@@ -360,7 +362,8 @@ representative receives notice of the order.
 Modelling choice: r 46.23(4)(a) refers to "an order under paragraph (2)",
 but paragraph (2) confers no power; it is read as an order made under
 paragraph (3). Source check: the same cross-reference appears on
-legislation.gov.uk (14 Dec 2026); it has not been corrected. -/
+legislation.gov.uk (14 Dec 2026) and in S.I. 2022/783 r 18(2) as made; it
+has not been corrected (QA note: A1). -/
 abbrev notifiedInTime (cal : Calendar) (repReceived notified : Date) : Prop :=
   withinDaysAfter cal 7 repReceived notified
 

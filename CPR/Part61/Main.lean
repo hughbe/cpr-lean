@@ -12,19 +12,31 @@ amendments of 1 October 2026 made by S.I. 2026/817: "Business and Property
 Division" in r 61.1(2)(b) and the new r 61.14). Cross-checked against
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part61>
 ("Updated: Wednesday, 12 April 2023", although the page already shows the
-2026 text of r 61.1(2)(b) and r 61.14). Differences, all resolved in favour
-of legislation.gov.uk:
+2026 text of r 61.1(2)(b) and r 61.14). Differences (resolved in favour of
+legislation.gov.uk except where stated):
 
 * r 61.1(2)(a), (d): justice.gov.uk reads "Senior Courts Act 1981", the
   legislation text "Supreme Court Act 1981" (the same Act, renamed in 2009).
+  Both sites keep "Supreme Court Act 1981" in r 61.4(7)(a) and r 61.11(5)(a).
+  CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those
+  words "wherever they occur in any enactment", and s 140(1)(c) makes
+  "enactment" include subordinate legislation; so where the words were in
+  the CPR on 1 Oct 2009 the law already reads "Senior Courts Act 1981" and
+  legislation.gov.uk has not applied the change (QA note: A4). Words
+  inserted after that date would be a stale reference (A2).
 * r 61.10(1): justice.gov.uk reads "must set be made" (garbled); the
   legislation text reads "may be made".
 * r 61.10(2): justice.gov.uk reads "it may –"; the legislation text (as
   substituted 1.10.2021 by S.I. 2021/855) reads "it must set". Modelled as
   "must set".
-* Punctuation only: r 61.4(6) "collision statement case" (legislation) vs
-  "collision statement of case"; r 61.4(7), r 61.11(5) stray "; or" on
-  justice.gov.uk; r 61.9(3)(b) "n a claim" (justice.gov.uk typo).
+* r 61.4(6): the legislation text reads "A collision statement case
+  must—", missing "of", and sub-paragraph (a) lacks its closing ";".
+  Both slips are in S.I. 2023/105 as made (QA note: A1). justice.gov.uk
+  reads "collision statement of case".
+* r 61.4(7), r 61.11(5): justice.gov.uk puts "; or" after "unless" and keeps
+  a full stop after "Part 6", leaving the r 6.33 limb unconnected (QA note:
+  B2, a justice.gov.uk error).
+* Typography only: r 61.9(3)(b) "n a claim" (justice.gov.uk typo).
 
 | Rule | Subject | Status |
 |---|---|---|

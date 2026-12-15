@@ -198,7 +198,9 @@ attend (`notSpecified`); it may be a slip for "paragraph (4)", which would
 make that case a provisional assessment. Where (4) and (5) both apply, the
 certificate under (4) is given priority (the court fixes a hearing).
 Source check: legislation.gov.uk (current to 11 Dec 2026) has the same
-"paragraph (3)" wording; the rule has not been amended since S.I. 2013/534. -/
+"paragraph (3)" wording, which dates from old r 47.17(5) and was re-made
+unchanged by S.I. 2013/262; S.I. 2013/534 amended only r 47.18(1) and (3)
+(QA note: A1). -/
 def LegalAidRequest.firstStep (r : LegalAidRequest) : FirstStep :=
   if r.certifiedClientWishesToAttend then .hearing
   else if r.clientInterestNotified then .notSpecified

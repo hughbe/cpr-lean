@@ -76,7 +76,8 @@ Money is in pence throughout.
   73.7(8)" by S.I. 2023/105); the justice.gov.uk page omits it silently.
 * r 73.7(8): justice.gov.uk lacks the final full stop. No difference in
   substance.
-* Both print "judgement" in r 73.7(2).
+* Both print "judgement" in r 73.7(2) (QA note: A1, a slip in the official
+  text).
 -/
 
 namespace CPR

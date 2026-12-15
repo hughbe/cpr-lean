@@ -37,7 +37,9 @@ No differences of substance: r 29.1 "or intermediate track" (S.I. 2023/572)
 and r 29.2(1A) (ADR, S.I. 2024/839, 1.10.2024) were already on the page and
 are modelled. legislation.gov.uk's table of contents uses older headings
 ("Listing questionnaire", "fixing or confirming") but the rule text is the
-same.
+same. The stale entries are in the official text, not a legislation.gov.uk
+slip: S.I. 2002/2058 r 10 and S.I. 2013/1974 r 12 changed the body headings
+of rr 29.6 and 29.8, and no amendment to the table is recorded (QA note: A2).
 -/
 
 namespace CPR
