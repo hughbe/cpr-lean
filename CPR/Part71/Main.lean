@@ -9,7 +9,15 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/71> (up to date to
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part71>
 (page "Updated: Monday, 14 August 2023"). The two texts are the same in substance; the
 legislation.gov.uk text is modelled. (legislation.gov.uk prints the r 71.2(7)
-notice with closing "." after the quotation; nothing turns on it.)
+notice with closing "." after the quotation, justice.gov.uk without; nothing
+turns on it [QA b3-part71].)
+
+## Points in the official text
+
+* r 71.2(2)(b)(ii) [QA r71-2-2-b-ii]: "it must be issued in accordance with
+  section 2 of Practice Direction 70". The practice direction is now
+  Practice Direction 70A and is divided into Sections I and II; Section II is
+  meant. See `IssueCourt.perPD70Section2`, `issueCourt`.
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -91,13 +99,14 @@ inductive IssueCourt
   /-- The court or hearing centre to which proceedings were transferred
   (r 71.2(2)(b)(i)). -/
   | transfereeCourt
-  /-- In accordance with PD 70 section 2 (r 71.2(2)(b)(ii)): judgments made
-  in the Civil National Business Centre. The rule still says "Practice
-  Direction 70"; the PD is now Practice Direction 70A (S.I. 2021/855 updated
-  the name in Part 70 only), so the reference is stale (QA note: A2).
-  "Section 2" corresponds to Section II of that practice direction,
-  "Enforcement proceedings in the Civil National Business Centre"
-  (paras 8.1 onwards). -/
+  /-- In accordance with "section 2 of Practice Direction 70"
+  (r 71.2(2)(b)(ii)): judgments made in the Civil National Business Centre.
+  [QA r71-2-2-b-ii] The practice direction is now Practice Direction 70A
+  (S.I. 2021/855, r 11, renamed it in Part 70 only), and it is divided into
+  "SECTION I – GENERAL" and "SECTION II – ENFORCEMENT PROCEEDINGS IN THE
+  CIVIL NATIONAL BUSINESS CENTRE" (paras 8.1 onwards), not numbered
+  sections. Modelling choice: read as Section II of Practice Direction
+  70A. -/
   | perPD70Section2
   deriving DecidableEq, Repr
 

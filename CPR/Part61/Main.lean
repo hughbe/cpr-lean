@@ -17,27 +17,44 @@ Division" in r 61.1(2)(b) and the new r 61.14). Cross-checked against
 legislation.gov.uk except where stated):
 
 * r 61.1(2)(a), (d): justice.gov.uk reads "Senior Courts Act 1981", the
-  legislation text "Supreme Court Act 1981" (the same Act, renamed in 2009).
-  Both sites keep "Supreme Court Act 1981" in r 61.4(7)(a) and r 61.11(5)(a).
-  CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those
-  words "wherever they occur in any enactment", and s 140(1)(c) makes
-  "enactment" include subordinate legislation; so where the words were in
-  the CPR on 1 Oct 2009 the law already reads "Senior Courts Act 1981" and
-  legislation.gov.uk has not applied the change (QA note: A4). Words
-  inserted after that date would be a stale reference (A2).
+  legislation text "Supreme Court Act 1981" (the same Act, renamed in 2009),
+  although (bb), (bc) and (c) of the same paragraph, inserted or amended by
+  S.I. 2019/342, read "Senior Courts Act 1981". Both sites keep "Supreme
+  Court Act 1981" in r 61.4(7)(a) and r 61.11(5)(a). CRA 2005 Sch 11
+  para 1(2) substitutes "Senior Courts Act 1981" for those words "wherever
+  they occur in any enactment", and s 140(1)(c) makes "enactment" include
+  subordinate legislation; the words were in the CPR on 1 October 2009, so
+  the law already reads "Senior Courts Act 1981" and legislation.gov.uk has
+  not applied the change [QA r61-1-2-r61-4-7-r61-11-5].
+* r 61.1(2)(bb): "the Admiralty Registrar" is defined by reference to
+  "s.91(1) of the Act", but Part 61 does not define "the Act"; the Senior
+  Courts Act 1981, named earlier in the same sub-paragraph, is meant
+  [QA r61-1-2-bb].
 * r 61.10(1): justice.gov.uk reads "must set be made" (garbled); the
-  legislation text reads "may be made".
-* r 61.10(2): justice.gov.uk reads "it may –"; the legislation text (as
-  substituted 1.10.2021 by S.I. 2021/855) reads "it must set". Modelled as
-  "must set".
+  legislation text reads "may be made". r 61.10(2): justice.gov.uk reads
+  "it may –"; the legislation text (as amended 1.10.2021 by S.I. 2021/855,
+  r 10) reads "it must set". justice.gov.uk has applied the change to the
+  wrong paragraph [QA r61-10-1-2]. Modelled as "must set"
+  (`SaleOrder.compliant` in `CPR/Part61/Arrest.lean`).
 * r 61.4(6): the legislation text reads "A collision statement case
-  must—", missing "of", and sub-paragraph (a) lacks its closing ";".
-  Both slips are in S.I. 2023/105 as made (QA note: A1). justice.gov.uk
-  reads "collision statement of case".
+  must—", missing "of", and sub-paragraph (a), "be in a form set out in
+  Practice Direction 61", lacks its closing ";". Both slips are in
+  S.I. 2023/105 as made [QA r61-4-6]. justice.gov.uk reads "collision
+  statement of case" but also lacks the ";".
 * r 61.4(7), r 61.11(5): justice.gov.uk puts "; or" after "unless" and keeps
-  a full stop after "Part 6", leaving the r 6.33 limb unconnected (QA note:
-  B2, a justice.gov.uk error).
-* Typography only: r 61.9(3)(b) "n a claim" (justice.gov.uk typo).
+  a full stop after "Part 6", leaving the r 6.33 limb unconnected
+  [QA r61-4-7-r61-11-5].
+* r 61.4(7)(b): legislation.gov.uk runs the closing words into
+  sub-paragraph (b): "(b)the defendant has submitted to or agreed to submit
+  to the jurisdiction; andthe court gives permission in accordance with
+  [Section IV] of Part 6 [; or]". justice.gov.uk sets "the court gives
+  permission ..." on a line of its own, and legislation.gov.uk does the same
+  for the parallel words of r 61.11(5) [QA r61-4-7-b-layout]
+  (`ServiceOut.allowed`).
+* Typography only on justice.gov.uk: r 61.9(3)(b) "n a claim", a stray ")"
+  in r 61.9(1)(a)(ii), "Omitted" where legislation.gov.uk shows dots, no
+  body heading for r 61.14, and footnote numbers run into the text
+  ("Act 19811") [QA b3-part61].
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -279,7 +296,9 @@ theorem collisionDefenceInTime_iff (cal : Calendar) (served filed : Date) :
   simp [collisionDefenceLastDay]
 
 /-- r 61.4(6): a collision statement of case must be in the PD 61 form,
-contain the PD 61 matters, and be verified by a statement of truth. -/
+contain the PD 61 matters, and be verified by a statement of truth.
+The paragraph is printed "A collision statement case must—", and (a) has no
+closing ";" [QA r61-4-6]. -/
 structure StatementContents where
   pdForm : Bool
   pdMatters : Bool
@@ -302,8 +321,18 @@ structure ServiceOut where
   rule6_33 : Bool
   deriving Repr
 
-/-- r 61.4(7). Modelling choice: the layout of r 61.4(7) is read as
-"((a) or (b)) and permission, or (c)". -/
+/-- r 61.4(7): "A claim form in a collision claim in personam may not be
+served out of the jurisdiction unless— (a) ...; or (b) ...; and the court
+gives permission in accordance with Section IV of Part 6; or (c) rule 6.33
+applies."
+
+Source check: legislation.gov.uk prints the closing words run into (b)
+("; andthe court gives permission"), which makes permission look like a
+condition of (b) alone [QA r61-4-7-b-layout]; justice.gov.uk puts "; or"
+after "unless" and a full stop after "Part 6" [QA r61-4-7-r61-11-5].
+
+Modelling choice: r 61.4(7) is read as "((a) or (b)) and permission, or
+(c)", the structure of the parallel r 61.11(5). -/
 abbrev ServiceOut.allowed (s : ServiceOut) : Prop :=
   ((s.withinS22_2 = true ∨ s.submitted = true) ∧ s.permission = true) ∨ s.rule6_33 = true
 

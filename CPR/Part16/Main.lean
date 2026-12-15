@@ -32,10 +32,24 @@ Part 16 is up to date with all changes in force on or before
 S.I. 2023/788, 1 October 2023). The only outstanding changes listed are the
 insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch
 Part 16. **No differences of substance** from the justice.gov.uk text.
-Purely verbal differences: r 16.3(3) reads "Subject to
-paragraphs (3A) and (3AA)" (justice.gov.uk: "paragraph"; the model
-applies both, `PIClaim.pslaThreshold`); r 16.3(3A) reads "they expect"; on
-legislation.gov.uk r 16.2(1A1) is printed before r 16.2(1A).
+
+Points in the official text and on the two sites:
+
+* [QA b3-part16] Verbal differences on justice.gov.uk: r 16.3(3) reads
+  "Subject to paragraph (3A) and (3AA)" where legislation.gov.uk reads
+  "paragraphs" (the model applies both, `PIClaim.pslaThreshold`); r 16.3(3A)
+  reads "the claimant expects" where legislation.gov.uk reads "they expect";
+  r 16.2(1A1) is printed after r 16.2(1A), where legislation.gov.uk prints
+  it before.
+* [QA r16-3-6-d] r 16.3(6)(d) on both sites reads "(under section 6 of the
+  Social Security (Recovery of Benefits Act 1997)": the bracket after
+  "Benefits" is missing. See `Estimate.recoveryOfBenefits`. Separately,
+  r 16.3(3A) reads "pain suffering and loss of amenity", with no comma after
+  "pain", where r 16.3(3) and (3AA) have "pain, suffering and loss of
+  amenity". Wording only.
+* [QA r16-2-annotation-f1] legislation.gov.uk annotation F1 to r 16.2 reads
+  "Rule 16.2(1)(c)-(e) substituted for rule 16(1)(c)-(d)", omitting ".2"
+  from the second reference. No effect on the rule.
 -/
 
 namespace CPR
@@ -90,7 +104,11 @@ structure Estimate where
   /-- (6)(c) a possible counterclaim or set-off. -/
   counterclaimOrSetOff : Nat
   /-- (6)(d) sums the defendant may pay to the Secretary of State under s 6 of
-  the Social Security (Recovery of Benefits) Act 1997. -/
+  the Social Security (Recovery of Benefits) Act 1997.
+
+  [QA r16-3-6-d] The rule prints "Social Security (Recovery of Benefits Act
+  1997)", with the closing bracket after "1997" instead of after "Benefits".
+  Wording only. -/
   recoveryOfBenefits : Nat
   deriving DecidableEq, Repr
 

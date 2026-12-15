@@ -10,24 +10,41 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/72> (up to date to
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part72>
 (page "Updated: Monday, 14 August 2023"). The legislation.gov.uk text is modelled. Differences:
 
-* r 72.7(2)(b): justice.gov.uk reads "in County Court hearing centre
-  proceedings, to any County Court hearing centre"; legislation.gov.uk reads
-  "in County Court proceedings, to any County Court hearing centre". Nothing
-  in the model turns on it.
+* r 72.7(2)(b) [QA r72-7-2-b]: justice.gov.uk reads "in County Court hearing
+  centre proceedings, to any County Court hearing centre"; legislation.gov.uk
+  reads "in [County Court] proceedings, to any [County Court hearing
+  centre]". S.I. 2014/407, r 32(b), substituted "County Court hearing centre"
+  for "county court" without saying which of the two occurrences;
+  legislation.gov.uk applies it to the second and the general substitution
+  in r 4(a)(ii) to the first. Nothing in the model turns on it (`Venue`).
+* Otherwise contents-table and "To the top" formatting only [QA b3-part72].
 
-r 72.2(3) refers to s 40 Senior Courts Act 1981 (printed on both sites under
-its former name, "Supreme Court Act 1981"; CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those
-words "wherever they occur in any enactment", and s 140(1)(c) makes
-"enactment" include subordinate legislation; so where the words were in
-the CPR on 1 Oct 2009 the law already reads "Senior Courts Act 1981" and
-legislation.gov.uk has not applied the change (QA note: A4). Words
-inserted after that date would be a stale reference (A2).) and s 108
-County Courts Act 1984; the conditions they list (s 40(3), s 108(3), checked on
+r 72.2(3) refers to s 40 Senior Courts Act 1981 and s 108 County Courts Act
+1984; the conditions they list (s 40(3), s 108(3), as printed on
 legislation.gov.uk) are modelled because r 72.2(3) cannot be read without
 them. Neither the current text nor Part 72 as made (S.I. 2001/2792, Sch 3)
 contains any "minimum balance" rule for building society accounts: the only
 special treatment of deposit and share accounts is the list of withdrawal
 conditions to be disregarded.
+
+## Points in the official text
+
+* r 72.2(2) [QA r72-2-2]: "an order under paragraph 1" lacks the brackets of
+  "paragraph (1)" (`mayMakeFinalOrder`).
+* r 72.2(3) and note [QA r72-2-3]: both sites print "section 40 of the
+  Supreme Court Act 1981" and, in the note, "Section 40(3) of the Supreme
+  Court Act 1981", as in S.I. 2001/2792, Sch 3, as made. The Constitutional
+  Reform Act 2005, Sch 11 para 1(2), substitutes "Senior Courts Act 1981" for
+  those words "wherever they occur in any enactment", and s 140(1)(c) makes
+  "enactment" include subordinate legislation; so the law already reads
+  "Senior Courts Act 1981", and legislation.gov.uk has not applied the change
+  (`AccountCondition.disregarded`). Rule 70.2A(4)(a) uses "Senior Courts Act
+  1981".
+* r 72.3(1)(b)(ii) [QA r72-3-1-b-ii]: "section 2 of Practice Direction 70",
+  meaning Section II of Practice Direction 70A (`IssueCourt.perPD70Section2`).
+* r 72.9 heading [QA part72-contents-r72-9]: the body heading reads "Effect
+  of final third party order"; the contents entry reads "Effect of final
+  third party debt order", the Part's own term (r 72.2(1)) (`Discharge`).
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -98,7 +115,8 @@ theorem finalOrder_full (t j c : Nat) (h : j + c ≤ t) : finalOrderMax t j c = 
   Nat.min_eq_right h
 
 /-- **r 72.2(2)**: the court will not make a final order without first making
-an interim order under r 72.4(2). -/
+an interim order under r 72.4(2). legislation.gov.uk prints "an order under
+paragraph 1", without the brackets of "paragraph (1)" [QA r72-2-2]. -/
 abbrev mayMakeFinalOrder (interimOrderMade : Bool) : Prop := interimOrderMade = true
 
 /-- Conditions that may apply to withdrawals from an account. -/
@@ -121,9 +139,12 @@ inductive AccountCondition
   | unlisted
   deriving DecidableEq, Repr
 
-/-- **r 72.2(3)** with s 40(3) SCA 1981 / s 108(3) CCA 1984: the conditions
-disregarded in deciding whether money in an account to which those sections
-relate may be the subject of a third party debt order. -/
+/-- **r 72.2(3)** with s 40(3) Senior Courts Act 1981 / s 108(3) CCA 1984: the
+conditions disregarded in deciding whether money in an account to which those
+sections relate may be the subject of a third party debt order. The rule and
+its note cite s 40 under the Act's former name, "Supreme Court Act 1981"; the
+law reads "Senior Courts Act 1981" (Constitutional Reform Act 2005, Sch 11
+para 1(2)), which legislation.gov.uk has not applied [QA r72-2-3]. -/
 def AccountCondition.disregarded : AccountCondition → Bool
   | .unlisted => false
   | _ => true
@@ -165,12 +186,12 @@ inductive IssueCourt
   | makingCourt
   /-- The court to which the proceedings were transferred (r 72.3(1)(b)(i)). -/
   | transfereeCourt
-  /-- In accordance with PD 70 section 2: judgments of the Civil National
-  Business Centre (r 72.3(1)(b)(ii)). The rule still says "Practice
-  Direction 70"; the PD is now Practice Direction 70A, as in r 71.2(2)(b)(ii)
-  (QA note: A2). "Section 2" corresponds to Section II of that practice
-  direction, "Enforcement proceedings in the Civil National Business
-  Centre". -/
+  /-- In accordance with "section 2 of Practice Direction 70": judgments of
+  the Civil National Business Centre (r 72.3(1)(b)(ii)). [QA r72-3-1-b-ii]
+  The practice direction is now Practice Direction 70A, as in
+  r 71.2(2)(b)(ii), and it has Sections I and II, not numbered sections.
+  Modelling choice: read as Section II of Practice Direction 70A,
+  "ENFORCEMENT PROCEEDINGS IN THE CIVIL NATIONAL BUSINESS CENTRE". -/
   | perPD70Section2
   deriving DecidableEq, Repr
 
@@ -461,7 +482,8 @@ inductive Venue
   deriving DecidableEq, Repr
 
 /-- **r 72.7(2)**: High Court proceedings: the RCJ or any district registry;
-County Court proceedings: any County Court hearing centre. -/
+County Court proceedings: any County Court hearing centre. justice.gov.uk
+reads "in County Court hearing centre proceedings" in (b) [QA r72-7-2-b]. -/
 def Venue.validFor : Venue → Proceedings → Bool
   | .royalCourtsOfJustice, .highCourt | .districtRegistry, .highCourt => true
   | .countyCourtHearingCentre, .countyCourt => true
@@ -577,10 +599,15 @@ abbrev outcomeAvailable (interimOrderMade : Bool) : HearingOutcome → Prop
   | .finalOrder => interimOrderMade = true
   | _ => True
 
-/-! ## r 72.9: effect of the final order -/
+/-! ## r 72.9: effect of the final order
+
+The body heading of r 72.9 reads "Effect of final third party order"; the
+contents entry, and the Part's own term (r 72.2(1)), have "final third party
+debt order" [QA part72-contents-r72-9]. -/
 
 /-- The position of a third party who has paid under (or had enforced against
-it) a third party debt order. Amounts in pence. -/
+it) a third party debt order (r 72.9, headed "Effect of final third party
+order" [QA part72-contents-r72-9]). Amounts in pence. -/
 structure Discharge where
   /-- What the third party owed the judgment debtor. -/
   debtToJudgmentDebtor : Nat

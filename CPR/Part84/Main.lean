@@ -10,34 +10,48 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/84> (up to date to
 (page "Updated: Monday, 14 August 2023"). The legislation.gov.uk text is modelled. The rule text is
 word-for-word the same on both sites; the only differences are cosmetic:
 
-* r 84.7: legislation.gov.uk prints "those Regulations-—" (stray hyphen
-  before the dash); justice.gov.uk "those Regulations—". The hyphen is in
-  S.I. 2014/407 as made, so it is a slip in the official text (QA note: A1).
-* justice.gov.uk prints footnote markers run into the text (e.g.
-  "Act 20071", "Schedule 125for" in r 84.13(1)); legislation.gov.uk has
-  none, and has "Schedule 12 for".
-* legislation.gov.uk's contents table lists only rr 84.1–84.16 (Section IV,
-  rr 84.17–84.20, inserted by S.I. 2014/482, is in the body but not the
-  table); justice.gov.uk's table lists all twenty rules. S.I. 2014/482 did
-  not amend the contents table, so the gap is in the official text, not a
-  legislation.gov.uk error (QA note: A1).
+* [QA r84-7] r 84.7: legislation.gov.uk prints "at times other than those
+  permitted by regulation 22(2), (3) or (4) of those Regulations-—" (stray
+  hyphen before the dash); justice.gov.uk "those Regulations—". The hyphen is
+  in S.I. 2014/407 as made, so it is a slip in the official text.
+* [QA b3-part84] justice.gov.uk prints footnote markers run into the text
+  (e.g. "Act 20071", "Schedule 125for" in r 84.13(1)); legislation.gov.uk
+  has none, and has "Schedule 12 for". The r 84.18 heading reads "section 64
+  of the 2007Act" (no space) on legislation.gov.uk, as in S.I. 2014/482 as
+  made; justice.gov.uk "2007 Act".
+* [QA part84-contents-section-iv] legislation.gov.uk's contents table ends
+  at the r 84.16 entry: Section IV (rr 84.17–84.20, inserted by S.I.
+  2014/482 r 4) is in the body but not the table; justice.gov.uk's table
+  lists Section IV and all twenty rules. S.I. 2014/482 did not amend the
+  contents table, so the gap is in the official text.
 * r 84.18(2) "Civil National Business Centre" (S.I. 2023/788) and "approved
   form" (S.I. 2022/783), r 84.20(2) "approved form" (S.I. 2022/783): same
   words on both sites; legislation.gov.uk marks them as substituted.
-* r 84.18 heading: legislation.gov.uk prints "section 64 of the 2007Act"
-  (no space), as does S.I. 2014/482 as made; justice.gov.uk "2007 Act".
 
 Both sites share these slips, all in S.I. 2014/407 or S.I. 2014/482 as made:
-r 84.2(a) "Tribunals Courts and Enforcement Act 2007" (no comma; r 84.1 and
-r 85.2(1)(a) have it); r 84.8(3)(b) "moved to be disposed of" (rr 84.4(3)(b),
-84.6(b), 84.7(b): "moved or otherwise disposed of"); the heading of r 84.9
-("Application for a warrant to enter premises – …") against its contents
-entry ("Application for a warrant allowing reasonable force to enter
-premises – …"); r 84.11(2)(a) "a explanation"; r 84.14(2)(b) "the
-disbursements to which the application relate"; rr 84.18 and 84.20 "the 2007
-Act", which Part 84 does not define (r 84.2(a) defines "the Act");
-r 84.20(3) "the applicant", where the person answering a complaint is the
-certificated person.
+* [QA r84-2-a-r84-18] r 84.2(a) reads "“the Act” means the Tribunals Courts
+  and Enforcement Act 2007" (no comma after "Tribunals"; r 84.1 and
+  r 85.2(1)(a) have it). The Section IV heading ("Proceedings in relation to
+  certificates under section 64 of the 2007 Act") and r 84.18 (heading and
+  paragraph (1)) speak of "the 2007 Act", which Part 84 does not define;
+  r 84.2(a) defines "the Act".
+* [QA r84-8-3-b-r84-11-2-a] r 84.8(3)(b) reads "it is likely that goods of
+  the debtor will be moved to be disposed of" (rr 84.4(3)(b), 84.6(b),
+  84.7(b): "moved or otherwise disposed of"); r 84.11(2)(a) reads "and a
+  explanation of why the enforcement agent has such a belief". Neither is
+  modelled beyond `evidenceOfLikelyRemoval` (r 84.8).
+* [QA part84-contents-r84-9] The heading of r 84.9 reads "Application for a
+  warrant to enter premises – conditions to be satisfied before a warrant may
+  be issued"; its contents entry reads "Application for a warrant allowing
+  reasonable force to enter premises – …". Rule 84.9(1)(a) also covers a
+  warrant under para 15(1) of Schedule 12, which authorises entry with no
+  reference to force, so the contents entry is too narrow.
+* [QA r84-14-2-b] r 84.14(2)(b) reads "the disbursements to which the
+  application relate" (see `Rest.lean`).
+* [QA r84-16-3] r 84.16(3) joins its five items by "or" (see `Rest.lean`).
+* [QA r84-20-3] r 84.20(3) sends the copy of the complaint to "the
+  applicant", where the person answering a complaint is the certificated
+  person (see `Rest.lean`).
 
 Part 84 is applied with modifications to the Court of Protection by the
 Court of Protection Rules 2017 rr 24.2(f), 24.6(1) (legislation.gov.uk
@@ -327,7 +341,8 @@ goods" (rr 84.4(3)(b), 84.6(b), 84.7(b)). r 84.8(3)(b) has different words:
 "moved to be disposed of, in order to avoid the enforcement agent inspecting
 or removing the goods".
 
-Modelling choice: one field, `evidenceOfLikelyRemoval`, stands for the
+[QA r84-8-3-b-r84-11-2-a] Modelling choice: one field,
+`evidenceOfLikelyRemoval`, stands for the
 evidence each rule requires; the narrower wording of r 84.8(3)(b) ("moved to
 be disposed of", against reg 25(4)'s "moved to premises other than relevant
 premises, or otherwise disposed of") is not modelled separately. -/

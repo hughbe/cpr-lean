@@ -87,10 +87,37 @@ substance** from the justice.gov.uk text; the
 justice.gov.uk page (although dated 6 April 2024) carries the
 2026 amendments. Points noted:
 
-* Structure: legislation.gov.uk has the same three Sections (I Judicial
-  Review, II Planning Court, III Environmental Review under the Environment
-  Act 2021) and **no statutory review Section**, although the Part is still
-  headed "Judicial Review and Statutory Review" (QA note: A2).
+* Structure [QA part54-heading]: legislation.gov.uk has the same three
+  Sections (I Judicial Review, II Planning Court, III Environmental Review
+  under the Environment Act 2021) and **no statutory review Section**,
+  although the Part is still headed "[JUDICIAL REVIEW AND STATUTORY REVIEW]"
+  (heading substituted by S.I. 2003/364, r 3, 1 April 2003). "Statutory
+  Review" referred to the review procedures under the Nationality,
+  Immigration and Asylum Act 2002, gone since 2010 (see above); environmental
+  review and Planning Court "statutory challenges" arguably fall under the
+  phrase, but only by coincidence.
+* Contents table [QA part54-contents-r54-8a-r54-11a]: the legislation.gov.uk
+  contents table has no entries for r 54.8A (inserted 6 April 2024 by
+  S.I. 2024/106, r 10(4)) or r 54.11A (inserted 13 April 2015 by
+  S.I. 2015/670, r 10); justice.gov.uk lists "Reply to acknowledgment of
+  service Rule 54.8A" and "Permission decision where court requires a
+  hearing Rule 54.11A".
+* "Supreme Court Act 1981" [QA r54-2-d-r54-3-r54-19]: both sites print the
+  Act's old name in r 54.2(d), in the notes under r 54.3 and in the note
+  under r 54.19(2), while the note on s 31(3C) and r 54.11(ai) say "Senior
+  Courts Act 1981". For words in Part 54 on 1 October 2009 CRA 2005 Sch 11
+  para 1(2) has substituted the new name. See `Remedy.s30Injunction`,
+  `Remedy.monetary` and, in `Procedure.lean`, `QuashingPower`.
+* r 54.3, second note: justice.gov.uk reads "(Section 31(4) of the Supreme
+  Court Act sets out …", without "1981" [QA r54-3-note].
+* r 54.5(7) says "public services contract"; the Regulations it applies
+  define "public service contract" [QA r54-5-7]; see `Kind.transportPSO`.
+* r 54.6(1)(b): justice.gov.uk prints "(b) that he is requesting permission
+  to proceed with a claim for judicial review; and", keeping the "and"
+  omitted by S.I. 2013/262 (annotation F38) [QA r54-6-1-b]; the note after
+  (d) reads "(Rules 46.24 to 46.27 make provision about costs in Aarhus
+  Convention claims.)" on both sites, leaving out r 46.28 [QA r54-6-1-note].
+  See `ClaimFormContents`.
 * r 54.5(4) and (6A): word inserted and para (6A) (Procurement Act 2023
   s 106(1)–(2)) inserted with effect from 6 April 2026 by S.I. 2026/97,
   r 6; r 54.5(7) (Transport PSO Regulations 2023) inserted 6 April 2024 by
@@ -100,14 +127,16 @@ justice.gov.uk page (although dated 6 April 2024) carries the
   (S.I. 2023/572, r 18). Modelled.
 * r 54.19(3) (omitted 2008) and r 54.32(2)–(3) (omitted 6 April 2023,
   S.I. 2023/105, r 28(4)) appear on legislation.gov.uk as omitted
-  paragraphs; the justice.gov.uk page simply leaves them out. Recorded in
-  the table only.
+  paragraphs; the justice.gov.uk page leaves them out silently
+  [QA b3-part54]. Recorded in the table only.
 * Wording only: r 54.1A(1)(a) "a barrister;" (justice.gov.uk "a
-  barrister,"); r 54.21(2)(a)(ix) on legislation.gov.uk repeats the words
-  "considers appropriate", an editorial duplication: S.I. 2014/2044, r 9
-  inserted the words, which legislation.gov.uk's "as made" text of
-  S.I. 2014/610 already contains (the printed S.I. lacks them); the law has
-  them once (QA note: A4); no effect on the model.
+  barrister,") [QA b3-part54]; r 54.21(2)(a)(ix) on legislation.gov.uk reads
+  "any other matter the judge appointed under rule 54.22(2) [considers
+  appropriate] considers appropriate; and", an editorial duplication:
+  S.I. 2014/2044, r 9 inserted the words, which legislation.gov.uk's "as
+  made" text of S.I. 2014/610 already contains (the printed S.I. lacks them);
+  the law has them once, as justice.gov.uk prints [QA r54-21-2-a-ix]; no
+  effect on the model.
 * No 2024–2026 instrument has added any other Planning Court or
   environmental review rule.
 
@@ -265,8 +294,11 @@ inductive Remedy
   | mandatoryOrder
   | prohibitingOrder
   | quashingOrder
-  /-- r 54.2(d): an injunction under s 30 Senior Courts Act 1981
-  (restraining a person from acting in an office). -/
+  /-- r 54.2(d): "an injunction under section 30 of the Supreme Court Act
+  1981 (restraining a person from acting in any office in which he is not
+  entitled to act)". [QA r54-2-d-r54-3-r54-19] Both sites print the Act's
+  old name; CRA 2005 Sch 11 para 1(2) has substituted "Senior Courts Act
+  1981", which the model reads. -/
   | s30Injunction
   | declaration
   | injunction
@@ -285,7 +317,15 @@ def Remedy.permitsJR : Remedy → Bool
   | .declaration | .injunction => true
   | _ => false
 
-/-- r 54.3(2): the money remedies, which may be included but not sought alone. -/
+/-- r 54.3(2): the money remedies, which may be included but not sought alone.
+
+The notes under r 54.3 read "(Section 31(2) of the Supreme Court Act 1981
+sets out the circumstances in which the court may grant a declaration or
+injunction …)" and "(Section 31(4) of the Supreme Court Act 1981 sets out the
+circumstances in which the court may award damages, restitution or the
+recovery of a sum due …)": the Act's old name [QA r54-2-d-r54-3-r54-19].
+justice.gov.uk prints the second note as "Section 31(4) of the Supreme Court
+Act sets out", without "1981" [QA r54-3-note]. -/
 def Remedy.monetary : Remedy → Bool
   | .damages | .restitution | .sumDue => true
   | _ => false
@@ -361,9 +401,14 @@ inductive Kind
   | procurementAct (knowledge : Date) (setAsideContractDate : Option Date)
   /-- r 54.5(7): failure to comply with the Public Service Obligations in
   Transport Regulations 2023; `lastDay` is the last day under reg 24(1) of
-  those Regulations (S.I. 2023/1369), which this project does not model.
-  The rule says "public services contract"; the Regulations define "public
-  service contract" (QA note: A1). -/
+  those Regulations (S.I. 2023/1369; one month, extendable under
+  reg 24(2)), which is not modelled.
+
+  [QA r54-5-7] The rule reads "in deciding to enter into a public services
+  contract or make a general rule"; reg 2 of the Regulations defines "public
+  service contract", and reg 24(1) says "deciding to enter into a public
+  service contract or make a general rule". The words were inserted in that
+  form by S.I. 2024/106, r 10(2)(b). The slip has no effect on the model. -/
   | transportPSO (lastDay : Date)
   deriving DecidableEq, Repr
 
@@ -651,14 +696,25 @@ theorem s106_le_30_days (k : Date) (c : Option Date) : (s106LastDay k c).num ≤
 /-! ## r 54.6: claim form -/
 
 /-- r 54.6(1): what the claim form must state beyond r 8.2, and r 54.6(2)
-(documents required by PD 54A, as one flag). -/
+(documents required by PD 54A, as one flag).
+
+[QA r54-6-1-note] The note after r 54.6(1)(d) reads "(Rules 46.24 to 46.27
+make provision about costs in Aarhus Convention claims.)". Section IX of
+Part 46 runs from r 46.24 to r 46.28; the note leaves out r 46.28 (challenge
+to Aarhus status and the costs of deciding it), while r 25.9(6) and
+r 46.25(1)–(3) give the full range (`aarhus_note_omits_46_28`). S.I. 2023/572,
+r 18 substituted "46.24 to 46.27" for "45.41 to 45.44", a range that had
+already omitted r 45.45 since 2017. Notes are not otherwise modelled. -/
 structure ClaimFormContents where
   /-- r 8.2 contents. -/
   part8Contents : Bool
   /-- (a) name and address of any person the claimant considers an
   interested party. -/
   interestedParties : Bool
-  /-- (b) that the claimant is requesting permission to proceed. -/
+  /-- (b) that the claimant is requesting permission to proceed.
+  [QA r54-6-1-b] The "and" after (b) was omitted when (d) was added
+  (S.I. 2013/262, annotation F38); justice.gov.uk still prints "(b) that he is
+  requesting permission to proceed with a claim for judicial review; and". -/
   requestsPermission : Bool
   /-- (c) any remedy (including any interim remedy) claimed. -/
   remedies : Bool
@@ -676,6 +732,18 @@ Aarhus Convention claim. -/
 abbrev ClaimFormContents.complete (c : ClaimFormContents) : Prop :=
   c.part8Contents = true ∧ c.interestedParties = true ∧ c.requestsPermission = true ∧
     c.remedies = true ∧ (c.aarhusClaim = true → c.aarhusGrounds = true) ∧ c.pd54ADocuments = true
+
+/-- The rules named in the note after r 54.6(1)(d) ("Rules 46.24 to
+46.27"). -/
+def aarhusNoteRules : List String := ["46.24", "46.25", "46.26", "46.27"]
+
+/-- The rules of Part 46 Section IX (Aarhus Convention claims). -/
+def part46SectionIXRules : List String := ["46.24", "46.25", "46.26", "46.27", "46.28"]
+
+/-- **Note to r 54.6(1)** [QA r54-6-1-note]: the range leaves out r 46.28,
+which is in Section IX of Part 46. -/
+theorem aarhus_note_omits_46_28 :
+    "46.28" ∈ part46SectionIXRules ∧ "46.28" ∉ aarhusNoteRules := by decide
 
 /-! ## r 54.7: service of the claim form -/
 

@@ -40,15 +40,30 @@ is **no 2024–2026 amendment to r 39.2** or any other rule of Part 39 (no
 open-justice change in force on or before that date). Differences from the
 justice.gov.uk page (1 October 2023):
 
-* r 39.2(4): the court must order non-disclosure of the identity of any
-  person if necessary "to protect the interests of any person" (substituted
-  by S.I. 2023/788 r 21(2)); the justice.gov.uk page reads "of that person".
-  The person protected need not be the person whose identity is withheld.
-  The `AnonymityApplication` docstrings follow legislation.gov.uk.
-* r 39.4: the descriptive parentheticals differ slightly (legislation.gov.uk:
-  r 28.5 "fixing or confirming the trial date and giving directions", with
-  words omitted by S.I. 2023/572 r 13(b)); the cross-references (rr 28.5,
-  29.8) are the same. No effect on the model.
+* [QA r39-2-4] r 39.2(4): the court must order non-disclosure of the
+  identity of any person if necessary "in order to protect the interests of
+  any person" (substituted by S.I. 2023/788 r 21(2)); the justice.gov.uk page
+  reads "of that person" and prints the paragraph number as "4)". The
+  person protected need not be the person whose identity is withheld. The
+  `AnonymityApplication` docstrings follow legislation.gov.uk.
+* [QA r39-4] r 39.4: legislation.gov.uk reads "rule 28.5 (fixing or
+  confirming the trial date and giving directions ...) or rule 29.8 (setting
+  a trial timetable and ...confirming the trial date or week—multi-track)",
+  the words omitted being "– fast track" (S.I. 2023/572 r 13(b)) and "fixing
+  or" (S.I. 2013/1974 r 16). The page has "fixing or" in the r 29.8
+  parenthetical and not in the r 28.5 one. The cross-references (rr 28.5,
+  29.8) are the same on both sites. No effect on the model.
+
+## Points in the official text
+
+The same on both sites:
+
+* [QA r39-1-1-a] r 39.1(1)(a) defines "hearing" as an occasion "at which a
+  person is, or has the right be, heard" ("to" missing; S.I. 2023/788
+  r 21(1)). See `Occasion.isHearing`.
+* [QA r39-9-4] r 39.9(4) refers to a hearing "held in private under rule
+  39(2)". There is no "rule 39"; the power to sit in private is r 39.2(3).
+  See `TranscriptRequest.entitled` and `literal_r39_9_4_never_applies`.
 -/
 
 namespace CPR
@@ -82,8 +97,12 @@ structure Occasion where
   personsHeardBy : List Medium
   deriving Repr
 
-/-- r 39.1(1)(a) "hearing": a decision "is or may be made by a judge", and a person is, or has
-the right to be, heard by a "means which permits simultaneous communication". -/
+/-- r 39.1(1)(a) "hearing": a decision "is or may be made by a judge", and a
+person "is, or has the right be, heard" by a "means which permits
+simultaneous communication".
+
+[QA r39-1-1-a] The definition lacks "to" before "be, heard"; the model
+reads "has the right to be, heard". -/
 abbrev Occasion.isHearing (o : Occasion) : Prop :=
   o.judgeDecides = true ∧ o.personsHeardBy.any Medium.simultaneous = true
 
@@ -207,7 +226,7 @@ theorem privacy_confined (ps : List HearingPart) (p : HearingPart) (hp : p.inPub
 /-- r 39.2(4): non-disclosure of the identity of any person (S.I. 2022/101
 r 11).
 
-Source check: since S.I. 2023/788 r 21(2) the interests to be protected are
+[QA r39-2-4] Since S.I. 2023/788 r 21(2) the interests to be protected are
 those of "any person", not only of the person whose identity is in issue
 (the justice.gov.uk page still reads "that person"). -/
 structure AnonymityApplication where
@@ -607,12 +626,29 @@ structure TranscriptRequest where
 a non-party may obtain the transcript of a private hearing only if the
 court so orders.
 
-Modelling choice: r 39.9(4) cross-refers to "rule 39(2)" (so on both
-justice.gov.uk and legislation.gov.uk); we read that as a reference to
-r 39.2 (a hearing in private). (QA note: A1, a slip in the official text.) -/
+[QA r39-9-4] r 39.9(4) applies where "the hearing or any part of it was
+held in private under rule 39(2)", on both sites. There is no "rule 39"; the
+power to sit in private is r 39.2(3). Read literally, no hearing is held
+under "rule 39(2)" and paragraph (4) never applies
+(`literal_r39_9_4_never_applies`). Modelling choice: the words are read as a
+reference to r 39.2 (a hearing in private). -/
 abbrev TranscriptRequest.entitled (r : TranscriptRequest) : Prop :=
   r.chargesPaid = true ∧
     (r.requesterIsParty = false ∧ r.hearingInPrivate = true → r.courtOrdered = true)
+
+/-- [QA r39-9-4] r 39.9(3)–(4) read literally: no hearing is "held in
+private under rule 39(2)", so the restriction in paragraph (4) never bites
+and any person who pays the charges may require a transcript. -/
+abbrev TranscriptRequest.entitledLiteral (r : TranscriptRequest) : Prop :=
+  r.chargesPaid = true
+
+/-- [QA r39-9-4] A non-party who pays the charges for the transcript of a
+hearing held in private, without an order of the court: entitled on the
+literal reading, not on the reading adopted. -/
+theorem literal_r39_9_4_never_applies :
+    let r : TranscriptRequest := ⟨false, true, false, true⟩
+    r.entitledLiteral ∧ ¬ r.entitled := by
+  decide
 
 theorem nonparty_private_needs_order (r : TranscriptRequest) (hp : r.requesterIsParty = false)
     (hpriv : r.hearingInPrivate = true) (ho : r.courtOrdered = false) : ¬ r.entitled := by

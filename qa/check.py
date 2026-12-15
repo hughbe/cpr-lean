@@ -1,4 +1,4 @@
-"""Check qa/entries.json.
+"""Check qa/entries.json and its links to the Lean model.
 
     python3 qa/check.py
 
@@ -74,6 +74,34 @@ for e in E:
             name = tok.split()[0].split('.')[-1]
             if re.fullmatch(r"[A-Za-z_][\w'!?]*", name) and name not in current.read_text(encoding='utf-8'):
                 err(e, f'{name} not found in {current.relative_to(ROOT)}')
+
+# Two-way link with the Lean model. Every entry is tagged "[QA <id>]" in a
+# Lean docstring; every tag names an entry, or a B3 line as "[QA b3-partNN]".
+TAG = re.compile(r'\[QA ([a-z0-9]+(?:-[a-z0-9]+)*)\]')
+tags = {}
+for f in sorted((ROOT / 'CPR').rglob('*.lean')):
+    text = f.read_text(encoding='utf-8')
+    rel = str(f.relative_to(ROOT))
+    for t in TAG.findall(text):
+        tags.setdefault(t, set()).add(rel)
+    if re.search(r'QA notes?\b', text):
+        errors.append(f'{rel}: says "QA note" instead of naming an entry with [QA id]')
+b3 = (ROOT / 'qa' / 'text' / 'b3.md').read_text(encoding='utf-8')
+b3parts = {m.lower() for m in re.findall(r'\*\*Part (\d+[A-Z]?):\*\*', b3)}
+for t, files in sorted(tags.items()):
+    m = re.fullmatch(r'b3-part(\d+[a-z]?)', t)
+    if m:
+        if m.group(1).lstrip('0') not in b3parts:
+            errors.append(f'{", ".join(sorted(files))}: [QA {t}] but the B3 list has no line for Part {m.group(1)}')
+    elif t not in ids:
+        errors.append(f'{", ".join(sorted(files))}: [QA {t}] names no entry')
+for e in E:
+    files = tags.get(e.get('id'), set())
+    if not files:
+        err(e, 'not tagged in any Lean file')
+    for f in re.findall(r'`(CPR/[^`]+\.lean)`', e.get('model', '')):
+        if files and f not in files:
+            err(e, f'model names {f}, which has no [QA {e["id"]}] tag')
 
 for x in errors:
     print(x)

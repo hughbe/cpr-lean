@@ -108,7 +108,8 @@ inductive AGTrigger
 /-- r 76.23(1)–(2): the facts bearing on the Secretary of State's duty to
 notify the Attorney General; the duty is
 `ClosedMaterial.AGNoticeFacts.mustNotifyAG` (shared with rr 79.18, 80.19 and
-88.22, which use the same words in paragraph (2)). r 76.23(3): the Attorney
+88.22, whose paragraph (2) has the same structure; r 76.23(2)(a)(i) reads
+"oppose the appeal or application") [QA r76-23-r79-18-r80-19-r88-22]. r 76.23(3): the Attorney
 General "may appoint" (a discretion). r 76.23(4):
 `ClosedMaterial.mayRequestAppointment`. -/
 abbrev AGNotice := AGNoticeFacts AGTrigger

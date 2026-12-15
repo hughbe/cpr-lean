@@ -45,26 +45,44 @@ difference is r 12.12(6)(d): legislation.gov.uk reads "admitted liability to
 pay all the money claimed and requested time to pay" where justice.gov.uk
 has "but has requested"; `courtSatisfied` models it that way. The
 legislation.gov.uk words are exactly those substituted by S.I. 2023/788
-r 5(2), so the justice.gov.uk wording never was the law (QA note: B2; same
-meaning).
+r 5(2), so the justice.gov.uk wording never was the law. The meaning is the
+same [QA r12-12-6-d-justice].
 
-Points in the official text itself (QA notes; the same on both sites, and
-present in S.I. 2022/101 Sch 2 as made where noted):
-* r 12.11(b)(i): a stray ";" before the parenthesis, which describes only
-  r 6.32(1) service, not r 6.33(2B) (A1, minor; as made).
+## Points in the official text
+
+The points below are the same on both sites; where noted they are in
+S.I. 2022/101 Sch 2 as made.
+
+* r 12.11(b)(i): "under rule 6.32(1) or 6.33(2B); (service where permission
+  of the court is not required under the Civil Jurisdiction and Judgments
+  Act 1982);". The ";" before the parenthesis is stray, and the parenthesis
+  describes only r 6.32(1) service; r 6.33(2B) service rests on the 2005
+  Hague Convention or a jurisdiction clause [QA r12-11-b-i]. See
+  `ApplicationCases`.
 * r 12.12(7) and (10): wording about the Lugano Convention, the Judgments
-  Regulation (Reg 44/2001), Member States and Sch 1 to the Civil Jurisdiction
-  and Judgments Order 2001 that S.I. 2019/521 had removed from the old
-  r 12.11 from 31 Dec 2020 came back in S.I. 2022/101 (A2).
-* r 12.12(9): "the evidence must be way of affidavit" ("by" missing; A1, as
-  made).
-* r 12.12(9)(c)–(d): "Foreign and Commonwealth Office", although the
-  department has been the FCDO since 2020 (A2).
-* r 12.12(9)(d): the time "is extended to two months by section 12(2)"
-  misstates SIA 1978 s 12(2), under which the time begins to run two months
-  after receipt (A1 with A3 effect; see `stateAosLastDay`).
-* r 12.12(10)(e)–(g): "and" after (e) instead of (f), and (g) run on after
-  (f) (A1, trivial; as made).
+  Regulation (Council Regulation (EC) No. 44/2001), Member States, "leave"
+  and Schedule 1 to the Civil Jurisdiction and Judgments Order 2001, which
+  S.I. 2019/521 had omitted from the former r 12.11 from 31 December 2020,
+  is in the Part 12 substituted by S.I. 2022/101 [QA r12-12-7-10]. See
+  `ServiceBasis127`.
+* r 12.12(9): "the evidence must be way of affidavit"; "by" is missing (as
+  made) [QA r12-12-9]. See `ApplicationFacts.affidavit`.
+* r 12.12(9)(c)–(d): "sent through the Foreign and Commonwealth Office",
+  although the department has been the Foreign, Commonwealth and Development
+  Office since 2020 [QA r12-12-9-c-d]. See
+  `ApplicationFacts.serviceThroughFCOShown`.
+* r 12.12(9)(d): the time for acknowledging service "is extended to two
+  months by section 12(2) of the Act"; under s 12(2) of the State Immunity
+  Act 1978 the time begins to run two months after receipt [QA r12-12-9-d].
+  See `stateAosLastDay`.
+* r 12.12(10)(e)–(g): "and" follows (e), not (f), and "(g) 'the 2005 Hague
+  Convention' means …" runs on in the same paragraph as (f) (as made)
+  [QA r12-12-10-e-g]. No effect.
+* r 12.12(8)(c): service of a judgment or application notice on a State
+  follows the procedure "for serving a claim form under Section III of
+  Part 6". Since 1 October 2008 service out of the jurisdiction, including
+  r 6.44 on service on a State, has been in Section IV; Section III deals
+  with documents other than the claim form [QA r12-12-8-c]. No effect.
 -/
 
 namespace CPR
@@ -112,7 +130,14 @@ structure Remedies where
   otherRemedy : Bool
   deriving Repr
 
-/-- r 12.11: the cases in which an application is required. -/
+/-- r 12.11: the cases in which an application is required.
+
+[QA r12-11-b-i] r 12.11(b)(i) reads "against a defendant who has been served
+with the claim out of the jurisdiction under rule 6.32(1) or 6.33(2B);
+(service where permission of the court is not required under the Civil
+Jurisdiction and Judgments Act 1982);". The ";" before the parenthesis is
+stray, and the parenthesis fits r 6.32(1) only. The model takes the two rules
+cited (`servedOutWithoutPermission`) and is unaffected. -/
 structure ApplicationCases where
   /-- (a)(i) a claim against a child or protected party. -/
   childOrProtectedParty : Bool
@@ -419,7 +444,12 @@ theorem costs_only_procedure (s : Sought) (h : s.costsOnly = .other) :
 
 /-- r 12.12(6): what the court must be satisfied of, on a request or an
 application. `particularsServed` is evidence of service of the particulars
-other than a certificate of service. -/
+other than a certificate of service.
+
+[QA r12-12-6-d-justice] (d) reads "the defendant has not admitted liability
+to pay all the money claimed and requested time to pay" (S.I. 2023/788
+r 5(2)); justice.gov.uk prints "but has requested time to pay". The meaning
+is the same. -/
 abbrev courtSatisfied (c : Claim) (t : Date) (particularsServed : Bool) : Prop :=
   -- (a) particulars served (a certificate of service is sufficient)
   (c.certificateOfServiceFiled = true ∨ particularsServed = true)
@@ -448,6 +478,54 @@ theorem not_satisfied_once_defence_filed (c : Claim) (t : Date) (p : Bool)
     (h : c.defenceBy t = true) : ¬ courtSatisfied c t p := by
   rintro ⟨-, (⟨-, h', -⟩ | ⟨-, h', -⟩), -⟩ <;> simp_all
 
+/-- r 12.12(7)(a)–(b): the ways of service the paragraph lists. "(a) outside
+the jurisdiction without leave under the Civil Jurisdiction and Judgments Act
+1982, the 2005 Hague Convention, the Lugano Convention or the Judgments
+Regulation; or (b) within the jurisdiction but when domiciled in Scotland or
+Northern Ireland or in any other Convention territory or Member State".
+
+[QA r12-12-7-10] The Lugano Convention (r 12.12(10)(f)), the Judgments
+Regulation (Council Regulation (EC) No. 44/2001, r 12.12(10)(e)), "Convention
+territory" (a territory to which "the Brussels Conventions or Lugano
+Convention apply", r 12.12(10)(b)) and Member State domicile (determined
+under "paragraphs 9 to 12 of Schedule 1 to the Civil Jurisdiction and
+Judgments Order 2001", r 12.12(10)(a)(ii)) ceased to apply on 31 December
+2020, apart from transitional cases, and that Schedule was omitted on that
+date. S.I. 2019/521 had omitted the same wording from the former r 12.11;
+S.I. 2022/101 Sch 2 put it in r 12.12(7) and (10). -/
+inductive ServiceBasis127
+  | outWithoutLeave1982Act
+  | outWithoutLeaveHague2005
+  | outWithoutLeaveLugano
+  | outWithoutLeaveJudgmentsRegulation
+  | withinDomiciledScotlandOrNI
+  | withinDomiciledConventionTerritory
+  | withinDomiciledMemberState
+  /-- Any other service: r 12.12(7) does not apply. -/
+  | other
+  deriving DecidableEq, Repr
+
+/-- r 12.12(7) applies to the service basis (read literally). -/
+def ServiceBasis127.inR12_12_7 : ServiceBasis127 → Bool
+  | .other => false
+  | _ => true
+
+/-- The basis rests on a regime that ceased to apply on 31 December 2020
+(save in transitional cases). -/
+def ServiceBasis127.restsOnEURegime : ServiceBasis127 → Bool
+  | .outWithoutLeaveLugano | .outWithoutLeaveJudgmentsRegulation
+  | .withinDomiciledConventionTerritory | .withinDomiciledMemberState => true
+  | _ => false
+
+/-- Read literally, r 12.12(7) still requires the extra evidence where the
+defendant was served in England and Wales while domiciled in a Member State,
+a basis that rests on the Judgments Regulation and Schedule 1 to the 2001
+Order. -/
+theorem r12_12_7_reaches_member_state :
+    ServiceBasis127.withinDomiciledMemberState.inR12_12_7 = true ∧
+      ServiceBasis127.withinDomiciledMemberState.restsOnEURegime = true := by
+  decide
+
 /-- The facts relevant to r 12.12(2)–(5) and (7)–(12) on an application. -/
 structure ApplicationFacts where
   cases : ApplicationCases
@@ -463,7 +541,8 @@ structure ApplicationFacts where
   noticeRequiredElsewhere : Bool
   /-- r 12.12(7): served out without leave under the 1982 Act etc., or within
   the jurisdiction while domiciled in Scotland, NI or a Convention territory
-  or Member State. -/
+  or Member State: `ServiceBasis127.inR12_12_7` holds of the basis of
+  service [QA r12-12-7-10]. -/
   conventionServiceCase : Bool
   /-- r 12.12(7)(i)–(iii): the evidence establishes power to hear the claim,
   no other court with exclusive jurisdiction, and proper service. -/
@@ -472,10 +551,18 @@ structure ApplicationFacts where
   properlyServedUnderConvention : Bool
   /-- r 12.12(9): State cases — evidence by affidavit setting out the grounds,
   facts excepting the State from immunity (s 1 SIA 1978), service through
-  the FCO (or as agreed), and expiry of the time for acknowledging. -/
+  the FCDO (or as agreed), and expiry of the time for acknowledging.
+
+  [QA r12-12-9] The rule reads "the evidence must be way of affidavit"; "by"
+  is missing. The meaning is clear. -/
   affidavit : Bool
   groundsSetOut : Bool
   immunityExceptionShown : Bool
+  /-- r 12.12(9)(c): "the claim was sent through the Foreign and Commonwealth
+  Office to the Ministry of Foreign Affairs of the State" (or served in the
+  manner agreed). The department has been the Foreign, Commonwealth and
+  Development Office since 2020, before S.I. 2022/101 made this text
+  [QA r12-12-9-c-d]. -/
   serviceThroughFCOShown : Bool
   timeExpiredShown : Bool
   /-- r 12.12(12): delivery of goods without the value alternative — the
@@ -531,23 +618,24 @@ theorem child_needs_litigation_friend (a : ApplicationFacts)
   simp_all
 
 /-- r 12.12(9): against a State, evidence not on affidavit is fatal,
-whichever kind of default is relied on. -/
+whichever kind of default is relied on ("must be way of affidavit"
+[QA r12-12-9]). -/
 theorem state_needs_affidavit (a : ApplicationFacts) (hs : a.cases.state = true)
     (haff : a.affidavit = false) :
     ¬ a.courtMayGiveJudgment := by
   rintro ⟨-, -, -, h, -⟩
   simp_all
 
-/-- r 12.12(9)(d): where the claim is sent through the FCO, the rule says the
-time for acknowledging service "is extended to two months"; we compute that
-from the date the claim is received at the State's Ministry of Foreign
-Affairs.
+/-- r 12.12(9)(d): where the claim is sent through the FCDO, the rule says
+the time for acknowledging service "is extended to two months"; the date is
+computed from the date the claim is received at the State's Ministry of
+Foreign Affairs.
 
 Modelling choice: this follows the rule's wording, reading it as ending on
 the corresponding date two months after receipt (r 2.10). That wording
 misstates s 12(2) SIA 1978, under which the time "shall begin to run two
 months after" receipt, so the ordinary period runs on top of the two months
-(QA note: A1 with A3 effect; text from S.I. 2022/101 Sch 2). Under the
+[QA r12-12-9-d]. The text is from S.I. 2022/101 Sch 2. Under the
 statute the last day is later than the date computed here, so an applicant
 relying on the rule's wording could seek judgment too early. -/
 def stateAosLastDay (receivedAtMinistry : Date) : Date := receivedAtMinistry.addMonths 2

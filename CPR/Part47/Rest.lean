@@ -30,8 +30,10 @@ as applied by r 47.20(4).
 
 Source check (14 December 2026): rr 47.16–47.24 compared with
 <https://www.legislation.gov.uk/uksi/1998/3132/part/47> (current to
-11 December 2026): no differences of substance. r 47.18(5) still reads
-"Where paragraph (3) does not apply" there; see `LegalAidRequest.firstStep`.
+11 December 2026): no differences of substance. Both sites print
+r 47.18(5) as "Where paragraph (3) does not apply" [QA r47-18-5] (see
+`LegalAidRequest.firstStep`) and the r 47.18 heading and r 47.18(1) as
+"Community Legal Services Fund" [QA r47-18-1] (see `LegalAidRequest`).
 -/
 
 namespace CPR
@@ -163,7 +165,13 @@ inductive FirstStep
 
 /-- r 47.18: a request by the solicitor of an LSC-funded client, assisted
 person or legally aided person for assessment of costs payable out of the
-Community Legal Service Fund or by the Lord Chancellor (LASPO Part 1). -/
+Community Legal Service Fund or by the Lord Chancellor (LASPO Part 1).
+
+[QA r47-18-1] The r 47.18 heading and r 47.18(1) say "payable out of the
+Community Legal Services Fund"; the fund established by s 5 of the Access to
+Justice Act 1999 is the "Community Legal Service Fund", the name used in
+r 47.8(4), r 47.19(1), the Section VI heading and the contents table. The
+misspelling does not affect the model, which reads the name as the fund. -/
 structure LegalAidRequest where
   /-- The date the right to detailed assessment arose. -/
   rightArose : Date
@@ -193,17 +201,22 @@ abbrev LegalAidRequest.serviceDutyMet (r : LegalAidRequest) : Prop :=
 
 /-- r 47.18(4)–(5): the court's first step on receipt of the request.
 
-Modelling choice: r 47.18(5) begins "Where paragraph (3) does not apply",
-i.e. where no notice of the client's interest has been given. Read
-literally, that leaves unprovided the case where notice of interest *has*
-been given but the solicitor has not certified that the client wishes to
-attend (`notSpecified`); it may be a slip for "paragraph (4)", which would
-make that case a provisional assessment. Where (4) and (5) both apply, the
-certificate under (4) is given priority (the court fixes a hearing).
-Source check: legislation.gov.uk (current to 11 Dec 2026) has the same
-"paragraph (3)" wording, which dates from old r 47.17(5) and was re-made
-unchanged by S.I. 2013/262; S.I. 2013/534 amended only r 47.18(1) and (3)
-(QA note: A1). -/
+[QA r47-18-5] r 47.18(5) reads "Where paragraph (3) does not apply, the court
+will, on receipt of the request for assessment provisionally assess the costs
+without the attendance of the solicitor, unless it considers that a hearing
+is necessary." Paragraph (3) applies whenever notice of the client's interest
+has been given; paragraph (4) gives a hearing only where the solicitor
+certifies that the client wishes to attend. Where notice of interest has been
+given but there is no certificate, neither (4) nor (5) says what the court
+does. A reference to paragraph (4) would close the gap (compare r 47.19(4)).
+The words date from old r 47.17(5) and were re-made unchanged by
+S.I. 2013/262; S.I. 2013/534 amended only r 47.18(1) and (3).
+
+Modelling choice: the text is read literally, so that case gives
+`notSpecified`; `firstStepIfParagraph4` gives the reading with "paragraph
+(4)", and `firstStep_readings_differ` shows the two apart. Where (4) and (5)
+both apply, the certificate under (4) is given priority (the court fixes a
+hearing). -/
 def LegalAidRequest.firstStep (r : LegalAidRequest) : FirstStep :=
   if r.certifiedClientWishesToAttend then .hearing
   else if r.clientInterestNotified then .notSpecified
@@ -215,6 +228,40 @@ attend, there is always a hearing. -/
 theorem LegalAidRequest.attend_means_hearing (r : LegalAidRequest)
     (h : r.certifiedClientWishesToAttend = true) : r.firstStep = .hearing := by
   simp [firstStep, h]
+
+/-- r 47.18(4)–(5) read with "Where paragraph (4) does not apply" in (5):
+without a certificate the court provisionally assesses unless it considers a
+hearing necessary, whether or not notice of interest was given
+[QA r47-18-5]. -/
+def LegalAidRequest.firstStepIfParagraph4 (r : LegalAidRequest) : FirstStep :=
+  if r.certifiedClientWishesToAttend then .hearing
+  else if r.hearingNecessary then .hearing
+  else .provisionalAssessment
+
+/-- **r 47.18(5) as printed** [QA r47-18-5]: once notice of the client's
+interest has been given, a request without a paragraph (4) certificate has no
+stated procedure. -/
+theorem LegalAidRequest.notice_without_certificate_unprovided (r : LegalAidRequest)
+    (hn : r.clientInterestNotified = true) (hc : r.certifiedClientWishesToAttend = false) :
+    r.firstStep = .notSpecified := by
+  simp [firstStep, hn, hc]
+
+/-- With "paragraph (4)" every request has a stated first step. -/
+theorem LegalAidRequest.firstStepIfParagraph4_specified (r : LegalAidRequest) :
+    r.firstStepIfParagraph4 ≠ .notSpecified := by
+  unfold LegalAidRequest.firstStepIfParagraph4
+  split
+  · decide
+  · split <;> decide
+
+/-- The two readings of r 47.18(5) differ in the usual case [QA r47-18-5]:
+notice of interest given on a request filed on 2 December 2024, no
+certificate, no hearing thought necessary. Read as printed the rule is
+silent; read with "paragraph (4)" the court provisionally assesses. -/
+theorem LegalAidRequest.firstStep_readings_differ :
+    let r : LegalAidRequest := ⟨Date.ofYMD 2024 10 1, Date.ofYMD 2024 12 2, true, true, false, false⟩
+    r.firstStep = .notSpecified ∧ r.firstStepIfParagraph4 = .provisionalAssessment := by
+  decide
 
 /-- r 47.18(7), r 47.19(6): after provisional assessment the court fixes a
 hearing if told, within 14 days after the provisionally assessed bill is

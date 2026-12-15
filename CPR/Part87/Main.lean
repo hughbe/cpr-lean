@@ -13,10 +13,15 @@ texts differ in numbering the Sections: justice.gov.uk calls them I, II,
 III (and r 87.1(2) speaks of "Sections II and III"), legislation.gov.uk calls
 them 1, 2, 3 ("Sections 2 and 3"); justice.gov.uk also runs footnote markers
 into "Family Procedure Rules 2010" (r 87.1) and "County Courts Act 1984"
-(r 87.12(4)(a)). In both texts three contents entries differ from the rule
-headings: r 87.2 ("the writ" / "a writ"), r 87.3 ("by a judge" / "by a
-single judge") and r 87.12 ("or answer a charge" / "or to answer a
-charge"). The words after "Practice Form No. 89 /
+(r 87.12(4)(a)) [QA b3-part87]. In both texts three contents entries differ
+from the rule headings: r 87.2 ("the writ" / "a writ"), r 87.3 ("by a
+judge" / "by a single judge") and r 87.12 ("or answer a charge" / "or to
+answer a charge") [QA b3-part87].
+
+[QA r87-1] In both texts r 87.1 has a paragraph "(2) In Sections 2 and 3—"
+but its opening words, "87.1 This Part contains rules about applications to
+the court as follows —", are not numbered "(1)". The declarations below cite
+the opening words as r 87.1(1). The words after "Practice Form No. 89 /
 91 / 92" in rr 87.8(1), 87.12(2)–(3) were omitted from 1 October 2022 by
 S.I. 2022/783 in both versions.
 
@@ -54,7 +59,8 @@ open Date Part02
 
 /-! ## r 87.1: scope and interpretation -/
 
-/-- r 87.1(1): the writs dealt with by this Part. Section 2 covers the writ
+/-- r 87.1(1) [QA r87-1] (the unnumbered opening words of r 87.1): the
+writs dealt with by this Part. Section 2 covers the writ
 for release; Section 3 the other two. (Applications for release of a minor
 are governed by the Family Procedure Rules 2010: structural note.) -/
 inductive WritKind

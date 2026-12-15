@@ -29,10 +29,14 @@ substituted by S.I. 2022/101, with the r 10.5(1) cross-reference to r 19.13
 substituted by S.I. 2023/105). The page's "outstanding changes" box lists only
 the insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch
 Part 10. No differences of substance from the justice.gov.uk text (for this
-file and for `Acknowledgment.lean`, r 10.3). In r 10.5(1) both
-sites put the "and" after (b) and nothing between (c) and (d), as in
-S.I. 2022/101 (QA note: A1, trivial); all four requirements are modelled
-as cumulative.
+file and for `Acknowledgment.lean`, r 10.3). The r 10.5(1) point below is
+the same on both sites.
+
+## Points in the official text
+
+* r 10.5(1): the "and" follows (b) ("be signed by the defendant or their
+  legal representative or litigation friend; and"), and nothing joins (c)
+  and (d) [QA r10-5-1]. See `Contents.complete`.
 -/
 
 namespace CPR
@@ -233,7 +237,13 @@ structure Contents where
   describedAsIncorrectName : Bool
   deriving Repr
 
-/-- r 10.5(1): is the acknowledgment complete? -/
+/-- r 10.5(1): is the acknowledgment complete?
+
+[QA r10-5-1] legislation.gov.uk prints "(b) be signed by the defendant or
+their legal representative or litigation friend; and (c) include the
+defendant’s address for service; (d) set out the defendant’s name in full."
+The "and" sits after (b), not after (c). All four requirements are plainly
+cumulative, and the model requires all four. -/
 def Contents.complete (c : Contents) : Bool :=
   c.onRelevantForm && c.properlySigned && c.addressForService && c.fullName
     && (!c.misnamedInClaimForm || c.describedAsIncorrectName)

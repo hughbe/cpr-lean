@@ -178,14 +178,40 @@ def paymentDue (s : Settlement) (accepted : Date) : Date :=
 /-- r 36.14(7): the claimant may enter judgment for the unpaid sum on day
 `d` if the time for payment has passed and the sum was not paid in time.
 
-Modelling choice: r 36.14(7) says "not paid within 14 days of acceptance of
-the offer, or such other period as has been agreed" and does not mention the
-r 36.14(6)(b) case, where the 14 days run from the r 41.2 or r 41.8 order.
-The time for payment is taken from r 36.14(6) in both cases (`paymentDue`),
-so that judgment cannot be entered before the sum is due. -/
+[QA r36-14-6-7] r 36.14(7) says "If such sum is not paid within 14 days of
+acceptance of the offer, or such other period as has been agreed, the
+claimant may enter judgment for the unpaid sum." It does not mention the
+r 36.14(6)(b) case, where the sum is payable "within 14 days of the date
+of ... the order when the court makes an order under rule 41.2 ... or rule
+41.8", nor a period fixed where "the court orders otherwise". Read
+literally (`mayEnterJudgmentLiteral`), it lets the claimant enter judgment
+before the sum is due (`literal_judgment_before_payment_due`).
+
+Modelling choice: the time for payment is taken from r 36.14(6) in both
+cases (`paymentDue`), so that judgment cannot be entered before the sum is
+due. A period fixed by the court is not modelled. -/
 abbrev mayEnterJudgment (s : Settlement) (accepted d : Date) : Prop :=
   s.singleSum = true ∧ s.paymentDue accepted < d
     ∧ (s.paid.all fun p => decide (s.paymentDue accepted < p)) = true
+
+/-- [QA r36-14-6-7] r 36.14(7) read literally: the 14 days (or the agreed
+period) run from acceptance in every case, including the r 36.14(6)(b) case
+where payment is due 14 days after the r 41.2 or r 41.8 order. -/
+abbrev mayEnterJudgmentLiteral (s : Settlement) (accepted d : Date) : Prop :=
+  s.singleSum = true ∧ accepted + s.agreedPeriod.getD 14 < d
+    ∧ (s.paid.all fun p => decide (accepted + s.agreedPeriod.getD 14 < p)) = true
+
+/-- [QA r36-14-6-7] A provisional damages offer accepted on Monday 2 March
+2026; the court makes the r 41.2 order on Wednesday 1 April 2026, so the sum
+is due by Wednesday 15 April (r 36.14(6)(b)). Read literally, r 36.14(7)
+lets the claimant enter judgment on Wednesday 18 March, four weeks before
+the sum is due; on the reading adopted (`mayEnterJudgment`) it cannot. -/
+theorem literal_judgment_before_payment_due :
+    let s : Settlement := { wholeClaim := true, order41 := some (Date.ofYMD 2026 4 1) }
+    s.paymentDue (Date.ofYMD 2026 3 2) = Date.ofYMD 2026 4 15 ∧
+      s.mayEnterJudgmentLiteral (Date.ofYMD 2026 3 2) (Date.ofYMD 2026 3 18) ∧
+      ¬ s.mayEnterJudgment (Date.ofYMD 2026 3 2) (Date.ofYMD 2026 3 18) := by
+  decide
 
 /-- **r 36.14(6)–(7)**: with no other agreement, no judgment can be entered
 for an unpaid single sum within 14 days of acceptance. -/

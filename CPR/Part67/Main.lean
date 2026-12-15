@@ -10,18 +10,40 @@ Sources:
   (page "Updated: Monday, 30 January 2017").
 
 Differences (justice.gov.uk → legislation.gov.uk):
-* r 67.3(1)(a)(i): "contentious business done in a county court" → "in the
-  County Court".
+* r 67.3(1)(a)(i) and note [QA r67-3-1-a-i]: justice.gov.uk reads "relates to
+  contentious business done in a county court"; legislation.gov.uk reads "in
+  [the County Court]" (S.I. 2014/407, r 4(a)). In the note to r 67.3(1)
+  justice.gov.uk also reads "to another county court".
 * r 67.4(1)(a): both read "a Business List of the Business and Property
   Division", although legislation.gov.uk records the words as substituted
   with effect from 1 October 2026 (S.I. 2026/817); the justice.gov.uk page,
   despite its 2017 date, already carries them.
-* The footnotes differ (legislation.gov.uk's footnotes to r 67.1 and
-  r 67.3 cite unrelated chapter numbers); no effect on the text.
+* The footnotes differ: legislation.gov.uk's footnotes to r 67.1 and
+  r 67.3 cite unrelated chapter numbers (see below); no effect on the text.
+  justice.gov.uk also adds table-cell separators in the r 67.4(5) table
+  [QA b3-part67].
+
+## Points in the official text
+
+* Footnotes [QA part67-footnotes]: none of the three legislation.gov.uk
+  footnotes matches its marker. The markers follow "Solicitors Act 1974"
+  (r 67.1(1)(b)), "Solicitors Act 1974" (r 67.1(1)(c)) and "section 69(3) of
+  the Act" (r 67.3(1)(a)(ii)); the footnotes printed are "1981 c. 54.",
+  "1894 c. 39." and "1983 c. 20.". justice.gov.uk prints footnotes on the
+  1974 Act and on the s 69(3) limit.
+* Note to r 67.3(1) [QA r67-3-1-note]: "Rule 30.2 makes provision for [the
+  County Court] to transfer the proceedings to another [County Court] for
+  detailed assessment of costs". Since 2014 there is a single County Court;
+  r 30.2 deals with transfer between County Court hearing centres. See
+  `AssessmentClaim.permittedCourts`.
+* Note to r 67.3(2) [QA r67-3-2-note]: "A model form of claim form is annexed
+  to the Costs Practice Direction". The Costs Practice Direction was replaced
+  by Practice Directions 44–48 from 1 April 2013; the note to r 67.1 was
+  updated for that change, this one was not. See `vehicleOk`.
 
 "The Act" is the Solicitors Act 1974. The r 67.3(1)(a)(ii) financial limit
 is the one in s 69(3) of the Act: a bill whose amount does not exceed
-£5,000 (checked against legislation.gov.uk, s 69(3) as amended).
+£5,000 (s 69(3) as amended, on legislation.gov.uk).
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -62,7 +84,9 @@ inductive Vehicle
   deriving DecidableEq, Repr
 
 /-- rr 67.2(2), 67.3(2): Part 8 claim form, or a Part 23 application notice
-where the application or claim is made in existing proceedings. -/
+where the application or claim is made in existing proceedings. The note to
+r 67.3(2) says a model claim form "is annexed to the Costs Practice
+Direction", a practice direction replaced in 2013 [QA r67-3-2-note]. -/
 def vehicleOk (inExistingProceedings : Bool) (v : Vehicle) : Bool :=
   match v with
   | .part8ClaimForm => true
@@ -154,6 +178,11 @@ structure AssessmentClaim where
   deriving DecidableEq, Repr
 
 /-- r 67.3(1): the courts in which the claim may be made.
+
+The note to r 67.3(1) refers to transfer "to another [County Court]"; since
+2014 there is one County Court, and r 30.2 deals with transfer between its
+hearing centres [QA r67-3-1-note]. justice.gov.uk still reads "a county
+court" in (a)(i) and "another county court" in the note [QA r67-3-1-a-i].
 
 Modelling choice: r 67.3(1)(a) says a claim within (i) and (ii) "may be
 made in the County Court", and (b) that "in every other case" the claim

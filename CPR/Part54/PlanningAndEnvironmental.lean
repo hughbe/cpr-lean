@@ -50,7 +50,15 @@ inductive Matter
   | environmental
   /-- (viii) planning policy documents, statutory or otherwise. -/
   | planningPolicy
-  /-- (ix) any other matter the Planning Liaison Judge considers appropriate. -/
+  /-- (ix) any other matter the judge appointed under r 54.22(2) (the
+  Planning Liaison Judge) considers appropriate.
+
+  [QA r54-21-2-a-ix] legislation.gov.uk prints "(ix)any other matter the
+  judge appointed under rule 54.22(2) [considers appropriate] considers
+  appropriate; and": S.I. 2014/2044, r 9 inserted "considers appropriate",
+  which the printed S.I. 2014/610 had left out but legislation.gov.uk's "as
+  made" HTML of S.I. 2014/610 already contains. The law has the words once,
+  as justice.gov.uk prints them, and the model reads them once. -/
   | liaisonJudgeConsidersAppropriate
   deriving DecidableEq, Repr
 
@@ -297,7 +305,7 @@ theorem Acknowledgment.filed_iff (cal : Calendar) (a : Acknowledgment) :
   withinDaysAfter_long cal (by decide) _ _
 
 /-- r 54.33(1): a person who failed to acknowledge (or to comply with
-r 54.32) may take part in the hearing only if **both** the court allows it
+r 54.32; the official text omits "rule" before "54.32" [QA r54-33-1]) may take part in the hearing only if **both** the court allows it
 and they comply with r 54.31 or the court's directions on grounds and
 evidence.
 

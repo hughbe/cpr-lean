@@ -37,10 +37,17 @@ Checked 14 December 2026 against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/35>, up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 35).
-No differences of substance. r 35.4(3A) and r 35.5(2) still name only the
-small claims and fast tracks (no intermediate track), as modelled. The only
-textual difference is the note to r 35.4(3A) pointing to paragraph 7 of
-PD 35, missing from the page (a note; not modelled).
+No differences of substance. r 35.4(3A) and r 35.5(2) name only the small
+claims and fast tracks, as modelled; for the intermediate track, r
+26.9(7)(c)(ii) contemplates oral expert evidence from up to two experts per
+party. The only textual difference:
+
+* [QA r35-4-note] After r 35.4(3A) legislation.gov.uk prints the note
+  "(Paragraph 7 of Practice Direction 35 sets out some of the circumstances
+  the court will consider when deciding whether expert evidence should be
+  given by a single joint expert.)", inserted with (3A) by S.I. 2009/2092
+  r 5(g) (1 October 2009). The page goes straight from (3A) to (3B). A
+  note; not modelled.
 -/
 
 namespace CPR

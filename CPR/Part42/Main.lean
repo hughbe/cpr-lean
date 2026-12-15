@@ -23,30 +23,45 @@ Checked 14 December 2026 against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/42> ("up to date with
 all changes known to be in force on or before 14 December 2026"; the
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), which insert
-rr 77.1A(c) and 77.2A and do not touch Part 42). Differences from the
-justice.gov.uk page (which still shows the pre-April-2013 r 42.2(6)(a)):
+rr 77.1A(c) and 77.2A and do not touch Part 42). Points on the two sites
+(the justice.gov.uk page still shows the pre-April-2013 r 42.2(6)(a)):
 
-* r 42.2(6) lead-in: words substituted by S.I. 2025/106 r 8(a)(i) (in force
-  6 April 2025). The justice.gov.uk text breaks off after "is –" (no verb);
-  legislation.gov.uk reads "... under Part 1 of the Legal Aid, Sentencing and
-  Punishment of Offenders Act 2012 is provided is revoked or withdrawn".
-  That garble is a legislation.gov.uk error, not a slip in the Rules: S.I.
-  2025/106 r 8(a)(i) substitutes for "certificate of a person to whom legal
-  aid is provided is revoked or" (words that matched the old text exactly)
-  the words "determination that a person qualifies for civil legal services
-  under Part 1 of [LASPO 2012] is", but legislation.gov.uk applied the
-  amendment only in part, leaving "provided is revoked or" in place. Applied
-  correctly, the lead-in reads "... is withdrawn" (QA note: A4; justice.gov.uk
-  dropping the verb is B2).
-* r 42.2(6)(a): now refers only to determination of the retainer under
-  "regulation 41 of the Civil Legal Aid (Procedure) Regulations 2012" ("24 or"
-  omitted by S.I. 2025/106 r 8(a)(ii)); the justice.gov.uk references to reg 4
-  of the Community Legal Service (Costs) Regulations 2000 and reg 83 of the
-  Civil Legal Aid (General) Regulations 1989 are not in the current text.
-* r 42.2(7) omitted by S.I. 2025/106 r 8(b) (not modelled).
-* r 42.1(2) (inserted by S.I. 2014/407: "solicitor" has the r 6.2(d) meaning)
-  and minor wording ("a solicitor acting", "the solicitor's retainer") are
-  as on legislation.gov.uk; no difference of substance.
+* [QA r42-2-6] r 42.2(6) lead-in. S.I. 2025/106 r 8(a)(i) (in force 6 April
+  2025) substitutes, for "certificate of a person to whom legal aid is
+  provided is revoked or", the words "determination that a person qualifies
+  for civil legal services under Part 1 of the Legal Aid, Sentencing and
+  Punishment of Offenders Act 2012 is". The words replaced match the old
+  text exactly, so the lead-in should read "Where the determination that a
+  person qualifies for civil legal services under Part 1 of the Legal Aid,
+  Sentencing and Punishment of Offenders Act 2012 is withdrawn—".
+  legislation.gov.uk replaced only the first part of the old words and
+  prints "... Offenders Act 2012 is] provided is revoked or withdrawn—". The
+  error is in the consolidated text, not in the Rules (see
+  `History.retainerDeterminedOn`, `printedTriggers`).
+* [QA r42-2-6-lead-in] justice.gov.uk prints the 2025 words but no verb:
+  "Where the determination that a person qualifies for civil legal services
+  under Part 1 of the Legal Aid, Sentencing and Punishment of Offenders Act
+  2012 is –". As printed there, the lead-in states no condition.
+* [QA r42-2-6-a] r 42.2(6)(a): legislation.gov.uk reads "the solicitor who
+  acted for that person will cease to be a solicitor acting in the case as
+  soon as the solicitor’s retainer is determined under regulation ... 41 of
+  the Civil Legal Aid (Procedure) Regulations 2012; and" ("24 or" omitted by
+  S.I. 2025/106 r 8(a)(ii)). justice.gov.uk prints the form in force before
+  1 April 2013 (S.I. 2013/534 Sch para 13(a)(i)): "... cease to be the
+  solicitor acting in the case as soon as his retainer is determined – (i)
+  under regulation 4 of the Community Legal Service (Costs) Regulations
+  2000; or (ii) under regulation 83 of the Civil Legal Aid (General)
+  Regulations 1989; and".
+* r 42.2(7) omitted by S.I. 2025/106 r 8(b); justice.gov.uk also prints no
+  paragraph (7).
+* [QA b3-part42] Cosmetic only: justice.gov.uk uses single quotes
+  ('solicitor') and runs footnote numbers into the regulation years
+  ("Regulations 20001").
+
+## Points in the official text
+
+* [QA r42-4-1-a-iii] r 42.4(1)(a)(iii) reads "has ceased to practice"; the
+  verb is "practise" (see `SolicitorStatus.ceasedToPractise`).
 
 Events are recorded as `Option Date` (the day the event happened, if it
 has); "by day `t`" means on or before `t`.
@@ -157,18 +172,22 @@ structure History where
   /-- r 42.4(3): date an order under r 42.4 was made and served. -/
   rule42_4OrderServedOn : Option Date
   /-- r 42.2(6)(a): date the solicitor's retainer was determined under
-  reg 41 of the Civil Legal Aid (Procedure) Regulations 2012, following the
-  withdrawal (or revocation) of the determination that the party qualifies
-  for civil legal services under Part 1 of LASPO 2012.
+  reg 41 of the Civil Legal Aid (Procedure) Regulations 2012, after the
+  determination that the party qualifies for civil legal services under
+  Part 1 of LASPO 2012 has been withdrawn.
 
-  Source check: r 42.2(6) as amended by S.I. 2025/106 r 8(a) (6 April 2025).
-  The lead-in now has its verb ("is withdrawn" per the amending rule;
-  legislation.gov.uk prints "is provided is revoked or withdrawn" because it
-  applied the exact-match substitution only in part: QA note A4), and (a)
-  refers only to reg 41 of the 2012 Regulations; the references to the
-  Community Legal Service (Costs) Regulations 2000 and the Civil Legal Aid
-  (General) Regulations 1989 on justice.gov.uk were replaced by S.I.
-  2013/534 from 1 April 2013 (QA note: B1).
+  [QA r42-2-6] r 42.2(6) as amended by S.I. 2025/106 r 8(a) (6 April 2025)
+  reads "Where the determination ... under Part 1 of the Legal Aid,
+  Sentencing and Punishment of Offenders Act 2012 is withdrawn—";
+  legislation.gov.uk prints "is provided is revoked or withdrawn—" because
+  only part of the replaced words was removed. Modelling choice: the model
+  follows the amending rule, so only withdrawal of the determination
+  engages r 42.2(6) (`amendedTriggers`; the printed words would also take in
+  revocation, `printedTriggers`). [QA r42-2-6-a] (a) refers only to reg 41
+  of the 2012 Regulations; justice.gov.uk still prints references to reg 4
+  of the Community Legal Service (Costs) Regulations 2000 and reg 83 of the
+  Civil Legal Aid (General) Regulations 1989, replaced from 1 April 2013 by
+  S.I. 2013/534.
 
   Modelling choice: the solicitor ceases to act "as soon as" the retainer
   is determined, so the operative date is the determination of the
@@ -261,6 +280,33 @@ def exampleHistory : History :=
 example : exampleHistory.onRecord (ofYMD 2025 3 7) = true := by decide
 example : exampleHistory.onRecord (ofYMD 2025 3 10) = false := by decide
 
+/-! ## r 42.2(6): what ends the legal aid determination -/
+
+/-- How a determination that a person qualifies for civil legal services
+can come to an end, as the two texts of the r 42.2(6) lead-in describe it. -/
+inductive DeterminationEnds
+  | withdrawn
+  | revoked
+  deriving DecidableEq, Repr
+
+/-- [QA r42-2-6] r 42.2(6) lead-in as amended by S.I. 2025/106 r 8(a)(i):
+the determination "is withdrawn". -/
+def amendedTriggers : DeterminationEnds → Bool
+  | .withdrawn => true
+  | .revoked => false
+
+/-- [QA r42-2-6] r 42.2(6) lead-in as legislation.gov.uk prints it: the
+determination "is provided is revoked or withdrawn". -/
+def printedTriggers : DeterminationEnds → Bool
+  | .withdrawn => true
+  | .revoked => true
+
+/-- [QA r42-2-6] The printed words and the amended words differ on a
+revocation: only the printed text carries over "revoked" from the
+pre-2025 lead-in. -/
+theorem printed_lead_in_differs :
+    printedTriggers .revoked = true ∧ amendedTriggers .revoked = false := ⟨rfl, rfl⟩
+
 /-! ## r 42.2(6)(b): legally aided party who wishes to continue -/
 
 /-- r 42.2(6)(b): how the party continues after the solicitor ceases to act. -/
@@ -340,9 +386,14 @@ theorem solicitor_must_certify (s : OrderService) (h2 : s.servedBy = .solicitor)
 
 /-- What has become of the solicitor (r 42.4(1)(a)). -/
 structure SolicitorStatus where
+  /-- (a)(i) has died. -/
   died : Bool
+  /-- (a)(ii) has become bankrupt. -/
   bankrupt : Bool
+  /-- (a)(iii) [QA r42-4-1-a-iii] the rule prints "has ceased to practice;
+  or"; the verb is "practise". Read as ceasing to practise. -/
   ceasedToPractise : Bool
+  /-- (a)(iv) cannot be found. -/
   cannotBeFound : Bool
   deriving Repr, DecidableEq
 

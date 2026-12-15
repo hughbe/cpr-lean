@@ -27,12 +27,13 @@ changes in force on or before 14 December 2026; latest amendment shown
 1 October 2023, S.I. 2023/788). The only outstanding changes listed are the
 insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch
 Part 22. **No differences of substance** from the justice.gov.uk text. The
-one verbal difference is in r 22.4(1): legislation.gov.uk reads "order a
-person who has failed to verify a document in accordance with rule 22.1 to do
-so" where justice.gov.uk reads "order a person who has failed to do so in
-accordance with rule 22.1 to verify the document"; the meaning is the same.
-The legislation.gov.uk words follow S.I. 2023/788 r 13(4)(a), so the
-justice.gov.uk word order never was the law (QA note: B2).
+one verbal difference [QA r22-4-1] is in r 22.4(1): legislation.gov.uk reads
+"order a person who has failed to verify a document in accordance with rule
+22.1 to do so" where justice.gov.uk reads "order a person who has failed to
+do so in accordance with rule 22.1 to verify the document"; the meaning is
+the same. "do so" was substituted by S.I. 2023/788 r 13(4)(a) (1 October
+2023), so the justice.gov.uk word order never was the law. Otherwise only
+layout and footnote numbers differ [QA b3-part22].
 -/
 
 namespace CPR
@@ -301,7 +302,11 @@ theorem verified_witness_admissible (w : WitnessStatement) (hv : w.verified = tr
 /-! ## r 22.4: power to require verification -/
 
 /-- r 22.4(1): the court may order a person to verify a document which they
-have failed to verify as r 22.1 requires; r 22.4(2): any party may apply. -/
+have failed to verify as r 22.1 requires; r 22.4(2): any party may apply.
+
+[QA r22-4-1] justice.gov.uk rearranges the words of r 22.4(1) ("who has
+failed to do so in accordance with rule 22.1 to verify the document"); the
+meaning is the same. -/
 def orderToVerifyPower (d : Document) (verified : Bool) : Bool :=
   d.mustBeVerified && !verified
 

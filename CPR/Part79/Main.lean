@@ -25,34 +25,42 @@ Sources:
 
 ## Differences between the sources (we follow legislation.gov.uk)
 
-* r 79.11(4): justice.gov.uk reads "Where a special advocate has been
-  appointed the appropriate Minister, the appropriate Minister must serve";
-  legislation.gov.uk has the words "the appropriate Minister" once.
-* r 79.15: justice.gov.uk reads "specified in rule in Sections 2 and 3";
-  legislation.gov.uk "specified in Sections 2 and 3".
-* Section 4 heading: "that apply to" (justice) / "applicable to"
-  (legislation.gov.uk body; its contents table also says "that apply to").
-* r 79.23: legislation.gov.uk shows the omitted (1)(b)(iii) and (1A) as
-  dotted gaps; justice.gov.uk shows "(iii) omitted" only.
-* Table of contents: legislation.gov.uk lists the notification order rule as
-  "Rule 79.30". This is a legislation.gov.uk transcription error: S.I.
-  2009/2092 r 18(a) as made reads "Rule 79.31", as do the rule itself and
-  justice.gov.uk (QA note: A4).
-* Table of contents on justice.gov.uk: the r 79.26 entry still reads
-  "Consideration of the Treasury's application" (superseded by S.I. 2019/147;
-  QA note: B1) and the r 79.29 entry reads "by appropriate Minister's" (QA
-  note: B2). The body headings there are correct.
-* r 79.1(2)(aa): legislation.gov.uk omits the opening quotation mark before
-  "the 2010 Act"; r 79.29 heading "by appropriate Minister" (legislation) /
-  "by the appropriate Minister" (justice); rr 79.12(4) and 79.29(3) begin
-  with a lower-case "the appropriate Minister" on legislation.gov.uk. No
-  other wording differences.
-* Both sources: r 79.11(7) reads "the information sought is— (a) necessary
-  ...; and (b) may be provided ..." (the "is" does not fit (b); r 88.13(7)
-  has "the information sought— (a) is necessary ...; and (b) may be
-  provided"), and r 79.22(4) reads "from which a party and that party's
-  legal representative are not excluded" (rr 76.26(5), 80.22(5): "from which
-  he / that party ... are not excluded").
+* [QA r79-11-4] r 79.11(4): justice.gov.uk reads "Where a special advocate
+  has been appointed the appropriate Minister, the appropriate Minister must
+  serve"; legislation.gov.uk has the words "the appropriate Minister" once.
+* [QA r79-15] r 79.15: justice.gov.uk reads "specified in rule in Sections 2
+  and 3"; legislation.gov.uk "specified in Sections 2 and 3".
+* [QA b3-part79] Section 4 heading: "THAT APPLY TO" (justice.gov.uk) /
+  "APPLICABLE TO" (legislation.gov.uk body; its contents table also says
+  "THAT APPLY TO"); r 79.23: legislation.gov.uk shows the omitted (1)(b)(iii)
+  and (1A) as dotted gaps, justice.gov.uk shows "(iii) omitted" only.
+* [QA part79-contents-r79-31] Table of contents: legislation.gov.uk lists
+  the notification order rule as "Rule 79.30". S.I. 2009/2092 r 18(a) as made
+  reads "Rule 79.31", as do the rule itself and justice.gov.uk.
+* [QA part79-contents-r79-26-r79-29] Table of contents on justice.gov.uk:
+  the r 79.26 entry still reads "Consideration of the Treasury’s
+  application" (superseded by S.I. 2019/147), and the r 79.29 entry reads
+  "Application by appropriate Minister’s for reconsideration of order,
+  direction or judgment". The body headings there are correct.
+* [QA b3-part79] r 79.1(2)(aa): legislation.gov.uk omits the opening
+  quotation mark before "the 2010 Act"; r 79.29 heading "by appropriate
+  Minister" (legislation.gov.uk) / "by the appropriate Minister"
+  (justice.gov.uk); rr 79.12(4) and 79.29(3) begin with a lower-case "the
+  appropriate Minister" on legislation.gov.uk; r 79.22(4A) ends without a
+  full stop on justice.gov.uk. No other wording differences.
+
+## Points in the official text (both sources)
+
+* [QA r79-11-7] r 79.11(7) reads "the information sought is— (a) necessary
+  …; and (b) may be provided …": the "is" does not fit (b). r 88.13(7) has
+  "the information sought— (a) is necessary …; and (b) may be provided". See
+  `FurtherInfoApplication.mayOrder`.
+* [QA r79-22-4] r 79.22(4) reads "A party is entitled to adduce evidence and
+  to cross-examine witnesses during any part of a hearing from which a party
+  and that party’s legal representative are not excluded". rr 76.26(5) and
+  80.22(5) tie the entitlement to the party's own exclusion ("from which he
+  and his legal representative", "from which that party and that party’s
+  legal representative"). See `Part79.mayAdduceEvidence` in `General.lean`.
 
 ## Rule table
 
@@ -340,7 +348,12 @@ structure FurtherInfoApplication where
   proportionate : Bool
   deriving DecidableEq, Repr
 
-/-- r 79.11(7): when the court may order further information. -/
+/-- r 79.11(7): when the court may order further information.
+
+[QA r79-11-7] The lead-in reads "where it considers that the information
+sought is—", which fits (a) ("necessary for the determination …") but not
+(b) ("may be provided without disproportionate cost, time or effort"). The
+slip does not affect the conditions: both (a) and (b) must be met. -/
 abbrev FurtherInfoApplication.mayOrder (a : FurtherInfoApplication) : Prop :=
   a.byClaimantOrSA = true ∧ a.statesInformation = true ∧ a.statesNecessity = true ∧
     a.necessary = true ∧ a.proportionate = true

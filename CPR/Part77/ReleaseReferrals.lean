@@ -9,11 +9,9 @@ Inserted by the Civil Procedure (Amendment No. 3) Rules 2025 (S.I.
 <https://www.legislation.gov.uk/uksi/1998/3132/part/77> (current to
 14 December 2026), checked against
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part77>
-(the two agree on Section 3 except that legislation.gov.uk prints "clamant"
-in r 77.30(1), a slip in S.I. 2025/1229 as made that justice.gov.uk silently
-corrects; we read "claimant". QA note: A1). Sources, prospective amendments and the
-table for Sections 1–2 are in `CPR/Part77/Main.lean`; this file shares no
-definitions with it.
+(the two agree on Section 3 except in r 77.30(1): see below). Sources,
+prospective amendments and the table for Sections 1–2 are in
+`CPR/Part77/Main.lean`; this file shares no definitions with it.
 
 Where the Secretary of State directs the Parole Board to refer a release
 decision to the High Court, the Secretary of State is claimant and the
@@ -48,6 +46,21 @@ there is no mandatory oral hearing on the claimant's objection.
 
 Counts (18 rules): formalised 16, structural 2 (rr 77.16, 77.17), partial 0,
 omitted 0.
+
+## Points in the official text
+
+* [QA r77-30-1] r 77.30(1) reads "Where the clamant or special advocate fails
+  to comply with a direction of the court, the court may serve on the
+  claimant or the special advocate a notice", as in S.I. 2025/1229 as made: a
+  typing slip for "claimant". justice.gov.uk prints "claimant". The model
+  reads "claimant" (`NonCompliance`).
+* [QA part77-contents-r77-29] The contents entry for r 77.29 reads
+  "Consideration of the claimant's objection under rule 77.27(7)(b)" on both
+  sites. Rule 77.27 has paragraphs (1) to (3) only; the objection procedure is
+  in r 77.28(7)(b), which the heading over the rule and r 77.29(1) cite.
+* [QA r77-27-2-a-r77-28] r 77.27(2)(a) speaks of "the party", which has no
+  antecedent; r 77.28(3) has no "or" before (d); r 77.28(5)(b) repeats the
+  lead-in's "with". See `SAFunction` and `SACommunication.permitted`.
 -/
 
 namespace CPR
@@ -349,7 +362,13 @@ def notifiedOfHearing (courtDirectsOtherwise saAppointed : Bool) : Person → Bo
 
 /-! ### r 77.27: special advocates -/
 
-/-- r 77.27(2): the special advocate's functions ("for example"). -/
+/-- r 77.27(2): the special advocate's functions ("for example").
+
+[QA r77-27-2-a-r77-28] r 77.27(2)(a) reads "making submissions to the court
+at any hearing from which the party and that party’s legal representative
+are excluded". The lead-in names "the defendant", but "the party" has no
+antecedent; the words are those of r 79.19(a), whose lead-in supplies one.
+Modelling choice: "the party" is read as the defendant. -/
 inductive SAFunction
   | closedSubmissions
   | evidenceAndCrossExamination
@@ -410,7 +429,14 @@ def freeRecipient : Person → Bool
 
 def isDefendantSide (p : Person) : Bool := p == .prisoner || p == .defendantLawyer
 
-/-- r 77.28(1)–(4), (8): whether the communication is permitted. Unlike
+/-- [QA r77-27-2-a-r77-28] The list in r 77.28(3) ("(a) the court; (b) the
+claimant; (c) the Attorney General and any persons acting for the Attorney
+General; (d) any other person, …") has no "or" before (d), and
+r 77.28(5)(b) reads "with any other person" after a lead-in ending
+"communicate with—". Neither slip affects the permission: each item in (3)
+is a person with whom the special advocate may communicate.
+
+r 77.28(1)–(4), (8): whether the communication is permitted. Unlike
 Parts 76, 79 and 80, r 77.28(4) lets the special advocate speak to the
 defendant's side with the claimant's express agreement, without the court.
 r 77.28(3)(d) covers "any other person, except for the defendant or their
@@ -457,7 +483,8 @@ available. -/
 theorem paper_decision_available (n : Bool) : mayDecideWithoutHearing n := trivial
 
 /-- r 77.30: the court may proceed on the available material only after an
-unanswered notice. -/
+unanswered notice. [QA r77-30-1] r 77.30(1) begins "Where the clamant or
+special advocate fails to comply"; the model reads "claimant". -/
 structure NonCompliance where
   noticeServed : Bool
   noticeComplete : Bool

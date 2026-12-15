@@ -91,16 +91,60 @@ theorem PRSubstitution.not_familyDivision (s : PRSubstitution) (seat : Part57A.H
 
 /-! ## rr 57.14–57.16: Inheritance (Provision for Family and Dependants) Act 1975 -/
 
-/-- Who draws up and serves orders (r 57.15(2), r 57.18(2), r 57.26(2)). -/
+/-- Who draws up and serves orders (r 57.15(2), r 57.18(2), r 57.26(2)).
+
+[QA r57-15-2] r 57.15(2) applies "the provisions of the Family Proceedings
+Rules 1991 ... relating to the drawing up and service of orders". Those
+rules were revoked and replaced by the Family Procedure Rules 2010
+(S.I. 2010/2955) from 6 April 2011; r 57.18(2) cites "the Family Procedure
+Rules 2010" and r 57.26(2) "Part 29 of the Family Procedure Rules 2010".
+justice.gov.uk prints "Family Proceedings Rules 2010", a title no
+instrument has.
+
+Modelling choice: `familyRules` stands for the family rules on drawing up
+and serving orders, read in r 57.15(2) as those of the 2010 Rules
+(`r57_15_2_cites_revoked`). -/
 inductive OrdersRegime
   /-- CPR Part 40 and PD 40B. -/
   | cprPart40
-  /-- The family rules (r 57.15(2): "Family Proceedings Rules 1991", revoked,
-  on legislation.gov.uk; "Family Proceedings Rules 2010", a misnomer, on
-  justice.gov.uk; r 57.18(2): Family Procedure Rules 2010; r 57.26(2):
-  Part 29 of those Rules). -/
+  /-- The family rules on drawing up and serving orders. -/
   | familyRules
   deriving DecidableEq, Repr
+
+/-- The family rules cited in rr 57.15(2), 57.18(2) and 57.26(2). -/
+inductive FamilyRulesCited
+  /-- The Family Proceedings Rules 1991 (r 57.15(2)). -/
+  | fpr1991
+  /-- The Family Procedure Rules 2010 (r 57.18(2); Part 29 of them in
+  r 57.26(2)). -/
+  | fpr2010
+  deriving DecidableEq, Repr
+
+/-- The day from which the cited rules are no longer in force: the Family
+Proceedings Rules 1991 were revoked from 6 April 2011, when the Family
+Procedure Rules 2010 came into force. -/
+def FamilyRulesCited.revokedFrom : FamilyRulesCited → Option Date
+  | .fpr1991 => some (Date.ofYMD 2011 4 6)
+  | .fpr2010 => none
+
+/-- The rules in force on day `t`. -/
+def FamilyRulesCited.inForceOn (f : FamilyRulesCited) (t : Date) : Bool :=
+  f.revokedFrom.all (t.num < ·.num)
+
+/-- The rules each provision cites, by rule number (15, 18 or 26 in r 57.x(2)). -/
+def citedIn : Nat → FamilyRulesCited
+  | 15 => .fpr1991
+  | _ => .fpr2010
+
+/-- [QA r57-15-2] On any day from 6 April 2011, r 57.15(2) read literally
+points to rules no longer in force, while r 57.18(2) and r 57.26(2) point to
+rules that are. -/
+theorem r57_15_2_cites_revoked (t : Date) (h : (Date.ofYMD 2011 4 6).num ≤ t.num) :
+    (citedIn 15).inForceOn t = false ∧ (citedIn 18).inForceOn t = true ∧
+      (citedIn 26).inForceOn t = true := by
+  simp only [citedIn, FamilyRulesCited.inForceOn, FamilyRulesCited.revokedFrom,
+    Option.all_some, Option.all_none, decide_eq_false_iff_not, and_true]
+  omega
 
 /-- **r 57.15(1), r 57.18(1), r 57.26(1)**: proceedings under the 1975, 2013
 and 2017 Acts in the High Court must be issued in a PTP List of the Business
@@ -198,7 +242,11 @@ abbrev prEvidenceDuty (isPR evidenceFiledAndServed : Bool) : Prop :=
 
 /-! ## rr 57.17–57.24: Presumption of Death Act 2013 -/
 
-/-- **r 57.17(2)(b)–(c)**: the two kinds of claim under the 2013 Act. -/
+/-- **r 57.17(2)(b)–(c)**: the two kinds of claim under the 2013 Act.
+
+[QA r57-17-2] r 57.17(2) opens "In this Section, terms used in the
+Presumption of Death Act 2013 Act have the meaning given by that Act":
+"Act" is printed twice. Wording only; nothing in the model turns on it. -/
 inductive DeathClaim
   /-- s 1: a declaration that a missing person is presumed to be dead. -/
   | declaration

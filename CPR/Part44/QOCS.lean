@@ -83,11 +83,11 @@ inductive Position
   | estate
   /-- A person making a counterclaim.
 
-  Source check: r 44.13(2) carries no amendment annotation on
-  legislation.gov.uk; its wording has been in place since Part 44 was
-  substituted by S.I. 2013/262 (1 April 2013). Its closing words ("includes a person making a counterclaim or
-  an additional claim") are not limited to a counterclaim or additional
-  claim to which Section II applies (QA note: A3). -/
+  [QA r44-13-2] r 44.13(2) (unamended since S.I. 2013/262, 1 April 2013)
+  ends "and includes a person making a counterclaim or an additional
+  claim". The closing words are not limited to a counterclaim or
+  additional claim to which Section II applies, so a defendant who
+  counterclaims for anything is a "claimant". -/
   | counterclaimant
   /-- A person making an additional claim. -/
   | additionalClaimant
@@ -101,10 +101,34 @@ def Position.isClaimant : Position → Bool
   | _ => true
 
 /-- **r 44.13(2)**: a person making a counterclaim is a "claimant" for
-Section II. Read literally this is any counterclaim, not only one for
-personal injury (e.g. a counterclaim for vehicle damage only); the model
-follows the literal text (QA note: A3). -/
+Section II. [QA r44-13-2] Read literally this is any counterclaim, not only
+one for personal injury (e.g. a counterclaim for vehicle damage only).
+Modelling choice: the model follows the literal text and does not ask what
+the counterclaim is for. -/
 example : Position.counterclaimant.isClaimant = true := rfl
+
+/-- [QA r44-13-2] Whether a counterclaim (or additional claim) is itself a
+claim to which Section II applies, i.e. one for damages for personal
+injuries, under the Fatal Accidents Act 1976 or surviving for an estate
+(r 44.13(1)). -/
+structure CounterclaimFacts where
+  inScope : Bool
+  deriving DecidableEq, Repr
+
+/-- [QA r44-13-2] r 44.13(2) as printed: every counterclaimant is a
+"claimant", whatever the counterclaim is for. -/
+def CounterclaimFacts.isClaimantLiteral (_ : CounterclaimFacts) : Bool :=
+  Position.counterclaimant.isClaimant
+
+/-- [QA r44-13-2] The reading with the closing words limited to "a
+counterclaim or an additional claim to which this Section applies". -/
+def CounterclaimFacts.isClaimantLimited (f : CounterclaimFacts) : Bool := f.inScope
+
+/-- [QA r44-13-2] The two readings differ for a counterclaim outside
+Section II (e.g. for vehicle damage only). -/
+theorem counterclaim_readings_differ :
+    (CounterclaimFacts.mk false).isClaimantLiteral = true ∧
+      (CounterclaimFacts.mk false).isClaimantLimited = false := ⟨rfl, rfl⟩
 
 /-- **r 44.17**: a claimant with a pre-commencement funding arrangement has
 no QOCS protection, however the claim is framed. -/
@@ -555,6 +579,29 @@ def creditHire : Case :=
   { example1 with awards := [], r44_16 := ⟨false, [.other], false⟩, permission := .upTo 500000 }
 
 example : creditHire.enforceable = 500000 := by decide
+
+/-- What a costs order against a party is enforceable for, given whether
+that party is a "claimant" for Section II (r 44.13(2)): Section II limits
+enforcement against a claimant only. -/
+def enforceableAgainst (isClaimant : Bool) (c : Case) : Nat :=
+  if isClaimant then c.enforceable else c.totalAgainst
+
+/-- [QA r44-13-2] A defendant loses a personal injury claim brought against
+it and is ordered to pay £20,000 costs; on its counterclaim for vehicle
+damage only it recovers £1,500. -/
+def vehicleCounterclaim : Case :=
+  ⟨piScope, [⟨2000000, false⟩], [⟨.damages, 150000, false, false⟩],
+    true, true, none, ⟨false, [], false⟩, .none⟩
+
+/-- [QA r44-13-2] On the literal reading the counterclaiming defendant is a
+"claimant", so the £20,000 order (costs of the personal injury claim it
+lost) is enforceable without permission only up to its own £1,500
+recovery; on the limited reading it is enforceable in full. -/
+theorem vehicle_counterclaim_consequence :
+    enforceableAgainst (CounterclaimFacts.mk false).isClaimantLiteral vehicleCounterclaim
+        = 150000 ∧
+      enforceableAgainst (CounterclaimFacts.mk false).isClaimantLimited vehicleCounterclaim
+        = 2000000 := by decide
 
 /-- `example1` in proceedings issued on 3 April 2023 (before the 2023
 amendments): the £6,000 deemed costs order does not count towards the cap,

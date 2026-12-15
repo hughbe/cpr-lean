@@ -106,51 +106,63 @@ Differences between the justice.gov.uk page and legislation.gov.uk:
   keeps the old limbs "(i) give directions about the method of service; and
   (ii) give permission for other documents in the proceedings to be served
   out of the jurisdiction": a splice of old and new text that never was the
-  law (QA note: B2; justice.gov.uk error, not a problem in the rules). `PermissionOrder` in `OutOfJurisdiction.lean`
+  law [QA r6-37-5-b-justice]. `PermissionOrder` in `OutOfJurisdiction.lean`
   follows legislation.gov.uk.
 * rr 6.43(4)(b), 6.44, 6.46, 6.50(a)(ii): "Foreign and Commonwealth Office"
   is "Foreign, Commonwealth and Development Office" (S.I. 2020/942, 30 Sep
-  2020); justice.gov.uk still has the old name (QA note: B1). The model
-  uses the current name.
+  2020); justice.gov.uk still has the old name, and in r 6.50(a)(ii)
+  "Secretary of State for Foreign and Commonwealth Affairs"
+  [QA r6-43-r6-50-fcdo-justice]. The model uses the current name.
 * r 6.37(4)(b)(ii): "county courts" in Northern Ireland reads "County Court"
-  (S.I. 2014/407); justice.gov.uk shows the pre-2014 text (QA note: B1).
+  (S.I. 2014/407); justice.gov.uk shows the pre-2014 text
+  [QA r6-37-4-b-ii-justice].
   Docstrings follow legislation.gov.uk.
 * r 6.31(c): justice.gov.uk garbles the definition of "Civil Procedure
   Convention" ("any and any other Convention"); legislation.gov.uk: "any
   Convention (including the Hague Convention) entered into by the United
   Kingdom regarding service out of the jurisdiction". The justice.gov.uk
-  text never was the law (QA note: B2). Not modelled.
+  text never was the law [QA r6-31-c-justice]. Not modelled.
 * Paragraphs shown as "Omitted" (rr 6.2(e), 6.7(2)(b)–(c), 6.7(3),
   6.23(2)(b), 6.23(2)(c)(ii), 6.31(d)–(e), (g)–(j), 6.33(1), (2)(b)(i), (iv),
   (v), (2A), 6.35(3)–(4), 6.40(3)(a)(i), 6.41, 6.48(b)) were all omitted on
   31 December 2020 by S.I. 2019/521 (EU Exit). justice.gov.uk does not print
-  r 6.31(i) or r 6.33(2)(b)(iv)–(v) at all; docstrings here follow
-  legislation.gov.uk.
+  r 6.31(i) or r 6.33(2)(b)(iv)–(v) at all [QA b3-part6]; docstrings here
+  follow legislation.gov.uk.
 * r 6.26: S.I. 2011/88 r 4(p) inserted "within the United Kingdom" after
   "claim form, served". justice.gov.uk has this right; legislation.gov.uk
   puts the words after "claim form", so that they qualify the excluded claim
-  form instead of where the document is served (QA note: A4). `Service.lean`
+  form instead of where the document is served [QA r6-26]. `Service.lean`
   follows the correct text.
 * r 6.43(5)(c)(iii): S.I. 2011/88 r 4(t)(v) substituted "a Civil Procedure
   Convention or Treaty" for "the Hague Convention". legislation.gov.uk
   keeps the old words as well ("under the Hague Convention a Civil Procedure
-  Convention or Treaty"; QA note: A4); justice.gov.uk prints "under the a
-  Civil Procedure Convention or Treaty" (QA note: B2). Not modelled.
-
-Points in the official text itself (QA notes), none affecting the model:
-* r 6.2(d) ends "; and" with nothing after it, since (e) was omitted by
-  S.I. 2019/521 (A1, trivial).
-* r 6.7(2): no "or" between (a) and (aa), since S.I. 2019/521 omitted
-  (b)–(c) and with them the only "or" (A1). `ServiceLocation` treats (a)
-  and (aa) as alternatives.
-* r 6.40 note after (4): still names the Foreign and Commonwealth Office and
-  gives an fco.gov.uk link (A2).
+  Convention or Treaty") [QA r6-43-5-c-iii]; justice.gov.uk prints "under
+  the a Civil Procedure Convention or Treaty" [QA r6-43-5-c-iii-justice].
+  `OfficialCertificate643` does not turn on the words.
 
 Sections I–III (this file, `Service.lean`, `OtherDocuments.lean`): no
-differences of substance, apart from the r 6.26 placement point above. `Service.lean`'s reading of the
-r 7.5(1) table (no fax row) matches legislation.gov.uk, where the fax row was
-omitted and "Other electronic method" became "Electronic method" by S.I.
-2022/783 r 8(2).
+differences of substance, apart from the r 6.26 placement point above.
+`Service.lean`'s reading of the r 7.5(1) table (no fax row) matches
+legislation.gov.uk, where the fax row was omitted and "Other electronic
+method" became "Electronic method" by S.I. 2022/783 r 8(2).
+
+## Points in the official text
+
+* r 6.2(d) ends "(within the meaning of that Act); and" with nothing after
+  it: "; and" was substituted for the full stop by S.I. 2011/88 r 4(b)(ii),
+  and (e) ("European Lawyer") was omitted by S.I. 2019/521 reg 4(3) from
+  31 December 2020, leaving the "and" [QA r6-2-d]. No effect.
+* r 6.7(2): nothing joins (a) and (aa); S.I. 2019/521 reg 4(8)(b)(ii) omitted
+  (b) and (c), and with them the only "or" [QA r6-7-2]. See
+  `ScotlandNINomination`.
+* r 6.40, note after paragraph (4): "(The texts of the Civil Procedure
+  Treaties which the United Kingdom has entered into may be found on the
+  Foreign and Commonwealth Office website at
+  http://www.fco.gov.uk/en/publications-and-documents/treaties/lists-treaties/bilateral-civil-procedure.)"
+  The department is now the Foreign, Commonwealth and Development Office
+  (S.I. 2020/942 changed the name in rr 6.43, 6.44, 6.46 and 6.50 but not
+  here), and the fco.gov.uk site has closed [QA r6-40-note]. The note is not
+  modelled.
 -/
 
 namespace CPR
@@ -538,10 +550,52 @@ example : personalRecipientOk .companyEW .partnershipManager = false := rfl
 /-- r 6.6(1): where the claim form is to be served. -/
 inductive ServiceLocation
   | withinJurisdiction
-  | scotlandOrNISolicitor  -- r 6.7(2)
+  /-- r 6.7(2): at the business address of a solicitor in Scotland or
+  Northern Ireland (see `ScotlandNINomination`; [QA r6-7-2]). -/
+  | scotlandOrNISolicitor
   | contractualOutside     -- r 6.11
   | sectionIV              -- service out under Section IV
   deriving DecidableEq, Repr
+
+/-- r 6.7(2): the facts that bring a solicitor in Scotland or Northern
+Ireland within the rule.
+
+[QA r6-7-2] legislation.gov.uk prints "(a) the defendant has given in
+writing the business address in Scotland or Northern Ireland of a solicitor
+as an address at which the defendant may be served with the claim form;"
+and then "(aa) a solicitor acting for the defendant has notified the
+claimant in writing that the solicitor is instructed by the defendant to
+accept service of the claim form on behalf of the defendant at a business
+address within Scotland or Northern Ireland;", followed by the omitted (b)
+and (c). No "or" joins (a) and (aa); the matching limbs of r 6.7(1) are
+joined by "or".
+
+Modelling choice: (a) and (aa) are alternatives, as in r 6.7(1)
+(`applies`). `appliesConjunctive` requires both; `scotlandNI_readings_differ`
+shows that the readings differ where only the defendant has given the
+address. -/
+structure ScotlandNINomination where
+  /-- r 6.7(2)(a). -/
+  defendantGaveAddress : Bool
+  /-- r 6.7(2)(aa). -/
+  solicitorNotified : Bool
+  deriving DecidableEq, Repr
+
+/-- r 6.7(2), with (a) and (aa) as alternatives. -/
+def ScotlandNINomination.applies (n : ScotlandNINomination) : Bool :=
+  n.defendantGaveAddress || n.solicitorNotified
+
+/-- r 6.7(2), with (a) and (aa) both required. -/
+def ScotlandNINomination.appliesConjunctive (n : ScotlandNINomination) : Bool :=
+  n.defendantGaveAddress && n.solicitorNotified
+
+/-- The defendant has given the business address of a solicitor in Scotland,
+and the solicitor has not written to the claimant: r 6.7(2) applies on the
+alternative reading and not on the conjunctive one. -/
+theorem scotlandNI_readings_differ :
+    (ScotlandNINomination.mk true false).applies = true ∧
+      (ScotlandNINomination.mk true false).appliesConjunctive = false := by
+  decide
 
 /-- r 6.6(2)–(3): the claim form must include an address for service on the
 defendant with a full postcode, unless the court orders otherwise or a

@@ -12,23 +12,29 @@ up to date to 14 December 2026), cross-checked against
 includes the amendments of 6 April 2026, S.I. 2026/97).
 
 Differences between the two texts (we model legislation.gov.uk):
-* r 82.1(2)(da) ("Secretary of State" construed under s 14(1) of the Act,
-  inserted 3 May 2023 by S.I. 2023/424) is missing from justice.gov.uk.
-* r 82.23(1): the closing words "and must give directions for a directions
-  hearing unless it considers that the application can be determined on the
-  papers ..." follow sub-paragraph (1)(c) on justice.gov.uk, which is right:
-  S.I. 2025/893 r 11(2) inserts (1A)–(1C) "after paragraph (1)".
-  legislation.gov.uk puts (1A)–(1C) before those closing words, which splits
-  paragraph (1). We model the closing words as part of paragraph (1). (QA
-  note: A4, legislation.gov.uk editorial error.) On legislation.gov.uk the
-  r 82.23 annotations F12 and F14 also say "rule 83.23" for "rule 82.23"
-  (QA note: A4).
-* r 82.31(2)(a): "the County Court" (justice.gov.uk) / "County Court".
-* Both sources: r 82.14(2) says the court must fix a hearing for "the
+* [QA r82-1-2-da] r 82.1(2)(da) ("“Secretary of State” is to be construed in
+  accordance with section 14(1) of the Act", inserted 3 May 2023 by S.I.
+  2023/424) is missing from justice.gov.uk, which goes from (d) to (e).
+* [QA r82-23-1a-1c] r 82.23(1): the closing words "and must give directions
+  for a directions hearing unless it considers that the application can be
+  determined on the papers ..." follow sub-paragraph (1)(c) on
+  justice.gov.uk, which is right: S.I. 2025/893 r 11(2) inserts (1A)–(1C)
+  "after paragraph (1)". legislation.gov.uk puts (1A)–(1C) before those
+  closing words, which splits paragraph (1). The model treats the closing
+  words as part of paragraph (1) (`directionsHearingRequired`).
+* [QA r82-23-annotations] On legislation.gov.uk the r 82.23 annotations read
+  "F12 First occurrence of rule 83.23(3) renumbered as rule 83.23(2)" and
+  "F14 Second occurrence of rule 83.23(3) omitted", for rule 82.23.
+* [QA b3-part82] r 82.31(2)(a): "the High Court or the County Court"
+  (justice.gov.uk) / "or County Court" (legislation.gov.uk).
+
+Points in the official text (both sources):
+* [QA r82-14-2] r 82.14(2) says the court must fix a hearing for "the
   relevant party, the Secretary of State and the special advocate"; Part 82
-  has no "relevant party" (r 82.14(1), (2)(d), (3) and (4) say "the relevant
-  person"), and `Consideration` reads it as the relevant person. r 82.32(2)(b)
-  says "Section 2 of this Part" for Section II.
+  defines no "relevant party" (r 82.14(1), (2)(d), (3) and (4) say "the
+  relevant person"), and `Consideration` reads it as the relevant person.
+* [QA r82-23-1a-b] r 82.23(1A) ends with a semicolon ("(“a draft closed
+  defence”);") although (1B) is a new paragraph (see `Declarations.lean`).
 
 "The Act" is the Justice and Security Act 2013.
 
@@ -410,6 +416,18 @@ special advocate's agreement or the court's permission:
 
 /-! ## r 82.14: consideration of closed material applications and objections -/
 
+/-- r 82.14(1)–(2): the facts bearing on whether the court must fix a hearing
+on a closed material application or an objection.
+
+[QA r82-14-2] r 82.14(2) reads "The court must fix a hearing for the
+relevant party, the Secretary of State and the special advocate to make oral
+representations". Part 82 defines "relevant person" (r 82.1(2)(d)) but not
+"relevant party", and the rest of r 82.14 names the relevant person, the
+Secretary of State and the special advocate ((2)(d), (3), (4)). The Part 80
+and Part 88 sense (a party other than the Secretary of State) cannot apply,
+because r 82.14(5) holds the hearing in the absence of the specially
+represented party. Modelling choice: the hearing is for the relevant person,
+the Secretary of State and the special advocate. -/
 structure Consideration where
   /-- (2)(a) the special advocate gives notice of no challenge. -/
   noChallenge : Bool

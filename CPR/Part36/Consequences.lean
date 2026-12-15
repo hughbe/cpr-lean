@@ -229,9 +229,9 @@ structure Exclusions where
   periodAbridged : Bool := false
   /-- (8) a soft tissue injury claim to which r 36.24 applies.
 
-  Source check: r 36.17(8) on legislation.gov.uk cross-refers to r 36.24
+  [QA r36-17-8] r 36.17(8) on legislation.gov.uk cross-refers to r 36.24
   (substituted by S.I. 2023/788 r 19(3)); the justice.gov.uk page still reads
-  r 36.21. -/
+  "rule 36.21", now the rule on offerors' costs limited to court fees. -/
   softTissue36_24 : Bool := false
   deriving DecidableEq, Repr
 
@@ -368,7 +368,7 @@ theorem short_offer_no_consequences (f : JudgmentFacts) (hs : f.exclusions.short
     simp [outcome, ho, hs, ha, Exclusions.excludesDefendants, Exclusions.excludesBoth]
 
 /-- **r 36.17(8)**: in a soft tissue injury claim to which r 36.24 applies
-(Source check: r 36.24, not r 36.21, per S.I. 2023/788 r 19(3)), the
+(r 36.24, not r 36.21, since S.I. 2023/788 r 19(3); [QA r36-17-8]), the
 defendant gets no r 36.17(3) order. -/
 theorem soft_tissue_no_defendant_order (f : JudgmentFacts) (h : f.exclusions.softTissue36_24 = true) :
     ∀ d, f.outcome ≠ .defendantCosts d := by

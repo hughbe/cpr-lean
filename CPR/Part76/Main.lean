@@ -22,22 +22,28 @@ from the 2011 Act's transitional provisions, not from the rules, and is not
 modelled. Everything below is the rule text as it stands.
 
 Differences between the two sources (we follow legislation.gov.uk):
-* r 76.12(2)(a): justice.gov.uk prints "rule 52.12 (permission)";
-  legislation.gov.uk has "rules 52.3, 52.4 and 52.6 (permission)" (S.I.
-  2016/788). justice.gov.uk therefore lists r 52.12 twice. (QA note: B2,
-  justice.gov.uk error.)
-* r 76.12(2)(b)–(c): legislation.gov.uk prints "52.12 (appellant's notice)"
-  and "52.13 (respondent's notice)" without the word "rule", which
-  justice.gov.uk keeps. S.I. 2016/788 r 13(1)(b)–(c) replaced only the
-  numbers, so "rule" should still be there. (QA note: A4, legislation.gov.uk
-  editorial error.)
-* r 76.1(3)(g) (omitted 2008) is shown as a gap only on legislation.gov.uk.
-* r 76.15: justice.gov.uk numbers the single paragraph "(1)".
-* rr 76.12(3) and 76.16(3): justice.gov.uk lacks the ")" after "Practice
-  Directions 52A to 52E".
-* Section headings: "application" (justice) / "applications" (legislation)
-  in the Section 2 heading; justice.gov.uk numbers the Sections I–V. No
-  other wording differences.
+* [QA r76-12-2-a] r 76.12(2)(a): justice.gov.uk prints "rule 52.12
+  (permission)"; legislation.gov.uk has "rules 52.3, 52.4 and 52.6
+  (permission)" (S.I. 2016/788). justice.gov.uk therefore lists r 52.12
+  twice, under (a) and (b).
+* [QA r76-12-2-b-c] r 76.12(2)(b)–(c): legislation.gov.uk prints "52.12
+  (appellant’s notice)" and "52.13 (respondent’s notice)" without the word
+  "rule", which justice.gov.uk keeps, as do r 76.12(2)(d) and
+  r 76.16(2)(a)–(b) on legislation.gov.uk. S.I. 2016/788 r 13(1)(b)–(c)
+  replaced only the numbers, so "rule" should still be there.
+* [QA b3-part76] r 76.1(3)(g) (omitted 2008) is shown as a gap only on
+  legislation.gov.uk.
+* [QA b3-part76] r 76.15: justice.gov.uk numbers the single paragraph "(1)".
+* [QA b3-part76] rr 76.12(3) and 76.16(3): justice.gov.uk lacks the ")"
+  after "Practice Directions 52A to 52E".
+* [QA b3-part76] Section headings: "application" (justice) /
+  "applications" (legislation) in the Section 2 heading; justice.gov.uk
+  numbers the Sections I–V. No other wording differences.
+
+Both sites share one point in the official text: [QA r76-10-2-b-ii]
+r 76.10(2)(b)(ii) fixes the further hearing for a date that "must be 7 days
+from the date on which the court’s determination on the reference is made",
+where (b)(i) says "no later than 7 days" (see `directionsHearingOk`).
 
 ## Files
 
@@ -312,9 +318,17 @@ otherwise directs. `anchor` is, for s 3(2)(c), the date notice of the terms
 of the order is delivered under s 7(8); for s 3(6), the date of the court's
 determination on the reference.
 
-Modelling choice: (b)(i) says "no later than 7 days from" delivery, but
-(b)(ii) says the date "must be 7 days from" the determination. We read
-(ii) literally: the hearing is fixed for exactly the seventh day. -/
+[QA r76-10-2-b-ii] (b)(i) says the date must be "no later than 7 days from
+the date on which the notice of the terms of the control order is delivered",
+but (b)(ii) says "that date must be 7 days from the date on which the
+court’s determination on the reference is made". Read literally, (ii) allows
+only the seventh day, so an earlier hearing needs a direction otherwise
+(`directions_hearing_day_three`). Section 3(7A)(b) of the Prevention of
+Terrorism Act 2005 required the opportunity to make representations "within
+7 days" of the determination.
+
+Modelling choice: (ii) is read literally: the hearing is fixed for exactly
+the seventh day. -/
 abbrev directionsHearingOk (cal : Calendar) (otherwiseDirected : Bool)
     (u : DirectionsUnder) (anchor hearing : Date) : Prop :=
   otherwiseDirected = true ∨
@@ -332,8 +346,24 @@ theorem s3_6_date_unique (cal : Calendar) (anchor h₁ h₂ : Date)
   · cases h2
   exact h1.trans h2.symm
 
+/-- [QA r76-10-2-b-ii] A further hearing three days after the anchor date,
+with no direction otherwise: in time under (b)(i) ("no later than 7 days"),
+not under (b)(ii) as written ("must be 7 days"). -/
+theorem directions_hearing_day_three :
+    directionsHearingOk Calendar.englandWales false .s3_2c (Date.ofYMD 2026 12 1)
+        (Date.ofYMD 2026 12 4) ∧
+      ¬ directionsHearingOk Calendar.englandWales false .s3_6 (Date.ofYMD 2026 12 1)
+        (Date.ofYMD 2026 12 4) := by
+  decide
+
 /-- r 76.12(2) (s 10 appeals to the High Court) and r 76.16(2) (appeals to
-the Court of Appeal): Part 52 rules that do not apply. -/
+the Court of Appeal): Part 52 rules that do not apply.
+
+[QA r76-12-2-a] [QA r76-12-2-b-c] The list follows legislation.gov.uk for
+r 76.12(2)(a) ("rules 52.3, 52.4 and 52.6 (permission)", not justice.gov.uk's
+"rule 52.12 (permission)") and reads r 76.12(2)(b)–(c) ("[52.12]
+(appellant’s notice)", "[52.13] (respondent’s notice)") as references to
+rules 52.12 and 52.13. -/
 def disappliedPart52 : AppealCourt → List String
   /- r 76.12(2): permission (52.3, 52.4, 52.6), appellant's notice (52.12),
   respondent's notice (52.13), hearing of appeals (52.21). -/

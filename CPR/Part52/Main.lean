@@ -85,27 +85,31 @@ justice.gov.uk page (updated 1 October 2023, but carrying the
   decision that is within rule 62.10A" in r 52.3(2) (inserted 1.10.2026 by
   S.I. 2026/817, r 11(1)); justice.gov.uk has them in r 52.3(3).
   legislation.gov.uk is right: S.I. 2026/817, r 11(1) as made amends
-  r 52.3(2) (QA note: B2, justice.gov.uk error). The words are not in
-  r 52.3(3), which therefore still offers a further application to the
-  appeal court for a r 62.10A decision (QA note: A3). Modelled as in
-  legislation.gov.uk: `venueAllowedArb`, and
-  `furtherApplicationAvailable` does not depend on its
-  r 62.10A argument.
-* r 52.4(4): "Business and Property Division" (S.I. 2026/817, r 11(2),
-  1.10.2026; justice.gov.uk: "Business and Property Division lists",
-  keeping the word "lists" that the substitution removed: QA note B2);
-  no effect on the model.
+  r 52.3(2); as printed on justice.gov.uk the words were never the law
+  [QA r52-3-2-3]. The words are not in r 52.3(3), which therefore still
+  offers a further application to the appeal court for a r 62.10A decision,
+  in conflict with r 62.10A(2) [QA r52-3-3]. Modelled as in
+  legislation.gov.uk: `venueAllowedArb`, `furtherApplicationAvailable` (which
+  does not depend on its r 62.10A argument) and
+  `arb_further_application_conflict`.
+* r 52.4(4): "[Business and Property Division]" (S.I. 2026/817, r 11(2),
+  1.10.2026, substituted for "Circuit Commercial, Chancery or Technology and
+  Construction Court lists"); justice.gov.uk reads "Business and Property
+  Division lists", keeping the word "lists" that the substitution removed
+  [QA r52-4-4]; no effect on the model.
 * r 52.3A(2): omitted 1.10.2024 (S.I. 2024/839, r 13(2)); the
   justice.gov.uk page omits it and the model does not use it.
-* r 52.11(3) (in `JudicialReview.lean`): legislation.gov.uk still refers to
-  "the test for the grant of permission to appeal under rule 52.6(2)"; the
-  modelling choice uses the r 52.6(1) test (QA note: A1;
-  present in S.I. 2016/788, Sch, as made).
+* r 52.11(3) (in `JudicialReview.lean`): both sites refer to "the test for
+  the grant of permission to appeal under rule 52.6(2)", but the test is in
+  r 52.6(1); the words are in S.I. 2016/788, Sch, as made [QA r52-11-3]. The
+  model uses the r 52.6(1) test.
 * r 52.12(2) "Except where rule 62.10A(3) applies" (words substituted
   1.10.2026 by S.I. 2026/817, r 11(3)) and r 52.12(3) as amended by
   S.I. 2025/893 (1.10.2025): same on both sites; no effect on the model.
-* r 52.22(1), r 52.24(1): punctuation only ("; or" / "or" moved); no effect
-  on the model.
+* Punctuation and typography only [QA b3-part52]: justice.gov.uk drops the
+  "; or" in r 52.22(1)(a) and prints "a barrister; or" in r 52.24(1)(a),
+  where the "or" was omitted on legislation.gov.uk (F51); no effect on the
+  model.
 
 ## Reading "within n days of"
 
@@ -419,9 +423,11 @@ for which the permission of the court that made it is required).
 Source check: r 52.3(2), words "or the appeal is of a decision that is
 within rule 62.10A" inserted with effect from 1 October 2026 by
 S.I. 2026/817, rr 1(3), 11(1). legislation.gov.uk places these words in
-r 52.3(2), as r 11(1) of the instrument as made directs; the justice.gov.uk
-page wrongly places them in r 52.3(3) (QA note: B2). The
-legislation.gov.uk text is modelled: r 52.3(2) does not apply to a
+r 52.3(2), as r 11(1) of the instrument as made directs ("In rule 52.3(2),
+after “paragraph (1)(c)” insert …"); the justice.gov.uk page prints r 52.3(2)
+as "Unless the appeal is within paragraph (1)(c), an application…" and puts
+the words in r 52.3(3) instead [QA r52-3-2-3]. The legislation.gov.uk text is
+modelled: r 52.3(2) does not apply to a
 r 62.10A decision, and r 62.10A(2) instead requires the application to be
 made to the court which made the decision (at the decision hearing or an
 adjournment of it if there was one, otherwise within 14 days after the
@@ -445,14 +451,22 @@ theorem venueAllowedArb_false (d : Decision) (v : Venue) :
 application may be made to the appeal court, unless the appeal is within
 r 52.3(1)(c).
 
-Source check: r 52.3(3) as substituted by S.I. 2023/788, r 24(3)(c), reads
-"Unless the appeal is within paragraph (1)(c)"; the r 62.10A words inserted
-by S.I. 2026/817, r 11(1) are in r 52.3(2), not here (the justice.gov.uk page
-puts them in r 52.3(3)). The `within6210A` argument does not affect the
-result. (In practice a
-r 62.10A decision needs the permission of the court that made it, so no
-"further application" arises; but r 52.3(3) itself does not say so, and
-read literally it conflicts with r 62.10A(2): QA note A3.) -/
+[QA r52-3-3] r 52.3(3) reads "Unless the appeal is within paragraph (1)(c),
+where the lower court refuses an application for permission to appeal— (a) a
+further application for permission may be made to the appeal court; and
+(b) the order refusing permission must specify— (i) the court to which any
+further application for permission should be made; …". S.I. 2026/817, r 11(1)
+added the r 62.10A exception to r 52.3(2) but not to (3). r 62.10A(2),
+inserted by the same instrument, says "Any application for permission to
+appeal against a decision within this rule must be made to the court which
+made that decision". Read literally, r 52.3(3) still invites a further
+application to the appeal court for a r 62.10A decision, and requires the
+refusing order to name the court for it (`arb_further_application_conflict`).
+The specific rule probably prevails, but the text contradicts itself.
+[QA r52-3-2-3] The justice.gov.uk page prints the r 62.10A words in r 52.3(3).
+
+Modelling choice: the text as printed is modelled; the `within6210A`
+argument does not affect the result. -/
 def furtherApplicationAvailable (d : Decision) (_within6210A : Bool) : Bool :=
   !d.within1c
 
@@ -466,6 +480,30 @@ structure RefusalOrder where
 
 def RefusalOrder.complies (d : Decision) (within6210A : Bool) (o : RefusalOrder) : Bool :=
   !furtherApplicationAvailable d within6210A || (o.specifiesCourt && o.specifiesJudgeLevel)
+
+/-- **r 52.3(3) against r 62.10A(2)** [QA r52-3-3]: for a decision within
+r 62.10A (and outside r 52.3(1)(c)), r 52.3(3)(a) as printed still makes a
+further application to the appeal court available, and r 52.3(3)(b) requires
+the refusing order to name the court for it; yet r 62.10A(2) allows an
+application only to the court that made the decision, so no appeal-court
+venue is permitted. -/
+theorem arb_further_application_conflict (d : Decision) (h : d.within1c = false) :
+    furtherApplicationAvailable d true = true ∧
+      RefusalOrder.complies d true ⟨false, false⟩ = false ∧
+      ¬ venueAllowedArb d true .appealCourtInAppealNotice ∧
+      ¬ venueAllowedArb d true .appealCourtOtherwise := by
+  simp [furtherApplicationAvailable, RefusalOrder.complies, venueAllowedArb, h]
+
+/-- The Commercial Court refuses permission to appeal its s 69 decision
+[QA r52-3-3]: r 52.3(3) offers a further application to the Court of Appeal
+that r 62.10A(2) forbids. -/
+example :
+    let d : Decision :=
+      { lower := .highCourt, to := .courtOfAppeal, subject := .other, divisionalCourt := false,
+        madeOnAppeal := false, contempt := false, upperTribunalRefusedPermission := false,
+        pdRequiresPermission := false, enactmentRequiresPermission := false }
+    furtherApplicationAvailable d true = true ∧ ¬ venueAllowedArb d true .appealCourtOtherwise := by
+  decide
 
 /-- r 52.3A(1)(b): an application for permission in a r 52.3(1)(c)(i)–(iii)
 contempt appeal must be made within 28 days of the date on which the court
@@ -510,8 +548,10 @@ inductive Judge
   for "Circuit Commercial, Chancery or Technology and Construction Court
   lists" with effect from 1 October 2026 by S.I. 2026/817, rr 1(4), 11(2)
   (the new Business and Property Division of the High Court). The
-  justice.gov.uk page reads "Business and Property Division lists". The
-  substitution does not change the class of judge in the model. -/
+  justice.gov.uk page reads "nominated to hear cases in the Business and
+  Property Division lists", keeping the word "lists" that the substitution
+  removed [QA r52-4-4]. The substitution does not change the class of judge
+  in the model. -/
   | specialistCircuitJudge
   | otherCircuitJudge
   | other

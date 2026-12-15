@@ -12,7 +12,9 @@ effect from 1 October 2020 by S.I. 2020/747, as later amended (S.I.
 2020/1228, 2022/783, 2023/105, 2024/106, 2024/839).
 
 The two texts agree word for word, apart from a typing slip on the
-justice.gov.uk page in r 81.8(8) ("that judgment i transcribed" for "is").
+justice.gov.uk page in r 81.8(8) [QA r81-8-8]: "that judgment i transcribed
+and published on the website of the judiciary of England and Wales"
+(legislation.gov.uk "that judgment is transcribed").
 
 | Rule | Subject | Status |
 |---|---|---|

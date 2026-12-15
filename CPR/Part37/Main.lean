@@ -31,9 +31,9 @@ this Part). No differences of substance. The only textual amendment since
 the Part was substituted in 2007 is the r 36.11 cross-reference in the note
 to r 37.3 (S.I. 2014/3299). Legislation.gov.uk also records that Part 37 is
 applied by various special administration rules, most recently S.I.
-2025/1135 (not altering the text). One numbering point: legislation.gov.uk
-prints r 37.3 as a single unnumbered paragraph with limbs (a) and (b),
-where the justice.gov.uk page shows "37.3(1)"; docstrings cite
+2025/1135 (not altering the text). One numbering point [QA b3-part37]:
+legislation.gov.uk prints r 37.3 as a single unnumbered paragraph with limbs
+(a) and (b), where the justice.gov.uk page shows "37.3 (1)"; docstrings cite
 "r 37.3(a)/(b)".
 -/
 

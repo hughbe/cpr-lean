@@ -4,8 +4,8 @@ A formalisation of the Civil Procedure Rules 1998 (England and Wales) in
 Lean 4 (v4.37.0), using only Lean's core library (no Mathlib). Its purpose is
 quality assurance of the rules: writing each rule as a checked definition shows
 where the text has a drafting slip, a stale reference or an odd result. The
-findings are in the QA note, [site/index.html](site/index.html): open it in a
-browser.
+findings are in the QA note, published at
+<https://hughbe.github.io/cpr-lean/> from [site/index.html](site/index.html).
 
 ## Build and check
 
@@ -20,9 +20,9 @@ CI runs both on pushes to `main` and on pull requests.
 
 - Every Part, 1–89, including 57A and 63A. Part 43 does not exist (revoked in 2013).
   Part 78 is revoked; only its saving provision is modelled.
-- 144 Lean files under `CPR/`, about 74,000 lines.
-- 2,192 theorems and 1,373 worked examples, all checked by the Lean kernel.
-- No `sorry`, no `native_decide`, no new axioms. All 48,595 declarations
+- 144 Lean files under `CPR/`, about 77,000 lines.
+- 2,253 theorems and 1,384 worked examples, all checked by the Lean kernel.
+- No `sorry`, no `native_decide`, no new axioms. All 49,198 declarations
   were checked: they use only Lean's three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`).
 - Each Part's main file opens with a table listing every rule in the Part and
@@ -58,15 +58,24 @@ omit struck through, words to insert underlined), says what is wrong, rates
 confidence and, where the model shows the point, names the Lean definition or
 theorem. The page can be searched, filtered by Part and printed.
 
+The Lean and the note are tied together by tags. Where a Lean docstring
+models or records a point in an entry, it cites the entry's id as
+`[QA r26-9-10-b]`; the cosmetic justice.gov.uk differences for a Part are
+cited as `[QA b3-part26]`. `qa/check.py` fails unless every entry is tagged
+in at least one Lean file, every tag names an entry or a Part with cosmetic
+differences listed, and every Lean file an entry names carries its tag.
+
 The page is generated. Its source is `qa/entries.json` (one record per
 entry) and `qa/text/` (the introduction and annexes). After changing either:
 
 ```bash
-python3 qa/check.py   # fields, markup, Lean pointers
+python3 qa/check.py   # fields, markup, Lean pointers and [QA …] tags
 python3 qa/build.py   # writes site/index.html
 ```
 
-CI fails if `site/index.html` is out of date.
+CI fails if `site/index.html` is out of date. Each push to `main` that
+changes `qa/` or `site/` republishes the page to GitHub Pages
+(`.github/workflows/pages.yml`).
 
 ## Layout
 

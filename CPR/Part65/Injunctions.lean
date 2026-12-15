@@ -42,6 +42,22 @@ This file models the legislation.gov.uk text (up to date to 14 December
 
 Statutory context (not a rule): the remand limit in Sch 1 para 4 to the
 2014 Act, which governs the remands on which r 65.48 operates.
+
+## Points in the official text
+
+* Contents entry for r 65.41 [QA part65-contents-r65-41]: legislation.gov.uk
+  lists the Section VII evidence rule as "Evidence | Rule 56.41"; the rule is
+  r 65.41 (`parentingEvidenceOk`). The slip is in S.I. 2007/2204, r 19(a), as
+  made; justice.gov.uk has "Rule 65.41".
+* r 65.42(2)(a) [QA r65-42-2-a]: legislation.gov.uk reads "“the 2009 Act”
+  means the Policing and Crime Act 2009”; and", with a stray closing
+  quotation mark (in S.I. 2014/2044 as made). Sub-paragraph (b), r 65.1(i)
+  and r 65.50(2) spell the 2014 Act "Anti-Social Behaviour, Crime and
+  Policing Act 2014", where its short title, as r 65.42(1) and r 65.50(1)
+  print it, is "Anti-social Behaviour, Crime and Policing Act 2014".
+  justice.gov.uk has no stray quotation mark (its "200921" runs a footnote
+  number into the year) and the same spellings.
+* r 65.48(1)(c): see `RecognizanceTaker` [QA r65-48-1-c].
 -/
 
 namespace CPR
@@ -143,7 +159,9 @@ theorem parent_joinder_ignores_19_2 (p : ParentJoinder) (h : p.ok) :
     ({ p with r19_2Satisfied := false }).ok := h
 
 /-- r 65.41: an application under ss 26A–26C must be accompanied by written
-evidence (no consultation element, unlike rr 65.25 and 65.35). -/
+evidence (no consultation element, unlike rr 65.25 and 65.35). The
+legislation.gov.uk contents table lists this rule as "Rule 56.41"
+[QA part65-contents-r65-41]. -/
 abbrev parentingEvidenceOk (writtenEvidence : Bool) : Prop := writtenEvidence = true
 
 /-! ## Section VIII (rr 65.42–65.49): injunctions under the 2009 and 2014 Acts -/
@@ -366,7 +384,10 @@ theorem lapsed_iff (a : Adjournment) :
   rw [withinDaysAfter_long a.cal (by decide)]
 
 /-- r 65.48(1): who may take a recognizance whose amount the court has fixed
-(para 2(2)(b) Sch 5 to the 2009 Act, para 2(3)(b) Sch 1 to the 2014 Act). -/
+(para 2(2)(b) Sch 5 to the 2009 Act, para 2(3)(b) Sch 1 to the 2014 Act).
+legislation.gov.uk reads "(c) a justices' [legal adviser]" (S.I. 2020/100,
+Sch para 5(3), from 6 April 2020); justice.gov.uk still reads "a justices'
+clerk" [QA r65-48-1-c]. -/
 inductive RecognizanceTaker
   | judge
   | justiceOfThePeace

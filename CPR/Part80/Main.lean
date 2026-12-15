@@ -12,28 +12,41 @@ Sources:
 
 ## Differences between the sources (we follow legislation.gov.uk)
 
-* The justice.gov.uk page predates the Civil Procedure (Amendment No. 4)
-  Rules 2023 (S.I. 2023/1397, in force 20 December 2023), which extended the
-  whole Part to Part 2 of the National Security Act 2023 (prevention and
-  investigation measures imposed by a "Part 2 notice"): the title, the
-  definitions in r 80.1(3) ((a), (c)–(e), (fa), (fb), (g), (ha), (i), (j),
-  (n)), and "or Part 2 notice / subject / relevant proceedings" throughout
-  rr 80.3–80.19. r 80.6(1)–(3) were substituted, but apart from the NSA
-  wording the substituted text matches the justice.gov.uk text.
-* r 80.8(1)(a): justice.gov.uk reads "subject to (a) rules 52.3, 52.4 and
-  52.6"; legislation.gov.uk "(a) rule 80.2" (the justice.gov.uk wording
-  repeats (2)(a) by mistake). justice.gov.uk also prints "section IV" for
-  "section 4" in rr 80.8(1)(b), 80.12(1)(b), and "rule 52.3, 52.4 and 52.6"
-  for "rules ..." in r 80.8(2)(a).
-* Points in the legislation.gov.uk text itself: r 80.7 still says "an appeal
-  under section 16 of the Act", although since S.I. 2023/1397 r 80.1(3)(a)
-  defines "the TPIM Act" and no longer "the Act" (r 12 of that S.I. amended
-  the heading and added the National Security Act words but left "the Act");
-  the table of contents entry for r 80.7 says "section 53 of the National
-  Security Act" (S.I. 2023/1397 r 5(b)) where the heading and the rule say
-  section 52; r 80.1(3)(a) has a stray comma in "Terrorism, Prevention and
-  Investigation Measures Act 2011"; r 80.19(3) reads "may request the
-  Attorney General appoints".
+* [QA part80-si2023-1397] The justice.gov.uk page predates the Civil
+  Procedure (Amendment No. 4) Rules 2023 (S.I. 2023/1397, in force
+  20 December 2023), which extended the whole Part to Part 2 of the National
+  Security Act 2023 (prevention and investigation measures imposed by a
+  "Part 2 notice"): the title, the definitions in r 80.1(3) ((a), (c)–(e),
+  (fa), (fb), (g), (ha), (i), (j), (n)), and "or Part 2 notice / subject /
+  relevant proceedings" throughout rr 80.3–80.19. justice.gov.uk r 80.1(1)(a)
+  reads "TPIM proceedings in the High Court" (legislation.gov.uk "TPIM
+  proceedings and relevant proceedings in the High Court"). r 80.6(1)–(3)
+  were substituted, but apart from the National Security Act wording the
+  substituted text matches the justice.gov.uk text.
+* [QA r80-8-1-a] r 80.8(1)(a): justice.gov.uk reads "subject to – (a) rules
+  52.3, 52.4 and 52.6;"; legislation.gov.uk "(a) rule 80.2;". The
+  justice.gov.uk wording repeats (2)(a), so that Part 52 would apply
+  "subject to" the rules (2)(a) disapplies, and the r 80.2 qualification
+  would be lost.
+* [QA b3-part80] justice.gov.uk prints "section IV" for "section 4" in
+  rr 80.8(1)(b) and 80.12(1)(b), and "rule 52.3, 52.4 and 52.6" for "rules
+  …" in r 80.8(2)(a).
+
+## Points in the official text
+
+* [QA r80-7-part80-contents] r 80.7 still says "an appeal under section 16
+  of the Act", although since S.I. 2023/1397 r 80.1(3)(a) defines "the TPIM
+  Act" and no longer "the Act" (r 12 of that S.I. amended the heading and
+  added the National Security Act words but left "the Act"). The table of
+  contents entry for r 80.7 reads "Appeals under section 16 of the TPIM Act
+  or section 53 of the National Security Act" (S.I. 2023/1397 r 5(b)), where
+  the heading and the rule say section 52. See `disappliedPart52`.
+* [QA r80-1-3-a] r 80.1(3)(a) reads "“the TPIM Act” means the Terrorism,
+  Prevention and Investigation Measures Act 2011": the short title of the
+  2011 Act has no comma after "Terrorism", and the Part 80 title gives it
+  without the comma.
+* [QA r80-19-3] r 80.19(3) reads "may request the Attorney General appoints
+  a special advocate". See `ClosedMaterial.mayRequestAppointment`.
 
 ## Files
 
@@ -223,7 +236,17 @@ inductive Attendee
   deriving DecidableEq, Repr
 
 /-- r 80.8(2) and r 80.12(2): Part 52 rules disapplied, by
-`ClosedMaterial.AppealCourt`. -/
+`ClosedMaterial.AppealCourt`. The appeals concerned are those named in
+r 80.7: "an appeal under section 16 of the Act (appeals relating to a TPIM
+notice) or section 52 of the National Security Act (appeals relating to a
+Part 2 notice)".
+
+[QA r80-7-part80-contents] "The Act" in r 80.7 is no longer a defined term:
+r 80.1(3)(a) defines "the TPIM Act". The contents entry for r 80.7 cites
+"section 53 of the National Security Act" where the rule and its heading cite
+section 52. Modelling choice: "the Act" in r 80.7 is read as the TPIM Act;
+r 80.8(1) and (2) name "section 16 of the TPIM Act or section 52 of the
+National Security Act". -/
 def disappliedPart52 : AppealCourt → List String
   | .highCourt => ["52.3", "52.4", "52.6", "52.12", "52.13", "52.21"]
   /- r 80.12(2): only r 52.12(1) (not the whole of r 52.12, as in

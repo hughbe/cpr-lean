@@ -11,7 +11,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/88> (up to date to
 2015/406 and amended by S.I. 2015/877 and S.I. 2016/788. The
 legislation.gov.uk text is modelled. The rule text is the same in both
 (the justice.gov.uk page already carries all the amendments); the
-differences are presentational only:
+differences are presentational only [QA b3-part88]:
 
 * Section headings: justice.gov.uk "I APPLICATION OF THIS PART", "II …",
   "III …", "IV …"; legislation.gov.uk "SECTION I", "SECTION II", … in
@@ -372,7 +372,12 @@ inductive HearingMatter
   | other
   deriving DecidableEq, Repr
 
-/-- r 88.20(1)–(2): whether the matter must be determined at a hearing. -/
+/-- r 88.20(1)–(2): whether the matter must be determined at a hearing.
+
+[QA r88-20-1-c] r 88.20(1)(c) reads "a hearing under rule 88.28(2)
+(consideration of the Secretary of State’s objection or application.": the
+bracket opened before "consideration" is not closed. The slip does not affect
+the rule's effect. -/
 def mustBeDeterminedAtHearing : HearingMatter → Bool
   | .reviewApplication => true
   | .appeal w c s => !(w || c || s)
@@ -412,7 +417,8 @@ inductive AGTrigger
 
 /-- r 88.22(1)–(2): the facts bearing on the Secretary of State's duty to
 notify the Attorney General. Paragraph (2) is in the same terms as
-r 76.23(2) and r 80.19(2); the duty is
+r 80.19(2), and r 76.23(2) differs only in (a)(i) ("oppose the appeal or
+application"); the duty is
 `ClosedMaterial.AGNoticeFacts.mustNotifyAG`, whose docstring records the
 reading of (2)(a). r 88.22(3): `ClosedMaterial.mayRequestAppointment`. -/
 abbrev AGNotice := AGNoticeFacts AGTrigger
@@ -460,8 +466,8 @@ objection is always heard); (3) `ClosedMaterial.nonChallengeNoticeInTime`
 `ClosedMaterial.SummaryDirection`; (8)
 `ClosedMaterial.permissionToWithhold`.
 
-Modelling choice: r 88.28(6)–(8) speak of permission to withhold "sensitive
-material". Part 88 does not define that term (it is the term of Part 82 and
+[QA r88-28-6-8] Modelling choice: r 88.28(6)–(8) speak of permission to
+withhold "sensitive material". Part 88 does not define that term (it is the term of Part 82 and
 the Justice and Security Act 2013); everywhere else, including r 88.27 and
 r 88.28(1)(b), Part 88 speaks of closed material. We read "sensitive
 material" in r 88.28(6)–(8) as closed material. -/
@@ -508,8 +514,9 @@ party before that time expires): `ClosedMaterial.reconsiderationInTime` and
 shows that no day is both one on which the Secretary of State may still
 apply and one on which the court may serve; `ClosedMaterial.courtMayServe_late`
 that, the 5 days running on business days only (r 2.8(4)), no service is
-possible within 5 calendar days. r 88.32(5) refers to the time for "the
-Secretary of State or relevant person" to apply; Part 88 has no "relevant
+possible within 5 calendar days. [QA r88-32-5-part88-contents] r 88.32(5)
+refers to the time for "the Secretary of State or relevant person" to apply,
+and the contents entry for r 88.32 has the same words; Part 88 has no "relevant
 person" (the term of Part 82), and only the Secretary of State may apply
 under r 88.32(2). r 88.32(3): `ClosedMaterial.ReconsiderationService`.
 

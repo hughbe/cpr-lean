@@ -36,12 +36,14 @@ S.I. 2026/97, which are outside Part 1). No differences of substance from
 the justice.gov.uk page. Differences of wording only:
 * r 1.2(b): legislation.gov.uk reads "subject to rules 76.2, 79.2, 80.2, 82.2
   and 88.2" (S.I. 2015/406); the justice.gov.uk page reads "76.2, 79.2 and
-  80.2, 82.2 and 88.2". Same five rules.
+  80.2, 82.2 and 88.2". Same five rules [QA b3-part1].
 * r 1.1(2)(e)–(g): the "and" after (e) was omitted, (f) (ADR) inserted and
   the old (f) renumbered (g) by S.I. 2024/839 (in force 1 Oct 2024); both
   sources agree on the resulting list, which is what `Element` models. The
-  amendment left the list with no "and" before (g) on legislation.gov.uk
-  (QA note: A1, trivial); the justice.gov.uk page adds "; and" after (f).
+  amendment left the list with no "and" before (g) [QA r1-1-2]; the
+  justice.gov.uk page prints "f)" and adds "; and" after (f) [QA b3-part1].
+* r 1.5(1): the justice.gov.uk page runs footnote numbers into the Act
+  names [QA b3-part1].
 * r 1.4(2)(e) (ordering or encouraging ADR) substituted by S.I. 2024/839;
   both sources agree.
 -/
@@ -77,7 +79,15 @@ theorem all_length : all.length = 4 := rfl
 end ProportionalityFactor
 
 /-- r 1.1(2)(a)–(g): what dealing with a case justly and at proportionate
-cost includes, so far as is practicable. -/
+cost includes, so far as is practicable.
+
+[QA r1-1-2] The list has no "and" before its last element. S.I. 2024/839
+r 3(1) omitted the "and" at the end of (e) and inserted "(f)promoting or
+using alternative dispute resolution;" without one, so (f) runs straight on
+to "(g)enforcing compliance with rules, practice directions and orders." The
+list is inclusive ("includes"), so the missing conjunction has no effect:
+the type lists all seven elements. The justice.gov.uk page adds "; and"
+after (f). -/
 inductive Element
   /-- (a) ensuring the parties are on an equal footing and can participate
   fully, and that parties and witnesses can give their best evidence. -/
@@ -226,7 +236,8 @@ inductive CourtFunction
 "subject to rules 76.2, 79.2, 80.2, 82.2 and 88.2").
 
 Source check: wording as on legislation.gov.uk (S.I. 2015/406); the
-justice.gov.uk page has "76.2, 79.2 and 80.2, 82.2 and 88.2". Same list. -/
+justice.gov.uk page has "76.2, 79.2 and 80.2, 82.2 and 88.2". Same list
+[QA b3-part1]. -/
 def modifyingParts : List Nat := [76, 79, 80, 82, 88]
 
 /-- Which version of the objective the court must seek to give effect to. -/

@@ -49,12 +49,19 @@ text modelled here. Amendments since 2023, all modelled:
   (`PaperOrder.statedTotallyWithoutMerit`, `PaperOrder.oralHearing`).
 * The rest of the Part as amended by S.I. 2023/788 r 14 (1 October 2023).
 
-Only drafting differences remain. The r 23.8 heading substituted by
-S.I. 2023/788 r 14(8) reads "Applications which may be decided without a
-hearing". legislation.gov.uk still prints "dealt with" in the body heading
-but "decided" in the table of contents (QA note: A4, an editorial slip on
-legislation.gov.uk). justice.gov.uk reads "decided" in both places, with a
-stray "with" ("decided with without a hearing").
+Points on the two sites (no effect on the model):
+
+* [QA r23-8-heading] The r 23.8 heading substituted by S.I. 2023/788
+  r 14(8) reads "Applications which may be decided without a hearing".
+  legislation.gov.uk still prints "Applications which may be dealt with
+  without a hearing" in the body heading, though it annotates the whole rule
+  as substituted; its table of contents reads "decided". justice.gov.uk
+  reads "decided" but prints "Applications which may be decided with
+  without a hearing" in both the body heading and the contents entry
+  [QA b3-part23].
+* [QA r23-2-annotation-f17] legislation.gov.uk annotation F17 to r 23.2
+  begins "Rrule 23.2(5) renumbered as rule 23.2(6)", a typing error for
+  "Rule". The model follows the renumbered text (`mayApplyAt`, (6)).
 -/
 
 namespace CPR

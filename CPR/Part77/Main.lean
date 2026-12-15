@@ -10,7 +10,7 @@ Sources:
   legislation.gov.uk text.**
 * <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part77>
   (page "Updated: Thursday, 6 April 2023", although it already prints the
-  Section 3 inserted on 31 December 2025).
+  Section 3 inserted on 31 December 2025) [QA b3-part77].
 
 The Part has three Sections:
 1. serious crime prevention orders (SCPOs) under the Serious Crime Act 2007;
@@ -32,13 +32,19 @@ Part 77 as it now stands, and nothing on either source page concerns them.
 
 ## Differences between the sources
 
-* r 77.1: justice.gov.uk lacks para (c) (Section 3) and keeps "and" after
-  (a), although the page prints Section 3 itself.
-* r 77.6(3)(d)(ii): justice.gov.uk says "justices' clerk"; legislation.gov.uk
-  "justices' legal adviser" (S.I. 2020/100, from 6 April 2020).
-* r 77.30(1): legislation.gov.uk prints "the clamant", as in S.I. 2025/1229
-  as made; justice.gov.uk silently corrects it to "the claimant". We read
-  "claimant". (QA note: A1, a slip in the official text.)
+* [QA r77-1] r 77.1: legislation.gov.uk has "(b) in Section 2, … for an
+  order quashing an acquittal; and (c) in Section 3, referrals of release
+  decisions under section 32ZAA of the Crime (Sentences) Act 1997 and section
+  256AZBA of the Criminal Justice Act 2003" (S.I. 2025/1229 r 3(2)).
+  justice.gov.uk lacks (c), keeps "and" after (a) and ends (b) with a full
+  stop, although the page prints Section 3 itself.
+* [QA r77-6-3-d-ii] r 77.6(3)(d)(ii): justice.gov.uk says "a note of the
+  evidence made by the justices' clerk"; legislation.gov.uk "justices' legal
+  adviser" (S.I. 2020/100, from 6 April 2020).
+* [QA r77-30-1] r 77.30(1): legislation.gov.uk prints "Where the clamant or
+  special advocate fails to comply with a direction of the court", as in
+  S.I. 2025/1229 as made; justice.gov.uk silently corrects it to "the
+  claimant". The model reads "claimant" (see `ReleaseReferrals.lean`).
 * Prospective, **not modelled**: S.I. 2026/97 r 7 (interim SCPOs: new
   r 77.1A(c) and r 77.2A, words in rr 77.1(a) and 77.3) comes into force only
   when s 56 of the Border Security, Asylum and Immigration Act 2025 is in

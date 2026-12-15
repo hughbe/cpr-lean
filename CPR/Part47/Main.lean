@@ -62,10 +62,11 @@ Counts for the whole Part (24 rules): 23 formalised, 0 partial,
 r 47.6(1)(c) reads "(c) if required by Practice Direction 47, a breakdown
 of the costs claimed for each phase of the proceedings" on
 legislation.gov.uk ("if required by Practice Direction 47," substituted by
-S.I. 2017/889 r 5(a)(ii), 1 October 2017). The justice.gov.uk page cuts the
-sub-paragraph off after "if required by Practice Direction 47," (QA note:
-B2); r 47.6(2) there ("the bill and, if required by Practice Direction 47,
-the breakdown") still shows that the breakdown is meant.
+S.I. 2017/889 r 5(a)(ii), 1 October 2017). [QA r47-6-1-c] The justice.gov.uk
+page prints "(c) if required by Practice Direction 47," and nothing after it,
+so it never says what must be served; r 47.6(2) there ("the bill and, if
+required by Practice Direction 47, the breakdown") still shows that the
+breakdown is meant. The model follows legislation.gov.uk.
 
 Rules 44.11 (misconduct), 46.4, 46.8 (wasted costs) and 52.12 appear here
 only as the names of powers or of the time for appealing (`Power`,
@@ -86,17 +87,39 @@ amendment to Part 47 shown is S.I. 2022/101 r 14 (r 47.3(1)(b)(ii),
 from justice.gov.uk:
 
 * r 47.6(1)(c): truncated on justice.gov.uk; full text on legislation.gov.uk
-  (see above), which the model follows.
-* r 47.18(5): legislation.gov.uk has the same "Where paragraph (3) does not
-  apply" wording (QA note: A1); see the modelling choice in `Rest.lean`.
-* Section VI heading: legislation.gov.uk reads "... LSC Funded Client or [,
-  an Assisted Person or Person to Whom Legal Aid is Made Available] ...". S.I.
-  2013/534 Sch para 2(c)(i) substituted those words for "or an Assisted
-  Person", but legislation.gov.uk kept the replaced "or": a legislation.gov.uk
-  error, not a slip in the Rules (QA note: A4). justice.gov.uk applies the
-  amendment correctly.
-* Otherwise only typography (headings in title case, "District Judge"
-  capitalised). No differences of substance.
+  (see above), which the model follows [QA r47-6-1-c].
+* r 47.18(5): both sites read "Where paragraph (3) does not apply", which
+  leaves without a procedure the case where notice of the client's interest
+  has been given but there is no paragraph (4) certificate [QA r47-18-5]; see
+  `LegalAidRequest.firstStep` in `Rest.lean`.
+* Section VI heading: legislation.gov.uk reads "Detailed Assessment
+  Procedure for Costs of A LSC Funded Client or [, an Assisted Person or
+  Person to Whom Legal Aid is Made Available] where Costs are Payable out of
+  the Community Legal Service Fund [or by the Lord Chancellor under Part 1 of
+  the Legal Aid, Sentencing and Punishment of Offenders Act 2012]". S.I.
+  2013/534 Sch para 2(c)(i) substituted ", an Assisted Person or Person to
+  Whom Legal Aid is Made Available" for "or an Assisted Person", but
+  legislation.gov.uk kept the replaced "or", so the heading reads "Client or ,
+  an Assisted Person". The law has no "or" there; justice.gov.uk applies the
+  amendment correctly [QA part47-s6-heading].
+* r 47.18 heading and r 47.18(1): both sites say "Community Legal Services
+  Fund"; the fund (Access to Justice Act 1999 s 5), r 47.8(4), r 47.19(1) and
+  the Section VI heading say "Community Legal Service Fund" [QA r47-18-1].
+* r 47.8(4) still treats "the Legal Services Commission" as the paying party
+  [QA r47-8-4]; see `LegalAidPayer`.
+* Contents table (legislation.gov.uk): S.I. 2013/534 amended the Section VI
+  and r 47.18 headings but not the contents table, which still reads
+  "SECTION VI – DETAILED ASSESSMENT PROCEDURE FOR COSTS OF A LSC FUNDED
+  CLIENT OR AN ASSISTED PERSON WHERE COSTS ARE PAYABLE OUT OF THE COMMUNITY
+  LEGAL SERVICE FUND" and "Detailed assessment procedure where costs are
+  payable out of the community legal service fund"; its r 47.24 entry reads
+  "Powers of court on appeal", the heading "Powers of the court on appeal".
+  The justice.gov.uk contents table shows the amended Section VI heading
+  [QA part47-contents-section-vi-r47-18].
+* Otherwise only typography: justice.gov.uk prints "district judge" in lower
+  case in rr 47.3(2) and 47.22 (legislation.gov.uk: "District Judge"), sets
+  headings in a different case, uses single quotes and runs footnote numbers
+  into Act years [QA b3-part47]. No differences of substance.
 
 PD 47 (justice.gov.uk page, still "Updated: Wednesday, 6 April 2022"):
 para 14.1 (£75,000) and para 10.7 (£80 plus the court fee) unchanged; none
@@ -193,7 +216,9 @@ def Assessor.hasPower : Assessor → Power → Bool
 
 /-- **r 47.3(1)(b)(ii)**: an authorised court officer can impose neither of
 the delay sanctions (r 47.8, r 47.14(3)–(4)), nor make a wasted costs or
-misconduct order. -/
+misconduct order. The official text prints the cross-reference as
+"47.14.(3) and (4)", with a stray full stop; the model reads r 47.14(3) and
+(4) [QA r47-3-1-b-ii]. -/
 theorem aco_cannot_sanction :
     Assessor.authorisedCourtOfficer.hasPower .delayInCommencing = false ∧
     Assessor.authorisedCourtOfficer.hasPower .delayInRequestingHearing = false ∧
@@ -267,7 +292,9 @@ inductive Liability
   deriving DecidableEq, Repr
 
 /-- r 47.5: Section II (and Sections III and IV, which build on it) applies
-to party-and-party costs and to pro bono sums payable to the charity. -/
+to party-and-party costs and to pro bono sums payable to the charity. The
+rule says "a cost officer"; the term defined in r 44.1(1) is "costs
+officer", and the model reads it so [QA r47-5]. -/
 def Liability.sectionIIApplies : Liability → Bool
   | .partyToParty => true
   | .toPrescribedCharity => true
@@ -283,7 +310,8 @@ structure NoticeOfCommencement where
   /-- (1)(b) a copy or copies of the bill of costs as PD 47 requires. -/
   billServed : Bool
   /-- (1)(c) PD 47 requires "a breakdown of the costs claimed for each phase
-  of the proceedings". -/
+  of the proceedings". [QA r47-6-1-c] justice.gov.uk prints only "(c) if
+  required by Practice Direction 47," and omits the object. -/
   breakdownRequired : Bool
   /-- The breakdown was served. -/
   breakdownServed : Bool
@@ -563,8 +591,15 @@ example : (jan2024.commencementDelay
 /-- r 47.8(4)–(5): where the costs are payable out of the Community Legal
 Service Fund or by the Lord Chancellor under LASPO Part 1, r 47.8 applies with
 the solicitor as receiving party and the Commission or the Lord Chancellor as
-paying party. (r 47.8(4) still names the Legal Services Commission, abolished
-on 1 April 2013 by LASPO s 38: QA note A2.) -/
+paying party.
+
+[QA r47-8-4] r 47.8(4) reads "this rule applies as if the receiving party
+were the solicitor to whom the costs are payable and the paying party were
+the Legal Services Commission". The Commission was abolished on 1 April 2013
+(LASPO s 38), and any such costs are now met by the Lord Chancellor; S.I.
+2013/534 added paragraph (5) for costs payable by the Lord Chancellor but
+left paragraph (4) unchanged. The model keeps both paragraphs as printed
+(`legalAidDelayParties`). -/
 inductive LegalAidPayer
   | legalServicesCommission
   | lordChancellor
@@ -580,6 +615,11 @@ structure DelayParties where
 def legalAidDelayParties : LegalAidPayer → DelayParties
   | .legalServicesCommission => ⟨"the solicitor to whom the costs are payable", "the Legal Services Commission"⟩
   | .lordChancellor => ⟨"the solicitor to whom the costs are payable", "the Lord Chancellor"⟩
+
+/-- **r 47.8(4)** as printed: for Community Legal Service Fund costs the
+paying party is still the abolished Legal Services Commission [QA r47-8-4]. -/
+example : (legalAidDelayParties .legalServicesCommission).paying = "the Legal Services Commission" :=
+  rfl
 
 /-! ### r 47.9: points of dispute; default costs certificate entitlement -/
 

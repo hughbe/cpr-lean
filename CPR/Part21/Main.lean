@@ -40,32 +40,42 @@ are **no 2024–2026 amendments to Part 21**, and the only outstanding changes
 listed (rr 77.1A(c), 77.2A by S.I. 2026/97) do not touch it. Differences from
 the justice.gov.uk text:
 
-* **r 21.12(7)** opens "Subject to paragraph (8)" (S.I. 2023/105
-  r 14(13)(f)); justice.gov.uk prints "paragraph (7)", which pairs the new
-  numbering with the old cross-reference and never was the law (QA note:
-  B2; justice.gov.uk error, not a slip in the rules). The caps apply
-  together, as the text requires (`withinBothCaps`).
-* **r 21.12(8)**: the base for the 25% costs cap is general damages for
-  PSLA plus damages for past financial loss "net of any sums recoverable by
-  the Compensation Recovery Unit of the Department for Work and Pensions"
-  (closing words of para (8), kept when S.I. 2023/105 r 14(13)(g)
-  substituted "past financial loss" in sub-para (b)). justice.gov.uk omits
-  these words, so its text never was the law (QA note: B2). `withinCostsCapNet` models the net base;
+* **r 21.12(7)** [QA r21-12-7]: legislation.gov.uk opens "Subject to
+  paragraph (8)" (S.I. 2023/105 r 14(13)(f)); justice.gov.uk prints
+  "(7) Subject to paragraph (7)", which pairs the new numbering with the old
+  cross-reference, so the paragraph refers to itself. Not a problem in the
+  rules. The caps apply together, as the official text requires
+  (`withinBothCaps`).
+* **r 21.12(8)** [QA r21-12-8-b]: the base for the 25% costs cap is general
+  damages for PSLA plus damages for past financial loss "net of any sums
+  recoverable by the Compensation Recovery Unit of the Department for Work
+  and Pensions" (closing words of para (8), kept when S.I. 2023/105
+  r 14(13)(g) substituted "past financial loss" in sub-para (b)).
+  justice.gov.uk ends sub-para (b) at "damages for past financial loss" and
+  omits these words. `withinCostsCapNet` models the net base;
   `withinCostsCap` is the case with nothing recoverable by the CRU
   (`withinCostsCapNet_zero`).
-* Verbal only: r 21.8(3)(a) "or appearing to act as such"; r 21.9(4)(a)
-  "his litigation friend"; r 21.12(5) "rule 44.4(3) and rule 46.9";
+* **r 21.9(6)** [QA r21-9-6-justice]: justice.gov.uk drops the opening
+  "If" ("(6) that party does not serve the notice ..."). See
+  `mayStayOrStrikeOut`.
+* [QA b3-part21] Verbal differences on justice.gov.uk (legislation.gov.uk
+  first): r 21.8(3)(a) "or appearing to act as such"; r 21.9(4)(a) "his
+  litigation friend"; r 21.12(5) "rule 44.4(3) and rule 46.9";
   r 21.12(2)(b) ends "; or".
-* r 21.9(6): justice.gov.uk drops the opening "If" (QA note: B2).
 
-Slips in the official text itself (QA notes; justice.gov.uk agrees unless
-stated):
-* r 21.3(2) and (3): "without the the court's permission". S.I. 2023/105
-  r 14(4) substituted "the court's permission" for "permission of the court"
-  and left the original "the" (A1); justice.gov.uk silently corrects it.
-* r 21.12(10)(h)(ii): "Compensation Recovery Unit or the Department for Work
-  and Pensions", where para (8) has "of the Department" (A1; as inserted by
-  S.I. 2023/105 r 14(13)(i)).
+Points in the official text itself (justice.gov.uk agrees unless stated):
+* [QA r21-3-2-3] r 21.3(2) and (3): "without the the court's permission".
+  S.I. 2023/105 r 14(4) substituted "the court's permission" for "permission
+  of the court" and left the original "the"; justice.gov.uk reads "without
+  the court's permission". See `StepContext.permissionNeeded`.
+* [QA r21-12-10-h-ii] r 21.12(10)(h)(ii): "net of any sums recoverable by the
+  Compensation Recovery Unit or the Department for Work and Pensions", where
+  para (8) has "Compensation Recovery Unit of the Department for Work and
+  Pensions" (as inserted by S.I. 2023/105 r 14(13)(i)). See
+  `CostsWitnessStatement`.
+* [QA r21-11-9-a-e] r 21.11(9)(a) applies where "the amount is £100,000 or
+  more"; r 21.11(9)(e) allows "an amount exceeding £100,000" to be retained
+  in court. See `mayRetainInCourt` and `retention_readings_differ`.
 -/
 
 namespace CPR
@@ -245,7 +255,11 @@ def ruleApplies (c : StepContext) : Bool :=
 
 Modelling choice: r 21.3(3) ("no party may take any further step") has no
 exceptions, so once a party has lost capacity during the proceedings even an
-application for a litigation friend is read as needing permission. -/
+application for a litigation friend is read as needing permission.
+
+[QA r21-3-2-3] Both paragraphs read "without the the court's permission":
+S.I. 2023/105 r 14(4) substituted "the court's permission" for "permission of
+the court" and left the original "the". Wording only. -/
 def permissionNeeded (c : StepContext) (s : Step) : Bool :=
   c.ruleApplies && !c.hasLitigationFriend &&
     (c.capacityLostDuringProceedings || !s.excepted)
@@ -568,7 +582,11 @@ strike out that party's claim or defence exists once the 28 days have run
 out without the notice having been served within them.
 
 Modelling choice: a notice served late does not remove the power, since the
-condition is that the party "does not serve the notice ... within 28 days". -/
+condition is that the party "does not serve the notice ... within 28 days".
+
+[QA r21-9-6-justice] legislation.gov.uk reads "If that party does not serve
+the notice required by paragraph (4) within 28 days ..."; justice.gov.uk
+drops "If", so its sentence does not make sense. -/
 abbrev mayStayOrStrikeOut (cal : Calendar) (ceasedOn : Date) (servedOn : Option Date)
     (t : Date) : Prop :=
   noticeInTime cal ceasedOn servedOn = false ∧ ceasedOn.num + 28 < t.num
@@ -721,14 +739,39 @@ example : mustDirectCoPApplication 250000 true = false := by decide
 /-- r 21.11(9)(a), (e): a fund within r 21.11(9)(a) may be kept in court only
 if the Court of Protection so decides.
 
-Modelling choice: r 21.11(9)(a) applies where "the amount is £100,000 or
-more", but r 21.11(9)(e) speaks of "an amount exceeding £100,000", so the
-two sub-paragraphs do not meet at exactly £100,000. The threshold of
-sub-paragraph (a) is used here: a fund of exactly £100,000 is to be "dealt
-with as directed by the Court of Protection" and so needs that court's
-decision before it is retained. -/
+[QA r21-11-9-a-e] r 21.11(9)(a) applies where "the amount is £100,000 or
+more", but r 21.11(9)(e) allows only "an amount exceeding £100,000" to be
+retained in court, so on the words a fund of exactly £100,000 goes to the
+Court of Protection under (a) but cannot be kept in court under (e).
+Modelling choice: the threshold of sub-paragraph (a) is used here: a fund of
+exactly £100,000 is to be "dealt with as directed by the Court of
+Protection", and may be retained in court if that court so decides.
+`mayRetainInCourtLiteral` is the literal reading. -/
 def mayRetainInCourt (amountPounds : Nat) (copDecided : Bool) : Bool :=
   decide (amountPounds < 100000) || copDecided
+
+/-- [QA r21-11-9-a-e] r 21.11(9)(e) read literally: only an amount
+"exceeding £100,000" may be retained in court on the Court of Protection's
+decision; an amount below £100,000 is outside r 21.11(9)(a). -/
+def mayRetainInCourtLiteral (amountPounds : Nat) (copDecided : Bool) : Bool :=
+  decide (amountPounds < 100000) || (decide (100000 < amountPounds) && copDecided)
+
+/-- [QA r21-11-9-a-e] The two readings part only at exactly £100,000: a fund
+of that amount must go to the Court of Protection under (a), and, read
+literally, (e) does not let that court keep it in court. -/
+theorem retention_readings_differ :
+    mustDirectCoPApplication 100000 false = true
+      ∧ mayRetainInCourt 100000 true = true ∧ mayRetainInCourtLiteral 100000 true = false := by
+  decide
+
+/-- [QA r21-11-9-a-e] Away from £100,000 the two readings agree. -/
+theorem retention_readings_agree (a : Nat) (h : a ≠ 100000) (c : Bool) :
+    mayRetainInCourt a c = mayRetainInCourtLiteral a c := by
+  simp only [mayRetainInCourt, mayRetainInCourtLiteral]
+  by_cases h1 : a < 100000
+  · simp [h1]
+  · have h2 : 100000 < a := by omega
+    simp [h1, h2]
 
 /-- r 21.11(5): where the child or protected beneficiary is publicly funded,
 an investment order must direct the s 25 LASPO 2012 statutory charge. -/
@@ -761,12 +804,12 @@ def withinPIThreshold (damagesPence : Nat) : Bool := decide (damagesPence ≤ 25
 the litigation friend may recover at most 25% of it, or (if the court so
 directs) at most 50%.
 
-Source check: legislation.gov.uk reads "Subject to paragraph (8)" (S.I.
-2023/105 r 14(13)(f), 6 April 2023, substituting "(8)" for "(7)" when the
-paragraphs were renumbered); justice.gov.uk prints "paragraph (7)" with the
-new numbering, a combination that never was the law (QA note: B2). So
-the (7) cap operates subject to the r 21.12(8) costs cap, and the two are
-applied together (`withinBothCaps`). -/
+[QA r21-12-7] legislation.gov.uk reads "Subject to paragraph (8)"
+(S.I. 2023/105 r 14(13)(f), 6 April 2023: "in paragraph (7) as renumbered,
+for 'paragraph (7)' substitute 'paragraph (8)'"); justice.gov.uk prints
+"(7) Subject to paragraph (7)", so on that site the paragraph refers to
+itself. On the official text the (7) cap operates subject to the r 21.12(8)
+costs cap, and the two are applied together (`withinBothCaps`). -/
 abbrev withinSmallSumCap (sumPence recoveredPence : Nat) (courtDirectsOtherwise : Bool) : Prop :=
   sumPence ≤ 500000 → 100 * recoveredPence ≤ (if courtDirectsOtherwise then 50 else 25) * sumPence
 
@@ -781,11 +824,12 @@ under r 21.12(1) may not exceed 25% of (a) general damages for PSLA plus
 (b) damages for past financial loss, net of any sums recoverable by the
 Compensation Recovery Unit of the DWP (`cruRecoverable`, pence).
 
-Source check: the closing words "net of any sums recoverable by the
+[QA r21-12-8-b] The closing words "net of any sums recoverable by the
 Compensation Recovery Unit of the Department for Work and Pensions" are in
 the legislation.gov.uk text (they survived S.I. 2023/105 r 14(13)(g), which
-substituted "past financial loss" in sub-para (b)) but are missing from
-justice.gov.uk (QA note: B2; justice.gov.uk error).
+substituted only "past financial loss" in sub-para (b)). justice.gov.uk ends
+sub-para (b) at "damages for past financial loss", so on its text the cap
+is higher whenever sums are recoverable by the CRU (`costsCapNet_le_gross`).
 
 Modelling choice: the closing words follow both sub-paragraphs, so the CRU
 sums are deducted from the total of (a) and (b) (truncated subtraction, so
@@ -808,7 +852,8 @@ theorem costsCapNet_le_gross (g p cru c : Nat) (h : withinCostsCapNet g p cru c)
 /-- r 21.12(7)–(8) together: the total recovered (costs and expenses,
 `recoveredPence`) meets the r 21.12(7) cap on the sum agreed or awarded
 (`sumPence`), and the costs element (`costsPence`) meets the r 21.12(8) cap,
-to which para (7) is subject. -/
+to which para (7) is subject ("Subject to paragraph (8)" on
+legislation.gov.uk; "paragraph (7)" on justice.gov.uk [QA r21-12-7]). -/
 abbrev withinBothCaps (sumPence recoveredPence : Nat) (courtDirectsOtherwise : Bool)
     (generalDamages pastLoss cruRecoverable costsPence : Nat) : Prop :=
   withinSmallSumCap sumPence recoveredPence courtDirectsOtherwise
@@ -839,7 +884,14 @@ example : withinSmallSumCap 400000 100000 false := by decide
 example : ¬ withinSmallSumCap 400000 100100 false := by decide
 example : withinSmallSumCap 400000 200000 true := by decide
 
-/-- r 21.12(10): the supporting witness statement. -/
+/-- r 21.12(10): the supporting witness statement.
+
+[QA r21-12-10-h-ii] Sub-paragraph (h)(ii) reads "damages for past financial
+loss, net of any sums recoverable by the Compensation Recovery Unit or the
+Department for Work and Pensions"; para (8), which (10)(h) follows, reads
+"Compensation Recovery Unit of the Department for Work and Pensions". The
+Compensation Recovery Unit is part of that Department. No effect on the
+model (`explanationOfDamages`). -/
 structure CostsWitnessStatement where
   natureAmountReason : Bool        -- (a)
   fundingAgreement : Bool          -- (b)

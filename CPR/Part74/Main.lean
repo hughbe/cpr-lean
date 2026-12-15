@@ -73,24 +73,45 @@ the registration order itself and is a parameter here.
 
 ## Differences between justice.gov.uk and legislation.gov.uk
 
-* r 74.1(4B)(a) ("the certification in England and Wales of outgoing
-  protection measures") is still printed on justice.gov.uk; legislation.gov.uk
-  shows it omitted from 31 December 2020 (S.I. 2019/521 reg 15(3)(b)(i)).
-  Modelled as omitted.
-* r 74.13(1)(d): justice.gov.uk reads "an assisted person or an LSC funded
-  client, as defined in rule 43.2(1)(h) and (i)"; legislation.gov.uk reads "a
-  person to whom legal aid, as defined in rule 44.1, was provided" (S.I.
-  2013/534). The legislation.gov.uk wording is modelled.
-* r 74.3(1): justice.gov.uk puts (d) ("section 4C of the 1982 Act") after
-  the closing words "for the registration of foreign judgments for
-  enforcement in England and Wales" and drops the "and" after (c).
+* r 74.1(4B)(a) [QA r74-1-4b-a] ("the certification in England and Wales of
+  outgoing protection measures; and") is still printed on justice.gov.uk;
+  legislation.gov.uk shows it omitted from 31 December 2020 (S.I. 2019/521
+  reg 15(3)(b)(i)). Modelled as omitted (`Section`).
+* r 74.13(1)(d) [QA r74-13-1-d]: justice.gov.uk reads "the applicant was an
+  assisted person or an LSC funded client, as defined in rule 43.2(1)(h) and
+  (i)"; legislation.gov.uk reads "the applicant was [a person to whom legal
+  aid, as defined in rule 44.1, was provided]" (S.I. 2013/534, from 1 April
+  2013). The legislation.gov.uk wording is modelled (`OutgoingEvidence`).
+* r 74.3(1) [QA r74-3-1]: justice.gov.uk puts (d) ("section 4C of the 1982
+  Act") after the closing words "for the registration of foreign judgments
+  for enforcement in England and Wales" and drops the "and" after (c).
   legislation.gov.uk has the closing words after (d), as S.I. 2024/595 r 4(3)
-  requires, so they govern all four heads; modelled that way. (QA note: B2,
-  justice.gov.uk error.)
+  requires, so they govern all four heads; modelled that way (`Regime`).
 * r 74.5(1): "section VI" (justice.gov.uk) / "Section VI" (legislation.gov.uk,
-  S.I. 2025/106). No difference in substance.
+  S.I. 2025/106). No difference in substance [QA b3-part74].
 * The S.I. 2024/595 amendments (2019 Hague Convention; omission of r 74.8)
-  appear on both pages although the justice.gov.uk page is dated 14 April 2021.
+  appear on both pages although the justice.gov.uk page is dated 14 April
+  2021 [QA b3-part74].
+
+## Points in the official text
+
+* Footnotes [QA part74-footnotes]: none of the four legislation.gov.uk
+  footnotes to r 74.1(5)(a)–(c) and r 74.4(3)(b) matches its marker. The
+  markers follow "Administration of Justice Act 1920", "Foreign Judgments
+  (Reciprocal Enforcement) Act 1933", "Civil Jurisdiction and Judgments Act
+  1982" and "Protection of Trading Interests Act 1980"; the footnotes printed
+  are "1978 c. 33.", "1981 c. 54. Section 35A was inserted …", "1984 c. 28.
+  Section 69 was amended …" and "1980 c. 58.". justice.gov.uk prints the
+  correct footnotes.
+* r 74.2(1)(f) [QA r74-2-1-f]: "any further writ in favour of any such writs"
+  (`Writ.inAid`).
+* r 74.5(1)(b) [QA r74-5-1-b]: the S.I. 2024/595 instruction is the wrong way
+  round (`mayOrderSecurity`).
+* r 74.16(4) [QA r74-16-4]: still compares Schedule 7 registrations with
+  registration under s 4 of the 1982 Act (`rulesAppliedToSchedule7`).
+* r 74.50(1), (3), (4) [QA r74-50-1-3-4]: "Article 14 certificate" is used
+  but no longer defined (`VIApplication.article14`,
+  `Article14Application.valid`, `article14Certificate_undefined`).
 -/
 
 namespace CPR
@@ -100,7 +121,9 @@ open Date Calendar Part02
 
 /-! ## r 74.1: scope -/
 
-/-- r 74.1(1)–(4B): the live Sections of this Part. -/
+/-- r 74.1(1)–(4B): the live Sections of this Part. r 74.1(4B)(a) (outgoing
+protection measures) is omitted; justice.gov.uk still prints it
+[QA r74-1-4b-a]. -/
 inductive Section
   | I
   | II
@@ -144,10 +167,12 @@ inductive Writ
   | delivery
   | sequestration
   | fieriFaciasDeBonisEcclesiasticis
-  /-- A further writ in aid of one of the above. The official text of
-  r 74.2(1)(f) says "any further writ in favour of any such writs", which
-  appears to be a slip for "in aid of", the wording of rr 83.1(2) and
-  85.2(1)(s) (QA note: A1; in S.I. 2014/407 as made). -/
+  /-- A further writ in aid of one of the above. [QA r74-2-1-f] The official
+  text of r 74.2(1)(f) says "and any further writ in favour of any such
+  writs", in S.I. 2014/407 as made. The same S.I. inserted the same
+  definition in r 83.1(2) and r 85.2(1)(s), which say "any further writ in
+  aid of any such writs"; a writ in aid is the term of art. Modelling
+  choice: read as "in aid of". -/
   | inAid
   | control
   deriving DecidableEq, Repr
@@ -162,7 +187,10 @@ theorem writOfControl_not_execution : Writ.control.isWritOfExecution = false := 
 
 /-! ## r 74.3: applications for registration -/
 
-/-- r 74.3(1): the four statutory regimes for registering a foreign judgment. -/
+/-- r 74.3(1): the four statutory regimes for registering a foreign judgment.
+The closing words "for the registration of foreign judgments for enforcement
+in England and Wales" follow (d) and govern all four; justice.gov.uk prints
+them before (d) [QA r74-3-1]. -/
 inductive Regime
   /-- s 9 of the Administration of Justice Act 1920 (Part II). -/
   | act1920
@@ -193,7 +221,7 @@ United Kingdom (S.I. 2024/595 r 1(1)).
 legislation.gov.uk does not state the date. 1 July 2025 follows from the
 Convention's entry-into-force rule (Art 28(2)(a): the first day of the month
 after twelve months from the UK's ratification of 27 June 2024), and is the
-UK entry-into-force date shown in the HCCH status table (checked
+UK entry-into-force date shown in the HCCH status table (as at
 14 Dec 2026: <https://www.hcch.net/en/instruments/conventions/status-table/?cid=137>).
 Applications under s 4B made
 before this day continue under the old text (S.I. 2024/595 r 2). -/
@@ -327,6 +355,14 @@ example : ∃ e : Evidence, e.complete .hague2005 true ∧ e.enforceableAndServe
 /-- r 74.5: when security for the costs of the registration application, or
 of proceedings to set the registration aside, may be ordered against the
 judgment creditor (treated as a claimant under Part 25 Section VI).
+
+[QA r74-5-1-b] legislation.gov.uk prints (1)(a) "the application for
+registration; [and]" and (1)(b) "any proceedings brought to set aside the
+registration[, ]", with annotation F38 "comma substituted for word". S.I.
+2024/595, r 4(5)(b), as made, says "at the end of sub-paragraph (b),
+substitute '; and' for a comma", but before that amendment (b) ended "; and",
+not with a comma. legislation.gov.uk has applied the evident intention; the
+consolidated text needs no change.
 
 * (2): under the 1982 Act, not solely because the creditor is resident out
   of the jurisdiction: residence abroad is disregarded as a ground.
@@ -542,7 +578,8 @@ structure OutgoingEvidence where
   serviceOfClaimForm : Bool
   statementsOfCase : Bool
   /-- (1)(d): legal aid (as defined in r 44.1) was provided, and a document
-  shows it. -/
+  shows it. justice.gov.uk still reads "an assisted person or an LSC funded
+  client, as defined in rule 43.2(1)(h) and (i)" [QA r74-13-1-d]. -/
   legalAid : Bool
   legalAidDocument : Bool
   groundsOfJudgment : Bool
@@ -595,7 +632,15 @@ theorem six_month_rules_agree (i d : Date) :
 
 /-- r 74.16(4)–(5): rr 74.6 and 74.7 apply to Schedule 7 registrations, so
 the r 74.9 bar on early enforcement is reached through the registration
-order's set-aside period. -/
+order's set-aside period.
+
+[QA r74-16-4] Paragraph (4) reads "Rule 74.6 applies to judgments registered
+under Schedule 7 to the 1982 Act as it applies to judgments registered under
+section 4 of that Act". Section 4 of the 1982 Act was omitted from 31
+December 2020 (S.I. 2019/479 reg 10), and S.I. 2019/521 removed the matching
+reference from r 74.3(1)(c) but not from r 74.16(4). The rule still works,
+because r 74.6 governs any "order granting permission to register a
+judgment"; the closing words are surplus. -/
 def rulesAppliedToSchedule7 : List String := ["74.6", "74.7"]
 
 /-- r 74.17(2): evidence for a Schedule 6 certificate. -/
@@ -661,7 +706,12 @@ inductive VIApplication
   /-- r 74.49: refusal of recognition or enforcement (Art 13). -/
   | refusal
   /-- r 74.50(2): stay, suspend or withdraw recognition or enforcement
-  following an Article 14 certificate. -/
+  following an Article 14 certificate. [QA r74-50-1-3-4] The term
+  "Article 14 certificate" has had no definition since 31 December 2020:
+  S.I. 2019/521 reg 15(20) omitted r 74.34(d), which defined it, but
+  r 74.50(1), (3) and (4) still use it. Modelling choice: read as a
+  certificate issued under Article 14(1) of Regulation (EU) No 606/2013 as it
+  has effect in EU law. -/
   | article14
   deriving DecidableEq, Repr
 
@@ -700,9 +750,30 @@ def article11Method : Origin → NoticeMethod
   | _ => .registeredLetter
 
 /-- r 74.50(3)–(4): an Article 14 application must include a copy of the
-certificate; the court must then give effect to the certificate. -/
+certificate; the court must then give effect to the certificate. r 74.50(1),
+like r 74.34(e) and r 74.47(2), still says "other than the United Kingdom",
+words that S.I. 2019/521 reg 15(3)(b)(ii) removed from r 74.1(4B)(b) and that
+are now surplus [QA r74-50-1-3-4]. -/
 abbrev Article14Application.valid (copyIncluded : Bool) (o : Origin) : Prop :=
   copyIncluded = true ∧ o.incoming = true
+
+/-- The sub-paragraphs of r 74.34 now in force, with the term each defines:
+(c), (e) and (g)–(j); (a), (b), (d) and (f) are omitted. -/
+def definedIn74_34 : List (Char × String) :=
+  [('c', "Article 11 notice"), ('e', "incoming protection measure"),
+   ('g', "person causing the risk"), ('h', "protected person"),
+   ('i', "protection measure"), ('j', "Protection Measures Regulation")]
+
+/-- The Section VI terms used in r 74.50. -/
+def usedIn74_50 : List String :=
+  ["Article 14 certificate", "protected person", "person causing the risk",
+   "protection measure"]
+
+/-- [QA r74-50-1-3-4] r 74.50 uses a term that r 74.34 no longer defines. -/
+theorem article14Certificate_undefined :
+    "Article 14 certificate" ∈ usedIn74_50 ∧
+      "Article 14 certificate" ∉ definedIn74_34.map Prod.snd := by
+  decide
 
 /-! ## Dated examples -/
 

@@ -16,30 +16,53 @@ Sources:
   Section IX, inserted with effect from 26 October 2026).
 
 Differences between the two (justice.gov.uk → legislation.gov.uk):
-* r 65.10(2) ("CCR Order 29, rule 1 shall apply …") is still printed on
-  justice.gov.uk; it was omitted on 22 April 2014 (S.I. 2014/407).
-* Section III heading: "Demotion claims, proceedings related to demoted
-  tenancies and applications to suspend the right to buy" → "Demotion
-  claims, prohibited conduct standard contract order claims (in Wales),
-  related proceedings and applications (in England) to suspend the right
-  to buy" (S.I. 2022/783).
-* r 65.11(1)(c), (2)(bb), (2)(bc): "section 116(4)", "116(6)(5)", "116(6)"
-  → "section 116", "116(6)", "116". In S.I. 2022/783 as made, "(4)", "(5)"
-  and "(6)" are footnote markers 4–6; justice.gov.uk prints them as
-  subsection numbers, so its references are wrong (QA note: B2).
-* r 65.12(1): "made in the County Court in accordance with rule 55.3(1)"
-  → "made in accordance with rule 55.3(1)".
-* Section IV heading: justice.gov.uk adds the word "made".
+* r 65.10(2) [QA r65-10-2]: justice.gov.uk still prints "(2) CCR Order 29,
+  rule 1 shall apply where an application is made in a county court to
+  commit a person for breach of an injunction."; legislation.gov.uk shows
+  "(2) . . ." (omitted on 22 April 2014 by S.I. 2014/407, r 28(b)).
+* Section III heading [QA part65-section3-heading]: justice.gov.uk, in its
+  contents and in the body, keeps "DEMOTION CLAIMS, PROCEEDINGS RELATED TO
+  DEMOTED TENANCIES AND APPLICATIONS TO SUSPEND THE RIGHT TO BUY";
+  legislation.gov.uk has "DEMOTION CLAIMS, PROHIBITED CONDUCT STANDARD
+  CONTRACT ORDER CLAIMS (IN WALES), RELATED PROCEEDINGS AND APPLICATIONS (IN
+  ENGLAND) TO SUSPEND THE RIGHT TO BUY" (substituted on 1 December 2022 by
+  S.I. 2022/783, r 29(3)).
+* r 65.11(1)(c), (2)(bb), (2)(bc) [QA r65-11-1-c-2-bb-bc]: justice.gov.uk
+  reads "section 116(4)", "section 116(6)(5)" and "section 116(6)";
+  legislation.gov.uk reads "section 116", "section 116(6)" and "section 116".
+  In S.I. 2022/783 as made, "(4)", "(5)" and "(6)" are footnote markers 4–6;
+  justice.gov.uk prints them as subsection numbers, so its references are
+  wrong, and "116(6)(5)" does not exist.
+* r 65.12(1) [QA r65-12-1]: justice.gov.uk reads "the claim must be made in
+  the County Court in accordance with rule 55.3(1)"; legislation.gov.uk reads
+  "the claim must be made [in accordance with rule 55.3(1)]" (S.I. 2014/407,
+  r 28(c)). No practical difference.
+* Section IV heading: justice.gov.uk adds the word "MADE" [QA b3-part65].
 * r 65.28(1): justice.gov.uk labels the venue limb "(b)"; legislation.gov.uk
-  shows the old (b) words as omitted, leaving (i)–(ii) hanging off (a).
-* r 65.29(1): justice.gov.uk labels both limbs "(a)"; legislation.gov.uk
-  has (a) and (b).
+  shows the old (b) words as omitted, leaving (i)–(ii) hanging off (a)
+  [QA b3-part65].
+* r 65.29(1) [QA r65-29-1]: justice.gov.uk letters both limbs "(a)";
+  legislation.gov.uk has "(a) must be made in accordance with Part 23; and"
+  and "(b) may be made without notice."
 * r 65.47(5): shown as omitted (1 October 2018) on legislation.gov.uk; not
-  printed at all on justice.gov.uk.
-* r 65.48(1)(c): "a justices' clerk" → "a justices' legal adviser"
-  (S.I. 2020/100).
-No other differences of wording (beyond footnotes, punctuation and
-amendment markers).
+  printed at all on justice.gov.uk [QA b3-part65].
+* r 65.48(1)(c) [QA r65-48-1-c]: justice.gov.uk reads "a justices' clerk";
+  legislation.gov.uk reads "a justices' [legal adviser]" (substituted on
+  6 April 2020 by S.I. 2020/100, Sch para 5(3)).
+No other differences of wording (beyond footnote numbers run into the text,
+punctuation, amendment markers and link artefacts) [QA b3-part65].
+
+## Points in the official text
+
+* r 65.10(1), (1A) [QA r65-10-1-1a]: both paragraphs apply only rules of
+  Section I that were omitted on 1 October 2018 (`appliedBy65_10`,
+  `r65_10_applies_only_revoked_rules`).
+* Sections IV and VI [QA part65-sections-iv-vi]: the powers to which they
+  give procedure have been repealed (`Section.powerRepealed`).
+* r 65.28(2) [QA r65-28-2]: the paragraph cites limbs "(a)(i) or (ii)" that
+  it does not have, and its note refers to "the property" (`mustSendOn`,
+  `sendOnTo`).
+* r 65.42(2)(a), contents entry for r 65.41: see `CPR/Part65/Injunctions.lean`.
 
 **Remand.** Neither source contains any remand limit. The former r 65.6
 and r 65.47(5) were omitted on 1 October 2018 (S.I. 2018/975). The "8 clear
@@ -161,6 +184,18 @@ def revoked : Section → Bool
   | housingAct1996 => true
   | _ => false
 
+/-- [QA part65-sections-iv-vi] The statutory power under which the Section's
+applications are made has been repealed, subject only to the time-limited
+savings in the Anti-social Behaviour, Crime and Policing Act 2014: ss 1–1K
+of the Crime and Disorder Act 1998 (anti-social behaviour orders, Section
+IV; r 65.21(1) cites "section 1B of the Crime and Disorder Act 1998") and
+ss 1–7 of the Violent Crime Reduction Act 2006 (drinking banning orders,
+Section VI; r 65.31(1) cites "section 4 of the Violent Crime Reduction Act
+2006"), both repealed by Sch 11 to the 2014 Act. -/
+def powerRepealed : Section → Bool
+  | asbo | drinkingBanning => true
+  | _ => false
+
 end Section
 
 /-- Every rule from r 65.2 to r 65.55 belongs to exactly one Section. -/
@@ -170,6 +205,13 @@ theorem sections_partition :
 
 /-- Section I is the only revoked Section. -/
 theorem only_section_I_revoked : Section.all.filter Section.revoked = [.housingAct1996] := by
+  decide
+
+/-- [QA part65-sections-iv-vi] Sections IV and VI remain in the Part although
+the powers they serve are repealed; Section I, likewise overtaken by the 2014
+Act, was omitted in 2018. -/
+theorem sections_iv_vi_unrevoked_but_repealed :
+    Section.all.filter (fun s => s.powerRepealed && !s.revoked) = [.asbo, .drinkingBanning] := by
   decide
 
 /-! ## Section I (rr 65.2–65.7): revoked
@@ -248,7 +290,8 @@ theorem on_notice_day_before_fails (a : PowerOfArrestApplication) (d : Date)
   rw [hs] at hd'; cases hd'
   exact day_before_never_enough a.cal a.hearing d hd ht
 
-/-- r 65.10(1), (1A): the Section I provisions applied to Section II. -/
+/-- r 65.10(1), (1A): the Section I provisions applied to Section II.
+[QA r65-10-1-1a] -/
 inductive SectionIRef
   | r65_4
   | r65_6 (para : Nat)
@@ -265,9 +308,16 @@ def appliedBy65_10 : ArrestStatute → List SectionIRef
   | .asba2003 => [.r65_4, .r65_6 1, .r65_6 2, .r65_6 4, .r65_6 5]
   | .pja2006 => [.r65_4, .r65_6 1, .r65_6 2, .r65_6 4, .r65_6 5, .r65_7 1, .r65_7 2]
 
-/-- r 65.10 applies, to Section II, only rules of Section I that were
-omitted in 2018: as the text stands, r 65.10(1) and (1A) have no operative
-content. (r 65.10(2) was itself omitted in 2014.) -/
+/-- [QA r65-10-1-1a] r 65.10 applies, to Section II, only rules of Section I
+that were omitted in 2018. Paragraph (1) applies "rule 65.4" and "paragraphs
+(1), (2), (4) and (5) of rule 65.6"; paragraph (1A) applies those and
+paragraphs (1) and (2) of rule 65.7. legislation.gov.uk shows rr 65.4, 65.6
+and 65.7 as omitted (1 October 2018, S.I. 2018/975, r 6(a)). As the text
+stands, r 65.10(1) and (1A) have no operative content: after an arrest under
+a power attached on a local authority's application under s 27(3) of the
+Police and Justice Act 2006, no rule of the CPR governs delivery to the
+police, the hearing after arrest or the recognizance. r 65.10(2) was itself
+omitted in 2014; justice.gov.uk still prints it [QA r65-10-2]. -/
 theorem r65_10_applies_only_revoked_rules (s : ArrestStatute) :
     ∀ r ∈ appliedBy65_10 s, revokedRule r.rule = true := by
   cases s <;> decide
@@ -531,7 +581,8 @@ Crime and Disorder Act 1998
 
 The underlying order-making powers in the 1998 Act were repealed by the
 Anti-social Behaviour, Crime and Policing Act 2014 (subject to transitional
-provision); the rules remain in the CPR and are modelled as they stand.
+provision); the rules remain in the CPR and are modelled as they stand
+[QA part65-sections-iv-vi] (`Section.powerRepealed`).
 The same scheme recurs, with variations, in Sections VI and VII. -/
 
 /-- r 65.21(2)(c), r 65.22, r 65.24: the relevant authority's position in
@@ -646,15 +697,52 @@ def Court.ok : Court → Bool
 /-- r 65.28(2): the claim must be sent on from the hearing centre where it
 was commenced.
 
+[QA r65-28-2] The paragraph sends the claim "to the hearing centre serving the
+address at (a)(i) or (ii), as appropriate", but its own limbs are (a) (where
+the defendant resides or carries on business) and (b) (where the claimant
+does). The only "(a)(i) or (ii)" in r 65.28 is in paragraph (1), whose limbs
+name courts ("in the High Court" and "in the County Court"), not addresses.
+The note to the paragraph refers to the hearing centre "which serves the
+address where the property is situated", although a claim under s 3 of the
+1997 Act concerns no property; and the paragraph says "the application" for
+the claim. All three slips are in S.I. 2014/407 as made.
+
 Modelling choice: the paragraph applies where the centre serves the
 address of *neither* the defendant nor the claimant (a centre serving the
 claimant's own address is not displaced in favour of the defendant's); the
-destination is then whichever of the two centres is appropriate. The rule
-says "the address at (a)(i) or (ii)", but paragraph (2) has only limbs (a)
-and (b); it is read as (a) or (b) (QA note: A1; in S.I. 2014/407 as made). -/
+destination is then whichever of the two centres is appropriate, reading
+"(a)(i) or (ii)" as "(a) or (b)" (`sendOnTo`). -/
 def mustSendOn {Centre : Type} [DecidableEq Centre] (madeAt defendantCentre claimantCentre : Centre) :
     Bool :=
   madeAt ≠ defendantCentre && madeAt ≠ claimantCentre
+
+/-- The two readings of "the address at (a)(i) or (ii)" in r 65.28(2). -/
+inductive SendOnReading
+  /-- As printed: r 65.28(1)(a)(i)–(ii), which name the High Court and the
+  County Court and identify no address. -/
+  | literal
+  /-- As evidently meant: the addresses in limbs (a) and (b) of paragraph (2). -/
+  | limbsAB
+  deriving DecidableEq, Repr
+
+/-- [QA r65-28-2] r 65.28(2): the hearing centres to which the claim may be
+sent on, on each reading. On the literal reading the cross-reference yields
+no address, so no destination. -/
+def sendOnTo {Centre : Type} [DecidableEq Centre] (r : SendOnReading)
+    (madeAt defendantCentre claimantCentre : Centre) : List Centre :=
+  if mustSendOn madeAt defendantCentre claimantCentre then
+    match r with
+    | .literal => []
+    | .limbsAB => [defendantCentre, claimantCentre]
+  else []
+
+/-- [QA r65-28-2] Wherever r 65.28(2) requires the claim to be sent on, the
+literal cross-reference names no destination, while the evident reading names
+the centres serving the defendant's and the claimant's addresses. -/
+theorem sendOn_readings_differ {Centre : Type} [DecidableEq Centre] (m d c : Centre)
+    (h : mustSendOn m d c = true) :
+    sendOnTo .literal m d c = [] ∧ sendOnTo .limbsAB m d c = [d, c] := by
+  simp [sendOnTo, h]
 
 /-- r 65.28(1)(a): a s 3 claim uses the Part 8 procedure. Its Part 8 status
 (no r 8.1(4) order) for the r 12.2(b) exclusion. -/
@@ -669,7 +757,9 @@ theorem harassment_no_default_judgment (c : Part12.Claim) (cc rp : Bool)
   apply Part08.no_default_judgment
   simp [h, Part08.exclusionsFor, harassmentStatus, Part08.Status.part8Applies]
 
-/-- r 65.29: an application for a warrant of arrest under s 3(3). -/
+/-- r 65.29: an application for a warrant of arrest under s 3(3).
+justice.gov.uk letters both limbs of paragraph (1) "(a)"; legislation.gov.uk
+has (a) and (b) [QA r65-29-1]. -/
 structure WarrantApplication where
   /-- (1)(a) made in accordance with Part 23 ((1)(b): it may be made without
   notice, so notice is not a condition). -/

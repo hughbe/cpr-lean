@@ -37,14 +37,19 @@ of substance. Wording only:
   right. Constitutional Reform Act 2005 Sch 11 para 1(2), read with
   s 140(1)(c), substituted "Senior Courts Act 1981" for those words in any
   enactment, including subordinate legislation, from 1 Oct 2009, and
-  legislation.gov.uk has not applied the change (QA note: A4, medium-high
-  confidence). Same provision either way.
+  legislation.gov.uk has not applied the change [QA r5-4a-1]. Same
+  provision either way.
 * r 5.5: words in (1)(a) ("the use of an electronic filing and case
   management system") substituted and new (2)(d) inserted by S.I. 2025/893
   (1 Oct 2025); both sources agree in substance and `ElectronicFilingPD`
   models (2)(d). S.I. 2025/893 omitted the "and" after (2)(b) and
-  inserted none, so on legislation.gov.uk the list has no "and" before (d)
-  (QA note: A1, trivial); the justice.gov.uk page adds one after (c).
+  inserted none, so the list has no "and" before (d) [QA r5-5-2]; the
+  justice.gov.uk page adds one after (c) [QA b3-part5].
+* r 5.4C(3)(b): "(i)" and "(ii)" are not joined by "or"
+  [QA r5-4c-3-b]; see `NonPartyRequest.conditionWithPermission`.
+* Cosmetic differences on the justice.gov.uk page: "This part" for "This
+  Part" (r 5.1); omitted paragraphs shown as "Revoked" or "omitted"; r
+  5.4C(1B) not shown as omitted [QA b3-part5].
 -/
 
 namespace CPR
@@ -160,11 +165,15 @@ end FileDocument
 
 /-- The two statutory powers to restrict vexatious proceedings. -/
 inductive VexatiousPower
-  /-- s 42 Senior Courts Act 1981. legislation.gov.uk prints r 5.4A(1) with
-  the former name, "Supreme Court Act 1981", but CRA 2005 Sch 11 para 1(2)
-  (with s 140(1)(c)) changed those words from 1 Oct 2009; legislation.gov.uk
-  has not applied the change, and justice.gov.uk's "Senior Courts Act 1981"
-  is right (QA note: A4, medium-high confidence). -/
+  /-- s 42 Senior Courts Act 1981.
+
+  [QA r5-4a-1] legislation.gov.uk prints r 5.4A(1) with the former name,
+  "an application under section 42 of the Supreme Court Act 1981", but
+  Constitutional Reform Act 2005 Sch 11 para 1(2) (with s 140(1)(c))
+  substituted "Senior Courts Act 1981" for those words in any enactment from
+  1 Oct 2009. legislation.gov.uk has not applied the change; justice.gov.uk's
+  "Senior Courts Act 1981" is right. Modelling choice: the constructor uses
+  the name in force. -/
   | s42SeniorCourtsAct1981
   /-- s 33 Employment Tribunals Act 1996. -/
   | s33EmploymentTribunalsAct1996
@@ -316,13 +325,32 @@ abbrev conditionsWithoutPermission : Prop :=
     ∨ r.judgmentEntered = true                            -- (d)
 
 /-- r 5.4C(3)(b)(ii): more than one defendant, at least one has filed an
-acknowledgment or defence, and the court gives permission. -/
+acknowledgment or defence, and the court gives permission.
+
+[QA r5-4c-3-b] Paragraph (3)(b) reads "where there is more than one
+defendant, either— (i)all the defendants have filed an acknowledgment of
+service or a defence; (ii)at least one defendant has filed an acknowledgment
+of service or a defence, and the court gives permission;". Nothing joins (i)
+and (ii). "Either" shows they are alternatives, and the model reads them so
+(`para3`); since (i) implies the facts of (ii) apart from permission, a
+conjunctive reading would make permission always necessary where there is
+more than one defendant (`multi_defendant_conjunctive_needs_permission`). -/
 abbrev conditionWithPermission : Prop :=
   1 < r.defendants.length ∧ r.someFiled = true ∧ r.permission = true
 
 /-- r 5.4C(3): the conditions on obtaining a statement of case, judgment or
 order under r 5.4C(1). -/
 abbrev para3 : Prop := r.conditionsWithoutPermission ∨ r.conditionWithPermission
+
+/-- r 5.4C(3)(b) with limbs (i) and (ii) read conjunctively, for comparison
+with the alternative reading in `para3` [QA r5-4c-3-b]. -/
+abbrev para3bConjunctive : Prop :=
+  1 < r.defendants.length ∧ r.allFiled = true ∧ r.someFiled = true ∧ r.permission = true
+
+/-- Read conjunctively, r 5.4C(3)(b) would always require the court's
+permission, leaving limb (i) with no work to do [QA r5-4c-3-b]. -/
+theorem multi_defendant_conjunctive_needs_permission (h : r.para3bConjunctive) :
+    r.permission = true := h.2.2.2
 
 /-- r 5.4C(4), (6): any order does not stand in the way. Orders under
 r 5.4C(4) are modelled as affecting statements of case only, as (a)–(c)
@@ -574,6 +602,15 @@ example : ¬ ({ journalist (ymd 2026 6 2) false with filedOn := ymd 2006 10 1 })
 example : ({ journalist (ymd 2026 6 2) false with filedOn := ymd 2006 10 2 }).mayObtain := by
   decide
 
+/-- [QA r5-4c-3-b] Both defendants have acknowledged service by 20 March
+2026: under r 5.4C(3)(b)(i) read as an alternative a written request
+suffices, but the conjunctive reading would also require permission. -/
+example :
+    let r := { journalist (ymd 2026 3 20) false with
+                defendants := [some (ymd 2026 3 16), some (ymd 2026 3 17)] }
+    r.mayObtain ∧ ¬ r.para3bConjunctive := by
+  decide
+
 /-- An order under r 5.4C(4)(c) that copies be edited blocks an unedited
 copy, but not an edited one. -/
 example : ¬ ({ journalist (ymd 2026 6 2) false with order := .editedOnly, wantsUnedited := true }).mayObtain := by
@@ -615,6 +652,13 @@ r 5.5 enables practice directions to provide for electronic filing and case
 management systems or other electronic means, and lists what such a practice
 direction may do. Modelled as the structure of permitted provisions. -/
 
+/-- [QA r5-5-2] r 5.5(2) reads "(b)provide that particular provisions only
+apply in specific courts; (c)specify the requirements … by such means;
+(d)modify or disapply any provision of these rules …". S.I. 2025/893 r 4(b)
+omitted the "and" at the end of (b) and inserted (d) without adding one, so
+the list has no closing conjunction. The powers are plainly cumulative
+options and the structure records each of them; justice.gov.uk adds "and"
+after (c). -/
 structure ElectronicFilingPD where
   /-- r 5.5(2)(a): only particular categories of document may be filed
   electronically. -/

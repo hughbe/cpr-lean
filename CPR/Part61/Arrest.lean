@@ -342,7 +342,15 @@ structure SaleOrder where
   advertisingSet : Bool
   deriving Repr
 
-/-- r 61.10(2): the order complies with the rule. -/
+/-- r 61.10(2): the order complies with the rule: unless the court is
+satisfied that there is good reason not to do so, "it must set" the time for
+notice of claims and the time and manner of advertising it.
+
+Source check: "must set" was substituted for "may" in r 61.10(2) by
+S.I. 2021/855, r 10(b). justice.gov.uk prints the change in paragraph (1)
+("... sale of a ship must set be made in a claim in rem ...") and leaves
+paragraph (2) reading "it may –" [QA r61-10-1-2]. The model follows
+legislation.gov.uk. -/
 abbrev SaleOrder.compliant (o : SaleOrder) : Prop :=
   o.goodReasonNotToSet = true ∨ (o.claimsDeadline.isSome = true ∧ o.advertisingSet = true)
 

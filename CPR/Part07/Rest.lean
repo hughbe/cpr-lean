@@ -50,9 +50,13 @@ legislation.gov.uk has no fax row and reads "Electronic method" (S.I. 2022/783
 r 8(2)), as `CPR/Part06/Service.lean` assumes. `CPR/Part07/ClaimForm.lean`
 (rr 7.4(1)–(2), 7.5, 7.6) matches the legislation.gov.uk text.
 
-The legislation.gov.uk contents table has no entries for rr 7.2A, 7.11 and
-7.12, all in force (QA note: A1, minor; justice.gov.uk lists rr 7.11 and
-7.12).
+## Points in the official text
+
+* The contents table ends at "Production Centre for claims | Rule 7.10" and
+  has no entry for r 7.2A (inserted by S.I. 2006/1689), r 7.11 ("Human
+  Rights") or r 7.12 ("Electronic issue of claims"), all in force.
+  justice.gov.uk lists rr 7.11 and 7.12 but not r 7.2A [QA part7-contents].
+  No effect.
 -/
 
 namespace CPR

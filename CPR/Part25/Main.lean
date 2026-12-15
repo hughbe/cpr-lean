@@ -70,10 +70,22 @@ rr 25.20–25.25 and security for costs rr 25.26–25.29. The justice.gov.uk pag
 carries that text, although its footer still reads "Updated: Friday,
 8 December 2023", a date before S.I. 2025/106 was made.
 **No differences of substance**: rr 25.1–25.29 agree word for word apart from
-punctuation and footnote markers, including r 25.23 having no condition (d)
-and r 25.27(b)(i) having no Hague Convention carve-out. The gap in the
-lettering of r 25.23 ((a), (b), (c), (e), (f)) is in S.I. 2025/106 Sch. as
-made. Nothing in Part 25 has been amended since 6 April 2025.
+punctuation and footnote markers ("(opens in a new tab)" run into the text
+after Act names on justice.gov.uk [QA b3-part25]), including r 25.23 having
+no condition (d) and r 25.27(b)(i) having no Hague Convention carve-out.
+Nothing in Part 25 has been amended since 6 April 2025.
+
+Points in the official text (both sites):
+
+* [QA r25-14-1-r25-18-1] rr 25.14(1) and 25.18(1) require the model order
+  "in the form approved in accordance with rule 4(1), modified as
+  appropriate". Since S.I. 2025/106 r 5 renumbered r 4(1)–(6) as (2)–(7) and
+  inserted a new r 4(1), r 4(1) reads only "In this Part, “forms” includes
+  model orders, unless indicated otherwise."; approval of forms by the Civil
+  Procedure Rule Committee is in r 4(2). See `Rule4Para`.
+* [QA r25-23] r 25.23 letters its conditions (a), (b), (c), (e), (f), with
+  no (d), following the former r 25.7(1), whose sub-paragraph (d) had been
+  revoked. See `Conditions` in `CPR/Part25/PaymentsAndSecurity.lean`.
 -/
 
 namespace CPR
@@ -713,7 +725,9 @@ to these). -/
 structure FreezingApplication where
   /-- r 25.13: evidence on affidavit or affirmation. -/
   evidenceForm : EvidenceForm
-  /-- r 25.14(1): uses the model order wording, modified as appropriate. -/
+  /-- r 25.14(1): uses the model order wording, modified as appropriate.
+  [QA r25-14-1-r25-18-1] The rule says the model order is "approved in
+  accordance with rule 4(1)"; approval is in r 4(2) (`Rule4Para`). -/
   usesModelOrder : Bool
   /-- The model order has been modified. -/
   modified : Bool
@@ -726,6 +740,31 @@ solicitors, is a discretion and is not modelled.) -/
 abbrev FreezingApplication.compliant (a : FreezingApplication) : Prop :=
   a.evidenceForm = .affidavitOrAffirmation ∧ a.usesModelOrder = true
     ∧ (a.modified = true → a.modificationsDrawnToAttention = true)
+
+/-- [QA r25-14-1-r25-18-1] The paragraphs of r 4 (forms), as renumbered by
+S.I. 2025/106 r 5 from 6 April 2025, that the cross-reference in
+rr 25.14(1) and 25.18(1) ("approved in accordance with rule 4(1)") can name. -/
+inductive Rule4Para
+  /-- r 4(1): "In this Part, “forms” includes model orders, unless indicated
+  otherwise." -/
+  | p1
+  /-- r 4(2): "Forms approved by the Civil Procedure Rule Committee ... must
+  be used in the cases to which they apply." -/
+  | p2
+  /-- r 4(3)–(7): forms not approved, variation, Royal Arms, paper copies. -/
+  | other
+  deriving DecidableEq, Repr
+
+/-- Whether a paragraph of r 4 provides for forms to be approved. -/
+def Rule4Para.providesForApproval : Rule4Para → Bool
+  | .p2 => true
+  | _ => false
+
+/-- [QA r25-14-1-r25-18-1] The paragraph cited in rr 25.14(1) and 25.18(1)
+(r 4(1)) does not provide for approval of forms; r 4(2) does. -/
+theorem cited_rule4_para_not_approval :
+    Rule4Para.p1.providesForApproval = false ∧ Rule4Para.p2.providesForApproval = true :=
+  ⟨rfl, rfl⟩
 
 /-! ## Section IV: search and imaging orders (rr 25.15–25.19) -/
 
@@ -786,7 +825,9 @@ structure SearchApplication where
   evidenceForm : EvidenceForm
   affidavit : SearchAffidavit
   supervisingSolicitor : Solicitor
-  /-- r 25.18(1). -/
+  /-- r 25.18(1): uses the model search and imaging order wording, modified
+  as appropriate. [QA r25-14-1-r25-18-1] As in r 25.14(1), the order is
+  "approved in accordance with rule 4(1)"; approval is in r 4(2). -/
   usesModelOrder : Bool
   modified : Bool
   /-- r 25.18(2). -/

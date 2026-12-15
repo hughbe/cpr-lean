@@ -53,14 +53,26 @@ The period length is a parameter (default 21) because other specified debts
 
 ## Differences between justice.gov.uk and legislation.gov.uk
 
-* r 75.7: justice.gov.uk prints the heading "Warrant of execution" over the
-  rule (its contents list says "Local authority warrant of control");
-  legislation.gov.uk has "Local authority warrant of control" (S.I.
-  2014/407). No difference in the rule text.
-* r 75.5: justice.gov.uk numbers the single sentence "(1)".
+* r 75.7 heading [QA r75-7-heading]: justice.gov.uk prints the heading
+  "Warrant of execution" over the rule (its contents list says "Local
+  authority warrant of control"); legislation.gov.uk has "Local authority
+  warrant of control" (substituted on 6 April 2014 by S.I. 2014/407,
+  r 35(f)(i)). No difference in the rule text (`WarrantRequest`).
+* r 75.5: justice.gov.uk numbers the single sentence "(1)" [QA b3-part75].
 * rr 75.10–75.11: shown on legislation.gov.uk as dotted lines (r 75.9 was
   substituted for rr 75.9–75.11 by S.I. 2026/817 r 25(7)); absent from the
-  justice.gov.uk page. Both are correct.
+  justice.gov.uk page. Both are correct [QA b3-part75].
+
+## Points in the official text
+
+* r 75.9(3)(b) [QA r75-9-3-b]: "certify that there has been no relevant
+  return of the warrant of control", not the defined expression "no relevant
+  return to the warrant" (r 75.1(2)(b)) (`WarrantOutcome.noRelevantReturn`,
+  `PerOrderCertification`, `EnforcementApplication`).
+* r 75.9(3)(d) [QA r75-9-3-d]: "certify that the period required before
+  making the application has expired", a period that neither Part 75 nor
+  Practice Direction 75 prescribes (`PerOrderCertification`,
+  `RelevantPeriod.elapsed`, `periodCertifiable`).
 -/
 
 namespace CPR
@@ -83,6 +95,9 @@ structure WarrantOutcome where
   insufficientForCosts : Bool
   deriving DecidableEq, Repr
 
+/-- r 75.1(2)(b): "no relevant return to the warrant". r 75.9(3)(b) uses "no
+relevant return of the warrant of control" instead of the defined expression
+[QA r75-9-3-b]; it is read as this definition. -/
 def WarrantOutcome.noRelevantReturn (w : WarrantOutcome) : Bool :=
   w.accessDeniedOrRemoved || w.insufficientForDebt || w.insufficientForCosts
 
@@ -114,7 +129,10 @@ def RelevantPeriod.lastDay (p : RelevantPeriod) : Date :=
 abbrev RelevantPeriod.statementInTime (p : RelevantPeriod) (d : Date) : Prop :=
   p.served ≤ d ∧ d ≤ p.lastDay
 
-/-- r 75.7(1)(c): the relevant period has elapsed on day `d`. -/
+/-- r 75.7(1)(c): the relevant period has elapsed on day `d`. Since 1 October
+2026 r 75.7(1)(c) is the only rule that uses the defined "relevant period";
+r 75.9(3)(d) speaks instead of "the period required before making the
+application" [QA r75-9-3-d]. -/
 abbrev RelevantPeriod.elapsed (p : RelevantPeriod) (d : Date) : Prop :=
   p.lastDay < d
 
@@ -265,7 +283,9 @@ theorem part73_applies : Applied.part 73 ∈ appliedRules := by decide
 
 /-! ## r 75.7: local authority warrant of control -/
 
-/-- r 75.7(1): the request for a warrant. -/
+/-- r 75.7(1): the request for a warrant. The rule is headed "Local authority
+warrant of control"; justice.gov.uk heads it "Warrant of execution"
+[QA r75-7-heading]. -/
 structure WarrantRequest where
   amountCertified : Bool
   /-- (1)(b) the date of service of the order for recovery. -/
@@ -420,15 +440,41 @@ structure PerOrderCertification where
   controlAttempted : Bool
   /-- (a) the reason why no attempt was made. -/
   reasonGiven : Bool
-  /-- (b) there has been no relevant return of the warrant of control. The
-  rule does not use the expression defined in r 75.1(2)(b), "no relevant
-  return to the warrant" (QA note: A1, a slip in the official text). -/
+  /-- (b) "certify that there has been no relevant return of the warrant of
+  control". [QA r75-9-3-b] The rule does not use the expression defined in
+  r 75.1(2)(b), "no relevant return to the warrant"; the old rr 75.9(b) and
+  75.10(ii) read "no relevant return to the local authority warrant of
+  control". Modelling choice: read as the defined expression
+  (`WarrantOutcome.noRelevantReturn`). -/
   noRelevantReturnCertified : Bool
   /-- (c) the date on which the order for recovery was served. -/
   serviceDateGiven : Bool
-  /-- (d) the period required before making the application has expired. -/
+  /-- (d) "certify that the period required before making the application has
+  expired". [QA r75-9-3-d] Neither Part 75 nor Practice Direction 75
+  prescribes a period that must pass before an application for a charging
+  order, attachment of earnings order, order to obtain information or third
+  party debt order. The old r 75.9(d) and r 75.10(iv), and r 75.7(1)(c) for
+  the same certificate, read "certify that the relevant period has elapsed".
+  See `periodCertifiable` for the two readings. -/
   periodExpiredCertified : Bool
   deriving DecidableEq, Repr
+
+/-- The two readings of "the period required before making the application"
+in r 75.9(3)(d). -/
+inductive PeriodReading
+  /-- As written: no period is prescribed, so the certificate can always be
+  given. -/
+  | literal
+  /-- As the old r 75.9(d) and r 75.7(1)(c) read: the relevant period
+  (r 75.1(2)(d)) has elapsed. -/
+  | relevantPeriod
+  deriving DecidableEq, Repr
+
+/-- [QA r75-9-3-d] Whether the r 75.9(3)(d) certificate can be given truthfully on
+day `d`, on each reading. -/
+def periodCertifiable : PeriodReading → RelevantPeriod → Date → Bool
+  | .literal, _, _ => true
+  | .relevantPeriod, p, d => decide (p.elapsed d)
 
 abbrev PerOrderCertification.complete (c : PerOrderCertification) : Prop :=
   (c.controlAttempted = false → c.reasonGiven = true) ∧ c.noRelevantReturnCertified = true ∧
@@ -490,6 +536,14 @@ example : exPeriod.statementInTime (ymd 2026 2 15) := by decide
 example : ¬ exPeriod.statementInTime (ymd 2026 2 16) := by decide
 example : (⟨true, ymd 2026 1 26, ymd 2026 2 16⟩ : WarrantRequest).proper exPeriod := by decide
 example : ¬ (⟨true, ymd 2026 1 26, ymd 2026 2 15⟩ : WarrantRequest).proper exPeriod := by decide
+
+/-- [QA r75-9-3-d] The readings of r 75.9(3)(d) differ. With the same order
+for recovery, an application on Tuesday 27 January 2026, the day after
+service, can be certified on the literal reading but not on the relevant
+period reading, under which the first possible day is Monday 16 February. -/
+example : periodCertifiable .literal exPeriod (ymd 2026 1 27) = true ∧
+    periodCertifiable .relevantPeriod exPeriod (ymd 2026 1 27) = false ∧
+    periodCertifiable .relevantPeriod exPeriod (ymd 2026 2 16) = true := by decide
 
 /-- Out of time: the respondent was abroad and serves a witness statement
 (that the penalty was paid) on 20 February 2026, after the district judge

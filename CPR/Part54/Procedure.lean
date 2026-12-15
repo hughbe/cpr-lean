@@ -469,7 +469,13 @@ theorem one_objection_requires_hearing (ps : List Bool) (h : false ∈ ps) :
 
 /-! ## r 54.19: quashing orders -/
 
-/-- r 54.19(2): the court's powers on a quashing order. -/
+/-- r 54.19(2): the court's powers on a quashing order.
+
+[QA r54-2-d-r54-3-r54-19] The note under r 54.19(2) reads "(Section 31 of
+the Supreme Court Act 1981 enables the High Court, subject to certain
+conditions, to substitute its own decision for the decision in question.)",
+using the Act's old name; CRA 2005 Sch 11 para 1(2) has substituted "Senior
+Courts Act 1981". -/
 inductive QuashingPower
   /-- (a) remit to the decision-maker and direct it to reconsider and decide
   in accordance with the judgment. -/

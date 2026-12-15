@@ -13,11 +13,14 @@ Cross-checked against
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-57a-business-and-property-courts>
 (page "Updated: Monday, 1 October 2018"; the address `.../rules/part57a`
 returns 404). The rule text on that page already matches the 2026
-substitution word for word; only presentation differs (it numbers the rules
-"57.A1"–"57.A3", as does the legislation.gov.uk body text, while both tables
-of contents say "Rule 57A.1"–"57A.3"; this file cites them as r 57A.1–57A.3).
-The mismatch is in S.I. 2026/817 Sch 1 as made, so it is a slip in the
-official text, not a presentation point of either website (QA note: A1).
+substitution word for word.
+
+[QA part57a-numbering] The body numbers the rules "57.A1", "57.A2" and
+"57.A3", while the contents table lists them as "Rule 57A.1", "Rule 57A.2"
+and "Rule 57A.3"; justice.gov.uk has the same mismatch. Every other lettered
+Part uses the form "63A.1". The mismatch is in S.I. 2026/817 Sch 1 as made.
+No other rule cites these rules by number. This file cites them as
+r 57A.1–57A.3.
 
 | Rule | Subject | Status |
 |---|---|---|

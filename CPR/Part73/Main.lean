@@ -73,11 +73,26 @@ Money is in pence throughout.
 ## Differences between justice.gov.uk and legislation.gov.uk
 
 * r 73.3: legislation.gov.uk shows a spent para (8) ("moved to become rule
-  73.7(8)" by S.I. 2023/105); the justice.gov.uk page omits it silently.
+  73.7(8)" by S.I. 2023/105); the justice.gov.uk page omits it silently
+  [QA b3-part73].
 * r 73.7(8): justice.gov.uk lacks the final full stop. No difference in
-  substance.
-* Both print "judgement" in r 73.7(2) (QA note: A1, a slip in the official
-  text).
+  substance [QA b3-part73].
+
+## Points in the official text
+
+* r 73.1(2)(ea) [QA r73-1-2-ea]: the definition of "legal adviser", inserted
+  in 2020, twice says "the county court" (`LegalAdviser`).
+* r 73.7(2) [QA r73-7-2]: both sites print "the amount due under the
+  judgement or order" (`paperCertificateInTime`).
+* r 73.7(7)(e) [QA r73-7-7-e]: "(e) if the order relates to an interest under
+  a trust, on such of the trustees as the court directs", with a stray "on"
+  (`ServiceFacts`).
+* Contents entry for r 73.9 [QA part73-contents-r73-9]: "Effect of interim
+  charging order in relation to funds in court"; the heading over the rule
+  reads "Effect of interim order in relation to funds in court"
+  (`fundDispositionInvalid`).
+* Contents entries for rr 73.15 and 73.22 [QA part73-contents-r73-15-r73-22]:
+  see `CPR/Part73/StopOrders.lean`.
 -/
 
 namespace CPR
@@ -154,7 +169,14 @@ theorem homeCourt_ne_cnbc (f : HomeCourtFacts) : homeCourt f ≠ .cnbc := by
 
 /-- r 73.1(2)(ea): a legal adviser is a court officer assigned to the
 County Court who is a barrister, solicitor or Fellow of CILEx, acting with
-the consent of the relevant Designated Civil Judge or their nominee. -/
+the consent of the relevant Designated Civil Judge or their nominee.
+
+[QA r73-1-2-ea] The definition reads "a court officer assigned to the county
+court" and "who may exercise the jurisdiction of the county court", in lower
+case, although it was inserted on 30 March 2020 (S.I. 2020/82, r 9(2)(b)),
+six years after the single County Court was created; the rest of Part 73
+says "the County Court". Modelling choice: read as the County Court
+(`assignedToCountyCourt`). -/
 structure LegalAdviser where
   barrister : Bool
   solicitor : Bool
@@ -397,7 +419,9 @@ structure ServiceFacts where
   /-- (d) other creditors identified in the application notice or as the
   court directs. -/
   creditors : List String
-  /-- (e) trustees the court directs to be served. -/
+  /-- (e) trustees the court directs to be served. The sub-paragraph reads
+  "on such of the trustees as the court directs"; the stray "on" does not fit
+  the list of "persons to be served" [QA r73-7-7-e]. -/
   trusteesDirected : List String
   deriving DecidableEq, Repr
 
@@ -439,7 +463,9 @@ abbrev paperServiceInTime (cal : Calendar) (made served : Date) : Prop :=
   withinDaysAfter cal 21 made served
 
 /-- r 73.7(2): on the paper track, certificates of service and a statement
-of the amount due must be filed within 28 days of the interim order. -/
+of the amount due must be filed within 28 days of the interim order. Both
+sites print "the amount due under the judgement or order", where the CPR
+elsewhere, and the same paragraph, use "judgment" [QA r73-7-2]. -/
 abbrev paperCertificateInTime (cal : Calendar) (made filed : Date) : Prop :=
   withinDaysAfter cal 28 made filed
 
@@ -532,7 +558,9 @@ abbrev securitiesDispositionInvalid (servedOnDebtor inForce : Bool) : Prop :=
   servedOnDebtor = true ∧ inForce = true
 
 /-- r 73.9: for funds in court the order must also have been served on the
-Accountant General. -/
+Accountant General. The rule is headed "Effect of interim order in relation to
+funds in court"; the contents entry says "interim charging order"
+[QA part73-contents-r73-9]. -/
 abbrev fundDispositionInvalid (servedOnDebtor servedOnAG inForce : Bool) : Prop :=
   servedOnDebtor = true ∧ servedOnAG = true ∧ inForce = true
 

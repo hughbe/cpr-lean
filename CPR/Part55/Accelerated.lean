@@ -88,11 +88,11 @@ abbrev Claim.conditions (c : Claim) : Prop :=
 
 /-- r 55.11(1): the claimant may use the accelerated procedure.
 
-Source check: legislation.gov.uk r 55.11(1)(b) refers to "the conditions
-listed in rule 55.12" (justice.gov.uk: "rule 55.12(1)"; r 55.12, as
-substituted by S.I. 2020/82, has no numbered paragraphs, and "55.12" was
-substituted in r 55.11(1)(b) by S.I. 2020/82, r 8(1)(b)(ii), which
-justice.gov.uk does not show: QA note B1). For
+Source check: legislation.gov.uk r 55.11(1)(b) reads "all the conditions
+listed in rule 55.12 are satisfied"; justice.gov.uk reads "rule 55.12(1)".
+r 55.12, as substituted by S.I. 2020/82, has no numbered paragraphs, and
+"55.12" was substituted in r 55.11(1)(b) by S.I. 2020/82, r 8(1)(b)(ii),
+which justice.gov.uk does not show [QA r55-11-1-b]. For
 the effect of the Renters' Rights Act 2025 on the s 21 gateway see
 `Claim.maySectionIIInForce`. -/
 abbrev Claim.maySectionII (c : Claim) : Prop :=
@@ -263,9 +263,16 @@ def lastRequestDay (p : Progress) : Date := p.deadline.addMonths 3
 
 /-- r 55.15(4): the claim is stayed on day `t`.
 
+[QA r55-15-4-r55-44-4] Paragraph (4)(a) applies where "the period set out
+in rule 55.14 has expired without the defendant filing a defence". The same
+words in (2) are displaced by (3) for a defence received late but before a
+request; nothing displaces them in (4). Read literally, a claim whose late
+defence has been referred to the judge under (3) and (1) is still stayed if
+the claimant makes no (2) request within the 3 months.
+
 Modelling choice: (4)(a) is read literally, as the period having expired
 without a defence filed within it; a late defence does not prevent the stay
-(QA note: A3, an apparently unintended result of the official text). -/
+(`late_defence_referred_and_stayed`). -/
 abbrev stayedOn (p : Progress) (t : Date) : Prop :=
   p.defenceInPeriod = false ∧ filedBy p.requestFiledOn p.lastRequestDay = false ∧
     p.lastRequestDay.num < t.num
@@ -320,6 +327,16 @@ example : ({ silent with defenceFiledOn := some (Date.ofYMD 2026 1 20) } : Progr
       = true ∧
     ¬ ({ silent with defenceFiledOn := some (Date.ofYMD 2026 1 20) } : Progress).mayRequest
       (Date.ofYMD 2026 1 21) := by decide
+
+/-- r 55.15(3)–(4) read literally [QA r55-15-4-r55-44-4]: the same late
+defence of 20 January 2026 is referred to the judge and no (2) request is
+open on 21 January, yet if the judge has not acted and no request is made
+the claim is stayed from 13 April 2026. -/
+theorem late_defence_referred_and_stayed :
+    let p : Progress := { silent with defenceFiledOn := some (Date.ofYMD 2026 1 20) }
+    p.defenceReferred = true ∧ ¬ p.mayRequest (Date.ofYMD 2026 1 21) ∧
+      ¬ p.stayedOn (Date.ofYMD 2026 4 12) ∧ p.stayedOn (Date.ofYMD 2026 4 13) := by
+  decide
 
 /-! ## Default judgment
 
@@ -387,6 +404,37 @@ theorem some_outcome (f : Findings) : ∃ o, f.permitted o := by
   · refine ⟨.hearing, ?_⟩
     simp only [Findings.permitted]
     cases hs : f.satisfiedServed <;> cases he : f.satisfiedEntitled <;> simp_all
+
+/-- The provision under which a judge directs a hearing in a Section II
+claim: r 55.16(1)(b)(i) (not satisfied of the r 55.16(2) matters) or
+r 55.18(1) (exceptional hardship). -/
+inductive HearingDirection
+  | r55_16_1b
+  | r55_18_1
+  deriving DecidableEq, Repr
+
+/-- r 55.16(1A)(a) as printed: "the judge directs that a date be fixed for
+hearing in accordance either with paragraph (2) or rule 55.18(1)".
+
+[QA r55-16-1a-a] Paragraph (2) lists the matters of which the judge must be
+satisfied and confers no power to direct a hearing; that power is in
+paragraph (1)(b)(i). Read literally, only a r 55.18(1) direction is one "in
+accordance with" a provision that directs a hearing. -/
+def triggersTransferLiteral : HearingDirection → Bool
+  | .r55_16_1b => false
+  | .r55_18_1 => true
+
+/-- r 55.16(1A)(a) read with "paragraph (1)(b)" for "paragraph (2)": both
+kinds of direction trigger the transfer.
+
+Modelling choice: the model adopts this reading (`mustTransfer`). -/
+def triggersTransfer : HearingDirection → Bool
+  | _ => true
+
+/-- The two readings differ on a direction under r 55.16(1)(b)(i)
+[QA r55-16-1a-a]. -/
+theorem transfer_readings_differ :
+    triggersTransferLiteral .r55_16_1b = false ∧ triggersTransfer .r55_16_1b = true := ⟨rfl, rfl⟩
 
 /-- r 55.16(1A): if a hearing is directed (under (1)(b) or r 55.18(1)) and the
 claim was not brought at the hearing centre serving the address of the land,
@@ -470,8 +518,14 @@ commencement regulations for them had been made by 14 December 2026) and for
 claims requested in time under the transitional provisions. Later
 commencement regulations (S.I. 2026/638, 2026/1231) do not affect s 21.
 
-This block is statutory context, not CPR text: Section II does not signpost
-the change (QA note: A3). Nothing here changes `Claim.maySectionII`;
+This block is statutory context, not CPR text. [QA part55-section2]
+Section II is unchanged and does not signpost the change: r 55.11(1)(a)
+still opens the procedure where "the claim is brought under section 21 of
+the 1988 Act to recover possession of residential property let under an
+assured shorthold tenancy", although since 1 August 2026 no such claim can be
+started for an English private-sector tenancy
+(`S21Facts.no_private_claim_after_cutOff`, `S21Facts.no_notice_after_commencement`,
+and the examples on `rraSample`). Nothing here changes `Claim.maySectionII`;
 `Claim.maySectionIIInForce` combines the two. -/
 
 /-- 1 May 2026: commencement of Chapter 1 of Part 1 of the Renters' Rights
@@ -629,7 +683,9 @@ open Date Part02 Accelerated
 /-- r 55.40(1)(a): the provisions of the Renting Homes (Wales) Act 2016
 under which a Section V claim may be brought. -/
 inductive Ground
-  /-- (i) s 170: periodic standard contract, following contract-holder's notice. -/
+  /-- (i) s 170: periodic standard contract, following contract-holder's
+  notice. legislation.gov.uk prints "section 170(2)": the "(2)" is a
+  footnote marker [QA parts55-56-footnotes]. -/
   | s170
   /-- (ii) s 178: periodic standard contract, landlord's notice. -/
   | s178
@@ -642,7 +698,11 @@ inductive Ground
   deriving DecidableEq, Repr
 
 /-- r 55.41(c): the section of the 2016 Act under which the prescribed
-notice must have been given, for each ground. -/
+notice must have been given, for each ground.
+
+Source check: r 55.41(c)(iv) reads "section 192 (if the claim is brought
+under section 191 of that Act)"; justice.gov.uk prints "section 19", losing
+the final "1" before its footnote number [QA r55-41-c-iv]. -/
 def Ground.noticeSection : Ground → Nat
   | .s170 => 171
   | .s178 => 173
@@ -689,7 +749,12 @@ theorem defenceDeadline_same (s : Date) : defenceDeadline s = Accelerated.defenc
 /-- r 55.44 is r 55.15 in the same words ("must" for "will"), so the same
 `Progress` model applies: a request may be made once the period has expired
 with no defence, and the claim is stayed if no request is made within 3
-months after expiry. -/
+months after expiry.
+
+[QA r55-15-4-r55-44-4] r 55.44(4)(a), "the period set out in rule 55.43 has
+expired without the defendant filing a defence", has the same effect as
+r 55.15(4)(a): read literally, a late defence referred to the judge under
+(3) and (1) does not prevent the stay (`late_defence_referred_and_stayed`). -/
 abbrev mayRequest (p : Progress) (t : Date) : Prop := p.mayRequest t
 abbrev stayedOn (p : Progress) (t : Date) : Prop := p.stayedOn t
 
@@ -714,9 +779,29 @@ structure Findings where
 
 /-- r 55.45(3): the issues that call for a hearing.
 (b) bites only on claims under s 178 or s 199; (c) on claims under any of
-the five sections. -/
+the five sections.
+
+[QA r55-45] The list in (3) has no "or" between (b) and (c) (it ends
+"...under section 217 of the 2016 Act;" and goes on "(c) the claim is a
+claim under ..."), and the rule runs from paragraph (3) to (5), with no
+paragraph (4). The model numbers the paragraphs as printed.
+
+Modelling choice: the three cases are read as alternatives
+(`para3_alternatives`). -/
 def Findings.para3 (g : Ground) (f : Findings) : Bool :=
   f.s36or37Pending || (f.retaliationRaised && (g == .s178 || g == .s199)) || f.conventionDefence
+
+/-- r 55.45(3) read conjunctively, as the missing conjunction would also
+allow: a hearing only where all three cases apply. -/
+def Findings.para3Conjunctive (g : Ground) (f : Findings) : Bool :=
+  f.s36or37Pending && (f.retaliationRaised && (g == .s178 || g == .s199)) && f.conventionDefence
+
+/-- The two readings of r 55.45(3) differ: a Convention-rights defence alone
+engages paragraph (3) on the disjunctive reading, not on the conjunctive one
+[QA r55-45]. -/
+theorem para3_alternatives :
+    let f : Findings := ⟨true, true, false, false, false, true⟩
+    f.para3 .s170 = true ∧ f.para3Conjunctive .s170 = false := by decide
 
 /-- r 55.45(2). -/
 def Findings.para2 (f : Findings) : Bool := !(f.satisfiedServed && f.satisfiedEntitled)

@@ -23,44 +23,52 @@ page "Updated: Sunday, 1 October 2023" (see "Source check" below).
 
 ## Source check
 
-Checked 14 Dec 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/2>, which states that
-Part 2 is "up to date with all changes known to be in force on or before
-13 December 2026" (the other Parts checked say 14 December 2026). The only
+<https://www.legislation.gov.uk/uksi/1998/3132/part/2> states that Part 2
+is "up to date with all changes known to be in force on or before
+13 December 2026" (most other Parts: 14 December 2026). The only
 outstanding changes listed are rr 77.1A(c) and 77.2A (S.I. 2026/97), outside
 Part 2. Differences from the justice.gov.uk page (Updated 1 October 2023)
 and other points; what is modelled follows the legislation.gov.uk text:
 * r 2.1(1), (4): "and (4)" and the new r 2.1(4) (proceedings governed by
   Online Procedure Rules) inserted by S.I. 2026/97, in force 7 Sep 2026
-  (S.I. 2026/716); not on the justice.gov.uk page (QA note: B1). Modelled by
-  `Proceedings.governedByOPR` and `Proceedings.appliedByOPRProvision` in
-  `rulesApply`.
+  (S.I. 2026/716); not on the justice.gov.uk page
+  [QA r2-1-1-4-r2-3-1-opr]. Modelled by `Proceedings.governedByOPR` and
+  `Proceedings.appliedByOPRProvision` in `rulesApply`.
 * r 2.1(2) table: row 5 (family) enactment is s 75 Courts Act 2003 (not
   s 40 Matrimonial and Family Proceedings Act 1984), and row 6 (adoption)
   is s 141 Adoption and Children Act 2002 or s 75 Courts Act 2003 (the
   Adoption Act 1976 s 66 alternative omitted), both by S.I. 2011/1045.
-  `ExcludedKind.enactments` follows this. On legislation.gov.uk row 6 now begins
-  with a stray "or" (QA note: A1, trivial).
+  `ExcludedKind.enactments` follows this. The justice.gov.uk page prints
+  rows 5 and 6 as they stood before 2011 [QA r2-1-2-table-rows5-6-justice].
+  On legislation.gov.uk row 6 now begins with a stray "or"
+  [QA r2-1-2-table-row6].
 * r 2.1(2) table, row 2: both sources print "Supreme Court Act 1981". By
   Constitutional Reform Act 2005 Sch 11 para 1(2) and s 140(1)(c) the words
   have read "Senior Courts Act 1981" since 1 Oct 2009; legislation.gov.uk
-  has not applied the change (QA note: A4, medium-high confidence).
+  has not applied the change [QA r2-1-2-table-row2].
+* r 2.1(2) table: the justice.gov.uk page runs footnote numbers into the
+  Act years ("Supreme Court Act 19812") [QA b3-part2].
 * r 2.3(1): "designated money claim" omitted by S.I. 2022/783 (1 Oct 2022);
-  the justice.gov.uk page still prints it. Marked revoked below.
+  the justice.gov.uk page still prints it [QA r2-3-1-designated-money-claim].
+  Marked revoked below.
 * r 2.3(1): "Online Procedure Rules" defined (rules made under Chapter 2 of
   the Judicial Review and Courts Act 2022), S.I. 2026/97 (7 Sep 2026); not
-  on the justice.gov.uk page (QA note: B1).
+  on the justice.gov.uk page [QA r2-1-1-4-r2-3-1-opr].
 * r 2.3(1): "justices' legal adviser" (inserted by S.I. 2020/100 Sch
-  para 5(2), in force 6 Apr 2020) is not on the justice.gov.uk page (QA
-  note: B1). Not modelled.
+  para 5(2), in force 6 Apr 2020) is not on the justice.gov.uk page
+  [QA r2-3-1-justices-legal-adviser]. Not modelled.
+* r 2.3(1): "jurisdiction" means, "unless the context otherwise requires"
+  (justice.gov.uk: "unless the context requires otherwise"); r 2.5(2) "a
+  Fees Order" (justice.gov.uk: "a fees order") [QA b3-part2].
 * r 2.3(1): "Business and Property Division at the Rolls Building", "BPD DR"
   and "Business and Property Division" (meanings in r 57A.1) inserted by
   S.I. 2026/817 (1 Oct 2026); already on the justice.gov.uk page.
-* r 2.5 note: "refer a matter for judicial decision taking any step"
-  (legislation.gov.uk) vs "... before taking any step" (justice.gov.uk);
-  note text only. justice.gov.uk is right: S.I. 2022/783 r 3(6) substituted
-  only "to a judge", so legislation.gov.uk has dropped "before" (QA note:
-  A4).
+* r 2.5 note: legislation.gov.uk prints "(Rule 3.2 allows a court officer to
+  refer a matter for judicial decision taking any step)"; justice.gov.uk has
+  "… for judicial decision before taking any step". justice.gov.uk is right:
+  S.I. 2022/783 r 3(6) substituted "a matter for judicial decision" for "to
+  a judge" only, and did not touch "before", so legislation.gov.uk has
+  dropped a word [QA r2-5-note]. The note is not modelled.
 * rr 2.3 ("judge") and 2.4(1)(a) (ICC Judge) as substituted by
   S.I. 2024/839: both sources agree.
 -/
@@ -129,23 +137,31 @@ theorem all_length : all.length = 7 := rfl
 /-- r 2.1(2), second column: the enactments under which rules may be made for
 each excluded kind. Adoption has two alternatives.
 
-Source check: rows 5 and 6 follow legislation.gov.uk. S.I. 2011/1045
-art 18 substituted "Courts Act 2003, s.75" in row 5 (for s 40 Matrimonial
-and Family Proceedings Act 1984), omitted the Adoption Act 1976 s 66
-alternative in row 6 and added "or Courts Act 2003, s.75" there; row 6
-cites s 141 of the 2002 Act (S.I. 2005/3515), not s 141(c). The
-justice.gov.uk page still prints the pre-2011 table. On legislation.gov.uk
-row 6 now begins with a stray "or" (art 18(b)(i) omits "Adoption Act 1976,
-s.66(1) or", which does not match the text; QA note: A1); the list here is
-the intended one.
+Rows 5 and 6 follow legislation.gov.uk. S.I. 2011/1045 art 18 substituted
+"Courts Act 2003, s.75" in row 5 (for s 40 Matrimonial and Family
+Proceedings Act 1984), omitted the Adoption Act 1976 s 66 alternative in
+row 6 and added "or Courts Act 2003, s.75" there; row 6 cites s 141 of the
+2002 Act (S.I. 2005/3515).
 
-Row 2: both sites print "Supreme Court Act 1981", and the string above
-follows that printed wording. Constitutional Reform Act 2005 Sch 11
-para 1(2), read with s 140(1)(c), substituted "Senior Courts Act 1981" for
-those words in any enactment, including subordinate legislation, from
-1 Oct 2009, so the current text reads "Senior Courts Act 1981" and
-legislation.gov.uk has not applied the change (QA note: A4, medium-high
-confidence). -/
+[QA r2-1-2-table-rows5-6-justice] The justice.gov.uk page prints rows 5 and
+6 as they stood before 2011: row 5 "Matrimonial and Family Proceedings Act
+19845, s.40", row 6 "Adoption Act 19766, s.66 or Adoption and Children Act
+2002, s.141(c)7.", with a stray "(c)".
+
+[QA r2-1-2-table-row6] On legislation.gov.uk the enactments column of row 6
+begins with a stray "or": "… or Adoption and Children Act 2002, s.141 or
+Courts Act 2003, s.75". Art 18(b)(i) of S.I. 2011/1045 omits "Adoption Act
+1976, s.66(1) or", which does not match the text, and only "Adoption Act
+1976, s.66" was taken out. Modelling choice: the list here is the intended
+one, two alternatives with no leading "or".
+
+[QA r2-1-2-table-row2] Row 2: both sites print "Supreme Court Act 1981(2),
+s.127". Constitutional Reform Act 2005 Sch 11 para 1(2), read with
+s 140(1)(c), substituted "Senior Courts Act 1981" for those words in any
+enactment, including subordinate legislation, from 1 Oct 2009, so the text
+in force reads "Senior Courts Act 1981"; legislation.gov.uk has not applied
+the change. Modelling choice: the string follows the printed wording; the
+Act is the same. -/
 def enactments : ExcludedKind → List Enactment
   | insolvency => [⟨"Insolvency Act", 1986, "ss 411 and 412"⟩]
   | nonContentiousProbate => [⟨"Supreme Court Act", 1981, "s 127"⟩]
@@ -181,8 +197,10 @@ structure Proceedings where
   (r 2.3(1): rules made under Chapter 2 of the Judicial Review and Courts
   Act 2022).
 
-  Source check: r 2.1(4) inserted by S.I. 2026/97, in force 7 Sep 2026
-  (S.I. 2026/716); not on the justice.gov.uk page. -/
+  [QA r2-1-1-4-r2-3-1-opr] r 2.1(4) and the definition of "Online
+  Procedure Rules" were inserted by S.I. 2026/97, in force 7 Sep 2026
+  (S.I. 2026/716). The justice.gov.uk page still reads "Subject to
+  paragraph (2), these Rules apply…" and has neither. -/
   governedByOPR : Bool
   /-- r 2.1(4)(a)–(c): the Rules (or the part of them in issue) are applied
   to such proceedings by (a) the Online Procedure Rules, (b) practice
@@ -198,8 +216,9 @@ namespace Proceedings
 
 /-- r 2.1(1)–(2), (4): whether the Rules apply to the proceedings.
 
-Source check: the third conjunct models r 2.1(4) (Online Procedure Rules),
-inserted by S.I. 2026/97 (in force 7 Sep 2026).
+The third conjunct models r 2.1(4) (Online Procedure Rules), inserted by
+S.I. 2026/97 (in force 7 Sep 2026) and not printed on justice.gov.uk
+[QA r2-1-1-4-r2-3-1-opr].
 
 Modelling choice: r 2.1(3) (companies proceedings) is read as confirming,
 not extending, r 2.1(1): it does not take insolvency proceedings outside the
@@ -219,8 +238,7 @@ abbrev companiesPDApplies (p : Proceedings) : Prop :=
 Division of the Court of Appeal, not governed by Online Procedure Rules, are
 governed by the Rules.
 
-Source check: hypothesis `ho` reflects r 2.1(4) (inserted by
-S.I. 2026/97). -/
+Hypothesis `ho` reflects r 2.1(4) (inserted by S.I. 2026/97). -/
 theorem rulesApply_ordinary (p : Proceedings) (hc : p.court.inScope = true)
     (hk : p.excludedKind = none) (ho : p.governedByOPR = false) : p.rulesApply :=
   ⟨hc, Or.inl hk, Or.inl ho⟩
@@ -517,11 +535,12 @@ example : claimForPersonalInjuries [⟨true, .mentalImpairment, true⟩] := by d
 
 /-! ### Designated money claim (revoked)
 
-Source check: the definition of "designated money claim" was omitted from
-r 2.3(1) by S.I. 2022/783 r 3(3)(a), with effect from 1 Oct 2022
-(legislation.gov.uk); the justice.gov.uk page still prints it. The
-declarations below model the former definition. No current rule of Part 2
-uses them. -/
+[QA r2-3-1-designated-money-claim] The definition of "designated money
+claim" was omitted from r 2.3(1) by S.I. 2022/783 r 3(3)(a), with effect
+from 1 Oct 2022; legislation.gov.uk shows it as omitted. The justice.gov.uk
+page still prints it ("'designated money claim' means any claim which – (a)
+is started in a county court under Part 7; …"). The declarations below model
+the former definition. No current rule of Part 2 uses them. -/
 
 /-- Remedies sought by a claim. -/
 inductive Remedy
@@ -547,8 +566,8 @@ structure MoneyClaimFacts where
   specialProcedure : Bool
   deriving DecidableEq, Repr
 
-/-- Former r 2.3(1): "designated money claim" (revoked 1 Oct 2022, see the
-section heading).
+/-- Former r 2.3(1): "designated money claim", omitted from 1 Oct 2022 but
+still printed on justice.gov.uk [QA r2-3-1-designated-money-claim].
 
 Modelling choice: "only a claim for either or both a specified amount ...
 or an unspecified amount" is read as requiring at least one money remedy and
@@ -712,7 +731,7 @@ theorem legalAdviser_not_HC (a : CourtAct) (h : a.court = .highCourt) :
   simp [CourtAct.mayPerform, h]
 
 /-- r 2.5(2): a court officer's duty to act at a party's request is
-conditional on payment of any fee required by a fees order. -/
+conditional on payment of any fee required by a Fees Order. -/
 abbrev officerMustActOnRequest (requested feeRequired feePaid : Bool) : Prop :=
   requested = true ∧ (feeRequired = true → feePaid = true)
 
@@ -773,7 +792,7 @@ inductive Territory
   | abroad
   deriving DecidableEq, Repr
 
-/-- r 2.3(1): "jurisdiction" means, unless the context requires otherwise,
+/-- r 2.3(1): "jurisdiction" means, unless the context otherwise requires,
 England and Wales and any part of the territorial waters of the UK adjoining
 England and Wales. -/
 def Territory.inJurisdiction : Territory → Bool

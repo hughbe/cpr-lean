@@ -14,9 +14,15 @@ S.I. 2026/817 ("must", "Business and Property Division", "President of the
 Business and Property Division"; "judge" in r 63A.4(3) without the omitted
 words). One difference:
 
-* r 63A.2(1): justice.gov.uk reads "commenced in the Business and Property
-  Division at the Rolls Building **in London**"; legislation.gov.uk reads "…
-  at the Rolls Building". No difference of substance; the latter is modelled.
+* r 63A.2(1) [QA r63a-2-1]: justice.gov.uk reads "commenced in the Business
+  and Property Division at the Rolls Building in London"; legislation.gov.uk
+  reads "commenced in the [Business and Property Division at the Rolls
+  Building]". S.I. 2026/817 substituted those words for "Commercial Court or
+  the Chancery Division in London", so the words "in London" form no part of
+  the rule. No difference of substance (r 57A.1(a) puts the Rolls Building in
+  London); the legislation.gov.uk text is modelled (`properlyCommenced`).
+* Otherwise only "To the top" links and contents-table formatting
+  [QA b3-part63a].
 
 Money is in **pence** (`Part16.pounds`).
 
@@ -130,7 +136,8 @@ inductive Venue
 
 /-- r 63A.2(1): the Financial List is a single specialist list; claims in it
 must be commenced in the Business and Property Division at the Rolls
-Building. -/
+Building. justice.gov.uk adds "in London" after "Rolls Building", words that
+S.I. 2026/817 replaced [QA r63a-2-1]. -/
 abbrev properlyCommenced (v : Venue) : Prop := v = .bpdRollsBuilding
 
 /-- r 63A.2(2): those with joint overall responsibility for the list. -/

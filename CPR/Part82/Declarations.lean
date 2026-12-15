@@ -170,7 +170,11 @@ inductive DraftClosed
 
 /-- r 82.23(1A): a draft closed summary may be directed where necessary; a
 draft closed defence only after first considering whether a summary is
-sufficient. -/
+sufficient.
+
+[QA r82-23-1a-b] Paragraph (1A) ends "as the court considers appropriate
+(“a draft closed defence”);", with a semicolon, although (1B) is a separate
+paragraph. The slip has no effect on the rule. -/
 def DraftClosed.mayDirect (necessary summaryConsidered : Bool) : DraftClosed → Bool
   | .summary => necessary
   | .defence => necessary && summaryConsidered
@@ -184,7 +188,10 @@ def DraftClosed.mayDisclose (_ : DraftClosed) (sos : SoSPosition) (r : Recipient
   closedRecipient sos r
 
 /-- r 82.23(1): a directions hearing must be directed unless the application
-can be determined on the papers. -/
+can be determined on the papers. [QA r82-23-1a-1c] On legislation.gov.uk the
+closing words of paragraph (1) ("and must give directions for a directions
+hearing unless …") are printed after (1A)–(1C); they belong to paragraph (1),
+after which S.I. 2025/893 r 11(2) inserted (1A)–(1C). -/
 def directionsHearingRequired (onPapers : Bool) : Bool := !onPapers
 
 /-! ## rr 82.24–82.26: after the application -/
@@ -373,7 +380,8 @@ theorem certificate_exchange_bound (cal : Calendar) (r : CertificateReview) (h :
 /-! ## r 82.32: appeals -/
 
 /-- r 82.32: Part 52 applies to the appeal subject to r 82.2, Section II of
-Part 82, and service of the appellant's notice on any special advocate. -/
+Part 82 (r 82.32(2)(b): "Section 2 of this Part"), and service of the
+appellant's notice on any special advocate. -/
 structure AppealModification where
   subjectTo82_2 : Bool
   subjectToSectionII : Bool

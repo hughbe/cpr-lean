@@ -15,8 +15,10 @@ Sources:
   (page "Updated: Tuesday, 1 October 2024"; the short URL `.../rules/part68`
   returns 404).
 
-Differences: none in the rule text (justice.gov.uk adds a footnote on the
-2018 Act and the Retained EU Law (Revocation and Reform) Act 2023).
+Differences: none in the rule text. justice.gov.uk adds a footnote on the
+2018 Act and the Retained EU Law (Revocation and Reform) Act 2023
+[QA b3-part68]. Both sites print r 68.2(3) as "(3) ) If the court is
+considering …", with a second closing bracket [QA r68-2-3].
 
 "The Act" is the European Union (Withdrawal) Act 2018; "the law officers
 listed in section 6C(2)" are not enumerated in the rules and are modelled
@@ -76,7 +78,9 @@ abbrev Application.ok (a : Application) : Prop :=
   a.part23ApprovedForm = true ∧ a.contents.complete = true
 
 /-- r 68.2(3)–(4): the court's duties when considering and making a
-reference. -/
+reference. legislation.gov.uk prints paragraph (3) as "(3) ) If the court is
+considering under section 6A(2)(a) of the Act …", with a stray second
+closing bracket; justice.gov.uk prints the same [QA r68-2-3]. -/
 structure CourtSteps where
   /-- (3) when considering under s 6A(2)(a) whether to refer, it invited the
   parties to make representations. -/

@@ -37,8 +37,16 @@ effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). Confirmed:
 the whole Part was substituted by S.I. 2023/788 r 1(1) and Sch. 2 with effect
 from 1 October 2023 (immediately after S.I. 2023/572), and has not been
 amended since. **No differences of substance** between that text and the
-justice.gov.uk text modelled here (rr 24.1–24.6 agree word for word apart
-from punctuation).
+justice.gov.uk text modelled here. rr 24.1–24.6 agree word for word apart
+from punctuation and two cosmetic points on justice.gov.uk: the split word
+"t o be filed" in r 24.5 and the footnote "1196c.31" for 1996 c. 31
+[QA b3-part24].
+
+## Points in the official text
+
+The contents table names r 24.4 "Timing of application and hearing"; the
+heading of the rule reads "Timing of applications and hearing"
+[QA part24-contents-r24-4].
 -/
 
 namespace CPR

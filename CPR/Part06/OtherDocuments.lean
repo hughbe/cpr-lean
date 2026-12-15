@@ -11,7 +11,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/6> (current to
 6.20–6.29 show no differences of substance and no amendment
 after S.I. 2023/105 (which omitted words in r 6.23), except that in r 6.26
 legislation.gov.uk misplaces the words "within the United Kingdom" inserted
-by S.I. 2011/88 (QA note: A4; justice.gov.uk is right). The status table for the
+by S.I. 2011/88; justice.gov.uk has them in the right place [QA r6-26]. The status table for the
 whole of Part 6, and its "Source check" section, are in
 `CPR/Part06/ClaimForm.lean`.
 

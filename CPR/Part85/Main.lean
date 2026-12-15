@@ -12,14 +12,19 @@ S.I. 2014/407), compared with
 word-for-word the same on both sites; the only differences are footnote
 markers that justice.gov.uk runs into the text ("Act 20071",
 "Schedule 122", "Regulations4", "Schedule 128", "Schedule 129",
-"Regulations10", "Regulations 201411", "Regulations 200412").
-Both sites share the following slips in the official text: r 85.2(1)(u)
-numbers two items "(vi)" (modelled as written; QA note: A1); r 85.9(2) runs
-the debtor's 7 days from "receiving the notice under rule 85.8(3)", a notice
-the debtor never receives (see `exemptApplicationInTime`; QA note: A1).
-r 85.8(5) protects a creditor "admitting a claim to controlled goods or to
-executed goods", although the notice under r 85.8(3) admits or disputes a
-claim to exempt goods (see `creditorLiableForFee`).
+"Regulations10", "Regulations 201411", "Regulations 200412")
+[QA b3-part85].
+Both sites share the following slips in the official text:
+* [QA r85-2-1-u] r 85.2(1)(u) numbers two items "(vi)": "(vi) “money”;
+  (vi) “premises”; (vii) “securities”" (modelled as written: the list is
+  structural).
+* [QA r85-9-2] r 85.9(2) runs the debtor's 7 days from "receiving the
+  notice under rule 85.8(3)", a notice the debtor never receives (see
+  `exemptApplicationInTime`).
+* [QA r85-8-5] r 85.8(5) protects a creditor "admitting a claim to
+  controlled goods or to executed goods", although the notice under
+  r 85.8(3) admits or disputes a claim to exempt goods (see
+  `creditorLiableForFee`).
 r 85.9(4)(b)–(c) speak of "any other claimant to controlled goods" and "the
 enforcement agent", not executed goods or the enforcement officer. That is
 not a slip: paragraph (4) applies only in the County Court, where there are
@@ -313,14 +318,30 @@ whole claim (every item claimed); (ii) a fee incurred on the day of receipt
 is treated as incurred before it; (iii) the rules protect a creditor who
 gives notice "in accordance with paragraph (3)", which could be read as
 requiring the notice to be given within the 7 days; an admission is treated
-as protecting the creditor whenever it is given; (iv) r 85.8(5) speaks of a
-creditor "admitting a claim to controlled goods or to executed goods", but
-the r 85.8(3) notice concerns a claim to exempt goods; it is read as
-protecting a creditor who admits the claim to exempt goods. -/
+as protecting the creditor whenever it is given; (iv) [QA r85-8-5]
+r 85.8(5) speaks of a creditor "who gives notice in accordance with
+paragraph (3) admitting a claim to controlled goods or to executed goods",
+but the r 85.8(3) notice says "whether the claim to exempt goods is admitted
+or disputed"; it is read as protecting a creditor who admits the claim to
+exempt goods (`r85_8_5Protects`). The words match r 85.4(5), which deals
+with claims to controlled goods. -/
 def creditorLiableForFee (claimed : List Nat) (creditor : Respondent) (feeOn : Date) : Bool :=
   match creditor.reply with
   | some x => !(claimed.all x.admits) || decide (feeOn.num ≤ x.receivedOn.num)
   | none => true
+
+/-- [QA r85-8-5] Whether r 85.8(5) protects a creditor who admits a claim of
+kind `k`: `literal` for the words "a claim to controlled goods or to executed
+goods", otherwise the modelled reading (the claim to exempt goods that
+r 85.8 concerns). -/
+def r85_8_5Protects (literal : Bool) (k : ClaimKind) : Bool :=
+  if literal then k != .exemptGoods else k == .exemptGoods
+
+/-- [QA r85-8-5] Read literally, r 85.8(5) never protects a creditor who
+admits the only claim r 85.8 is about, a claim to exempt goods. -/
+theorem r85_8_5_readings_differ :
+    r85_8_5Protects true .exemptGoods = false ∧ r85_8_5Protects false .exemptGoods = true :=
+  ⟨rfl, rfl⟩
 
 theorem admitting_creditor_not_liable_later (claimed : List Nat) (c : Respondent) (x : Reply)
     (hr : c.reply = some x) (hall : claimed.all x.admits = true) (feeOn : Date)
@@ -475,14 +496,38 @@ abbrev writValidityExtendedUntil (conclusion : Date) : Date := Part83.part85Expi
 
 /-! ## r 85.9: the debtor's application on a disputed exempt goods claim -/
 
-/-- r 85.9(2): "within 7 days of receiving the notice under rule 85.8(3)".
+/-- [QA r85-9-2] r 85.9(2): "The debtor must make an application within
+7 days of receiving the notice under rule 85.8(3)". The r 85.8(3) notice is
+given by the creditor and any other claimant "to the enforcement agent or
+relevant enforcement officer", not to the debtor
+(`exemptNoticeRecipients`); the debtor learns that the claim is disputed
+only from the notification under r 85.8(4). Read literally, the debtor's
+7 days never start.
 
-Modelling choice: the debtor never receives the r 85.8(3) notice itself
-(it goes to the agent or officer); the period runs from the debtor's receipt
-of the r 85.8(4) notification that the claim is disputed. Read literally, the
-debtor's 7 days never start (QA note: A1, a slip in the official text). -/
+Modelling choice: the period runs from the debtor's receipt of the
+r 85.8(4) notification that the claim is disputed. -/
 abbrev exemptApplicationInTime (cal : Calendar) (notified applied : Date) : Prop :=
   withinDaysAfter cal 7 notified applied
+
+/-- Parties to the notices in r 85.8 on a claim to exempt goods. -/
+inductive ExemptNoticeParty
+  | debtor | creditor | otherClaimant | agentOrOfficer
+  deriving DecidableEq, Repr
+
+/-- [QA r85-9-2] Who receives each r 85.8 notice: the r 85.8(3) notice goes
+to the enforcement agent or relevant enforcement officer; the r 85.8(4)
+notification goes to the debtor. -/
+def exemptNoticeRecipients : Nat → List ExemptNoticeParty
+  | 3 => [.agentOrOfficer]
+  | 4 => [.debtor]
+  | _ => []
+
+/-- [QA r85-9-2] The debtor never receives the r 85.8(3) notice from which
+r 85.9(2), read literally, runs the debtor's 7 days; the debtor does receive
+the r 85.8(4) notification. -/
+theorem debtor_never_receives_85_8_3 :
+    ExemptNoticeParty.debtor ∉ exemptNoticeRecipients 3 ∧
+      ExemptNoticeParty.debtor ∈ exemptNoticeRecipients 4 := by decide
 
 /-! ## r 85.10: powers at a hearing -/
 

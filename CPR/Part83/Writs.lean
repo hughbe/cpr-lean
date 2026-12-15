@@ -205,13 +205,16 @@ inductive DeliveryMeans
 /-- `alternative`: the judgment allows payment of the assessed value
 instead; `courtOrdered`: an order under r 83.14(2)(b).
 
-Modelled as written: r 83.14(2), as substituted by S.I. 2020/747 r 16(3),
-ends "(c)proceedings for contempt of court under Part 81;" with no
-sequestration limb, unlike r 83.14(1)(c) and r 83.13(1)(c). So sequestration
-is available only where there is no assessed-value alternative. The trailing
+[QA r83-14-2-c] Modelled as written: r 83.14(2), as substituted by S.I.
+2020/747 r 16(3), ends "(c)proceedings for contempt of court under Part 81;"
+with no sequestration limb, unlike r 83.14(1)(c) and r 83.13(1)(c) ("(c)
+where no such proceedings are brought, by a writ of sequestration."). So
+sequestration is available only where there is no assessed-value alternative
+(`no_sequestration_with_alternative`). Before 1 October 2020, (2)(c) read "in
+a case in which rule 81.20 applies, writ of sequestration". The trailing
 semicolon suggests that a limb "(d) where no such proceedings are brought,
-by a writ of sequestration" may have been lost (QA note: A1, medium
-confidence: the policy intent is not known). -/
+by a writ of sequestration" may have been lost; whether its removal was
+intended is not known. -/
 def deliveryMeans (alternative courtOrdered contemptBrought : Bool) : DeliveryMeans → Bool
   | .specificDelivery => !alternative || courtOrdered
   | .deliveryOrValue => alternative
@@ -221,6 +224,14 @@ def deliveryMeans (alternative courtOrdered contemptBrought : Bool) : DeliveryMe
 /-- Where the judgment lets the defendant pay the value instead, specific
 delivery needs a court order. -/
 theorem specific_needs_order : deliveryMeans true false false .specificDelivery = false := rfl
+
+/-- [QA r83-14-2-c] As r 83.14(2) is written, a judgment for delivery of goods
+or their assessed value can never be enforced by a writ of sequestration,
+even where no contempt proceedings are brought; under r 83.14(1) it can. -/
+theorem no_sequestration_with_alternative (courtOrdered contemptBrought : Bool) :
+    deliveryMeans true courtOrdered contemptBrought .sequestration = false ∧
+      deliveryMeans false courtOrdered false .sequestration = true := by
+  cases courtOrdered <;> cases contemptBrought <;> decide
 
 /-- r 83.14A: an application for permission to issue a writ of
 sequestration. -/
@@ -534,7 +545,9 @@ structure PossessionWarrant where
   possessionDate : Date
   issueDate : Date
   permissionGranted : Bool
-  /-- (4) certificate that the land has not been vacated. -/
+  /-- (4) certificate that the land has not been vacated. [QA r83-7-15]
+  r 83.26(4) reads "the land which is subject of the judgment or order"
+  (r 83.13(6): "which is the subject of"). -/
   notVacatedCertificate : Bool
   /-- (5) a dwelling-house subject to a mortgage... -/
   mortgagedDwelling : Bool

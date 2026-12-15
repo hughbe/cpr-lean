@@ -14,19 +14,22 @@ r 60.8 inserted from 1 October 2026 by S.I. 2026/817).
 
 Differences between the two texts (none of substance):
 * r 60.1(5): justice.gov.uk "will be dealt with:" and "(i) ... otherwise,
-  or"; legislation.gov.uk "will be dealt with—" and "otherwise; or".
-* r 60.5(b): justice.gov.uk ends "parties;", legislation.gov.uk "parties,".
+  or"; legislation.gov.uk "will be dealt with—" and "otherwise; or"
+  [QA b3-part60].
+* r 60.5(b): justice.gov.uk ends "parties;", legislation.gov.uk "parties,"
+  [QA b3-part60].
 * r 60.8: justice.gov.uk ends with a stray closing quotation mark (".”.")
   and prints no heading in the body; legislation.gov.uk has the heading
-  "Enforcement".
-* r 60.1(4): both texts still say "Supreme Court Act 1981" (renamed the
-  Senior Courts Act 1981 by the Constitutional Reform Act 2005, Sch 11);
-  justice.gov.uk attaches footnote "1981 c.54". CRA 2005 Sch 11 para 1(2) substitutes "Senior Courts Act 1981" for those
-  words "wherever they occur in any enactment", and s 140(1)(c) makes
-  "enactment" include subordinate legislation; so where the words were in
-  the CPR on 1 Oct 2009 the law already reads "Senior Courts Act 1981" and
-  legislation.gov.uk has not applied the change (QA note: A4). Words
-  inserted after that date would be a stale reference (A2).
+  "Enforcement" [QA b3-part60].
+* r 60.1(4): both texts read "TCC claims include all official referees'
+  business referred to in section 68(1)(a) of the Supreme Court Act 1981"
+  (renamed the Senior Courts Act 1981 by the Constitutional Reform Act 2005,
+  Sch 11); justice.gov.uk attaches footnote "1981 c.54". CRA 2005 Sch 11
+  para 1(2) substitutes "Senior Courts Act 1981" for those words "wherever
+  they occur in any enactment", and s 140(1)(c) makes "enactment" include
+  subordinate legislation; the words were in the CPR on 1 October 2009, so
+  the law already reads "Senior Courts Act 1981" and legislation.gov.uk has
+  not applied the change [QA r60-1-4].
 
 Practice Direction 60 is out of scope (it lists the County Court hearing
 centres of r 60.4(c), examples of TCC claims, and the variations of Part 29
@@ -187,7 +190,19 @@ structure Reply where
 def replyLastDay (defenceServed : Date) : Date := defenceServed + 21
 
 /-- r 60.5 (modifying r 15.8): the reply is filed, and served on all other
-parties, within 21 days after service of the defence. -/
+parties, within 21 days after service of the defence.
+
+[QA r60-5-r63-7-c] r 60.5 reads "Part 15 (Defence and Reply) applies to
+TCC claims with the modification to rule 15.8 that the claimant must—".
+Since Part 15 was substituted from 1 October 2022, the timing of a reply is
+r 15.8(a), and r 15.8(b) adds that "the reply should form one document
+with any defence to counterclaim". S.I. 2023/105 changed "15.8" to
+"15.8(a)" in rr 58.10(1) and 59.9(1) but not here, so read literally the
+21-day requirement displaces the whole of r 15.8, r 15.8(b) included
+(`tccReplyLiteral`, `rule15_8b_readings_differ`).
+
+Modelling choice: r 60.5 is modelled as replacing the r 15.8(a) timing
+only; r 15.8(b) still applies (`tccReplyCompliant`). -/
 abbrev Reply.inTime (cal : Calendar) (defenceServed : Date) (r : Reply) : Prop :=
   withinDaysAfter cal 21 defenceServed r.filedOn ∧
     ∀ s ∈ r.service, ∃ d, s.2 = some d ∧ withinDaysAfter cal 21 defenceServed d
@@ -196,6 +211,27 @@ theorem replyFiledInTime_iff (cal : Calendar) (ds d : Date) :
     withinDaysAfter cal 21 ds d ↔ ds.num ≤ d.num ∧ d.num ≤ (replyLastDay ds).num := by
   rw [withinDaysAfter_long cal (by decide)]
   simp [replyLastDay]
+
+/-- A TCC reply on the literal reading of r 60.5: the 21-day requirement
+replaces the whole of r 15.8 [QA r60-5-r63-7-c]. -/
+abbrev tccReplyLiteral (cal : Calendar) (defenceServed : Date) (r : Part15.Reply) : Prop :=
+  Reply.inTime cal defenceServed ⟨r.filedOn, r.service⟩
+
+/-- A TCC reply on the reading the model adopts: the 21-day requirement
+replaces r 15.8(a), and r 15.8(b) (one document with a defence to
+counterclaim due the same day) still applies. -/
+abbrev tccReplyCompliant (cal : Calendar) (defenceServed : Date) (r : Part15.Reply) : Prop :=
+  tccReplyLiteral cal defenceServed r ∧ r.formExpected
+
+/-- [QA r60-5-r63-7-c] The readings differ: a reply filed and served on
+Monday 23 March 2026, 21 days after a defence served on Monday 2 March, as a
+separate document from a defence to counterclaim due the same day, meets
+r 60.5 read literally but not r 15.8(b). -/
+theorem rule15_8b_readings_differ :
+    let r : Part15.Reply := ⟨ofYMD 2026 3 23, ofYMD 2026 4 1, [("D", some (ofYMD 2026 3 23))],
+      some (ofYMD 2026 3 23, ofYMD 2026 3 23), false⟩
+    tccReplyLiteral Calendar.englandWales (ofYMD 2026 3 2) r ∧
+      ¬ tccReplyCompliant Calendar.englandWales (ofYMD 2026 3 2) r := by decide
 
 /-- A reply in time under r 60.5 is never filed more than 21 days after the
 defence was served, whenever any directions questionnaire is filed. -/
