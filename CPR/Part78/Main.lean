@@ -36,33 +36,47 @@ case:
    Regulations 2011 applied before IP completion day: rr 78.23 and
    78.25–78.28 continue to apply so far as relevant to mediation evidence.
 
-We model only this saving: which old rules apply to which saved case. The
-old rules themselves are not formalised (they are no longer part of the
-CPR, and the pre-revocation text is out of scope).
+The model covers only this saving: which old rules apply to which saved
+case. The old rules themselves are not formalised (they are no longer part
+of the CPR).
 
 | Rule | Subject (pre-revocation) | Status |
 |---|---|---|
 | r 78.1 | Scope and interpretation | revoked (saved for reg 27(1) cases) |
-| rr 78.2–78.11 | Section I: European order for payment | revoked (saved for reg 27(1) cases) |
+| rr 78.2–78.11 | Section I: European order for payment (including rr 78.5A, 78.5B) | revoked (saved for reg 27(1) cases) |
 | rr 78.12–78.22 | Section II: European small claims procedure | revoked (saved for reg 27(1) cases) |
 | r 78.23 | Section III: scope (Mediation Directive) | revoked (saved: reg 27(1), (4)) |
 | r 78.24 | Mediation settlement enforcement orders | revoked (saved: reg 27(1), (3)) |
 | r 78.25 | MSEOs: foreign currency | revoked (saved: reg 27(1), (3), (4)) |
 | rr 78.26–78.28 | Mediation evidence | revoked (saved: reg 27(1), (4)) |
 
-Counts (28 rule numbers; rr 78.5A and 78.5B, inserted by S.I. 2017/889, are
-not counted separately): revoked 28; the saving is formalised (`savedRules`).
+Counts: 30 rules (rr 78.1–78.28, and rr 78.5A and 78.5B, inserted from
+1 October 2017 by S.I. 2017/889 r 10(2)): revoked 30; the saving is
+formalised (`savedRules`).
 
-Modelling choices are flagged below. Nothing could not be fetched; the
-content of Article 67 of the withdrawal agreement was not fetched and is
-represented only as the condition "the saving provision applies".
+Modelling choices are flagged below. Article 67 of the withdrawal agreement
+is represented only as the condition "the saving provision applies".
 -/
 
 namespace CPR
 namespace Part78
 
-/-- The rules of the revoked Part 78, as numbers 1–28 (r 78.n). -/
-def allRules : List Nat := List.range' 1 28
+/-- A rule number of the old Part 78: r 78.`num`, with an optional letter
+(r 78.5A is `⟨5, some 'A'⟩`). -/
+structure RuleNo where
+  num : Nat
+  letter : Option Char := none
+  deriving DecidableEq, Repr
+
+/-- r 78.`n`, with no letter. -/
+def r (n : Nat) : RuleNo := ⟨n, none⟩
+
+/-- The rules of Part 78 as it stood on 30 December 2020: rr 78.1–78.5,
+78.5A, 78.5B and 78.6–78.28. -/
+def allRules : List RuleNo :=
+  (List.range' 1 5).map r ++ [⟨5, some 'A'⟩, ⟨5, some 'B'⟩] ++ (List.range' 6 23).map r
+
+example : allRules.length = 30 := by decide
 
 /-- IP completion day: 31 December 2020 (11 p.m.). -/
 def ipCompletionDay : Date := Date.ofYMD 2020 12 31
@@ -81,10 +95,10 @@ inductive SavedCase
   deriving DecidableEq, Repr
 
 /-- The old rules that continue to apply in each saved case. -/
-def savedRules : SavedCase → List Nat
+def savedRules : SavedCase → List RuleNo
   | .withdrawalAgreementProceedings => allRules
-  | .pendingMSEOApplication => [24, 25]
-  | .crossBorderMediation => [23, 25, 26, 27, 28]
+  | .pendingMSEOApplication => [r 24, r 25]
+  | .crossBorderMediation => [r 23, r 25, r 26, r 27, r 28]
 
 /-- Facts about a matter arising on or after IP completion day. -/
 structure Matter where
@@ -115,31 +129,45 @@ def Matter.cases (m : Matter) : List SavedCase :=
     | some d => if beforeIPCompletion d then [.crossBorderMediation] else []
     | none => [])
 
-/-- Whether old r 78.n applies to the matter (by virtue of reg 27). -/
-def Matter.ruleApplies (m : Matter) (n : Nat) : Bool :=
-  m.cases.any (fun c => (savedRules c).contains n)
+/-- Whether old rule `k` applies to the matter (by virtue of reg 27). -/
+def Matter.ruleApplies (m : Matter) (k : RuleNo) : Bool :=
+  m.cases.any (fun c => (savedRules c).contains k)
 
 /-- Every saved rule is a rule of the old Part. -/
-theorem savedRules_sub (c : SavedCase) (n : Nat) (h : n ∈ savedRules c) : n ∈ allRules := by
-  cases c <;> simp [savedRules, allRules] at h ⊢ <;> omega
+theorem savedRules_sub (c : SavedCase) : ∀ k ∈ savedRules c, k ∈ allRules := by
+  cases c <;> decide
+
+/-- reg 27(3) and (4) save only Section III rules (rr 78.23–78.28). -/
+theorem saved_section_III (c : SavedCase) (hc : c ≠ .withdrawalAgreementProceedings) :
+    ∀ k ∈ savedRules c, 23 ≤ k.num := by
+  cases c <;> first | exact absurd rfl hc | decide
 
 /-- Outside the saving, Part 78 is entirely gone: for a matter in none of
 the saved classes, no old rule applies. -/
 theorem revoked_outside_saving (m : Matter) (h1 : m.savingProvisionApplies = false)
     (h2 : m.mseoApplicationMade = none) (h3 : m.mediationDirectiveAppliedFrom = none)
-    (n : Nat) : m.ruleApplies n = false := by
+    (k : RuleNo) : m.ruleApplies k = false := by
   simp [Matter.ruleApplies, Matter.cases, h1, h2, h3]
 
-/-- The European order for payment and small claims rules (Sections I and
-II, rr 78.1–78.22) survive only for withdrawal-agreement proceedings: no
-other saved class brings any of them back. -/
-theorem sections_I_II_only_wa (c : SavedCase) (n : Nat) (hn : n ≤ 22)
-    (h : n ∈ savedRules c) : c = .withdrawalAgreementProceedings := by
-  cases c <;> simp [savedRules] at h ⊢ <;> omega
+/-- The European order for payment and small claims rules (r 78.1 and
+Sections I and II, rr 78.1–78.22 including rr 78.5A and 78.5B) survive only
+for withdrawal-agreement proceedings: no other saved class brings any of
+them back. -/
+theorem sections_I_II_only_wa (c : SavedCase) (k : RuleNo) (hn : k.num ≤ 22)
+    (h : k ∈ savedRules c) : c = .withdrawalAgreementProceedings := by
+  by_cases hc : c = .withdrawalAgreementProceedings
+  · exact hc
+  · have := saved_section_III c hc k h
+    omega
 
 /-- r 78.25 (foreign currency) is saved in all three classes. -/
-theorem r78_25_saved_everywhere (c : SavedCase) : 25 ∈ savedRules c := by
+theorem r78_25_saved_everywhere (c : SavedCase) : r 25 ∈ savedRules c := by
   cases c <;> decide
+
+/-- rr 78.5A and 78.5B (an EOP application treated as a Part 7 claim or an
+ESCP claim) apply in withdrawal-agreement proceedings. -/
+example : (Matter.mk true none none).ruleApplies ⟨5, some 'A'⟩ = true ∧
+    (Matter.mk true none none).ruleApplies ⟨5, some 'B'⟩ = true := by decide
 
 /-- An MSEO application made on IP completion day itself is not saved by
 reg 27(3). -/
@@ -150,7 +178,8 @@ example : beforeIPCompletion (Date.ofYMD 2020 12 30) = true := by decide
 mediation evidence rules. -/
 example :
     let m : Matter := ⟨false, some (Date.ofYMD 2020 11 2), none⟩
-    m.ruleApplies 24 = true ∧ m.ruleApplies 26 = false := by decide
+    m.ruleApplies (r 24) = true ∧ m.ruleApplies (r 26) = false
+      ∧ m.ruleApplies ⟨5, some 'A'⟩ = false := by decide
 
 end Part78
 end CPR

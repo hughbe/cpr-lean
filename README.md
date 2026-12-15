@@ -15,8 +15,8 @@ CI runs both on every push and pull request, with warnings treated as errors.
 - **Every Part, 1–89**, including 57A and 63A. Part 43 does not exist (revoked in 2013).
   Part 78 is revoked; only its saving provision is modelled.
 - 142 Lean files, about 73,000 lines.
-- **2,182 theorems and 1,331 dated worked examples**, all checked by the Lean kernel.
-- **No `sorry`, no `native_decide`, no new axioms.** All 49,757 declarations
+- **2,184 theorems and 1,339 dated worked examples**, all checked by the Lean kernel.
+- **No `sorry`, no `native_decide`, no new axioms.** All 49,814 declarations
   were checked: they use only Lean's three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`).
 - Each Part's main file opens with a table listing every rule in the Part and
@@ -117,9 +117,7 @@ source; there are several hundred (`grep -rn "Modelling choice" CPR`). Highlight
 **Open questions**
 - **Problems in the rules themselves** (drafting slips, stale references, odd results) are in [CPR-QA-Note.md](CPR-QA-Note.md).
 - **Small claims mediation:** compulsory referral comes from the PD 51ZE pilot (22 May 2024 to 6 April 2027), not from an amendment to r 26.6. Both are modelled.
-- **Known gaps in the model:**
-  - Part 62: only the amended s 70(3)–(3A) Arbitration Act 1996 is modelled; arbitral proceedings commenced before 1 August 2025 keep the old 28-day rule (Arbitration Act 2025 s 17(4)).
-  - Part 78: the saved Part 78 includes rr 78.5A and 78.5B (S.I. 2017/889), which `allRules` does not list.
+- **Arbitration time limits (Part 62):** s 70(3) Arbitration Act 1996 is modelled in both texts. The text depends on when the arbitral proceedings commenced (Arbitration Act 2025 s 17(4)): before 1 August 2025, time runs only from the award or from notification of the result of an arbitral appeal or review; from that date, from any of the s 70(3A) dates.
 - **Unverified dates:**
   - one-off bank holidays (hand-listed for 1999–2023);
   - only England and Wales holidays are modelled.
