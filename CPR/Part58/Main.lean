@@ -606,7 +606,7 @@ theorem part8_evidence_ge_general (aos D : Date) (j : Part08.Jurisdiction)
 
 /-- r 58.13(1): every claim in the commercial list is treated as allocated
 to the multi-track (and Part 26 does not apply). -/
-def track : Part03.Track := .multi
+def track : Track := .multi
 
 theorem part29_scope : Part29.partApplies track := rfl
 

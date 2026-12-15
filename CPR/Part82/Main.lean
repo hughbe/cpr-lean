@@ -189,7 +189,7 @@ def sectionIIApplies (_ : Matter) (otherwiseIndicated : Bool) : Bool := !otherwi
 
 /-- r 82.5(1): proceedings to which Section II applies are treated as
 allocated (or re-allocated) to the multi-track, whatever their value. -/
-def track (_ : Matter) : Part26.Track := .multi
+def track (_ : Matter) : Track := .multi
 
 /-- r 82.5(2)–(3)(a): whether a costs management order covers costs incurred
 on day `incurred`, given the date (if any) of a s 6(2) declaration.

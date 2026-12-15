@@ -53,9 +53,9 @@ Counts (29 rules): formalised 27, partial 0, structural 2 (rr 25.12, 25.15),
 omitted/revoked 0. Sub-paragraphs that are structural inside formalised rules
 are noted in the table.
 
-This file does not import Part 23: where Part 25 refers to
-"the general rules about applications contained in Part 23" we record only a
-flag that the Part 23 route was used.
+Where r 25.4(1) requires an application to be made "in accordance with the
+general rules about applications contained in Part 23", the model records
+whether that route is required (`part23Required`).
 
 ## Source check
 
@@ -227,8 +227,8 @@ def mustDirectCommencement (stage : Stage) (preActionDisclosureApp inappropriate
 
 /-! ### r 25.3: applications and evidence -/
 
-/-- An application for an interim remedy (a minimal local record; Part 23 is
-not modelled here). -/
+/-- An application for an interim remedy: the facts r 25.3 turns on
+(evidence, and notice to the respondent). -/
 structure InterimApplication where
   /-- r 25.3(1): supported by evidence. -/
   evidenceFiled : Bool

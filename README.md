@@ -14,9 +14,9 @@ CI runs both on every push and pull request, with warnings treated as errors.
 
 - **Every Part, 1–89**, including 57A and 63A. Part 43 does not exist (revoked in 2013).
   Part 78 is revoked; only its saving provision is modelled.
-- 142 Lean files, about 73,000 lines.
-- **2,184 theorems and 1,339 dated worked examples**, all checked by the Lean kernel.
-- **No `sorry`, no `native_decide`, no new axioms.** All 49,814 declarations
+- 144 Lean files, about 74,000 lines.
+- **2,181 theorems and 1,356 dated worked examples**, all checked by the Lean kernel.
+- **No `sorry`, no `native_decide`, no new axioms.** All 48,509 declarations
   were checked: they use only Lean's three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`).
 - Each Part's main file opens with a table listing every rule in the Part and
@@ -62,7 +62,8 @@ figures needed are modelled and labelled as "statutory context". Examples:
 
 | Folder | Content |
 |---|---|
-| `CPR/Basic/` | Dates, calendar-month arithmetic (*Dodds v Walker*), Easter, England & Wales bank holidays, business days |
+| `CPR/Basic/` | Dates, calendar-month arithmetic (*Dodds v Walker*), Easter, England & Wales bank holidays, business days; the four tracks (r 26.1(2)) and the complexity bands (r 26.14) |
+| `CPR/ClosedMaterial.lean` | The closed material procedure rules stated in the same terms in Parts 76, 79, 80, 82 and 88 |
 | `CPR/PartNN/` | One folder per Part. Usually `Main.lean`; long Parts are split by Section (e.g. `Part36/{Main,Acceptance,Consequences,FixedCosts}`, `Part45/{Main,Commencement,Protocols,Tracks,NoiseInducedHearingLoss,Disbursements}`) |
 | `CPR/Examples.lean` | The worked examples printed in r 2.8, plus timelines that cross Christmas, Easter and leap years |
 | `CPR.lean` | Imports everything |
@@ -121,16 +122,6 @@ source; there are several hundred (`grep -rn "Modelling choice" CPR`). Highlight
 - **Unverified dates:**
   - one-off bank holidays (hand-listed for 1999–2023);
   - only England and Wales holidays are modelled.
-
-## Known duplication to tidy
-
-Some Parts use local stand-ins for types defined in other Parts:
-
-- `Part38.Qocs` should be replaced by `Part44.QOCS.Case`. It is wrong beyond the simple case: it applies the cap per order instead of across all orders.
-- The Part 36 stand-ins in Parts 45 and 47 should use the real Part 36 modules.
-- Part 59 repeats Part 58's timetable.
-- The closed-material types are duplicated across Parts 76, 79, 80, 82 and 88.
-- The local complexity `Band` and track types should be merged into Part 26.
 
 ## Out of scope
 

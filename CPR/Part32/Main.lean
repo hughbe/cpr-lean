@@ -36,10 +36,12 @@ Counts by rule number: formalised 17 (32.1, 32.2, 32.4–32.7, 32.9–32.15,
 directions-only paragraphs r 32.4(3), r 32.13(4) and r 32.18(4) are
 structural within otherwise formalised rules.
 
-Part 22 (statements of truth) and Part 31 (disclosure) are not imported, so
-the facts this Part needs from them (whether a document is verified by a
-statement of truth; whether, and when, a document was disclosed under Part
-31) are taken as plain fields.
+The facts this Part needs from Part 22 (statements of truth) and Part 31
+(disclosure) are plain fields: whether a document is verified by a statement
+of truth (`Statement.verified`,
+`FalseStatementFacts.verifiedByStatementOfTruth`), and whether, and when, a
+document was disclosed under Part 31 (`DisclosedDoc.underPart31`,
+`DisclosedDoc.disclosedOn`).
 
 ## Source check
 
@@ -48,11 +50,8 @@ Checked 14 December 2026 against
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 32).
 No differences of substance (r 32.7's omitted closing words, S.I. 2019/521,
-are absent from the page). The model uses plain-field stand-ins for Parts 22
-and 31: `Statement.verified` /
-`FalseStatementFacts.verifiedByStatementOfTruth` (Part 22 statement of
-truth) and `DisclosedDoc.underPart31` / `disclosedOn` (Part 31 disclosure)
-are bare facts and remain accurate for the current text of those Parts. The
+are absent from the page). The Part 22 and Part 31 facts above are
+consistent with the current text of those Parts. The
 r 81.3(5)(b) permission requirement for a r 32.14 contempt application is
 Part 81 procedure and stays out of scope.
 -/

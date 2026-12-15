@@ -65,8 +65,8 @@ process" (text in force on 31 July 2025, from
 | r 62.17 | Section III scope | formalised |
 | r 62.18 | Enforcement: without notice; evidence; service of order; 14 days to set aside; statements | formalised ((2), (4), (8) structural) |
 | r 62.19 | Statement of interest on awards | formalised |
-| r 62.20 | Registration of foreign awards (Part 74 applied) | formalised (conditions only; Part 74 not imported) |
-| r 62.21 | ICSID awards: Part 74 applied; Part 8; evidence; stay | formalised (Part 74 not imported) |
+| r 62.20 | Registration of foreign awards (Part 74 applied) | formalised (conditions; r 74.4 evidence for a 1933 Act judgment plus the (2)(b) statement) |
+| r 62.21 | ICSID awards: Part 74 applied; Part 8; evidence; stay | formalised (r 74.4(2)(a)–(d) matters from `Part74.Evidence`) |
 
 Counts: 22 formalised, 0 partial, 0 structural, 0 omitted (sub-paragraphs
 noted as structural carry no deeper content).
@@ -320,7 +320,7 @@ example : arbitratorsMustBeDefendants 24 = true ∧ arbitratorsMustBeDefendants 
 /-! ## r 62.7: case management -/
 
 /-- r 62.7(2): arbitration claims are allocated to the multi-track. -/
-def allocatedTrack : Part26.Track := .multi
+def allocatedTrack : Track := .multi
 
 /-- r 62.7(1), (3): Part 26 (and any rule requiring a directions
 questionnaire) and Part 29 do not apply. -/

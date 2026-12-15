@@ -1,5 +1,6 @@
 import CPR.Part02.Time
 import CPR.Part23.Main
+import CPR.Part70.Main
 
 /-!
 # CPR Part 72: Third Party Debt Orders
@@ -50,8 +51,8 @@ counts; the 2- and 3-day periods (rr 72.5(2)(a), 72.7(5)(a), 72.8(4)) are
 5 days or less, so weekends, bank holidays, Christmas Day and Good Friday
 do not count (r 2.8(4)).
 
-Part 70 (r 70.6, setting aside) is not imported; r 72.9(3) is stated here
-on its own terms.
+r 72.9(3) is set against r 70.6 (effect of setting aside the judgment,
+`Part70.EnforcementStep.hasEffectOn`) in `setAside_order_lapses_discharge_stands`.
 -/
 
 namespace CPR
@@ -596,6 +597,16 @@ judgment is set aside: r 72.9(3) protects a third party who has already
 paid.) -/
 theorem setAside_irrelevant (t p : Nat) (b : Bool) :
     (Discharge.mk t p b).stillOwed = (Discharge.mk t p false).stillOwed := rfl
+
+/-- **r 72.9(3) against r 70.6**: once the judgment is set aside, a third
+party debt order taken to enforce it ceases to have effect unless the court
+orders otherwise (r 70.6), yet a third party who has already paid stays
+discharged to the extent of the payment (r 72.9(3)). -/
+theorem setAside_order_lapses_discharge_stands (d s t : Date) (h : s.num ≤ t.num)
+    (owed paid : Nat) :
+    (Part70.EnforcementStep.mk .thirdPartyDebtOrder d).hasEffectOn (some s) false t = false ∧
+      (Discharge.mk owed paid true).stillOwed = owed - paid :=
+  ⟨Part70.setAside_ends_enforcement _ s t h, rfl⟩
 
 /-- Paying the whole debt discharges the third party entirely. -/
 theorem full_payment_discharges (x : Discharge) (h : x.debtToJudgmentDebtor ≤ x.paidOrRealised) :

@@ -1,4 +1,5 @@
 import CPR.Part36.Main
+import CPR.Part44.Main
 
 /-!
 # CPR Part 36, rr 36.13–36.16: consequences of acceptance, offers by some
@@ -19,14 +20,11 @@ open Date Calendar Part02
 
 /-! ## r 36.13: costs consequences of acceptance -/
 
-/-- The basis of assessment.
-
-`fixed` stands for costs fixed by the Rules (r 36.13(3) "except where the
-recoverable costs are fixed"). The standard and indemnity bases are those
-of r 44.3 (Part 44 is not yet formalised). -/
+/-- The basis on which the costs of a span of the proceedings are recovered:
+assessed on one of the r 44.3 bases (`Part44.Basis`), or fixed by the Rules
+(r 36.13(3), "except where the recoverable costs are fixed"). -/
 inductive Basis
-  | standard
-  | indemnity
+  | assessed (b : Part44.Basis)
   | fixed
   deriving DecidableEq, Repr
 
@@ -76,7 +74,7 @@ Modelling choice: r 36.13(5) does not say on which basis its orders are
 made; we use the standard basis (r 44.3(4)(a): the default where an order
 does not specify), or fixed costs where the Rules fix them. -/
 def Case.acceptanceCosts (c : Case) (o : Offer) (x : Acceptance) : AcceptanceCosts :=
-  let basis : Basis := if x.costsFixed then .fixed else .standard
+  let basis : Basis := if x.costsFixed then .fixed else .assessed .standard
   let fallback : AcceptanceCosts := if x.costsAgreed then .agreed else .courtDetermines
   if c.shortOfTrial o.made then fallback                                     -- (4)(a)
   else if o.offeror = .defendant ∧ o.scope ≠ .whole ∧ c.within o x.on ∧ x.abandonsBalance
@@ -98,7 +96,7 @@ offer. -/
 theorem accept_within_period_standard_costs (c : Case) (o : Offer) (x : Acceptance)
     (hs : c.shortOfTrial o.made = false) (hw : o.scope = .whole) (hin : c.within o x.on = true)
     (hf : x.costsFixed = false) :
-    c.acceptanceCosts o x = .entitled [⟨.claimant, none, x.on, .standard⟩] := by
+    c.acceptanceCosts o x = .entitled [⟨.claimant, none, x.on, .assessed .standard⟩] := by
   simp [Case.acceptanceCosts, hs, hw, hin, hf]
 
 /-- **r 36.13(4)(b), (5)**: late acceptance of a whole-claim offer, costs not
@@ -108,8 +106,8 @@ theorem late_acceptance_default (c : Case) (o : Offer) (x : Acceptance)
     (hs : c.shortOfTrial o.made = false) (hw : o.scope = .whole) (hin : c.within o x.on = false)
     (ha : x.costsAgreed = false) (hu : x.unjust = false) (hf : x.costsFixed = false) :
     c.acceptanceCosts o x =
-      .entitled [⟨.claimant, none, o.made + o.periodDays, .standard⟩,
-                 ⟨o.offeror, some (o.made + o.periodDays), x.on, .standard⟩] := by
+      .entitled [⟨.claimant, none, o.made + o.periodDays, .assessed .standard⟩,
+                 ⟨o.offeror, some (o.made + o.periodDays), x.on, .assessed .standard⟩] := by
   simp [Case.acceptanceCosts, hs, hw, hin, ha, hu, hf]
 
 /-- r 36.13(5)(b): when a claimant accepts a defendant's offer late, the
@@ -119,7 +117,7 @@ theorem late_acceptance_claimant_pays (c : Case) (o : Offer) (x : Acceptance)
     (hin : c.within o x.on = false) (ha : x.costsAgreed = false) (hu : x.unjust = false) :
     ∃ b, ⟨.defendant, some (o.made + o.periodDays), x.on, b⟩ ∈
       (match c.acceptanceCosts o x with | .entitled l => l | _ => []) := by
-  refine ⟨if x.costsFixed then .fixed else .standard, ?_⟩
+  refine ⟨if x.costsFixed then .fixed else .assessed .standard, ?_⟩
   simp [Case.acceptanceCosts, hs, hw, hin, ha, hu, hd]
 
 /-- **r 36.13(4)(a)**: an offer made less than 21 days before trial never
@@ -289,14 +287,14 @@ section Examples
 
 /-- Acceptance on 29 January 2024: claimant's standard costs to that day. -/
 example : exCase.acceptanceCosts exOffer { on := Date.ofYMD 2024 1 29 } =
-    .entitled [⟨.claimant, none, Date.ofYMD 2024 1 29, .standard⟩] := by decide
+    .entitled [⟨.claimant, none, Date.ofYMD 2024 1 29, .assessed .standard⟩] := by decide
 
 /-- A defendant's offer accepted late on 15 February 2024: the claimant has
 costs to 29 January, and pays the defendant's costs from then to
 15 February. -/
 example : exCase.acceptanceCosts { exOffer with offeror := .defendant } { on := Date.ofYMD 2024 2 15 } =
-    .entitled [⟨.claimant, none, Date.ofYMD 2024 1 29, .standard⟩,
-               ⟨.defendant, some (Date.ofYMD 2024 1 29), Date.ofYMD 2024 2 15, .standard⟩] := by
+    .entitled [⟨.claimant, none, Date.ofYMD 2024 1 29, .assessed .standard⟩,
+               ⟨.defendant, some (Date.ofYMD 2024 1 29), Date.ofYMD 2024 2 15, .assessed .standard⟩] := by
   decide
 
 

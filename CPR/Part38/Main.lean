@@ -23,7 +23,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/38>
 
 Counts: 8 formalised, 0 partial, 0 structural, 0 omitted.
 
-Tracks come from `Part03.Track`. Qualified one-way costs shifting
+Tracks come from `CPR.Track`. Qualified one-way costs shifting
 (rr 44.13–44.17) comes from `Part44.QOCS.Case` (`CPR.Part44.QOCS`). The facts
 supplied by Part 25 (interim remedies) and by the rest of Part 44 are inputs:
 `CPR.Part44.Orders` imports this file, so this file does not import it.
@@ -291,7 +291,7 @@ structure CostsCase where
   partlyDiscontinued : Bool
   /-- r 38.6(3): the track to which the claim is allocated (`none` if not
   allocated). -/
-  allocatedTrack : Option Part03.Track
+  allocatedTrack : Option Track
   /-- r 38.6(1): "unless the court orders otherwise": the sum the court has
   ordered instead (pence), if it has. -/
   courtOrderedSum : Option Nat

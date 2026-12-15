@@ -1,4 +1,5 @@
 import CPR.Part02.Time
+import CPR.Part74.Main
 
 /-!
 # CPR Part 62: Arbitration Claims, Sections II and III
@@ -359,8 +360,27 @@ abbrev ForeignAward.part74Applies (a : ForeignAward) : Prop :=
   a.in1933ActTerritory = true ∧ a.aja1920PreviouslyExtended = true
     ∧ a.enforceableAsLocalJudgment = true
 
+/-- r 62.20(1)–(2)(b): the written evidence for registering the award is the
+r 74.4 evidence (`Part74.Evidence`) together with a statement that, to the
+best of the maker's information or belief, the award has become enforceable
+in the place where it was made in the same manner as a local judgment.
+
+Modelling choice: r 62.20 does not name the registration regime of r 74.3.
+The award comes from a territory to which Part I of the 1933 Act extends
+(r 62.20(1)(a)), so the r 74.4 requirements are those for a 1933 Act
+judgment (`Part74.Regime.act1933`). -/
+abbrev foreignAwardEvidenceComplete (e : Part74.Evidence) (statesEnforceable : Bool) : Prop :=
+  e.complete .act1933 false ∧ statesEnforceable = true
+
+/-- Through r 74.4(4)(a), the award must be a money award. -/
+theorem foreignAward_evidence_needs_money (e : Part74.Evidence) (b : Bool)
+    (h : e.moneyJudgment = false) : ¬ foreignAwardEvidenceComplete e b :=
+  fun hc => Part74.act1933_needs_money e false h hc.1
+
 /-- r 62.21(2): the provisions of Part 74 applied to ICSID awards (under the
-Arbitration (International Investment Disputes) Act 1966). -/
+Arbitration (International Investment Disputes) Act 1966), as they apply to
+a judgment to which Part I of the 1933 Act applies
+(`Part74.Regime.act1933`). -/
 def icsidPart74Provisions : List String :=
   ["74.1", "74.3", "74.4(1)", "74.4(2)(a)-(d)", "74.4(4)", "74.6 except (3)(c)-(e)", "74.9(3)"]
 
@@ -372,8 +392,9 @@ def icsidRegistrationProcedure : Nat := 8
 structure IcsidEvidence where
   /-- (a): the award certified under the Convention (instead of a judgment). -/
   certifiedAward : Bool
-  /-- (b): the matters in r 74.4(2)(a)–(d). -/
-  part74Matters : Bool
+  /-- (b): the r 74.4 evidence, of which (4)(b) requires the matters in
+  r 74.4(2)(a)–(d) (`icsidPart74Matters`). -/
+  part74 : Part74.Evidence
   /-- (b)(i): whether enforcement is stayed under the Convention. -/
   stayStated : Bool
   /-- (b)(ii): any application under the Convention that might lead to a
@@ -381,8 +402,15 @@ structure IcsidEvidence where
   pendingApplicationsStated : Bool
   deriving Repr
 
+/-- r 74.4(2)(a)–(d), as required by r 62.21(4)(b): the creditor's name and
+address for service, the debtor's name and address if known, and the grounds
+of the right to enforce ((a)–(c)); and, for a money award, the amount
+unsatisfied ((d)). -/
+def icsidPart74Matters (e : Part74.Evidence) : Bool :=
+  e.partiesAndGrounds && (!e.moneyJudgment || e.amountUnsatisfied)
+
 def IcsidEvidence.complete (e : IcsidEvidence) : Bool :=
-  e.certifiedAward && e.part74Matters && e.stayStated && e.pendingApplicationsStated
+  e.certifiedAward && icsidPart74Matters e.part74 && e.stayStated && e.pendingApplicationsStated
 
 /-- r 62.21(5): the court may stay enforcement of a registered ICSID award
 where enforcement is stayed under the Convention, or an application that

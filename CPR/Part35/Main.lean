@@ -29,7 +29,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/35>
 Counts: 14 formalised (r 35.4 takes the protocol definitions of (3G) as
 inputs, and its (4) is structural), 1 structural (r 35.1).
 
-Tracks are taken from `Part03.Track` (Part 26 is not imported).
+Tracks are `CPR.Track` (r 26.1(2)).
 
 ## Source check
 
@@ -192,7 +192,7 @@ not within (3A).
 
 Source check: legislation.gov.uk (current to 14 Dec 2026) confirms (3A)
 still names only the small claims track and the fast track. -/
-def normalExpertsPerIssue : Part03.Track → Option Nat
+def normalExpertsPerIssue : Track → Option Nat
   | .smallClaims => some 1
   | .fast => some 1
   | _ => none
@@ -201,12 +201,12 @@ def normalExpertsPerIssue : Part03.Track → Option Nat
 example : normalExpertsPerIssue .multi = none := rfl
 
 /-- r 35.5(2), r 35.4(3A): the tracks with the restrictive default. -/
-def lowValueTrack : Part03.Track → Bool
+def lowValueTrack : Track → Bool
   | .smallClaims => true
   | .fast => true
   | _ => false
 
-theorem normalExpertsPerIssue_eq (t : Part03.Track) :
+theorem normalExpertsPerIssue_eq (t : Track) :
     normalExpertsPerIssue t = if lowValueTrack t then some 1 else none := by
   cases t <;> rfl
 
@@ -329,7 +329,7 @@ theorem ForeignWhiplash.one_regime (f : ForeignWhiplash) :
 hearing. On the small claims and fast tracks it may do so only if necessary
 in the interests of justice. (On other tracks r 35.5(1) leaves it to the
 court.) -/
-abbrev mayDirectAttendance (t : Part03.Track) (necessaryInInterestsOfJustice : Bool) : Prop :=
+abbrev mayDirectAttendance (t : Track) (necessaryInInterestsOfJustice : Bool) : Prop :=
   lowValueTrack t = true → necessaryInInterestsOfJustice = true
 
 theorem fastTrack_attendance_needs_necessity :

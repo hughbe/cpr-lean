@@ -36,7 +36,7 @@ Sections II–VI (rr 57.12–57.33) are in `CPR/Part57/OtherSections.lean`.
 | Rule | Subject | Status |
 |---|---|---|
 | r 57.1 | Scope; definitions (probate claim, relevant office, testamentary document, will) | formalised |
-| r 57.2 | Section I scope; PTP List (High Court); County Court per PD 57AA para 4.1(b); multi-track | formalised (`Part26.Track`) |
+| r 57.2 | Section I scope; PTP List (High Court); County Court per PD 57AA para 4.1(b); multi-track | formalised (`CPR.Track`) |
 | r 57.3 | Commencement: relevant office, PTP List, Part 7 | formalised |
 | r 57.4 | Acknowledgment of service (28 days; out of jurisdiction +14 days on r 6.35); defence period (r 15.4 as modified) | formalised (r 6.33 periods in PD 6B are an input) |
 | r 57.5 | Lodging testamentary documents; written evidence; inspection | formalised ((6) structural) |
@@ -232,10 +232,10 @@ example : (Document.mk .codicil false false).isTestamentary = true := by decide
 /-! ## r 57.2: Section I; list; track -/
 
 /-- **r 57.2(4)**: all probate claims are allocated to the multi-track. -/
-def probateTrack : Part26.Track := .multi
+def probateTrack : Track := .multi
 
 /-- The multi-track is the heaviest of the four tracks. -/
-theorem probateTrack_rank (t : Part26.Track) : t.rank ≤ probateTrack.rank := by
+theorem probateTrack_rank (t : Track) : t.rank ≤ probateTrack.rank := by
   cases t <;> decide
 
 /-! ## r 57.3: how to start a probate claim -/

@@ -1,4 +1,5 @@
 import CPR.Part12.DefaultJudgment
+import CPR.Part12.Rest
 
 /-!
 # CPR Part 13: setting aside or varying default judgment
@@ -17,8 +18,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/13>
 | r 13.5 | (Claimant's duty to apply to set aside judgment) | revoked (S.I. 2004/1306, r 21(a), from 30 June 2004) |
 | r 13.6 | Abandoned claim restored | formalised |
 
-r 13.6 uses a minimal local record of the abandoned remedy; this file does
-not import the r 12.4 model in `Part12/Rest.lean`.
+r 13.6 uses the r 12.4 model of the remedies sought (`Part12.Sought`,
+`CPR/Part12/Rest.lean`).
 
 ## Source check
 
@@ -47,7 +48,7 @@ justice.gov.uk text ("Updated: Wednesday, 14 April 2021"):
   The legislation.gov.uk contents table still lists it (QA note: A1,
   trivial).
 * r 13.6(b) still cites "rule 12.4(3)" on both sites; since S.I. 2022/101
-  the abandonment provision is r 12.4(4) (QA note: A2). See `AbandonedRemedy`.
+  the abandonment provision is r 12.4(4) (QA note: A2). See `restored`.
 -/
 
 namespace CPR
@@ -292,30 +293,38 @@ theorem venues_exclusive (v : Venue) :
 
 /-! ## r 13.6: abandoned claim restored -/
 
-/-- A remedy claimed beyond those in r 12.4(1) and abandoned (r 12.4(4)) to
-obtain judgment on request.
+/-- r 13.6(a): the claimant claimed a remedy in addition to one specified in
+r 12.4(1) (money, or goods with the alternative of paying their value). The
+remedies claimed are `Part12.Sought.remedies`. -/
+def additionalRemedyClaimed (s : Part12.Sought) : Bool :=
+  (s.remedies.specifiedAmount || s.remedies.unspecifiedAmount
+    || s.remedies.goodsWithValueAlternative) && s.remedies.otherRemedy
+
+/-- r 13.6: the abandoned claim is restored when the default judgment is set
+aside, where (a) the claimant claimed a remedy in addition to one in
+r 12.4(1) and (b) abandoned that claim in the request for judgment
+(`Part12.Sought.otherRemedyAbandoned`).
 
 Source check: r 13.6(b) on legislation.gov.uk still refers to abandonment
 "in accordance with rule 12.4(3)"; since Part 12 was substituted by S.I.
 2022/101 the abandonment provision is r 12.4(4) (r 12.4(3) now requires an
 application). This is a stale cross-reference in the official text, on
-both sites (QA note: A2). We read the cross-reference as meaning r 12.4(4). (A minimal local record: this file does not
-import the r 12.4 model in `Part12/Rest.lean`.) -/
-structure AbandonedRemedy where
-  /-- (a) claimed a remedy in addition to one in r 12.4(1). -/
-  additionalRemedyClaimed : Bool
-  /-- (b) abandoned it to obtain default judgment on request. -/
-  abandonedForRequest : Bool
-  deriving Repr
+both sites (QA note: A2). We read the cross-reference as meaning r 12.4(4). -/
+def restored (s : Part12.Sought) (setAside : Bool) : Bool :=
+  additionalRemedyClaimed s && s.otherRemedyAbandoned && setAside
 
-/-- r 13.6: the abandoned claim is restored when the default judgment is set
-aside. -/
-def restored (r : AbandonedRemedy) (setAside : Bool) : Bool :=
-  r.additionalRemedyClaimed && r.abandonedForRequest && setAside
-
-theorem restored_iff (r : AbandonedRemedy) (h1 : r.additionalRemedyClaimed = true)
-    (h2 : r.abandonedForRequest = true) (s : Bool) : restored r s = s := by
+theorem restored_iff (s : Part12.Sought) (h1 : additionalRemedyClaimed s = true)
+    (h2 : s.otherRemedyAbandoned = true) (b : Bool) : restored s b = b := by
   simp [restored, h1, h2]
+
+/-- r 13.6 with r 12.4(4): a claimant who abandoned the other remedy could
+use the request procedure (if nothing else required an application), and
+gets that remedy back if the judgment is set aside. -/
+theorem abandoned_request_restored (s : Part12.Sought) (h1 : additionalRemedyClaimed s = true)
+    (h2 : s.otherRemedyAbandoned = true) (hcost : s.costsOnly ≠ .other)
+    (hc : s.cases.required s.kind = false) :
+    s.procedure = .request ∧ restored s true = true :=
+  ⟨Part12.abandoning_other_remedy s h2 hcost hc, by simp [restored, h1, h2]⟩
 
 /-! ## r 13.1: scope -/
 

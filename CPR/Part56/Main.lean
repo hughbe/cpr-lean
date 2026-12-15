@@ -215,7 +215,7 @@ theorem unopposed_no_default_judgment (c : Part12.Claim) (cc rp : Bool)
 
 /-- An unopposed claim is treated as allocated to the multi-track
 (r 8.9(c)). -/
-theorem unopposed_multi_track (t : Part08.Track) :
+theorem unopposed_multi_track (t : Track) :
     Part08.track (part8Status .unopposed) t = .multi := by
   simp [Part08.track, part8Status, procedure, Part08.Status.part8Applies]
 

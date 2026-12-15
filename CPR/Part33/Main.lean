@@ -29,9 +29,10 @@ make hearsay inadmissible but may be reflected in costs and weight; the model
 accordingly says only whether the r 33.2 requirements were complied with,
 never that evidence is inadmissible for want of a notice.
 
-Part 32 is not imported, so the "latest date for serving witness
-statements" (used in rr 33.2(4), 33.6(4) and 33.7(3)) is taken as a plain
-`Option Date` field: `none` when there are to be no witness statements.
+The "latest date for serving witness statements" (used in rr 33.2(4),
+33.6(4) and 33.7(3)) is fixed by the court's directions for witness
+statements under r 32.4; it is an `Option Date` input (`wsDeadline`), `none`
+when there are to be no witness statements.
 
 ## Source check
 
@@ -43,8 +44,7 @@ No differences of substance (rr 33.1–33.9, incl. r 33.3(aa) and r 33.9, as
 on the page; legislation.gov.uk's table of contents omits r 33.9 but the
 rule is in the body). The omission is in the official text, not a
 legislation.gov.uk slip: S.I. 2000/2092 r 15, as made, inserted r 33.9
-without amending the table (QA note: A1). The witness-statement deadline
-is a plain-field stand-in for Part 32 and matches the current text.
+without amending the table (QA note: A1).
 -/
 
 namespace CPR

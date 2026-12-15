@@ -1,3 +1,5 @@
+import CPR.Part21.Main
+
 /-
 # CPR Part 2: application and interpretation of the Rules (rr 2.1–2.7)
 
@@ -12,7 +14,7 @@ page "Updated: Sunday, 1 October 2023" (see "Source check" below).
 |---|---|---|
 | 2.1 | Application of the Rules | formalised: the three courts, the seven excluded kinds of proceedings with their enactments, the "applied by another enactment" saving, companies proceedings (r 2.1(3)), proceedings governed by Online Procedure Rules (r 2.1(4)) |
 | 2.2 | The glossary | structural: (1) is interpretive only; the four unmarked glossary words of (3) are listed |
-| 2.3 | Interpretation | partial: modelled are civil restraint order, claim for personal injuries, claimant, defendant, court officer, defendant's home court, filing, judge, jurisdiction, legal representative, statement of case, child (local version of r 21.1(2)) and "the court" (r 2.3(3)); pure cross-references (Business and Property Division / BPD DR / Business and Property Division at the Rolls Building, CCR, RSC, judge of the County Court, litigation friend, MyHMCTS, Online Procedure Rules, preferred hearing centre, protected party, statement of value, summary judgment, tape recorded) and (1A)–(2) are recorded in docstrings only; "designated money claim" was omitted from r 2.3(1) by S.I. 2022/783 (modelled below as in force before 1 Oct 2022, marked revoked) |
+| 2.3 | Interpretation | partial: modelled are civil restraint order, claim for personal injuries, claimant, defendant, court officer, defendant's home court, filing, judge, jurisdiction, legal representative, statement of case, child (r 21.1(2), `Part21.isChildOn`) and "the court" (r 2.3(3)); pure cross-references (Business and Property Division / BPD DR / Business and Property Division at the Rolls Building, CCR, RSC, judge of the County Court, litigation friend, MyHMCTS, Online Procedure Rules, preferred hearing centre, protected party, statement of value, summary judgment, tape recorded) and (1A)–(2) are recorded in docstrings only; "designated money claim" was omitted from r 2.3(1) by S.I. 2022/783 (modelled below as in force before 1 Oct 2022, marked revoked) |
 | 2.4 | Power to perform an act of the court | formalised (which judges may act; legal advisers under PD 2E as an opaque flag) |
 | 2.5 | Court staff | formalised (formal or administrative acts; fee condition) |
 | 2.6 | Court documents to be sealed | formalised |
@@ -778,9 +780,11 @@ def Territory.inJurisdiction : Territory → Bool
 
 example : Territory.inJurisdiction .scotland = false := rfl
 
-/-- r 2.3(1): "child" has the meaning given by r 21.1(2), a person under 18
-(local version; this file does not import `CPR/Part21/Main.lean`). -/
-abbrev isChild (ageInYears : Nat) : Prop := ageInYears < 18
+/-- r 2.3(1): "child" has the meaning given by r 21.1(2), a person under 18,
+modelled by `Part21.isChildOn`. A person born on 2 June 2008 is a child on
+1 June 2026 and not on 2 June 2026. -/
+example : Part21.isChildOn (Date.ofYMD 2008 6 2) (Date.ofYMD 2026 6 1) = true ∧
+    Part21.isChildOn (Date.ofYMD 2008 6 2) (Date.ofYMD 2026 6 2) = false := by decide
 
 /-- r 2.3(3): where the context requires, "the court" means the County
 Court, a District Registry, or the Royal Courts of Justice. -/

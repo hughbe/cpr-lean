@@ -225,7 +225,7 @@ example : Reply.inTime Calendar.englandWales (ofYMD 2026 3 2)
 
 /-- r 60.6(1): every TCC claim is treated as allocated to the multi-track
 (and Part 26 does not apply). -/
-def track : Part03.Track := .multi
+def track : Track := .multi
 
 theorem part29_scope : Part29.partApplies track := rfl
 

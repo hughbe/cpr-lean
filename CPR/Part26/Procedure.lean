@@ -479,15 +479,10 @@ example : (PD27BClaim.mk (pounds 4000) (pounds 3000) false).trackOnIssue = some 
   decide
 example : (PD27BClaim.mk (pounds 7000) (pounds 5500) false).trackOnIssue = none := by decide
 
-/-! ## r 26.14–26.16: complexity bands -/
+/-! ## r 26.14–26.16: complexity bands
 
-/-- r 26.14(2): complexity bands 1–4, ascending allowable costs. -/
-inductive Band
-  | one
-  | two
-  | three
-  | four
-  deriving DecidableEq, Repr
+The complexity bands 1–4 of r 26.14(2) are `CPR.Band`
+(`CPR/Basic/Track.lean`). -/
 
 /-- r 26.15, Table 1: the categories of fast track claim. -/
 inductive FastCategory
@@ -575,7 +570,7 @@ def assignedBand (normal : Band) (agreed courtDirected : Option Band) : Band :=
 theorem agreed_band_stands (n a : Band) : assignedBand n (some a) none = a := rfl
 
 /-- r 26.14(1): only fast and intermediate track claims are assigned a band. -/
-def Track.hasBands : Track → Bool
+def hasBands : Track → Bool
   | .fast | .intermediate => true
   | _ => false
 

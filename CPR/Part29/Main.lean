@@ -8,7 +8,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/29>
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part29>
 (page "Updated: Sunday, 1 October 2023").
 
-Tracks: this file uses `Part03.Track` and does not import Part 26 or
+Tracks: this file uses `CPR.Track` and does not import Part 26 or
 Part 28. The r 29.5 variation machinery below parallels (and is proved
 independently of) the r 28.3 machinery in `CPR/Part28/Main.lean`.
 

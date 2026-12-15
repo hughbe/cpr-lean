@@ -1,6 +1,7 @@
 import CPR.Part02.Time
 import CPR.Part03.Main
 import CPR.Part21.Main
+import CPR.Part44.Main
 
 /-!
 # CPR Part 46: Costs – Special Cases
@@ -60,9 +61,8 @@ Money: **pence** (`Nat`) in Sections I–IV, because r 46.5 involves an hourly
 rate and a two-thirds fraction; **pounds** in `Review.lean`, where every sum
 is in whole pounds.
 
-Part 44 (bases of assessment, r 44.5) and Part 47 (detailed assessment) are
-not importable; the two notions needed here (`Basis`, `Assessment`) are
-defined locally. `Part03.Track` and `Part21.Party` are reused.
+The bases of assessment are those of r 44.3 (`Part44.Basis`, from
+`CPR.Part44.Main`). `CPR.Track` and `Part21.Party` are reused.
 
 **r 46.5 rate.** The rate under r 46.5(4)(b) is the one "set out in Practice
 Direction 46"; PD 46 para 3.4 as now published says **£24 per hour**. The
@@ -104,20 +104,6 @@ namespace CPR
 namespace Part46
 
 open Date Part02
-
-/-! ## Local stand-ins (Parts 44 and 47 are not imported) -/
-
-/-- r 44.3: the two bases of assessment (local stand-in for Part 44). -/
-inductive Basis
-  | standard
-  | indemnity
-  deriving DecidableEq, Repr
-
-/-- r 44.6: the two modes of assessment (local stand-in for Part 44/47). -/
-inductive Assessment
-  | summary
-  | detailed
-  deriving DecidableEq, Repr
 
 /-- Sum of a list of amounts. -/
 def sumNat : List Nat → Nat
@@ -270,7 +256,7 @@ def Case.outOfFund (c : Case) : Nat :=
 
 /-- r 46.3(3): costs paid out of the fund are assessed on the indemnity
 basis. -/
-def basis : Basis := .indemnity
+def basis : Part44.Basis := .indemnity
 
 /-- Between the fund and the other payers, the trustee is made whole. -/
 theorem trustee_made_whole (c : Case) (h : c.applies = true) :
@@ -820,7 +806,7 @@ theorem s74_cap (b : Bill) (h : b.s74_3Applies = true) (c i : Nat) :
   simp [allowedItem, h]; omega
 
 /-- r 46.9(3): the indemnity basis. -/
-def basis : Basis := .indemnity
+def basis : Part44.Basis := .indemnity
 
 /-- The facts about one item of costs relevant to the r 46.9(3) presumptions. -/
 structure Item where
@@ -1002,9 +988,9 @@ def preAllocationOrderAfterAllocation (amount : Nat) : Nat := amount
 /-- r 46.13(3): an assessment of a claim that concluded without allocation. -/
 structure UnallocatedAssessment where
   concludedWithoutAllocation : Bool
-  basis : Basis
+  basis : Part44.Basis
   /-- The track to which the claim would have been allocated. -/
-  notionalTrack : Part03.Track
+  notionalTrack : Track
   deriving Repr
 
 /-- r 46.13(3): the power to restrict costs to those allowable on the

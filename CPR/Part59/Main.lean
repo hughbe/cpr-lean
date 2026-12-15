@@ -498,7 +498,7 @@ theorem dispense_extends_16_8 (b : Bool) (i s t : Date)
 /-! ## r 59.11: case management -/
 
 /-- r 59.11(1): treated as allocated to the multi-track. -/
-def track : Part03.Track := .multi
+def track : Track := .multi
 
 theorem part29_scope : Part29.partApplies track := rfl
 

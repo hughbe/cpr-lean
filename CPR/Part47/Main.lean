@@ -67,8 +67,11 @@ the full text, "(c) if required by Practice Direction 47, a breakdown of the
 costs claimed for each phase of the proceedings" (words substituted by
 S.I. 2017/889 r 5(a)(ii), 1 October 2017), confirming that reading.
 
-Parts 44 (r 44.11 misconduct), 46 (r 46.4, r 46.8) and 52 are not imported;
-where they are referred to, the facts they supply are inputs.
+Rules 44.11 (misconduct), 46.4, 46.8 (wasted costs) and 52.12 appear here
+only as the names of powers or of the time for appealing (`Power`,
+`appealTimeRunsFrom`); r 47.3 and r 47.14(7) turn on which power or which
+hearing is in question, not on the conditions of those rules, so the facts
+they decide are inputs.
 
 ## Source check
 

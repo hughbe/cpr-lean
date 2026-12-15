@@ -78,6 +78,12 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
   `Calendar.noHolidays`, `cal.isBusinessDay`, `cal.nthBusinessDayAfter n d`,
   `cal.nextBusinessDayAfter d` (both `Option Date`), `Calendar.findAfter`,
   `goodFriday`, `easterSunday`, `UKPart`.
+- `CPR.Basic.Track`: `Track` (`smallClaims`, `fast`, `intermediate`,
+  `multi`; r 26.1(2)) with `Track.rank`; `Band` (`one`–`four`; r 26.14)
+  with `Band.toNat`, `Band.all`.
+- `CPR.ClosedMaterial`: the closed material procedure rules common to
+  Parts 76, 79, 80, 82 and 88 (special advocate, notice to the Attorney
+  General, closed filings, consideration of objections, judgments).
 - `CPR.Part02.Time` (`CPR.Part02`): `counts`, `clearDays`, `withinDaysAfter`,
   `atLeastDaysBefore`, `atLeastDaysAfter` (+ `_long` lemmas for n > 5),
   `lastDayWithin`, `lastDayBefore`, `earliestDayAfter`,
@@ -94,5 +100,5 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
 - `CPR.Part12.DefaultJudgment` (`CPR.Part12`): `Exclusions`, `Bars`, `Claim`
   (with `aosDeadline`, `defenceDeadline`, `mayObtainDefaultJudgment`).
 
-Reuse these and the types of other Parts (e.g. `Part03.Track`,
+Reuse these and the types of other Parts (e.g. `CPR.Track`,
 `Part12.Claim`, `Part02.lastDayBefore_sound`) instead of redefining them.

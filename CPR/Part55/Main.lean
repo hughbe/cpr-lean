@@ -550,7 +550,7 @@ abbrev directionsIncludeAllocation (genuinelyDisputedOnSubstantialGrounds
 /-- r 55.8(3): facts needing witness evidence may be proved by evidence in
 writing, unless the claim is on the fast, intermediate or multi-track or the
 court orders otherwise. -/
-def writtenEvidenceSuffices (track : Option Part03.Track) (courtOrdersOtherwise : Bool) : Bool :=
+def writtenEvidenceSuffices (track : Option Track) (courtOrdersOtherwise : Bool) : Bool :=
   !courtOrdersOtherwise &&
     match track with
     | some .fast | some .intermediate | some .multi => false
@@ -608,7 +608,7 @@ structure AllocationMatters where
 
 /-- r 55.9(2): a possession claim may be allocated to the small claims track
 only if all the parties agree. -/
-abbrev mayAllocate (allPartiesAgree : Bool) (t : Part03.Track) : Prop :=
+abbrev mayAllocate (allPartiesAgree : Bool) (t : Track) : Prop :=
   t = .smallClaims → allPartiesAgree = true
 
 /-- The costs regime on the small claims track. -/
@@ -627,7 +627,7 @@ def smallClaimsCosts (allPartiesAgree orderedR27_14 : Bool) : SmallClaimsCosts :
 /-- r 55.9(3): permissible trial costs on the small claims track under the
 fast-track regime: in the court's discretion but not exceeding the amount
 recoverable under Part 45 for a claim valued up to £3,000. `cap` is that
-Part 45 amount, a parameter here because Part 45 is not yet formalised. -/
+Part 45 amount, given as an input. -/
 abbrev trialCostsPermitted (regime : SmallClaimsCosts) (cap awarded : Nat) : Prop :=
   regime = .asFastTrack → awarded ≤ cap
 
@@ -856,7 +856,7 @@ abbrev subHolderAdded (applied entitledUnderS65_4 added : Bool) : Prop :=
   applied = true → entitledUnderS65_4 = true → added = true
 
 /-- r 55.36(1)–(3), (5): as r 55.8(1)–(3), (6). -/
-abbrev writtenEvidenceSuffices (track : Option Part03.Track) (courtOrdersOtherwise : Bool) : Bool :=
+abbrev writtenEvidenceSuffices (track : Option Track) (courtOrdersOtherwise : Bool) : Bool :=
   Part55.writtenEvidenceSuffices track courtOrdersOtherwise
 
 /-- r 55.36(4): all witness statements at least 2 days before the hearing
@@ -873,7 +873,7 @@ theorem witness_same_as_sectionI (cal : Calendar) (h : Date) (w : WitnessStateme
 abbrev AllocationMatters := Part55.AllocationMatters
 
 /-- r 55.37(2): small claims track only if all parties agree. -/
-abbrev mayAllocate (allPartiesAgree : Bool) (t : Part03.Track) : Prop :=
+abbrev mayAllocate (allPartiesAgree : Bool) (t : Track) : Prop :=
   Part55.mayAllocate allPartiesAgree t
 
 /-- r 55.37(3)–(4): costs on the small claims track, as r 55.9(3)–(4). -/

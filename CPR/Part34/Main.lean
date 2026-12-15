@@ -53,8 +53,10 @@ S.I. 2020/1493).
 Counts: formalised 20 (34.2–34.15 incl. 34.7A and 34.13A, 34.17–34.21),
 partial 0, structural 2 (34.1, 34.16), omitted 0; Section III revoked.
 
-Part 23 (applications) and Part 32 (witness statements) are not imported;
-the facts needed from them are taken as plain fields.
+The facts needed from Part 23 (applications) and Part 32 (witness
+statements) are plain fields: the r 34.17(2)(a) Part 23 application notice
+with written evidence (`part23Supported`) and the r 34.8(7) order to serve a
+witness statement or summary (`DepositionOrder.wsOrdered`).
 
 ## Source check
 
@@ -69,10 +71,7 @@ definition of "the Hague Evidence Convention" without its letter "(b)" and
 the preceding "and", and its footnote says S.I. 2019/521 omitted that
 sub-paragraph; legislation.gov.uk shows it in force as r 34.16(2)(b), with
 words inserted by S.I. 2020/747 r 9(3) (31.12.2020) (QA note: B1; no effect
-on the model). The model uses plain-field stand-ins for Parts 23 and 32
-(the r 34.17(2)(a) Part 23 application notice with
-written evidence; the r 34.8(7) witness statement or summary); they
-match the current text.
+on the model).
 -/
 
 namespace CPR

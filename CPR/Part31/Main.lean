@@ -95,7 +95,7 @@ open Date Part02
 
 /-- r 31.1(2): Part 31 applies to all claims except those on the small
 claims track. -/
-abbrev partApplies (t : Part03.Track) : Prop := t ≠ .smallClaims
+abbrev partApplies (t : Track) : Prop := t ≠ .smallClaims
 
 /-- Part 31 does not apply on the small claims track. -/
 theorem not_small_claims : ¬ partApplies .smallClaims := by decide
@@ -420,7 +420,7 @@ theorem dispense_requires_nothing (d : Document) :
 r 31.5. -/
 structure Claim where
   cal : Calendar
-  track : Part03.Track
+  track : Track
   /-- r 31.5(2): the claim includes a claim for personal injuries. -/
   includesPersonalInjury : Bool
   /-- r 31.5(2): the court has ordered that paras (3)–(8) do not apply. -/

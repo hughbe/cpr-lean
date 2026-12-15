@@ -641,7 +641,7 @@ theorem reallocation_forgets_original {α : Type} (f : α → Nat) (o o' n : α)
 
 /-- r 45.14(1): a claim reallocated from the fast track to the intermediate
 track has intermediate-track costs throughout. -/
-example (f : Part03.Track → Nat) :
+example (f : Track → Nat) :
     costsOnReallocation f .fast .intermediate = f .intermediate := rfl
 
 /-! ## r 45.15: Part 36 -/

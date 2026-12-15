@@ -443,8 +443,8 @@ r 36.17(4) order. -/
 /-- The costs of the period after expiry of the relevant period, assessed on
 each basis.
 
-Modelling choice (Part 44 is not yet formalised): an indemnity assessment
-never yields less than a standard one. Under r 44.3(3) the indemnity basis
+Modelling choice: an indemnity assessment never yields less than a
+standard one. Under r 44.3(3) the indemnity basis
 drops the proportionality requirement and resolves doubts in the receiving
 party's favour, so every item allowed on the standard basis is allowed on
 the indemnity basis. -/
