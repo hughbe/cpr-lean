@@ -50,13 +50,13 @@ Money is in **pence** throughout.
 | r 47.17 | Final costs certificate; completed bill within 14 days (`Rest.lean`) | formalised |
 | r 47.18 | Legal aid assessments (`Rest.lean`) | formalised (with a gap the rule leaves) |
 | r 47.19 | Assessment out of another fund (`Rest.lean`) | formalised |
-| r 47.20 | Costs of the assessment; Part 36 as modified (`Rest.lean`) | partial (Part 36 not importable: local stand-in for rr 36.11(3)(d), 36.14(7), 36.17(1)–(4), (7)(a), (7)(c) only) |
+| r 47.20 | Costs of the assessment; Part 36 as modified (`Rest.lean`) | formalised (Part 36 from `CPR.Part36`, read with the r 47.20(4) modifications) |
 | r 47.21 | Right of appeal from an authorised court officer (`Rest.lean`) | formalised |
 | r 47.22 | Appeal to a costs judge or district judge of the High Court (`Rest.lean`) | formalised |
 | r 47.23 | Appeal notice within 21 days; court's steps (`Rest.lean`) | formalised |
 | r 47.24 | Re-hearing; any order (`Rest.lean`) | structural |
 
-Counts for the whole Part (24 rules): 22 formalised, 1 partial (r 47.20),
+Counts for the whole Part (24 rules): 23 formalised, 0 partial,
 1 structural (r 47.24), 0 omitted.
 
 On the justice.gov.uk page r 47.6(1)(c) is cut off after "if required by

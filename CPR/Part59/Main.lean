@@ -1,13 +1,4 @@
-import CPR.Part15.Rest
-import CPR.Part12.Rest
-import CPR.Part06.OutOfJurisdiction
-import CPR.Part11.Main
-import CPR.Part14.Main
-import CPR.Part16.Main
-import CPR.Part29.Main
-import CPR.Part30.Main
-import CPR.Part40.Main
-import CPR.Part07.Rest
+import CPR.Part58.Main
 
 /-!
 # CPR Part 59: Circuit Commercial Courts
@@ -38,9 +29,7 @@ Differences between the two texts:
 * r 59.11(2)(a): legislation.gov.uk records the omission of the word "and"
   (2025); the justice.gov.uk text already reads that way.
 
-Part 59 closely follows Part 58 (`CPR/Part58/Main.lean`), which this file
-does not import, so the shared machinery is restated here in namespace
-`CPR.Part59`. Practice Direction 59 is out of scope.
+Practice Direction 59 is out of scope.
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -59,6 +48,47 @@ does not import, so the shared machinery is restated here in namespace
 
 Counts (12 rules): formalised 11, partial 0, structural 1 (r 59.2),
 omitted/revoked 0.
+
+## Rules modelled by the Part 58 definitions
+
+This file imports `CPR.Part58.Main`. Where a Part 59 rule is in the same
+words as a Part 58 rule (apart from "Circuit Commercial claims" for "claims in
+the commercial list"), the Part 59 name is an `abbrev` for the Part 58
+definition of the same name (`Part59.interestIncludable` is
+`Part58.DJ.interestIncludable`), and the Part 59 theorems and examples are
+stated against it:
+
+| Part 59 rule | Part 58 rule | Part 58 definitions |
+|---|---|---|
+| r 59.4(1)(c)–(d) | r 58.5(1)(c)–(d) | `particularsLastDay`, `particularsInTime` |
+| r 59.4(3) | r 58.8(2) | `DJ.interestIncludable` |
+| r 59.5 | r 58.6 | `Service`, `aosPeriod`, `mustAcknowledge`, `aosDeadlineFor`, `aosDeadline` |
+| r 59.6 | r 58.7 | `jurisdictionApplicationLastDay`, `jurisdictionApplicationInTime`, `particularsRequiredBeforeHearing` |
+| r 59.8 | r 58.9 | `partAdmission`, `disappliedPart14`, `requestAvailable`, `redeterminationAvailable` |
+| r 59.9 | r 58.10 | `defencePeriod`, `defenceDeadline`, `Reply`, `replyLastDay`, `Reply.inTime` |
+| r 59.10 | r 58.11 | `mayDispenseWithStatementsOfCase` |
+| r 59.11(2), (4) | r 58.13(2), (4) | `part29Applied`, `part29Applies`, `protectedInList`, `requiresProtectedChange`, `permitted`, `mayGiveDirections` |
+| r 59.12 | r 58.15 | `drafter`, `ConsentApplication`, `ConsentApplication.compliant`, `officerMayEnter` |
+
+r 59.4(3) ("Rule 12.7(1)(a) applies with the modification that references to
+the particulars of claim shall be read as if they referred to the claim form")
+and r 58.8(2) ("Rule 12.7(1) applies with the modification that paragraph (a)
+shall be read as if it referred to the claim form") differ in wording but
+have the same effect. r 59.11(2)(a) describes r 29.3(2) as "appropriate legal
+representative to attend", r 58.13(2)(a) as "legal representative to
+attend"; both apply the same rule. r 59.12(1) ("of its own initiative ...
+unless the court otherwise orders") and r 58.15(1) ("on its own initiative
+... unless the court orders otherwise") have the same effect.
+
+Part 59 has its own definitions where its text differs from Part 58:
+r 59.1 (scope and definitions), r 59.2 (refers to Part 59), r 59.3
+(transfer), r 59.4(1)–(2) (`ClaimForm`: not confined to Part 7 claims, no
+statement-of-value provision), r 59.7 (`DJ.defaultOfAcknowledgment`,
+`DJ.mayObtainDefaultJudgment`, `DJ.procedure`, `DJ.mustServeApplication`),
+r 59.11(1) (`track`) and the list of Part 59 time limits (`ownTimeLimits`).
+The default judgment conditions of r 59.7(1) coincide with those of
+r 58.8(1) (`DJ.mayObtainDefaultJudgment_iff_part58`); r 59.7(2)–(3) adds the
+application procedure, which Part 58 does not have.
 
 Differences from Part 58 worth noting: r 59.4(1) is not confined to Part 7
 claims; there is no statement-of-value exemption (contrast r 58.5(2)), no
@@ -154,6 +184,9 @@ example : Transfer.valid ⟨⟨true, true, false⟩, .fromCommercialCourt true�
 
 /-! ## r 59.4: claim form and particulars of claim -/
 
+/-- The claim form, for r 59.4. Unlike r 58.5(1), r 59.4(1) is not confined
+to Part 7 claims, and Part 59 has no counterpart to r 58.5(2) (statement of
+value), so this is not `Part58.ClaimForm`. -/
 structure ClaimForm where
   particularsWithClaimForm : Bool
   /-- r 59.4(1)(a): the claim form states that, if an acknowledgment
@@ -178,20 +211,19 @@ abbrev ClaimForm.compliant (c : ClaimForm) : Prop :=
   ∧ (c.claimsInterest = true → c.interestStatement = true ∧ c.interestDetails = true)
 
 /-- r 59.4(1)(c): last day for particulars: 28 days after the filing of an
-acknowledgment indicating an intention to defend. -/
-def particularsLastDay (aosFiled : Date) : Date := aosFiled + 28
+acknowledgment indicating an intention to defend. r 59.4(1)(c) is in the
+words of r 58.5(1)(c). -/
+abbrev particularsLastDay (aosFiled : Date) : Date := Part58.particularsLastDay aosFiled
 
-/-- r 59.4(1)(c), (d).
-
-Modelling choice: "within 28 days of the filing" is read as "within 28 days
-after" it (r 2.8). r 7.4(1)(b) is displaced and r 7.4(2) disapplied. -/
+/-- r 59.4(1)(c), (d), in the words of r 58.5(1)(c), (d): "within 28 days of
+the filing" is read as "within 28 days after" it (r 2.8); r 7.4(1)(b) is
+displaced and r 7.4(2) disapplied. -/
 abbrev particularsInTime (cal : Calendar) (aosFiled served : Date) : Prop :=
-  withinDaysAfter cal 28 aosFiled served
+  Part58.particularsInTime cal aosFiled served
 
 theorem particularsInTime_iff (cal : Calendar) (aos d : Date) :
-    particularsInTime cal aos d ↔ aos.num ≤ d.num ∧ d.num ≤ (particularsLastDay aos).num := by
-  rw [particularsInTime, withinDaysAfter_long cal (by decide)]
-  simp [particularsLastDay]
+    particularsInTime cal aos d ↔ aos.num ≤ d.num ∧ d.num ≤ (particularsLastDay aos).num :=
+  Part58.particularsInTime_iff cal aos d
 
 /-- r 59.4(1)(d): particulars may be served after the r 7.5 last day for the
 claim form. Issued 2 January 2026, served 30 April, acknowledgment 14 May,
@@ -204,9 +236,10 @@ example :
 
 /-- r 59.4(3): r 12.7(1)(a) applies with references to the particulars
 read as the claim form: interest may be included in a default judgment on
-request if the claim form gives the r 16.4 details. -/
-def interestIncludable (i : Part12.InterestClaim) (claimFormHas16_4Details : Bool) : Bool :=
-  Part12.InterestClaim.includable { i with rule16_4Details := claimFormHas16_4Details }
+request if the claim form gives the r 16.4 details. r 58.8(2) has the same
+effect. -/
+abbrev interestIncludable (i : Part12.InterestClaim) (claimFormHas16_4Details : Bool) : Bool :=
+  Part58.DJ.interestIncludable i claimFormHas16_4Details
 
 theorem interest_from_compliant_claim_form (cf : ClaimForm) (i : Part12.InterestClaim)
     (hc : cf.compliant) (hi : cf.claimsInterest = true) :
@@ -214,72 +247,71 @@ theorem interest_from_compliant_claim_form (cf : ClaimForm) (i : Part12.Interest
       Part12.InterestClaim.includable { i with rule16_4Details := true } := by
   rw [(hc.2 hi).2]; rfl
 
-/-! ## r 59.5: acknowledgment of service -/
+/-! ## r 59.5: acknowledgment of service
 
-/-- How the claim form was served, for rr 59.5 and 59.9(2). -/
-inductive Service
-  | withinJurisdiction
-  /-- r 6.32 service in Scotland or Northern Ireland: r 6.35(2). -/
-  | scotlandOrNI
-  /-- Other service out of the jurisdiction or on an overseas defendant's
-  agent: the periods (days) under r 6.12(3), r 6.35(3)–(5) or r 6.37(5). -/
-  | outOther (aosDays defenceDays : Nat)
-  deriving DecidableEq, Repr
+r 59.5 is in the words of r 58.6. -/
+
+/-- How the claim form was served, for rr 59.5 and 59.9(2): within the
+jurisdiction, in Scotland or Northern Ireland under r 6.32 (r 6.35(2)), or
+otherwise out of the jurisdiction or on an overseas defendant's agent (the
+periods under r 6.12(3), r 6.35(3)–(5) or r 6.37(5)). -/
+abbrev Service := Part58.Service
 
 /-- r 59.5(2)–(3): the acknowledgment period in days after service of the
 claim form. -/
-def aosPeriod : Service → Nat
-  | .withinJurisdiction => 14
-  | .scotlandOrNI => Part06.period635 false .acknowledgment
-  | .outOther a _ => a
+abbrev aosPeriod (s : Service) : Nat := Part58.aosPeriod s
 
 /-- r 59.5(1): acknowledgment of service in every case. -/
-abbrev mustAcknowledge : Prop := True
+abbrev mustAcknowledge : Prop := Part58.mustAcknowledge
 
-def aosDeadlineFor (s : Service) (claimFormServed : Date) : Date :=
-  claimFormServed + aosPeriod s
+/-- r 59.5(2)–(3): the last day for the acknowledgment, running from service
+of the claim form. -/
+abbrev aosDeadlineFor (s : Service) (claimFormServed : Date) : Date :=
+  Part58.aosDeadlineFor s claimFormServed
 
-def aosDeadline (claimFormServed : Date) : Date := aosDeadlineFor .withinJurisdiction claimFormServed
+/-- r 59.5(2): the ordinary case. -/
+abbrev aosDeadline (claimFormServed : Date) : Date := Part58.aosDeadline claimFormServed
 
 /-- **r 59.5 against r 10.3**: never later than the general deadline. -/
 theorem aosDeadline_le_part10 (cf : Date) (p : Part07.Particulars)
     (hp : cf.num ≤ (Part10.periodStart cf p).num) :
-    (aosDeadline cf).num ≤ (Part10.deadline cf p).num := by
-  simp [aosDeadline, aosDeadlineFor, aosPeriod, Part10.deadline]; omega
+    (aosDeadline cf).num ≤ (Part10.deadline cf p).num :=
+  Part58.aosDeadline_le_part10 cf p hp
 
 theorem aosDeadline_eq_part10 (cf : Date) :
     aosDeadline cf = Part10.deadline cf .withClaimForm := rfl
 
 theorem aos_scotland (cf : Date) :
-    (aosDeadlineFor .scotlandOrNI cf).num = (aosDeadline cf).num + 7 := by
-  simp [aosDeadline, aosDeadlineFor, aosPeriod, Part06.period635]
+    (aosDeadlineFor .scotlandOrNI cf).num = (aosDeadline cf).num + 7 :=
+  Part58.aos_scotland cf
 
-/-! ## r 59.6: disputing the court's jurisdiction -/
+/-! ## r 59.6: disputing the court's jurisdiction
+
+r 59.6 is in the words of r 58.7. -/
 
 /-- r 59.6(2): 28 days after filing the acknowledgment. -/
-def jurisdictionApplicationLastDay (aos : Date) : Date := aos + 28
+abbrev jurisdictionApplicationLastDay (aos : Date) : Date :=
+  Part58.jurisdictionApplicationLastDay aos
 
+/-- r 59.6(2). -/
 abbrev jurisdictionApplicationInTime (cal : Calendar) (aos d : Date) : Prop :=
-  withinDaysAfter cal 28 aos d
+  Part58.jurisdictionApplicationInTime cal aos d
 
 theorem jurisdictionApplicationInTime_iff (cal : Calendar) (aos d : Date) :
     jurisdictionApplicationInTime cal aos d ↔
-      aos.num ≤ d.num ∧ d.num ≤ (jurisdictionApplicationLastDay aos).num := by
-  rw [jurisdictionApplicationInTime, withinDaysAfter_long cal (by decide)]
-  simp [jurisdictionApplicationLastDay]
+      aos.num ≤ d.num ∧ d.num ≤ (jurisdictionApplicationLastDay aos).num :=
+  Part58.jurisdictionApplicationInTime_iff cal aos d
 
 /-- Every application in time under r 11(4)(a) is in time under r 59.6(2),
 which gives 14 more days. -/
 theorem jurisdiction_general_in_time (cal : Calendar) (aos d : Date)
-    (h : Part11.applicationInTime cal aos d) : jurisdictionApplicationInTime cal aos d := by
-  rw [Part11.applicationInTime_iff] at h
-  rw [jurisdictionApplicationInTime_iff]
-  simp [Part11.applicationLastDay, jurisdictionApplicationLastDay] at *
-  omega
+    (h : Part11.applicationInTime cal aos d) : jurisdictionApplicationInTime cal aos d :=
+  Part58.jurisdiction_general_in_time cal aos d h
 
-/-- r 59.6(3). -/
-def particularsRequiredBeforeHearing (aosDisputesJurisdiction : Bool) : Bool :=
-  !aosDisputesJurisdiction
+/-- r 59.6(3): particulars need not be served before the hearing if the
+acknowledgment indicates an intention to dispute jurisdiction. -/
+abbrev particularsRequiredBeforeHearing (aosDisputesJurisdiction : Bool) : Bool :=
+  Part58.particularsRequiredBeforeHearing aosDisputesJurisdiction
 
 /-! ## r 59.7: default judgment -/
 
@@ -303,23 +335,22 @@ abbrev mayObtainDefaultJudgment (c : Claim) (t : Date) : Prop :=
   ∧ (defaultOfAcknowledgment c t ∨ c.defaultOfDefence t)
   ∧ c.bars.any c.moneyClaim = false
 
+/-- Default judgment is available on the same conditions in a Circuit
+Commercial Court (r 59.7(1)) as in the Commercial Court (r 58.8(1)). -/
+theorem mayObtainDefaultJudgment_iff_part58 (c : Claim) (t : Date) :
+    mayObtainDefaultJudgment c t ↔ Part58.DJ.mayObtainDefaultJudgment c t := Iff.rfl
+
 theorem of_general (c : Claim) (t : Date)
     (hp : c.claimFormServed.num ≤ (Part10.periodStart c.claimFormServed c.particulars).num)
-    (h : c.mayObtainDefaultJudgment t) : mayObtainDefaultJudgment c t := by
-  obtain ⟨h1, h2, h3, h4⟩ := h
-  refine ⟨h1, h2, ?_, h4⟩
-  rcases h3 with ⟨a, b, d⟩ | h3
-  · have := aosDeadline_le_part10 c.claimFormServed c.particulars hp
-    exact .inl ⟨a, b, by simp only [Claim.aosDeadline] at d; omega⟩
-  · exact .inr h3
+    (h : c.mayObtainDefaultJudgment t) : mayObtainDefaultJudgment c t :=
+  (mayObtainDefaultJudgment_iff_part58 c t).2 (Part58.DJ.of_general c t hp h)
 
 theorem diligent_defendant_safe (c : Claim) (a d : Date)
     (ha : c.aosFiledOn = some a) (ha' : a.num ≤ (aosDeadline c.claimFormServed).num)
     (hd : c.defenceFiledOn = some d) (hd' : d.num ≤ c.defenceDeadline.num) :
-    ∀ t, ¬ mayObtainDefaultJudgment c t := by
-  rintro t ⟨-, -, (⟨h1, -, h3⟩ | ⟨-, h2, h3⟩), -⟩
-  · simp [Claim.aosBy, Claim.filedBy, ha] at h1; omega
-  · simp [Claim.defenceBy, Claim.filedBy, hd] at h2; omega
+    ∀ t, ¬ mayObtainDefaultJudgment c t := fun t h =>
+  Part58.DJ.diligent_defendant_safe c a d ha ha' hd hd' t
+    ((mayObtainDefaultJudgment_iff_part58 c t).1 h)
 
 /-- r 59.7(2): the procedure for default judgment. In a Part 7 claim where
 the claim form has been served without particulars and the defendant has
@@ -357,43 +388,47 @@ def mustServeApplication (courtDirectsService : Bool) : Bool := courtDirectsServ
 
 end DJ
 
-/-! ## r 59.8: admissions -/
+/-! ## r 59.8: admissions
 
-abbrev partAdmission (claimed admitted : Nat) : Prop := 0 < admitted ∧ admitted < claimed
+r 59.8 is in the words of r 58.9. -/
 
-def disappliedPart14 : List String := ["14.2", "14.6(5)", "14.6(6)", "14.6(7)"]
+/-- r 59.8 applies where the claim is for a specified sum and the defendant
+admits part of it (amounts in pence). -/
+abbrev partAdmission (claimed admitted : Nat) : Prop := Part58.partAdmission claimed admitted
+
+/-- r 59.8: rr 14.2 and 14.6(5)–(7) do not apply. -/
+abbrev disappliedPart14 : List String := Part58.disappliedPart14
 
 /-- r 59.8: no request for judgment (r 14.2(4)) on a part admission of a
-specified sum: the claimant applies under Part 14.
-
-Modelling choice: the disapplication is confined to that case. -/
-def requestAvailable (claimed admitted : Nat) : Bool :=
-  !(decide (0 < admitted ∧ admitted < claimed)) &&
-    (Part14.MoneyAdmission.specified claimed admitted).requestAvailable
+specified sum: the claimant applies under Part 14. The disapplication is
+confined to that case. -/
+abbrev requestAvailable (claimed admitted : Nat) : Bool :=
+  Part58.requestAvailable claimed admitted
 
 theorem part_admission_needs_application (claimed admitted : Nat)
     (h : partAdmission claimed admitted) :
     requestAvailable claimed admitted = false ∧
-      (Part14.MoneyAdmission.specified claimed admitted).requestAvailable = true := by
-  simp [requestAvailable, Part14.MoneyAdmission.requestAvailable, h]
+      (Part14.MoneyAdmission.specified claimed admitted).requestAvailable = true :=
+  Part58.part_admission_needs_application claimed admitted h
 
 /-- r 59.8 with r 14.6(5), (7) disapplied. -/
-def redeterminationAvailable (claimed admitted : Nat) : Bool :=
-  !(decide (0 < admitted ∧ admitted < claimed))
+abbrev redeterminationAvailable (claimed admitted : Nat) : Bool :=
+  Part58.redeterminationAvailable claimed admitted
 
-/-! ## r 59.9: defence and reply -/
+/-! ## r 59.9: defence and reply
+
+r 59.9 is in the words of r 58.10. -/
 
 /-- r 59.9 with r 15.4(1)(b) and r 6.35: defence period in days after
-service of the particulars. -/
-def defencePeriod : Service → (particularsAfterAos : Bool) → Nat
-  | .withinJurisdiction, _ => Part15.period true
-  | _, true => 28
-  | .scotlandOrNI, false => Part06.period635 true .defence
-  | .outOther _ d, false => d
+service of the particulars (28 days where particulars follow the
+acknowledgment, r 59.9(2)). -/
+abbrev defencePeriod (s : Service) (particularsAfterAos : Bool) : Nat :=
+  Part58.defencePeriod s particularsAfterAos
 
-def defenceDeadline (s : Service) (particularsServed : Date) (particularsAfterAos : Bool)
+/-- The last day for the defence, with any r 15.5 agreed extension. -/
+abbrev defenceDeadline (s : Service) (particularsServed : Date) (particularsAfterAos : Bool)
     (ext : Part15.Extension) : Date :=
-  particularsServed + (defencePeriod s particularsAfterAos + ext.days)
+  Part58.defenceDeadline s particularsServed particularsAfterAos ext
 
 theorem defenceDeadline_within (cf : Date) (p : Part07.Particulars) (b : Bool)
     (ext : Part15.Extension) :
@@ -404,14 +439,11 @@ theorem defenceDeadline_within (cf : Date) (p : Part07.Particulars) (b : Bool)
 theorem defenceDeadline_ge_part15 (cf : Date) (p : Part07.Particulars) (aos b : Bool)
     (ext : Part15.Extension) :
     (Part15.deadline cf p aos ext).num ≤
-      (defenceDeadline .withinJurisdiction (Part15.particularsServed cf p) b ext).num := by
-  rw [defenceDeadline_within]
-  cases aos
-  · have := Part15.aos_adds_fourteen cf p ext; omega
-  · exact Nat.le_refl _
+      (defenceDeadline .withinJurisdiction (Part15.particularsServed cf p) b ext).num :=
+  Part58.defenceDeadline_ge_part15 cf p aos b ext
 
-theorem after_aos_uniform (s : Service) : defencePeriod s true = 28 := by
-  cases s <;> rfl
+theorem after_aos_uniform (s : Service) : defencePeriod s true = 28 :=
+  Part58.after_aos_uniform s
 
 theorem scotland_after_aos_shorter :
     defencePeriod .scotlandOrNI true + 7 = Part06.period635 true .defence := rfl
@@ -422,28 +454,24 @@ extension, 98 with the maximum r 15.5 extension. -/
 theorem defence_due_within_98_days (cf a ps : Date) (ext : Part15.Extension)
     (ha : a.num ≤ (aosDeadline cf).num) (hps : ps.num ≤ (particularsLastDay a).num) :
     (defenceDeadline .withinJurisdiction ps true ext).num ≤ cf.num + 70 + ext.days ∧
-      (defenceDeadline .withinJurisdiction ps true ext).num ≤ cf.num + 98 := by
-  have := ext.le_28
-  simp [defenceDeadline, defencePeriod, Part15.period, aosDeadline, aosDeadlineFor, aosPeriod,
-    particularsLastDay] at *
-  omega
+      (defenceDeadline .withinJurisdiction ps true ext).num ≤ cf.num + 98 :=
+  Part58.defence_due_within_98_days cf a ps ext ha hps
 
-structure Reply where
-  filedOn : Date
-  service : List (String × Option Date)
-  deriving Repr
+/-- A reply (r 59.9(1), modifying r 15.8(a)): the filing date and, for each
+other party, the date (if any) it was served. -/
+abbrev Reply := Part58.Reply
 
 /-- r 59.9(1): 21 days after service of the defence. -/
-def replyLastDay (defenceServed : Date) : Date := defenceServed + 21
+abbrev replyLastDay (defenceServed : Date) : Date := Part58.replyLastDay defenceServed
 
+/-- r 59.9(1): the reply is filed, and served on all other parties, within
+21 days after service of the defence. -/
 abbrev Reply.inTime (cal : Calendar) (defenceServed : Date) (r : Reply) : Prop :=
-  withinDaysAfter cal 21 defenceServed r.filedOn ∧
-    ∀ s ∈ r.service, ∃ d, s.2 = some d ∧ withinDaysAfter cal 21 defenceServed d
+  Part58.Reply.inTime cal defenceServed r
 
 theorem replyFiledInTime_iff (cal : Calendar) (ds d : Date) :
-    withinDaysAfter cal 21 ds d ↔ ds.num ≤ d.num ∧ d.num ≤ (replyLastDay ds).num := by
-  rw [withinDaysAfter_long cal (by decide)]
-  simp [replyLastDay]
+    withinDaysAfter cal 21 ds d ↔ ds.num ≤ d.num ∧ d.num ≤ (replyLastDay ds).num :=
+  Part58.replyFiledInTime_iff cal ds d
 
 /-- Defence served Wednesday 23 December 2026: the reply is due by Wednesday
 13 January 2027 (Christmas and New Year count: the period exceeds 5 days). -/
@@ -458,12 +486,14 @@ example :
 
 /-! ## r 59.10: statements of case -/
 
-/-- r 59.10: the power exists at any time before or after issue. -/
-abbrev mayDispenseWithStatementsOfCase (_issued : Option Date) (_today : Date) : Prop := True
+/-- r 59.10 (in the words of r 58.11): the power exists at any time before or
+after issue. -/
+abbrev mayDispenseWithStatementsOfCase (issued : Option Date) (today : Date) : Prop :=
+  Part58.mayDispenseWithStatementsOfCase issued today
 
 theorem dispense_extends_16_8 (b : Bool) (i s t : Date)
-    (_h : Part16.mayDispenseWithStatements b i s) : mayDispenseWithStatementsOfCase (some i) t :=
-  trivial
+    (h : Part16.mayDispenseWithStatements b i s) : mayDispenseWithStatementsOfCase (some i) t :=
+  Part58.dispense_extends_16_8 b i s t h
 
 /-! ## r 59.11: case management -/
 
@@ -472,55 +502,37 @@ def track : Part03.Track := .multi
 
 theorem part29_scope : Part29.partApplies track := rfl
 
-/-- r 59.11(2): the only provisions of Part 29 that apply. -/
-def part29Applied : List String := ["29.3(2)", "29.5", "29.2(1A)"]
+/-- r 59.11(2) (as r 58.13(2)): the only provisions of Part 29 that apply. -/
+abbrev part29Applied : List String := Part58.part29Applied
 
-def part29Applies (r : String) : Bool := part29Applied.contains r
+abbrev part29Applies (r : String) : Bool := Part58.part29Applies r
 
 /-- r 59.11(2)(b): r 29.5 less (1)(c). -/
-def protectedInList (e : Part29.ProtectedEvent) : Bool := e != .checklistReturn
+abbrev protectedInList (e : Part29.ProtectedEvent) : Bool := Part58.protectedInList e
 
-def requiresProtectedChange (tt : Part29.Timetable) (s : Part29.Step) (d : Date) : Bool :=
-  s.mustPrecede.any (fun c => protectedInList c.1 && Part29.breaches tt d c)
+abbrev requiresProtectedChange (tt : Part29.Timetable) (s : Part29.Step) (d : Date) : Bool :=
+  Part58.requiresProtectedChange tt s d
 
-/-- r 29.5 (less (1)(c)) with r 2.11.
+/-- r 29.5 (less (1)(c)) with r 2.11, as applied by r 59.11(2)(b) in the
+words of r 58.13(2)(b).
 
-Modelling choice: as for r 58.13, a check-list return date falls under
-r 2.11 like any other court-fixed date. -/
+Modelling choice: a check-list return date falls under r 2.11 like any other
+court-fixed date. -/
 abbrev permitted (tt : Part29.Timetable) (v : Part29.AgreedVariation) : Prop :=
-  match v.target with
-  | .protectedDate e => protectedInList e = false ∧ v.inWriting = true
-  | .step s =>
-    v.inWriting = true ∧ s.limit.variableByAgreement = true ∧
-      requiresProtectedChange tt s v.newDate = false
-
-instance (tt : Part29.Timetable) (v : Part29.AgreedVariation) : Decidable (permitted tt v) := by
-  unfold permitted
-  cases v.target <;> infer_instance
+  Part58.permitted tt v
 
 theorem permitted_of_general (tt : Part29.Timetable) (v : Part29.AgreedVariation)
-    (h : v.permitted tt) : permitted tt v := by
-  obtain ⟨tgt, d, w⟩ := v
-  cases tgt with
-  | protectedDate e => exact absurd h (Part29.protected_needs_application tt e d w)
-  | step s =>
-    rw [Part29.step_permitted_iff] at h
-    obtain ⟨h1, h2, h3⟩ := h
-    refine ⟨h1, h2, ?_⟩
-    simp only [requiresProtectedChange, List.any_eq_false, Bool.and_eq_true, not_and]
-    intro c hc _ hb
-    rw [h3 c hc] at hb
-    cases hb
+    (h : v.permitted tt) : permitted tt v :=
+  Part58.permitted_of_general tt v h
 
 theorem trial_still_protected (tt : Part29.Timetable) (e : Part29.ProtectedEvent) (d : Date)
     (w : Bool) (he : e ≠ .checklistReturn) :
-    ¬ permitted tt ⟨.protectedDate e, d, w⟩ := by
-  rintro ⟨h, -⟩
-  cases e <;> simp_all [protectedInList]
+    ¬ permitted tt ⟨.protectedDate e, d, w⟩ :=
+  Part58.trial_still_protected tt e d w he
 
 /-- r 59.11(4). -/
 abbrev mayGiveDirections (atCMC partiesRepresented : Bool) : Prop :=
-  atCMC = true ∨ partiesRepresented = true
+  Part58.mayGiveDirections atCMC partiesRepresented
 
 /-! ## r 2.11 and the Part 59 time limits -/
 
@@ -533,33 +545,30 @@ theorem own_limits_variable : ownTimeLimits.all (·.variableByAgreement) = true 
 theorem r29_5_not_variable :
     (TimeLimit.mk (.rule "29.5") false false).variableByAgreement = false := by decide
 
-/-! ## r 59.12: judgments and orders -/
+/-! ## r 59.12: judgments and orders
 
-/-- r 59.12(1).
+r 59.12 has the same effect as r 58.15. -/
 
-Modelling choice: as for r 58.15, own-initiative orders and orders where
-the court has ordered otherwise (including dispensing) follow r 40.3. -/
-def drafter (x : Part40.DrawingUp) : Part40.Drafter :=
-  if x.ownInitiative || x.courtOrderedOtherwise || x.dispensed then x.drafter else .party
+/-- r 59.12(1): own-initiative orders and orders where the court has ordered
+otherwise (including dispensing) follow r 40.3; otherwise the parties draw
+up. -/
+abbrev drafter (x : Part40.DrawingUp) : Part40.Drafter := Part58.drafter x
 
 theorem parties_draw_by_default (x : Part40.DrawingUp) (h1 : x.ownInitiative = false)
-    (h2 : x.courtOrderedOtherwise = false) (h3 : x.dispensed = false) : drafter x = .party := by
-  simp [drafter, h1, h2, h3]
+    (h2 : x.courtOrderedOtherwise = false) (h3 : x.dispensed = false) : drafter x = .party :=
+  Part58.parties_draw_by_default x h1 h2 h3
 
-/-- r 59.12(2). -/
-structure ConsentApplication where
-  draftIncluded : Bool
-  partiesConcerned : List String
-  signedOnBehalfOf : List String
-  deriving Repr
+/-- r 59.12(2): an application for a consent order. -/
+abbrev ConsentApplication := Part58.ConsentApplication
 
 abbrev ConsentApplication.compliant (a : ConsentApplication) : Prop :=
-  a.draftIncluded = true ∧ ∀ p ∈ a.partiesConcerned, p ∈ a.signedOnBehalfOf
+  Part58.ConsentApplication.compliant a
 
 /-- r 59.12(3): r 40.6 does not apply. -/
-abbrev officerMayEnter (_ : Part40.ConsentOrder) : Prop := False
+abbrev officerMayEnter (c : Part40.ConsentOrder) : Prop := Part58.officerMayEnter c
 
-theorem consent_needs_court (c : Part40.ConsentOrder) : ¬ officerMayEnter c := id
+theorem consent_needs_court (c : Part40.ConsentOrder) : ¬ officerMayEnter c :=
+  Part58.consent_needs_court c
 
 end Part59
 end CPR

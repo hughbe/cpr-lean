@@ -6,9 +6,12 @@ import CPR.Part79.Main
 Continuation of `CPR.Part79.Main` (sources, differences between the two
 source pages and the rule table for the whole Part are there).
 
-This Section is the Part 79 closed material procedure. It follows the
-Part 76 / Part 80 pattern with several differences, each proved or noted
-below:
+This Section is the Part 79 closed material procedure. Rules stated in the
+same terms as in Parts 76, 80, 82 or 88 are modelled in `CPR.ClosedMaterial`
+(r 79.2, r 79.18(1)–(2), r 79.19, r 79.20(6)(a), rr 79.21(1)–(2) and
+79.26(1)–(2), r 79.22(1), r 79.23(3), r 79.25(2), (4), r 79.26(6), r 79.27,
+r 79.28(1)–(2), r 79.29(3), (6), r 79.30). It follows the Part 76 / Part 80
+pattern with several differences, each proved or noted below:
 * the court acts for "the appropriate Minister" (Secretary of State or
   Treasury);
 * a hearing from which a party is excluded must be attended by a special
@@ -20,7 +23,16 @@ below:
   regime (rr 79.24, 79.25(3));
 * the special advocate may apply to move material from the closed to the
   open judgment (r 79.28(3)–(5));
-* there is no counterpart to r 76.26(4) (evidence otherwise inadmissible).
+* there is no counterpart to r 76.26(4) (evidence otherwise inadmissible);
+* the parties are "the appropriate Minister", the "specially represented
+  party" and any other party, so the rules on notification (r 79.16: a
+  special advocate appointed "for the purposes of the proceedings"), the
+  special advocate's communications (r 79.20(3)(d)(ii): no administrative
+  contact with any other party) and evidence (r 79.22(4)–(4A)) are modelled
+  here over `Person`;
+* closed material is defined by three categories (r 79.1(2)(d)), and where
+  the Minister does not serve, the court may direct non-reliance or
+  concessions but not withdrawal of the matter (r 79.26(7)(b)(i)).
 -/
 
 namespace CPR
@@ -113,29 +125,14 @@ inductive AGTrigger
   | intendsToAppeal
   deriving DecidableEq, Repr
 
-structure AGNoticeFacts where
-  trigger : AGTrigger
-  /-- (2)(a)(i) intends to oppose. -/
-  intendsToOppose : Bool
-  /-- (2)(a)(ii) intends to apply to withhold closed material. -/
-  intendsToWithhold : Bool
-  /-- (2)(b) a special advocate already represents a party other than the
-  Minister ... -/
-  saAlreadyAppointed : Bool
-  /-- ... but is prevented by r 79.20 from communicating with that party. -/
-  saGagged : Bool
-  deriving DecidableEq, Repr
-
-/-- r 79.18(1)–(2): whether the Minister must immediately notify the
-Attorney General (same reading of "(a) does not intend to (i) ... or (ii)"
-as for r 76.23(2)). -/
-def AGNoticeFacts.mustNotifyAG (f : AGNoticeFacts) : Bool :=
-  !(!f.intendsToOppose || !f.intendsToWithhold || (f.saAlreadyAppointed && !f.saGagged))
-
-theorem mustNotifyAG_of (f : AGNoticeFacts) (ho : f.intendsToOppose = true)
-    (hw : f.intendsToWithhold = true) (hsa : f.saAlreadyAppointed = false ∨ f.saGagged = true) :
-    f.mustNotifyAG = true := by
-  rcases hsa with h | h <;> simp [AGNoticeFacts.mustNotifyAG, ho, hw, h]
+/-- r 79.18(1)–(2): the facts bearing on the duty to notify the Attorney
+General. Paragraph (2) is in the same terms as r 76.23(2), save that (2)(a)(ii)
+reads "apply for permission to withhold closed material from a party and
+that party's legal representative" and (2)(b) speaks of "a party other than
+the appropriate Minister"; the duty is
+`ClosedMaterial.AGNoticeFacts.mustNotifyAG`, with
+`ClosedMaterial.mustNotifyAG_of`. -/
+abbrev AGNotice := ClosedMaterial.AGNoticeFacts AGTrigger
 
 /-- r 79.18(3): while proceedings are pending without a special advocate,
 "any party" (including the Minister, r 79.1(2)(g)) may request an
@@ -144,13 +141,8 @@ def mayRequestAppointment : Person → Bool
   | .minister | .claimant | .otherParty => true
   | _ => false
 
-/-- r 79.19: the special advocate's functions ("for example"). -/
-inductive SAFunction
-  | closedSubmissions
-  | evidenceAndCrossExamination
-  | applicationsAndDirections
-  | writtenSubmissions
-  deriving DecidableEq, Repr
+/-! r 79.19: the special advocate's functions, "for example" (a
+non-exhaustive list): `ClosedMaterial.SAFunction.fourLimbList`. -/
 
 /-! ## r 79.20: special advocate communications -/
 
@@ -184,32 +176,21 @@ theorem gagged_after_service (c : SACommunication) (h : c.afterClosedServed = tr
   rcases hr with hr | hr <;>
     simpa [SACommunication.permitted, h, hr, freeRecipient] using hp
 
-/-! ## r 79.21: consideration of the Minister's objection -/
+/-! r 79.20(6)(a) (the specially represented party writes to the special
+advocate only through a legal representative, in writing):
+`ClosedMaterial.PartyToSA`. -/
 
-/-- r 79.21(1) and r 79.26(1): facts bearing on whether an oral hearing must
-be fixed. -/
-structure IssueFacts where
-  saDoesNotChallenge : Bool
-  previouslyConsidered : Bool
-  justWithoutHearing : Bool
-  bothConsent : Bool
-  deriving DecidableEq, Repr
+/-! ## r 79.21: consideration of the Minister's objection
 
-/-- rr 79.21(1), 79.26(1): the court will fix a hearing for the Minister and
-the special advocate to make oral representations unless (a), (b) or (c). -/
-def IssueFacts.mustFixHearing (f : IssueFacts) : Bool :=
-  !(f.saDoesNotChallenge || (f.previouslyConsidered && f.justWithoutHearing) || f.bothConsent)
-
-theorem sa_heard_orally (f : IssueFacts) (hc : f.saDoesNotChallenge = false)
-    (hn : f.previouslyConsidered = false) (hcons : f.bothConsent = false) :
-    f.mustFixHearing = true := by
-  simp [IssueFacts.mustFixHearing, hc, hn, hcons]
-
-/-- rr 79.21(2), 79.26(2): the special advocate's notice of non-challenge
-within 14 days of service, or such other period as the court directs. -/
-abbrev nonChallengeNoticeInTime (cal : Calendar) (directed : Option Nat) (served d : Date) :
-    Prop :=
-  withinDaysAfter cal (directed.getD 14) served d
+rr 79.21(1) and 79.26(1): the court will fix a hearing unless (a), (b) or
+(c): `ClosedMaterial.IssueFacts.mustFixHearing` (with `issue` set to
+`.communicationObjection` for r 79.21 and `.withholdingApplication` for
+r 79.26), and `ClosedMaterial.sa_heard_orally`. r 79.21(1)(b)(ii) reads "to
+uphold or dismiss that objection" where r 76.29(2)(b) reads "to uphold that
+objection"; both are the court being satisfied that it would be just to
+decide without a hearing. rr 79.21(2), 79.26(2): notice of non-challenge
+"within 14 days after" service, or such other period as the court directs:
+`ClosedMaterial.nonChallengeNoticeInTime`. -/
 
 /-- rr 79.21(3)(c), 79.26(3)(c): the schedule of issues is filed "at least
 7 days before the hearing" (7 clear days, r 2.8(3)). -/
@@ -225,10 +206,9 @@ def mayAttendObjectionHearing : Person → Bool
   | .claimant | .claimantLawyer | .otherParty => false
   | _ => true
 
-/-! ## r 79.22: evidence -/
+/-! ## r 79.22: evidence
 
-/-- r 79.22(1): Parts 31–33 do not apply. -/
-def generalPartApplies (part : Nat) : Bool := !(part == 31 || part == 32 || part == 33)
+r 79.22(1) (Parts 31–33 do not apply): `ClosedMaterial.generalPartApplies`. -/
 
 /-- r 79.22(4)–(4A): parties may adduce evidence and cross-examine in any part
 of a hearing from which they are not excluded; the special advocate always. -/
@@ -279,10 +259,9 @@ inductive SearchFactor
   | significance
   deriving DecidableEq, Repr
 
-/-- r 79.23(3): the duty continues until the proceedings are determined;
-r 79.23(4): material coming to attention meanwhile must be filed and served
-"immediately". -/
-def dutyContinues (determined : Bool) : Bool := !determined
+/-! r 79.23(3): the duty continues until the proceedings are determined
+(`ClosedMaterial.dutyContinues`); r 79.23(4): material coming to attention
+meanwhile must be filed and served "immediately". -/
 
 /-! ## rr 79.24–79.25: redaction and closed material -/
 
@@ -312,7 +291,7 @@ structure ClosedState where
 
 /-- r 79.25(1)(b): the Minister may not rely on closed material at a hearing
 unless a special advocate has been appointed *and attends*. (Modelling
-choice as for `Part76.ClosedState.mayRely`: permission to withhold is also
+choice as for `ClosedMaterial.ClosedState.mayRely`: permission to withhold is also
 required.) -/
 abbrev ClosedState.mayRely (s : ClosedState) : Prop :=
   s.saAppointed = true ∧ s.saAttends = true ∧ s.appliedForPermission = true ∧
@@ -325,28 +304,19 @@ theorem no_reliance_if_sa_absent (s : ClosedState) (h : s.saAttends = false) : �
   rw [h] at h'
   cases h'
 
-/-- r 79.25(2): what is filed with the court and served on the special
-advocate. -/
-structure ClosedFiling where
-  closedMaterial : Bool
-  reasons : Bool
-  summaryPossible : Bool
-  summary : Bool
-  deriving DecidableEq, Repr
-
-abbrev ClosedFiling.complete (f : ClosedFiling) : Prop :=
-  f.closedMaterial = true ∧ f.reasons = true ∧ (f.summaryPossible = true → f.summary = true)
-
-/-- r 79.25(4): amendment only with the special advocate's agreement or the
-court's permission. -/
-abbrev mayAmendClosed (saAgrees courtPermits : Bool) : Prop :=
-  saAgrees = true ∨ courtPermits = true
+/-! r 79.25(2) (what is filed with the court and served on the special
+advocate): `ClosedMaterial.ClosedFiling`; the summary under (2)(c) must be in
+a form which can be served on "the specially represented party or that
+party's legal representative". r 79.25(4) (amendment only with the special
+advocate's agreement or the court's permission):
+`ClosedMaterial.mayAmendClosed`. -/
 
 /-! ## r 79.26: consideration of the Minister's application -/
 
 /-- r 79.26(5): the court "will give permission" to withhold where it
 considers disclosure would be contrary to the public interest. (Same
-modelling choice as `Part76.permissionToWithhold`.) -/
+modelling choice as `ClosedMaterial.permissionToWithhold`, which models
+rr 76.29(8), 80.25(8) and 88.28(8) over their own definition of material.) -/
 def permissionToWithhold (m : Material) : Bool := m.contraryToPublicInterest
 
 theorem must_permit (m : Material) (h : m.contraryToPublicInterest = true) :
@@ -373,42 +343,14 @@ theorem helpful_material_concessions (m : Material) (h : m.helpsOtherSide = true
     availableConsequence m = .noRelianceOrConcessions := by
   simp [availableConsequence, h]
 
-/-- r 79.26(6): on permission, the court considers directing a summary but
-ensures it contains nothing contrary to the public interest. -/
-structure SummaryDirection where
-  considered : Bool
-  directed : Bool
-  containsContrary : Bool
-  deriving DecidableEq, Repr
+/-! r 79.26(6) (summary directions): `ClosedMaterial.SummaryDirection`.
 
-abbrev SummaryDirection.lawful (s : SummaryDirection) : Prop :=
-  s.considered = true ∧ (s.directed = true → s.containsContrary = false)
+## rr 79.27–79.28: non-compliance and judgments
 
-/-! ## rr 79.27–79.28: non-compliance and judgments -/
-
-structure NonCompliance where
-  noticeServed : Bool
-  noticeComplete : Bool
-  compliedWithinLimit : Bool
-  deriving DecidableEq, Repr
-
-/-- r 79.27: the court may proceed on the available material only after an
-unanswered notice. -/
-abbrev NonCompliance.mayProceed (n : NonCompliance) : Prop :=
-  n.noticeServed = true ∧ n.noticeComplete = true ∧ n.compliedWithinLimit = false
-
-/-- r 79.28: a judgment with withheld reasons. -/
-structure Judgment where
-  fullReasonsDisclosable : Bool
-  openIncludesFullReasons : Bool
-  /-- (2): separate written judgment served on the Minister and special
-  advocate. -/
-  closedJudgmentServed : Bool
-  deriving DecidableEq, Repr
-
-abbrev Judgment.lawful (j : Judgment) : Prop :=
-  (j.fullReasonsDisclosable = true → j.openIncludesFullReasons = true) ∧
-    (j.openIncludesFullReasons = false → j.closedJudgmentServed = true)
+r 79.27: `ClosedMaterial.NonCompliance.mayProceedOnMaterial`. r 79.28(1)–(2)
+("withhold all or some of its reasons"; separate judgment served on the
+appropriate Minister and the special advocate):
+`ClosedMaterial.Judgment.lawful`. -/
 
 /-- r 79.28(3)–(5): the special advocate's application to move material from
 the closed judgment into the open one. -/
@@ -431,24 +373,12 @@ def writtenSubmissionsOpportunity : Person → Bool
   | .specialAdvocate | .minister => true
   | _ => false
 
-/-! ## r 79.29: reconsideration -/
+/-! ## r 79.29: reconsideration
 
-/-- r 79.29(3): the Minister may apply "within 5 days of being served with
-notice"; a short period, so r 2.8(4) applies. -/
-abbrev reconsiderationInTime (cal : Calendar) (noticeServed d : Date) : Prop :=
-  withinDaysAfter cal 5 noticeServed d
-
-/-- r 79.29(6): the court will not serve another party before the Minister's
-time to apply has expired. -/
-abbrev courtMayServeParty (cal : Calendar) (noticeServed d : Date) : Prop :=
-  noticeServed.num ≤ d.num ∧ ¬ reconsiderationInTime cal noticeServed d
-
-theorem courtMayServe_late (cal : Calendar) (e d : Date) (h : courtMayServeParty cal e d) :
-    e.num + 6 ≤ d.num := by
-  rcases h with ⟨h1, h2⟩
-  have hle := clearDays_le cal 5 e d
-  simp only [reconsiderationInTime, withinDaysAfter] at h2
-  omega
+r 79.29(3) (the Minister may apply "within 5 days of being served with
+notice") and r 79.29(6) (no service on another party before that time has
+expired): `ClosedMaterial.reconsiderationInTime`,
+`ClosedMaterial.courtMayServeParty` and `ClosedMaterial.courtMayServe_late`. -/
 
 /-- r 79.29(4): what the Minister serves on any special advocate with the
 application. Unlike r 76.33(4), (b) adds the order, direction or judgment
@@ -459,13 +389,8 @@ structure ReconsiderationService where
   copyOfNotice : Bool
   deriving DecidableEq, Repr
 
-/-! ## r 79.30: supply of court documents -/
-
-/-- r 79.30: unless the court directs otherwise, rr 5.4, 5.4B and 5.4C do not
-apply to the proceedings "or to any document relating to such
-proceedings". -/
-def part5RuleApplies (courtDirects : Bool) (rule : String) : Bool :=
-  courtDirects || !(rule == "5.4" || rule == "5.4B" || rule == "5.4C")
+/-! r 79.30 (supply of court documents, extending to "any document relating
+to such proceedings"): `ClosedMaterial.part5RuleApplies`. -/
 
 /-! ## Examples -/
 
@@ -480,8 +405,8 @@ example : lastDayBefore ew 7 (ymd 2026 12 14) = some (ymd 2026 12 6) := by decid
 
 /-- r 79.29: notice served on the Minister on Wednesday 9 December 2026: the
 Minister may apply until Wednesday 16 December. -/
-example : reconsiderationInTime ew (ymd 2026 12 9) (ymd 2026 12 16) := by decide
-example : courtMayServeParty ew (ymd 2026 12 9) (ymd 2026 12 17) := by decide
+example : ClosedMaterial.reconsiderationInTime ew (ymd 2026 12 9) (ymd 2026 12 16) := by decide
+example : ClosedMaterial.courtMayServeParty ew (ymd 2026 12 9) (ymd 2026 12 17) := by decide
 
 end GeneralExamples
 

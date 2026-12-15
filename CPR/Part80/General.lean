@@ -5,8 +5,10 @@ import CPR.Part80.Main
 
 Continuation of `CPR.Part80.Main` (sources, the differences between
 justice.gov.uk and legislation.gov.uk, and the rule table are there).
-This is the Part 80 closed material procedure. It follows Part 76 closely;
-the differences from Part 76 are:
+This is the Part 80 closed material procedure. Rules stated in the same
+terms as in Part 76 (and in some cases Parts 79, 82 and 88) are modelled in
+`CPR.ClosedMaterial`; this file keeps the rules particular to Part 80. The
+differences from Part 76 are:
 * r 80.14(2): an address for Court of Appeal filings;
 * r 80.17(2) and (4): further exceptions to the hearing requirement
   (discontinued review hearings; Court of Appeal dismissal on request,
@@ -14,13 +16,15 @@ the differences from Part 76 are:
 * r 80.23(2): an express continuing duty of search and disclosure;
 * r 80.25(3): "no later than the end of 14 days after";
 * r 80.25(7)(b)(i): besides withdrawing the matter, the court may direct
-  concessions or other steps.
+  concessions or other steps;
+* r 80.26(a): the Secretary of State files "any relevant material of which
+  the Secretary of State is aware" (r 76.30(a): "all relevant material").
 -/
 
 namespace CPR
 namespace Part80
 
-open Date Part02
+open Date Part02 ClosedMaterial
 
 /-! ## rr 80.13–80.18 -/
 
@@ -39,22 +43,8 @@ inductive AnonymityApplicant
   | secretaryOfState
   deriving DecidableEq, Repr
 
-inductive Person
-  | court
-  | secretaryOfState
-  | relevantParty
-  | relevantPartyLawyer
-  | specialAdvocate
-  | attorneyGeneral
-  | other
-  deriving DecidableEq, Repr
-
-/-- r 80.16: unless the court directs otherwise, notice of a hearing goes to
-every party (whether or not entitled to attend) and any special advocate. -/
-def mustNotify (courtDirectsOtherwise saAppointed : Bool) : Person → Bool
-  | .secretaryOfState | .relevantParty => !courtDirectsOtherwise
-  | .specialAdvocate => !courtDirectsOtherwise && saAppointed
-  | _ => false
+/-! r 80.16 (notification of hearing): `ClosedMaterial.mustNotify`, over
+`ClosedMaterial.Person`. -/
 
 /-- r 80.17(1): proceedings that must be determined at a hearing. -/
 inductive HearingKind
@@ -106,17 +96,7 @@ theorem review_not_excused_by_absence (c : Circumstances) (h : c.reviewDiscontin
     mustBeHeard .reviewHearing c = true := by
   simp [mustBeHeard, h]
 
-/-- r 80.18: privacy. Exclusion and privacy are mandatory where necessary to
-secure non-disclosure; privacy is otherwise allowed for good reason. -/
-structure HearingPrivacy where
-  exclusionNecessary : Bool
-  otherGoodReason : Bool
-  deriving DecidableEq, Repr
-
-def HearingPrivacy.mustExcludeAndSitInPrivate (h : HearingPrivacy) : Bool := h.exclusionNecessary
-
-def HearingPrivacy.maySitInPrivate (h : HearingPrivacy) : Bool :=
-  h.exclusionNecessary || h.otherGoodReason
+/-! r 80.18 (hearings in private): `ClosedMaterial.HearingPrivacy`. -/
 
 /-! ## rr 80.19–80.21: special advocates -/
 
@@ -130,273 +110,56 @@ inductive AGTrigger
   | servedWithProceedings
   deriving DecidableEq, Repr
 
-structure AGNoticeFacts where
-  trigger : AGTrigger
-  intendsToOppose : Bool
-  intendsToWithhold : Bool
-  saAlreadyAppointed : Bool
-  saGagged : Bool
-  deriving DecidableEq, Repr
+/-- r 80.19(1)–(2): the facts bearing on the duty to notify the Attorney
+General; the duty is `ClosedMaterial.AGNoticeFacts.mustNotifyAG`, with
+`ClosedMaterial.mustNotifyAG_of` and `ClosedMaterial.no_notice_if_sa_free`.
+r 80.19(3): `ClosedMaterial.mayRequestAppointment`. -/
+abbrev AGNotice := AGNoticeFacts AGTrigger
 
-/-- r 80.19(1)–(2) (same reading of (2)(a) as `Part76`). -/
-def AGNoticeFacts.mustNotifyAG (f : AGNoticeFacts) : Bool :=
-  !(!f.intendsToOppose || !f.intendsToWithhold || (f.saAlreadyAppointed && !f.saGagged))
+/-! r 80.20 (functions of the special advocate):
+`ClosedMaterial.SAFunction.threeLimbList`. r 80.21 (communicating about the
+proceedings): `ClosedMaterial.SACommunication.permitted`, with
+`ClosedMaterial.free_before_service` and
+`ClosedMaterial.gagged_after_service`; r 80.21(6)(a):
+`ClosedMaterial.PartyToSA`. -/
 
-theorem mustNotifyAG_of (f : AGNoticeFacts) (ho : f.intendsToOppose = true)
-    (hw : f.intendsToWithhold = true) (hsa : f.saAlreadyAppointed = false ∨ f.saGagged = true) :
-    f.mustNotifyAG = true := by
-  rcases hsa with h | h <;> simp [AGNoticeFacts.mustNotifyAG, ho, hw, h]
+/-! ## rr 80.22–80.30
 
-/-- An un-gagged special advocate already in place makes notice unnecessary. -/
-theorem no_notice_if_sa_free (f : AGNoticeFacts) (ha : f.saAlreadyAppointed = true)
-    (hg : f.saGagged = false) : f.mustNotifyAG = false := by
-  simp [AGNoticeFacts.mustNotifyAG, ha, hg]
+r 80.22 (evidence): (1) `ClosedMaterial.generalPartApplies`; (2)–(4)
+`ClosedMaterial.EvidenceForm` ((4): evidence otherwise inadmissible); (5)–(6)
+`ClosedMaterial.mayAdduceEvidence`. r 80.23(2): `ClosedMaterial.dutyContinues`.
 
-/-- r 80.20: functions of the special advocate. -/
-inductive SAFunction
-  | closedSubmissions
-  | evidenceAndCrossExamination
-  | writtenSubmissions
-  deriving DecidableEq, Repr
+r 80.24 (closed material): `ClosedMaterial.ClosedState.mayRely`,
+`ClosedMaterial.no_reliance_without_sa`, `ClosedMaterial.ClosedFiling`,
+`ClosedMaterial.mayAmendClosed`.
 
-structure SACommunication where
-  recipient : Person
-  afterClosedServed : Bool
-  courtDirection : Bool
-  administrativeOnly : Bool
-  writtenAcknowledgment : Bool
-  deriving DecidableEq, Repr
+r 80.25 (consideration of the objection or application): (1)–(2)
+`ClosedMaterial.IssueFacts.mustFixHearing`, with
+`ClosedMaterial.sa_heard_orally` and `ClosedMaterial.each_exception_suffices`;
+(3) `ClosedMaterial.nonChallengeNoticeInTime`; (5)
+`ClosedMaterial.mayAttendObjectionHearing`; (6)
+`ClosedMaterial.SummaryDirection`; (8) `ClosedMaterial.permissionToWithhold`.
 
-def freeRecipient : Person → Bool
-  | .court | .secretaryOfState | .attorneyGeneral => true
-  | _ => false
+r 80.26 (order of filing and service): `ClosedMaterial.FilingStep`,
+`ClosedMaterial.servedBySS`, `ClosedMaterial.closed_only_to_sa`.
+r 80.27: `ClosedMaterial.NonCompliance.mayProceedOnMaterial`. r 80.28:
+`ClosedMaterial.Judgment.lawful`. r 80.29(2), (5):
+`ClosedMaterial.reconsiderationInTime`, `ClosedMaterial.courtMayServeParty`;
+r 80.29(3): `ClosedMaterial.ReconsiderationService`. r 80.30:
+`ClosedMaterial.part5RuleApplies`. -/
 
-/-- r 80.21(1)–(6). -/
-def SACommunication.permitted (c : SACommunication) : Bool :=
-  !c.afterClosedServed || c.courtDirection || freeRecipient c.recipient ||
-    (c.recipient == .other && c.administrativeOnly) ||
-    (c.recipient == .relevantPartyLawyer && c.writtenAcknowledgment)
+/-- r 80.25(7)(b): the directions available at a hearing on notice where the
+Secretary of State does not serve. Limb (i) allows the court to direct that
+the matter is withdrawn "or that the Secretary of State makes such
+concessions or takes such other steps as the court specifies". -/
+abbrev availableConsequences (m : Material) : List Consequence :=
+  ClosedMaterial.availableConsequences true m
 
-theorem free_before_service (c : SACommunication) (h : c.afterClosedServed = false) :
-    c.permitted = true := by
-  simp [SACommunication.permitted, h]
-
-/-- r 80.21(2): after service of closed material, talking to the relevant
-party requires a court direction. -/
-theorem gagged_after_service (c : SACommunication) (h : c.afterClosedServed = true)
-    (hr : c.recipient = .relevantParty) (hp : c.permitted = true) : c.courtDirection = true := by
-  simpa [SACommunication.permitted, h, hr, freeRecipient] using hp
-
-/-- r 80.21(6)(a): the relevant party may write to the special advocate only
-through its legal representative, in writing. -/
-abbrev partyMayWriteToSA (throughLawyer inWriting : Bool) : Prop :=
-  throughLawyer = true ∧ inWriting = true
-
-/-! ## rr 80.22–80.23: evidence and search -/
-
-/-- r 80.22(1): Parts 31–33 do not apply. -/
-def generalPartApplies (part : Nat) : Bool := !(part == 31 || part == 32 || part == 33)
-
-/-- r 80.22(5)–(6). -/
-def mayAdduceEvidence (who : Person) (partyExcluded : Bool) : Bool :=
-  match who with
-  | .secretaryOfState | .specialAdvocate => true
-  | .relevantParty => !partyExcluded
-  | _ => false
-
-/-- r 80.22(4): the court may receive evidence that would otherwise be
-inadmissible. -/
-def mayReceiveOtherwiseInadmissible : Bool := true
-
-/-- r 80.23(2): the duty to search, file and serve continues until the
-proceedings are determined. -/
-def dutyContinues (determined : Bool) : Bool := !determined
-
-/-! ## r 80.24: closed material -/
-
-structure ClosedState where
-  appliedForPermission : Bool
-  saAppointed : Bool
-  permissionGiven : Bool
-  deriving DecidableEq, Repr
-
-/-- r 80.24(1)(b) (modelling choice as `Part76.ClosedState.mayRely`). -/
-abbrev ClosedState.mayRely (s : ClosedState) : Prop :=
-  s.saAppointed = true ∧ s.appliedForPermission = true ∧ s.permissionGiven = true
-
-theorem no_reliance_without_sa (s : ClosedState) (h : s.saAppointed = false) : ¬ s.mayRely := by
-  rintro ⟨h', -⟩
-  rw [h] at h'
-  cases h'
-
-/-- r 80.24(2): filed with the court and served on the special advocate. -/
-structure ClosedFiling where
-  closedMaterial : Bool
-  reasons : Bool
-  summaryPossible : Bool
-  summary : Bool
-  deriving DecidableEq, Repr
-
-abbrev ClosedFiling.complete (f : ClosedFiling) : Prop :=
-  f.closedMaterial = true ∧ f.reasons = true ∧ (f.summaryPossible = true → f.summary = true)
-
-/-- r 80.24(3). -/
-abbrev mayAmendClosed (saAgrees courtPermits : Bool) : Prop :=
-  saAgrees = true ∨ courtPermits = true
-
-/-! ## r 80.25: consideration of the objection or application -/
-
-structure IssueFacts where
-  saDoesNotChallenge : Bool
-  previouslyConsidered : Bool
-  justWithoutHearing : Bool
-  bothConsent : Bool
-  deriving DecidableEq, Repr
-
-/-- r 80.25(2). -/
-def IssueFacts.mustFixHearing (f : IssueFacts) : Bool :=
-  !(f.saDoesNotChallenge || (f.previouslyConsidered && f.justWithoutHearing) || f.bothConsent)
-
-theorem sa_heard_orally (f : IssueFacts) (hc : f.saDoesNotChallenge = false)
-    (hn : f.previouslyConsidered = false) (hcons : f.bothConsent = false) :
-    f.mustFixHearing = true := by
-  simp [IssueFacts.mustFixHearing, hc, hn, hcons]
-
-/-- Each of the three exceptions on its own removes the obligation. -/
-theorem each_exception_suffices (f : IssueFacts)
-    (h : f.saDoesNotChallenge = true ∨ (f.previouslyConsidered = true ∧ f.justWithoutHearing = true)
-      ∨ f.bothConsent = true) : f.mustFixHearing = false := by
-  rcases h with h | ⟨h1, h2⟩ | h <;> simp [IssueFacts.mustFixHearing, *]
-
-/-- r 80.25(3): "no later than the end of 14 days after" service, or other
-period directed. -/
-abbrev nonChallengeNoticeInTime (cal : Calendar) (directed : Option Nat) (served d : Date) :
-    Prop :=
-  withinDaysAfter cal (directed.getD 14) served d
-
-/-- r 80.25(5): the relevant party and its lawyer are absent. -/
-def mayAttendObjectionHearing : Person → Bool
-  | .relevantParty | .relevantPartyLawyer => false
-  | _ => true
-
-/-- r 80.25(8): the court must give permission where disclosure would be
-contrary to the public interest (modelling choice as in `Part76`). -/
-def permissionToWithhold (m : Material) : Bool := m.contraryToPublicInterest
-
-theorem must_permit (m : Material) (h : m.contraryToPublicInterest = true) :
-    permissionToWithhold m = true := h
-
-/-- r 80.25(6). -/
-structure SummaryDirection where
-  considered : Bool
-  directed : Bool
-  containsContrary : Bool
-  deriving DecidableEq, Repr
-
-abbrev SummaryDirection.lawful (s : SummaryDirection) : Prop :=
-  s.considered = true ∧ (s.directed = true → s.containsContrary = false)
-
-/-- r 80.25(7)(b). -/
-inductive Consequence
-  /-- (i) the matter is withdrawn, or the Secretary of State makes
-  concessions or takes other steps as the court specifies. -/
-  | withdrawOrConcessions
-  /-- (ii) no reliance on the material. -/
-  | noReliance
-  deriving DecidableEq, Repr
-
-def availableConsequence (m : Material) : Consequence :=
-  if m.mightAssistParty then .withdrawOrConcessions else .noReliance
-
+/-- Material that might assist the relevant party opens both limb (i)
+directions: withdrawal of the matter, or concessions or other steps. -/
 theorem helpful_material_withdraws (m : Material) (h : m.mightAssistParty = true) :
-    availableConsequence m = .withdrawOrConcessions := by
-  simp [availableConsequence, h]
-
-/-! ## r 80.26: order of filing and service -/
-
-inductive FilingStep
-  | a_ssFilesRelevant
-  | b_ssServesOpen
-  | c_partyEvidence
-  | d_ssFilesFurther
-  | e_ssServesFurtherOpen
-  | f_ssServesClosedOnSA
-  | g_submissions
-  deriving DecidableEq, Repr
-
-def FilingStep.index : FilingStep → Nat
-  | .a_ssFilesRelevant => 0 | .b_ssServesOpen => 1 | .c_partyEvidence => 2
-  | .d_ssFilesFurther => 3 | .e_ssServesFurtherOpen => 4
-  | .f_ssServesClosedOnSA => 5 | .g_submissions => 6
-
-inductive Kind
-  | openMaterial
-  | closedMaterial
-  deriving DecidableEq, Repr
-
-def servedBySS : FilingStep → List (Person × Kind)
-  | .b_ssServesOpen => [(.relevantParty, .openMaterial), (.specialAdvocate, .openMaterial)]
-  | .e_ssServesFurtherOpen =>
-    [(.relevantParty, .openMaterial), (.specialAdvocate, .openMaterial)]
-  | .f_ssServesClosedOnSA => [(.specialAdvocate, .closedMaterial)]
-  | _ => []
-
-/-- r 80.26: closed material is served on nobody but the special advocate. -/
-theorem closed_only_to_sa (s : FilingStep) (p : Person)
-    (h : (p, Kind.closedMaterial) ∈ servedBySS s) : p = .specialAdvocate := by
-  cases s <;> simp [servedBySS] at h
-  exact h
-
-theorem closed_never_to_party (s : FilingStep) :
-    (Person.relevantParty, Kind.closedMaterial) ∉ servedBySS s := by
-  intro h
-  cases closed_only_to_sa s _ h
-
-theorem closed_after_party_evidence :
-    FilingStep.c_partyEvidence.index < FilingStep.f_ssServesClosedOnSA.index := by decide
-
-/-! ## rr 80.27–80.30 -/
-
-structure NonCompliance where
-  noticeServed : Bool
-  noticeComplete : Bool
-  compliedWithinLimit : Bool
-  deriving DecidableEq, Repr
-
-/-- r 80.27. -/
-abbrev NonCompliance.mayProceed (n : NonCompliance) : Prop :=
-  n.noticeServed = true ∧ n.noticeComplete = true ∧ n.compliedWithinLimit = false
-
-structure Judgment where
-  fullReasonsDisclosable : Bool
-  openIncludesFullReasons : Bool
-  closedJudgmentServed : Bool
-  deriving DecidableEq, Repr
-
-/-- r 80.28. -/
-abbrev Judgment.lawful (j : Judgment) : Prop :=
-  (j.fullReasonsDisclosable = true → j.openIncludesFullReasons = true) ∧
-    (j.openIncludesFullReasons = false → j.closedJudgmentServed = true)
-
-/-- r 80.29(2): the Secretary of State may apply within 5 days (r 2.8(4)
-applies). -/
-abbrev reconsiderationInTime (cal : Calendar) (noticeServed d : Date) : Prop :=
-  withinDaysAfter cal 5 noticeServed d
-
-/-- r 80.29(5): no service on the relevant party before that time expires. -/
-abbrev courtMayServeParty (cal : Calendar) (noticeServed d : Date) : Prop :=
-  noticeServed.num ≤ d.num ∧ ¬ reconsiderationInTime cal noticeServed d
-
-theorem courtMayServe_late (cal : Calendar) (e d : Date) (h : courtMayServeParty cal e d) :
-    e.num + 6 ≤ d.num := by
-  rcases h with ⟨h1, h2⟩
-  have hle := clearDays_le cal 5 e d
-  simp only [reconsiderationInTime, withinDaysAfter] at h2
-  omega
-
-/-- r 80.30. -/
-def part5RuleApplies (courtDirects : Bool) (rule : String) : Bool :=
-  courtDirects || !(rule == "5.4" || rule == "5.4B" || rule == "5.4C")
+    availableConsequences m = [.withdrawMatter, .concessionsOrSteps] := by
+  simp [availableConsequences, ClosedMaterial.availableConsequences, h]
 
 /-! ## Examples -/
 

@@ -1,4 +1,4 @@
-import CPR.Part38.Main
+import CPR.Basic.Date
 
 /-!
 # CPR Part 44, Section II: qualified one-way costs shifting (rr 44.13–44.17)
@@ -8,8 +8,9 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/44>
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs>
 (page footer "Updated: Sunday, 1 October 2023"). The rule-status table for
 the whole Part is in `CPR/Part44/Main.lean`; this file type-checks on its own
-and does not import it (it imports `CPR.Part38.Main` only to compare the
-provisional `Part38.Qocs` stand-in with the real rules).
+and does not import it. `CPR.Part38.Main` imports this file and applies
+`Case` to the costs of discontinuance (r 38.6 with r 44.9(1)(c) and
+r 44.14(2)).
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -560,47 +561,6 @@ amendments): the £6,000 deemed costs order does not count towards the cap,
 so only £10,500 is enforceable; issued on 6 April 2023, £16,500. -/
 example : example1.enforceableFor (Date.ofYMD 2023 4 3) = 1050000 := by decide
 example : example1.enforceableFor (Date.ofYMD 2023 4 6) = 1650000 := by decide
-
-/-! ## Comparison with the provisional `Part38.Qocs` stand-in
-
-`Part38.Qocs` is a simplified stand-in. It treats one r 38.6
-liability; its cap is "damages, interest and costs ordered or agreed in the
-claimant's favour", which matches the current r 44.14(1). But it has a single
-flag `protectionLost` covering both r 44.15 (no permission needed) and r 44.16
-(permission needed, and under r 44.16(2) only to the extent just), and it
-ignores scope (r 44.13, r 44.17), the timing rule (r 44.14(3)) and the fact
-that the cap is shared across *all* costs orders against the claimant. -/
-
-/-- The Section II case corresponding to a single r 38.6 liability with no
-exception, after assessment. -/
-def ofPart38 (q : Part38.Qocs) (liability : Nat) : Case :=
-  ⟨piScope, [⟨liability, true⟩], [⟨.damages, q.claimantRecoveries, false, false⟩],
-    true, true, none, ⟨false, [], false⟩, .none⟩
-
-/-- Where no exception is in play, the stand-in agrees with r 44.14(1). -/
-theorem part38_agrees (q : Part38.Qocs) (liability : Nat) (h : q.protectionLost = false) :
-    q.enforceable liability = (ofPart38 q liability).enforceable := by
-  simp [Part38.Qocs.enforceable, h, ofPart38, Case.enforceable, piScope, Case.totalAgainst,
-    Case.cap, sum, Case.struckOutQualifies, Case.permitted, Rule44_16.ground2, Rule44_16.ground2a,
-    Scope.inScope]
-
-/-- But where the claim was found fundamentally dishonest and the court has
-not (yet) given permission, the stand-in with `protectionLost = true` would
-allow full enforcement of a £3,000 discontinuance liability, whereas
-r 44.16(1) allows nothing beyond the (here nil) cap. -/
-example : (⟨0, true⟩ : Part38.Qocs).enforceable 300000 = 300000 ∧
-    ({ ofPart38 ⟨0, false⟩ 300000 with r44_16 := ⟨true, [], false⟩ } : Case).enforceable = 0 := by
-  decide
-
-/-- And two separate costs orders share one cap: applying the stand-in to
-each order separately would over-enforce. With £4,000 recovered and two
-orders of £3,000, the stand-in gives £3,000 + £3,000; r 44.14(1) gives
-£4,000 in aggregate. -/
-example : (⟨400000, false⟩ : Part38.Qocs).enforceable 300000 +
-      (⟨400000, false⟩ : Part38.Qocs).enforceable 300000 = 600000 ∧
-    ({ ofPart38 ⟨400000, false⟩ 300000 with orders := [⟨300000, true⟩, ⟨300000, false⟩] } :
-      Case).enforceable = 400000 := by
-  decide
 
 end QOCS
 end Part44

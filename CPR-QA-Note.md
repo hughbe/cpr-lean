@@ -41,13 +41,13 @@ For A1 and A2 items, the history line usually says whether the slip was already 
 
 | Category | Items |
 |---|---|
-| A1 drafting slips | 75 |
+| A1 drafting slips | 78 |
 | A2 stale references | 28 |
 | A3 anomalies in effect | 9 |
 | A4 legislation.gov.uk editorial | 36 |
 | B1 justice.gov.uk out of date | 47 |
 | B2 justice.gov.uk errors | 43 |
-| **Total entries** | **238** |
+| **Total entries** | **241** |
 | B3 cosmetic differences | summarised in one line per Part (Section 6) |
 
 ### Points most likely to matter in practice
@@ -1002,6 +1002,17 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** `CPR/Part75/Main.lean`: `WarrantOutcome.noRelevantReturn`, `EnforcementApplication`.
 - **Confidence:** high (low importance)
 
+### Parts 76, 79, 80 and 88: notice to the Attorney General
+
+#### r 76.23(2)(a), r 79.18(2)(a), r 80.19(2)(a), r 88.22(2)(a) — "does not intend to— (i) oppose …; or (ii) withhold …"
+- **Category:** A1 (with A3 effect: the result is ambiguous)
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026), r 88.22(2): "Paragraph (1) applies unless— (a)the Secretary of State does not intend to— (i)oppose the application, claim or appeal; or (ii)withhold closed material from a relevant party; or (b)a special advocate has already been appointed …". rr 76.23(2) and 80.19(2) are in the same words. r 79.18(2)(a)(ii) reads "apply for permission to withhold closed material from a party and that party's legal representative".
+- **justice.gov.uk:** the same.
+- **Issue:** A negative followed by alternatives can be read two ways. Read as "intends neither to oppose nor to withhold", notice to the Attorney General is needed whenever the Secretary of State (or appropriate Minister) intends either. Read limb by limb ("does not intend to oppose", or "does not intend to withhold"), notice is needed only where both are intended. Worked example: the Secretary of State opposes an appeal but has no closed material to withhold. On the first reading the Attorney General must be notified; on the second, not.
+- **Suggested fix:** state the test expressly, e.g. "(a) the Secretary of State intends neither to oppose … nor to withhold …" or "(a) the Secretary of State does not intend both to oppose … and to withhold …".
+- **Lean:** `CPR/ClosedMaterial.lean` — `AGNoticeFacts.mustNotifyAG` (limb-by-limb reading), `mustNotifyAG_of`
+- **Confidence:** high that the words bear both readings; the purpose (a special advocate is needed only where closed material is withheld) favours the limb-by-limb reading
+
 ### Part 77: Provision in support of criminal justice
 
 #### r 77.30(1): "clamant"
@@ -1096,6 +1107,26 @@ There are also many small typographical slips in the official text, listed by Pa
 - **Lean:** none
 - **Confidence:** high (cosmetic)
 
+
+### Part 88: Counter-Terrorism and Security Act 2015
+
+#### r 88.28(6)–(8) — "sensitive material"
+- **Category:** A1
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): "(6) Where the court gives permission to the Secretary of State to withhold sensitive material, the court must— …"; (7) and (8) also say "sensitive material".
+- **justice.gov.uk:** the same.
+- **Issue:** Part 88 defines and elsewhere uses "closed material" (r 88.1(2)(b)). "Sensitive material" is the term of Part 82 (Justice and Security Act 2013) and is not defined for Part 88.
+- **Suggested fix:** read "closed material".
+- **Lean:** `CPR/ClosedMaterial.lean` — `permissionToWithhold` (read as closed material)
+- **Confidence:** high
+
+#### r 88.32 heading and r 88.32(5) — "the Secretary of State or relevant person"
+- **Category:** A1
+- **Official text** (legislation.gov.uk, current to 14 Dec 2026): heading "Application by the Secretary of State or relevant person for reconsideration of decision"; r 88.32(5): "… before the time for the Secretary of State or relevant person to make an application under paragraph (2) has expired."
+- **justice.gov.uk:** the same.
+- **Issue:** Part 88 has no "relevant person"; its term is "relevant party" (r 88.1(2)(g)). "Relevant person" is a Part 82 term.
+- **Suggested fix:** read "relevant party".
+- **Lean:** `CPR/ClosedMaterial.lean` — `reconsiderationInTime`
+- **Confidence:** high
 
 ## 3. For the Rules Committee — contents tables that no longer match the rules
 
@@ -1711,8 +1742,8 @@ The official text still refers to the "Supreme Court Act 1981" in about a dozen 
 - **Official text** (legislation.gov.uk, current to 14 Dec 2026): "59.3 [Rule 30.5 applies] applies with the modifications that—"
 - **justice.gov.uk** (footer "Updated: Sunday, 1 October 2023"): "Rule 30.5 applies with the modifications that –"
 - **History:** S.I. 2005/3515, r 15 (6 Apr 2006), as made: 'In rule 59.3, for "Rule 30.5(3) applies" substitute "Rule 30.5 applies"'.
-- **Issue:** This is the same editorial error as r 58.4(2), and the Lean files did not flag it. The duplicated "applies" is not in the law.
-- **Lean:** none
+- **Issue:** This is the same editorial error as r 58.4(2). The duplicated "applies" is not in the law.
+- **Lean:** `CPR/Part59/Main.lean` (module docstring)
 - **Confidence:** high
 
 #### Part 59 annotations mislabelled

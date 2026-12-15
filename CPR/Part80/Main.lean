@@ -1,5 +1,4 @@
-import CPR.Part01.Main
-import CPR.Part02.Time
+import CPR.ClosedMaterial
 
 /-!
 # CPR Part 80: Proceedings under the Terrorism Prevention and Investigation Measures Act 2011 and Part 2 of the National Security Act 2023
@@ -32,13 +31,16 @@ Sources:
 * `Main.lean` (this file): Sections 1–3 (rr 80.1–80.12).
 * `General.lean`: Section 4 (rr 80.13–80.30), the closed material procedure.
   It imports this file.
+* Rules stated in the same terms in Parts 76, 79, 82 or 88 are modelled in
+  `CPR.ClosedMaterial` (opened in both Part 80 files); the table names the
+  shared definition for each.
 
 ## Rule table
 
 | Rule | Subject | Status | File |
 |---|---|---|---|
-| r 80.1 | Scope; definitions; public interest | formalised (`Regime`, `Material`, `PublicInterestGround`); (2) structural | Main |
-| r 80.2 | Modified overriding objective | formalised (`Step`, `governing`) | Main |
+| r 80.1 | Scope; definitions; public interest | formalised (`Regime`, `objectionTest`, `ClosedMaterial.Material`, `ClosedMaterial.PublicInterestGround`); (2) structural | Main |
+| r 80.2 | Modified overriding objective | formalised (`ClosedMaterial.Step`, `governing`) | Main |
 | r 80.3 | Scope of Section 2 | formalised (`Section2Matter`) | Main |
 | r 80.4 | Permission application: what is filed | formalised (`MeasuresFiling`) | Main |
 | r 80.5 | Reference of measures imposed without permission | formalised (`MeasuresFiling`) | Main |
@@ -52,21 +54,21 @@ Sources:
 | r 80.13 | Scope of Section 4 | structural | General |
 | r 80.14 | Addresses for filing | formalised (`filingAddress`) | General |
 | r 80.15 | Anonymity applications | structural | General |
-| r 80.16 | Notification of hearing | formalised (`mustNotify`) | General |
+| r 80.16 | Notification of hearing | formalised (`ClosedMaterial.mustNotify`) | General |
 | r 80.17 | Proceedings determined at a hearing; exceptions | formalised (`mustBeHeard`) | General |
-| r 80.18 | Hearings in private | formalised (`HearingPrivacy`) | General |
-| r 80.19 | Notice to the Attorney General | formalised (`mustNotifyAG`) | General |
-| r 80.20 | Functions of special advocate | formalised (`SAFunction`) | General |
-| r 80.21 | Special advocate communications | formalised (`SACommunication.permitted`) | General |
-| r 80.22 | Evidence rules modified | formalised (`generalPartApplies`, `mayAdduceEvidence`) | General |
-| r 80.23 | Reasonable search; continuing duty | structural (`dutyContinues`) | General |
-| r 80.24 | Closed material | formalised | General |
-| r 80.25 | Consideration of objection or application | formalised | General |
-| r 80.26 | Order of filing and service | formalised (`FilingStep`, `servedBySS`) | General |
-| r 80.27 | Failure to comply with directions | formalised | General |
-| r 80.28 | Judgments | formalised | General |
-| r 80.29 | Reconsideration; 5 days | formalised | General |
-| r 80.30 | rr 5.4, 5.4B, 5.4C disapplied | formalised | General |
+| r 80.18 | Hearings in private | formalised (`ClosedMaterial.HearingPrivacy`) | General |
+| r 80.19 | Notice to the Attorney General | formalised (`AGTrigger`, `ClosedMaterial.AGNoticeFacts.mustNotifyAG`, `ClosedMaterial.mayRequestAppointment`) | General |
+| r 80.20 | Functions of special advocate | formalised (`ClosedMaterial.SAFunction.threeLimbList`) | General |
+| r 80.21 | Special advocate communications | formalised (`ClosedMaterial.SACommunication.permitted`, `ClosedMaterial.PartyToSA`) | General |
+| r 80.22 | Evidence rules modified | formalised (`ClosedMaterial.generalPartApplies`, `ClosedMaterial.EvidenceForm`, `ClosedMaterial.mayAdduceEvidence`) | General |
+| r 80.23 | Reasonable search; continuing duty | structural (`ClosedMaterial.dutyContinues`) | General |
+| r 80.24 | Closed material | formalised (`ClosedMaterial.ClosedState`, `ClosedMaterial.ClosedFiling`, `ClosedMaterial.mayAmendClosed`) | General |
+| r 80.25 | Consideration of objection or application | formalised (`ClosedMaterial.IssueFacts`, `ClosedMaterial.nonChallengeNoticeInTime`, `ClosedMaterial.mayAttendObjectionHearing`, `ClosedMaterial.SummaryDirection`, `availableConsequences`, `ClosedMaterial.permissionToWithhold`) | General |
+| r 80.26 | Order of filing and service | formalised (`ClosedMaterial.FilingStep`, `ClosedMaterial.servedBySS`) | General |
+| r 80.27 | Failure to comply with directions | formalised (`ClosedMaterial.NonCompliance`) | General |
+| r 80.28 | Judgments | formalised (`ClosedMaterial.Judgment`) | General |
+| r 80.29 | Reconsideration; 5 days | formalised (`ClosedMaterial.reconsiderationInTime`, `ClosedMaterial.courtMayServeParty`, `ClosedMaterial.ReconsiderationService`) | General |
+| r 80.30 | rr 5.4, 5.4B, 5.4C disapplied | formalised (`ClosedMaterial.part5RuleApplies`) | General |
 
 Counts (30 rules): formalised 26, structural 4 (rr 80.7, 80.13, 80.15,
 80.23), partial 0, omitted 0.
@@ -75,7 +77,7 @@ Counts (30 rules): formalised 26, structural 4 (rr 80.7, 80.13, 80.15,
 namespace CPR
 namespace Part80
 
-open Date Part02
+open Date Part02 ClosedMaterial
 
 /-! ## r 80.1: scope and interpretation -/
 
@@ -111,30 +113,12 @@ inductive Proceedings
   | courtOfAppealAppeal (r : Regime)
   deriving DecidableEq, Repr
 
-/-- r 80.1(4): circumstances in which disclosure is contrary to the public
-interest. -/
-inductive PublicInterestGround
-  | nationalSecurity
-  | internationalRelations
-  | detectionAndPreventionOfCrime
-  | otherLikelyHarm
-  deriving DecidableEq, Repr
-
-/-- An item of relevant material (r 80.1(3)(g)). -/
-structure Material where
-  /-- The Secretary of State objects to disclosure to a relevant party on the
-  ground that it is contrary to the public interest (r 80.1(3)(b), (f)). -/
-  ssObjects : Bool
-  harms : List PublicInterestGround
-  /-- r 80.25(7)(b)(i): might assist the relevant party. -/
-  mightAssistParty : Bool
-  deriving DecidableEq, Repr
-
-def Material.contraryToPublicInterest (m : Material) : Bool := !m.harms.isEmpty
-def Material.isClosed (m : Material) : Bool := m.ssObjects
-def Material.isOpen (m : Material) : Bool := !m.ssObjects
-
-theorem Material.open_xor_closed (m : Material) : m.isOpen = !m.isClosed := rfl
+/-- r 80.1(3)(b), (f): closed material is relevant material the Secretary of
+State objects to disclosing to a relevant party "on the grounds that it is
+contrary to the public interest"; open material is the rest. r 80.1(4) (the
+meaning of "contrary to the public interest") is
+`ClosedMaterial.PublicInterestGround`. -/
+abbrev objectionTest : ObjectionTest := .publicInterestObjection
 
 /-- r 80.1(3)(h): every party other than the Secretary of State is a
 relevant party. -/
@@ -148,26 +132,13 @@ def PartyRole.isRelevantParty : PartyRole → Bool
   | .secretaryOfState => false
   | _ => true
 
-/-! ## r 80.2: modification to the overriding objective -/
+/-! ## r 80.2: modification to the overriding objective
 
-structure Step where
-  function : Part01.CourtFunction
-  disclosesContrary : Bool
-  properlyDeterminable : Bool
-  deriving DecidableEq, Repr
-
-abbrev Step.compatible (s : Step) : Prop := s.disclosesContrary = false
-
-/-- r 80.2(3): "subject to paragraph (2)". -/
-abbrev Step.dutiesMet (s : Step) : Prop := s.compatible ∧ s.properlyDeterminable = true
-
-abbrev qualifiedObjectiveMet (o : Part01.Objective) (s : Step) : Prop := o.met ∧ s.compatible
-
-theorem disclosure_never_justified (o : Part01.Objective) (s : Step)
-    (h : s.disclosesContrary = true) : ¬ qualifiedObjectiveMet o s := by
-  rintro ⟨-, hc⟩
-  rw [hc] at h
-  cases h
+r 80.2(1)–(3) are in the same terms as r 76.2 and are modelled by
+`ClosedMaterial.Step`, `ClosedMaterial.Step.compatible`,
+`ClosedMaterial.Step.dutiesMet` ("subject to paragraph (2)") and
+`ClosedMaterial.qualifiedObjectiveMet`, with
+`ClosedMaterial.disclosure_never_justified`. -/
 
 /-- In Part 80 proceedings the r 80.2 objective governs every court function
 (same modelling choice as `Part76.governing`). -/
@@ -242,12 +213,8 @@ inductive Attendee
   | ssLawyer
   deriving DecidableEq, Repr
 
-/-- r 80.8(2) and r 80.12(2): Part 52 rules disapplied. -/
-inductive AppealCourt
-  | highCourt
-  | courtOfAppeal
-  deriving DecidableEq, Repr
-
+/-- r 80.8(2) and r 80.12(2): Part 52 rules disapplied, by
+`ClosedMaterial.AppealCourt`. -/
 def disappliedPart52 : AppealCourt → List String
   | .highCourt => ["52.3", "52.4", "52.6", "52.12", "52.13", "52.21"]
   /- r 80.12(2): only r 52.12(1) (not the whole of r 52.12, as in

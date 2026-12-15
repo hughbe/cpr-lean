@@ -1,4 +1,4 @@
-import CPR.Part01.Main
+import CPR.ClosedMaterial
 import CPR.Part08.Main
 
 /-!
@@ -20,6 +20,8 @@ Sources:
   Section 5 (r 79.31: notification orders).
 * `General.lean`: Section 4 (rr 79.15–79.30), the closed material procedure
   common to Sections 2 and 3. It imports this file.
+* Rules stated in the same terms in Parts 76, 80, 82 or 88 are modelled in
+  `CPR.ClosedMaterial`; the table names the shared definition for each.
 
 ## Differences between the sources (we follow legislation.gov.uk)
 
@@ -51,7 +53,7 @@ Sources:
 | Rule | Subject | Status | File |
 |---|---|---|---|
 | r 79.1 | Scope; definitions (appropriate Minister, closed material, ...) | formalised (`Decision`, `appropriateMinister`, `ClosedCategory`) | Main |
-| r 79.2 | Modified overriding objective | formalised (`Step`, `governing`) | Main |
+| r 79.2 | Modified overriding objective | formalised (`ClosedMaterial.Step`, `governing`) | Main |
 | r 79.3 | Scope of Section 2 | formalised (`Decision.settableAside`) | Main |
 | r 79.4 | (omitted 24 December 2010) | omitted (revoked) | Main |
 | r 79.5 | Part 8 applies; rules disapplied | formalised (`part8RuleApplies`) | Main |
@@ -72,19 +74,19 @@ Sources:
 | r 79.15A | Administrative Court | formalised (`forum`) | General |
 | r 79.16 | Notification of hearing | formalised (`mustNotify`) | General |
 | r 79.17 | Hearing required; exclusion with special advocate present | formalised (`mustBeHeard`, `ClosedHearing`) | General |
-| r 79.18 | Notice to the Attorney General | formalised (`mustNotifyAG`) | General |
-| r 79.19 | Functions of special advocate | formalised (`SAFunction`) | General |
-| r 79.20 | Special advocate communications | formalised (`SACommunication.permitted`) | General |
-| r 79.21 | Consideration of Minister's objection | formalised (`IssueFacts`, deadlines) | General |
-| r 79.22 | Evidence rules modified | formalised (`generalPartApplies`, `mayAdduceEvidence`) | General |
-| r 79.23 | Search, filing and service of material; continuing duty | formalised (`mustServe`, `SearchFactor`) | General |
+| r 79.18 | Notice to the Attorney General | formalised (`AGTrigger`, `ClosedMaterial.AGNoticeFacts.mustNotifyAG`, `mayRequestAppointment`) | General |
+| r 79.19 | Functions of special advocate | formalised (`ClosedMaterial.SAFunction.fourLimbList`) | General |
+| r 79.20 | Special advocate communications | formalised (`SACommunication.permitted`, `ClosedMaterial.PartyToSA`) | General |
+| r 79.21 | Consideration of Minister's objection | formalised (`ClosedMaterial.IssueFacts`, `ClosedMaterial.nonChallengeNoticeInTime`, `scheduleInTime`, `mayAttendObjectionHearing`) | General |
+| r 79.22 | Evidence rules modified | formalised (`ClosedMaterial.generalPartApplies`, `WitnessEvidenceForm`, `mayAdduceEvidence`) | General |
+| r 79.23 | Search, filing and service of material; continuing duty | formalised (`DisclosableItem.mustServe`, `SearchFactor`, `ClosedMaterial.dutyContinues`) | General |
 | r 79.24 | Redacted material | formalised (`Redaction`) | General |
-| r 79.25 | Application to withhold closed material | formalised | General |
-| r 79.26 | Consideration of the Minister's application | formalised | General |
-| r 79.27 | Failure to comply with directions | formalised | General |
-| r 79.28 | Judgments; special advocate's application to amend | formalised | General |
-| r 79.29 | Reconsideration on the Minister's application | formalised | General |
-| r 79.30 | rr 5.4, 5.4B, 5.4C disapplied | formalised | General |
+| r 79.25 | Application to withhold closed material | formalised (`ClosedState`, `ClosedMaterial.ClosedFiling`, `Redaction`, `ClosedMaterial.mayAmendClosed`) | General |
+| r 79.26 | Consideration of the Minister's application | formalised (`ClosedMaterial.IssueFacts`, `ClosedMaterial.nonChallengeNoticeInTime`, `scheduleInTime`, `permissionToWithhold`, `ClosedMaterial.SummaryDirection`, `availableConsequence`) | General |
+| r 79.27 | Failure to comply with directions | formalised (`ClosedMaterial.NonCompliance`) | General |
+| r 79.28 | Judgments; special advocate's application to amend | formalised (`ClosedMaterial.Judgment`, `mayApplyToAmend`) | General |
+| r 79.29 | Reconsideration on the Minister's application | formalised (`ClosedMaterial.reconsiderationInTime`, `ClosedMaterial.courtMayServeParty`, `ReconsiderationService`) | General |
+| r 79.30 | rr 5.4, 5.4B, 5.4C disapplied | formalised (`ClosedMaterial.part5RuleApplies`) | General |
 | r 79.31 | Notification orders: Part 8; 14-day notice | formalised (`notificationNoticeInTime`) | Main |
 
 Counts (36 rules): formalised 30, structural 5 (rr 79.10, 79.13, 79.14A,
@@ -177,35 +179,16 @@ theorem closed_needs_category (m : Material) (h : m.category = none) : m.isClose
 does not include a special advocate. -/
 def isLegalRepresentative (isSpecialAdvocate : Bool) : Bool := !isSpecialAdvocate
 
-/-! ## r 79.2: modification to the overriding objective -/
+/-! ## r 79.2: modification to the overriding objective
 
-/-- A step the court takes in Part 79 proceedings. -/
-structure Step where
-  function : Part01.CourtFunction
-  disclosesContrary : Bool
-  properlyDeterminable : Bool
-  deriving DecidableEq, Repr
-
-/-- r 79.2(1)–(2): the objective and other rules are read and given effect
-compatibly with the court's duty to ensure information is not disclosed
-contrary to the public interest. -/
-abbrev Step.compatible (s : Step) : Prop := s.disclosesContrary = false
-
-/-- r 79.2(3): "Without prejudice to paragraph (2)", the court will satisfy
-itself that the material enables it properly to determine the proceedings.
-
-Modelling choice: r 79.2(3) says "without prejudice to" where rr 76.2(3) and
-80.2(3) say "subject to"; we read both as leaving the non-disclosure duty
-paramount. -/
-abbrev Step.dutiesMet (s : Step) : Prop := s.compatible ∧ s.properlyDeterminable = true
-
-abbrev qualifiedObjectiveMet (o : Part01.Objective) (s : Step) : Prop := o.met ∧ s.compatible
-
-theorem disclosure_never_justified (o : Part01.Objective) (s : Step)
-    (h : s.disclosesContrary = true) : ¬ qualifiedObjectiveMet o s := by
-  rintro ⟨-, hc⟩
-  rw [hc] at h
-  cases h
+r 79.2(1)–(3) are modelled by `ClosedMaterial.Step`,
+`ClosedMaterial.Step.compatible`, `ClosedMaterial.Step.dutiesMet` and
+`ClosedMaterial.qualifiedObjectiveMet` (shared with rr 76.2, 80.2 and 88.2).
+r 79.2 says "will ensure" and "will satisfy itself" where the others say
+"must", and r 79.2(3) begins "Without prejudice to paragraph (2)" where the
+others say "Subject to paragraph (2)"; `ClosedMaterial.Step.dutiesMet`
+records the modelling choice that reads both as leaving the non-disclosure
+duty paramount (`ClosedMaterial.properDetermination_subordinate`). -/
 
 /-- In Part 79 proceedings the qualified objective governs every court
 function (same modelling choice as `Part76.governing`: r 79.2(1) says
