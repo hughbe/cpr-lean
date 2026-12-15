@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 54, Sections II and III: the Planning Court and environmental review
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part54>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/54>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part54>
 (page "Updated: Saturday, 6 April 2024"). The rule-status table for the
 whole Part is in `CPR/Part54/Main.lean`. This file type-checks on its own (it
 does not import the other Part 54 files) and uses the sub-namespaces

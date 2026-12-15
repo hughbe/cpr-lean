@@ -4,7 +4,9 @@ import CPR.Part02.Interpretation
 /-
 # CPR Part 5: court documents
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part05>,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/5>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part05>,
 page "Updated: Thursday, 6 July 2023".
 
 | Rule | Title | Status |
@@ -40,7 +42,7 @@ of substance. Wording only:
 * r 5.5: words in (1)(a) ("the use of an electronic filing and case
   management system") substituted and new (2)(d) inserted by S.I. 2025/893
   (1 Oct 2025); both sources agree in substance and `ElectronicFilingPD`
-  already models (2)(d). S.I. 2025/893 omitted the "and" after (2)(b) and
+  models (2)(d). S.I. 2025/893 omitted the "and" after (2)(b) and
   inserted none, so on legislation.gov.uk the list has no "and" before (d)
   (QA note: A1, trivial); the justice.gov.uk page adds one after (c).
 -/

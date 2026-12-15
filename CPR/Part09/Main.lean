@@ -3,15 +3,14 @@ import CPR.Part12.DefaultJudgment
 /-!
 # CPR Part 9: responding to particulars of claim (general)
 
-Source: first written from
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/9>, compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part09>, page
-"Updated: Monday, 30 January 2017"; re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/9>.
+"Updated: Monday, 30 January 2017".
 
 | Rule | Subject | Status |
 |---|---|---|
 | 9.1 | Scope; particulars to follow | formalised ((1) structural: it only describes the Part) |
-| 9.2 | Defence, admission or acknowledgment of service | formalised (the timing of an admission under Part 14 is not modelled: Part 14 is not built) |
+| 9.2 | Defence, admission or acknowledgment of service | formalised (the timing of an admission under Part 14 is not modelled here) |
 
 The response periods themselves come from r 10.3 (`CPR.Part10`) and
 rr 15.4–15.5 (`CPR.Part15`); their consequences from Part 12

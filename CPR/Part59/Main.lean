@@ -38,10 +38,9 @@ Differences between the two texts:
 * r 59.11(2)(a): legislation.gov.uk records the omission of the word "and"
   (2025); the justice.gov.uk text already reads that way.
 
-Part 59 closely follows Part 58 (`CPR/Part58/Main.lean`), which is not yet a
-built module, so the shared machinery is restated here in namespace
-`CPR.Part59`; the coordinator may wish to prove the two Parts' timetables
-equal once both are built. Practice Direction 59 is out of scope.
+Part 59 closely follows Part 58 (`CPR/Part58/Main.lean`), which this file
+does not import, so the shared machinery is restated here in namespace
+`CPR.Part59`. Practice Direction 59 is out of scope.
 
 | Rule | Subject | Status |
 |---|---|---|

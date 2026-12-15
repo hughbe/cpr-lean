@@ -4,7 +4,9 @@ import CPR.Part08.Main
 /-!
 # CPR Part 26: Case Management – Preliminary Stage
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part26>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/26>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part26>
 (page "Updated: Saturday, 6 April 2024"). This is the Part as rewritten
 from 1 October 2023: four tracks, the intermediate track, and complexity bands.
 
@@ -38,7 +40,7 @@ allocation); `CPR/Part26/Procedure.lean` covers rr 26.2–26.8 and 26.14–26.19
 Money is in **pence** throughout (`Part16.pounds n = n * 100`), so the
 figures connect with the r 16.3 statement of value.
 
-Note on small claims mediation (revised on the source check below): the
+Note on small claims mediation (see also the source check below): the
 text of r 26.6 has **not** been amended since Part 26 was substituted on
 1 October 2023. Under the rule itself, referral to the Mediation Service
 depends on every party agreeing (r 26.6(2)(b), (4)); that is what
@@ -50,8 +52,8 @@ claims issued from 22 May 2024 while the pilot runs (to 6 April 2027); it is
 not an amending statutory instrument and so does not appear on
 legislation.gov.uk. Because the PD rewrites the rule's own text for pilot
 claims, r 26.6 as so modified is modelled separately in
-`CPR/Part26/Procedure.lean` (`PilotMediationFacts`), leaving the rule-text
-model untouched.
+`CPR/Part26/Procedure.lean` (`PilotMediationFacts`), apart from the
+rule-text model.
 
 ## Source check
 
@@ -63,7 +65,7 @@ legislation.gov.uk list of effects shows no amendment of r 26.6 or of Part 27
 for mediation, applied or outstanding). **No differences of substance**
 between that text and the justice.gov.uk text modelled here; the amendments
 made since Part 26 was substituted by S.I. 2023/572 (1 October 2023) are all
-already reflected:
+modelled:
 
 * S.I. 2023/788 r 16 (1 October 2023): drafting changes to rr 26.2, 26.3(6)(a)
   ("Civil National Business Centre"), 26.4(5), (10), 26.9(5)(b), 26.16

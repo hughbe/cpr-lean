@@ -4,10 +4,10 @@ import CPR.Part66.Main
 # CPR Part 69: Court's Power to Appoint a Receiver
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part69>
-  (page "Updated: Monday, 30 January 2017");
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/69> (up to date to
   14 December 2026). **This file models the legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part69>
+  (page "Updated: Monday, 30 January 2017").
 
 Differences: none in the rule text.
 

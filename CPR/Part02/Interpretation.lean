@@ -4,15 +4,15 @@
 The time rules of this Part (rr 2.8–2.11) are in `CPR/Part02/Time.lean`;
 this file covers the rest.
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02>,
-page "Updated: Sunday, 1 October 2023", brought up to the legislation.gov.uk
-text in the re-check pass (see "Source check" below).
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/2>, compared
+with <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02>,
+page "Updated: Sunday, 1 October 2023" (see "Source check" below).
 
 | Rule | Title | Status |
 |---|---|---|
 | 2.1 | Application of the Rules | formalised: the three courts, the seven excluded kinds of proceedings with their enactments, the "applied by another enactment" saving, companies proceedings (r 2.1(3)), proceedings governed by Online Procedure Rules (r 2.1(4)) |
 | 2.2 | The glossary | structural: (1) is interpretive only; the four unmarked glossary words of (3) are listed |
-| 2.3 | Interpretation | partial: modelled are civil restraint order, claim for personal injuries, claimant, defendant, court officer, defendant's home court, filing, judge, jurisdiction, legal representative, statement of case, child (local version of r 21.1(2)) and "the court" (r 2.3(3)); pure cross-references (Business and Property Division / BPD DR / Business and Property Division at the Rolls Building, CCR, RSC, judge of the County Court, litigation friend, MyHMCTS, Online Procedure Rules, preferred hearing centre, protected party, statement of value, summary judgment, tape recorded) and (1A)–(2) are recorded in docstrings only; "designated money claim" was omitted from r 2.3(1) by S.I. 2022/783 (its former model is kept below, marked revoked) |
+| 2.3 | Interpretation | partial: modelled are civil restraint order, claim for personal injuries, claimant, defendant, court officer, defendant's home court, filing, judge, jurisdiction, legal representative, statement of case, child (local version of r 21.1(2)) and "the court" (r 2.3(3)); pure cross-references (Business and Property Division / BPD DR / Business and Property Division at the Rolls Building, CCR, RSC, judge of the County Court, litigation friend, MyHMCTS, Online Procedure Rules, preferred hearing centre, protected party, statement of value, summary judgment, tape recorded) and (1A)–(2) are recorded in docstrings only; "designated money claim" was omitted from r 2.3(1) by S.I. 2022/783 (modelled below as in force before 1 Oct 2022, marked revoked) |
 | 2.4 | Power to perform an act of the court | formalised (which judges may act; legal advisers under PD 2E as an opaque flag) |
 | 2.5 | Court staff | formalised (formal or administrative acts; fee condition) |
 | 2.6 | Court documents to be sealed | formalised |
@@ -30,14 +30,14 @@ Part 2. Differences from the justice.gov.uk page (Updated 1 October 2023)
 and other points; what is modelled follows the legislation.gov.uk text:
 * r 2.1(1), (4): "and (4)" and the new r 2.1(4) (proceedings governed by
   Online Procedure Rules) inserted by S.I. 2026/97, in force 7 Sep 2026
-  (S.I. 2026/716); not on the justice.gov.uk page (QA note: B1). New fields
-  `Proceedings.governedByOPR` and `Proceedings.appliedByOPRProvision`;
-  `rulesApply` changed.
+  (S.I. 2026/716); not on the justice.gov.uk page (QA note: B1). Modelled by
+  `Proceedings.governedByOPR` and `Proceedings.appliedByOPRProvision` in
+  `rulesApply`.
 * r 2.1(2) table: row 5 (family) enactment is s 75 Courts Act 2003 (not
   s 40 Matrimonial and Family Proceedings Act 1984), and row 6 (adoption)
   is s 141 Adoption and Children Act 2002 or s 75 Courts Act 2003 (the
   Adoption Act 1976 s 66 alternative omitted), both by S.I. 2011/1045.
-  `ExcludedKind.enactments` changed. On legislation.gov.uk row 6 now begins
+  `ExcludedKind.enactments` follows this. On legislation.gov.uk row 6 now begins
   with a stray "or" (QA note: A1, trivial).
 * r 2.1(2) table, row 2: both sources print "Supreme Court Act 1981". By
   Constitutional Reform Act 2005 Sch 11 para 1(2) and s 140(1)(c) the words
@@ -196,8 +196,8 @@ namespace Proceedings
 
 /-- r 2.1(1)–(2), (4): whether the Rules apply to the proceedings.
 
-Source check: the third conjunct (r 2.1(4), Online Procedure Rules) was
-added in the re-check pass, following S.I. 2026/97 (in force 7 Sep 2026).
+Source check: the third conjunct models r 2.1(4) (Online Procedure Rules),
+inserted by S.I. 2026/97 (in force 7 Sep 2026).
 
 Modelling choice: r 2.1(3) (companies proceedings) is read as confirming,
 not extending, r 2.1(1): it does not take insolvency proceedings outside the
@@ -217,7 +217,7 @@ abbrev companiesPDApplies (p : Proceedings) : Prop :=
 Division of the Court of Appeal, not governed by Online Procedure Rules, are
 governed by the Rules.
 
-Source check: hypothesis `ho` added in the re-check pass (r 2.1(4),
+Source check: hypothesis `ho` reflects r 2.1(4) (inserted by
 S.I. 2026/97). -/
 theorem rulesApply_ordinary (p : Proceedings) (hc : p.court.inScope = true)
     (hk : p.excludedKind = none) (ho : p.governedByOPR = false) : p.rulesApply :=
@@ -518,8 +518,8 @@ example : claimForPersonalInjuries [⟨true, .mentalImpairment, true⟩] := by d
 Source check: the definition of "designated money claim" was omitted from
 r 2.3(1) by S.I. 2022/783 r 3(3)(a), with effect from 1 Oct 2022
 (legislation.gov.uk); the justice.gov.uk page still prints it. The
-declarations below model the former definition and are kept, unchanged, only
-so that existing names stay stable. No current rule of Part 2 uses them. -/
+declarations below model the former definition. No current rule of Part 2
+uses them. -/
 
 /-- Remedies sought by a claim. -/
 inductive Remedy

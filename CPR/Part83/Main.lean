@@ -318,14 +318,11 @@ theorem durations_exclusive (w : Writ) : !(w.under83_3 && w.under83_4) = true :=
 /-- The last day of a period of 12 months beginning with day `start`.
 
 Modelling choice: "12 months beginning with" a day ends on the day before
-the corresponding date 12 months later (so a writ issued on 15 January 2026
-is valid until 14 January 2027; one issued on 29 February 2028 until
-28 February 2029).
-
-Source check (coordinator, 14 Dec 2026): now delegates to
-`Date.lastDayOfMonthsBeginning`, which ends a period beginning on a day with
-no corresponding date (e.g. 29 February) on the last day of the later month,
-not the day before it. -/
+the corresponding date 12 months later or, where there is no corresponding
+date (e.g. 29 February), on the last day of the later month
+(`Date.lastDayOfMonthsBeginning`). So a writ issued on 15 January 2026 is
+valid until 14 January 2027, and one issued on 29 February 2028 until
+28 February 2029. -/
 def lastDayOf12Months (start : Date) : Date := start.lastDayOfMonthsBeginning 12
 
 /-- **r 83.3(3)**: a writ or warrant is valid for 12 months beginning with

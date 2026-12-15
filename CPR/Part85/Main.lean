@@ -4,11 +4,11 @@ import CPR.Part83.Main
 /-!
 # CPR Part 85: Claims on Controlled Goods and Executed Goods
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-85-claims-on-controlled-goods-and-executed-goods>
-(page "Updated: Monday, 30 January 2017"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/85> (up to date to
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/85> (up to date to
 14 December 2026; Part 85 has a single version, inserted 6 April 2014 by
-S.I. 2014/407). The legislation.gov.uk text is modelled. The rule text is
+S.I. 2014/407), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-85-claims-on-controlled-goods-and-executed-goods>
+(page "Updated: Monday, 30 January 2017"). The legislation.gov.uk text is modelled. The rule text is
 word-for-word the same on both sites; the only differences are footnote
 markers that justice.gov.uk runs into the text ("Act 20071",
 "Schedule 122", "Regulations4", "Schedule 128", "Schedule 129",
@@ -20,7 +20,7 @@ the debtor never receives (see `exemptApplicationInTime`; QA note: A1).
 r 85.9(4)(b)–(c) speak of "any other claimant to controlled goods" and "the
 enforcement agent", not executed goods or the enforcement officer. That is
 not a slip: paragraph (4) applies only in the County Court, where there are
-no executed goods (QA: candidate checked and not raised).
+no executed goods.
 
 | Rule | Subject | Status |
 |---|---|---|

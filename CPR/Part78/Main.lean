@@ -4,17 +4,17 @@ import CPR.Basic.Date
 # CPR Part 78: European Procedures (revoked, with savings)
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part78>
-  returns "page not found"; the rules index lists "Part 78 – European
-  Procedures – REVOKED".
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/78> (current to
   14 December 2026): heading "PART 78 EUROPEAN ... PROCEDURES" followed only by
   a dotted line, with the annotation: Part 78 revoked (31.12.2020) by the
   Civil Procedure Rules 1998 (Amendment) (EU Exit) Regulations 2019 (S.I.
-  2019/521), regs 1(1), 16 (with reg 27), as amended by S.I. 2020/1493.
+  2019/521), regs 1(1), 16 (with reg 27), as amended by S.I. 2020/1493;
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part78>
+  returns "page not found"; the rules index lists "Part 78 – European
+  Procedures – REVOKED";
 * The pre-revocation text (version of 30 December 2020) at
   <https://www.legislation.gov.uk/uksi/1998/3132/part/78/2020-12-30>, used
-  only for the list of rule numbers.
+  only for the list of rule numbers;
 * S.I. 2019/521 reg 27 at
   <https://www.legislation.gov.uk/uksi/2019/521/regulation/27>, and the
   "relevant saving provision", reg 16 of S.I. 2018/1311, at

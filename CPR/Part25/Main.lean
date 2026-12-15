@@ -4,7 +4,9 @@ import CPR.Part03.Main
 /-!
 # CPR Part 25: Interim Remedies and Security for Costs
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part25>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/25>
+(the definitive text, up to date to 12 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part25>
 (page "Updated: Friday, 8 December 2023"). The page carries the Part as
 restructured into six Sections, so the numbering differs from older texts:
 interim payments are now rr 25.20–25.25 (formerly rr 25.6–25.9) and security
@@ -51,7 +53,7 @@ Counts (29 rules): formalised 27, partial 0, structural 2 (rr 25.12, 25.15),
 omitted/revoked 0. Sub-paragraphs that are structural inside formalised rules
 are noted in the table.
 
-Part 23 is not an importable module in this wave: where Part 25 refers to
+This file does not import Part 23: where Part 25 refers to
 "the general rules about applications contained in Part 23" we record only a
 flag that the Part 23 route was used.
 

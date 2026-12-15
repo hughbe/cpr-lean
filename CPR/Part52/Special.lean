@@ -4,7 +4,9 @@ import CPR.Part02.Time
 # CPR Part 52, Sections V–VII: the Court of Appeal, statutory appeals and
 reopening final appeals (rr 52.24–52.30)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52>,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/52>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52>,
 page "Updated: Sunday, 1 October 2023". The rule-status table for the whole
 Part is in `CPR/Part52/Main.lean` (which also holds r 52.23, transfer to the
 Court of Appeal). This file type-checks on its own and shares no

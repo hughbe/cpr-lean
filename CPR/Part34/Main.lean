@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 34: witnesses, depositions and evidence for foreign courts
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part34>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/34>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part34>
 (page "Updated: Sunday, 1 October 2023").
 
 ## Section I: witnesses and depositions
@@ -51,7 +53,7 @@ S.I. 2020/1493).
 Counts: formalised 20 (34.2–34.15 incl. 34.7A and 34.13A, 34.17–34.21),
 partial 0, structural 2 (34.1, 34.16), omitted 0; Section III revoked.
 
-Part 23 (applications) and Part 32 (witness statements) are not yet built;
+Part 23 (applications) and Part 32 (witness statements) are not imported;
 the facts needed from them are taken as plain fields.
 
 ## Source check
@@ -62,14 +64,14 @@ changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 34).
 No differences of substance: rr 34.1–34.21 incl. r 34.7A and r 34.13A match
 the page (r 34.13(1)(b) and the EU words in r 34.16(1) omitted by
-S.I. 2019/521 were already absent). The page prints the r 34.16(2)
+S.I. 2019/521 are absent). The page prints the r 34.16(2)
 definition of "the Hague Evidence Convention" without its letter "(b)" and
 the preceding "and", and its footnote says S.I. 2019/521 omitted that
 sub-paragraph; legislation.gov.uk shows it in force as r 34.16(2)(b), with
 words inserted by S.I. 2020/747 r 9(3) (31.12.2020) (QA note: B1; no effect
-on the model). Parts 23 and 32 are now built, but the
-plain-field stand-ins (the r 34.17(2)(a) Part 23 application notice with
-written evidence; the r 34.8(7) witness statement or summary) are kept and
+on the model). The model uses plain-field stand-ins for Parts 23 and 32
+(the r 34.17(2)(a) Part 23 application notice with
+written evidence; the r 34.8(7) witness statement or summary); they
 match the current text.
 -/
 

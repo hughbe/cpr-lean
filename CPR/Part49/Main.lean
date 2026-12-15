@@ -3,10 +3,10 @@ import CPR.Basic.Date
 /-!
 # CPR Part 49: Specific Proceedings
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part49>
-(page "Updated: Saturday, 1 October 2022"), checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/rule/49.1> (revised text up to
-date to 14 December 2026). The practice directions are those listed under
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/rule/49.1> (revised text up to
+date to 14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part49>
+(page "Updated: Saturday, 1 October 2022"). The practice directions are those listed under
 Part 49 on the rules index
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules>.
 
@@ -43,10 +43,10 @@ amendment after S.I. 2025/106 (6 April 2025). One difference:
   heads the Part "Specific Proceedings"; the justice.gov.uk page and rules
   index still say "Specialist Proceedings", the heading used before
   S.I. 2022/783 (QA note: B1, justice.gov.uk out of date). The title above
-  now follows the instrument. No definition changes.
+  follows the instrument.
 
-The list of Part 49 practice directions (`SpecialistPD`) was re-checked
-against the rules index on 14 December 2026: still PDs 49A–49H, unchanged.
+The list of Part 49 practice directions (`SpecialistPD`) matches the rules
+index as at 14 December 2026: PDs 49A–49H.
 -/
 
 namespace CPR

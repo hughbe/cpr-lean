@@ -5,7 +5,9 @@ import CPR.Part02.Time
 review appeals and appeals from the Employment Appeal Tribunal
 (rr 52.8–52.11)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52>,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/52>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52>,
 page "Updated: Sunday, 1 October 2023". The rule-status table for the whole
 Part is in `CPR/Part52/Main.lean`. This file type-checks on its own and
 shares no definitions with the other Part 52 files (names are kept distinct
@@ -174,8 +176,8 @@ issues to be limited and conditions imposed); the test is in r 52.6(1),
 which is what is used here.
 
 Source check (14 December 2026): the legislation.gov.uk revised text of
-r 52.11(3) still reads "under rule 52.6(2)" (no amendment recorded), so the
-cross-reference is unchanged and this modelling choice stands. The slip is
+r 52.11(3) still reads "under rule 52.6(2)" (no amendment recorded), hence
+this modelling choice. The slip is
 in the official text and dates from S.I. 2016/788, Sch, as made (QA note:
 A1). -/
 abbrev mayDirectNoEffect (realProspect otherCompellingReason : Bool) : Prop :=

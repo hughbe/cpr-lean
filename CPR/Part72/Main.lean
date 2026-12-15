@@ -4,10 +4,10 @@ import CPR.Part23.Main
 /-!
 # CPR Part 72: Third Party Debt Orders
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part72>
-(page "Updated: Monday, 14 August 2023"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/72> (up to date to
-14 December 2026). The legislation.gov.uk text is modelled. Differences:
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/72> (up to date to
+14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part72>
+(page "Updated: Monday, 14 August 2023"). The legislation.gov.uk text is modelled. Differences:
 
 * r 72.7(2)(b): justice.gov.uk reads "in County Court hearing centre
   proceedings, to any County Court hearing centre"; legislation.gov.uk reads
@@ -50,8 +50,8 @@ counts; the 2- and 3-day periods (rr 72.5(2)(a), 72.7(5)(a), 72.8(4)) are
 5 days or less, so weekends, bank holidays, Christmas Day and Good Friday
 do not count (r 2.8(4)).
 
-Part 70 (r 70.6, setting aside) is not imported, because `CPR.Part70.Main`
-is not yet built; r 72.9(3) is stated here on its own terms.
+Part 70 (r 70.6, setting aside) is not imported; r 72.9(3) is stated here
+on its own terms.
 -/
 
 namespace CPR

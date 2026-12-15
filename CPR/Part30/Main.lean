@@ -3,10 +3,12 @@ import CPR.Part02.Time
 /-!
 # CPR Part 30: Transfer
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part30>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/30>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part30>
 (page "Updated: Thursday, 6 April 2023"; the text on the page already
 refers to s 101 of the Digital Markets, Competition and Consumers Act 2024 in
-r 30.8(1), and is modelled as it stands).
+r 30.8(1); the model follows legislation.gov.uk).
 
 The rules' geography (which hearing centre, which district registry) is
 abstract: `C` is a type of County Court hearing centres and `R` a type of
@@ -32,27 +34,27 @@ Checked 14 December 2026 against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/30>, which is up to date
 with all changes in force on or before 14 December 2026 (its "outstanding
 changes" box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, which do not
-touch Part 30). Differences from the justice.gov.uk page this file was first
-written from, all now modelled on the legislation.gov.uk text:
+touch Part 30). Differences from the justice.gov.uk page; the model follows the
+legislation.gov.uk text:
 
 * r 30.1: the note "(Rule 26.2 provides for automatic transfer in certain
   cases)" was omitted on 19.3.2012 by S.I. 2011/3103; r 30.1(1) reads
-  "between the High Court and the County Court" (S.I. 2014/407). Docstring
-  only.
+  "between the High Court and the County Court" (S.I. 2014/407). Docstrings
+  follow legislation.gov.uk.
 * r 30.2(2) (orders where proceedings were started in the wrong county
   court: transfer, continue or strike out) was omitted on 22.4.2014 by
-  S.I. 2014/407, r 15(c)(iii); the page still printed it. The model of it
-  (`WrongCentreOrder`, `mayMakeWrongCentreOrder`) is removed.
+  S.I. 2014/407, r 15(c)(iii); the page still prints it. It is not
+  modelled.
 * r 30.2(3): an application is now only "for an order under paragraph (1)"
   (the words "or (2)" omitted by S.I. 2014/407, r 15(c)(iv)(aa)).
 * r 30.3(1)(a): "s.40(2), 41(1) or 42(2)" and "the County Court" (the page
-  had "section 40(2)" and the pre-2014 "a county court"); no change of
+  has "section 40(2)" and the pre-2014 "a county court"); no difference of
   substance.
 * r 30.8(1): the page's duplicated "of of" is a typo; no substance.
 * The S.I. 2026/817 (1.10.2026) wording in rr 30.2(8), 30.5(4) and 30.8
   ("Business and Property Division", Competition List etc.) and the
-  S.I. 2025/893 DMCCA 2024 s 101 words in r 30.8(1) were already on the page
-  and are already modelled. The table of contents on legislation.gov.uk still
+  S.I. 2025/893 DMCCA 2024 s 101 words in r 30.8(1) are on the page
+  and are modelled. The table of contents on legislation.gov.uk still
   calls r 30.8 "Certiorari or prohibition"; the heading in the body is
   "Transfer of competition law claims". The stale entry is in the official
   text, not a legislation.gov.uk slip: neither S.I. 2000/2092 (which revoked
@@ -187,8 +189,7 @@ theorem general_needs_criteria (C : Type) [DecidableEq C] (t : CCTransfer C)
 /-! ## r 30.2(3): where to apply
 
 Source check: r 30.2(2) (proceedings started in the wrong county court) was
-omitted on 22.4.2014 by S.I. 2014/407, r 15(c)(iii), and its model
-(`WrongCentreOrder`, `mayMakeWrongCentreOrder`) has been removed; the words
+omitted on 22.4.2014 by S.I. 2014/407, r 15(c)(iii), and is not modelled; the words
 "or (2)" in r 30.2(3) were omitted by the same instrument, r 15(c)(iv)(aa). -/
 
 /-- r 30.2(3) and (6): an application for an order under r 30.2(1) (or, in

@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 3, Sections II and III: costs management and costs capping
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part03>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/3>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part03>
 (page "Updated: Tuesday, 5 September 2023"). Section I (rr 3.1–3.11) and the
 rule-status table for the whole Part are in `CPR/Part03/Main.lean`; this
 file type-checks on its own and does not import it.
@@ -356,8 +358,8 @@ inductive VariationOutcome | approve | vary | disallow | listFurtherHearing
 
 Source check: r 3.16(2) ("Where practicable, costs management conferences
 should be conducted by telephone or in writing") was omitted by
-S.I. 2026/817 r 5, in force 1 Oct 2026 (legislation.gov.uk). It was never
-modelled here, so no declaration changes; only r 3.16(1) remains. -/
+S.I. 2026/817 r 5, in force 1 Oct 2026 (legislation.gov.uk). It is not
+modelled; only r 3.16(1) remains. -/
 
 inductive HearingPurpose | costsManagement | caseManagement | other
   deriving DecidableEq, Repr

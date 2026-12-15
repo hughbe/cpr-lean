@@ -4,10 +4,10 @@ import CPR.Part15.Defence
 /-!
 # CPR Part 63: Intellectual Property Claims
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part63>
-(page "Updated: Sunday, 1 October 2023"), cross-checked word by word against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/63> (stated to be up to
-date to 13 December 2026). The justice.gov.uk text already carries the
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/63> (stated to be up to
+date to 13 December 2026), compared word by word with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part63>
+(page "Updated: Sunday, 1 October 2023"). The justice.gov.uk text already carries the
 1 October 2026 amendments of S.I. 2026/817 ("Business and Property Division",
 "General IP List"). The legislation.gov.uk text is modelled. Differences:
 

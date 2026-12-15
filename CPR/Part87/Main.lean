@@ -4,10 +4,10 @@ import CPR.Part52.Main
 /-!
 # CPR Part 87: Applications for Writ of Habeas Corpus
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-87-applications-for-writ-of-habeas-corpus>,
-page "Updated: Thursday, 6 April 2023", cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/87> (up to date to
-14 December 2026). Part 87 was inserted from 6 April 2015 by S.I. 2014/3299,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/87> (up to date to
+14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-87-applications-for-writ-of-habeas-corpus>
+(page "Updated: Thursday, 6 April 2023"). Part 87 was inserted from 6 April 2015 by S.I. 2014/3299,
 replacing RSC Order 54. The legislation.gov.uk text is modelled. The two
 texts differ only in numbering the Sections: justice.gov.uk calls them I, II,
 III (and r 87.1(2) speaks of "Sections II and III"), legislation.gov.uk calls

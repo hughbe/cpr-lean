@@ -5,12 +5,12 @@ import CPR.Part02.Time
 # CPR Part 77: Provisions in Support of Criminal Justice
 
 Sources:
+* <https://www.legislation.gov.uk/uksi/1998/3132/part/77> (up to date with
+  changes in force on or before 14 December 2026). **This file models the
+  legislation.gov.uk text.**
 * <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part77>
   (page "Updated: Thursday, 6 April 2023", although it already prints the
-  Section 3 inserted on 31 December 2025);
-* <https://www.legislation.gov.uk/uksi/1998/3132/part/77> (up to date with
-  changes in force on or before 14 December 2026). **We model the
-  legislation.gov.uk text.**
+  Section 3 inserted on 31 December 2025).
 
 The Part has three Sections:
 1. serious crime prevention orders (SCPOs) under the Serious Crime Act 2007;
@@ -21,9 +21,8 @@ The Part has three Sections:
    (inserted by S.I. 2025/1229, in force 31 December 2025), with its own
    non-disclosure procedure and special advocates.
 
-The task description calls the Part "restraint orders, receivership";
-those (Proceeds of Crime Act 2002) are not in Part 77 as it now stands, and
-nothing on either source page concerns them.
+Restraint orders and receivership (Proceeds of Crime Act 2002) are not in
+Part 77 as it now stands, and nothing on either source page concerns them.
 
 ## Files
 

@@ -4,11 +4,11 @@ import CPR.Part06.Service
 # CPR Part 6: Service of Documents — Section III (rr 6.20–6.29)
 
 Service of documents other than the claim form in the United Kingdom.
-Source: first written from
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/6> (current to
+14 December 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06>, page
 "Updated: Thursday, 6 April 2023". Source check (14 December 2026): rr
-6.20–6.29 compared with <https://www.legislation.gov.uk/uksi/1998/3132/part/6>
-(current to 14 December 2026); no differences of substance and no amendment
+6.20–6.29 show no differences of substance and no amendment
 after S.I. 2023/105 (which omitted words in r 6.23), except that in r 6.26
 legislation.gov.uk misplaces the words "within the United Kingdom" inserted
 by S.I. 2011/88 (QA note: A4; justice.gov.uk is right). The status table for the

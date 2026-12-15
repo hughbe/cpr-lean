@@ -3,7 +3,9 @@ import CPR.Part07.ClaimForm
 /-!
 # CPR Part 16: Statements of Case
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part16>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/16>
+(the definitive text, up to date to 10 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part16>
 (page "Updated: Sunday, 1 October 2023").
 
 | Rule | Subject | Status |
@@ -29,9 +31,9 @@ Part 16 is up to date with all changes in force on or before
 **10 December 2026** (the latest amendment shown is S.I. 2023/572 /
 S.I. 2023/788, 1 October 2023). The only outstanding changes listed are the
 insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch
-Part 16. **No differences of substance** from the justice.gov.uk text this
-file was written from. Purely verbal differences: r 16.3(3) reads "Subject to
-paragraphs (3A) and (3AA)" (justice.gov.uk: "paragraph"; the model already
+Part 16. **No differences of substance** from the justice.gov.uk text.
+Purely verbal differences: r 16.3(3) reads "Subject to
+paragraphs (3A) and (3AA)" (justice.gov.uk: "paragraph"; the model
 applies both, `PIClaim.pslaThreshold`); r 16.3(3A) reads "they expect"; on
 legislation.gov.uk r 16.2(1A1) is printed before r 16.2(1A).
 -/

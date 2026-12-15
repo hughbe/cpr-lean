@@ -68,7 +68,7 @@ to arithmetic. "2 months" / "12 months" use `Date.addMonths` (r 2.10,
 corresponding date rule). Money is in pence.
 
 Concepts from Part 58 (Commercial Court), which r 61.1(3) applies, are not
-built; the defence period in an admiralty claim is therefore taken as an
+imported; the defence period in an admiralty claim is therefore taken as an
 input (`DefaultState.defenceDeadline`).
 -/
 
@@ -483,7 +483,7 @@ example : ¬ { exOffer with madeOn := ofYMD 2027 2 8 }.consequencesApply := by d
 /-- r 61.9(1): the state of an admiralty claim on the question of default of
 acknowledgment or defence. The "relevant time limits" are inputs: in a claim
 in rem the acknowledgment deadline is r 61.3(4) (`aosLastDay`); the defence
-deadline comes from Part 58 (not built). -/
+deadline comes from Part 58 (not imported). -/
 structure DefaultState where
   aosFiledOn : Option Date
   aosDeadline : Date

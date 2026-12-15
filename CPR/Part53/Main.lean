@@ -4,7 +4,9 @@ import CPR.Part18.Main
 /-!
 # CPR Part 53: Media and Communications Claims
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part53>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/53>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part53>
 (page "Updated: Thursday, 6 April 2023").
 
 The Part as printed has six rules only. Defamation-specific statements of
@@ -33,18 +35,18 @@ Checked 14 December 2026 against
 changes known to be in force on or before 14 December 2026"; the
 "outstanding changes" box lists only rr 77.1A(c) and 77.2A, S.I. 2026/97,
 which are not in Part 53). No differences of substance from the
-justice.gov.uk text the file was written from:
+justice.gov.uk text:
 
 * r 53.2(3) and (4)(a): "Business and Property Division" (words substituted
   with effect from 1 October 2026 by S.I. 2026/817, rr 1(4), 12(a)–(b));
-  the justice.gov.uk page and this file already use that wording.
+  the justice.gov.uk page and this file use that wording.
 * r 53.5(2): legislation.gov.uk still reads "rules 24.4 (procedure), 24.5
   (evidence) and 24.6 (directions)", with no amendment recorded since Part 24
   was substituted on 1 October 2023 (S.I. 2023/788, r 1(1), Sch 2). The
   headings remain those of the old Part 24 (current headings: 24.4 "Timing
   of applications and hearing", 24.5 "Application notice and evidence",
-  24.6 "Disposal of applications"); the existing modelling choice on
-  `appliedPart24Rules` stands (QA note: A2).
+  24.6 "Disposal of applications"); see the modelling choice on
+  `appliedPart24Rules` (QA note: A2).
 -/
 
 namespace CPR

@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 47: Procedure for assessment of costs and default provisions
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-47-procedure-for-detailed-assessment>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/47>
+(the definitive text, up to date to 11 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-47-procedure-for-detailed-assessment>
 (page "Updated: Wednesday, 6 April 2022"). The page's own title is "Procedure
 for Assessment of Costs and Default Provisions"; the contents list and
 Practice Direction 47 say "Detailed Assessment".
@@ -65,7 +67,7 @@ the full text, "(c) if required by Practice Direction 47, a breakdown of the
 costs claimed for each phase of the proceedings" (words substituted by
 S.I. 2017/889 r 5(a)(ii), 1 October 2017), confirming that reading.
 
-Parts 44 (r 44.11 misconduct), 46 (r 46.4, r 46.8) and 52 are not built;
+Parts 44 (r 44.11 misconduct), 46 (r 46.4, r 46.8) and 52 are not imported;
 where they are referred to, the facts they supply are inputs.
 
 ## Source check
@@ -81,10 +83,9 @@ amendment to Part 47 shown is S.I. 2022/101 r 14 (r 47.3(1)(b)(ii),
 from justice.gov.uk:
 
 * r 47.6(1)(c): truncated on justice.gov.uk; full text on legislation.gov.uk
-  (see above). The model already read it as the breakdown; docstrings
-  updated, no definition changed.
+  (see above). The model reads it as the breakdown.
 * r 47.18(5): legislation.gov.uk has the same "Where paragraph (3) does not
-  apply" wording (QA note: A1), so the modelling choice in `Rest.lean` stands.
+  apply" wording (QA note: A1); see the modelling choice in `Rest.lean`.
 * Section VI heading: legislation.gov.uk reads "... LSC Funded Client or [,
   an Assisted Person or Person to Whom Legal Aid is Made Available] ...". S.I.
   2013/534 Sch para 2(c)(i) substituted those words for "or an Assisted

@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 19: parties and group litigation (Sections I–II, rr 19.1–19.13)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part19>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/19>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part19>
 (page "Updated: Saturday, 6 April 2024").
 
 This file covers rr 19.1–19.13. Derivative claims (rr 19.14–19.20) and group
@@ -57,7 +59,7 @@ changes in force on or before 14 December 2026; amendments shown up to
 1 October 2026). The only outstanding changes listed are the insertion of
 rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch Part 19. The
 Section I–III structure and the 2023 renumbering (S.I. 2023/105 r 12) match
-this file. Differences from the justice.gov.uk text, and what changed here:
+this file. Differences from the justice.gov.uk text, and how the model treats them:
 
 * **r 19.2(4)**: both sites print no connector between (a) and (b), so this
   is a point in the official text, not a difference between the sites.
@@ -66,27 +68,27 @@ this file. Differences from the justice.gov.uk text, and what changed here:
   The instrument's explanatory note and memorandum describe the Part 19
   changes as simplification only and do not say the test was meant to
   change, so the rule is now ambiguous on its face (QA note: A1 with A3
-  effect). The disjunctive reading is kept as a modelling choice and the
+  effect). The model adopts the disjunctive reading as a modelling choice and the
   conjunctive reading is identified as the pre-2023 rule. (The
   legislation.gov.uk annotation mislabels this as "rule 19.4(a)"; QA note:
   A4.)
 * **r 19.13(9)**: the justice.gov.uk page drops sub-paragraph (a), a
   justice.gov.uk error; the official text is fine (QA note: B2). The
   legislation.gov.uk text applies (a) r 10.4 and (b) r 10.5, the latter with
-  references to the defendant read as references to the person served. Now
-  modelled (`R19_13_9.applies`, `NoticeAcknowledgment`).
+  references to the defendant read as references to the person served.
+  Modelled (`R19_13_9.applies`, `NoticeAcknowledgment`).
 * **r 19.13(7)**: "the remedy claimed" (word substituted by S.I. 2023/105
-  r 12(14)(d); justice.gov.uk still has "relief", QA note: B1); docstring
-  updated. r 19.13(6) reads "as if he were a party" and r 19.23(3)
+  r 12(14)(d); justice.gov.uk still has "relief", QA note: B1); the docstring
+  follows legislation.gov.uk. r 19.13(6) reads "as if he were a party" and r 19.23(3)
   "not binding on him" (S.I. 2023/105 changed only the other pronouns);
   no effect on the model.
 * **r 19.22(2)(d)**: "Business and Property Division" / "President of the
   Business and Property Division" substituted for "Chancery Division" /
   "Chancellor of the High Court" by S.I. 2026/817 r 7, in force 1 October
   2026 (immediately after the Senior Courts (Transfer, Amendment and
-  Consequential Provision) Order 2026). The justice.gov.uk page already shows
-  this text and `GLO.Venue` already models it; a `Source check:` note is
-  added in `DerivativeAndGroup.lean`.
+  Consequential Provision) Order 2026). The justice.gov.uk page shows
+  this text and `GLO.Venue` models it; see the `Source check:` note in
+  `DerivativeAndGroup.lean`.
 * r 19.2(1) cross-reference "19.6" (S.I. 2024/106 r 5, 6 April 2024): as
   modelled. Other differences are pronouns and punctuation only.
 * r 19.2(3) reads "for that person to be party" on legislation.gov.uk, as in

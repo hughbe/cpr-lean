@@ -4,7 +4,9 @@ import CPR.Part03.Main
 /-!
 # CPR Part 24: Summary Judgment
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part24>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/24>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part24>
 (page "Updated: Sunday, 1 October 2023"). The page carries the text as
 rewritten with effect from 1 October 2023: the old r 24.2 grounds are now
 r 24.3, the old r 24.3 (types of proceedings) is now r 24.2, and the old
@@ -22,8 +24,8 @@ residential possession exclusion in r 24.2(b) remains.
 
 Counts (6 rules): formalised 4, partial 0, structural 2, omitted/revoked 0.
 
-Part 23 (general rules about applications) is not built as an importable
-module for this wave, so an application is modelled locally by
+This file does not import Part 23 (general rules about applications), so
+an application is modelled locally by
 `Application` with only the facts Part 24 needs.
 
 ## Source check

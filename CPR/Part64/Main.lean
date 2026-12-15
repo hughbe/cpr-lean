@@ -3,10 +3,10 @@ import CPR.Part26.Main
 /-!
 # CPR Part 64: Estates, Trusts and Charities
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part64>
-(page "Updated: Monday, 30 January 2017"), cross-checked word by word against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/64> (stated to be up to
-date to 14 December 2026). The texts agree; the justice.gov.uk page already
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/64> (stated to be up to
+date to 14 December 2026), compared word by word with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part64>
+(page "Updated: Monday, 30 January 2017"). The texts agree; the justice.gov.uk page already
 reads "a Property, Trusts and Probate List of the Business and Property
 Division" in r 64.1(3) (the wording substituted from 1 October 2026 by
 S.I. 2026/817). The only differences are the section headings ("SECTION I:"

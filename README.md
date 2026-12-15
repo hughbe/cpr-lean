@@ -26,11 +26,9 @@ CI runs both on every push and pull request, with warnings treated as errors.
 ## Sources
 
 Every Part follows the official text on **legislation.gov.uk** (SI 1998/3132,
-up to date to 14 Dec 2026; a few Parts to 10–13 Dec). Parts 57–89 were written
-from it; Parts 1–56 were written from justice.gov.uk and then re-checked
-against legislation.gov.uk word for word, with the Lean corrected wherever the
-two differed. Each re-checked file has a `## Source check` section and
-`Source check:` comments. [PROGRESS.md](PROGRESS.md) logs every change.
+up to date to 14 Dec 2026; a few Parts to 10–13 Dec), compared word for word
+with the justice.gov.uk rules pages. Each Part's main file has a
+`## Source check` section recording where justice.gov.uk differs.
 
 The justice.gov.uk pages are not reliable as the current text: some still
 print rules revoked years ago, and the "Updated" footer dates do not show how
@@ -48,8 +46,7 @@ found, in three groups:
 - **for justice.gov.uk:** where its pages differ from the official text.
 
 Each entry quotes the text, gives the amending instrument, rates confidence and
-points to the Lean definition or theorem that shows the point. The per-range
-working files are in [qa/](qa/).
+points to the Lean definition or theorem that shows the point.
 
 Where a rule cannot be applied without a statute or practice direction, the
 figures needed are modelled and labelled as "statutory context". Examples:
@@ -70,7 +67,6 @@ figures needed are modelled and labelled as "statutory context". Examples:
 | `CPR/Examples.lean` | The worked examples printed in r 2.8, plus timelines that cross Christmas, Easter and leap years |
 | `CPR.lean` | Imports everything |
 | `CONVENTIONS.md` | House rules followed by every Part |
-| `PROGRESS.md` | Per-Part notes: theorems, modelling choices, source differences, open questions |
 
 Parts are linked by import, not by copying. For example:
 
@@ -110,17 +106,16 @@ Parts are linked by import, not by copying. For example:
 ## Modelling choices and points to review
 
 Every reading the text doesn't settle is marked `Modelling choice:` in the
-source; there are several hundred. The ones most worth a lawyer's review are
-collected in [PROGRESS.md](PROGRESS.md). Highlights:
+source; there are several hundred (`grep -rn "Modelling choice" CPR`). Highlights:
 
 **Readings and conventions**
 - **Months:** when the later month has no matching day, the period ends on the last day of that month (*Dodds v Walker*).
 - **"Within *n* days of":** read throughout as "within *n* days after".
-- **"*n* months beginning with" a day:** the period ends the day before the corresponding date; where there is none, on the last day of the later month (12 months beginning with 29 Feb 2028 end on 28 Feb 2029). One shared definition, `Date.lastDayOfMonthsBeginning`, is used everywhere. Parts 54, 55, 75 and 83 previously ended such periods one day early.
+- **"*n* months beginning with" a day:** the period ends the day before the corresponding date; where there is none, on the last day of the later month (12 months beginning with 29 Feb 2028 end on 28 Feb 2029). One shared definition, `Date.lastDayOfMonthsBeginning`, is used everywhere.
 - **Fixed-costs figures:** Part 45 uses the PD 45 figures in force since April 2024; they had not been uprated as of 14 Dec 2026.
 
 **Open questions**
-- **Problems in the rules themselves** (drafting slips, stale references, odd results) are now in [CPR-QA-Note.md](CPR-QA-Note.md).
+- **Problems in the rules themselves** (drafting slips, stale references, odd results) are in [CPR-QA-Note.md](CPR-QA-Note.md).
 - **Small claims mediation:** compulsory referral comes from the PD 51ZE pilot (22 May 2024 to 6 April 2027), not from an amendment to r 26.6. Both are modelled.
 - **Known gaps in the model:**
   - Part 62: only the amended s 70(3)–(3A) Arbitration Act 1996 is modelled; arbitral proceedings commenced before 1 August 2025 keep the old 28-day rule (Arbitration Act 2025 s 17(4)).
@@ -131,8 +126,7 @@ collected in [PROGRESS.md](PROGRESS.md). Highlights:
 
 ## Known duplication to tidy
 
-Parts written in parallel couldn't import each other, so some local stand-ins
-remain. All are listed in PROGRESS.md. The main ones:
+Some Parts use local stand-ins for types defined in other Parts:
 
 - `Part38.Qocs` should be replaced by `Part44.QOCS.Case`. It is wrong beyond the simple case: it applies the cap per order instead of across all orders.
 - The Part 36 stand-ins in Parts 45 and 47 should use the real Part 36 modules.

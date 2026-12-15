@@ -3,7 +3,9 @@ import CPR.Basic.Date
 /-!
 # CPR Part 42: Change of Solicitor
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part42>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/42>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part42>
 (page "Updated: Wednesday, 6 April 2022").
 
 | Rule | Subject | Status |
@@ -41,12 +43,10 @@ justice.gov.uk page (which still shows the pre-April-2013 r 42.2(6)(a)):
   omitted by S.I. 2025/106 r 8(a)(ii)); the justice.gov.uk references to reg 4
   of the Community Legal Service (Costs) Regulations 2000 and reg 83 of the
   Civil Legal Aid (General) Regulations 1989 are not in the current text.
-* r 42.2(7) omitted by S.I. 2025/106 r 8(b) (it was not modelled).
+* r 42.2(7) omitted by S.I. 2025/106 r 8(b) (not modelled).
 * r 42.1(2) (inserted by S.I. 2014/407: "solicitor" has the r 6.2(d) meaning)
   and minor wording ("a solicitor acting", "the solicitor's retainer") are
-  as on legislation.gov.uk; no change of substance to the model.
-
-Only docstrings changed; no definition, theorem or example changed.
+  as on legislation.gov.uk; no difference of substance.
 
 Events are recorded as `Option Date` (the day the event happened, if it
 has); "by day `t`" means on or before `t`.

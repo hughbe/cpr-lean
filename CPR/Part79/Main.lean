@@ -5,12 +5,12 @@ import CPR.Part08.Main
 # CPR Part 79: Proceedings under the Counter-Terrorism Act 2008, Part 1 of the Terrorist Asset-Freezing etc. Act 2010 and Part 1 of the Sanctions and Anti-Money Laundering Act 2018
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part79>
-  (page "Updated: Monday, 6 September 2021");
-* <https://www.legislation.gov.uk/uksi/1998/3132/part/79>. **We model the
+* <https://www.legislation.gov.uk/uksi/1998/3132/part/79>. **This file models the
   legislation.gov.uk text.** Note: unlike the other Parts, this page states
   that Part 79 is up to date with changes in force on or before
-  **10 December 2026** (not 14 December).
+  **10 December 2026** (not 14 December);
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part79>
+  (page "Updated: Monday, 6 September 2021").
 
 ## Files
 

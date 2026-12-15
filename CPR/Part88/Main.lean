@@ -4,10 +4,10 @@ import CPR.Part23.Main
 /-!
 # CPR Part 88: Proceedings under the Counter-Terrorism and Security Act 2015
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-88-proceedings-under-the-counter-terrorism-and-security-act-2015>,
-page "Updated: Monday, 30 January 2017", cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/88> (up to date to
-14 December 2026). Part 88 was inserted from 27 February 2015 by S.I.
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/88> (up to date to
+14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-88-proceedings-under-the-counter-terrorism-and-security-act-2015>
+(page "Updated: Monday, 30 January 2017"). Part 88 was inserted from 27 February 2015 by S.I.
 2015/406 and amended by S.I. 2015/877 and S.I. 2016/788. The
 legislation.gov.uk text is modelled. The rule text is the same in both
 (the justice.gov.uk page already carries all the amendments); the

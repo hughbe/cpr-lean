@@ -4,7 +4,9 @@ import CPR.Part03.Main
 /-!
 # CPR Part 31: Disclosure and Inspection of Documents
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part31>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/31>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part31>
 (page "Updated: Saturday, 6 April 2024"). Rules only; PD 31A, 31B and 31C
 are out of scope except where a rule points to them (r 31.5(4), r 31.5(9),
 r 31.6(c), r 31.10(2), r 31.10(9), r 31.22(4)), which are recorded as flags.
@@ -17,10 +19,6 @@ displacement of Part 31 lives in PD 57AD itself, which binds the parties
 through r 57A.2(2) ("In proceedings in the Business and Property Division,
 the parties must comply with practice directions under this Part"); there is
 no rule-level "Part 57AD".
-
-Source check: the earlier text said the exclusion lived "in PD 57AD and
-Part 57AD"; corrected to PD 57AD via r 57A.2(2) (legislation.gov.uk, Part 57A,
-which now speaks of the Business and Property Division).
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -65,20 +63,19 @@ Checked 14 December 2026 against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/31>, up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 31).
-The page this file was first written from already carried r 31.12A
+The justice.gov.uk page carries r 31.12A
 (inserted 6.4.2026 by S.I. 2026/97), the S.I. 2024/106 changes to r 31.5
 (intermediate track; "if any"; r 31.5(1) omitted) and most of the
 S.I. 2026/817 gender-neutral wording (1.10.2026). It does not have that
 wording in r 31.17(5)(a) ("his control") or r 31.19(3) ("he has a right",
 "he claims"), substituted by S.I. 2026/817 r 10(11)(b) and r 10(12)
-(QA note: B1). Differences found:
+(QA note: B1). Other differences between the page and legislation.gov.uk:
 
 * r 31.23(2) (Attorney General or court permission) was omitted on
-  1.10.2012 by S.I. 2012/2208, r 5(b), but was still on the page. Modelled
-  now: `FalseStatement` loses `byAttorneyGeneral`; `mayBringContempt` is
-  r 31.23(1) only; new `applicationMayProceed` adds the r 81.3(5)(b)
-  permission requirement; theorem `private_needs_permission` replaced by
-  `needs_permission` (in `Applications.lean`).
+  1.10.2012 by S.I. 2012/2208, r 5(b), but is still on the page. The model
+  follows legislation.gov.uk: `mayBringContempt` is r 31.23(1) only, and
+  `applicationMayProceed` adds the r 81.3(5)(b) permission requirement
+  (theorem `needs_permission`, in `Applications.lean`).
 * r 31.5 ends with the note "(The court may make an order requiring standard
   disclosure under rule 28.3 ... and under rule 29.2 ...)", missing from the
   page. It is an explanatory note (and its r 28.3 cross-reference is stale

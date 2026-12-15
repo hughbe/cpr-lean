@@ -4,7 +4,9 @@ import CPR.Part02.Time
 # CPR Part 19 (continued): derivative claims and group litigation
 (rr 19.14–19.26)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part19>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/19>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part19>
 (page "Updated: Saturday, 6 April 2024"). The rule-status table for the whole
 Part is in `CPR/Part19/Main.lean`. This file type-checks on its own (it does
 not import `Main`), and its names live in the sub-namespaces
@@ -14,7 +16,7 @@ Source check (14 December 2026, against
 <https://www.legislation.gov.uk/uksi/1998/3132/part/19>, current to
 14 December 2026): rr 19.14–19.26 match the legislation.gov.uk text in
 substance. The one 2024–2026 change is to r 19.22(2)(d) (S.I. 2026/817 r 7,
-1 October 2026), already reflected in `GLO.Venue`; see the note there and the
+1 October 2026), reflected in `GLO.Venue`; see the note there and the
 `## Source check` section of `CPR/Part19/Main.lean`.
 -/
 

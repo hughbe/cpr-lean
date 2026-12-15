@@ -3,10 +3,10 @@ import CPR.Part02.Time
 /-!
 # CPR Part 75: Traffic Enforcement
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part75>
-(page "Updated: Thursday, 1 October 2026"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/75> (stated to be up to
-date to 14 December 2026). Both include the amendments made by the Civil
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/75> (stated to be up to
+date to 14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part75>
+(page "Updated: Thursday, 1 October 2026"). Both include the amendments made by the Civil
 Procedure (Amendment No. 2) Rules 2026 (S.I. 2026/817, in force
 1 October 2026), which introduced "order for recovery", substituted
 r 75.7(5)–(7) and replaced rr 75.9–75.11 by a new r 75.9.

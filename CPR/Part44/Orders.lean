@@ -5,7 +5,9 @@ import CPR.Part38.Main
 /-!
 # CPR Part 44: rr 44.9–44.12 (deemed and silent orders, misconduct, set-off) and Section III (r 44.18)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/44>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs>
 (page footer "Updated: Sunday, 1 October 2023"). The rule-status table for
 the whole Part is in `CPR/Part44/Main.lean`; this file type-checks on its own
 and does not import it.
@@ -20,11 +22,11 @@ and does not import it.
 
 Money is in **pence** (`Nat`).
 
-Part 36 is being formalised in parallel and is not importable: the facts
-needed for r 44.9(1)(b) are a local stand-in (`Part36Acceptance`) written
-from the text of r 36.13 fetched from
+Part 36 is not imported: the facts
+needed for r 44.9(1)(b) are a local stand-in (`Part36Acceptance`) taken
+from the text of r 36.13 at
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>.
-Parts 27 and 45 are not built; whether they "would otherwise apply" is an
+Parts 27 and 45 are not imported; whether they "would otherwise apply" is an
 input.
 
 ## Source check
@@ -35,7 +37,7 @@ Checked 14 December 2026 against
 the text modelled here. The r 44.9(1) proviso ("save that where the claim is
 one to which the provisions of Part 27 or Part 45 would otherwise apply ...")
 was inserted by S.I. 2024/839 r 10(2), in force 1 October 2024, and is
-already modelled. No definition or theorem changed.
+modelled.
 -/
 
 namespace CPR
@@ -118,8 +120,8 @@ theorem RightToCosts.deemed_standard (r : RightToCosts)
 
 /-! ### Local stand-in for Part 36 (r 36.13)
 
-Part 36 is being formalised in parallel and is not importable. These are the
-facts of an acceptance that r 36.13 (fetched text) turns on. -/
+Part 36 is not imported. These are the
+facts of an acceptance that r 36.13 turns on. -/
 
 structure Part36Acceptance where
   /-- Date notice of acceptance was served on the offeror. -/

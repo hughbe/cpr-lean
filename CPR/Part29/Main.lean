@@ -3,14 +3,14 @@ import CPR.Part03.Main
 /-!
 # CPR Part 29: The Multi-track
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part29>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/29>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part29>
 (page "Updated: Sunday, 1 October 2023").
 
-Tracks: Part 26 is not yet a built module; we reuse `Part03.Track`. Part 28
-is being integrated at the same time and is not importable, so the r 29.5
-variation machinery below parallels (and is proved independently of) the
-r 28.3 machinery in `CPR/Part28/Main.lean`; the coordinator may wish to
-merge them.
+Tracks: this file uses `Part03.Track` and does not import Part 26 or
+Part 28. The r 29.5 variation machinery below parallels (and is proved
+independently of) the r 28.3 machinery in `CPR/Part28/Main.lean`.
 
 | Rule | Subject | Status |
 |---|---|---|

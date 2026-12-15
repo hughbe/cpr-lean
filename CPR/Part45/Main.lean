@@ -5,9 +5,11 @@ import CPR.Part06.Service
 # CPR Part 45: Fixed Costs
 
 Sources:
-* Rules: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part45-fixed-costs>,
-  page **"Updated: Saturday, 6 April 2024"**. (The old URL `.../rules/part45`
-  returns 404.)
+* Rules: <https://www.legislation.gov.uk/uksi/1998/3132/part/45> (the definitive text, up to date to
+  14 December 2026), compared with
+  <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part45-fixed-costs>
+  (page "Updated: Saturday, 6 April 2024"; the URL `.../rules/part45`
+  returns 404). See "Source check" below.
 * Tables: Practice Direction 45 – Tables of Fixed Costs (2024),
   <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part45-fixed-costs/practice-direction-45-fixed-costs>,
   page **"Updated: Thursday, 28 March 2024"**. Since 1 October 2023 every
@@ -15,8 +17,6 @@ Sources:
   cannot be read without them, so the tables are formalised too. The
   figures are those printed on that page (the April 2024 uprated tables; no
   later uprating appears on the page).
-* Re-checked against legislation.gov.uk (SI 1998/3132, Part 45); see
-  "Source check" below.
 
 This is the extended fixed recoverable costs regime of 1 October 2023. The
 Part has ten Sections; there is **no** Intellectual Property Enterprise
@@ -108,35 +108,29 @@ Its "outstanding changes" box lists only S.I. 2026/97 r 7(3)(c), (4) (new
 rr 77.1A(c), 77.2A), which do not touch Part 45. The current justice.gov.uk
 Part 45 page (footer still "Updated: Saturday, 6 April 2024", but its text
 already includes the October 2024 and April 2025 amendments) differs from
-legislation.gov.uk only as follows; all are now modelled on the
+legislation.gov.uk only as follows; the model follows the
 legislation.gov.uk text:
 
 * r 45.7(1): "49.50" substituted by "45.50" (6 April 2026, S.I. 2026/97
   r 5(1)); justice.gov.uk still prints "49.50" (QA note: B1).
-  `counterclaimRules` already read it as r 45.50; docstrings updated.
+  `counterclaimRules` reads it as r 45.50.
 * r 45.58(e)(ii)(bb): "the Motor Insurance Database" substituted by "Navigate
   (Motor Insurance Policy Database)" (6 April 2026, S.I. 2026/97 r 5(2));
-  justice.gov.uk omits this amendment (QA note: B1); docstring in
-  `Disbursements.lean` updated (constructor name kept).
-* (No change to the model: justice.gov.uk r 45.2 reads "the amount of fixed
+  justice.gov.uk omits this amendment (QA note: B1); see
+  `Disbursements.lean`.
+* (No effect on the model: justice.gov.uk r 45.2 reads "the amount of fixed
   in costs rules 45.8 ...", where legislation.gov.uk has "the amount of fixed
   costs in rules 45.8 ...", a justice.gov.uk garble (QA note: B2); r 45.5(8)
   word order (cosmetic).)
 
-Amendments of 2023–2025 already reflected in the files and confirmed on
-legislation.gov.uk: S.I. 2023/788 r 23 (rr 45.12(2)(b)(i), 45.16(2)(a)(ii)–(iii),
+Amendments of 2023–2025 shown on legislation.gov.uk and modelled in the
+files: S.I. 2023/788 r 23 (rr 45.12(2)(b)(i), 45.16(2)(a)(ii)–(iii),
 45.35(4), 45.57(2)(a)); S.I. 2024/106 r 9 (rr 45.1(3), (8)–(10), 45.5(6), (8),
 45.15A, 45.30, 45.37, 45.56 omitted, 45.59, 45.60, 45.61(1)–(2)); S.I. 2024/839
 r 11 (rr 45.2, 45.6(2) "or determining", 45.15A(3), 45.40(3) "determine",
 45.48(3)–(4), 45.51(5)–(6), 45.58, 45.59, 45.61, Section X rr 45.63–45.66);
 S.I. 2025/106 r 10 (r 45.62(2) medical report fees uprated, with the
-transitional r 2(1) now modelled in `Disbursements.lean`).
-
-Changes made in this pass: r 45.7(1) docstrings; r 45.15A(3) (VAT on
-restoration disbursements, new `restorationCostsWithVAT`); r 45.56 status;
-r 45.1(8)–(9) modelling-choice note on later PD 45 amendments; r 45.6(2)
-docstring (`Tracks.lean`); r 45.58(e)(ii)(bb) and the r 45.62 transitional
-figures (`Disbursements.lean`); r 45.56 status (`NoiseInducedHearingLoss.lean`).
+transitional r 2(1) modelled in `Disbursements.lean`).
 
 PD 45 (not on legislation.gov.uk): the current page
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part45-fixed-costs/practice-direction-45-fixed-costs>
@@ -149,9 +143,9 @@ listed on the justice.gov.uk civil page (to December 2026) contain no
 amendment to PD 45, and the CPRC minutes of 8 May 2026 still quote the
 Table 1 figures £250 / £333 / £750; the Government's promised 2026
 inflation review of the FRC figures had produced no amendment by
-14 December 2026 (the minutes and the review were not re-verified in the
-14 December 2026 comment pass; the absence of any PD 45 amendment in the
-172nd–199th Updates was). So the April 2024 figures remain current.
+14 December 2026 (the minutes and the review are not verified here; the
+absence of any PD 45 amendment in the 172nd–199th Updates is). So the April
+2024 figures remain current.
 -/
 
 namespace CPR
@@ -475,7 +469,7 @@ a Section VI or VII case: rr 45.5, 45.6, 45.9–45.13, 45.43, 45.45, 45.46,
 
 Source check: r 45.7(1) printed "49.50" (a slip in S.I. 2023/572 Sch 3 as
 made) until S.I. 2026/97 r 5(1) substituted "45.50" from 6 April 2026; the
-list was already read that way. justice.gov.uk still prints "49.50" (QA
+list reads it as r 45.50. justice.gov.uk still prints "49.50" (QA
 note: B1). -/
 def counterclaimRules : List String :=
   ["45.5", "45.6", "45.9", "45.10", "45.11", "45.12", "45.13", "45.43", "45.45", "45.46",
@@ -699,10 +693,7 @@ def restorationCosts (necessary succeededWithCosts : Bool)
 
 /-- r 45.15A(3) (inserted 1 October 2024 by S.I. 2024/839 r 11(4)) and
 r 45.2: where appropriate, VAT at `vatPercent`% may be recovered in addition
-on the Table 15A fixed costs and on each allowable disbursement.
-
-Source check: added in the 14 Dec 2026 re-check; r 45.15A(3) was not
-modelled before. -/
+on the Table 15A fixed costs and on each allowable disbursement. -/
 def restorationCostsWithVAT (necessary succeededWithCosts : Bool)
     (disbursements : List (RestorationDisbursement × Nat)) (vatPercent : Nat) : Nat :=
   withVAT (restorationCosts necessary succeededWithCosts disbursements) vatPercent

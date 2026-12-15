@@ -19,8 +19,7 @@ predicate saying whether doing the act on a given day complies:
 
 Source check (14 Dec 2026): rr 2.8–2.11 compared with
 <https://www.legislation.gov.uk/uksi/1998/3132/part/2> (up to date to
-13 Dec 2026). No differences of substance, and no declaration in this file
-was changed. Wording only: r 2.8(5) now opens "When the period specified"
+13 Dec 2026). No differences of substance. Wording only: r 2.8(5) now opens "When the period specified"
 ("When" substituted for "Where" by S.I. 2025/893, 1 Oct 2025); the r 2.11
 note cites r 28.3 as covering the fast track and intermediate track
 (S.I. 2023/572). The rest of Part 2 and its source check are in

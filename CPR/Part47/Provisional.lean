@@ -3,12 +3,14 @@ import CPR.Part02.Time
 /-!
 # CPR Part 47, Section IV (continued): provisional assessment (r 47.15)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-47-procedure-for-detailed-assessment>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/47>
+(the definitive text, up to date to 11 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-47-procedure-for-detailed-assessment>
 (page "Updated: Wednesday, 6 April 2022"); Practice Direction 47 para 14.1
 (same date) for the £75,000 figure, which r 47.15(1) incorporates by
 reference.
 
-Split out of `CPR/Part47/Main.lean` for length; this file type-checks on its
+Separate from `CPR/Part47/Main.lean` for length; this file type-checks on its
 own. The rule-status table for the whole Part is in `Main.lean`.
 
 | Rule | Subject | Status |
@@ -20,8 +22,7 @@ Money is in pence.
 Source check (14 December 2026): r 47.15 compared with
 <https://www.legislation.gov.uk/uksi/1998/3132/part/47> (current to
 11 December 2026): no differences of substance (last amended by
-S.I. 2014/407, "the County Court" in r 47.15(1), 22 April 2014); PD 47 para 14.1 still gives £75,000. No
-definition or theorem changed.
+S.I. 2014/407, "the County Court" in r 47.15(1), 22 April 2014); PD 47 para 14.1 still gives £75,000.
 -/
 
 namespace CPR

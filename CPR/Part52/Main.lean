@@ -3,10 +3,10 @@ import CPR.Part02.Time
 /-!
 # CPR Part 52: Appeals
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52>,
-page "Updated: Sunday, 1 October 2023", re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/52> (see "Source check"
-below). Rules only: Practice Directions
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/52> (see "Source check"
+below), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52>
+(page "Updated: Sunday, 1 October 2023"). Rules only: Practice Directions
 52A–52E (and the routes of appeal in PD 52A / the Access to Justice Act 1999
 (Destination of Appeals) Order 2016) are out of scope, so the court *to*
 which an appeal lies is an input, never computed.
@@ -78,8 +78,8 @@ Checked 14 December 2026 against the legislation.gov.uk revised text of
 Part 52 ("up to date with all changes known to be in force on or before
 14 December 2026"). Its "outstanding changes" box lists only rr 77.1A(c)
 and 77.2A (S.I. 2026/97), which are not in Part 52. Differences from the
-justice.gov.uk page (updated 1 October 2023, but already carrying the
-2024–2026 amendments) and changes made:
+justice.gov.uk page (updated 1 October 2023, but carrying the
+2024–2026 amendments):
 
 * r 52.3(2)–(3): legislation.gov.uk has the words "or the appeal is of a
   decision that is within rule 62.10A" in r 52.3(2) (inserted 1.10.2026 by
@@ -88,23 +88,24 @@ justice.gov.uk page (updated 1 October 2023, but already carrying the
   r 52.3(2) (QA note: B2, justice.gov.uk error). The words are not in
   r 52.3(3), which therefore still offers a further application to the
   appeal court for a r 62.10A decision (QA note: A3). Modelled as in
-  legislation.gov.uk: new `venueAllowedArb`, and
-  `furtherApplicationAvailable` no longer depends on its (retained)
+  legislation.gov.uk: `venueAllowedArb`, and
+  `furtherApplicationAvailable` does not depend on its
   r 62.10A argument.
 * r 52.4(4): "Business and Property Division" (S.I. 2026/817, r 11(2),
   1.10.2026; justice.gov.uk: "Business and Property Division lists",
   keeping the word "lists" that the substitution removed: QA note B2);
-  docstring only.
+  no effect on the model.
 * r 52.3A(2): omitted 1.10.2024 (S.I. 2024/839, r 13(2)); the
-  justice.gov.uk page already omits it and the model never used it.
+  justice.gov.uk page omits it and the model does not use it.
 * r 52.11(3) (in `JudicialReview.lean`): legislation.gov.uk still refers to
   "the test for the grant of permission to appeal under rule 52.6(2)"; the
-  existing modelling choice (use the r 52.6(1) test) stands (QA note: A1;
+  modelling choice uses the r 52.6(1) test (QA note: A1;
   present in S.I. 2016/788, Sch, as made).
 * r 52.12(2) "Except where rule 62.10A(3) applies" (words substituted
   1.10.2026 by S.I. 2026/817, r 11(3)) and r 52.12(3) as amended by
-  S.I. 2025/893 (1.10.2025): same on both sites; no change.
-* r 52.22(1), r 52.24(1): punctuation only ("; or" / "or" moved); no change.
+  S.I. 2025/893 (1.10.2025): same on both sites; no effect on the model.
+* r 52.22(1), r 52.24(1): punctuation only ("; or" / "or" moved); no effect
+  on the model.
 
 ## Reading "within n days of"
 
@@ -447,8 +448,8 @@ r 52.3(1)(c).
 Source check: r 52.3(3) as substituted by S.I. 2023/788, r 24(3)(c), reads
 "Unless the appeal is within paragraph (1)(c)"; the r 62.10A words inserted
 by S.I. 2026/817, r 11(1) are in r 52.3(2), not here (the justice.gov.uk page
-puts them in r 52.3(3)). The `within6210A` argument is kept so that the
-signature is stable, and no longer affects the result. (In practice a
+puts them in r 52.3(3)). The `within6210A` argument does not affect the
+result. (In practice a
 r 62.10A decision needs the permission of the court that made it, so no
 "further application" arises; but r 52.3(3) itself does not say so, and
 read literally it conflicts with r 62.10A(2): QA note A3.) -/
@@ -510,7 +511,7 @@ inductive Judge
   lists" with effect from 1 October 2026 by S.I. 2026/817, rr 1(4), 11(2)
   (the new Business and Property Division of the High Court). The
   justice.gov.uk page reads "Business and Property Division lists". The
-  class of judge is unchanged in the model. -/
+  substitution does not change the class of judge in the model. -/
   | specialistCircuitJudge
   | otherCircuitJudge
   | other

@@ -3,7 +3,9 @@ import CPR.Part08.Main
 /-!
 # CPR Part 55, Section III: interim possession orders (rr 55.20–55.28)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part55>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/55>
+(the definitive text, up to date to 12 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part55>
 (page "Updated: Sunday, 1 October 2023"). The status table for the whole of
 Part 55 is in `CPR/Part55/Main.lean`; this file type-checks on its own.
 

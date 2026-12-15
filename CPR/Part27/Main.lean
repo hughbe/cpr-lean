@@ -3,7 +3,9 @@ import CPR.Part26.Main
 /-!
 # CPR Part 27: The Small Claims Track
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part27>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/27>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part27>
 (page "Updated: Sunday, 1 October 2023").
 
 | Rule | Subject | Status |
@@ -76,7 +78,7 @@ from the justice.gov.uk page:
 The PD 51ZE small claims mediation pilot (22 May 2024 to 6 April 2027)
 adds r 27.8(7) and r 27.14(2A) for pilot claims. These are modelled
 separately at the end of the r 27.8 and r 27.14 sections (`pilot…`
-declarations), leaving the rule-text model unchanged. Source: PD 51ZE paras
+declarations), apart from the rule-text model. Source: PD 51ZE paras
 7–8, justice.gov.uk page "Updated: Thursday, 1 October 2026".
 -/
 

@@ -3,7 +3,9 @@ import CPR.Basic.Date
 /-!
 # CPR Part 37: Miscellaneous Provisions about Payments into Court
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part37>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/37>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part37>
 (page "Updated: Monday, 30 January 2017").
 
 | Rule | Subject | Status |
@@ -31,7 +33,7 @@ to r 37.3 (S.I. 2014/3299). Legislation.gov.uk also records that Part 37 is
 applied by various special administration rules, most recently S.I.
 2025/1135 (not altering the text). One numbering point: legislation.gov.uk
 prints r 37.3 as a single unnumbered paragraph with limbs (a) and (b),
-where the justice.gov.uk page shows "37.3(1)"; docstrings now cite
+where the justice.gov.uk page shows "37.3(1)"; docstrings cite
 "r 37.3(a)/(b)".
 -/
 

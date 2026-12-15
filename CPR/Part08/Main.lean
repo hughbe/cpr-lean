@@ -3,11 +3,10 @@ import CPR.Part12.DefaultJudgment
 /-!
 # CPR Part 8: alternative procedure for claims
 
-Source: first written from
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/8>, whose text is
+modelled, compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part08>, page
-"Updated: Saturday, 6 April 2024"; re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/8> (see "Source check"),
-whose text is modelled.
+"Updated: Saturday, 6 April 2024" (see "Source check").
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -30,16 +29,16 @@ Checked 14 December 2026 against legislation.gov.uk (SI 1998/3132, Part 8
 Part 77). The 2023–2026 amendments to Part 8 are:
 
 * r 8.7 and its heading: "counterclaim or other additional claim"
-  (6.4.2023, S.I. 2023/105 r 7(2)–(3)) — already modelled;
+  (6.4.2023, S.I. 2023/105 r 7(2)–(3)) — modelled;
 * r 8.9(b)(i): "rule 14.2 does not apply" (6.4.2024, S.I. 2024/106 r 3) —
   see below;
 * r 8.2 renumbered r 8.2(1), r 8.2(2) inserted (rr 7.5 and 7.6 apply to
   service of the claim form) and words omitted; r 8.5(3) words inserted
   (time for evidence where jurisdiction is to be contested); r 8.5(4) words
-  substituted (1.10.2025, S.I. 2025/893 r 5) — already modelled
+  substituted (1.10.2025, S.I. 2025/893 r 5) — modelled
   (`serviceStepDeadline`, `defendantEvidenceDeadline`);
 * r 8.8(2) cross-reference note now "Rule 8.1(4)" (1.10.2026, S.I. 2026/817
-  r 6) — a note only, already as modelled.
+  r 6) — a note only, as modelled.
 
 The one difference between the two sources is r 8.9(b)(i): justice.gov.uk
 prints "rule 14.2 does apply"; legislation.gov.uk reads "rule 14.2 does not
@@ -48,10 +47,9 @@ to 14.7 do" and never touched "not", so the justice.gov.uk text never was
 the law (QA note: B2; justice.gov.uk error, not a problem in the rules).
 r 14.2(4)–(5) is the rule under which the claimant files a request
 for judgment on an admission, so the legislation.gov.uk text is the one that
-fits the "therefore" of r 8.9(b). The model already treated judgment by
-request on an admission as unavailable; only the docstring of
-`appliesInPart8` changes and the theorem `no_judgment_on_admission` is
-added. Otherwise no differences of substance.
+fits the "therefore" of r 8.9(b). The model treats judgment by request on
+an admission as unavailable (`appliesInPart8`, theorem
+`no_judgment_on_admission`). Otherwise no differences of substance.
 
 The legislation.gov.uk contents table has no entry for r 8.2A (QA note: A1,
 minor; justice.gov.uk lists it).
@@ -602,8 +600,8 @@ inductive Provision
 Source check: r 8.9(b)(i) reads "rule 14.2 does not apply" on
 legislation.gov.uk (words substituted (6.4.2024) by S.I. 2024/106 r 3);
 justice.gov.uk drops the "not", which is a justice.gov.uk error, not a slip
-in the rules (QA note: B2). The earlier modelling choice (judgment by
-request on an admission is unavailable) is now simply the rule text. -/
+in the rules (QA note: B2). The model follows the rule text: judgment by
+request on an admission is unavailable. -/
 def appliesInPart8 : Provision → Bool
   | .part12DefaultJudgment => false
   | .part15Defence => false

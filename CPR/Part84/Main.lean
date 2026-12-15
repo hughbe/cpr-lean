@@ -4,10 +4,10 @@ import CPR.Part23.Main
 /-!
 # CPR Part 84: Enforcement by Taking Control of Goods
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-84enforcement-by-taking-control-of-goods>
-(page "Updated: Monday, 14 August 2023"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/84> (up to date to
-14 December 2026). The legislation.gov.uk text is modelled. The rule text is
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/84> (up to date to
+14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-84enforcement-by-taking-control-of-goods>
+(page "Updated: Monday, 14 August 2023"). The legislation.gov.uk text is modelled. The rule text is
 word-for-word the same on both sites; the only differences are cosmetic:
 
 * r 84.7: legislation.gov.uk prints "those Regulations-—" (stray hyphen

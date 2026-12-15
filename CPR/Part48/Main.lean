@@ -3,7 +3,9 @@ import CPR.Basic.Date
 /-!
 # CPR Part 48: Part 2 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012 relating to civil litigation funding and costs — transitional provision in relation to pre-commencement funding arrangements
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-48-part-2of-the-legal-aid,-sentencing-and-punishment-of-offenders-act-2012-relating-to-civil-litigation-funding-and-costs-transitional-provision-in-relation-to-pre-commencement-funding-arrangements>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/48>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-48-part-2of-the-legal-aid,-sentencing-and-punishment-of-offenders-act-2012-relating-to-civil-litigation-funding-and-costs-transitional-provision-in-relation-to-pre-commencement-funding-arrangements>
 (page "Updated: Monday, 30 January 2017").
 
 LASPO 2012 ss 44 and 46 ended the recovery from the paying party of
@@ -44,14 +46,11 @@ commencement notes and orders on legislation.gov.uk: insolvency-related
 proceedings 6 April 2016 for both ss 44 and 46 (S.I. 2016/345); publication
 and privacy proceedings 6 April 2019 for s 44 only (S.I. 2018/1287), s 46
 not in force; mesothelioma claims neither in force. Because the sections
-came in on different dates (or not at all), the model now keeps a separate
+came in on different dates (or not at all), the model keeps a separate
 optional date for each section (`CommencementDates`), `cutOff` returns an
 `Option Date` (the s 44 date) and `cutOffInsurance` gives the s 46 date;
 `laspoRelevantDates` records the actual dates and `illustrativeDates` is
-kept as an alias. Statements of `cutOff_general`,
-`not_preCommencement_after_cutOff` and `cfa_general_needs_early_services`
-changed accordingly; `mesothelioma_always_pre` and
-`publication_insurance_always_pre` are new.
+an alias for it.
 -/
 
 namespace CPR
@@ -276,19 +275,14 @@ def regime (rd : RelevantDates) (p : Proceedings) (a : Arrangement) : Regime :=
 /-! ## Theorems -/
 
 /-- **r 48.2(1)(a)**: in ordinary proceedings the cut-off is 1 April 2013,
-whatever the relevant dates are, for CFAs and insurance alike.
-
-Source check: statement changed (14 Dec 2026) because cut-offs are now
-`Option Date` (see `CommencementDates`). -/
+whatever the relevant dates are, for CFAs and insurance alike. -/
 theorem cutOff_general (rd : RelevantDates) :
     cutOff rd .general = some (Date.ofYMD 2013 4 1) ∧
       cutOffInsurance rd .general = some (Date.ofYMD 2013 4 1) := ⟨rfl, rfl⟩
 
 /-- **r 48.2(1)(a)–(b)**: nothing made on or after the cut-off for the
-proceedings is a pre-commencement funding arrangement.
-
-Source check: statement changed (14 Dec 2026): the cut-off must exist
-(the relevant section must be in force for the proceedings). -/
+proceedings is a pre-commencement funding arrangement. The cut-off must
+exist (the relevant section must be in force for the proceedings). -/
 theorem not_preCommencement_after_cutOff (rd : RelevantDates) (c : Category) (a : Arrangement)
     (d co : Date)
     (ha : (a = .cfa d true none ∨ a = .cfa d false none) ∧ cutOff rd c = some co ∨
@@ -300,9 +294,7 @@ theorem not_preCommencement_after_cutOff (rd : RelevantDates) (c : Category) (a 
 
 /-- **r 48.2(1)(a)(i)(bb)**: a CFA entered into before the cut-off but not
 specifically for the matter qualifies only if services were provided under
-it in connection with the matter before the cut-off.
-
-Source check: statement changed (14 Dec 2026) to the `Option` cut-off. -/
+it in connection with the matter before the cut-off. -/
 theorem cfa_general_needs_early_services (rd : RelevantDates) (c : Category) (e : Date)
     (he : beforeCutOff e (cutOff rd c) = true) (s : Option Date) :
     isPreCommencement rd c (.cfa e false s) = s.any (fun x => beforeCutOff x (cutOff rd c)) := by
@@ -326,16 +318,13 @@ to LASPO ss 44 and 46 on legislation.gov.uk (checked 14 Dec 2026):
 * publication and privacy proceedings: s 44 in force 6 April 2019 (LASPO
   (Commencement No. 13) Order 2018, S.I. 2018/1287, art 2); s 46 not in
   force for them;
-* mesothelioma claims: neither s 44 nor s 46 in force.
-
-Source check: replaces the earlier illustrative dates (6 April 2016 /
-6 April 2019 / 6 April 2022 for both sections). -/
+* mesothelioma claims: neither s 44 nor s 46 in force. -/
 def laspoRelevantDates : RelevantDates :=
   ⟨⟨some (Date.ofYMD 2016 4 6), some (Date.ofYMD 2016 4 6)⟩,
    ⟨some (Date.ofYMD 2019 4 6), none⟩,
    ⟨none, none⟩⟩
 
-/-- Kept for name stability: now the actual dates `laspoRelevantDates`. -/
+/-- An alias for the actual dates `laspoRelevantDates`. -/
 abbrev illustrativeDates : RelevantDates := laspoRelevantDates
 
 /-- With the actual dates, a CFA made specifically for the matter, or an

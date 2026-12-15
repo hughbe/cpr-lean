@@ -6,7 +6,9 @@ import CPR.Part12.DefaultJudgment
 rr 12.2 and 12.3 (with r 6.17(2)(a)) are in `CPR/Part12/DefaultJudgment.lean`;
 this file covers the rest of the Part.
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part12>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/12>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part12>
 (page "Updated: Friday, 17 November 2023"). The page has rules 12.1–12.12
 only: there is no r 12.5A or r 12.13, r 12.6 is "County Court money claims"
 and interest is r 12.7.
@@ -34,14 +36,14 @@ changes known to be in force on or before 14 December 2026"; Part 12 as
 substituted by S.I. 2022/101, amended by S.I. 2022/783, S.I. 2023/105 and
 S.I. 2023/788). The page's "outstanding changes" box lists only the insertion
 of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch Part 12. No
-differences of substance from the justice.gov.uk text this file and
-`DefaultJudgment.lean` were written from; that text already has the 2023
+differences of substance from the justice.gov.uk text (for this file and
+`DefaultJudgment.lean`); that text already has the 2023
 amendments ("at the time the court is considering the issue" in r 12.3(3),
 S.I. 2023/105; "admitted liability to pay all the money claimed ..." in
 r 12.3(3)(c)(ii) and r 12.12(6)(d), S.I. 2023/788). The only wording
 difference is r 12.12(6)(d): legislation.gov.uk reads "admitted liability to
 pay all the money claimed and requested time to pay" where justice.gov.uk
-has "but has requested"; `courtSatisfied` already models it that way. The
+has "but has requested"; `courtSatisfied` models it that way. The
 legislation.gov.uk words are exactly those substituted by S.I. 2023/788
 r 5(2), so the justice.gov.uk wording never was the law (QA note: B2; same
 meaning).

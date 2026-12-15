@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 21: Children and Protected Parties
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part21>,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/21>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part21>,
 page "Updated: Sunday, 1 October 2023".
 
 | Rule  | Subject                                                     | Status |
@@ -41,16 +43,15 @@ the justice.gov.uk text:
 * **r 21.12(7)** opens "Subject to paragraph (8)" (S.I. 2023/105
   r 14(13)(f)); justice.gov.uk prints "paragraph (7)", which pairs the new
   numbering with the old cross-reference and never was the law (QA note:
-  B2; justice.gov.uk error, not a slip in the rules). The earlier
-  `Modelling choice:` treating this as a slip is replaced by a `Source check:`
-  note; the caps still apply together, now as the text requires.
+  B2; justice.gov.uk error, not a slip in the rules). The caps apply
+  together, as the text requires (`withinBothCaps`).
 * **r 21.12(8)**: the base for the 25% costs cap is general damages for
   PSLA plus damages for past financial loss "net of any sums recoverable by
   the Compensation Recovery Unit of the Department for Work and Pensions"
   (closing words of para (8), kept when S.I. 2023/105 r 14(13)(g)
   substituted "past financial loss" in sub-para (b)). justice.gov.uk omits
-  these words, so its text never was the law (QA note: B2). Added `withinCostsCapNet`; `withinCostsCap` is kept (same
-  signature) as the case with nothing recoverable by the CRU
+  these words, so its text never was the law (QA note: B2). `withinCostsCapNet` models the net base;
+  `withinCostsCap` is the case with nothing recoverable by the CRU
   (`withinCostsCapNet_zero`).
 * Verbal only: r 21.8(3)(a) "or appearing to act as such"; r 21.9(4)(a)
   "his litigation friend"; r 21.12(5) "rule 44.4(3) and rule 46.9";

@@ -4,11 +4,11 @@ import CPR.Part16.Main
 /-!
 # CPR Part 63A: Financial List
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/financial-list>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/63A> (stated to be up to
+date to 14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/financial-list>
 (page "Updated: Monday, 30 January 2017"; the conventional URL `…/rules/part63a`
-returns 404 and the index links to this one), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/63A> (stated to be up to
-date to 14 December 2026). The legislation.gov.uk text is modelled. The
+returns 404 and the index links to this one). The legislation.gov.uk text is modelled. The
 justice.gov.uk text already carries the 1 October 2026 amendments of
 S.I. 2026/817 ("must", "Business and Property Division", "President of the
 Business and Property Division"; "judge" in r 63A.4(3) without the omitted

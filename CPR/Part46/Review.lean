@@ -4,7 +4,9 @@ import CPR.Part02.Time
 # CPR Part 46, Sections V–IX: judicial review, IPEC, environmental review
 # and Aarhus Convention costs (rr 46.15–46.28)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-46-costs-special-cases>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/46>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-46-costs-special-cases>
 (page "Updated: Sunday, 1 October 2023"); the IPEC stage maxima are from
 Practice Direction 46 para 11.1, Tables A and B (page "Updated: Saturday,
 6 April 2024"), because r 46.21(3) cannot be applied without them.
@@ -21,10 +23,9 @@ Checked 14 December 2026 against
 modelled here (Section IX inserted by S.I. 2023/572 r 16(6), 1 October 2023).
 r 46.23(4)(a) still reads "an order under paragraph (2)" on
 legislation.gov.uk (QA note: A1; present in S.I. 2022/783 r 18(2) as made),
-so the modelling choice below stands. The IPEC overall
+as in the modelling choice below. The IPEC overall
 caps (r 46.21(1): £60,000 / £30,000) and the PD 46 para 11.1 Tables A and B
-were rechecked against the current PD 46 page: unchanged. No definition or
-theorem changed.
+match the current PD 46 page.
 
 The Section V–IX sections are each in their own namespace (`Interveners`,
 `CostsCapping`, `IPEC`, `EnvironmentalReview`, `Aarhus`) so that nothing here

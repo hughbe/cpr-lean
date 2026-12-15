@@ -4,10 +4,10 @@ import CPR.Part02.Interpretation
 /-!
 # CPR Part 73: Charging Orders, Stop Orders and Stop Notices
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part73>
-(page "Updated: Monday, 14 August 2023"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/73> (stated to be up to
-date to 14 December 2026). The two texts agree in substance; the differences
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/73> (stated to be up to
+date to 14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part73>
+(page "Updated: Monday, 14 August 2023"). The two texts agree in substance; the differences
 are listed at the end of this docstring.
 
 The order for sale which older editions numbered r 73.10 has been r 73.10C

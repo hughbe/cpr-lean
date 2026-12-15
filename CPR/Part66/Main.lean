@@ -5,10 +5,10 @@ import CPR.Part24.Main
 # CPR Part 66: Crown Proceedings
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part66>
-  (page "Updated: Thursday, 6 April 2023");
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/66> (up to date to
   14 December 2026). **This file models the legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part66>
+  (page "Updated: Thursday, 6 April 2023").
 
 Differences: none of substance. justice.gov.uk prints r 66.6(1)(b) as
 "Omitted" where legislation.gov.uk shows it as omitted (22 April 2014);

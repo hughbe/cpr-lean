@@ -5,7 +5,9 @@ import CPR.Part21.Main
 /-!
 # CPR Part 46: Costs – Special Cases
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-46-costs-special-cases>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/46>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-46-costs-special-cases>
 (page "Updated: Sunday, 1 October 2023"). Practice Direction 46 (page
 "Updated: Saturday, 6 April 2024") is used only where a rule cannot be applied
 without it: the hourly rate of r 46.5(4)(b) (PD 46 para 3.4), the stage
@@ -76,23 +78,23 @@ Checked 14 December 2026 against
 all changes known to be in force on or before 14 December 2026"; the
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
 rr 77.1A(c) and 77.2A, which do not touch Part 46). The justice.gov.uk text
-served on 14 December 2026 already contains every amendment shown on
+served on 14 December 2026 contains every amendment shown on
 legislation.gov.uk (despite its 2023 footer); no differences of substance.
-Recent amendments, already modelled: r 46.2(3) (rr 19.4, 20.7 disapplied for
+Recent amendments, all modelled: r 46.2(3) (rr 19.4, 20.7 disapplied for
 joinder for costs only), S.I. 2025/893 r 8, 1 October 2025; r 46.7(1) and
 r 46.14(5) wording, S.I. 2024/839 r 12, 1 October 2024; r 46.4(2)(b)(ii)
 ("Section IV" of Part 45), rr 46.11, 46.12 and 46.13(2) omitted and
 Section IX (Aarhus) inserted, S.I. 2023/572 r 16, 1 October 2023 (statuses
-above now name the instrument).
+above name the instrument).
 
 PD 46 (justice.gov.uk page footer still "Updated: Saturday, 6 April 2024",
 text current): the £24 figure in para 3.4 was substituted for £19 by the
 186th Practice Direction Update (signed 16 July 2025), in force 1 October
 2025, with a transitional provision: the new figure "applies only to an
 amount for the time reasonably spent by a self represented litigant doing
-the work ... on or after" that date. That transitional is now modelled
+the work ... on or after" that date. That transitional is modelled
 (`lipHourlyRateOn`, `WorkItem.amountOn`); `lipHourlyRate` (£24) and
-`WorkItem.amount` are unchanged. The PD 46 page shows £24 with no note of
+`WorkItem.amount` use the current figure. The PD 46 page shows £24 with no note of
 the transitional provision (QA note: B1).
 None of the 187th–199th PD Updates amends
 PD 46 para 3.4 or the IPEC tables of para 11.1.
@@ -103,7 +105,7 @@ namespace Part46
 
 open Date Part02
 
-/-! ## Local stand-ins (Parts 44 and 47 are not built) -/
+/-! ## Local stand-ins (Parts 44 and 47 are not imported) -/
 
 /-- r 44.3: the two bases of assessment (local stand-in for Part 44). -/
 inductive Basis

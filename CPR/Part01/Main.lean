@@ -1,7 +1,9 @@
 /-!
 # CPR Part 1: The Overriding Objective
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part01>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/1>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part01>
 (page "Updated: Tuesday, 1 October 2024").
 
 Part 1 states the purpose of the whole code rather than any procedure, so

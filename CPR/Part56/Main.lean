@@ -3,9 +3,9 @@ import CPR.Part08.Main
 /-!
 # CPR Part 56: landlord and tenant claims and miscellaneous provisions about land and claims under the Renting Homes (Wales) Act 2016
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part56>
-(page "Updated: Sunday, 1 October 2023"), re-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/56> (see "Source check").
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/56> (see "Source check"), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part56>
+(page "Updated: Sunday, 1 October 2023").
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -40,7 +40,7 @@ substance**, except:
   justice.gov.uk and the amending S.I. 2009/3390, r 31(a), as made, say
   "Practice Direction 56". This is a legislation.gov.uk editorial error,
   probably taken from r 30 of the same instrument, which substitutes
-  "Practice Direction 55A" in Part 55 (QA note: A4). Kept as PD 56 (see
+  "Practice Direction 55A" in Part 55 (QA note: A4). Modelled as PD 56 (see
   `Start.proper`); structural.
 * r 56.2(4) (omitted 1.6.2004) appears as an omitted paragraph on
   legislation.gov.uk only.
@@ -48,8 +48,8 @@ substance**, except:
   (legislation.gov.uk and S.I. 2022/783) where justice.gov.uk shows
   "116(2)" and "78(3)": the footnote markers "(b)" and "(c)" of the printed
   S.I. rendered as plain-text subsection numbers, so the page cites
-  provisions the rule does not (QA note: B2). Docstrings corrected; the
-  model is unchanged.
+  provisions the rule does not (QA note: B2). The docstrings follow
+  legislation.gov.uk; no effect on the model.
 * Contents table: legislation.gov.uk still gives the pre-2004 entry
   "Claims under section 24 of the Landlord and Tenant Act 1954" for r 56.3,
   because S.I. 2004/1306, r 16, which substituted r 56.3 with its present
@@ -325,7 +325,7 @@ structure RHWClaim where
   Source check: legislation.gov.uk and S.I. 2022/783 as made read
   "section 78"; the justice.gov.uk page prints "section 78(3)", turning the
   S.I.'s footnote marker into a subsection number (QA note: B2). The field
-  name is kept for stability. -/
+  name follows the justice.gov.uk wording. -/
   appealS78_3 : Bool
   deriving DecidableEq, Repr
 

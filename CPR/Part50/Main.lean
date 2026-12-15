@@ -3,9 +3,9 @@ import CPR.Part02.Interpretation
 /-!
 # CPR Part 50: Application of the Schedules
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part50>
-(page "Updated: Monday, 30 January 2017"), checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/50>.
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/50>, compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part50>
+(page "Updated: Monday, 30 January 2017").
 
 What remains in the Schedules is taken from the revised text of
 <https://www.legislation.gov.uk/uksi/1998/3132/schedule/1> and
@@ -56,12 +56,12 @@ rr 77.1A(c) and 77.2A, S.I. 2026/97). Rule 50 has the same wording on both
 sites, except that in r 50(4)(c) legislation.gov.uk has "County Court"
 (substituted for "county court" on 22.4.2014 by S.I. 2014/407), which the
 justice.gov.uk page does not show (QA note: B1). Both sites print "Supreme
-Court Act 1981" in r 50(7)(a) (see `Origin.theAct`). Changes:
+Court Act 1981" in r 50(7)(a) (see `Origin.theAct`). Further points:
 
-* `InForceOrder.rulesInForce` for CCR Order 28 now includes r A1
+* `InForceOrder.rulesInForce` for CCR Order 28 includes r A1
   (interpretation, inserted 6.4.2014 by S.I. 2014/407, r 40(a)), which is in
-  force on legislation.gov.uk and was missing.
-* The set of Orders with rules in force is confirmed: RSC Orders 79, 109 and
+  force on legislation.gov.uk.
+* The Orders with rules in force are RSC Orders 79, 109 and
   115 and CCR Orders 1, 28, 39, 44 and 49. No Order was revoked or added
   between 2023 and 2026.
 * 2023–2026 amendments to the remaining Orders are to their content, which
@@ -328,8 +328,7 @@ def rulesInForce : InForceOrder → Option (List String)
   | rsc109 => some ["1", "2", "3", "4"]
   | rsc115 => none
   | ccr1 => some ["6"]
-  -- Source check: r A1 (interpretation), inserted 6.4.2014 by S.I. 2014/407,
-  -- r 40(a), was missing from the first version of this list.
+  -- r A1 (interpretation) was inserted 6.4.2014 by S.I. 2014/407, r 40(a).
   | ccr28 => some ["A1", "1", "1A", "2", "3", "4", "5", "7", "8", "9", "10", "11", "13", "14"]
   | ccr39 => some ["1", "2", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13", "13A",
       "14", "16", "17", "18", "19"]

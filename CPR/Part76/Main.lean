@@ -5,11 +5,11 @@ import CPR.Part02.Time
 # CPR Part 76: Proceedings under the Prevention of Terrorism Act 2005
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part76>
-  (page "Updated: Monday, 30 January 2017");
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/76> (stated to be up to
   date with all changes in force on or before 14 December 2026). **This file
   models the legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part76>
+  (page "Updated: Monday, 30 January 2017").
 
 ## Status of the Part
 
@@ -101,8 +101,8 @@ the court's permission to withhold it and may not rely on it without a
 special advocate; the special advocate may not talk to the represented party
 once closed material is served; the court must hold an oral hearing on the
 Minister's objection unless one of three exceptions applies. These files
-cannot import each other until they are built, so each defines the pattern
-locally under its own namespace.
+do not import each other, so each defines the pattern locally under its own
+namespace.
 -/
 
 namespace CPR

@@ -1,7 +1,9 @@
 /-!
 # CPR Part 22: Statements of Truth
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part22>,
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/22>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part22>,
 page "Updated: Sunday, 1 October 2023".
 
 | Rule | Subject                                              | Status |

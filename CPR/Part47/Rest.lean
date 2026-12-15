@@ -3,10 +3,12 @@ import CPR.Part02.Time
 /-!
 # CPR Part 47, Sections V–VIII (rr 47.16–47.24)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-47-procedure-for-detailed-assessment>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/47>
+(the definitive text, up to date to 11 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-47-procedure-for-detailed-assessment>
 (page "Updated: Wednesday, 6 April 2022").
 
-Split out of `CPR/Part47/Main.lean` for length; this file type-checks on its
+Separate from `CPR/Part47/Main.lean` for length; this file type-checks on its
 own. The rule-status table for the whole Part is in `Main.lean`; the rules
 in this file are:
 
@@ -28,7 +30,6 @@ Source check (14 December 2026): rr 47.16–47.24 compared with
 <https://www.legislation.gov.uk/uksi/1998/3132/part/47> (current to
 11 December 2026): no differences of substance. r 47.18(5) still reads
 "Where paragraph (3) does not apply" there; see `LegalAidRequest.firstStep`.
-No definition or theorem changed.
 -/
 
 namespace CPR
@@ -308,7 +309,7 @@ def OtherOrderFactors.reduction (f : OtherOrderFactors) : Nat := f.billClaimed -
 
 /-! ### r 47.20(4) and (7): Part 36 in detailed assessment
 
-Part 36 is being formalised in parallel and is not importable, so this is a
+Part 36 is not importable, so this is a
 **local stand-in** for the parts that r 47.20(4) modifies: r 36.11(3)(d)
 (permission to accept while a trial is in progress), r 36.14(7)
 (non-payment after acceptance), and r 36.17(1)–(4), (7)(a), (7)(c) (costs

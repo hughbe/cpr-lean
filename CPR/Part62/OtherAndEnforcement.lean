@@ -7,8 +7,7 @@ Section II (rr 62.11–62.16: claims under the "old law", the 1950, 1975 and
 1979 Acts) and Section III (rr 62.17–62.21: enforcement). The module
 docstring of `CPR.Part62.Main` holds the source, the comparison with
 justice.gov.uk and the rule-status table for the whole Part. This file
-type-checks on its own (it does not import `CPR.Part62.Main`, which is not yet
-built).
+type-checks on its own (it does not import `CPR.Part62.Main`).
 -/
 
 namespace CPR

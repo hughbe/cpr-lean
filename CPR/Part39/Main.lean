@@ -4,7 +4,9 @@ import CPR.Part13.Main
 /-!
 # CPR Part 39: Miscellaneous Provisions relating to Hearings
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part39>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/39>
+(the definitive text, up to date to 13 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part39>
 (page "Updated: Sunday, 1 October 2023").
 
 | Rule | Subject | Status |
@@ -42,8 +44,7 @@ justice.gov.uk page (1 October 2023):
   person if necessary "to protect the interests of any person" (substituted
   by S.I. 2023/788 r 21(2)); the justice.gov.uk page reads "of that person".
   The person protected need not be the person whose identity is withheld.
-  `AnonymityApplication` docstrings corrected; its fields and `mustOrder`
-  are unchanged in form.
+  The `AnonymityApplication` docstrings follow legislation.gov.uk.
 * r 39.4: the descriptive parentheticals differ slightly (legislation.gov.uk:
   r 28.5 "fixing or confirming the trial date and giving directions", with
   words omitted by S.I. 2023/572 r 13(b)); the cross-references (rr 28.5,

@@ -5,10 +5,10 @@ import CPR.Part25.PaymentsAndSecurity
 /-!
 # CPR Part 74: Enforcement of Judgments in Different Jurisdictions
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part74>
-(page "Updated: Wednesday, 14 April 2021"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/74> (stated to be up to
-date to 14 December 2026). Where they differ the legislation.gov.uk text is
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/74> (stated to be up to
+date to 14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part74>
+(page "Updated: Wednesday, 14 April 2021"). Where they differ the legislation.gov.uk text is
 modelled; the differences are listed at the end of this docstring.
 
 Sections on the page: I (foreign judgments registered in England and Wales,

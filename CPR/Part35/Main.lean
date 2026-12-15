@@ -3,7 +3,9 @@ import CPR.Part03.Main
 /-!
 # CPR Part 35: Experts and Assessors
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part35>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/35>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part35>
 (page "Updated: Monday, 31 May 2021").
 
 | Rule | Subject | Status |
@@ -27,7 +29,7 @@ Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part35>
 Counts: 14 formalised (r 35.4 takes the protocol definitions of (3G) as
 inputs, and its (4) is structural), 1 structural (r 35.1).
 
-Tracks are taken from `Part03.Track` (Part 26 is not yet built).
+Tracks are taken from `Part03.Track` (Part 26 is not imported).
 
 ## Source check
 

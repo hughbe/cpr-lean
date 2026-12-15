@@ -3,11 +3,13 @@ import CPR.Part02.Time
 /-!
 # CPR Part 45, Sections IV and V: the low value personal injury Protocols
 
-Sources: Part 45 (page "Updated: Saturday, 6 April 2024") and PD 45 Tables
+Sources: Part 45 on legislation.gov.uk (up to date to 14 December 2026),
+compared with the justice.gov.uk Part 45 page ("Updated: Saturday, 6 April
+2024"), and PD 45 Tables
 10–11 (page "Updated: Thursday, 28 March 2024"); see `CPR/Part45/Main.lean`
 for URLs and the rule-status table of the whole Part. This file type-checks
-on its own. Re-checked 14 Dec 2026 against legislation.gov.uk and the
-current PD 45 page: no difference of substance in Sections IV–V or
+on its own. Compared on 14 December 2026
+(both sites and the PD 45 page): no difference of substance in Sections IV–V or
 Tables 10–11 (r 45.40(3) reads "determine", as substituted by S.I. 2024/839
 r 11(5); r 45.37 still numbers both limbs "(i)", as in S.I. 2023/572 Sch 3
 as made: QA note A1).

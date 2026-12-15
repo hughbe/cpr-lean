@@ -62,8 +62,8 @@ appeal or review. `ApplicableDate` models only the amended s 70(3A).
 | r 62.17 | Section III scope | formalised |
 | r 62.18 | Enforcement: without notice; evidence; service of order; 14 days to set aside; statements | formalised ((2), (4), (8) structural) |
 | r 62.19 | Statement of interest on awards | formalised |
-| r 62.20 | Registration of foreign awards (Part 74 applied) | formalised (conditions only; Part 74 not built) |
-| r 62.21 | ICSID awards: Part 74 applied; Part 8; evidence; stay | formalised (Part 74 not built) |
+| r 62.20 | Registration of foreign awards (Part 74 applied) | formalised (conditions only; Part 74 not imported) |
+| r 62.21 | ICSID awards: Part 74 applied; Part 8; evidence; stay | formalised (Part 74 not imported) |
 
 Counts: 22 formalised, 0 partial, 0 structural, 0 omitted (sub-paragraphs
 noted as structural carry no deeper content).

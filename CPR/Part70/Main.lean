@@ -4,10 +4,10 @@ import CPR.Part40.Main
 /-!
 # CPR Part 70: General Rules about Enforcement of Judgments and Orders
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part70>
-(page "Updated: Tuesday, 6 April 2021"), cross-checked against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/70> (up to date to
-14 December 2026). The legislation.gov.uk text is modelled. Differences:
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/70> (up to date to
+14 December 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part70>
+(page "Updated: Tuesday, 6 April 2021"). The legislation.gov.uk text is modelled. Differences:
 
 * rr 70.2(1), 70.5(2A)(b), (5) and (8): justice.gov.uk says "Practice
   Direction 70"; legislation.gov.uk says "Practice Direction 70A"

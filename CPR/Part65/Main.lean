@@ -9,11 +9,11 @@ periods shared by the whole Part. Sections VI–IX (rr 65.31–65.55) are in
 `CPR/Part65/Injunctions.lean`, which imports this file.
 
 Sources:
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part65>
-  (page "Updated: Sunday, 1 October 2023", although it already carries
-  Section IX, inserted with effect from 26 October 2026);
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/65> (up to date to
   14 December 2026). **This file models the legislation.gov.uk text.**
+* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part65>
+  (page "Updated: Sunday, 1 October 2023", although it already carries
+  Section IX, inserted with effect from 26 October 2026).
 
 Differences between the two (justice.gov.uk → legislation.gov.uk):
 * r 65.10(2) ("CCR Order 29, rule 1 shall apply …") is still printed on

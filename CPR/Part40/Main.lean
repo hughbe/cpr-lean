@@ -3,7 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 40: Judgments, Orders, Sale of Land etc.
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part40>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/40>
+(the definitive text, up to date to 12 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part40>
 (page "Updated: Sunday, 1 October 2023").
 
 | Rule | Subject | Status |

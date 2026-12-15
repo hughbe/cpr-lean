@@ -4,7 +4,9 @@ import CPR.Part12.DefaultJudgment
 /-!
 # CPR Part 15: Defence and Reply (rr 15.1–15.3, 15.6–15.11)
 
-Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part15>
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/15>
+(the definitive text, up to date to 14 Dec 2026), compared with
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part15>
 (page "Updated: Saturday, 6 April 2024").
 
 rr 15.4–15.5 are in `CPR/Part15/Defence.lean`; this file covers the rest of
@@ -35,8 +37,8 @@ substituted by S.I. 2022/783, with r 15.7 amended by S.I. 2023/105 and the
 r 15.4(2) cross-reference to r 24.4(4) substituted by S.I. 2024/106). The
 page's "outstanding changes" box lists only the insertion of rr 77.1A(c) and
 77.2A by S.I. 2026/97, which do not touch Part 15. No differences of
-substance from the justice.gov.uk text this file and `Defence.lean`
-(rr 15.4–15.5) were written from.
+substance from the justice.gov.uk text (for this file and `Defence.lean`,
+rr 15.4–15.5).
 -/
 
 namespace CPR

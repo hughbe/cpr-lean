@@ -4,15 +4,15 @@ import CPR.Part03.Main
 # CPR Part 45, Sections VI and VII: fixed recoverable costs in the fast track and the intermediate track
 
 Sources:
-* Rules: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part45-fixed-costs>,
-  page "Updated: Saturday, 6 April 2024"; re-checked 14 Dec 2026 against
-  legislation.gov.uk (no difference of substance in Sections VI–VII; see the
-  Source check in `CPR/Part45/Main.lean`).
+* Rules: <https://www.legislation.gov.uk/uksi/1998/3132/part/45> (up to date to 14 December 2026),
+  compared with
+  <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part45-fixed-costs>
+  (page "Updated: Saturday, 6 April 2024"): no difference of substance in
+  Sections VI–VII; see the Source check in `CPR/Part45/Main.lean`.
 * Tables: Practice Direction 45 – Tables of Fixed Costs (2024),
   <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part45-fixed-costs/practice-direction-45-fixed-costs>,
   page "Updated: Thursday, 28 March 2024" (Tables 1, 12, 13 and 14
-  re-compared cell by cell with the page as served on 14 Dec 2026: no
-  change). The rules cannot be read without
+  match the page as served on 14 Dec 2026, cell by cell). The rules cannot be read without
   the tables (r 45.1(3), (7)(c)), so the tables are in scope.
 
 The rule-status table for the whole Part is in `CPR/Part45/Main.lean`. This
@@ -81,7 +81,7 @@ def permilleOf (rate x : Nat) : Nat := x * rate / 1000
 
 /-! ## Complexity bands (r 26.15, as used by Tables 12 and 14)
 
-Part 26 is not yet importable, so the four complexity bands are defined
+Part 26 is not imported, so the four complexity bands are defined
 locally. Which claims fall in which band (r 26.15 and its table) is a Part 26
 matter; here the band is an input. -/
 
@@ -1032,7 +1032,7 @@ assessing or determining a defendant's Table 12 / Table 14 costs.
 
 Source check: "or determining" was inserted in r 45.6(2) from 1 October 2024
 by S.I. 2024/839 r 11(3) (so the rule also governs Section X fixed costs
-determinations); no change to the computation. `nonMoney` says
+determinations); it does not affect the computation. `nonMoney` says
 whether the claim also (or only) includes a claim with no monetary value
 (r 45.6(3)(d)–(e)); the no-value amounts are those of r 45.45(1)(a)(ii)
 and r 45.50(2)(b)(ii).
