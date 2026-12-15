@@ -11,6 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check QA note data
+        run: python3 qa/check.py
+
+      - name: Check QA note page is up to date
+        run: python3 qa/build.py --check
+
       - name: Build library (toolchain from lean-toolchain)
         uses: leanprover/lean-action@v1
         with:
