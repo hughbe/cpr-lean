@@ -1,0 +1,10 @@
+- The justice.gov.uk footer dates do not show how current a page is. Many pages carry amendments made years after their "Updated" date, and some pages dated recently still show text revoked a decade ago ([Ministry of Justice entries](#moj)).
+- justice.gov.uk prints revoked text as if it were in force in places where a reader could be misled. Examples:
+  - r 6.37(5)(b) (old permission limbs);
+  - r 13.4(1)(c);
+  - r 30.2(2);
+  - r 31.23(2) (removed 2012);
+  - r 27.14(1) ("unless paragraph (5) applies");
+  - r 65.10(2);
+  - r 74.13(1)(d) (the LSC).
+- Practice Direction 51ZE (automatic referral of small claims to mediation, 22 May 2024 to 6 April 2027) changes how rr 26.6, 27.8, 27.14 and 45.13 apply. Neither site's Part 26 or 27 page mentions it (Annex A).

@@ -4,7 +4,8 @@ A formalisation of the Civil Procedure Rules 1998 (England and Wales) in
 Lean 4 (v4.37.0), using only Lean's core library (no Mathlib). Its purpose is
 quality assurance of the rules: writing each rule as a checked definition shows
 where the text has a drafting slip, a stale reference or an odd result. The
-findings are in [CPR-QA-Note.md](CPR-QA-Note.md).
+findings are in the QA note, [site/index.html](site/index.html): open it in a
+browser.
 
 ## Build and check
 
@@ -42,7 +43,8 @@ current a page is.
 
 ## Findings
 
-[CPR-QA-Note.md](CPR-QA-Note.md) lists every defect found, in three groups:
+The QA note, [site/index.html](site/index.html), lists every defect found, in
+three groups:
 
 - **for the Civil Procedure Rule Committee:** anomalies in effect, drafting
   slips, stale references and out-of-date contents tables in the official text;
@@ -51,9 +53,20 @@ current a page is.
 - **for the Ministry of Justice:** places where the justice.gov.uk pages
   differ from the official text.
 
-Each entry quotes the text, says what is wrong, suggests a fix, rates
+Each entry quotes the text with the suggested change marked in it (words to
+omit struck through, words to insert underlined), says what is wrong, rates
 confidence and, where the model shows the point, names the Lean definition or
-theorem.
+theorem. The page can be searched, filtered by Part and printed.
+
+The page is generated. Its source is `qa/entries.json` (one record per
+entry) and `qa/text/` (the introduction and annexes). After changing either:
+
+```bash
+python3 qa/check.py   # fields, markup, Lean pointers
+python3 qa/build.py   # writes site/index.html
+```
+
+CI fails if `site/index.html` is out of date.
 
 ## Layout
 
@@ -65,6 +78,8 @@ theorem.
 | `CPR/Examples.lean` | The worked examples printed in r 2.8, plus timelines that cross Christmas, Easter and leap years |
 | `CPR.lean` | Imports everything |
 | `CONVENTIONS.md` | House rules followed by every Part |
+| `qa/` | Source of the QA note: entries, text, template and build script |
+| `site/index.html` | The QA note (generated) |
 
 Parts are linked by import, not by copying. For example:
 

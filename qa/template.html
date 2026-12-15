@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPR QA note</title>
+<meta name="claude:search" content="A quality-assurance note on the Civil Procedure Rules 1998 for England and Wales, set as a legal document. Each entry shows the rule's official text with the suggested amendment marked up, deletions struck through and insertions underlined, with a one-line statement of the defect and reasoning beneath. Entries are grouped by who can act on them, filtered by Part or searched; supporting history folds away under each entry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d0e18);
+  --ink:light-dark(#14110f,#e9e7ef);
+  --soft:light-dark(#5b5753,#a6a3b3);
+  --rule:light-dark(#d9d6d1,#2b2d3d);
+  --pane:light-dark(#f6f5f2,#151726);
+  --acc:light-dark(#1d2bd8,#9aa4ff);
+  --acc-bg:light-dark(#eceefe,#1c2150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:inherit}
+code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+.ui,.src,.sum h2,.row a,.bar span,.row small,.key,.tools,.side,summary,dt,.navl,.fix span,.two b,th,.text .cap{font-family:Inter,system-ui,sans-serif}
+
+header{padding:clamp(28px,5vw,56px) 0 8px}
+h1{font-weight:500;font-size:clamp(32px,5vw,46px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lead{font-size:19px;max-width:40em;margin:0 0 10px}
+.src p{font-size:14px;line-height:1.5;color:var(--soft);margin:0 0 4px;max-width:52em}
+
+.sum{margin:28px 0 8px;border-top:1px solid var(--ink);padding-top:16px}
+.sum h2{font-weight:600;font-size:15px;line-height:1.4;margin:0 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 16px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row a{font-weight:500;font-size:15px;line-height:1.35;text-decoration:none}
+.row a:hover{text-decoration:underline}
+.bar{display:flex;gap:2px;height:22px}
+.bar span{background:var(--ink);color:var(--bg);font-weight:500;font-size:12px;line-height:22px;padding:0 6px;white-space:nowrap;overflow:hidden}
+.bar span:nth-child(2){opacity:.72}.bar span:nth-child(3){opacity:.5}
+.row small{grid-column:2;font-size:13px;line-height:1.4;color:var(--soft)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row small{grid-column:1}}
+.key{font-size:14px;line-height:1.6;margin:18px 0 0;color:var(--soft);max-width:52em}
+
+.points{margin:36px 0 0}
+.points h2{font-weight:500;font-size:clamp(24px,3.4vw,30px);line-height:1.15;margin:0 0 10px}
+.points>p{max-width:44em}
+.points ol{padding-left:1.6em;max-width:48em}
+.points li{margin:0 0 10px}
+.points li ul{margin:6px 0 0;padding-left:1.2em}
+.points li ul li{margin:0 0 2px}
+
+.navl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:30px 0 0;padding:12px 0 0;border-top:1px solid var(--ink);font-size:14px}
+.navl a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.navl a:hover{text-decoration:underline}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0 0;padding:12px 0 14px;border-bottom:1px solid var(--rule)}
+.tools label{font-weight:500;font-size:14px}
+#q,#part{font:16px Inter,system-ui,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink)}
+#q{width:min(100%,20em)}#part{width:min(100%,24em)}
+#q:focus-visible,#part:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#count{font-size:14px;color:var(--soft)}
+
+section.aud{padding-top:44px}
+section.aud>h2{font-weight:500;font-size:clamp(26px,3.8vw,34px);line-height:1.12;margin:0 0 6px}
+.blurb{margin:0 0 4px;max-width:44em;color:var(--soft);font-size:16px}
+section.grp{padding-top:22px}
+.gh{font-weight:600;font-size:20px;line-height:1.3;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.intro p,.prose p{max-width:44em;font-size:16px;margin:8px 0}
+.intro{color:var(--soft)}
+
+article{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 28px;padding:24px 0;border-top:1px solid var(--rule)}
+.gh+.intro+article,.gh+article{border-top:0}
+.side{font-size:14px;line-height:1.45}
+.side a.ref{display:block;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;margin-bottom:6px}
+.side a.ref:hover{text-decoration:underline}
+.side p{margin:0 0 3px;color:var(--soft)}
+.main{max-width:44em}
+article h3{font-weight:500;font-size:22px;line-height:1.25;margin:0 0 14px}
+@media(max-width:700px){article{grid-template-columns:minmax(0,1fr)}.side{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:8px}.side a.ref{margin:0}.side p{margin:0}}
+
+.text{background:var(--pane);border-left:3px solid var(--ink);padding:14px 18px;margin:0 0 14px;font-size:17px;overflow-wrap:break-word}
+.text p{margin:0 0 6px}.text p:last-child{margin:0}
+.text .i1{padding-left:1.6em}.text .i2{padding-left:3.2em}.text .i3{padding-left:4.8em}
+.text .cap{font-size:13px;line-height:1.4;color:var(--soft);margin:0 0 8px}
+del{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--acc);color:var(--acc)}
+ins{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;color:var(--acc);background:var(--acc-bg);padding:0 1px}
+.main>p{margin:0 0 12px}
+.fix span{font-weight:600;font-size:14px}
+.steps{margin:4px 0 14px;padding:0;list-style:none;border-left:1px solid var(--rule)}
+.steps li{position:relative;padding:2px 0 8px 22px}
+.steps li::before{content:"";position:absolute;left:-4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px;margin:4px 0 14px}
+.two div{border:1px solid var(--rule);padding:10px 14px;font-size:16px}
+.two b{display:block;font-weight:600;font-size:14px;line-height:1.4;margin-bottom:4px}
+
+details{margin-top:6px;font-size:16px}
+summary{cursor:pointer;font-weight:500;font-size:14px;line-height:44px;min-height:44px;color:var(--soft);width:max-content}
+summary:hover{color:var(--ink)}
+dl{margin:2px 0 0;display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 16px}
+dt{font-weight:500;font-size:14px;line-height:1.6;color:var(--soft)}
+dd{margin:0}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+
+.prose{max-width:52em}
+.prose h4{font-size:17px;font-weight:600;margin:22px 0 4px}
+.prose ul,.prose ol{padding-left:1.3em;font-size:16px}
+.prose li{margin:0 0 6px}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th{text-align:left;font-weight:600;font-size:13px;border-bottom:1px solid var(--ink);padding:6px 12px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:6px 12px 6px 0;vertical-align:top}
+
+footer{margin:44px 0 0;padding:20px 0 48px;border-top:1px solid var(--ink);font:14px/1.6 Inter,system-ui,sans-serif;color:var(--soft)}
+footer p{margin:0 0 6px;max-width:48em}
+.none{padding:20px 0;color:var(--soft)}
+[hidden]{display:none!important}
+
+@media print{
+  body{font-size:10.5pt;background:#fff;color:#000}
+  .tools,.navl,summary,#count{display:none}
+  .wrap{max-width:none;padding:0}
+  header{padding-top:0}
+  article{break-inside:avoid;grid-template-columns:8em minmax(0,1fr)}
+  .text{background:none;border-left:2px solid #000}
+  ins{color:#000;background:none}
+  del{color:#000;text-decoration-color:#000}
+  .bar span{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  section.aud{break-before:page}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Civil Procedure Rules 1998: QA note</h1>
+  <p class="lead">{{TOTAL}} places where the text of the Civil Procedure Rules on legislation.gov.uk is wrong, out of date or unclear, or where justice.gov.uk prints something other than the law. Each entry shows the rule with the suggested change marked in it.</p>
+  <div class="src">{{HEAD}}</div>
+</header>
+
+<div class="sum">
+  <h2>Entries by who can act on them</h2>
+  {{ROWS}}
+  <p class="key">In the rule text, <del>struck-through words</del> are to be omitted and <ins>underlined words</ins> inserted. For justice.gov.uk entries the marking shows what that page must change to match legislation.gov.uk. Square brackets in quoted text are legislation.gov.uk’s marks for amended words.</p>
+</div>
+
+<section class="points" id="points">
+  <h2>Points most likely to matter in practice</h2>
+  {{POINTS}}
+</section>
+
+<nav class="navl" aria-label="Sections">
+  <a href="#committee">Rule Committee</a><a href="#tna">The National Archives</a><a href="#moj">Ministry of Justice</a><a href="#annex-a">Annex A</a><a href="#annex-b">Annex B</a><a href="#annex-c">Annex C</a><a href="#about">About this note</a>
+</nav>
+<div class="tools">
+  <label for="q">Search</label>
+  <input id="q" type="search" placeholder="Rule, word or Act" autocomplete="off">
+  <label for="part">Part</label>
+  <select id="part"><option value="">All Parts</option>{{PARTS}}</select>
+  <span id="count" aria-live="polite"></span>
+</div>
+<p class="none" id="none" hidden>No entries match.</p>
+
+<main id="list">{{SECTIONS}}</main>
+
+<footer>
+  <p>legislation.gov.uk is the definitive text. Quotations are from it unless marked as from justice.gov.uk, a practice direction or another instrument. A “medium” confidence rating means the text supports the point but the Committee or a court could reasonably read it another way.</p>
+  <p>Each point was found by stating the rules as definitions and theorems in the Lean 4 proof assistant; the “Model” line under Details names the place in that model.</p>
+</footer>
+</div>
+<script>
+{
+const q=document.getElementById('q'),part=document.getElementById('part'),count=document.getElementById('count'),none=document.getElementById('none');
+const arts=[...document.querySelectorAll('article')];
+const filt=()=>{
+  const t=q.value.trim().toLowerCase(),p=part.value;let shown=0;
+  for(const a of arts){const on=(!t||a.dataset.s.includes(t))&&(!p||a.dataset.p===p);a.hidden=!on;if(on)shown++}
+  for(const s of document.querySelectorAll('section.grp')){const as=s.querySelectorAll('article');if(as.length)s.hidden=![...as].some(a=>!a.hidden)}
+  for(const s of document.querySelectorAll('#b3')){s.hidden=!!(t||p)}
+  for(const s of document.querySelectorAll('section.aud:not(.annex)')){s.hidden=![...s.querySelectorAll('section.grp')].some(g=>!g.hidden)}
+  count.textContent=(t||p)?`${shown} of ${arts.length} entries`:`${arts.length} entries`;
+  none.hidden=shown>0;
+};
+q.addEventListener('input',filt);part.addEventListener('change',filt);filt();
+addEventListener('beforeprint',()=>{q.value='';part.value='';filt();for(const d of document.querySelectorAll('details'))d.open=true});
+}
+</script>
+</body>
+</html>
