@@ -30,9 +30,9 @@ additional claim (r 44.13(2)) since 2013.
 
 ## Source check
 
-Checked 14 December 2026 against
+The Section II text on
 <https://www.legislation.gov.uk/uksi/1998/3132/part/44> (current to
-14 December 2026): Section II text identical to the justice.gov.uk text.
+14 December 2026) is identical to the justice.gov.uk text.
 The model includes the S.I. 2023/105 r 1(3) transitional provision ("The amendments
 made by rule 24 ... apply only to claims where proceedings are issued on or
 after 6th April 2023"), shown on legislation.gov.uk as "(with rule 1(3))"
@@ -151,7 +151,7 @@ inductive Obstructor
   claimant's knowledge of such conduct. -/
   | agentWithKnowledge
   /-- A person acting on the claimant's behalf without the claimant's
-  knowledge: not within r 44.15(c). -/
+  knowledge. This person is not within r 44.15(c). -/
   | agentWithoutKnowledge
   deriving DecidableEq, Repr
 
@@ -165,7 +165,7 @@ inductive StrikeOutGround
   proceedings. -/
   | obstruction (who : Obstructor)
   /-- Any other ground (e.g. failure to comply with an unless order on
-  some other basis): not within r 44.15. -/
+  some other basis). Such a ground is not within r 44.15. -/
   | other
   deriving DecidableEq, Repr
 
@@ -335,7 +335,7 @@ theorem Case.permitted_le (c : Case) : c.permitted ≤ c.totalAgainst := by
       · exact Nat.min_le_left _ _
     · exact Nat.zero_le _
 
-/-- Never more than the costs orders themselves. -/
+/-- The enforceable amount is never more than the costs orders themselves. -/
 theorem Case.enforceable_le_total (c : Case) : c.enforceable ≤ c.totalAgainst := by
   have := c.permitted_le
   unfold Case.enforceable
@@ -465,7 +465,7 @@ theorem Case.outside_scope (c : Case) (hs : ¬ c.scope.applies) :
 
 /-! ## Transitional: S.I. 2023/105 r 1(3)
 
-Source check: the 2023 amendments to r 44.14 (S.I. 2023/105 r 24) "apply
+The 2023 amendments to r 44.14 (S.I. 2023/105 r 24) "apply
 only to claims where proceedings are issued on or after 6th April 2023"
 (r 1(3) of that instrument). For earlier proceedings r 44.14(1) in its
 pre-2023 form caps enforcement at the aggregate of "orders for damages and
@@ -546,7 +546,7 @@ def piScope : Scope := ⟨true, false, false, false, false⟩
 /-- The claimant recovers £10,000 damages, £500 interest and £6,000 costs
 (deemed on acceptance of a Part 36 offer, r 44.9). The defendant has an
 order for £20,000 costs against the claimant (e.g. costs of an
-unsuccessful issue). Enforceable without permission: £16,500. -/
+unsuccessful issue). The amount enforceable without permission is £16,500. -/
 def example1 : Case :=
   ⟨piScope, [⟨2000000, false⟩],
     [⟨.damages, 1000000, false, false⟩, ⟨.interest, 50000, false, false⟩,
@@ -555,21 +555,23 @@ def example1 : Case :=
 
 example : example1.enforceable = 1650000 := by decide
 
-/-- Before the costs are assessed or agreed, nothing. -/
+/-- Before the costs are assessed or agreed, nothing is enforceable. -/
 example : ({ example1 with assessedOrAgreed := false } : Case).enforceable = 0 := by decide
 
-/-- The claim fails entirely: nothing enforceable. -/
+/-- If the claim fails entirely, nothing is enforceable. -/
 example : ({ example1 with awards := [] } : Case).enforceable = 0 := by decide
 
-/-- Struck out as an abuse of process: £20,000 in full. -/
+/-- If the claim is struck out as an abuse of process, the £20,000 is
+enforceable in full. -/
 example : ({ example1 with awards := [], struckOut := some .abuseOfProcess } : Case).enforceable
     = 2000000 := by decide
 
-/-- Fundamentally dishonest, but no permission yet: still capped. -/
+/-- If the claim is found fundamentally dishonest but the court has not yet
+given permission, enforcement is still capped. -/
 example : ({ example1 with awards := [], r44_16 := ⟨true, [], false⟩ } : Case).enforceable = 0 := by
   decide
 
-/-- ... with permission: in full. -/
+/-- With permission, the order is enforceable in full. -/
 example : ({ example1 with awards := [], r44_16 := ⟨true, [], false⟩, permission := .full } :
     Case).enforceable = 2000000 := by decide
 
@@ -605,7 +607,8 @@ theorem vehicle_counterclaim_consequence :
 
 /-- `example1` in proceedings issued on 3 April 2023 (before the 2023
 amendments): the £6,000 deemed costs order does not count towards the cap,
-so only £10,500 is enforceable; issued on 6 April 2023, £16,500. -/
+so only £10,500 is enforceable. In proceedings issued on 6 April 2023,
+£16,500 is enforceable. -/
 example : example1.enforceableFor (Date.ofYMD 2023 4 3) = 1050000 := by decide
 example : example1.enforceableFor (Date.ofYMD 2023 4 6) = 1650000 := by decide
 

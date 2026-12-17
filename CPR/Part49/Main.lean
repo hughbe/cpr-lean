@@ -32,12 +32,13 @@ practice direction does to them.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/49> ("up to date with all
-changes known to be in force on or before 14 December 2026"; the
-"outstanding changes" box lists only rr 77.1A(c) and 77.2A, S.I. 2026/97,
-which are not in Part 49). The text of r 49.1 is the same on both sites; no
-amendment after S.I. 2025/106 (6 April 2025). One difference:
+As at 14 December 2026,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/49> states that it is
+"up to date with all changes known to be in force on or before 14 December
+2026"; its "outstanding changes" box lists only rr 77.1A(c) and 77.2A,
+S.I. 2026/97, which are not in Part 49. The text of r 49.1 is the same on
+both sites, and it has not been amended since S.I. 2025/106 (6 April 2025).
+There is one difference:
 
 * Part heading [QA part49-heading]: legislation.gov.uk (and Sch 2 to
   S.I. 2022/783 as made) heads the Part "SPECIFIC PROCEEDINGS"; the
@@ -199,7 +200,7 @@ end PracticeDirection
 provision.
 
 Modelling choice: r 49.1 does not say what happens where two practice
-directions describe the same proceedings; we take the strongest effect
+directions describe the same proceedings; the model takes the strongest effect
 (disapplication beats modification beats no change). -/
 def combinedEffect {P R : Type} (pds : List (PracticeDirection P R)) (d : Date) (p : P)
     (r : R) : Effect :=
@@ -253,8 +254,8 @@ example : SpecialistPD.pd49H.statedCommencement = some modifyOrDisapplyFrom := r
 /-- Part 49 in its present form predates the modification power. -/
 example : part49Substituted < modifyOrDisapplyFrom := by decide
 
-/-- A toy illustration: proceedings are numbered, provisions are rule
-numbers as strings; a PD 49B-style direction covering proceeding `1` that
+/-- An illustration in which proceedings are numbered and provisions are rule
+numbers as strings: a PD 49B-style direction covering proceeding `1` that
 disapplies "r X". -/
 def toyPD : PracticeDirection Nat String :=
   ⟨.pd49B, fun p => p == 1, fun r => if r == "r X" then .disapplied else .unchanged⟩

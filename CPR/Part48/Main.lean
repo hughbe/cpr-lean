@@ -33,15 +33,15 @@ are taken as given.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/48> ("up to date with
-all changes known to be in force on or before 14 December 2026"; the
-outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
-rr 77.1A(c) and 77.2A, which do not touch Part 48). The rule text is the
-same on the justice.gov.uk page apart from typography (single quotes;
+As at 14 December 2026,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/48> states that it is
+"up to date with all changes known to be in force on or before 14 December
+2026"; its outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4),
+inserting rr 77.1A(c) and 77.2A, which do not touch Part 48. The rule text
+is the same on the justice.gov.uk page apart from typography (single quotes;
 footnote numbers run into Act years, "Insolvency Act 19862")
-[QA b3-part48]: no differences of substance (Part 48 has not been amended
-since its substitution by S.I. 2013/262).
+[QA b3-part48], so there are no differences of substance. Part 48 has not
+been amended since its substitution by S.I. 2013/262.
 
 Points in the official text:
 
@@ -395,9 +395,9 @@ example : regime laspoRelevantDates piClaim
 example : regime laspoRelevantDates piClaim
     (.cfa (Date.ofYMD 2012 6 1) false (some (Date.ofYMD 2013 3 28))) = .pre2013Rules := by decide
 
-/-- An ATE policy taken out on 15 May 2013: current rules in a PI claim, but
-the old rules in a liquidator's claim in England and Wales, where the
-cut-off is 6 April 2016. -/
+/-- An ATE policy taken out on 15 May 2013 is governed by the current rules
+in a PI claim, but by the old rules in a liquidator's claim in England and
+Wales, where the cut-off is 6 April 2016. -/
 def liquidatorClaim : Proceedings := ⟨.liquidator, true, .other⟩
 
 example : liquidatorClaim.category = .insolvencyRelated := by decide

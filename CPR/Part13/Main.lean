@@ -23,7 +23,7 @@ r 13.6 uses the r 12.4 model of the remedies sought (`Part12.Sought`,
 
 ## Source check
 
-Checked 14 Dec 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/13> ("up to date with all
 changes known to be in force on or before 14 December 2026"). The page's
 "outstanding changes" box lists only the insertion of rr 77.1A(c) and 77.2A
@@ -239,8 +239,8 @@ theorem delay_not_a_bar (a : Application) (hp : a.realProspect = true)
 end Application
 
 /-- r 13.3(2): a discretionary decision is properly made only if the court
-had regard to whether the application was made promptly. (The matters are
-"include", so the list is open.) -/
+had regard to whether the application was made promptly. (The list of matters
+is introduced by "include", so it is not exhaustive.) -/
 structure Decision where
   hadRegardToPromptness : Bool
   hadRegardToOtherMatters : Bool
@@ -368,8 +368,8 @@ def scope : String := "judgments entered under Part 12"
 
 /-! ## Examples
 
-Claim form with particulars deemed served Thursday 6 March 2025; the
-acknowledgment is due 20 March (r 10.3). -/
+The claim form, with particulars, is deemed served on Thursday 6 March 2025;
+the last day for acknowledging service is 20 March (r 10.3). -/
 
 def baseClaim : Claim where
   cal := Calendar.englandWales
@@ -385,12 +385,12 @@ def baseClaim : Claim where
   claimantServed := true
   certificateOfServiceFiled := true
 
-/-- Judgment entered on 20 March, the last day for acknowledging: premature,
-so it must be set aside. -/
+/-- Judgment entered on 20 March, the last day for acknowledging service, is
+premature, so it must be set aside. -/
 example : (EnteredJudgment.mk baseClaim (ofYMD 2025 3 20) .inDefaultOfAcknowledgment false).mustSetAside := by
   decide
 
-/-- Entered on 21 March: regular; r 13.2 does not apply. -/
+/-- Judgment entered on 21 March is regular, and r 13.2 does not apply. -/
 example : ¬ (EnteredJudgment.mk baseClaim (ofYMD 2025 3 21) .inDefaultOfAcknowledgment false).mustSetAside := by
   decide
 
@@ -400,14 +400,14 @@ example : (EnteredJudgment.mk { baseClaim with aosFiledOn := some (ofYMD 2025 3 
     (ofYMD 2025 3 21) .inDefaultOfAcknowledgment false).mustSetAside := by
   decide
 
-/-- A defence filed late, on 25 March, but before judgment on 26 March:
-judgment must be set aside. -/
+/-- A defence filed late, on 25 March, but before judgment was entered on
+26 March means that the judgment must be set aside. -/
 example : (EnteredJudgment.mk { baseClaim with defenceFiledOn := some (ofYMD 2025 3 25) }
     (ofYMD 2025 3 26) .inDefaultOfAcknowledgment false).mustSetAside := by
   decide
 
-/-- A regular judgment, a defendant with a real prospect but who delayed:
-the r 13.3 power still exists. -/
+/-- The judgment is regular and the defendant, who has a real prospect of
+defending, did not apply promptly. The r 13.3 power still exists. -/
 example : (Application.mk (EnteredJudgment.mk baseClaim (ofYMD 2025 3 21)
     .inDefaultOfAcknowledgment false) true false true false).courtMaySetAside := by
   decide

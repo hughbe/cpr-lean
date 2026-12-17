@@ -5,11 +5,11 @@ import CPR.Part02.Time
 # CPR Part 77, Section 3: referral of release decisions (rr 77.16–77.33)
 
 Inserted by the Civil Procedure (Amendment No. 3) Rules 2025 (S.I.
-2025/1229), in force 31 December 2025. Text from
+2025/1229), in force 31 December 2025. The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/77> (current to
-14 December 2026), checked against
+14 December 2026). The page
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part77>
-(the two agree on Section 3 except in r 77.30(1): see below). Sources,
+agrees with it on Section 3 except in r 77.30(1) (see below). Sources,
 prospective amendments and the table for Sections 1–2 are in
 `CPR/Part77/Main.lean`; this file shares no definitions with it.
 
@@ -51,9 +51,9 @@ omitted 0.
 
 * [QA r77-30-1] r 77.30(1) reads "Where the clamant or special advocate fails
   to comply with a direction of the court, the court may serve on the
-  claimant or the special advocate a notice", as in S.I. 2025/1229 as made: a
-  typing slip for "claimant". justice.gov.uk prints "claimant". The model
-  reads "claimant" (`NonCompliance`).
+  claimant or the special advocate a notice", as in S.I. 2025/1229 as made.
+  "clamant" is a typing error for "claimant". justice.gov.uk prints
+  "claimant". The model reads "claimant" (`NonCompliance`).
 * [QA part77-contents-r77-29] The contents entry for r 77.29 reads
   "Consideration of the claimant's objection under rule 77.27(7)(b)" on both
   sites. Rule 77.27 has paragraphs (1) to (3) only; the objection procedure is
@@ -227,8 +227,8 @@ abbrev WithholdingTest.applies (t : WithholdingTest) : Prop :=
   (t.harmsCrimePrevention = true ∨ t.harmsHealthOrWelfare = true) ∧
     t.necessaryAndProportionate = true
 
-/-- Harm alone is not enough: withholding must also be necessary and
-proportionate. -/
+/-- Harm alone does not satisfy r 77.23(1); withholding must also be
+necessary and proportionate. -/
 theorem harm_alone_insufficient (t : WithholdingTest) (h : t.necessaryAndProportionate = false) :
     ¬ t.applies := by
   rintro ⟨-, h'⟩
@@ -260,8 +260,8 @@ def Direction.lawyerSees : Direction → Bool
   | .lawyerOnlyOnUndertaking | .summaryToBoth => true
   | _ => false
 
-/-- Under every r 77.23(2) direction the defendant sees, at most, a summary
-or redacted version: the full material never reaches the defendant. -/
+/-- Under every r 77.23(2) direction the defendant sees at most a summary or
+redacted version of the material, and never the full material. -/
 theorem defendant_sees_at_most_summary (d : Direction) (h : d.defendantSees = true) :
     d = .summaryToBoth := by
   cases d <;> simp [Direction.defendantSees] at h ⊢
@@ -549,13 +549,14 @@ section Examples
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- r 77.19(2): claim form filed on Thursday 10 December 2026. Two days,
-weekends excluded: the material is due by Monday 14 December. -/
+/-- r 77.19(2): the claim form is filed on Thursday 10 December 2026. The
+period is two days and weekends do not count, so the material is due by
+Monday 14 December. -/
 example : (ymd 2026 12 10).weekday = .thursday := by decide
 example : materialInTime ew (ymd 2026 12 10) (ymd 2026 12 14) := by decide
 example : ¬ materialInTime ew (ymd 2026 12 10) (ymd 2026 12 15) := by decide
 
-/-- r 77.28(7)(b): request notified on Wednesday 23 December 2026. Christmas
+/-- r 77.28(7)(b): a request is notified on Wednesday 23 December 2026. Christmas
 Day and the substitute Boxing Day holiday (Monday 28) do not count; the
 claimant's two days end on Tuesday 29 December. -/
 example : objectionInTime ew none (ymd 2026 12 23) (ymd 2026 12 29) := by decide

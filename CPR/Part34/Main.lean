@@ -43,12 +43,11 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/34>
 
 ## Section III
 
-Not on the page. Section III (taking evidence between EU Member States,
-rr 34.22–34.24) no longer appears; the page's footnote records
-S.I. 2019/521 (the EU-exit amendments) amending r 34.16. Status: revoked.
-Source check: legislation.gov.uk confirms Section III (rr 34.22–34.24) was
-omitted on 31.12.2020 by S.I. 2019/521, reg 12(6) (as amended by
-S.I. 2020/1493).
+Section III (taking evidence between EU Member States, rr 34.22–34.24) is
+not on the page; the page's footnote records S.I. 2019/521 (the EU-exit
+amendments) amending r 34.16. Status: revoked. On legislation.gov.uk,
+Section III (rr 34.22–34.24) was omitted on 31.12.2020 by S.I. 2019/521,
+reg 12(6) (as amended by S.I. 2020/1493).
 
 Counts: formalised 20 (34.2–34.15 incl. 34.7A and 34.13A, 34.17–34.21),
 partial 0, structural 2 (34.1, 34.16), omitted 0; Section III revoked.
@@ -60,13 +59,13 @@ witness statement or summary (`DepositionOrder.wsOrdered`).
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/34>, up to date with all
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/34>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 34).
-No differences of substance: rr 34.1–34.21 incl. r 34.7A and r 34.13A match
-the page (r 34.13(1)(b) and the EU words in r 34.16(1) omitted by
-S.I. 2019/521 are absent).
+There are no differences of substance. rr 34.1–34.21, including r 34.7A and
+r 34.13A, match the page, and r 34.13(1)(b) and the EU words in r 34.16(1),
+omitted by S.I. 2019/521, are absent from it.
 
 * [QA r34-16-2] The page prints the r 34.16(2) definition of "the Hague
   Evidence Convention" without its letter "(b)", without the "and" at the
@@ -150,7 +149,7 @@ structure Summons where
 
 /-- r 34.2(2)–(5): the summons is in proper form.
 
-Modelling choice: r 34.2(5) bites only where the court directs a production
+Modelling choice: r 34.2(5) applies only where the court directs a production
 date (r 34.2(4)(b)) before the hearing; production on the hearing date is
 always within it. -/
 abbrev Summons.wellFormed (s : Summons) (hearingDate : Date) : Prop :=
@@ -239,7 +238,8 @@ def isInferior (hasOwnSummonsPower : Bool) : Bool := !hasOwnSummonsPower
 /-- r 34.4(1): the court may issue a summons in aid of the body. -/
 abbrev mayIssueInAid (hasOwnSummonsPower : Bool) : Prop := isInferior hasOwnSummonsPower = true
 
-/-- A tribunal that can summon its own witnesses gets no r 34.4 help. -/
+/-- r 34.4 does not apply to a tribunal that can summon its own
+witnesses. -/
 theorem no_aid_if_own_power : ¬ mayIssueInAid true := by decide
 
 /-- r 34.4(2): only the court that issued it may set it aside under this

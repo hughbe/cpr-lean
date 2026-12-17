@@ -19,7 +19,7 @@ Counts: 4 formalised, 0 partial, 0 structural, 0 omitted.
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/17> (up to date with all
 changes in force on or before 14 December 2026; latest amendment shown
 6 April 2023). The only outstanding changes listed are the insertion of
@@ -273,9 +273,9 @@ theorem same_facts_allowable (a : Application) (h : a.kind = .newClaim true)
     a.courtMayPermit :=
   ⟨h1, h2, fun _ => by simp [h]⟩
 
-/-- Example: a six-year contract limitation period ending on 14 March 2024; an
+/-- Example: a six-year contract limitation period ends on 14 March 2024. An
 application on 15 March 2024 to add a claim on new facts is barred, but the
-same application on 14 March 2024 is outside r 17.4. -/
+same application made on 14 March 2024 is outside r 17.4. -/
 example :
     let a : Application := ⟨.newClaim false, ofYMD 2024 3 15,
       some (.limitationAct1980, ofYMD 2024 3 14), true, true⟩
@@ -285,8 +285,9 @@ example :
       some (.limitationAct1980, ofYMD 2024 3 14), true, true⟩
     a.courtMayPermit := by decide
 
-/-- Example for r 17.2(2): amended particulars served on 2 May 2024; an
-application to disallow on 16 May 2024 is in time, on 17 May 2024 it is not. -/
+/-- Example for r 17.2(2): amended particulars are served on 2 May 2024. An
+application to disallow made on 16 May 2024 is in time; one made on 17 May 2024
+is not. -/
 example :
     let am : Amendment := ⟨true, false, false, true, false⟩
     DisallowApplication.courtMayDisallow Calendar.englandWales

@@ -98,8 +98,8 @@ planning statutory review, the case proceeds in the High Court unless the
 Court of Appeal orders otherwise. -/
 def proceedsInHighCourt (caOrdersOtherwise : Bool) : Bool := !caOrdersOtherwise
 
-/-- JR permission refused at a hearing on Monday 2 December 2024: the
-Court of Appeal application is due by Monday 9 December 2024. -/
+/-- Where JR permission is refused at a hearing on Monday 2 December 2024,
+the application to the Court of Appeal is due by Monday 9 December 2024. -/
 example : HCRefusal.inTime Calendar.englandWales
     ⟨.atHearing, false, Date.ofYMD 2024 12 2, Date.ofYMD 2024 12 4, false⟩
     (Date.ofYMD 2024 12 9) := by decide
@@ -107,7 +107,8 @@ example : ¬ HCRefusal.inTime Calendar.englandWales
     ⟨.atHearing, false, Date.ofYMD 2024 12 2, Date.ofYMD 2024 12 4, false⟩
     (Date.ofYMD 2024 12 10) := by decide
 /-- If instead it was refused on the papers as totally without merit and the
-order was served on Wednesday 4 December, the last day is Wednesday 11. -/
+order was served on Wednesday 4 December, the last day is Wednesday
+11 December. -/
 example : HCRefusal.inTime Calendar.englandWales
     ⟨.papersTWM, false, Date.ofYMD 2024 12 2, Date.ofYMD 2024 12 4, false⟩
     (Date.ofYMD 2024 12 11) := by decide

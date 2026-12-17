@@ -4,8 +4,8 @@ import CPR.Part39.Main
 /-!
 # CPR Part 81: Applications and Proceedings in relation to Contempt of Court
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/81> (stated to be
-up to date to 14 December 2026), cross-checked against
+Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/81> (stated to be
+up to date to 14 December 2026) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-81-applications-and-proceedings-in-relation-to-contempt-of-court>
 (page "Updated: Saturday, 6 April 2024"). This is the Part substituted with
 effect from 1 October 2020 by S.I. 2020/747, as later amended (S.I.
@@ -42,7 +42,7 @@ The maximum term of committal is not in the CPR at all: it is fixed by
 s 14(1) Contempt of Court Act 1981 (two years for a superior court, one month
 for an inferior court), with the county court treated as a superior court by
 s 14(4A) and the family court outside the section by s 14(4B). We model it as
-a bound in `maxTermMonths`, checked against legislation.gov.uk.
+a bound in `maxTermMonths`, following the text of s 14 on legislation.gov.uk.
 -/
 
 namespace CPR
@@ -54,8 +54,9 @@ open Date Part02
 
 /-- r 81.1(2)–(3): Part 81 neither enlarges nor reduces the jurisdiction to
 punish contempt, and yields to the substantive law where they conflict.
-Given whether a procedural step is consistent with the substantive law, the
-Part has effect only if it is. Structural. -/
+The model takes as input whether a procedural step is consistent with the
+substantive law; the Part has effect for that step only if it is. The rule
+is structural. -/
 def substantiveLawPrevails (consistentWithSubstantiveLaw : Bool) : Bool :=
   consistentWithSubstantiveLaw
 
@@ -145,7 +146,8 @@ inductive Conduct
   | other
   deriving DecidableEq, Repr
 
-/-- A contempt application, as r 81.3 sees it. -/
+/-- A contempt application, described by the facts on which r 81.3
+depends. -/
 structure Application where
   setting : Setting
   conduct : Conduct
@@ -266,14 +268,14 @@ example : (Application.mk .countyCourt .falseStatement).permissionJudge
 example : (Application.mk (.highCourt .chancery) .falseStatement).determiningJudge
     = some (.singleJudgeOrDivisionalCourt .chancery) := by decide
 
-/-- Breach of a county court injunction: Part 23, Circuit Judge, no
-permission. -/
+/-- Breach of a county court injunction: the application is made under
+Part 23, is determined by a Circuit Judge and needs no permission. -/
 example : (Application.mk .countyCourt .breachOfOrder).procedure = some .part23InExisting ∧
     (Application.mk .countyCourt .breachOfOrder).determiningJudge = some .circuitJudge := by
   decide
 
-/-- Interference with justice outside existing proceedings: Part 8 in the
-High Court, with permission. -/
+/-- Interference with justice outside existing proceedings: the application
+is made under Part 8 in the High Court and needs permission. -/
 example : (Application.mk .none .interferenceWithJustice).procedure = some .part8InHighCourt ∧
     (Application.mk .none .interferenceWithJustice).permissionRequired := by decide
 
@@ -454,26 +456,26 @@ theorem defective_of_missing_mandatory (st : Statements) (x : Facts) (it : Item)
     (hm : it.mayBeInapplicable = false) (hmiss : st.has it = false) : ¬ st.complete x :=
   defective_of_missing st x it (Item.applicable_of_mandatory x it hm) hmiss
 
-/-- In particular: no warning of the right to legal representation
-(r 81.4(2)(i)) means a defective application. -/
+/-- In particular, an application without the statement of the right to
+legal representation (r 81.4(2)(i)) is defective. -/
 theorem defective_without_representation_warning (st : Statements) (x : Facts)
     (h : st.i = false) : ¬ st.complete x :=
   defective_of_missing_mandatory st x .i rfl h
 
-/-- No warning of the right to silence and the privilege against
-self-incrimination (r 81.4(2)(n)) means a defective application. -/
+/-- An application without the statement of the right to silence and the
+privilege against self-incrimination (r 81.4(2)(n)) is defective. -/
 theorem defective_without_silence_warning (st : Statements) (x : Facts)
     (h : st.n = false) : ¬ st.complete x :=
   defective_of_missing_mandatory st x .n rfl h
 
-/-- No statement of the criminal standard of proof (r 81.4(2)(o)) means a
-defective application. -/
+/-- An application without the statement of the criminal standard of proof
+(r 81.4(2)(o)) is defective. -/
 theorem defective_without_standard_of_proof (st : Statements) (x : Facts)
     (h : st.o = false) : ¬ st.complete x :=
   defective_of_missing_mandatory st x .o rfl h
 
 /-- On a breach of order personally served, omitting confirmation of
-personal service (r 81.4(2)(c)) is fatal. -/
+personal service (r 81.4(2)(c)) makes the application defective. -/
 theorem defective_without_service_confirmation (st : Statements) (x : Facts)
     (ho : x.orderBreached = true) (hc : x.courtDispensedService = false)
     (hp : x.partiesDispensedService = false) (h : st.c = false) : ¬ st.complete x :=
@@ -490,8 +492,8 @@ statements (b)–(g) may be left out. -/
 example : (Statements.mk true false false false false false false true true true true true
     true true true true true true true).complete ⟨false, false, false, false⟩ := by decide
 
-/-- The same statements, where an order is alleged to have been breached,
-are defective. -/
+/-- The same set of statements is defective where an order is alleged to
+have been breached. -/
 example : ¬ (Statements.mk true false false false false false false true true true true true
     true true true true true true true).complete ⟨true, false, false, false⟩ := by decide
 
@@ -618,8 +620,8 @@ theorem summons_needs_silence_warning (sm : Summons) (h : sm.statements.n = fals
     ¬ sm.valid := fun hv => Statements.defective_without_silence_warning _ _ h hv.1
 
 /-- r 81.6(2): a party may be required to give assistance that is
-proportionate and reasonable having regard to its resources. Structural:
-these are the factors, not an outcome. -/
+proportionate and reasonable having regard to its resources. The rule is
+structural: the model records the factors and decides no outcome. -/
 structure AssistanceFactors where
   proportionate : Bool
   reasonable : Bool

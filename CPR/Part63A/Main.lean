@@ -8,7 +8,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/63A> (stated to be u
 date to 14 December 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/financial-list>
 (page "Updated: Monday, 30 January 2017"; the conventional URL `…/rules/part63a`
-returns 404 and the index links to this one). The legislation.gov.uk text is modelled. The
+returns 404 and the index links to this one). The model follows the legislation.gov.uk text. The
 justice.gov.uk text already carries the 1 October 2026 amendments of
 S.I. 2026/817 ("must", "Business and Property Division", "President of the
 Business and Property Division"; "judge" in r 63A.4(3) without the omitted
@@ -19,9 +19,10 @@ words). One difference:
   reads "commenced in the [Business and Property Division at the Rolls
   Building]". S.I. 2026/817 substituted those words for "Commercial Court or
   the Chancery Division in London", so the words "in London" form no part of
-  the rule. No difference of substance (r 57A.1(a) puts the Rolls Building in
-  London); the legislation.gov.uk text is modelled (`properlyCommenced`).
-* Otherwise only "To the top" links and contents-table formatting
+  the rule. This is not a difference of substance (r 57A.1(a) puts the Rolls
+  Building in London), and the model follows the legislation.gov.uk text
+  (`properlyCommenced`).
+* The other differences are "To the top" links and contents-table formatting
   [QA b3-part63a].
 
 Money is in **pence** (`Part16.pounds`).

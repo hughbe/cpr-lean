@@ -113,7 +113,7 @@ inductive Regime
   | nsaPart2
   deriving DecidableEq, Repr
 
-/-- The statutory provisions the rules cite for each regime: (permission
+/-- The statutory provisions the rules cite for each regime (permission
 application, reference, review hearing, appeal to the High Court, power to
 appoint a special advocate). -/
 structure Provisions where

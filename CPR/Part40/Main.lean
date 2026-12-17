@@ -52,11 +52,12 @@ use `Date.addMonths` (r 2.10).
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/40> ("up to date with
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/40>, is "up to date with
 all changes known to be in force on or before 12 December 2026"; the only
 outstanding changes listed are rr 77.1A(c) and 77.2A, S.I. 2026/97, outside
-this Part). No differences of substance, here or in `Rest.lean`. The last
+this Part. There are no differences of substance in this file or in
+`Rest.lean`. The last
 amendments recorded are of 2023 (S.I. 2023/105: "King's" Bench, r 40.3(4);
 r 40.17(aa), Renting Homes (Wales) Act 2016; S.I. 2023/788: "on admission"
 and "Part 14 where judgment is entered by a court officer", r 40.2(1)(b);
@@ -83,7 +84,7 @@ words omitted from r 40.11), all already on the justice.gov.uk page.
 * [QA part40-contents-r40-8a] legislation.gov.uk prints the contents entry
   inserted by S.I. 2014/407 r 16(a)(i) as "tay of execution and other relief
   | Rule 40.8A", without the initial "S"; the body heading reads "Stay of
-  execution and other relief". A display point for legislation.gov.uk only.
+  execution and other relief". This is a display point on legislation.gov.uk only.
 -/
 
 namespace CPR
@@ -191,7 +192,7 @@ structure DrawingUp where
 
 Modelling choice: under r 40.3(1)(d) a consent order is not drawn up by
 the court; r 40.6(7)(a) requires it to be drawn up in the agreed terms, so
-we treat the parties as drafting it. -/
+the model treats the parties as drafting it. -/
 def DrawingUp.drafter (x : DrawingUp) : Drafter :=
   if x.dispensed then .noneNeeded
   else if x.partyOrderedToDraw || x.partyAgreesWithPermission || x.consentOrder then .party
@@ -415,7 +416,8 @@ the last day of February, 28 February 2025. -/
 example : (StateDefaultJudgment.mk (ofYMD 2024 12 1) (ofYMD 2024 12 31) none).takesEffect
     = ofYMD 2025 2 28 := by decide
 
-/-- Evidence served later than the judgment: time runs from the evidence. -/
+/-- Where the evidence is served later than the judgment, time runs from
+service of the evidence. -/
 example : (StateDefaultJudgment.mk (ofYMD 2025 1 10) (ofYMD 2025 1 15)
     (some (ofYMD 2025 2 3))).takesEffect = ofYMD 2025 4 3 := by decide
 
@@ -534,7 +536,8 @@ inductive ErrorKind
   deriving DecidableEq, Repr
 
 /-- **r 40.12(1)**: the court may at any time correct an accidental slip or
-omission. The elapsed time is an argument only to show it plays no part. -/
+omission. The elapsed time is an argument only so that the next theorem can
+show that it plays no part. -/
 abbrev mayCorrect (e : ErrorKind) (_daysSinceOrder : Nat) : Prop :=
   e = .accidentalSlip ∨ e = .accidentalOmission
 
@@ -583,7 +586,7 @@ theorem balance_spec (c k : Nat) (s : Side) (b : Nat) (h : balance c k = some (s
       right; exact ⟨rfl, h2, by omega⟩
     · simp [h1, h2] at h
 
-/-- Equal judgments cancel out: there is no balance to pay. -/
+/-- Where the two judgments are equal, there is no balance to pay. -/
 theorem balance_equal (c : Nat) : balance c c = none := by simp [balance]
 
 /-- Claimant wins £10,000 on the claim; defendant £2,500 on the counterclaim:

@@ -59,12 +59,12 @@ whether that route is required (`part23Required`).
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/25>, which for this
 Part states it is "up to date with all changes known to be in force on or
 before **12** December 2026" (two days short of most other Parts; outstanding
-effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). Confirmed:
-the whole Part was substituted by S.I. 2025/106 r 1(1) and Sch. with effect
+effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). The
+whole Part was substituted by S.I. 2025/106 r 1(1) and Sch. with effect
 from 6 April 2025, in the six-Section form modelled here; interim payments are
 rr 25.20–25.25 and security for costs rr 25.26–25.29. The justice.gov.uk page
 carries that text, although its footer still reads "Updated: Friday,
@@ -260,7 +260,7 @@ structure InterimApplication where
 /-- r 25.3: the procedural conditions for granting the application.
 
 Modelling choice: where the court has dispensed with evidence altogether,
-r 25.3(3) (which governs "evidence in support") has nothing to bite on, so
+r 25.3(3) (which governs "evidence in support") has nothing to apply to, so
 the stated-reasons requirement applies only where evidence is filed. -/
 abbrev InterimApplication.procedurallyOk (a : InterimApplication) : Prop :=
   (a.evidenceFiled = true ∨ a.evidenceDispensed = true)
@@ -429,7 +429,7 @@ inductive EvidenceForm
 
 /-- r 25.7(1): the evidence is in an acceptable form. Where the court, a
 rule, a practice direction or an enactment requires an affidavit or
-affirmation, only that will do (rr 25.13 and 25.17 require one for freezing
+affirmation, only that form is acceptable (rr 25.13 and 25.17 require one for freezing
 injunctions and search/imaging orders).
 
 Modelling choice: an affidavit is always an acceptable form even where not
@@ -523,7 +523,7 @@ theorem note_always_at_hearing (f : WithoutNoticeFacts) (h : f.mode = .courtHear
   simp only [WithoutNoticeFacts.duties, h]
   cases f.noticeIssued <;> cases f.secrecyEssential <;> cases f.beforeClaimForm <;> decide
 
-/-- r 25.8(1)(c): where secrecy is essential there is no duty to tip off the
+/-- r 25.8(1)(c): where secrecy is essential there is no duty to notify the
 respondent. -/
 theorem secrecy_no_notification (f : WithoutNoticeFacts) (h : f.secrecyEssential = true) :
     WithoutNoticeDuty.notifyRespondent ∉ f.duties := by
@@ -647,8 +647,8 @@ theorem freezing_survives_stay (byAgreement : Bool) :
     survivesStay byAgreement true none = true := by
   cases byAgreement <;> rfl
 
-/-- An ordinary injunction falls with a stay imposed other than by agreement,
-absent an order. -/
+/-- An ordinary injunction ceases to have effect on a stay imposed other than
+by agreement, absent an order. -/
 theorem injunction_falls_with_stay : survivesStay false false none = false := rfl
 
 /-- The facts after automatic strike-out of a claim in which the claimant
@@ -690,8 +690,8 @@ theorem lapses_after_14_days (f : StrikeOutFacts) (t : Date) (ho : f.courtOrder 
   simp only [inForceOn, ho, hr, Bool.false_and, Bool.or_false, decide_eq_false_iff_not]
   omega
 
-/-- r 25.10(3): a timely reinstatement application keeps the injunction alive
-until the hearing, absent an order. -/
+/-- r 25.10(3): a timely reinstatement application keeps the injunction in
+force until the hearing, absent an order. -/
 theorem kept_alive_until_hearing (f : StrikeOutFacts) (t : Date) (ho : f.courtOrder = none)
     (hr : f.timelyReinstatement = true) (ht : t.num ≤ f.reinstatementHearing.num) :
     f.inForceOn t = true := by
@@ -894,18 +894,20 @@ private def struck (applied : Option Date) : StrikeOutFacts :=
   { cal := ew, struckOut := ymd 2027 2 1, reinstatementAppliedOn := applied,
     reinstatementHearing := ymd 2027 3 10, courtOrder := none }
 
-/-- The injunction is still in force on 15 February and gone on 16 February. -/
+/-- The injunction is still in force on 15 February and no longer in force on
+16 February. -/
 example : (struck none).inForceOn (ymd 2027 2 15) = true := by decide
 example : (struck none).inForceOn (ymd 2027 2 16) = false := by decide
 
-/-- A reinstatement application on 15 February keeps it alive until the
+/-- A reinstatement application on 15 February keeps it in force until the
 hearing on 10 March; one on 16 February is too late. -/
 example : (struck (some (ymd 2027 2 15))).inForceOn (ymd 2027 3 10) = true := by decide
 example : (struck (some (ymd 2027 2 16))).inForceOn (ymd 2027 3 10) = false := by decide
 
-/-- r 25.9(8): likely costs of £5,000 fees and cross-undertaking plus £60,000
-adverse costs capped at £10,000 (Part 46) are £15,000; an applicant with
-£12,000 and £5,000 of support is not priced out. -/
+/-- r 25.9(8): court fees and a cross-undertaking totalling £5,000, plus
+£60,000 of adverse costs capped at £10,000 under Part 46, give likely costs
+of £15,000. For an applicant with resources of £12,000 and £5,000 of
+support, the proceedings are not prohibitively expensive. -/
 example : ¬ (AarhusCosts.mk 1000 4000 60000 (some 10000) 12000 5000 false).prohibitivelyExpensive :=
   by decide
 example : (AarhusCosts.mk 1000 4000 60000 (some 10000) 12000 5000 false).likelyCosts = 15000 :=

@@ -15,7 +15,7 @@ Sources:
   (page "Updated: Tuesday, 1 October 2024"; the short URL `.../rules/part68`
   returns 404).
 
-Differences: none in the rule text. justice.gov.uk adds a footnote on the
+There are no differences in the rule text. justice.gov.uk adds a footnote on the
 2018 Act and the Retained EU Law (Revocation and Reform) Act 2023
 [QA b3-part68]. Both sites print r 68.2(3) as "(3) ) If the court is
 considering …", with a second closing bracket [QA r68-2-3].
@@ -44,7 +44,7 @@ open Date Part02
 /-! ## r 68.1: interpretation -/
 
 /-- r 68.1: the referring court or tribunal (making a s 6A reference) is
-either a court below or a tribunal; modelled only by its duties. -/
+either a court below or a tribunal. It is modelled only by its duties. -/
 inductive Referrer
   | countyCourt
   | highCourt
@@ -111,8 +111,8 @@ structure Reference where
 
 namespace Reference
 
-/-- r 68.3(1)–(3): properly made: complete contents and copies sent before
-filing.
+/-- r 68.3(1)–(3): the reference is properly made if its contents are
+complete and the copies were sent before filing.
 
 Modelling choice: "before the reference is filed" is read as no later than
 the filing day. -/
@@ -172,8 +172,9 @@ abbrev ok (a : AcceptanceDecision) : Prop :=
     ∧ (∀ dir, a.oralHearingDirectedOn = some dir → a.courtDirectsOtherwise = false →
         a.sameJudge = true ∧ ∃ h, a.hearingOn = some h ∧ a.listedInTime dir h)
 
-/-- r 68.3(7): if the judge thinks paper determination unfair, deciding on
-paper is not an option. -/
+/-- r 68.3(7): if the judge considers that the question cannot fairly be
+determined on paper, the judge must direct an oral hearing, and a decision
+without one does not comply. -/
 theorem must_direct_oral (a : AcceptanceDecision) (h : a.cannotFairlyDetermineOnPaper = true)
     (hn : a.oralHearingDirectedOn = none) : ¬ a.ok := by
   rintro ⟨-, h2, -⟩
@@ -355,16 +356,16 @@ section Examples
 
 private def ymd := Date.ofYMD
 
-/-- Notice under s 6C given on 2 November 2026: the Court of Appeal may
-decide from 1 December 2026. -/
+/-- If notice under s 6C is given on 2 November 2026, the Court of Appeal may
+decide the question from 1 December 2026. -/
 private def dep (decided : Date) : Departure :=
   ⟨Calendar.englandWales, ymd 2026 11 2, true, none, decided⟩
 
 example : (dep (ymd 2026 12 1)).mayDecide := by decide
 example : ¬ (dep (ymd 2026 11 30)).mayDecide := by decide
 
-/-- Copies of a reference sent on Tuesday 1 December 2026: submissions are
-due by Tuesday 15 December 2026. (Where the last day falls when the court
+/-- If copies of a reference are sent on Tuesday 1 December 2026, submissions
+are due by Tuesday 15 December 2026. (Where the last day falls when the court
 office is closed, r 2.8(5) would extend a filing to the next open day; that
 is not modelled here.) -/
 private def ref : Reference :=

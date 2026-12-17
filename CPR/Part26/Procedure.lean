@@ -7,9 +7,10 @@ Transfer, directions questionnaires, stays, mediation, timing of allocation,
 complexity bands, reallocation and juries.
 
 Rules 26.2–26.8 and 26.14–26.19. The rule-status table for the whole Part is
-in `CPR/Part26/Main.lean`. Source as there (page "Updated: Saturday, 6 April
-2024"); source-checked against legislation.gov.uk on 14 December 2026 (see
-the `## Source check` section of `Main.lean`). This file also models r 26.6
+in `CPR/Part26/Main.lean`. The sources are those given there (page "Updated:
+Saturday, 6 April 2024"). The `## Source check` section of `Main.lean`, which
+compares the text with legislation.gov.uk as up to date to 14 December 2026,
+covers this file as well. This file also models r 26.6
 as modified by the PD 51ZE automatic-referral mediation pilot.
 -/
 
@@ -82,8 +83,8 @@ structure CCTransfer (C : Type) where
 
 /-- r 26.3(3)–(6): where the claim must be sent at the relevant time.
 
-Modelling choice: under (6)(c) we test the centre that (3)–(5) would
-otherwise select. -/
+Modelling choice: the (6)(c) test is applied to the centre that (3)–(5)
+would otherwise select. -/
 def CCTransfer.destination {C : Type} (t : CCTransfer C) : C :=
   let base := if t.defendantIndividual && t.specifiedSum then t.homeCourt else t.preferredCentre
   let chosen := t.dqCentre.getD base
@@ -139,8 +140,9 @@ theorem dqDateValid_iff (cal : Calendar) (t : Track) (s d : Date) :
     dqDateValid cal t s d ↔ s.num + dqMinDays t + 1 ≤ d.num :=
   atLeastDaysAfter_long cal (by cases t <;> decide) s d
 
-/-- Notice deemed served Monday 8 January 2024: for the small claims track the
-earliest permissible date is 23 January, for the fast track 6 February. -/
+/-- Where the notice is deemed served on Monday 8 January 2024, the earliest
+permissible date is 23 January for the small claims track and 6 February for
+the fast track. -/
 example : dqDateValid Calendar.englandWales .smallClaims (ofYMD 2024 1 8) (ofYMD 2024 1 23) := by
   decide
 example : ¬ dqDateValid Calendar.englandWales .smallClaims (ofYMD 2024 1 8) (ofYMD 2024 1 22) := by
@@ -307,7 +309,8 @@ theorem refusal_prevents_referral (m : MediationFacts) (h : false ∈ m.agreemen
   intro ⟨_, _, _, _, hall⟩
   exact Bool.false_ne_true (List.all_eq_true.mp hall false h)
 
-/-- A £3,000 County Court contract claim where both parties agree: referred. -/
+/-- A £3,000 County Court contract claim is referred where both parties
+agree. -/
 example : (MediationFacts.ofClaim (Claim.moneyOnly (pounds 3000)) true false false
     [true, true]).referred := by decide
 
@@ -379,7 +382,7 @@ structure PilotMediationFacts where
 
 Modelling choice: the PD says the pilot "is to run from 22 May 2024 to
 6 April 2027 and applies to claims issued on or after 22 May 2024", but not
-what happens to a claim still in progress on 6 April 2027. We require both
+what happens to a claim still in progress on 6 April 2027. The model requires both
 that the claim was issued on or after 22 May 2024 and that referral falls to
 be decided no later than 6 April 2027. -/
 abbrev PilotMediationFacts.pilotApplies (m : PilotMediationFacts) : Prop :=
@@ -420,9 +423,9 @@ theorem pilot_specified_sum_only (m : PilotMediationFacts) (h : m.onlySpecifiedS
     ¬ m.referredUnderPilot := by
   intro ⟨_, _, _, h', _⟩; rw [h] at h'; cases h'
 
-/-- A £3,000 debt claim issued on paper in the County Court on 2 June 2025;
-both questionnaires filed by 1 August 2025; the defendant says no to
-mediation. Under the pilot it is referred anyway. -/
+/-- A £3,000 debt claim is issued on paper in the County Court on 2 June 2025.
+Both questionnaires are filed by 1 August 2025, and the defendant does not
+agree to mediation. Under the pilot the claim is referred. -/
 def debtClaim2025 : PilotMediationFacts :=
   { issuedOn := ofYMD 2025 6 2, today := ofYMD 2025 8 1, countyCourt := true,
     normallySmall := true, onlySpecifiedSum := true, startedOnOCMC := false,
@@ -443,7 +446,7 @@ example : ¬ ({ debtClaim2025 with issuedOn := ofYMD 2024 5 21 }).referredUnderP
 /-- Modified r 26.6(6) (PD 51ZE para 6(c)): if a claim to which the modified
 rule applies goes to a final hearing, the court must consider at that hearing
 whether any sanction is appropriate, having regard to whether the parties
-attended mediation. Records whether the court did so. -/
+attended mediation. The model records whether the court did so. -/
 abbrev pilotFinalHearingComplies (ruleApplies consideredMediationSanction : Bool) : Prop :=
   ruleApplies = true → consideredMediationSanction = true
 
@@ -455,7 +458,8 @@ giving directions under r 26.4(10), whichever comes first.
 
 Source check: r 26.7(1)(a) reads "after all parties have filed" ("when"
 replaced by "after", S.I. 2024/106 r 6(1), 6 April 2024). The model gives the
-earliest day on which allocation may take place, which suits either word. -/
+earliest day on which allocation may take place, which is consistent with
+either word. -/
 def allocationDate (stayEnds allDQsFiled r26_4_10Directions : Option Date) : Option Date :=
   match stayEnds with
   | some e => some e
@@ -512,7 +516,7 @@ inductive FastCategory
   /-- band 2 (b) PI claims under the Package Travel Claims Protocol.
   [QA r26-15-table1-band2b] Table 1 reads "personal injury claims to which
   the Pre-action Protocol for Resolution of Package Travel Claims apply"; a
-  single Protocol takes "applies". Grammar only. -/
+  single Protocol takes "applies". The error is grammatical only. -/
   | packageTravelPI
   /-- band 3 (a) RTA PI to which the RTA Protocol does not apply -/
   | rtaPINotUnderProtocol
@@ -643,8 +647,8 @@ theorem juryApplicationInTime_iff (cal : Calendar) (s a : Date) :
     juryApplicationInTime cal s a ↔ s.num ≤ a.num ∧ a.num ≤ s.num + 28 :=
   withinDaysAfter_long cal (by decide) s a
 
-/-- Defence served Tuesday 5 March 2024: an application on Tuesday 2 April is
-in time; on 3 April it is too late. -/
+/-- Where the defence is served on Tuesday 5 March 2024, an application on
+Tuesday 2 April is in time and one on 3 April is too late. -/
 example : juryApplicationInTime Calendar.englandWales (ofYMD 2024 3 5) (ofYMD 2024 4 2) := by
   decide
 example : ¬ juryApplicationInTime Calendar.englandWales (ofYMD 2024 3 5) (ofYMD 2024 4 3) := by

@@ -40,7 +40,7 @@ Differences between the two sources (we follow legislation.gov.uk):
   "applications" (legislation) in the Section 2 heading; justice.gov.uk
   numbers the Sections I–V. No other wording differences.
 
-Both sites share one point in the official text: [QA r76-10-2-b-ii]
+One point in the official text appears on both sites. [QA r76-10-2-b-ii]
 r 76.10(2)(b)(ii) fixes the further hearing for a date that "must be 7 days
 from the date on which the court’s determination on the reference is made",
 where (b)(i) says "no later than 7 days" (see `directionsHearingOk`).
@@ -162,9 +162,9 @@ theorem governing_agrees_part01 :
     governing (.interpretingRule 76) = Part01.governingObjective (.interpretingRule 76) := by
   decide
 
-/-- Where they differ: Part 1 alone gives the unqualified objective for the
-exercise of powers and for Part 52; inside Part 76 proceedings r 76.2(1)
-qualifies both. -/
+/-- The two models differ on the exercise of powers and on Part 52. Part 1
+alone gives the unqualified objective for both; inside Part 76 proceedings
+r 76.2(1) qualifies both. -/
 theorem governing_vs_part01 :
     Part01.governingObjective .exercisingPower = .standard ∧
       governing .exercisingPower = .subjectTo "76.2" ∧
@@ -327,7 +327,7 @@ only the seventh day, so an earlier hearing needs a direction otherwise
 Terrorism Act 2005 required the opportunity to make representations "within
 7 days" of the determination.
 
-Modelling choice: (ii) is read literally: the hearing is fixed for exactly
+Modelling choice: (ii) is read literally, so the hearing is fixed for exactly
 the seventh day. -/
 abbrev directionsHearingOk (cal : Calendar) (otherwiseDirected : Bool)
     (u : DirectionsUnder) (anchor hearing : Date) : Prop :=
@@ -347,8 +347,8 @@ theorem s3_6_date_unique (cal : Calendar) (anchor h₁ h₂ : Date)
   exact h1.trans h2.symm
 
 /-- [QA r76-10-2-b-ii] A further hearing three days after the anchor date,
-with no direction otherwise: in time under (b)(i) ("no later than 7 days"),
-not under (b)(ii) as written ("must be 7 days"). -/
+with no direction otherwise, is in time under (b)(i) ("no later than 7 days")
+but not under (b)(ii) as written ("must be 7 days"). -/
 theorem directions_hearing_day_three :
     directionsHearingOk Calendar.englandWales false .s3_2c (Date.ofYMD 2026 12 1)
         (Date.ofYMD 2026 12 4) ∧
@@ -444,8 +444,8 @@ theorem undeterminedAppealInTime_iff (cal : Calendar) (e d : Date) :
     withinDaysAfter_long cal (by decide : 5 < 42)]
   omega
 
-/-- An appeal against a failure to determine cannot be brought early: in
-the first 28 days after the application it is always premature. -/
+/-- An appeal against a failure to determine that is filed in the first
+28 days after the application is always premature. -/
 theorem undetermined_not_early (cal : Calendar) (e d : Date)
     (h : d.num ≤ e.num + 28) : ¬ undeterminedAppealInTime cal e d := by
   rw [undeterminedAppealInTime_iff]
@@ -462,8 +462,8 @@ structure Reply where
   filesAllRelevantMaterial : Bool
   filesSubmissionsIfAny : Bool
   servesOpenMaterial : Bool
-  /-- Whether closed material is served on the controlled person (it never
-  should be: r 76.15(b) speaks only of open material). -/
+  /-- Whether closed material is served on the controlled person (it should
+  never be, because r 76.15(b) speaks only of open material). -/
   servesClosedOnParty : Bool
   deriving DecidableEq, Repr
 
@@ -478,21 +478,21 @@ section Examples
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- r 76.14(1): notice of a modification received 2 November 2026; the last
-day for the notice of appeal is 30 November 2026. -/
+/-- r 76.14(1): notice of a modification is received on 2 November 2026, so
+the last day for the notice of appeal is 30 November 2026. -/
 example : appealInTime ew (ymd 2026 11 2) (ymd 2026 11 30) := by decide
 example : ¬ appealInTime ew (ymd 2026 11 2) (ymd 2026 12 1) := by decide
 
-/-- r 76.14(2): revocation application made 1 October 2026 and not
-determined. Filing on 29 October is premature; 30 October to 12 November is
-the window. -/
+/-- r 76.14(2): a revocation application is made on 1 October 2026 and not
+determined. Filing on 29 October is premature; the window runs from
+30 October to 12 November. -/
 example : ¬ undeterminedAppealInTime ew (ymd 2026 10 1) (ymd 2026 10 29) := by decide
 example : undeterminedAppealInTime ew (ymd 2026 10 1) (ymd 2026 10 30) := by decide
 example : undeterminedAppealInTime ew (ymd 2026 10 1) (ymd 2026 11 12) := by decide
 example : ¬ undeterminedAppealInTime ew (ymd 2026 10 1) (ymd 2026 11 13) := by decide
 
-/-- r 76.5: order made Tuesday 1 December 2026; the further hearing must be
-fixed for no later than Tuesday 8 December. -/
+/-- r 76.5: the order is made on Tuesday 1 December 2026, so the further
+hearing must be fixed for no later than Tuesday 8 December. -/
 example : furtherHearingInTime ew false (ymd 2026 12 1) (ymd 2026 12 8) := by decide
 example : ¬ furtherHearingInTime ew false (ymd 2026 12 1) (ymd 2026 12 9) := by decide
 

@@ -8,17 +8,17 @@ compared with the justice.gov.uk Part 45 page ("Updated: Saturday, 6 April
 2024"), and PD 45
 Table 15 (page "Updated: Thursday, 28 March 2024"); see
 `CPR/Part45/Main.lean` for URLs and the rule-status table of the whole
-Part. This file type-checks on its own. Compared on 14 December 2026
-(both sites and the PD 45 page): no difference of substance
-in Section VIII or Table 15.
+Part. This file type-checks on its own. As at 14 December 2026 the sources
+(both sites and the PD 45 page) show no difference of substance in
+Section VIII or Table 15.
 
 | Rule / table | Status here |
 |---|---|
 | r 45.52 | formalised: scope (Annex E of the Disease and Illness Protocol, fast track) |
-| r 45.53, Table 15 | formalised: every cell, including the printed "Maximum possible" row (checked) |
+| r 45.53, Table 15 | formalised: every cell, including the printed "Maximum possible" row (proved equal to 3B + L1 + L2 + L3) |
 | r 45.54 | formalised: active defendants; one set of Stage 2 costs; split admission |
 | r 45.55 | formalised: preliminary issue on limitation |
-| r 45.56 | omitted (revoked): omitted on 6 April 2024 by S.I. 2024/106 r 9(7) (Source check, 14 Dec 2026) |
+| r 45.56 | omitted (revoked): omitted on 6 April 2024 by S.I. 2024/106 r 9(7) (legislation.gov.uk, 14 Dec 2026) |
 
 **Money is in pence.**
 
@@ -277,8 +277,9 @@ def limitationAdditional (reachedAtEnd : Litigation) (n : Nat) : Option Nat :=
   | .L2 => table15Add .L2 n
   | .L3 => (table15Add .L2 n).bind (fun a => (table15Add .L3 n).map (a + ·))
 
-/-- r 45.55(b): after winning on limitation, one defendant, concluding at L3:
-a further £1,961 + £2,271 = £4,232. -/
+/-- r 45.55(b): with one defendant, where the claimant wins on limitation and
+the claim concludes at L3, the claimant recovers a further £1,961 + £2,271 =
+£4,232. -/
 example : limitationAdditional .L3 1 = some (pounds 4232) := by decide
 
 end NIHL

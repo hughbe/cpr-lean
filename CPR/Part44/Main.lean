@@ -53,11 +53,11 @@ for the bases of assessment (`Basis`, r 44.3).
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/44> ("up to date with
-all changes known to be in force on or before 14 December 2026"; the
+The legislation.gov.uk text
+<https://www.legislation.gov.uk/uksi/1998/3132/part/44> is "up to date with
+all changes known to be in force on or before 14 December 2026"; its
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
-rr 77.1A(c) and 77.2A, which do not touch Part 44). The justice.gov.uk text
+rr 77.1A(c) and 77.2A, which do not touch Part 44. The justice.gov.uk text
 served on 14 December 2026 contains every amendment shown on
 legislation.gov.uk, despite its 2023 footer, so there are no differences of
 substance between the two. The recent amendments, all modelled, are:
@@ -72,13 +72,13 @@ substance between the two. The recent amendments, all modelled, are:
   came fully into force: S.I. 2025/106 r 1(2), S.I. 2025/718 reg 2(a));
 * r 44.1(1) "fixed costs": S.I. 2023/572 r 14, 1 October 2023;
 * r 44.14 (QOCS): S.I. 2023/105 r 24, 6 April 2023, but only for
-  proceedings issued on or after that date (r 1(3) of that instrument):
-  this transitional provision is modelled in `QOCS.lean`.
+  proceedings issued on or after that date (r 1(3) of that instrument).
+  `QOCS.lean` models this transitional provision.
 
 Cosmetic justice.gov.uk differences [QA b3-part44]: the footer date is
-older than the content; single quotes; footnote numbers run into Act years
-("Senior Courts Act 19819or"); r 44.3(5)(d) ends with "," where
-legislation.gov.uk has ";".
+older than the content; the page uses single quotes and runs footnote
+numbers into Act years ("Senior Courts Act 19819or"); and r 44.3(5)(d) ends
+with "," where legislation.gov.uk has ";".
 
 ## Points in the official text
 
@@ -151,8 +151,8 @@ abbrev CostsKind.withinParts44to47 (k : CostsKind) (courtMayAssess assessmentOrd
   | .contractual => assessmentOrdered = true
 
 /-- r 44.1(3): a conditional fee agreement (client pays only out of sums
-recovered) does not stop costs being recoverable under Parts 44–47. Modelled
-as: recoverability does not depend on the CFA. -/
+recovered) does not stop costs being recoverable under Parts 44–47. In the
+model, recoverability does not depend on the CFA. -/
 def recoverableUnderParts44to47 (otherwiseRecoverable : Bool) (_underCFA : Bool) : Bool :=
   otherwiseRecoverable
 
@@ -212,11 +212,11 @@ abbrev Proceedings.generalRuleApplies (p : Proceedings) : Prop :=
 def generalRuleOrder (successful : Side) : Award := ⟨successful.other, successful⟩
 
 /-- When the court has power to order `a.payer` to pay `a.payee`'s costs.
-Source check: r 44.2(9)–(10) inserted by S.I. 2025/106 r 9, in force
-18 June 2025 (legislation.gov.uk). r 44.2(1)–(2)(b) leave the choice open ("the court may make a different
-order"); the only hard limit in Part 44 Section I is r 44.2(9): in a SLAPP
-claim, no order that the defendant pay the claimant's costs unless the
-defendant's misconduct justifies it. -/
+r 44.2(9)–(10) were inserted by S.I. 2025/106 r 9, in force 18 June 2025
+(legislation.gov.uk). r 44.2(1)–(2)(b) leave the choice open ("the court may
+make a different order"). The only restriction in Part 44 Section I is
+r 44.2(9): in a SLAPP claim, the court may make no order that the defendant
+pay the claimant's costs unless the defendant's misconduct justifies it. -/
 abbrev Proceedings.mayOrder (p : Proceedings) (a : Award) : Prop :=
   a.payer ≠ a.payee ∧
     ¬ (p.slapp = true ∧ a.payer = .defendant ∧ a.payee = .claimant ∧
@@ -390,8 +390,8 @@ structure Bill where
 if the case was commenced, and the work done, on or after 1 April 2013.
 
 Modelling choice: for earlier cases or work, the old r 44.4(2)(a) (as in
-force before 1 April 2013) applies; it is not modelled, so the
-proportionality limb is simply switched off. -/
+force before 1 April 2013) applies. That rule is not modelled, so for such
+cases or work the model applies no proportionality test. -/
 def proportionalityApplies (commencedOn workDoneOn : Date) : Bool :=
   decide (jacksonDate ≤ commencedOn) && decide (jacksonDate ≤ workDoneOn)
 
@@ -461,9 +461,9 @@ theorem Item.standard_le_indemnity (i : Item) (prop : Bool) : i.standard prop �
     simp [Finding.forPaying, Finding.forReceiving] <;> omega
 
 /-- **r 44.3(2)–(3)**: on the same bill, the indemnity basis never yields less
-than the standard basis. The proof is the doubt-resolution ordering: every
-doubt the standard basis resolves against the receiving party, the indemnity
-basis resolves in its favour, and only the standard basis applies the
+than the standard basis. The proof rests on how each basis resolves doubt:
+every doubt the standard basis resolves against the receiving party, the
+indemnity basis resolves in its favour, and only the standard basis applies the
 proportionality test. -/
 theorem Bill.standard_le_indemnity (b : Bill) : b.standard ≤ b.indemnity := by
   have h1 : b.standard ≤ b.standardItems := Nat.sub_le _ _
@@ -504,7 +504,8 @@ theorem pre2013_work_exempt (c w : Date) (h : w.num < jacksonDate.num) :
 standard-basis figure. -/
 theorem Bill.standard_le_items (b : Bill) : b.standard ≤ b.standardItems := Nat.sub_le _ _
 
-/-- Worked example (dates real, figures invented). Case issued 3 March 2025.
+/-- Worked example; the dates are real and the figures invented. Case issued
+3 March 2025.
 Item 1: £1,000 claimed, clearly reasonable and proportionate. Item 2: £2,000
 claimed, reasonably incurred, but the court is sure only £1,200 is reasonable
 and in doubt about a further £500. Item 3: £800 claimed for work the court is

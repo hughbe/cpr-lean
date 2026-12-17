@@ -17,13 +17,14 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/72> (up to date to
   for "county court" without saying which of the two occurrences;
   legislation.gov.uk applies it to the second and the general substitution
   in r 4(a)(ii) to the first. Nothing in the model turns on it (`Venue`).
-* Otherwise contents-table and "To the top" formatting only [QA b3-part72].
+* The other differences are in contents-table and "To the top" formatting
+  only [QA b3-part72].
 
 r 72.2(3) refers to s 40 Senior Courts Act 1981 and s 108 County Courts Act
 1984; the conditions they list (s 40(3), s 108(3), as printed on
 legislation.gov.uk) are modelled because r 72.2(3) cannot be read without
 them. Neither the current text nor Part 72 as made (S.I. 2001/2792, Sch 3)
-contains any "minimum balance" rule for building society accounts: the only
+contains any "minimum balance" rule for building society accounts. The only
 special treatment of deposit and share accounts is the list of withdrawal
 conditions to be disregarded.
 
@@ -98,8 +99,8 @@ def ThirdParty.inScope (t : ThirdParty) : Bool := t.withinJurisdiction
 
 /-! ## r 72.2: the final order and the interim order first -/
 
-/-- **r 72.2(1)**: the most a final order may require the third party to pay:
-the debt due or accruing due to the judgment debtor, or so much of it as is
+/-- **r 72.2(1)**: the most a final order may require the third party to pay
+is the debt due or accruing due to the judgment debtor, or so much of it as is
 sufficient to satisfy the judgment debt and the costs of the application. -/
 def finalOrderMax (debtOwedByThirdParty judgmentDebt costsOfApplication : Nat) : Nat :=
   min debtOwedByThirdParty (judgmentDebt + costsOfApplication)
@@ -172,7 +173,8 @@ theorem listed_conditions_ignored :
     (Account.mk true [.noticeOfWithdrawal, .depositBookProduction, .receiptProduction]).relevantConditions
       = [] := by decide
 
-/-- For a s 40 / s 108 account, only unlisted conditions survive. -/
+/-- For a s 40 / s 108 account, only conditions not in the lists are taken into
+account. -/
 theorem relevantConditions_unlisted (a : Account) (h : a.sectionAccount = true)
     (c : AccountCondition) (hc : c ∈ a.relevantConditions) : c = .unlisted := by
   simp only [Account.relevantConditions, h, ite_true, List.mem_filter] at hc
@@ -268,13 +270,13 @@ def InterimOrder.paymentPermitted (o : InterimOrder) (hardshipAllowance : Nat) (
     || decide (payment ≤ hardshipAllowance)
 
 /-- **r 72.4(4)**: an interim order does not bind a third party who has not
-been served: any payment is permitted. -/
+been served, so any payment is permitted. -/
 theorem not_binding_before_service (o : InterimOrder) (h : o.servedOnThirdParty = none)
     (ha : Nat) (d : Date) (b p : Nat) : o.paymentPermitted ha d b p = true := by
   simp [InterimOrder.paymentPermitted, InterimOrder.bindingOn, h]
 
-/-- **r 72.4(4)**: the order binds only from service: on any day before it is
-served the third party may pay freely. -/
+/-- **r 72.4(4)**: the order binds only from service, so on any day before it
+is served the third party may make any payment. -/
 theorem binds_only_from_service (o : InterimOrder) (s d : Date)
     (h : o.servedOnThirdParty = some s) (hd : d.num < s.num) (ha b p : Nat) :
     o.paymentPermitted ha d b p = true := by
@@ -336,9 +338,9 @@ theorem debtorServedInTime_iff (cal : Calendar) (o : InterimOrder) (t d : Date)
   simp only [InterimOrder.debtorServedInTime, ht, hd]
   rw [atLeastDaysAfter_long cal (by decide), atLeastDaysBefore_long cal (by decide)]
 
-/-- The point of r 72.5(1)(b): by the time the judgment debtor learns of the
-order, it already binds the third party, so the debtor cannot empty the
-account first. -/
+/-- Under r 72.5(1)(b), by the time the judgment debtor learns of the order
+it already binds the third party, so the debtor cannot withdraw the money in
+the account first. -/
 theorem binding_when_debtor_served (cal : Calendar) (o : InterimOrder) (d : Date)
     (h : o.debtorServedInTime cal) (hd : o.servedOnDebtor = some d) :
     o.bindingOn d = true := by
@@ -349,8 +351,8 @@ theorem binding_when_debtor_served (cal : Calendar) (o : InterimOrder) (d : Date
     simp only [InterimOrder.bindingOn, ht, Bool.and_eq_true, decide_eq_true_eq]
     omega
 
-/-- r 72.5(1) is always achievable when the hearing complies with r 72.4(5):
-serving the third party on the day the order is made and the debtor 8 days
+/-- r 72.5(1) is always achievable when the hearing complies with r 72.4(5).
+Serving the third party on the day the order is made and the debtor 8 days
 later complies. -/
 theorem service_always_possible (cal : Calendar) (o : InterimOrder)
     (hh : o.hearingDateValid cal) (ht : o.servedOnThirdParty = some o.madeOn)
@@ -481,8 +483,9 @@ inductive Venue
   | countyCourtHearingCentre
   deriving DecidableEq, Repr
 
-/-- **r 72.7(2)**: High Court proceedings: the RCJ or any district registry;
-County Court proceedings: any County Court hearing centre. justice.gov.uk
+/-- **r 72.7(2)**: in High Court proceedings the application may be made to the
+RCJ or any district registry, and in County Court proceedings to any County
+Court hearing centre. justice.gov.uk
 reads "in County Court hearing centre proceedings" in (b) [QA r72-7-2-b]. -/
 def Venue.validFor : Venue → Proceedings → Bool
   | .royalCourtsOfJustice, .highCourt | .districtRegistry, .highCourt => true
@@ -511,10 +514,10 @@ structure HardshipApplication where
   statementOfTruth : Bool
   deriving DecidableEq, Repr
 
-/-- **r 72.7(1)–(4)**: when a hardship payment order may be made: the three
-conditions of (1), on an application made in a permitted venue (2), to one
-court only (3), by a notice with detailed evidence and a statement of
-truth (4). -/
+/-- **r 72.7(1)–(4)**: a hardship payment order may be made when the three
+conditions of (1) are met, the application is made in a permitted venue (2)
+and to one court only (3), and the notice gives detailed evidence and is
+verified by a statement of truth (4). -/
 abbrev HardshipApplication.mayMakeOrder (a : HardshipApplication) : Prop :=
   a.debtorIndividual = true ∧ a.preventedFromWithdrawing = true ∧ a.hardship = true ∧
     a.venue.validFor a.proceedings = true ∧ a.otherCourtsApplied = 0 ∧
@@ -555,7 +558,7 @@ structure HardshipOrder where
   payments : List (Nat × String)
   deriving DecidableEq, Repr
 
-/-- The total a hardship order permits; feeds `InterimOrder.paymentPermitted`. -/
+/-- The total a hardship order permits, used by `InterimOrder.paymentPermitted`. -/
 def HardshipOrder.allowance (h : HardshipOrder) : Nat := (h.payments.map (·.1)).sum
 
 /-! ## r 72.8: further consideration of the application -/
@@ -618,8 +621,8 @@ structure Discharge where
   laterSetAside : Bool
   deriving DecidableEq, Repr
 
-/-- **r 72.9(2)–(3)**: what the third party still owes the judgment debtor:
-it is discharged to the extent paid or realised, even if the third party debt
+/-- **r 72.9(2)–(3)**: what the third party still owes the judgment debtor.
+The third party is discharged to the extent paid or realised, even if the third party debt
 order or the original judgment is later set aside. -/
 def Discharge.stillOwed (x : Discharge) : Nat := x.debtToJudgmentDebtor - x.paidOrRealised
 
@@ -715,9 +718,9 @@ private abbrev ew := Calendar.englandWales
 private abbrev ymd := Date.ofYMD
 
 /-- An interim order made on Monday 14 December 2026 for £5,000 remaining due
-plus £110 fixed costs, hearing fixed for Tuesday 12 January 2027 (29 days
-later), third party served Wednesday 16 December 2026, debtor served
-Thursday 24 December 2026. -/
+plus £110 fixed costs. The hearing is fixed for Tuesday 12 January 2027 (29
+days later), the third party is served on Wednesday 16 December 2026 and the
+debtor on Thursday 24 December 2026. -/
 private def ex : InterimOrder :=
   { madeOn := ymd 2026 12 14, hearing := ymd 2027 1 12
     remainingDue := 500000, fixedCosts := 11000
@@ -776,7 +779,8 @@ time for the 12 January hearing; one filed on Friday 8 January is not. -/
 example : certificateInTime ew (ymd 2027 1 12) true (.filedOn (ymd 2027 1 7)) := by decide
 example : ¬ certificateInTime ew (ymd 2027 1 12) true (.filedOn (ymd 2027 1 8)) := by decide
 
-/-- r 72.11: £300 recovered with £110 costs: £110 to costs, £190 off the debt. -/
+/-- r 72.11: of £300 recovered, with costs of £110, £110 goes to the costs
+and £190 reduces the judgment debt. -/
 example : allocate 30000 11000 false = (11000, 19000) := rfl
 
 end Examples

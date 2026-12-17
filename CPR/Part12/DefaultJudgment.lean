@@ -131,8 +131,8 @@ theorem no_default_once_defence_filed (c : Claim) (t : Date)
     (h : c.defenceBy t = true) : ¬ c.mayObtainDefaultJudgment t := by
   rintro ⟨-, -, (⟨-, h', -⟩ | ⟨-, h', -⟩), -⟩ <;> simp_all
 
-/-- No default judgment of any kind until the acknowledgment period has
-expired. -/
+/-- No default judgment of any kind can be entered until the acknowledgment
+period has expired. -/
 theorem no_default_before_aos_deadline (c : Claim) (t : Date)
     (h : t.num ≤ c.aosDeadline.num) : ¬ c.mayObtainDefaultJudgment t := by
   have := Part15.aosDeadline_le c.claimFormServed c.particulars true c.defenceExtension
@@ -159,7 +159,7 @@ theorem diligent_defendant_safe (c : Claim) (a d : Date)
   · simp [aosBy, filedBy, ha] at h1; omega
   · simp [defenceBy, filedBy, hd] at h2; omega
 
-/-- Under r 12.3(3)(b), paying the whole claim (with costs) blocks default
+/-- Under r 12.3(3)(b), paying the whole claim (with costs) prevents default
 judgment whatever the procedural default. -/
 theorem satisfied_claim_bars (c : Claim) (t : Date)
     (h : c.bars.claimSatisfied = true) : ¬ c.mayObtainDefaultJudgment t := by

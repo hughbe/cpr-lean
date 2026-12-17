@@ -35,8 +35,8 @@ The "21-day period" and the out-of-time procedure are not in the rules: r
 enactment allows (or that period as extended). For penalty charges for road
 traffic contraventions in England the enactment is the Civil Enforcement of
 Road Traffic Contraventions (Approved Devices, Charging Guidelines and
-General Provisions) (England) Regulations 2022 (S.I. 2022/71), read on
-legislation.gov.uk on 14 December 2026:
+General Provisions) (England) Regulations 2022 (S.I. 2022/71). As at
+14 December 2026 the legislation.gov.uk text of those Regulations provides:
 
 * reg 22: the authority may recover the increased charge as if payable under
   a county court order if the charge certificate is unpaid "within the
@@ -86,7 +86,7 @@ open Date Calendar Part02
 warrant". -/
 structure WarrantOutcome where
   /-- (i) the enforcement agent could not take control of goods because
-  denied access, or the goods had been removed. -/
+  access was denied, or the goods had been removed. -/
   accessDeniedOrRemoved : Bool
   /-- (ii) goods seized are insufficient to satisfy the debt and the cost of
   enforcement. -/
@@ -202,7 +202,7 @@ theorem request_not_before_day_15 (cal : Calendar) (r : Request) (h : r.meetsReq
   (atLeastDaysAfter_long cal (by decide) _ _).mp h.2.1
 
 /-- r 75.3(2)(a)(i) is at least as strict as reg 22 of S.I. 2022/71, whose
-14 days "beginning with" service end on the 13th day after service: a
+14 days "beginning with" service end on the 13th day after service, so a
 compliant request is never filed while the statutory payment period runs. -/
 theorem request_after_statutory_period (cal : Calendar) (r : Request) (h : r.meetsRequirements cal) :
     r.noticeServed.num + 13 < r.filed.num := by
@@ -309,9 +309,10 @@ theorem warrant_not_before_day_21 (w : WarrantRequest) (p : RelevantPeriod)
   rw [← hs]
   omega
 
-/-- The whole timetable: a warrant can never be requested earlier than 36 days
-after service of the notice of the amount due (15 days before the request,
-then 21 days from service of the order for recovery). -/
+/-- Taken together, the time limits mean that a warrant can never be
+requested earlier than 36 days after service of the notice of the amount due
+(15 days before the request, then 21 days from service of the order for
+recovery). -/
 theorem warrant_not_before_day_36 (cal : Calendar) (r : Request) (h : r.meetsRequirements cal)
     (registered : Date) (hreg : r.filed ≤ registered) (w : WarrantRequest)
     (hs : registered ≤ w.orderServed) (p : RelevantPeriod) (hd : p.days = 21)
@@ -345,7 +346,7 @@ abbrev validAfterMove (issued : Date) (newNoticeGiven : Bool) (d : Date) : Prop 
   newNoticeGiven = true ∧ d ≤ warrantLastValidDay issued
 
 /-- r 75.7(5): without a fresh notice of enforcement the warrant does not
-survive a change of address. -/
+remain valid after a change of address. -/
 theorem move_needs_new_notice (issued d : Date) : ¬ validAfterMove issued false d := by
   rintro ⟨h, -⟩; cases h
 
@@ -399,7 +400,7 @@ theorem statement_precedes_warrant (p : RelevantPeriod) (s : Statement) (w : War
   simp only [RelevantPeriod.elapsed, Date.lt_iff, Date.le_iff] at h1 h2 ⊢
   omega
 
-/-- Out of time: a statement served after the 21 days revokes the order only
+/-- A statement served out of time, after the 21 days, revokes the order only
 if a longer period covering it has been allowed. -/
 theorem late_statement_needs_extension (p : RelevantPeriod) (s : Statement)
     (hd : p.days = 21) (hlate : p.served.num + 20 < s.served.num) (hr : deemedRevoked p s) :
@@ -516,19 +517,20 @@ theorem no_combining_respondents (a : EnforcementApplication) (c c' : PerOrderCe
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- Charge certificate (notice of the amount due) served Monday 5 January
-2026: the request may be filed from Tuesday 20 January, not on 19 January. -/
+/-- Where the charge certificate (notice of the amount due) is served on
+Monday 5 January 2026, the request may be filed from Tuesday 20 January,
+not on 19 January. -/
 example : fourteenDaysElapsed ew (ymd 2026 1 5) (ymd 2026 1 20) := by decide
 example : ¬ fourteenDaysElapsed ew (ymd 2026 1 5) (ymd 2026 1 19) := by decide
 
-/-- Registered Thursday 22 January 2026: the order for recovery must be
-served by Friday 6 February 2026. -/
+/-- Where the amount is registered on Thursday 22 January 2026, the order
+for recovery must be served by Friday 6 February 2026. -/
 example : orderServedInTime ew (ymd 2026 1 22) (ymd 2026 2 6) := by decide
 example : ¬ orderServedInTime ew (ymd 2026 1 22) (ymd 2026 2 7) := by decide
 
-/-- Order for recovery served Monday 26 January 2026: 21 days beginning with
-that day end on Sunday 15 February; a warrant may be requested from Monday
-16 February. -/
+/-- Where the order for recovery is served on Monday 26 January 2026, the
+21 days beginning with that day end on Sunday 15 February, and a warrant may
+be requested from Monday 16 February. -/
 def exPeriod : RelevantPeriod := { served := ymd 2026 1 26 }
 
 example : exPeriod.lastDay = ymd 2026 2 15 := by decide
@@ -545,25 +547,26 @@ example : periodCertifiable .literal exPeriod (ymd 2026 1 27) = true ∧
     periodCertifiable .relevantPeriod exPeriod (ymd 2026 1 27) = false ∧
     periodCertifiable .relevantPeriod exPeriod (ymd 2026 2 16) = true := by decide
 
-/-- Out of time: the respondent was abroad and serves a witness statement
-(that the penalty was paid) on 20 February 2026, after the district judge
-has allowed a longer period to 31 March 2026: the order is revoked. Without
+/-- The respondent was abroad and serves a witness statement (that the
+penalty was paid) out of time, on 20 February 2026, after the district judge
+has allowed a longer period to 31 March 2026. The order is revoked; without
 the extension it would not be. -/
 example : deemedRevoked { exPeriod with extendedTo := some (ymd 2026 3 31) } ⟨ymd 2026 2 20, true⟩ := by
   decide
 example : ¬ deemedRevoked exPeriod ⟨ymd 2026 2 20, true⟩ := by decide
 
-/-- Request sealed Tuesday 17 February 2026: warrant prepared by Tuesday
-24 February. Issued that day, it survives a change of address (with a new
-notice of enforcement) until Tuesday 23 February 2027. -/
+/-- Where the request is sealed on Tuesday 17 February 2026, the warrant must
+be prepared by Tuesday 24 February. If it is issued that day, it remains
+valid after a change of address (with a new notice of enforcement) until
+Tuesday 23 February 2027. -/
 example : warrantPreparedInTime ew (ymd 2026 2 17) (ymd 2026 2 24) := by decide
 example : ¬ warrantPreparedInTime ew (ymd 2026 2 17) (ymd 2026 2 25) := by decide
 example : warrantLastValidDay (ymd 2026 2 24) = ymd 2027 2 23 := by decide
 example : validAfterMove (ymd 2026 2 24) true (ymd 2027 2 23) := by decide
 example : ¬ validAfterMove (ymd 2026 2 24) true (ymd 2027 2 24) := by decide
 
-/-- r 75.5A: a court officer's decision served Thursday 1 October 2026; the
-review must be requested by Thursday 15 October. -/
+/-- r 75.5A: for a court officer's decision served on Thursday 1 October
+2026, the review must be requested by Thursday 15 October. -/
 example : reviewInTime ew (ymd 2026 10 1) (ymd 2026 10 15) := by decide
 example : ¬ reviewInTime ew (ymd 2026 10 1) (ymd 2026 10 16) := by decide
 

@@ -124,14 +124,15 @@ def OldLawClaimForm.complete (isS1_2Appeal : Bool) (f : OldLawClaimForm) : Bool 
 
 /-- r 62.15(7)–(8): evidence in reply, or a respondent's notice of
 additional grounds for upholding the award, must be filed and served "not
-less than 2 days before the hearing". A short period: r 2.8(4) excludes
+less than 2 days before the hearing". This is a period of 5 days or less, so
+r 2.8(4) excludes
 weekends, bank holidays, Christmas Day and Good Friday. -/
 abbrev twoDaysBeforeHearing (cal : Calendar) (hearing served : Date) : Prop :=
   atLeastDaysBefore cal 2 hearing served
 
 /-- Award made and published Thursday 1 July 2027: remission or setting aside
-must be sought by 22 July. If reasons for a s 1(2) appeal come on 15 July,
-the appeal runs to 5 August. -/
+must be sought by 22 July. If reasons material to a s 1(2) appeal are given
+on 15 July, the time for the appeal runs to 5 August. -/
 example : (OldLawTiming.mk .setAside1950s23 (ofYMD 2027 7 1) none (ofYMD 2027 7 1)).lastDay
     = some (ofYMD 2027 7 22) := by decide
 example : (OldLawTiming.mk .appeal1979s1_2 (ofYMD 2027 7 1) (some (ofYMD 2027 7 15))
@@ -305,8 +306,8 @@ example : exOrder.compliant := by decide
 example : exOrder.periodEnd = ofYMD 2027 1 18 := by decide
 example : ¬ exOrder.mayEnforce (ofYMD 2027 1 18) := by decide
 example : exOrder.mayEnforce (ofYMD 2027 1 19) := by decide
-/-- An application on 15 January, dismissed on 1 March 2027: enforcement from
-1 March. -/
+/-- An application made on 15 January and dismissed on 1 March 2027:
+enforcement may start on 1 March. -/
 def exOrderChallenged : EnforcementOrder :=
   { exOrder with setAsideAppliedOn := some (ofYMD 2027 1 15),
                  setAsideDisposedOn := some (ofYMD 2027 3 1) }

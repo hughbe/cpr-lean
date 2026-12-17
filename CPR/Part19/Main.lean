@@ -53,7 +53,7 @@ litigation (rr 19.21–19.26) are in `CPR/Part19/DerivativeAndGroup.lean`
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/19> (up to date with all
 changes in force on or before 14 December 2026; amendments shown up to
 1 October 2026). The only outstanding changes listed are the insertion of
@@ -70,7 +70,7 @@ this file. Differences from the justice.gov.uk text, and how the model treats th
   meant to change, so the rule is now ambiguous on its face. The model
   adopts the disjunctive reading as a modelling choice (`r19_2Power`); the
   conjunctive reading is the pre-2023 rule (`r19_2_4_conjunctive`), and
-  `substitution_readings_differ` shows a case on which they part.
+  `substitution_readings_differ` shows a case on which they differ.
 * **r 19.2, annotation F4** [QA r19-2-annotation-f4]: legislation.gov.uk
   annotates the omission at the end of r 19.2(4)(a) as "Word in rule
   19.4(a) omitted (6.4.2023)"; S.I. 2023/105 r 12(2) amends r 19.2(4)(a).
@@ -79,8 +79,8 @@ this file. Differences from the justice.gov.uk text, and how the model treats th
   desirable for that person to be party to the proceedings", as in
   S.I. 2000/221 Sch 2 as made ("a" missing); justice.gov.uk reads "to be a
   party" without comment. See `r19_2Power`.
-* **r 19.13(9)** [QA r19-13-9-justice]: the justice.gov.uk page drops
-  sub-paragraph (a); the official text is fine. The legislation.gov.uk text
+* **r 19.13(9)** [QA r19-13-9-justice]: the justice.gov.uk page omits
+  sub-paragraph (a); the legislation.gov.uk text is complete. The legislation.gov.uk text
   applies (a) r 10.4 and (b) r 10.5, the latter with references to the
   defendant read as references to the person served. Modelled
   (`R19_13_9.applies`, `NoticeAcknowledgment`).
@@ -103,8 +103,8 @@ this file. Differences from the justice.gov.uk text, and how the model treats th
   Consequential Provision) Order 2026). The justice.gov.uk page shows
   the same text and `GLO.Venue` models it; see the `Source check:` note in
   `DerivativeAndGroup.lean`.
-* r 19.2(1) cross-reference "19.6" (S.I. 2024/106 r 5, 6 April 2024): as
-  modelled.
+* The r 19.2(1) cross-reference to "19.6" (S.I. 2024/106 r 5, 6 April 2024)
+  is modelled as it stands.
 * [QA b3-part19] Other differences on justice.gov.uk are cosmetic:
   "judgements" in the r 19.13 heading, "(GL)" for "(gl)", "them" for "him"
   in r 19.23(3) ("not binding on him" on legislation.gov.uk), r 19.7(3) "may
@@ -355,7 +355,7 @@ theorem change_after_limitation (p : Proposal)
   · exact .inr hpi
 
 /-- In a claim that is not for personal injuries, desirability under r 19.2
-counts for nothing once the limitation period has ended: without a r 19.6(3)
+is irrelevant once the limitation period has ended: without a r 19.6(3)
 ground no party can be added or substituted. -/
 theorem desirability_not_enough (p : Proposal)
     (hafter : p.afterLimitation = true) (hpi : p.personalInjury = false)
@@ -378,7 +378,7 @@ theorem remove_uses_r19_2 (p : Proposal) (h : p.change = .remove) :
     p.courtMayChange ↔ p.desirability.notDesirableAsParty = true := by
   simp [courtMayChange, afterLimitation, h, r19_2Power]
 
-/-- Before the end of the limitation period, r 19.6 plays no part. -/
+/-- Before the end of the limitation period, r 19.6 does not apply. -/
 theorem before_limitation_uses_r19_2 (p : Proposal) (l : Limitation)
     (hl : p.limitation = some l) (h : p.orderDate.num ≤ l.lastDay.num) :
     p.courtMayChange ↔ r19_2Power p.desirability p.change = true := by
@@ -874,7 +874,7 @@ def noticeStatus (cal : Calendar) (served : Date) (aos : Option Date) : NoticeSt
   if aos.any (fun a => decide (withinDaysAfter cal 14 served a)) then .party
   else .boundAsIfParty
 
-/-- However the person responds, they end up bound by the judgment in the
+/-- However the person responds, they are bound by the judgment in the
 claim, either as a party or as if a party (subject to r 19.13(7)). -/
 theorem notice_always_binds (cal : Calendar) (served : Date) (aos : Option Date) :
     noticeStatus cal served aos = .party ∨ noticeStatus cal served aos = .boundAsIfParty := by
@@ -996,7 +996,7 @@ theorem acknowledgment_needs_address (a : NoticeAcknowledgment)
 
 /-! ## Examples -/
 
-/-- A claim against a negligent driver: limitation expires on 10 March 2024;
+/-- A claim against a negligent driver. Limitation expires on 10 March 2024;
 the claim was issued on 1 March 2024 against the wrong company, and the
 application to substitute the right company (named in mistake) is heard on
 1 July 2024. r 19.6 applies and the substitution is permitted. -/
@@ -1014,9 +1014,11 @@ def mistakeCase : Proposal where
 example : mistakeCase.afterLimitation = true := by decide
 example : mistakeCase.courtMayChange := by decide
 /-- The same facts, but seeking to *add* the company rather than substitute
-it: the mistake ground does not help, and the addition is refused. -/
+it: the mistake ground is not available, and the court has no power to make
+the addition. -/
 example : ¬ ({ mistakeCase with change := .add } : Proposal).courtMayChange := by decide
-/-- Issued one day after limitation expired: no substitution. -/
+/-- If the claim was issued one day after limitation expired, there can be no
+substitution. -/
 example : ¬ ({ mistakeCase with started := Date.ofYMD 2024 3 11 } : Proposal).courtMayChange := by
   decide
 /-- Before limitation expires, r 19.2(4)(b) governs. This example depends on
@@ -1025,15 +1027,15 @@ alone is taken to be enough. -/
 example : ({ mistakeCase with orderDate := Date.ofYMD 2024 3 5 } : Proposal).courtMayChange := by
   decide
 
-/-- Notice to the Crown given on 1 February 2024: the earliest day for a
+/-- If notice to the Crown is given on 1 February 2024, the earliest day for a
 declaration of incompatibility is 23 February 2024. -/
 example : mayDeclareIncompatibility Calendar.englandWales 21 (some (Date.ofYMD 2024 2 1))
     (Date.ofYMD 2024 2 23) := by decide
 example : ¬ mayDeclareIncompatibility Calendar.englandWales 21 (some (Date.ofYMD 2024 2 1))
     (Date.ofYMD 2024 2 22) := by decide
 
-/-- Notice of a claim served on 2 December 2024: acknowledgment on
-16 December makes the person a party; on 17 December it is too late. -/
+/-- Notice of a claim is served on 2 December 2024. An acknowledgment on
+16 December makes the person a party; one on 17 December is too late. -/
 example : noticeStatus Calendar.englandWales (Date.ofYMD 2024 12 2)
     (some (Date.ofYMD 2024 12 16)) = .party := by decide
 example : noticeStatus Calendar.englandWales (Date.ofYMD 2024 12 2)

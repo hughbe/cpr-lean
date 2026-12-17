@@ -9,9 +9,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/47>
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-47-procedure-for-detailed-assessment>
 (page "Updated: Wednesday, 6 April 2022").
 
-Separate from `CPR/Part47/Main.lean` for length; this file type-checks on its
-own. The rule-status table for the whole Part is in `Main.lean`; the rules
-in this file are:
+This file covers rr 47.16–47.24 and type-checks on its own. The rule-status
+table for the whole Part is in `Main.lean`; the rules in this file are:
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -28,9 +27,10 @@ in this file are:
 Money is in pence. This file imports `CPR.Part36.Consequences` for Part 36
 as applied by r 47.20(4).
 
-Source check (14 December 2026): rr 47.16–47.24 compared with
+Source check (14 December 2026): rr 47.16–47.24 on
 <https://www.legislation.gov.uk/uksi/1998/3132/part/47> (current to
-11 December 2026): no differences of substance. Both sites print
+11 December 2026) have no differences of substance from the justice.gov.uk
+page. Both sites print
 r 47.18(5) as "Where paragraph (3) does not apply" [QA r47-18-5] (see
 `LegalAidRequest.firstStep`) and the r 47.18 heading and r 47.18(1) as
 "Community Legal Services Fund" [QA r47-18-1] (see `LegalAidRequest`).
@@ -134,7 +134,7 @@ def FinalCertificateFacts.includesOrderToPay (f : FinalCertificateFacts) : Bool 
 /-- r 47.17(6): copy to the prescribed charity in pro bono assessments. -/
 def FinalCertificateFacts.copyToCharityRequired (f : FinalCertificateFacts) : Bool := f.proBono
 
-/-- **r 47.17(3)**: no completed bill, no final certificate. -/
+/-- **r 47.17(3)**: without a completed bill there is no final certificate. -/
 theorem no_final_certificate_without_bill (f : FinalCertificateFacts)
     (h : f.completedBillFiled = false) : f.courtWillIssue = false := by
   simp [FinalCertificateFacts.courtWillIssue, h]
@@ -148,8 +148,8 @@ Modelling choice: on or before the corresponding date 3 calendar months later
 (`Date.addMonths`, r 2.10). -/
 def fundRequestDeadline (rightArose : Date) : Date := rightArose.addMonths 3
 
-/-- Dated example: right arose 31 August 2024; November has no 31st, so the
-request must be filed by 30 November 2024. -/
+/-- Dated example: the right to assessment arose on 31 August 2024; November
+has no 31st, so the request must be filed by 30 November 2024. -/
 example : fundRequestDeadline (Date.ofYMD 2024 8 31) = Date.ofYMD 2024 11 30 := by decide
 
 /-- How the court first deals with a request for assessment out of a fund. -/
@@ -294,7 +294,7 @@ considers a hearing necessary. -/
 def OtherFundRequest.firstStep (r : OtherFundRequest) : FirstStep :=
   if r.hearingNecessary then .hearing else .provisionalAssessment
 
-/-- **r 47.19(4)**: under r 47.19 the court always knows what to do first. -/
+/-- **r 47.19(4)**: r 47.19 states the court's first step for every request. -/
 theorem OtherFundRequest.firstStep_specified (r : OtherFundRequest) :
     r.firstStep ≠ .notSpecified := by
   unfold OtherFundRequest.firstStep
@@ -508,10 +508,10 @@ theorem withdrawn_no_consequences (o : AssessmentOffer) (assessed : Nat) (u : Pa
     (hw : o.exclusions.withdrawn = true) : o.consequences assessed u p = .notApplicable :=
   Part36.JudgmentFacts.withdrawn_no_consequences _ hw
 
-/-- Example: the receiving party offers to accept £30,000, the relevant
-period ending on 23 September 2024; the bill is assessed at £32,000:
-enhanced interest and indemnity costs from 23 September, interest on those
-costs, and an additional amount of £3,200. -/
+/-- Example: the receiving party offers to accept £30,000, with the relevant
+period ending on 23 September 2024, and the bill is assessed at £32,000. The
+receiving party gets enhanced interest and indemnity costs from 23 September,
+interest on those costs, and an additional amount of £3,200. -/
 example : ({ offeror := .claimant, amount := 3000000, expiry := Date.ofYMD 2024 9 23 } :
       AssessmentOffer).consequences 3200000 =
     .claimantEnhanced
@@ -519,14 +519,15 @@ example : ({ offeror := .claimant, amount := 3000000, expiry := Date.ofYMD 2024 
         indemnityCostsFrom := some (Date.ofYMD 2024 9 23),
         interestOnCosts := true, additional := 320000 } := by decide
 
-/-- Example: the paying party offers £25,000; the bill is assessed at exactly
-£25,000: the receiving party has failed to beat it and pays the paying
-party's costs from expiry of the relevant period. -/
+/-- Example: the paying party offers £25,000 and the bill is assessed at
+exactly £25,000. The receiving party has failed to beat the offer and pays the
+paying party's costs from expiry of the relevant period. -/
 example : ({ offeror := .defendant, amount := 2500000, expiry := Date.ofYMD 2024 9 23 } :
       AssessmentOffer).consequences 2500000 = .defendantCosts (Date.ofYMD 2024 9 23) := by decide
 
 /-- r 36.17(4)(d) with r 47.20(7): a bill assessed at £40,000 attracts an
-additional amount of £4,000; one at £2,000,000 hits the £75,000 cap. -/
+additional amount of £4,000; one at £2,000,000 attracts the £75,000
+maximum. -/
 example : (({ offeror := .claimant, amount := 3000000, expiry := Date.ofYMD 2024 9 23 } :
       AssessmentOffer).judgmentFacts 4000000).additional = 400000 := by decide
 example : (({ offeror := .claimant, amount := 3000000, expiry := Date.ofYMD 2024 9 23 } :
@@ -586,8 +587,9 @@ theorem no_application_within_14_days (s : Part36.Settlement) (a t : Date)
     ¬ mayApplyForFinalCertificate s a t :=
   Part36.Settlement.no_judgment_within_14_days s a t hp ho ht
 
-/-- Dated example: offer accepted on 2 September 2024 and not paid: the
-receiving party may apply on 17 September 2024 but not on 16 September. -/
+/-- Dated example: if an offer is accepted on 2 September 2024 and the sum is
+not paid, the receiving party may apply on 17 September 2024 but not on
+16 September. -/
 example : mayApplyForFinalCertificate { wholeClaim := true } (Date.ofYMD 2024 9 2)
     (Date.ofYMD 2024 9 17) := by decide
 example : ¬ mayApplyForFinalCertificate { wholeClaim := true } (Date.ofYMD 2024 9 2)

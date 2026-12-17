@@ -10,11 +10,11 @@ Source text: legislation.gov.uk, *The Civil Procedure Rules 1998*, Part 61
 (<https://www.legislation.gov.uk/uksi/1998/3132/part/61>, stated to be up to
 date with all changes in force on or before 14 December 2026, including the
 amendments of 1 October 2026 made by S.I. 2026/817: "Business and Property
-Division" in r 61.1(2)(b) and the new r 61.14). Cross-checked against
+Division" in r 61.1(2)(b) and the new r 61.14). Compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part61>
 ("Updated: Wednesday, 12 April 2023", although the page already shows the
-2026 text of r 61.1(2)(b) and r 61.14). Differences (resolved in favour of
-legislation.gov.uk except where stated):
+2026 text of r 61.1(2)(b) and r 61.14). The two texts differ as follows; the
+model follows legislation.gov.uk except where stated.
 
 * r 61.1(2)(a), (d): justice.gov.uk reads "Senior Courts Act 1981", the
   legislation text "Supreme Court Act 1981" (the same Act, renamed in 2009),
@@ -34,7 +34,7 @@ legislation.gov.uk except where stated):
   legislation text reads "may be made". r 61.10(2): justice.gov.uk reads
   "it may –"; the legislation text (as amended 1.10.2021 by S.I. 2021/855,
   r 10) reads "it must set". justice.gov.uk has applied the change to the
-  wrong paragraph [QA r61-10-1-2]. Modelled as "must set"
+  wrong paragraph [QA r61-10-1-2]. The model reads it as "must set"
   (`SaleOrder.compliant` in `CPR/Part61/Arrest.lean`).
 * r 61.4(6): the legislation text reads "A collision statement case
   must—", missing "of", and sub-paragraph (a), "be in a form set out in
@@ -359,12 +359,12 @@ def exCollision : Collision := ⟨Calendar.englandWales, ofYMD 2027 1 13, false,
 example : exCollision.trackDataLastDay = some (ofYMD 2027 2 3) := by decide
 example : exCollision.statementLastDay = some (ofYMD 2027 3 13) := by decide
 example : exCollision.part11LastDay = ofYMD 2027 3 13 := by decide
-/-- Collision statement of case served 15 March 2027: defence due 12 April,
-reply 21 days after the defence is served (say 12 April): 3 May. -/
+/-- Collision statement of case served 15 March 2027: the defence is due by
+12 April, and if the defence is served on 12 April the reply is due by 3 May. -/
 example : collisionDefenceLastDay (ofYMD 2027 3 15) = ofYMD 2027 4 12 := by decide
 example : collisionReplyLastDay (ofYMD 2027 4 12) = ofYMD 2027 5 3 := by decide
-/-- With a Part 11 application, the further acknowledgment (filed 30 April
-2027) restarts the clock. -/
+/-- With a Part 11 application, the periods run instead from the further
+acknowledgment (filed 30 April 2027). -/
 example : { exCollision with part11Applied := true, furtherAosFiled := some (ofYMD 2027 4 30) }.statementLastDay
     = some (ofYMD 2027 6 30) := by decide
 
@@ -500,9 +500,10 @@ def exOffer : CollisionOffer :=
 
 example : exOffer.consequencesApply := by decide
 example : exOffer.relevantDate = ofYMD 2027 2 22 := by decide
-/-- Offeror's costs £100,000 before and £50,000 after 22 February: it
-recovers £110,000 (not the £90,000 of a plain 60% apportionment); the
-offeree's £80,000 + £40,000 yields only £32,000 (not £48,000). -/
+/-- The offeror's costs are £100,000 before 22 February and £50,000 after: it
+recovers £110,000 (not the £90,000 of a plain 60% apportionment). The
+offeree's costs are £80,000 before and £40,000 after: it recovers only
+£32,000 (not £48,000). -/
 example : exOffer.offerorRecovers ⟨10000000, 5000000⟩ = 11000000 := by decide
 example : CollisionOffer.pct (10000000 + 5000000) 60 = 9000000 := by decide
 example : exOffer.offereeRecovers ⟨8000000, 4000000⟩ = 3200000 := by decide
@@ -620,8 +621,9 @@ abbrev inRemApplicationProper (p : InRemPapers) (cautioners served : List Nat) :
 Part 12 with any necessary modifications; this model uses Part 12 unchanged. -/
 abbrev inPersonamMayObtain (c : Part12.Claim) (t : Date) : Prop := c.mayObtainDefaultJudgment t
 
-/-- Through r 61.9(3)(b), a diligent defendant to an admiralty claim in
-personam is as safe as under Part 12. -/
+/-- Through r 61.9(3)(b), a defendant to an admiralty claim in personam who
+acknowledges service and files a defence in time cannot have default
+judgment entered against it, as under Part 12. -/
 theorem inPersonam_diligent_safe (c : Part12.Claim) (a d : Date)
     (ha : c.aosFiledOn = some a) (ha' : a.num ≤ c.aosDeadline.num)
     (hd : c.defenceFiledOn = some d) (hd' : d.num ≤ c.defenceDeadline.num) (t : Date) :
@@ -653,16 +655,17 @@ theorem caution_judgment_not_before_15_days (j : CautionUndertakingJudgment) (s 
   simp [CautionUndertakingJudgment.mayApply, hs, this]
 
 /-- Claim form served 4 January 2027 on a person who undertook security of
-£500,000 against a claim of £450,000 and has not provided it: application
-possible from 19 January 2027. -/
+£500,000 against a claim of £450,000 and has not provided it: the application
+may be made from 19 January 2027. -/
 example : CautionUndertakingJudgment.mayApply ⟨some (ofYMD 2027 1 4), 45000000, 50000000, none⟩
     (ofYMD 2027 1 19) = true := by decide
 example : CautionUndertakingJudgment.mayApply ⟨some (ofYMD 2027 1 4), 45000000, 50000000, none⟩
     (ofYMD 2027 1 18) = false := by decide
 
-/-- A collision default timeline: acknowledgment 13 January 2027 (so
-statements due 13 March 2027); the claimant filed on 1 March, the defendant
-never: judgment in default available from 14 March. -/
+/-- A collision default timeline: the acknowledgment is filed on 13 January
+2027, so collision statements of case are due by 13 March 2027. The claimant
+files on 1 March and the defendant never files, so judgment in default is
+available from 14 March. -/
 def exStatementDefault : StatementDefault := ⟨exCollision, some (ofYMD 2027 3 1), none⟩
 example : exStatementDefault.mayObtain (ofYMD 2027 3 13) = false := by decide
 example : exStatementDefault.mayObtain (ofYMD 2027 3 14) = true := by decide

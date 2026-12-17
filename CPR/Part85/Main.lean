@@ -4,9 +4,9 @@ import CPR.Part83.Main
 /-!
 # CPR Part 85: Claims on Controlled Goods and Executed Goods
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/85> (up to date to
+Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/85> (up to date to
 14 December 2026; Part 85 has a single version, inserted 6 April 2014 by
-S.I. 2014/407), compared with
+S.I. 2014/407) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-85-claims-on-controlled-goods-and-executed-goods>
 (page "Updated: Monday, 30 January 2017"). The legislation.gov.uk text is modelled. The rule text is
 word-for-word the same on both sites; the only differences are footnote
@@ -265,7 +265,7 @@ theorem no_directions_if_all_replied (cal : Calendar) (asOf : Date) (rs : List R
   intro r hr
   simp [Respondent.defaulted, h r hr]
 
-/-- Nor before anyone's 7 days have run out. -/
+/-- Nor is there such a power while no respondent's 7 days have run out. -/
 theorem no_directions_too_early (cal : Calendar) (asOf : Date) (rs : List Respondent)
     (h : ∀ r ∈ rs, asOf.num ≤ r.noticeReceived.num + 7) :
     maySeekDirections cal asOf rs = false := by
@@ -299,8 +299,8 @@ theorem third_party_release_creditor_only (k : ClaimKind) (hk : k ≠ .exemptGoo
     released k c others i = c.admitsItem i := by
   cases k <;> simp_all [released]
 
-/-- For exempt goods, one other claimant's failure to admit keeps the power
-alive, whatever the creditor says. -/
+/-- For exempt goods, if one other claimant fails to admit, the enforcement
+power continues, whatever the creditor says. -/
 theorem exempt_release_needs_everyone (c : Respondent) (others : List Respondent) (i : Nat)
     (r : Respondent) (hr : r ∈ others) (hn : r.admitsItem i = false) :
     released .exemptGoods c others i = false := by

@@ -133,11 +133,12 @@ determined on paper. -/
 abbrev reviewOralDirectionComplies (cannotFairlyDetermineOnPaper directedOral : Bool) : Prop :=
   cannotFairlyDetermineOnPaper = true → directedOral = true
 
-/-- Notice of an officer's decision served Thursday 19 December 2024: a
-request for review filed Thursday 26 December (Boxing Day) is within 7 days
-(every day counts for a 7-day period, r 2.8(4) does not apply); Friday
-27 December is too late. (Whether the office is open on Boxing Day is the
-r 2.8(5) question, which arises only when the *last* day is a closed day.) -/
+/-- Where notice of an officer's decision is served on Thursday 19 December
+2024, a request for review filed on Thursday 26 December (Boxing Day) is
+within 7 days, because every day counts for a 7-day period and r 2.8(4) does
+not apply. A request filed on Friday 27 December is too late. (Whether the
+office is open on Boxing Day is the r 2.8(5) question, which arises only when
+the *last* day is a closed day.) -/
 example : reviewRequestInTime Calendar.englandWales (Date.ofYMD 2024 12 19)
     (Date.ofYMD 2024 12 26) := by decide
 example : ¬ reviewRequestInTime Calendar.englandWales (Date.ofYMD 2024 12 19)
@@ -282,7 +283,8 @@ theorem reopen_requires_all_three (a : ReopeningApplication) (h : a.mayReopen) :
     a.avoidsRealInjustice = true ∧ a.exceptionalCircumstances = true
       ∧ a.noAlternativeEffectiveRemedy = true := h.2.2.2
 
-/-- Failing any one condition is fatal, however strong the others. -/
+/-- If any one condition is not met, the court may not reopen, however strong
+the others are. -/
 theorem no_reopen_if_any_fails (a : ReopeningApplication)
     (h : a.avoidsRealInjustice = false ∨ a.exceptionalCircumstances = false
       ∨ a.noAlternativeEffectiveRemedy = false) : ¬ a.mayReopen := by
@@ -335,7 +337,8 @@ abbrev ReopeningPermissionHandling.mayGrant (h : ReopeningPermissionHandling) : 
 permission application, which is final. -/
 def reopeningPermissionDecisionAppealable : Bool := false
 
-/-- Permission cannot be granted behind the other party's back. -/
+/-- Permission cannot be granted unless the judge has directed the
+application to be served on the other party. -/
 theorem no_grant_without_notice (h : ReopeningPermissionHandling)
     (hs : h.directedServiceOnOtherParty = false) : ¬ h.mayGrant := by
   rintro ⟨h1, -⟩; simp_all

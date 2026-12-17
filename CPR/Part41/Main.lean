@@ -34,14 +34,14 @@ periods of r 41.3 are over 5 days, so by r 2.8 every day counts.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/41> ("up to date with
-all changes known to be in force on or before 14 December 2026"; the
+The legislation.gov.uk text
+<https://www.legislation.gov.uk/uksi/1998/3132/part/41> is "up to date with
+all changes known to be in force on or before 14 December 2026"; its
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
-rr 77.1A(c) and 77.2A, which do not touch Part 41). No differences of
-substance from the justice.gov.uk text: the last amendment to Part 41 is
-S.I. 2023/105 r 23 (Section IA heading, 6 April 2023), also on that page.
-Cosmetic differences only [QA b3-part41]: legislation.gov.uk prints "28 days
+rr 77.1A(c) and 77.2A, which do not touch Part 41. The justice.gov.uk text
+differs from it in no point of substance. The last amendment to Part 41 is
+S.I. 2023/105 r 23 (Section IA heading, 6 April 2023), and justice.gov.uk
+prints it. The differences are cosmetic [QA b3-part41]: legislation.gov.uk prints "28 days
 written notice" (r 41.3(3), (4)) without the apostrophe that justice.gov.uk
 adds; justice.gov.uk uses single quotes and runs footnote numbers into the
 Act years.
@@ -50,12 +50,13 @@ Act years.
 
 * [QA r41-1-2-a-section-i] r 41.1(2)(a) defines "SCA s.32A" as "section 32A
   of the Supreme Court Act 1981", and the Section I heading reads "SECTION
-  32A OF THE SUPREME COURT ACT 1981": the Act's name before 1 October 2009.
+  32A OF THE SUPREME COURT ACT 1981". That was the Act's name before
+  1 October 2009.
   Constitutional Reform Act 2005 Sch 11 para 1(2) substitutes "Senior
   Courts Act 1981" wherever the old name occurs in any enactment, but
   legislation.gov.uk has not applied it to this rule or heading;
-  justice.gov.uk prints the same. No effect on the model, which refers to
-  the Senior Courts Act 1981 (`StatutoryFacts`).
+  justice.gov.uk prints the same. This has no effect on the model, which
+  refers to the Senior Courts Act 1981 (`StatutoryFacts`).
 * [QA r41-3a-3-a] r 41.3A(3)(a) still glosses r 21.11 as "control of money
   received by a child or patient" (see
   `ApportionmentOccasion.rule21_11Directions`).
@@ -171,7 +172,7 @@ structure ProvisionalOrder where
 
 /-- r 41.2(2)(a), (b): the order must specify at least one disease or type
 of deterioration and, for each, a period (here every `Specified` carries
-one, so non-emptiness is the substance). -/
+one, so the condition is that the list is non-empty). -/
 def ProvisionalOrder.complete (o : ProvisionalOrder) : Bool := !o.specified.isEmpty
 
 /-! ## r 41.3: application for further damages -/
@@ -302,7 +303,7 @@ becomes valid. -/
 example : (FurtherApplication.mk { meso with extensions := [ofYMD 2032 12 31] } 0
     (ofYMD 2030 12 10) false none (ofYMD 2031 1 8)).valid Calendar.englandWales := by decide
 
-/-- Known insurers not notified: invalid. -/
+/-- An application is invalid if known insurers were not notified. -/
 example : ¬ (FurtherApplication.mk meso 0 (ofYMD 2030 11 1) true none
     (ofYMD 2030 12 1)).valid Calendar.englandWales := by decide
 

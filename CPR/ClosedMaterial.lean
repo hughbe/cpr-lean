@@ -162,8 +162,8 @@ theorem Material.closed_publicInterest_imp_any (m : Material)
   simp only [Material.isClosed, Material.objectsUnder, Bool.and_eq_true] at h ⊢
   exact h.1
 
-/-- An objection on some other ground: closed material under r 76.1(3)(b),
-open material under r 80.1(3)(f) and r 88.1(2)(e). -/
+/-- Material subject to an objection on some other ground is closed material
+under r 76.1(3)(b) and open material under r 80.1(3)(f) and r 88.1(2)(e). -/
 example : (Material.mk true false [] false).isClosed .anyObjection = true ∧
     (Material.mk true false [] false).isOpen .publicInterestObjection = true := by decide
 
@@ -344,8 +344,8 @@ structure AGNoticeFacts (Trigger : Type) where
 /-- r 76.23(1)–(2), r 79.18(1)–(2), r 80.19(1)–(2), r 88.22(1)–(2): on a
 paragraph (1) event the Secretary of State (appropriate Minister) must
 immediately notify the Attorney General unless (a) there is no intention to
-oppose *or* none to withhold closed material, or (b) an un-gagged special
-advocate is already appointed.
+oppose *or* none to withhold closed material, or (b) a special advocate who is
+not prevented from communicating with the party is already appointed.
 
 [QA r76-23-r79-18-r80-19-r88-22] Paragraph (2)(a) puts a negative before
 two alternatives, and can be read two ways. r 88.22(2)(a) and r 80.19(2)(a)
@@ -358,26 +358,27 @@ absence of intention displaces the duty, so notice is needed only where the
 Secretary of State intends both to oppose and to withhold. Read as "intends
 neither to oppose nor to withhold" (`AGNoticeFacts.mustNotifyAGNeither`),
 notice is needed where either is intended. `agNotice_readings_differ` shows
-that the readings part where the Secretary of State opposes but has no
+that the readings differ where the Secretary of State opposes but has no
 closed material to withhold.
 
-Modelling choice: the limb-by-limb reading, which fits the purpose: a
-special advocate is needed only where closed material is withheld. The four
+Modelling choice: the model adopts the limb-by-limb reading, which fits the
+purpose of the rule, because a special advocate is needed only where closed
+material is withheld. The four
 rules have the same structure, so one reading governs them all. -/
 def AGNoticeFacts.mustNotifyAG {T : Type} (f : AGNoticeFacts T) : Bool :=
   !(!f.intendsToOppose || !f.intendsToWithhold ||
     (f.saAlreadyAppointed && !f.saGagged))
 
 /-- Where the Secretary of State intends both to oppose and to withhold
-closed material, and no special advocate is available who can still talk
-to the represented party, the Attorney General must be notified. -/
+closed material, and no special advocate is available who can still
+communicate with the represented party, the Attorney General must be notified. -/
 theorem mustNotifyAG_of {T : Type} (f : AGNoticeFacts T) (ho : f.intendsToOppose = true)
     (hw : f.intendsToWithhold = true) (hsa : f.saAlreadyAppointed = false ∨ f.saGagged = true) :
     f.mustNotifyAG = true := by
   rcases hsa with h | h <;> simp [AGNoticeFacts.mustNotifyAG, ho, hw, h]
 
-/-- An un-gagged special advocate already in place makes notice
-unnecessary. -/
+/-- If a special advocate who is not prevented from communicating with the
+party is already in place, notice is unnecessary. -/
 theorem no_notice_if_sa_free {T : Type} (f : AGNoticeFacts T) (ha : f.saAlreadyAppointed = true)
     (hg : f.saGagged = false) : f.mustNotifyAG = false := by
   simp [AGNoticeFacts.mustNotifyAG, ha, hg]
@@ -390,7 +391,8 @@ theorem no_notice_without_closed_material {T : Type} (f : AGNoticeFacts T)
 
 /-- [QA r76-23-r79-18-r80-19-r88-22] The other reading of paragraph (2)(a):
 the exception applies only where the Secretary of State "intends neither to
-oppose nor to withhold". Not adopted (see `AGNoticeFacts.mustNotifyAG`). -/
+oppose nor to withhold". The model does not adopt it (see
+`AGNoticeFacts.mustNotifyAG`). -/
 def AGNoticeFacts.mustNotifyAGNeither {T : Type} (f : AGNoticeFacts T) : Bool :=
   !((!f.intendsToOppose && !f.intendsToWithhold) ||
     (f.saAlreadyAppointed && !f.saGagged))
@@ -473,7 +475,7 @@ structure SACommunication where
   deriving DecidableEq, Repr
 
 /-- r 76.25(3)(a)–(c), r 80.21(3)(a)–(c), r 88.24(3)(a)–(c): persons the
-special advocate may always talk to. -/
+special advocate may always communicate with. -/
 def freeRecipient : Person → Bool
   | .court | .secretaryOfState | .attorneyGeneral => true
   | _ => false
@@ -493,7 +495,7 @@ def SACommunication.permitted (c : SACommunication) : Bool :=
     (c.recipient == .other && c.administrativeOnly) ||
     (c.recipient == .relevantPartyLawyer && c.writtenAcknowledgment)
 
-/-- Before closed material is served the special advocate may talk freely,
+/-- Before closed material is served the special advocate may communicate freely,
 including to the relevant party ((1)). -/
 theorem free_before_service (c : SACommunication) (h : c.afterClosedServed = false) :
     c.permitted = true := by
@@ -607,7 +609,7 @@ def dutyContinues (determined : Bool) : Bool := !determined
 
 /-! ## Closed material (rr 76.28, 79.25, 80.24, 82.13, 88.27) -/
 
-/-- The state of play on an item of closed material (r 76.28(1),
+/-- The position on an item of closed material (r 76.28(1),
 r 80.24(1), r 88.27(1)). -/
 structure ClosedState where
   /-- (1)(a): the Secretary of State has applied for permission to
@@ -629,12 +631,12 @@ material.)
 
 Modelling choice: paragraph (1)(a) requires permission to withhold; we
 treat reliance on still-withheld material as also needing that permission
-(or r 76.29(7), r 80.25(7), r 88.28(7) would bite). -/
+(or r 76.29(7), r 80.25(7), r 88.28(7) would apply). -/
 abbrev ClosedState.mayRely (s : ClosedState) : Prop :=
   s.saAppointed = true ∧ s.appliedForPermission = true ∧ s.permissionGiven = true
 
-/-- No special advocate, no reliance on closed material at a hearing on
-notice. -/
+/-- Without a special advocate, the Secretary of State may not rely on
+closed material at a hearing on notice. -/
 theorem no_reliance_without_sa (s : ClosedState) (h : s.saAppointed = false) :
     ¬ s.mayRely := by
   rintro ⟨h', -⟩
@@ -880,8 +882,7 @@ def servedBySS : FilingStep → List (Person × Kind)
   | .f_ssServesClosedOnSA => [(.specialAdvocate, .closedMaterial)]
   | _ => []
 
-/-- The central guarantee of the closed material procedure: in the filing
-sequence closed material is served on nobody but the special advocate. -/
+/-- In the filing sequence closed material is served on nobody but the special advocate. -/
 theorem closed_only_to_sa (s : FilingStep) (p : Person)
     (h : (p, Kind.closedMaterial) ∈ servedBySS s) : p = .specialAdvocate := by
   cases s <;> simp [servedBySS] at h
@@ -1013,7 +1014,7 @@ theorem no_service_in_window (cal : Calendar) (e d : Date)
     (h : reconsiderationInTime cal e d) : ¬ courtMayServeParty cal e d :=
   fun ⟨_, h'⟩ => h' h
 
-/-- r 2.8(4) can only lengthen the window: the court can never serve the
+/-- r 2.8(4) can only lengthen the period: the court can never serve the
 represented party earlier than the sixth calendar day after the day on which
 it served the notice. -/
 theorem courtMayServe_late (cal : Calendar) (e d : Date)

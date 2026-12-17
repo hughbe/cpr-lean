@@ -12,10 +12,10 @@ are out of scope except where a rule points to them (r 31.5(4), r 31.5(9),
 r 31.6(c), r 31.10(2), r 31.10(9), r 31.22(4)), which are recorded as flags.
 
 **Business and Property Courts.** Practice Direction 57AD (the disclosure
-regime in the Business and Property Courts) is out of scope. Part 31 itself
-says nothing about PD 57AD (checked against legislation.gov.uk), so nothing
-here records an exclusion of r 31.5 or any other rule for those courts. The
-displacement of Part 31 lives in PD 57AD itself, which binds the parties
+regime in the Business and Property Courts) is out of scope. The
+legislation.gov.uk text of Part 31 says nothing about PD 57AD, so nothing
+here records an exclusion of r 31.5 or any other rule for those courts. It is
+PD 57AD itself that displaces Part 31, and it binds the parties
 through r 57A.2(2) ("In proceedings in the Business and Property Division,
 the parties must comply with practice directions under this Part"); there is
 no rule-level "Part 57AD".
@@ -53,14 +53,14 @@ type-checks on its own.
 
 Counts: 24 rows (rr 31.1–31.23 and r 31.12A), all formalised; seven of
 them (rr 31.5, 31.7, 31.10, 31.11, 31.16, 31.17, 31.19) have individual
-paragraphs that are only structural, as the table says. None omitted or
-revoked as a whole; r 31.3(1)(d), r 31.5(1), r 31.14(1)(e) and r 31.23(2)
+paragraphs that are only structural, as the table says. No rule is omitted
+or revoked as a whole; r 31.3(1)(d), r 31.5(1), r 31.14(1)(e) and r 31.23(2)
 are omitted paragraphs.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/31>, up to date with all
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/31>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 31).
 The justice.gov.uk page carries r 31.12A

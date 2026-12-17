@@ -5,7 +5,7 @@ import CPR.Part58.Main
 
 Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/59> (stated to be
 up to date with all changes in force on or before 14 December 2026; this is
-the text modelled) cross-checked against
+the text modelled) compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part59>
 (page "Updated: Sunday, 1 October 2023").
 
@@ -13,17 +13,17 @@ Differences between the two texts:
 * r 59.9(2) and r 59.10: justice.gov.uk still says "mercantile claims" /
   "a mercantile claim"; legislation.gov.uk has "Circuit Commercial claims" /
   "a Circuit Commercial claim" (substituted from 1 October 2017 by
-  S.I. 2017/889) [QA r59-9-2-r59-10]. We model "Circuit Commercial claim".
+  S.I. 2017/889) [QA r59-9-2-r59-10]. The model uses "Circuit Commercial claim".
 * r 59.1(1): justice.gov.uk "claims in Circuit Commercial Court";
   legislation.gov.uk "claims in Circuit Commercial Courts" [QA r59-1-1].
 * The legislation.gov.uk contents table gives r 59.6 as "Default judgment"
   and r 59.7 as "Disputing the court’s jurisdiction"; the body (and the
-  justice.gov.uk table) has them the other way round. We follow the body.
+  justice.gov.uk table) has them the other way round. The model follows the body.
   The swap is in S.I. 2001/4015 Sch 3 as made [QA part59-contents-r59-6-r59-7].
 * r 59.3: legislation.gov.uk reads "[Rule 30.5 applies] applies with the
   modifications that—"; justice.gov.uk "Rule 30.5 applies", which is the
   law (S.I. 2005/3515, r 15, substituted the whole phrase "Rule 30.5(3)
-  applies"). A legislation.gov.uk editorial error, as in r 58.4(2)
+  applies"). This is a legislation.gov.uk editorial error, as in r 58.4(2)
   [QA r59-3].
 * legislation.gov.uk annotations: F8 reads "Rule 59(3)(a) substituted
   (2.10.2006)" for r 59.1(3)(a), and F20 "Word in ule 59.11(2)(b)
@@ -94,7 +94,7 @@ The default judgment conditions of r 59.7(1) coincide with those of
 r 58.8(1) (`DJ.mayObtainDefaultJudgment_iff_part58`); r 59.7(2)–(3) adds the
 application procedure, which Part 58 does not have.
 
-Differences from Part 58 worth noting: r 59.4(1) is not confined to Part 7
+Part 59 also differs from Part 58 as follows: r 59.4(1) is not confined to Part 7
 claims; there is no statement-of-value exemption (contrast r 58.5(2)), no
 Part 8 rule (r 58.12), no ships-papers rule (r 58.14) and no enforcement
 rule (r 58.16); and r 59.7 requires an *application* for default judgment
@@ -230,8 +230,9 @@ theorem particularsInTime_iff (cal : Calendar) (aos d : Date) :
   Part58.particularsInTime_iff cal aos d
 
 /-- r 59.4(1)(d): particulars may be served after the r 7.5 last day for the
-claim form. Issued 2 January 2026, served 30 April, acknowledgment 14 May,
-particulars 11 June 2026. -/
+claim form. A claim form issued on 2 January 2026 and served on 30 April,
+with an acknowledgment filed on 14 May, allows particulars to be served on
+11 June 2026, which r 7.4 would not allow. -/
 example :
     particularsInTime Calendar.englandWales (ofYMD 2026 5 14) (ofYMD 2026 6 11) ∧
     ¬ Part07.particularsInTime Calendar.englandWales (ofYMD 2026 1 2) (ofYMD 2026 4 30)
@@ -276,7 +277,8 @@ abbrev aosDeadlineFor (s : Service) (claimFormServed : Date) : Date :=
 /-- r 59.5(2): the ordinary case. -/
 abbrev aosDeadline (claimFormServed : Date) : Date := Part58.aosDeadline claimFormServed
 
-/-- **r 59.5 against r 10.3**: never later than the general deadline. -/
+/-- **r 59.5 against r 10.3**: the Part 59 acknowledgment deadline is never
+later than the general one. -/
 theorem aosDeadline_le_part10 (cf : Date) (p : Part07.Particulars)
     (hp : cf.num ≤ (Part10.periodStart cf p).num) :
     (aosDeadline cf).num ≤ (Part10.deadline cf p).num :=
@@ -328,7 +330,7 @@ the claim form.
 
 Modelling choice: unlike r 58.8(1), Part 59 does not say expressly that the
 claimant need not serve particulars before obtaining judgment in default of
-acknowledgment; r 59.7(2) presupposes it, and we read it so. -/
+acknowledgment; r 59.7(2) presupposes it, and the rule is read on that basis. -/
 abbrev defaultOfAcknowledgment (c : Claim) (t : Date) : Prop :=
   c.aosBy t = false ∧ c.defenceBy t = false ∧ (aosDeadline c.claimFormServed).num < t.num
 
@@ -441,8 +443,8 @@ part admission of a specified sum. -/
 abbrev permissionToWithdrawRequired (claimed admitted : Nat) : Bool :=
   Part58.permissionToWithdrawRequired claimed admitted
 
-/-- r 59.8: no request for judgment (r 14.2(4)) on a part admission of a
-specified sum: the claimant applies under Part 14.
+/-- r 59.8: on a part admission of a specified sum there is no request for
+judgment (r 14.2(4)), and the claimant applies under Part 14.
 
 Modelling choice: the disapplication is confined to that case
 [QA r58-9-r59-8]. -/
@@ -479,7 +481,8 @@ theorem defenceDeadline_within (cf : Date) (p : Part07.Particulars) (b : Bool)
     defenceDeadline .withinJurisdiction (Part15.particularsServed cf p) b ext =
       Part15.deadline cf p true ext := rfl
 
-/-- **r 59.9 against r 15.4**: never earlier than the general deadline. -/
+/-- **r 59.9 against r 15.4**: the Part 59 defence deadline is never earlier
+than the general one. -/
 theorem defenceDeadline_ge_part15 (cf : Date) (p : Part07.Particulars) (aos b : Bool)
     (ext : Part15.Extension) :
     (Part15.deadline cf p aos ext).num ≤
@@ -541,7 +544,8 @@ theorem dispense_extends_16_8 (b : Bool) (i s t : Date)
 
 /-! ## r 59.11: case management -/
 
-/-- r 59.11(1): treated as allocated to the multi-track. -/
+/-- r 59.11(1): every Circuit Commercial claim is treated as allocated to the
+multi-track. -/
 def track : Track := .multi
 
 theorem part29_scope : Part29.partApplies track := rfl
@@ -594,7 +598,7 @@ theorem r29_5_not_variable :
 r 59.12 has the same effect as r 58.15. -/
 
 /-- r 59.12(1): own-initiative orders and orders where the court has ordered
-otherwise (including dispensing) follow r 40.3; otherwise the parties draw
+otherwise (including dispensing with drawing up) follow r 40.3; otherwise the parties draw
 up. -/
 abbrev drafter (x : Part40.DrawingUp) : Part40.Drafter := Part58.drafter x
 

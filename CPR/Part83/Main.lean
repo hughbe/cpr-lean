@@ -4,10 +4,10 @@ import CPR.Part06.Service
 /-!
 # CPR Part 83: Writs and Warrants – General Provisions
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/83> (stated to be
-up to date to 14 December 2026), cross-checked against
+Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/83> (stated to be
+up to date to 14 December 2026) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-83-writs-and-warrants-general-provisions>
-(page "Updated: Monday, 14 August 2023", though its text in fact already
+(page "Updated: Monday, 14 August 2023", although its text already
 includes later amendments, down to the substitution in r 83.9(1)(ca) made
 with effect from 1 October 2026 by S.I. 2026/817).
 
@@ -239,7 +239,7 @@ theorem fresh_control_no_permission (f : PermissionFacts) (d : Date)
   rintro ⟨-, h | h | h | h | ⟨h, -⟩ | ⟨-, h⟩ | h⟩ <;> simp_all
 
 /-- A writ of control in aid of another writ needs permission; limb (f) does
-not reach a warrant of control. -/
+not apply to a warrant of control. -/
 theorem writ_in_aid_needs_permission (f : PermissionFacts) (d : Date)
     (h : f.inAidOfAnotherWrit = true) : permissionRequired .writOfControl f d :=
   ⟨rfl, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨Or.inl rfl, h⟩)))))⟩
@@ -291,7 +291,8 @@ def PermissionApplication.complete (a : PermissionApplication) (f : PermissionFa
     && (!(f.deceasedAssets || f.goodsWithReceiver) || a.statesDemandRefused)
     && a.showsEntitlement
 
-/-- An application to enforce a stale judgment must explain the delay. -/
+/-- An application for permission on the ground that six years have elapsed
+since the judgment must explain the delay. -/
 theorem stale_needs_reasons (a : PermissionApplication) (f : PermissionFacts) (d : Date)
     (h6 : sixYearsElapsed f.judgmentDate d = true) (hr : a.reasonsForDelay = false) :
     a.complete f d = false := by
@@ -369,8 +370,9 @@ def extensionStart (expiry appliedOn allowed : Date) : Option Date :=
   else if expiry.num < allowed.num then some allowed
   else none
 
-/-- A timely application gives seamless validity: the extension starts the
-very next day, whatever date the court might otherwise have chosen. -/
+/-- Where the application is made before expiry, validity continues without
+a break: the extension starts the day after expiry, whatever date the court
+might otherwise have chosen. -/
 theorem timely_extension_seamless (expiry appliedOn allowed : Date)
     (h : appliedOn.num ≤ expiry.num) :
     extensionStart expiry appliedOn allowed = some expiry.succ := by
@@ -429,7 +431,8 @@ def ExtensionEvidence.fitsWrit (e : ExtensionEvidence) (isWrit : Bool) : Bool :=
 
 /-! ### Priority (r 83.3(9), r 83.4(5)) -/
 
-/-- The data that fix priority, and the (irrelevant) extension history. -/
+/-- The data that fix priority, and the extension history (which does not
+affect priority). -/
 structure Priority where
   /-- For a writ: when it was originally received by the person under a duty
   to endorse it. -/
@@ -440,7 +443,7 @@ structure Priority where
   timesExtended : Nat
   deriving DecidableEq, Repr
 
-/-- The priority key: earlier is better. Writs are ordered by minute of
+/-- The priority key: the earlier key ranks first. Writs are ordered by minute of
 receipt, warrants by day of issue. -/
 def Priority.key (p : Priority) : Nat :=
   if p.isWrit then p.originallyReceived.date.num * 1440 + p.originallyReceived.minute
@@ -545,7 +548,7 @@ structure StayApplication where
   means. -/
   disclosesMeans : Bool
   /-- (5)(b) the applicant acknowledged service, defended or otherwise took
-  part. Irrelevant. -/
+  part. No condition in the model depends on this field. -/
   tookPart : Bool
   deriving DecidableEq, Repr
 

@@ -133,7 +133,8 @@ structure Application where
 def Application.orderIssued (a : Application) : Bool :=
   a.noticeComplies && mayBeOrdered a.debtorKind a.attendee && a.topics.all Topic.permitted
 
-/-- **r 71.2(2)(a), (4)**: without notice, and dealt with by an officer. -/
+/-- **r 71.2(2)(a), (4)**: the application may be made without notice and
+dealt with by a court officer without a hearing. -/
 def mayBeWithoutNotice : Bool := true
 def officerMayDealWithoutHearing : Bool := true
 
@@ -212,7 +213,7 @@ instance (cal : Calendar) (s : Service) : Decidable (s.failureReportedInTime cal
 def Service.mustInformCourt (s : Service) : Bool :=
   s.servedByCreditor && s.servedPersonallyOn.isNone
 
-/-- Unless the court orders otherwise, service is in time iff it is at least
+/-- Unless the court orders otherwise, service is in time if and only if it is at least
 15 days before the hearing by the calendar. -/
 theorem service_inTime_iff (cal : Calendar) (s : Service) (d : Date)
     (hc : s.courtOrderedOtherwise = false) (hs : s.servedPersonallyOn = some d) :
@@ -344,7 +345,8 @@ theorem judge_hearing_creditor_conducts :
 /-! ## r 71.7: adjournment -/
 
 /-- **r 71.7**: on adjournment the court gives directions as to how notice of
-the new hearing is served on the person ordered to attend. Structural. -/
+the new hearing is served on the person ordered to attend. The rule is
+modelled as structural. -/
 structure Adjournment where
   newHearing : Date
   /-- The manner of service the court directs. -/
@@ -420,7 +422,8 @@ theorem unpaid_expenses_no_contempt (cal : Calendar) (k : CommittalCase)
   have := h4 hreq
   omega
 
-/-- If the affidavit was neither filed nor produced, no punishment. -/
+/-- If the affidavit was neither filed nor produced, the person cannot be
+punished for contempt. -/
 theorem no_affidavit_no_contempt (cal : Calendar) (k : CommittalCase)
     (h : k.filing = .notProvided) : ¬ k.mayPunish cal := by
   intro ⟨_, _, _, hf⟩
@@ -469,7 +472,8 @@ referral. -/
 def SuspensionConduct.result (c : SuspensionConduct) : SuspensionResult :=
   if c.attended && c.compliedWithAllTerms then .remainsSuspended else .broughtBeforeJudge
 
-/-- Non-attendance under a suspended order always leads back before a judge. -/
+/-- A person who does not attend as required by a suspended order is always
+brought back before a judge. -/
 theorem nonattendance_returns_to_judge (b : Bool) :
     (SuspensionConduct.mk false b).result = .broughtBeforeJudge := rfl
 
@@ -499,8 +503,8 @@ example : (Service.mk (ymd 2027 1 26) none false true (some (ymd 2027 1 18))).fa
 example : ¬ (Service.mk (ymd 2027 1 26) none false true (some (ymd 2027 1 19))).failureReportedInTime ew := by
   decide
 
-/-- r 71.4(1): served on 11 January, a request for expenses on Monday
-18 January is in time, on Tuesday 19 January it is not. -/
+/-- r 71.4(1): if the order is served on 11 January, a request for expenses on
+Monday 18 January is in time, and one on Tuesday 19 January is not. -/
 example : (ExpensesRequest.mk (ymd 2027 1 11) (some (ymd 2027 1 18)) 2000 0).requestInTime ew := by
   decide
 example : ¬ (ExpensesRequest.mk (ymd 2027 1 11) (some (ymd 2027 1 19)) 2000 0).requestInTime ew := by
@@ -514,7 +518,7 @@ example : filingInTime ew (ymd 2027 1 26) (.filedOn (ymd 2027 1 21)) := by decid
 example : ¬ filingInTime ew (ymd 2027 1 26) (.filedOn (ymd 2027 1 22)) := by decide
 example : Part02.lastDayBefore ew 2 (ymd 2027 1 26) = some (ymd 2027 1 21) := by decide
 
-/-- Over Christmas: for a hearing on Tuesday 29 December 2026, Christmas Day
+/-- Over Christmas, for a hearing on Tuesday 29 December 2026, Christmas Day
 (Friday), the weekend and the Boxing Day substitute bank holiday (Monday
 28 December) do not count; the two clear days are Wednesday 23 and
 Thursday 24 December, so the affidavit must be filed by Tuesday

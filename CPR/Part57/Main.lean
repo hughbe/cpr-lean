@@ -11,10 +11,11 @@ Source (modelled): <https://www.legislation.gov.uk/uksi/1998/3132/part/57>,
 stated to be up to date to 14 December 2026 (latest amendments in force
 1 October 2026, S.I. 2026/817 r 13: "Business and Property Division",
 "BPD DR", "Property, Trusts and Probate List").
-Cross-checked against
+Compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part57>
-(page "Updated: Thursday, 6 April 2023", although its text already carries
-the 2026 wording). Differences found (legislation.gov.uk modelled):
+(page "Updated: Thursday, 6 April 2023", although its text includes the
+2026 wording). The two texts differ as follows; the model follows
+legislation.gov.uk.
 
 * r 57.1(1)(d): justice.gov.uk prints "Inheritance (Provision for Family
   Dependents) Act 1975"; legislation.gov.uk has the correct short title
@@ -253,7 +254,7 @@ example : (Document.mk .codicil false false).isTestamentary = true := by decide
 /-- **r 57.2(4)**: all probate claims are allocated to the multi-track. -/
 def probateTrack : Track := .multi
 
-/-- The multi-track is the heaviest of the four tracks. -/
+/-- The multi-track ranks highest of the four tracks. -/
 theorem probateTrack_rank (t : Track) : t.rank ≤ probateTrack.rank := by
   cases t <;> decide
 
@@ -354,7 +355,8 @@ def aosDeadline (claimFormServed : Date) (p : Particulars) (r : ServiceRoute) : 
 r 15.4(1)(b): a defendant who files an acknowledgment of service (under
 r 57.4) has 28 days after service of the particulars of claim to file a
 defence (plus any r 15.5 extension); otherwise 14 days (r 15.4(1)(a)).
-Within the jurisdiction only (the r 15.4(2) variations are out of scope).
+This covers service within the jurisdiction only (the r 15.4(2) variations
+are out of scope).
 
 [QA r57-4-4] Both sources print r 57.4(4) as "Rule 15(4) (which provides
 the period for filing a defence) applies as if the words “under Part 10”
@@ -502,7 +504,8 @@ def TestamentaryEvidence.complete (e : TestamentaryEvidence) : Bool :=
     e.known.all (fun k => k.inOwnPossessionOrControl || k.holderNameAndAddressGiven ||
       k.statesHolderUnknown)
 
-/-- A party knowing of no document must say so: silence is not compliance. -/
+/-- A party that knows of no document must say so; evidence that is silent
+about documents does not comply. -/
 theorem TestamentaryEvidence.silence_incomplete (e : TestamentaryEvidence)
     (h : e.known = []) (hs : e.statesNoKnowledge = false) : e.complete = false := by
   simp [TestamentaryEvidence.complete, h, hs]
@@ -639,7 +642,8 @@ abbrev mayOrderCostsAgainst (n : SolemnFormNotice) (noReasonableGround : Bool) :
   n.valid = true → noReasonableGround = true
 
 /-- A defendant who gives a proper solemn-form notice and had reasonable
-ground to oppose the will is safe from a costs order. -/
+ground to oppose the will cannot be ordered to pay costs under
+r 57.7(5)(b). -/
 theorem solemn_form_costs_protection (n : SolemnFormNotice) (h : n.valid = true) :
     ¬ mayOrderCostsAgainst n false := by
   intro h'; simp_all
@@ -669,7 +673,8 @@ abbrev mayServeCounterclaimInLieu (cal : Calendar) (issued claimFormServed : Dat
     -- never served, and the r 7.4 time has run out by day `t`
     | none => (claimFormServed + 14).num < t.num ∨ (lastDayForStep issued).num < t.num
 
-/-- No permission, no counterclaim in lieu of particulars. -/
+/-- Without permission, the defendant cannot serve a counterclaim in lieu of
+particulars. -/
 theorem counterclaim_in_lieu_needs_permission (cal : Calendar) (i s : Date) (o : Option Date)
     (t : Date) : ¬ mayServeCounterclaimInLieu cal i s o t false := by
   rintro ⟨h, -⟩; simp_all

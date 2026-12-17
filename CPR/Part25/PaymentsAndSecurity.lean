@@ -23,8 +23,8 @@ Two points about the current text, which differs from older versions:
   bound by the 2005 Hague Convention (formerly r 25.13(2)(a)(ii)) does not
   appear in the current text and is not modelled.
 
-Source check (14 December 2026): both points confirmed against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/25> (Part 25 as
+Source check: both points are as stated in the legislation.gov.uk text
+(<https://www.legislation.gov.uk/uksi/1998/3132/part/25>; Part 25 as
 substituted by S.I. 2025/106, in force 6 April 2025; current to 12 December
 2026). See the `## Source check` section of `CPR/Part25/Main.lean`.
 -/
@@ -108,7 +108,8 @@ theorem interim_payment_le_likely_judgment (amount : Nat) (j : LikelyJudgment) (
     (h : withinProportion amount j p) : amount ≤ j.net :=
   Nat.le_trans h (maxInterimPayment_le_net j p)
 
-/-- Nor the full-liability value of the claim. -/
+/-- Nor can an interim payment exceed the full-liability value of the
+claim. -/
 theorem interim_payment_le_full_value (amount : Nat) (j : LikelyJudgment) (p : Nat)
     (h : withinProportion amount j p) : amount ≤ j.fullValue :=
   Nat.le_trans (interim_payment_le_likely_judgment amount j p h) j.net_le_fullValue
@@ -596,8 +597,9 @@ abbrev NonClaimantFacts.mayOrder (n : NonClaimantFacts) : Prop :=
   n.just = true ∧ (n.assignedToAvoidCosts = true ∨ n.fundedForShare = true)
     ∧ n.costsOrderAvailable = true
 
-/-- A non-party who neither took an assignment-to-avoid-costs role nor funds
-the claim for a share cannot be ordered to give security. -/
+/-- A non-party who neither took an assignment of the claim to avoid a costs
+order nor funds the claim in return for a share of any recovery cannot be
+ordered to give security. -/
 theorem bystander_no_security (n : NonClaimantFacts) (ha : n.assignedToAvoidCosts = false)
     (hf : n.fundedForShare = false) : ¬ n.mayOrder := by
   rintro ⟨-, h | h, -⟩
@@ -642,13 +644,15 @@ private abbrev ew : Calendar := Calendar.englandWales
 private abbrev ymd := Date.ofYMD
 
 /-- A £100,000 claim with 25% contributory negligence and a £10,000
-counterclaim: likely judgment £65,000. If 80% is a reasonable proportion,
+counterclaim gives a likely judgment of £65,000. If 80% is a reasonable
+proportion,
 the most that may be ordered is £52,000. -/
 example : (LikelyJudgment.mk 100000 25 10000).net = 65000 := by decide
 example : maxInterimPayment (LikelyJudgment.mk 100000 25 10000) 80 = 52000 := by decide
 example : ¬ withinProportion 60000 (LikelyJudgment.mk 100000 25 10000) 80 := by decide
 
-/-- A claimant held wholly to blame: nothing. -/
+/-- If the claimant is held wholly to blame, no interim payment may be
+ordered. -/
 example : maxInterimPayment (LikelyJudgment.mk 100000 100 0) 100 = 0 := by decide
 
 /-- Instalments of £20,000 on 1 February and £32,000 on 1 May 2027 make up a
@@ -656,8 +660,8 @@ example : maxInterimPayment (LikelyJudgment.mk 100000 100 0) 100 = 0 := by decid
 example : (InstalmentOrder.mk 52000 [(ymd 2027 2 1, 20000), (ymd 2027 5 1, 32000)]
     true).wellFormed := by decide
 
-/-- Claim form and particulars served on 5 January 2026: the acknowledgment
-period ends on 19 January, so an application on 19 January is premature and
+/-- The claim form and particulars are served on 5 January 2026. The
+acknowledgment period ends on 19 January, so an application on 19 January is premature and
 one on 20 January is not. -/
 private def ipCase (applied : Date) : InterimPaymentCase :=
   { cal := ew, claimFormServed := ymd 2026 1 5, particulars := .withClaimForm,
@@ -671,9 +675,9 @@ private def ipCase (applied : Date) : InterimPaymentCase :=
 example : ¬ (ipCase (ymd 2026 1 19)).mayOrder := by decide
 example : (ipCase (ymd 2026 1 20)).mayOrder := by decide
 
-/-- A hearing on Monday 16 March 2026: notice by 1 March, respondent's
-evidence by 8 March, reply evidence (3 days, weekend excluded) by Tuesday
-10 March. -/
+/-- For a hearing on Monday 16 March 2026, the notice must be served by
+1 March, the respondent's evidence by 8 March, and reply evidence (3 days,
+weekend excluded) by Tuesday 10 March. -/
 example : lastDayBefore ew 14 (ymd 2026 3 16) = some (ymd 2026 3 1) := by decide
 example : lastDayBefore ew 7 (ymd 2026 3 16) = some (ymd 2026 3 8) := by decide
 example : lastDayBefore ew 3 (ymd 2026 3 16) = some (ymd 2026 3 10) := by decide
@@ -682,8 +686,8 @@ example : (IPHearing.mk ew (ymd 2026 3 16) (ymd 2026 3 1) (some (ymd 2026 3 8))
 example : ¬ (IPHearing.mk ew (ymd 2026 3 16) (ymd 2026 3 1) (some (ymd 2026 3 8))
     (some (ymd 2026 3 11))).timetableOk := by decide
 
-/-- Two defendants, one insured and one a public body, where the claimant
-will succeed against one of them: condition (f) is met. With an uninsured
+/-- Where there are two defendants, one insured and one a public body, and
+the claimant will succeed against one of them, condition (f) is met. With an uninsured
 private defendant it is not. -/
 private def multi (ds : List DefendantStatus) : Conditions :=
   { admitted := false, judgmentToBeAssessed := false, substantialAgainstThisDefendant := false,
@@ -693,8 +697,8 @@ private def multi (ds : List DefendantStatus) : Conditions :=
 example : (multi [.insured, .publicBody]).any := by decide
 example : ¬ (multi [.insured, .other]).any := by decide
 
-/-- r 25.24(4): a £30,000 gross interim payment with £4,000 deductible
-benefits: the claimant receives £26,000; £30,000 is credited on final
+/-- r 25.24(4): on a £30,000 gross interim payment with £4,000 of deductible
+benefits, the claimant receives £26,000, and £30,000 is credited on final
 judgment. -/
 example : netInterimPayment 30000 4000 = 26000 := rfl
 example : creditAgainstFinal 30000 4000 = 30000 := rfl

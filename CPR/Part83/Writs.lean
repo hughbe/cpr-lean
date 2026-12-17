@@ -4,8 +4,9 @@ import CPR.Part40.Rest
 /-!
 # CPR Part 83 (continued): writs (Section III) and warrants (Section IV)
 
-Rules 83.9 to 83.29. The rule-status table for the whole Part, the sources
-and the cross-check notes are in `CPR/Part83/Main.lean`.
+This file covers rules 83.9 to 83.29. The rule-status table for the whole
+Part, the sources and the differences between them are in
+`CPR/Part83/Main.lean`.
 -/
 
 namespace CPR
@@ -82,7 +83,8 @@ theorem no_seal_without_permission (r : SealingRequest) (h1 : r.permissionRequir
     (h2 : r.permissionProduced = false) : r.maySeal = false := by
   simp [SealingRequest.maySeal, h1, h2]
 
-/-- No writ while time for payment under the judgment is still running. -/
+/-- A writ may not be sealed while the time for payment under the judgment
+is still running. -/
 theorem no_seal_before_time (r : SealingRequest) (h : r.periodExpired = false) :
     r.maySeal = false := by
   simp [SealingRequest.maySeal, h]
@@ -131,7 +133,8 @@ abbrev saleNoticeOk (cal : Calendar) (hearing served : Date) : Prop :=
   atLeastDaysBefore cal 3 hearing served
 
 /-- For a hearing on Monday 11 January 2027, service on Wednesday 6 January
-leaves Thursday, Friday and (skipping the weekend) no third day: too late.
+leaves only Thursday and Friday as clear days, because the weekend does not
+count, so it is too late.
 Service on Tuesday 5 January is in time. -/
 example : ¬ saleNoticeOk Calendar.englandWales (ofYMD 2027 1 11) (ofYMD 2027 1 6) ∧
     saleNoticeOk Calendar.englandWales (ofYMD 2027 1 11) (ofYMD 2027 1 5) := by decide
@@ -359,7 +362,8 @@ transferring the proceedings, on grant. -/
 def transferred (r : TransferRequest) (granted : Bool) : Bool :=
   r.applies && r.mayBeDealtWith && granted
 
-/-- A pending set-aside application holds up the transfer. -/
+/-- While an application to set aside the judgment is pending, the request
+for transfer is not dealt with. -/
 theorem setaside_blocks (r : TransferRequest) (h : r.pendingSetAside = true) (g : Bool) :
     r.transferred g = false := by
   simp [transferred, mayBeDealtWith, h]
@@ -569,8 +573,8 @@ def PossessionWarrant.mayIssue (w : PossessionWarrant) : Bool :=
         (decide (w.possessionDate.num < w.issueDate.num)
           && (!trespasserNeedsPermission w.orderDate w.issueDate || w.permissionGranted)))
 
-/-- Without permission, no warrant against a trespasser more than 3 months
-after the order. -/
+/-- Without permission, a warrant against a trespasser may not issue more
+than 3 months after the order. -/
 theorem stale_trespasser_warrant (w : PossessionWarrant) (ht : w.againstTrespasser = true)
     (hs : trespasserNeedsPermission w.orderDate w.issueDate = true)
     (hp : w.permissionGranted = false) : w.mayIssue = false := by

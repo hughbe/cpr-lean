@@ -92,16 +92,16 @@ and is printed the same on legislation.gov.uk and justice.gov.uk
   `r45_37`).
 * [QA r45-50-4] r 45.50(4) letters its limbs (a)–(d) where (b)–(c) are
   sub-limbs of (a) (`Tracks.lean`, `itSpecialistStageAllowed`).
-* [QA r45-51-1-a-2-c] r 45.51(1)(a), (2)(c) say "stages S8 and 9"; read as
-  S8 and S9. S9 is already named in (1)(b) and (2)(d), and the trial
+* [QA r45-51-1-a-2-c] r 45.51(1)(a), (2)(c) say "stages S8 and 9"; the model reads
+  this as S8 and S9. S9 is already named in (1)(b) and (2)(d), and the trial
   advocacy fees S10 and S11 are named nowhere in r 45.51(1)–(2), so S8,
   S10 and S11 may have been intended (`Tracks.lean`,
   `itCostsAfterPreliminaryIssue`).
 * [QA pd45-table1-row-a] PD 45 Table 1 row A says "complexity bands 1, 2 of
-  3"; read as "1, 2 or 3" (PD 45 is on justice.gov.uk only; `Tracks.lean`,
+  3"; the model reads this as "1, 2 or 3" (PD 45 is on justice.gov.uk only; `Tracks.lean`,
   `table1`).
 * [QA r45-15-b] r 45.15(b) ends "rule 36.24 apples instead of the relevant
-  Section"; read as "applies" (`governingRule`).
+  Section"; the model reads it as "applies" (`governingRule`).
 * [QA r45-54-1] r 45.54(1) begins "(1) ) In Table 15", with a stray
   parenthesis (`NoiseInducedHearingLoss.lean`).
 * [QA r45-59-r45-1-7-b-ii] r 45.1(7)(b)(ii) names "the Pre-action Protocol
@@ -123,13 +123,14 @@ and is printed the same on legislation.gov.uk and justice.gov.uk
   "... Stage 1 and Stage 2 fixed costs"); r 45.41 "Failure to comply with,
   or electing not to continue under, ..." (heading "... or continue under,
   ..."); r 45.64 "Determination where all parties agree ..." (heading
-  "Determination where parties agree ..."). No effect on the model.
+  "Determination where parties agree ..."). These have no effect on the
+  model.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/45>, which is "up to
-date with all changes known to be in force on or before 14 December 2026".
+The legislation.gov.uk text
+<https://www.legislation.gov.uk/uksi/1998/3132/part/45> is "up to date with
+all changes known to be in force on or before 14 December 2026".
 Its "outstanding changes" box lists only S.I. 2026/97 r 7(3)(c), (4) (new
 rr 77.1A(c), 77.2A), which do not touch Part 45. The current justice.gov.uk
 Part 45 page (footer still "Updated: Saturday, 6 April 2024", but its text
@@ -148,8 +149,8 @@ legislation.gov.uk text:
 * [QA r45-2] r 45.2: justice.gov.uk reads "VAT may be recovered in addition
   to the amount of fixed in costs rules 45.8 and 45.15A and in Section IV,
   ...", where legislation.gov.uk has "the amount of fixed costs in rules
-  45.8 and 45.15A and Section IV, ...". No effect on the model.
-* [QA b3-part45] Cosmetic: in r 45.5(8) justice.gov.uk has "entitled either
+  45.8 and 45.15A and Section IV, ...". This has no effect on the model.
+* [QA b3-part45] The remaining differences are cosmetic: in r 45.5(8) justice.gov.uk has "entitled either
   to ... or to both" where legislation.gov.uk has "entitled to either ...,
   or to both"; the Section X heading punctuation; r 45.16(2)(a)(iii) shown
   as "(iii) Omitted" rather than dots; page footers older than the content.
@@ -281,12 +282,12 @@ the amendments to Tables 12, 14 and 15 in force on 6 April 2024, the
 amended amounts also apply to any order for costs made **after** that date
 in a claim issued before it.
 
-Modelling choice: only the April 2024 amendment is modelled. Source check
-(14 Dec 2026): r 45.1(9) still names only the 6 April 2024 amendment; the
-only later PD 45 amendment (171st PD Update, 1 October 2024) changed no
+Modelling choice: only the April 2024 amendment is modelled. As at
+14 December 2026, r 45.1(9) still names only the 6 April 2024 amendment, and
+the only later PD 45 amendment (171st PD Update, 1 October 2024) changed no
 figure in Tables 2–16 (it omitted Table 1 Section D and Table 15A(3) and
-added Table 17), so no later version is needed for the formalised tables. "After that date" is read strictly: an order made on
-6 April 2024 itself in an earlier claim uses the earlier figures. A claim
+added Table 17), so no later version is needed for the formalised tables.
+"After that date" is read strictly: an order made on 6 April 2024 itself in an earlier claim uses the earlier figures. A claim
 issued on or after 6 April 2024 uses the amended tables. -/
 def tableVersion (table : Nat) (issued orderMade : Date) : TableVersion :=
   if april2024.num ≤ issued.num then .from6April2024
@@ -340,7 +341,7 @@ def LondonCentre.all : List LondonCentre :=
    .mayorsAndCityOfLondon, .romford, .wandsworth, .willesden,
    .bromley, .croydon, .dartford, .uxbridge]
 
-/-- The facts for r 45.3(1). `none` = not within any listed area. -/
+/-- The facts for r 45.3(1). `none` means not within any listed area. -/
 structure LondonFacts where
   /-- (a) the area (if any) in which the receiving party lives, works or
   carries on business. -/
@@ -428,8 +429,8 @@ theorem lipThroughout_le (stages : List LipStage) (frc : Nat)
 
 /-- r 45.4: a claimant acting in person to stage A (table figure £3,000,
 claiming £2,500 under r 46.5) who then instructs solicitors for stage B
-(cumulative table figure £5,000): stage A capped at £2,000, stage B gives
-£5,000 − £3,000 = £2,000, total £4,000. -/
+(cumulative table figure £5,000): stage A is capped at £2,000, stage B gives
+£5,000 − £3,000 = £2,000, and the total is £4,000. -/
 example : lipAllowed [⟨pounds 3000, false, true, pounds 2500⟩, ⟨pounds 5000, false, false, 0⟩]
     (pounds 5000) = pounds 4000 := by decide
 
@@ -570,14 +571,14 @@ theorem escapeOutcome_le_frc (frc assessed : Nat) (h : assessed * 100 < frc * 12
     escapeOutcome frc assessed ≤ frc := by
   unfold escapeOutcome; simp only [h, ↓reduceIte]; omega
 
-/-- r 45.11(2)(b): an assessment below the FRC is what is paid (the escape
-can backfire). -/
+/-- r 45.11(2)(b): an assessment below the FRC is what is paid, so a party
+who applies to exceed the FRC can end up with less than the FRC. -/
 theorem escapeOutcome_below_frc (frc assessed : Nat) (h : assessed ≤ frc) :
     escapeOutcome frc assessed = assessed := by
   unfold escapeOutcome; split <;> omega
 
-/-- r 45.11 at the boundary: FRC £10,000; assessed at £11,999.99 → £10,000;
-assessed at £12,000 → £12,000. -/
+/-- r 45.11 at the boundary: with FRC of £10,000, an assessment of £11,999.99
+gives £10,000 and an assessment of £12,000 gives £12,000. -/
 example : escapeOutcome (pounds 10000) (pounds 12000 - 1) = pounds 10000 := by decide
 example : escapeOutcome (pounds 10000) (pounds 12000) = pounds 12000 := by decide
 
@@ -641,8 +642,9 @@ theorem reduction_keeps_non_frc (c : CostsBreakdown) :
     c.part36Additional + c.disbursements ≤ c.reducedForUnreasonableness := by
   simp only [CostsBreakdown.reducedForUnreasonableness, CostsBreakdown.total, pctOf]; omega
 
-/-- r 45.13: FRC £10,000, Part 36 additional £1,000, disbursements £500:
-reduced to £6,500, or increased to £16,500. -/
+/-- r 45.13: with FRC of £10,000, a Part 36 additional amount of £1,000 and
+disbursements of £500, the costs are reduced to £6,500 or increased to
+£16,500. -/
 example : (CostsBreakdown.mk (pounds 10000) (pounds 1000) (pounds 500)).reducedForUnreasonableness
     = pounds 6500 := by decide
 example : (CostsBreakdown.mk (pounds 10000) (pounds 1000) (pounds 500)).increasedForUnreasonableness
@@ -657,7 +659,7 @@ under each track's table for the claim's actual history.
 
 [QA r27-15-1-r45-14] r 45.14(1) and (2) end "as if the claim been allocated
 to that track at the outset" and "as if the claim been assigned to that band
-at the outset"; "had" is missing. Read as "had been". -/
+at the outset"; "had" is missing. The model reads "had been". -/
 def costsOnReallocation {α : Type} (costsFor : α → Nat) (_original new : α) : Nat :=
   costsFor new
 
@@ -707,7 +709,7 @@ judgment the claimant fails to obtain a judgment more advantageous than the
 defendant's Part 36 offer, r 36.24 applies instead of the relevant Section.
 
 [QA r45-15-b] r 45.15(b) is printed "rule 36.24 apples instead of the
-relevant Section"; read as "applies".
+relevant Section"; the model reads it as "applies".
 
 r 45.15 itself names no other judgment; for those the result is
 `relevantSection` (r 36.24(3)–(5), on a claimant's offer, apply by force of
@@ -808,7 +810,7 @@ theorem restorationCosts_le_withVAT (n s : Bool) (ds : List (RestorationDisburse
     (v : Nat) : restorationCosts n s ds ≤ restorationCostsWithVAT n s ds v := by
   unfold restorationCostsWithVAT withVAT; omega
 
-/-- r 45.15A: £1,280 plus a £50 court fee, with VAT at 20%: £1,596. -/
+/-- r 45.15A: £1,280 plus a £50 court fee, with VAT at 20%, comes to £1,596. -/
 example : restorationCostsWithVAT true true [(.courtFees, pounds 50)] 20 = pounds 1596 := by
   decide
 

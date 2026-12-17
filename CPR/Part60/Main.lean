@@ -7,7 +7,7 @@ import CPR.Part40.Main
 
 Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/60> (stated to be
 up to date with all changes in force on or before 14 December 2026; this is
-the text modelled) cross-checked against
+the text modelled) compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part60>
 (page "Updated: Monday, 30 January 2017", although it already contains the
 r 60.8 inserted from 1 October 2026 by S.I. 2026/817).
@@ -50,8 +50,8 @@ Counts (8 rules): formalised 6, partial 0, structural 2 (rr 60.2, 60.3),
 omitted/revoked 0.
 
 Part 60 leaves the acknowledgment (r 10.3) and defence (rr 15.4–15.5)
-periods untouched; it changes only the reply (r 15.8). We prove that the
-TCC defence deadline *is* the Part 15 deadline, that the TCC reply time is
+periods untouched; it changes only the reply (r 15.8). The theorems below
+show that the TCC defence deadline *is* the Part 15 deadline, that the TCC reply time is
 independent of the directions questionnaire to which r 15.8(a) ties it, and
 that, unlike in the Commercial Court (r 58.13(2)(b)), r 29.5 applies in full,
 so the pre-trial check-list date remains protected.
@@ -242,9 +242,9 @@ theorem reply_within_21 (cal : Calendar) (ds : Date) (r : Reply) (h : r.inTime c
 
 /-- r 60.5 against r 15.8(a): a reply filed with the directions
 questionnaire and served the same day satisfies r 15.8(a), but if that is
-30 days after service of the defence it is out of time in the TCC. Defence
-served Monday 2 March 2026; reply and questionnaire filed and served
-Wednesday 1 April 2026. -/
+30 days after service of the defence it is out of time in the TCC. In the
+example, the defence is served on Monday 2 March 2026 and the reply and
+questionnaire are filed and served on Wednesday 1 April 2026. -/
 example :
     let r : Part15.Reply :=
       ⟨ofYMD 2026 4 1, ofYMD 2026 4 1, [("D", some (ofYMD 2026 4 1))], none, false⟩
@@ -266,7 +266,7 @@ def track : Track := .multi
 theorem part29_scope : Part29.partApplies track := rfl
 
 /-- r 60.6(2): Part 29 and PD 29 apply, save where varied by or
-inconsistent with PD 60 (here: `variedByPD60`). -/
+inconsistent with PD 60 (modelled as `variedByPD60`). -/
 abbrev part29ProvisionApplies (variedByPD60 : Bool) : Prop := variedByPD60 = false
 
 /-- r 60.6(2) with r 29.5: the parties' power to vary dates by agreement is

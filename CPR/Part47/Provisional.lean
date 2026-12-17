@@ -10,8 +10,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/47>
 (same date) for the £75,000 figure, which r 47.15(1) incorporates by
 reference.
 
-Separate from `CPR/Part47/Main.lean` for length; this file type-checks on its
-own. The rule-status table for the whole Part is in `Main.lean`.
+This file covers r 47.15 and type-checks on its own. The rule-status table
+for the whole Part is in `Main.lean`.
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -19,10 +19,11 @@ own. The rule-status table for the whole Part is in `Main.lean`.
 
 Money is in pence.
 
-Source check (14 December 2026): r 47.15 compared with
+Source check (14 December 2026): r 47.15 on
 <https://www.legislation.gov.uk/uksi/1998/3132/part/47> (current to
-11 December 2026): no differences of substance (last amended by
-S.I. 2014/407, "the County Court" in r 47.15(1), 22 April 2014); PD 47 para 14.1 still gives £75,000.
+11 December 2026) has no differences of substance from the justice.gov.uk
+page. It was last amended by S.I. 2014/407 ("the County Court" in
+r 47.15(1), 22 April 2014). PD 47 para 14.1 still gives £75,000.
 -/
 
 namespace CPR
@@ -66,8 +67,8 @@ example : (ProvisionalCase.mk true (Date.ofYMD 2024 5 2) 7500000).applies := by
   decide
 example : ¬ (ProvisionalCase.mk true (Date.ofYMD 2024 5 2) 7500001).applies := by
   decide
-/-- Commenced on 31 March 2013, the day before the start date: r 47.15 does
-not apply. -/
+/-- Proceedings commenced on 31 March 2013, the day before the start date, are
+outside r 47.15. -/
 example : ¬ (ProvisionalCase.mk true (Date.ofYMD 2013 3 31) 100000).applies := by
   decide
 
@@ -198,9 +199,10 @@ theorem receiving_reduced_pays (p f : Nat) (hf : f ≤ p) (hp : 0 < p) :
   simp only [requesterPaysHearingCosts, achievesTwentyPercent, adjustmentInFavour]
   exact ⟨by omega, trivial⟩
 
-/-- Example: bill provisionally assessed at £10,000. The paying party gets it
-down to £8,000 (exactly 20%): it does not pay the costs of the hearing. At
-£8,000.01 it does. -/
+/-- Example: a bill is provisionally assessed at £10,000, and the paying party
+requests the oral hearing. If the bill is reduced to £8,000 (exactly 20%),
+the paying party does not pay the costs of the hearing. If it is reduced
+only to £8,000.01, the paying party pays them. -/
 example : ¬ requesterPaysHearingCosts .paying 1000000 800000 false := by decide
 example : requesterPaysHearingCosts .paying 1000000 800001 false := by decide
 

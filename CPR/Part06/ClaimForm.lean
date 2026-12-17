@@ -85,10 +85,10 @@ gateways) the PD fact is a `Bool` field.
 
 ## Source check
 
-Checked 14 December 2026 against legislation.gov.uk (SI 1998/3132, Part 6
-"up to date with all changes known to be in force on or before 14 December
-2026"; its "outstanding changes" box lists only S.I. 2026/97 insertions in
-Part 77, none in Part 6). The latest amendment to the text of Part 6 is
+On 14 December 2026 legislation.gov.uk (SI 1998/3132, Part 6) was "up to
+date with all changes known to be in force on or before 14 December 2026";
+its "outstanding changes" box listed only S.I. 2026/97 insertions in Part 77,
+none in Part 6. The latest amendment to the text of Part 6 is
 S.I. 2023/105 (in force 6 April 2023: rr 6.6, 6.8(b), 6.23), already in the
 justice.gov.uk page; no 2024–2026 instrument (including S.I. 2024/106,
 2024/839, 2025/893, 2026/97, 2026/366 and 2026/817) amends Part 6. In
@@ -105,7 +105,7 @@ Differences between the justice.gov.uk page and legislation.gov.uk:
   documents unnecessary). justice.gov.uk prints those new words and then
   keeps the old limbs "(i) give directions about the method of service; and
   (ii) give permission for other documents in the proceedings to be served
-  out of the jurisdiction": a splice of old and new text that never was the
+  out of the jurisdiction". This mixes old and new text and was never the
   law [QA r6-37-5-b-justice]. `PermissionOrder` in `OutOfJurisdiction.lean`
   follows legislation.gov.uk.
 * rr 6.43(4)(b), 6.44, 6.46, 6.50(a)(ii): "Foreign and Commonwealth Office"
@@ -116,12 +116,13 @@ Differences between the justice.gov.uk page and legislation.gov.uk:
 * r 6.37(4)(b)(ii): "county courts" in Northern Ireland reads "County Court"
   (S.I. 2014/407); justice.gov.uk shows the pre-2014 text
   [QA r6-37-4-b-ii-justice].
-  Docstrings follow legislation.gov.uk.
+  The docstrings follow legislation.gov.uk.
 * r 6.31(c): justice.gov.uk garbles the definition of "Civil Procedure
-  Convention" ("any and any other Convention"); legislation.gov.uk: "any
+  Convention" ("any and any other Convention"); legislation.gov.uk reads "any
   Convention (including the Hague Convention) entered into by the United
   Kingdom regarding service out of the jurisdiction". The justice.gov.uk
-  text never was the law [QA r6-31-c-justice]. Not modelled.
+  text was never the law [QA r6-31-c-justice]. The definition is not
+  modelled.
 * Paragraphs shown as "Omitted" (rr 6.2(e), 6.7(2)(b)–(c), 6.7(3),
   6.23(2)(b), 6.23(2)(c)(ii), 6.31(d)–(e), (g)–(j), 6.33(1), (2)(b)(i), (iv),
   (v), (2A), 6.35(3)–(4), 6.40(3)(a)(i), 6.41, 6.48(b)) were all omitted on
@@ -140,8 +141,8 @@ Differences between the justice.gov.uk page and legislation.gov.uk:
   the a Civil Procedure Convention or Treaty" [QA r6-43-5-c-iii-justice].
   `OfficialCertificate643` does not turn on the words.
 
-Sections I–III (this file, `Service.lean`, `OtherDocuments.lean`): no
-differences of substance, apart from the r 6.26 placement point above.
+In Sections I–III (this file, `Service.lean`, `OtherDocuments.lean`) there
+are no differences of substance apart from the r 6.26 placement point above.
 `Service.lean`'s reading of the r 7.5(1) table (no fax row) matches
 legislation.gov.uk, where the fax row was omitted and "Other electronic
 method" became "Electronic method" by S.I. 2022/783 r 8(2).
@@ -151,7 +152,7 @@ method" became "Electronic method" by S.I. 2022/783 r 8(2).
 * r 6.2(d) ends "(within the meaning of that Act); and" with nothing after
   it: "; and" was substituted for the full stop by S.I. 2011/88 r 4(b)(ii),
   and (e) ("European Lawyer") was omitted by S.I. 2019/521 reg 4(3) from
-  31 December 2020, leaving the "and" [QA r6-2-d]. No effect.
+  31 December 2020, leaving the "and" [QA r6-2-d]. The stray "and" has no effect.
 * r 6.7(2): nothing joins (a) and (aa); S.I. 2019/521 reg 4(8)(b)(ii) omitted
   (b) and (c), and with them the only "or" [QA r6-7-2]. See
   `ScotlandNINomination`.
@@ -458,7 +459,7 @@ Modelling choice: in proceedings against the Crown only r 6.10 is used
 (r 6.5(2)(b) excludes personal service and r 6.10 says service "must be
 effected" on the named solicitor). r 6.8 is permissive ("may"), so where it
 applies the claimant may use the given address, or a solicitor's address
-under r 6.7 if that also applies (r 6.8 is "subject to" r 6.7, so r 6.7 wins). -/
+under r 6.7 if that also applies (r 6.8 is "subject to" r 6.7, so r 6.7 takes priority). -/
 def permittedTarget (d : Defendant) : Target → Bool
   | .personally r =>
       d.crown.isNone && d.personalAllowed && personalRecipientOk d.kind r
@@ -475,8 +476,8 @@ def permittedTarget (d : Defendant) : Target → Bool
         && d.inquiry.tookReasonableSteps && d.inquiry.currentAddressFound
   | .crownSolicitor r => d.crown.any (fun c => crownRecipient c == r)
 
-/-- An ordinary individual defendant: no nominated solicitor, no given
-address, no requirement of personal service, no doubt about the address. -/
+/-- An ordinary individual defendant, with no nominated solicitor, no given
+address, no requirement of personal service and no doubt about the address. -/
 def plainIndividual : Defendant := { kind := .individual }
 
 /-- **r 6.9(2) row 1**: a claim form may be served on an individual by
@@ -590,8 +591,8 @@ def ScotlandNINomination.appliesConjunctive (n : ScotlandNINomination) : Bool :=
   n.defendantGaveAddress && n.solicitorNotified
 
 /-- The defendant has given the business address of a solicitor in Scotland,
-and the solicitor has not written to the claimant: r 6.7(2) applies on the
-alternative reading and not on the conjunctive one. -/
+and the solicitor has not written to the claimant. In that case r 6.7(2)
+applies on the alternative reading and not on the conjunctive one. -/
 theorem scotlandNI_readings_differ :
     (ScotlandNINomination.mk true false).applies = true ∧
       (ScotlandNINomination.mk true false).appliesConjunctive = false := by
@@ -824,8 +825,9 @@ service of the particulars; r 2.8 clear days). -/
 def certificateDeadline (particularsServed : Date) : Date := particularsServed + 21
 
 /-- r 6.17(2)(a): has the claimant complied with the certificate duty?
-Complied if the court served, or all defendants acknowledged within 21
-days, or the certificate was filed within 21 days. -/
+The duty is met if the court served the claim form, or all defendants
+acknowledged service within 21 days, or the certificate was filed within 21
+days. -/
 def CertificateFacts.complied (cal : Calendar) (c : CertificateFacts) : Bool :=
   !c.claimantServed ||
     c.allAoSFiledBy.any (fun d => decide (withinDaysAfter cal 21 c.particularsServed d)) ||
@@ -921,8 +923,8 @@ deemed served on Tuesday 10 December 2024 (r 6.14). -/
 example : deemedServiceClaimForm Calendar.englandWales (Date.ofYMD 2024 12 6)
     = some (Date.ofYMD 2024 12 10) := by decide
 
-/-- Particulars served on 10 December 2024: the r 6.17(2)(a) certificate is
-due by 31 December 2024. -/
+/-- Where the particulars are served on 10 December 2024, the r 6.17(2)(a)
+certificate is due by 31 December 2024. -/
 example : certificateDeadline (Date.ofYMD 2024 12 10) = Date.ofYMD 2024 12 31 := by decide
 
 end Part06

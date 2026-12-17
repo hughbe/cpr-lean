@@ -22,14 +22,14 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/10>
 
 ## Source check
 
-Checked 14 Dec 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/10> ("up to date with all
-changes known to be in force on or before 14 December 2026"; Part 10 as
-substituted by S.I. 2022/101, with the r 10.5(1) cross-reference to r 19.13
-substituted by S.I. 2023/105). The page's "outstanding changes" box lists only
-the insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch
-Part 10. No differences of substance from the justice.gov.uk text (for this
-file and for `Acknowledgment.lean`, r 10.3). The r 10.5(1) point below is
+On 14 Dec 2026 <https://www.legislation.gov.uk/uksi/1998/3132/part/10> was
+"up to date with all changes known to be in force on or before 14 December
+2026" (Part 10 as substituted by S.I. 2022/101, with the r 10.5(1)
+cross-reference to r 19.13 substituted by S.I. 2023/105). The page's
+"outstanding changes" box listed only the insertion of rr 77.1A(c) and 77.2A
+by S.I. 2026/97, which do not affect Part 10. That text and the justice.gov.uk
+text have no differences of substance (for this file and for
+`Acknowledgment.lean`, r 10.3). The r 10.5(1) point below is
 the same on both sites.
 
 ## Points in the official text
@@ -80,8 +80,8 @@ theorem no_duty_otherwise (p : DefendantPosition)
     p.mustAcknowledge = false := by
   simp [DefendantPosition.mustAcknowledge, h1, h2]
 
-/-- Why a defendant unable to defend within 14 days acknowledges: doing so
-lengthens the r 15.4 defence period by 14 days (r 15.4(1)(b)). -/
+/-- A defendant unable to defend within 14 days acknowledges service because
+doing so lengthens the r 15.4 defence period by 14 days (r 15.4(1)(b)). -/
 theorem acknowledging_buys_fourteen_days (cf : Date) (p : Particulars)
     (ext : Part15.Extension) :
     (Part15.deadline cf p true ext).num = (Part15.deadline cf p false ext).num + 14 :=
@@ -106,7 +106,7 @@ if Part 12 allows it": no acknowledgment within the r 10.3 period, and within
 that period neither a defence nor an admission. `lastDay` is the r 10.3
 deadline.
 
-r 10.2 is a gateway, not a free-standing right: Part 12 still has to allow
+r 10.2 is a precondition, not a free-standing right: Part 12 still has to allow
 judgment (see `Part12.Claim.mayObtainDefaultJudgment`). -/
 abbrev defaultGatewayOpen (r : Responses) (lastDay : Date) : Prop :=
   takenBy r.aosFiledOn lastDay = false ∧ takenBy r.defenceFiledOn lastDay = false
@@ -148,7 +148,8 @@ theorem defence_in_time_closes_gateway (r : Responses) (lastDay d : Date)
   rintro ⟨-, h, -⟩
   simp [takenBy, hd, hle] at h
 
-/-- Likewise an admission served within the period (r 10.2(b), Part 14). -/
+/-- The same holds for an admission served within the period (r 10.2(b),
+Part 14). -/
 theorem admission_in_time_closes_gateway (r : Responses) (lastDay d : Date)
     (hd : r.admissionOn = some d) (hle : d.num ≤ lastDay.num) :
     ¬ defaultGatewayOpen r lastDay := by
@@ -332,14 +333,16 @@ theorem unevidenced_application_fails (a : AmendmentApplication)
 
 /-! ## Examples -/
 
-/-- Claim form with particulars deemed served Thursday 6 March 2025: the
-acknowledgment period ends 20 March. A defence filed on 18 March closes the
-r 10.2 gateway; silence does not. -/
+/-- Where a claim form with particulars is deemed served on Thursday 6 March
+2025, the acknowledgment period ends on 20 March. A defence filed on 18 March
+means the r 10.2 conditions are not met; if the defendant does nothing, they
+are met. -/
 example : deadline (ofYMD 2025 3 6) .withClaimForm = ofYMD 2025 3 20 := by decide
 example : defaultGatewayOpen ⟨none, none, none⟩ (ofYMD 2025 3 20) := by decide
 example : ¬ defaultGatewayOpen ⟨none, some (ofYMD 2025 3 18), none⟩ (ofYMD 2025 3 20) := by
   decide
-/-- An acknowledgment filed late (21 March) does not close the gateway. -/
+/-- An acknowledgment filed late (21 March) does not prevent the r 10.2
+conditions being met. -/
 example : defaultGatewayOpen ⟨some (ofYMD 2025 3 21), none, none⟩ (ofYMD 2025 3 20) := by
   decide
 

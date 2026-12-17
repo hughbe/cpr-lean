@@ -176,8 +176,9 @@ theorem refused_material_never_used (m : Material) :
   unfold availableConsequences ClosedMaterial.availableConsequences
   cases m.mightAssistParty <;> simp
 
-/-- Material that might help the relevant party is never merely excluded
-from the Secretary of State's case: the whole matter goes. -/
+/-- Where the material might help the relevant party, the only direction
+available is the withdrawal of the matter it bears on; a direction that the
+Secretary of State may not rely on the material is not available. -/
 theorem helpful_material_withdraws (m : Material) (h : m.mightAssistParty = true) :
     availableConsequences m = [.withdrawMatter] := by
   simp [availableConsequences, ClosedMaterial.availableConsequences, h]
@@ -213,7 +214,7 @@ def r76_29ParagraphApplies (saAppointed : Bool) (para : Nat) : Bool :=
 
 section Examples
 
-/-- r 76.33: notice served on the Secretary of State on Friday 4 December
+/-- r 76.33: notice is served on the Secretary of State on Friday 4 December
 2026. The weekend does not count (r 2.8(4)), so the last day to apply is
 Friday 11 December and the court may serve the relevant party from Saturday
 12 December. -/
@@ -223,7 +224,7 @@ example : ¬ reconsiderationInTime ew (ymd 2026 12 4) (ymd 2026 12 12) := by dec
 example : ¬ courtMayServeParty ew (ymd 2026 12 4) (ymd 2026 12 11) := by decide
 example : courtMayServeParty ew (ymd 2026 12 4) (ymd 2026 12 12) := by decide
 
-/-- Over Christmas 2026: notice served Monday 21 December. Christmas Day
+/-- Notice is served on Monday 21 December 2026, before Christmas. Christmas Day
 (Friday) and the substitute Boxing Day bank holiday (Monday 28th) do not
 count, so the window runs to Wednesday 30 December. -/
 example : reconsiderationInTime ew (ymd 2026 12 21) (ymd 2026 12 30) := by decide

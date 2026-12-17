@@ -26,7 +26,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/20>
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/20> (up to date with all
 changes in force on or before 14 December 2026). The only outstanding changes
 listed are the insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do
@@ -330,11 +330,11 @@ theorem with_defence_never_needs_permission (cal : Calendar) (k : Kind) (d : Dat
 permission (r 20.8(2): not for r 20.6 notices; r 20.8(3): with permission,
 the court's directions govern). -/
 inductive ServiceRule where
-  /-- (1)(a): counterclaim against an additional party only: serve on every
-  other party when a copy of the defence is served. -/
+  /-- (1)(a): a counterclaim against an additional party only is served on
+  every other party when a copy of the defence is served. -/
   | withDefence
-  /-- (1)(b): any other: serve on the defendant to it within 14 days after
-  issue. -/
+  /-- (1)(b): any other additional claim is served on the defendant to it
+  within 14 days after issue. -/
   | within14DaysOfIssue
   /-- r 20.8(2)–(3): r 20.6 notice, or permission given (court directions). -/
   | notUnderR20_8_1
@@ -469,8 +469,8 @@ abbrev r20_12Satisfied (servedOnNonParty : Bool) (p : R20_12Pack) (copyToAllPart
 
 /-- r 20.13: once a defence to an additional claim is filed, the court must
 consider future conduct and give directions, managing the original claim and
-all additional claims together so far as practicable. Recorded as a duty
-that is triggered. -/
+all additional claims together so far as practicable. Modelled as a duty
+that arises when that defence is filed. -/
 def r20_13DutyTriggered (defenceToAdditionalClaimFiled : Bool) : Bool :=
   defenceToAdditionalClaimFiled
 
@@ -481,18 +481,20 @@ def pos : DefendantPosition := ⟨some (Date.ofYMD 2025 2 20), some (Date.ofYMD 
 
 example : r20_4PermissionNeeded pos (Date.ofYMD 2025 3 14) = false := by decide
 example : r20_4PermissionNeeded pos (Date.ofYMD 2025 3 17) = true := by decide
-/-- A third-party claim issued on 10 March (before the defence) is free. -/
+/-- A third-party claim issued on 10 March (before the defence) needs no
+permission. -/
 example : r20_7PermissionNeeded pos (Date.ofYMD 2025 3 10) = false := by decide
 example : r20_7PermissionNeeded pos (Date.ofYMD 2025 3 15) = true := by decide
 
-/-- Contribution notice against a co-defendant added later, whose defence is
-filed on 1 April 2025: in time without permission until 29 April. -/
+/-- A contribution notice against a co-defendant who was added later and
+filed a defence on 1 April 2025 may be filed and served without permission
+until 29 April. -/
 example : r20_6WithoutPermission Calendar.englandWales pos
     ⟨true, true, Date.ofYMD 2025 4 29, some (Date.ofYMD 2025 4 1)⟩ = true := by decide
 example : r20_6WithoutPermission Calendar.englandWales pos
     ⟨true, true, Date.ofYMD 2025 4 30, some (Date.ofYMD 2025 4 1)⟩ = false := by decide
 
-/-- Additional claim issued on 10 March 2025 must be served by 24 March. -/
+/-- An additional claim issued on 10 March 2025 must be served by 24 March. -/
 example : servedInTime Calendar.englandWales (Date.ofYMD 2025 3 10) (Date.ofYMD 2025 3 24) := by
   decide
 example : ¬ servedInTime Calendar.englandWales (Date.ofYMD 2025 3 10) (Date.ofYMD 2025 3 25) := by

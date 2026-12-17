@@ -38,7 +38,7 @@ Files: this file covers rr 26.1 and 26.9–26.13 (the tracks, their scope and
 allocation); `CPR/Part26/Procedure.lean` covers rr 26.2–26.8 and 26.14–26.19.
 
 Money is in **pence** throughout (`Part16.pounds n = n * 100`), so the
-figures connect with the r 16.3 statement of value.
+figures can be compared directly with the r 16.3 statement of value.
 
 Note on small claims mediation (see also the source check below): the
 text of r 26.6 has **not** been amended since Part 26 was substituted on
@@ -57,7 +57,7 @@ rule-text model.
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/26>, "up to date with
 all changes known to be in force on or before 14 December 2026" (outstanding
 effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97; the
@@ -74,7 +74,7 @@ modelled:
   clinical negligence exception rewritten as (i)–(iii) with the Limitation
   Act proviso; r 26.9(10)(f) (public authority trespass to the person)
   inserted.
-* S.I. 2024/839 r 7 (1 October 2024): r 26.15 Table 1 band 3(e) now reads
+* S.I. 2024/839 r 7 (1 October 2024): r 26.15 Table 1 band 3(e) reads
   "other claims for a sum of money, whether the sum is specified or
   unspecified, except claims that fall under complexity band 1(b)".
 
@@ -95,13 +95,13 @@ Points in the official text (both sites):
   (`MultiTrackGrounds.juryTriable`).
 * [QA r26-15-table1-band2b] r 26.15 Table 1, complexity band 2(b), reads
   "personal injury claims to which the Pre-action Protocol for Resolution of
-  Package Travel Claims apply": a single Protocol takes "applies". Grammar
-  only (`FastCategory.packageTravelPI` in `Procedure.lean`).
+  Package Travel Claims apply": a single Protocol takes "applies". The
+  error is grammatical only (`FastCategory.packageTravelPI` in `Procedure.lean`).
 * [QA b3-part26] On justice.gov.uk footnote markers run into the text (e.g.
   "County Courts Act 1984(3)" in r 26.9(10)(d)) and the tables in
   rr 26.15–26.16 are laid out differently (same words).
 
-PD 51ZE checked at
+The text of PD 51ZE modelled here is at
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part51/practice-direction-51ze-small-claims-track-automatic-referral-to-mediation-pilot-scheme>
 (page "Updated: Thursday, 1 October 2026").
 -/
@@ -176,8 +176,9 @@ def valueForAllocation (separate : Bool) (cs : List MoneyClaim) : Nat :=
   if separate then cs.foldl (fun acc m => max acc m.financialValue) 0
   else cs.foldl (fun acc m => acc + m.financialValue) 0
 
-/-- Two claimants with separate claims of £6,000 and £7,000: value £7,000;
-the same sums claimed jointly: £13,000. -/
+/-- Where two claimants have separate claims of £6,000 and £7,000, the value
+for allocation is £7,000. If the same sums are claimed jointly, it is
+£13,000. -/
 example : valueForAllocation true [.ofSum (pounds 6000), .ofSum (pounds 7000)] = pounds 7000 := by
   decide
 example : valueForAllocation false [.ofSum (pounds 6000), .ofSum (pounds 7000)] = pounds 13000 := by
@@ -248,16 +249,19 @@ def PIFacts.r26_11 (p : PIFacts) : Bool :=
   | none => false
   | some r => r.r26_11
 
-/-- An adult driver's whiplash claim from June 2021: PSLA limit £5,000. -/
+/-- For an adult driver's whiplash claim from an accident in June 2021, the
+PSLA limit is £5,000. -/
 example : (PIFacts.mk 0 (some ⟨ofYMD 2021 6 1, false, false, true, false, false, false, false⟩)).pslaLimit
     = pounds 5000 := by decide
-/-- The same accident on 30 May 2021: r 26.10(a), limit £1,000. -/
+/-- If the same accident happened on 30 May 2021, r 26.10(a) applies and the
+limit is £1,000. -/
 example : (PIFacts.mk 0 (some ⟨ofYMD 2021 5 30, false, false, true, false, false, false, false⟩)).pslaLimit
     = pounds 1000 := by decide
-/-- A cyclist (r 26.10(c)) after the reform date: limit £1,000. -/
+/-- For a cyclist (r 26.10(c)) injured after the reform date, the limit is
+£1,000. -/
 example : (PIFacts.mk 0 (some ⟨ofYMD 2023 1 9, false, false, false, true, false, false, false⟩)).pslaLimit
     = pounds 1000 := by decide
-/-- A tripping claim (not an RTA): limit £1,500. -/
+/-- For a tripping claim, which is not an RTA claim, the limit is £1,500. -/
 example : (PIFacts.mk 0 none).pslaLimit = pounds 1500 := by decide
 
 /-- The PSLA limit is always one of the three figures in r 26.9(1)(a)(ii). -/
@@ -570,30 +574,32 @@ def Claim.moneyOnly (v : Nat) (t : TrialEstimate := .simple) : Claim :=
 /-- **A £5,000 contract claim is normally allocated to the small claims track.** -/
 example : (Claim.moneyOnly (pounds 5000)).normalTrack = .smallClaims := by decide
 
-/-- £9,000 debt plus £2,000 interest and £1,500 costs: still small claims
-(r 26.13(2)(b)–(c)). -/
+/-- A £9,000 debt claim with £2,000 interest and £1,500 costs is still on the
+small claims track (r 26.13(2)(b)–(c)). -/
 example : ({ Claim.moneyOnly (pounds 9000) with
     money := ⟨pounds 9000, 0, pounds 2000, pounds 1500, 0, 0⟩ }).normalTrack = .smallClaims := by
   decide
 
-/-- £14,000 claimed of which £5,000 is admitted: value £9,000, small claims
-(r 26.13(2)(a)). -/
+/-- Where £14,000 is claimed and £5,000 of it is admitted, the value is
+£9,000 and the claim is on the small claims track (r 26.13(2)(a)). -/
 example : ({ Claim.moneyOnly (pounds 14000) with
     money := ⟨pounds 14000, pounds 5000, 0, 0, 0, 0⟩ }).normalTrack = .smallClaims := by decide
 
-/-- £20,000, one-day trial: fast track. -/
+/-- A £20,000 claim with a one-day trial is on the fast track. -/
 example : (Claim.moneyOnly (pounds 20000)).normalTrack = .fast := by decide
-/-- £20,000 but a two-day trial: intermediate track. -/
+/-- A £20,000 claim with a two-day trial is on the intermediate track. -/
 example : (Claim.moneyOnly (pounds 20000) { TrialEstimate.simple with days := 2 }).normalTrack
     = .intermediate := by decide
-/-- £60,000, three days: intermediate; £60,000 with three defendants: multi. -/
+/-- A £60,000 claim with a three-day trial is on the intermediate track. With
+three defendants, a £60,000 claim is on the multi-track. -/
 example : (Claim.moneyOnly (pounds 60000) { TrialEstimate.simple with days := 3 }).normalTrack
     = .intermediate := by decide
 example : (Claim.moneyOnly (pounds 60000) { TrialEstimate.simple with defendants := 3 }).normalTrack
     = .multi := by decide
-/-- £150,000: multi-track. -/
+/-- A £150,000 claim is on the multi-track. -/
 example : (Claim.moneyOnly (pounds 150000)).normalTrack = .multi := by decide
-/-- Boundaries: exactly £10,000 is small claims; £10,000.01 is not. -/
+/-- At the boundaries, a claim of exactly £10,000 is on the small claims
+track and a claim of £10,000.01 is not. -/
 example : (Claim.moneyOnly (pounds 10000)).normalTrack = .smallClaims := by decide
 example : (Claim.moneyOnly (pounds 10000 + 1)).normalTrack = .fast := by decide
 example : (Claim.moneyOnly (pounds 25000)).normalTrack = .fast := by decide
@@ -685,14 +691,16 @@ theorem moneyOnly_monotone (v w : Nat) (t : TrialEstimate) (h : v ≤ w) :
 def Claim.personalInjury (v psla : Nat) (rta : Option RTAFacts) : Claim :=
   { Claim.moneyOnly v with pi := some ⟨psla, rta⟩ }
 
-/-- A slipping claim worth £4,000 with PSLA £1,400: small claims. PSLA £2,000:
-fast track, even though the total is under £10,000. -/
+/-- A slipping claim worth £4,000 with PSLA of £1,400 is on the small claims
+track. With PSLA of £2,000 it is on the fast track, even though the total is
+under £10,000. -/
 example : (Claim.personalInjury (pounds 4000) (pounds 1400) none).normalTrack = .smallClaims := by
   decide
 example : (Claim.personalInjury (pounds 4000) (pounds 2000) none).normalTrack = .fast := by decide
 
-/-- An adult driver's whiplash claim after 31 May 2021: £4,500 PSLA is small
-claims; for a child claimant r 26.11 sends it to the fast track. -/
+/-- An adult driver's whiplash claim from an accident after 31 May 2021, with
+PSLA of £4,500, is on the small claims track. For a child claimant, r 26.11
+puts it on the fast track. -/
 example : (Claim.personalInjury (pounds 6000) (pounds 4500)
     (some ⟨ofYMD 2022 3 1, false, false, true, false, false, false, false⟩)).normalTrack
       = .smallClaims := by decide
@@ -707,7 +715,8 @@ theorem r26_11_not_small (c : Claim) (h : c.r26_11 = true) : c.normalTrack ≠ .
   have h1 := (normalTrack_iff c .smallClaims).mp hn
   simp [Claim.isNormal, Claim.smallIsNormal, Claim.smallBarred, h] at h1
 
-/-- **r 26.12(2)–(3)**: nor does a harassment or unlawful eviction claim. -/
+/-- **r 26.12(2)–(3)**: a harassment or unlawful eviction claim also never has
+the small claims track as its normal track. -/
 theorem harassment_not_small (c : Claim) (h : c.harassmentOrEviction = true) :
     c.normalTrack ≠ .smallClaims := by
   intro hn
@@ -762,8 +771,8 @@ example : (Claim.personalInjury (pounds 5000) (pounds 1400) none).normalTrack = 
         clinicalNegligence := true, fullAdmissionInLetterOfResponse := true } }).normalTrack
       = .multi := by decide
 
-/-- A tenant's repair claim: works £800, damages £600: small claims; works
-£1,200: not. -/
+/-- A tenant's repair claim with works estimated at £800 and damages of £600
+is on the small claims track. With works estimated at £1,200 it is not. -/
 example : ({ Claim.moneyOnly (pounds 600) with
     nonMonetary := true
     repairCost := some (pounds 800) }).normalTrack = .smallClaims := by decide
@@ -804,10 +813,10 @@ def AllocationFactors.allConsidered (f : AllocationFactors) : Bool :=
 /-- When the court may allocate claim `c` to track `t` (rr 26.9(8)–(10),
 26.11(2), 26.12, 26.13(1)).
 
-Modelling choice: the normal track is a starting point; the rules (as on the
-page) allow allocation elsewhere, subject to the bars below, provided the
-court has regard to the r 26.13(1) matters. The page contains no requirement
-that the parties consent before a claim above a track's financial limit is
+Modelling choice: the normal track is a starting point; the rules as printed
+allow allocation elsewhere, subject to the bars below, provided the
+court has regard to the r 26.13(1) matters. The rules as printed contain no
+requirement that the parties consent before a claim above a track's financial limit is
 allocated to that track (the pre-October 2023 r 26.7(3) did); the parties'
 views count only as factor r 26.13(1)(h).
 

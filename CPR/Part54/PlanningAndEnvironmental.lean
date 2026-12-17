@@ -14,8 +14,8 @@ does not import the other Part 54 files) and uses the sub-namespaces
 * Section II (rr 54.21–54.24): which claims are Planning Court claims; the
   rest is structural (the list, its judges, PD 54D).
 * Section III (rr 54.25–54.35): claims by the Office for Environmental
-  Protection under s 38 Environment Act 2021. Notable differences from
-  judicial review: no permission stage, a 6-month limit with **no
+  Protection under s 38 Environment Act 2021. The differences from judicial
+  review are: no permission stage, a 6-month limit with **no
   promptness requirement** but extendable on the claimant's application,
   35 days to acknowledge service, and detailed grounds with the
   acknowledgment.
@@ -91,7 +91,7 @@ theorem no_matter_not_planning (c : Claim) (h : c.matters = []) : ¬ c.isPlannin
 /-- r 54.22: the Planning Court claims form a specialist list, with a
 Planning Liaison Judge nominated by the President of the KBD, who also
 nominates specialist planning judges for "significant" claims (PD 54D).
-Structural: the judicial roles. -/
+The judicial roles are structural. -/
 inductive JudicialRole
   | planningLiaisonJudge
   | specialistPlanningJudge
@@ -305,8 +305,9 @@ theorem Acknowledgment.filed_iff (cal : Calendar) (a : Acknowledgment) :
   withinDaysAfter_long cal (by decide) _ _
 
 /-- r 54.33(1): a person who failed to acknowledge (or to comply with
-r 54.32; the official text omits "rule" before "54.32" [QA r54-33-1]) may take part in the hearing only if **both** the court allows it
-and they comply with r 54.31 or the court's directions on grounds and
+r 54.32; the official text omits "rule" before "54.32" [QA r54-33-1]) may
+take part in the hearing only if **both** the court allows it and they
+comply with r 54.31 or the court's directions on grounds and
 evidence.
 
 Modelling choice: the printed text "and they comply" is read as a second,
@@ -347,9 +348,10 @@ private def envClaim (due filed : Date) : Claim :=
   { responseDue := due, filedOn := filed, extension := none, agreedLastDay := none,
     officeOpen := ew.isBusinessDay }
 
-/-- A response due on 31 August 2026: the 6 months end on Sunday 28 February
-2027 (corresponding date rule; as for a response due on 30 August). The
-office being closed, filing on Monday 1 March 2027 is in time (r 2.8(5)). -/
+/-- Where a response was due on 31 August 2026, the 6 months end on Sunday
+28 February 2027 (corresponding date rule; as for a response due on
+30 August). The office is closed that day, so filing on Monday 1 March 2027
+is in time (r 2.8(5)). -/
 example : lastDay (ymd 2026 8 31) = ymd 2027 2 28 := by decide
 example : lastDay (ymd 2026 8 30) = ymd 2027 2 28 := by decide
 example : (envClaim (ymd 2026 8 31) (ymd 2027 3 1)).inTime := by decide
@@ -363,8 +365,8 @@ example : ({ envClaim (ymd 2026 8 31) (ymd 2027 3 30) with
 example : ¬ ({ envClaim (ymd 2026 8 31) (ymd 2027 3 30) with
     extension := some ⟨false, true, ymd 2027 3 31⟩ } : Claim).inTime := by decide
 
-/-- r 54.31: claim form served on Monday 2 November 2026; acknowledgment by
-Monday 7 December 2026. -/
+/-- r 54.31: where the claim form is served on Monday 2 November 2026, the
+acknowledgment is due by Monday 7 December 2026. -/
 example : withinDaysAfter ew 35 (ymd 2026 11 2) (ymd 2026 12 7) := by decide
 example : ¬ withinDaysAfter ew 35 (ymd 2026 11 2) (ymd 2026 12 8) := by decide
 

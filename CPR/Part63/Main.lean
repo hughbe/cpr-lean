@@ -6,11 +6,11 @@ import CPR.Part15.Rest
 # CPR Part 63: Intellectual Property Claims
 
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/63> (stated to be up to
-date to 13 December 2026), compared word by word with
+date to 13 December 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part63>
 (page "Updated: Sunday, 1 October 2023"). The justice.gov.uk text already carries the
 1 October 2026 amendments of S.I. 2026/817 ("Business and Property Division",
-"General IP List"). The legislation.gov.uk text is modelled. Differences:
+"General IP List"). The model follows the legislation.gov.uk text. The two texts differ as follows:
 
 * r 63.18(1)(b) [QA r63-18-1-b]: justice.gov.uk reads "from the County Court
   any list of the Business and Property Division", without "or";
@@ -18,14 +18,14 @@ date to 13 December 2026), compared word by word with
   [Business and Property Division]". The legislation.gov.uk wording is
   modelled (`transferApplicationTo` in `CPR/Part63/IPEC.lean`).
 * r 63.4: legislation.gov.uk keeps the heading "Patents judge" over the
-  omitted rule; justice.gov.uk heads it "Omitted". Either way, omitted
-  [QA b3-part63].
+  omitted rule; justice.gov.uk heads it "Omitted". The rule is omitted on
+  both sites [QA b3-part63].
 * Section V is headed "SECTION V" on legislation.gov.uk and "V" on
   justice.gov.uk; the justice.gov.uk contents list misprints the r 63.19
   heading as "Enterprise judges and District Judges judge" [QA b3-part63].
 * r 63.14(2)(a)(i), (b)(i): legislation.gov.uk marks a word omitted after
   "the United Kingdom Patent Office" (31 December 2020); justice.gov.uk
-  prints (a)(i) without the omission marker. No change of sense
+  prints (a)(i) without the omission marker. The sense is unchanged
   [QA b3-part63].
 * r 63.7(c) [QA r60-5-r63-7-c]: the modification is "to rule 15.8", the whole
   rule, although the timing it replaces is now r 15.8(a) and r 15.8(b)
@@ -78,7 +78,7 @@ page. r 63.26(3) sends summary assessment to Section VII of Part 46, where
 r 46.21(1) caps total costs at £60,000 on liability and £30,000 on an inquiry
 as to damages or account of profits, and r 46.21(3) leaves the stage caps to
 Practice Direction 46 (Tables A and B). They belong to the Part 46
-formalisation; here we model only when Section VII applies (`scaleCostsApply`).
+formalisation; this file models only when Section VII applies (`scaleCostsApply`).
 -/
 
 namespace CPR
@@ -213,8 +213,8 @@ r 26.4(2) and rr 26.5–26.18 do not. -/
 def part26Applies (n : Nat) (para : Option Nat := none) : Bool :=
   if n = 4 then para != some 2 else !(5 ≤ n && n ≤ 18)
 
-/-- No complexity band (r 26.14) and no stay for settlement (r 26.5) in a
-multi-track IP claim. -/
+/-- A multi-track IP claim has no complexity band (r 26.14) and no stay for
+settlement (r 26.5). -/
 example : part26Applies 14 = false ∧ part26Applies 5 = false ∧ part26Applies 4 (some 2) = false
     ∧ part26Applies 4 (some 1) = true ∧ part26Applies 19 = true := by decide
 
@@ -458,7 +458,7 @@ structure Reference where
   deriving DecidableEq, Repr
 
 /-- r 63.11(2), (4): the last day for starting the claim: 14 days after
-notification (a period over 5 days, so plain arithmetic), or any later day
+notification (a period of more than 5 days, so every day counts), or any later day
 to which it has been extended. -/
 def Reference.lastDay (r : Reference) : Date :=
   match r.extendedTo with
@@ -512,7 +512,8 @@ have abandoned on the 15th day after notification. -/
 example : (⟨.declinesQuestion, Date.ofYMD 2026 3 2, none, none⟩ : Reference).deemedAbandonedOn
     (Date.ofYMD 2026 3 17) := by decide
 
-/-- Notified 2 March 2026; claim started 16 March 2026: in time. -/
+/-- Notified 2 March 2026, with the claim started on 16 March 2026: the claim
+is in time. -/
 example : (⟨.certifies72_7b, Date.ofYMD 2026 3 2, some (Date.ofYMD 2026 3 16), none⟩ :
     Reference).startedInTime := by
   decide
@@ -540,10 +541,10 @@ period has not yet begun to run out (the patent is in effect, or treated as
 continuously in effect under (3)).
 
 * (2): 1 year after the patent ceased to have effect;
-* (3): late payment under s 25(4) or restoration under s 28 → the period
-  continues as if the patent had remained in effect;
-* (4): restoration refused → the later of 1 year after cesser and 6 months
-  after the refusal.
+* (3): where the fee is paid late under s 25(4) or restoration is ordered
+  under s 28, the period continues as if the patent had remained in effect;
+* (4): where restoration is refused, the later of 1 year after cesser and
+  6 months after the refusal.
 
 Modelling choice: "1 year" and "6 months" are calendar periods
 (`Date.addMonths`, corresponding-date rule); the period ends on that day. -/

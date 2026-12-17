@@ -47,7 +47,7 @@ theorem particularsServed_eq_aosStart (cf : Date) (p : Particulars) :
     particularsServed cf p = Part10.periodStart cf p := by
   cases p <;> rfl
 
-/-- Filing an acknowledgment of service buys the defendant 14 more days. -/
+/-- Filing an acknowledgment of service gives the defendant 14 more days. -/
 theorem aos_adds_fourteen (cf : Date) (p : Particulars) (ext : Extension) :
     (deadline cf p true ext).num = (deadline cf p false ext).num + 14 := by
   simp [deadline, period]; omega

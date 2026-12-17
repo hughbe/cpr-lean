@@ -9,10 +9,10 @@ effect from 1 October 2026 by the Civil Procedure (Amendment No. 2) Rules
 2026 (S.I. 2026/817), r 1(4), Sch 1; its heading is now "The Business and
 Property Division" (formerly "Business and Property Courts").
 
-Cross-checked against
+Compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-57a-business-and-property-courts>
 (page "Updated: Monday, 1 October 2018"; the address `.../rules/part57a`
-returns 404). The rule text on that page already matches the 2026
+returns 404). The rule text on that page matches the 2026
 substitution word for word.
 
 [QA part57a-numbering] The body numbers the rules "57.A1", "57.A2" and
@@ -33,9 +33,10 @@ Counts: 2 formalised, 0 partial, 1 structural, 0 omitted.
 **The lists.** The current Part 57A does not itself create or name any
 list: the lists of the Division (and which proceedings belong in each) are
 in Practice Direction 57AA, which is out of scope. `BPDList` below names
-only the lists and courts that the *rules themselves* refer to as being of the Business and Property Division (r 57.2(2), r 57.13(2),
-r 57.15(1)(a), r 57.18(1)(a), r 57.26(1)(a); r 30.8(3)), with a catch-all
-for the rest.
+only the lists and courts that the *rules themselves* refer to as being of
+the Business and Property Division (r 57.2(2), r 57.13(2), r 57.15(1)(a),
+r 57.18(1)(a), r 57.26(1)(a); r 30.2(8), r 30.8(3)), with a catch-all for
+the rest.
 -/
 
 namespace CPR
@@ -152,7 +153,7 @@ structure IntendedClaim where
   mayStartInBPD : Bool
   /-- Starting them in the County Court would be in accordance with
   paragraph 4.1 of PD 57AA (e.g. at a hearing centre that paragraph lists).
-  An input: the PD is out of scope. -/
+  This is an input, because the PD is out of scope. -/
   inAccordanceWithPD57AA_4_1 : Bool
   deriving DecidableEq, Repr
 

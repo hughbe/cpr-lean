@@ -3,9 +3,9 @@ import CPR.Part02.Time
 /-!
 # CPR Part 86: Stakeholder Claims and Applications
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/86> (up to date to
+Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/86> (up to date to
 14 December 2026; Part 86 has a single version, inserted 6 April 2014 by
-S.I. 2014/407), compared with
+S.I. 2014/407) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-86-stakeholder-claims-and-applications>
 (page "Updated: Monday, 30 January 2017"). The legislation.gov.uk text is modelled. The two texts are
 word-for-word identical (only quotation-mark styles differ) [QA b3-part86].
@@ -75,7 +75,7 @@ theorem single_claimant_not_stakeholder (s : Situation) (c : Nat)
   obtain ⟨x, hx, y, hy, hne⟩ := h2
   exact hne ((h x hx).trans (h y hy).symm)
 
-/-- Nor does a person with no liability. -/
+/-- A person with no liability is not a stakeholder either. -/
 theorem no_liability_not_stakeholder (s : Situation) (h : s.liable = false) :
     ¬ s.isStakeholder := by
   rintro ⟨h1, _⟩; simp_all

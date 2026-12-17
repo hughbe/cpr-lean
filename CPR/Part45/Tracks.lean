@@ -45,7 +45,7 @@ Modelling choice (damages): every damages argument is in pence and is the
 for a non-money claim, the deemed sums computed by `ftDeemedDamages` /
 `itDeemedDamages`). Interest and costs are not damages.
 
-## Findings a costs lawyer may care about (all proved below)
+## Results on the tables (all proved below)
 
 * Table 12 is monotone in **stage** and in **damages** for every band.
 * Table 12 is monotone in **band** at the pre-issue stage A for all damages,
@@ -484,8 +484,9 @@ example : table12 .A .four (pounds 20000) 2 = pounds 6736 := by decide
 example : table12 .C .three (pounds 18000) 0 = pounds 10665 := by decide
 /-- Band 4 at trial, £25,000, one extra defendant: £8,155 + £10,000 + £785 = £18,940. -/
 example : table12 .C .four (pounds 25000) 1 = pounds 18940 := by decide
-/-- Trial advocacy fee boundaries: £3,000 → £619; £3,000.01 → £877;
-£10,000 → £877; £10,000.01 → £1,342; £15,000 → £1,342; above → £2,168. -/
+/-- Trial advocacy fee boundaries: £3,000 gives £619, £3,000.01 gives £877,
+£10,000 gives £877, £10,000.01 gives £1,342, £15,000 gives £1,342, and any
+higher value gives £2,168. -/
 example : table12D .two (pounds 3000) = pounds 619 := by decide
 example : table12D .two (pounds 3000 + 1) = pounds 877 := by decide
 example : table12D .two (pounds 10000) = pounds 877 := by decide
@@ -538,13 +539,13 @@ theorem table12A_mono_band (b b' : Band) (d e : Nat) (h : b.toNat ≤ b'.toNat) 
     simp only [table12, table12A] <;> (repeat' split) <;>
     simp only [pounds, pctOf, permilleOf] at * <;> omega
 
-/-- **Not** monotone in band after issue: with damages of £1,000 a band 1
+/-- Table 12 is **not** monotone in band after issue: with damages of £1,000 a band 1
 claim settled at B(1) recovers £2,168 but a band 2 claim only £1,645.
 [QA pd45-table12] -/
 theorem table12_band1_exceeds_band2 :
     table12 .B1 .two (pounds 1000) 0 < table12 .B1 .one (pounds 1000) 0 := by decide
 
-/-- **Not** monotone in band after issue: with damages of £1,000 and one
+/-- Table 12 is **not** monotone in band after issue: with damages of £1,000 and one
 defendant, band 3 at B(1) gives £3,503 but band 4 only £3,497.
 [QA pd45-table12] The crossover is £1,030. -/
 theorem table12_band3_exceeds_band4 :
@@ -562,14 +563,15 @@ theorem table12_mono_band (s : FTStage) (b b' : Band) (d e : Nat)
     cases b <;> cases b' <;> simp only [Band.toNat] at h <;>
     simp only [table12, table12Issued, pounds, pctOf] at * <;> omega
 
-/-- The £3,615 bound is sharp: at £3,614 band 1 still beats band 2 at B(1).
+/-- The £3,615 bound is sharp: at £3,614 band 1 still recovers more than
+band 2 at B(1).
 [QA pd45-table12] -/
 theorem table12_band_threshold_sharp :
     table12 .B1 .two (pounds 3614) 0 < table12 .B1 .one (pounds 3614) 0 := by decide
 
 /-- [QA pd45-table12] The band 1 / band 2 crossovers at the other issued
 stages: band 2 equals band 1 at £1,035 at B(2) and at £3,100 at B(3) and C,
-and is below it £1 lower. -/
+and is below band 1 when the damages are £1 lower. -/
 theorem table12_band_crossovers :
     table12 .B2 .two (pounds 1035) 0 = table12 .B2 .one (pounds 1035) 0 ∧
       table12 .B2 .two (pounds 1034) 0 < table12 .B2 .one (pounds 1034) 0 ∧
@@ -630,7 +632,7 @@ abbrev table13Allowable (a : SpecialistAdvice) : Prop :=
 
 /-- r 45.46(3): the number of advices the court may order to be paid for:
 one, unless further advice is justified (then the court decides how many;
-`none` = no rule-imposed limit). -/
+`none` means no limit imposed by the rule). -/
 def maxAdvices (furtherJustified : Bool) : Option Nat :=
   if furtherJustified then none else some 1
 
@@ -875,7 +877,7 @@ statement of case is drafted by— (b) a specialist legal representative in
 respect of a matter within their specialist expertise; or (c) the intended
 trial advocate; and (d) the use of that person to provide the advice or
 draft the statement of case is justified." (b) and (c) are sub-limbs of
-(a). Modelling choice: read as (a)(i), (a)(ii) and (b), the structure of
+(a). Modelling choice: the model reads them as (a)(i), (a)(ii) and (b), the structure of
 r 45.46(2) (`table13Allowable`). -/
 abbrev itSpecialistStageAllowed (specialistWithinExpertise intendedTrialAdvocate justified : Bool) :
     Prop :=
@@ -1038,7 +1040,7 @@ theorem it_trial_ge_ft_trial (b : Band) (d : Nat) (bundle : Bool)
   cases b <;> cases bundle <;>
     simp only [table12, table12Issued, table14, bundleDeduction, pounds, pctOf] at * <;> omega
 
-/-- ... but with extra defendants band 4 fails: at £100,000 with three extra
+/-- ... but with extra defendants this fails in band 4: at £100,000 with three extra
 defendants the fast track C figure (£50,510) exceeds the intermediate S8
 figure without the bundle (£50,493). [QA pd45-tables12-14] -/
 theorem ft_trial_can_exceed_it_trial :
@@ -1054,8 +1056,9 @@ theorem it_S1_ge_ft_A (b : Band) (d e : Nat) (hd : d ≤ pounds 25000) (he : e �
     simp only [pounds, pctOf, permilleOf] at * <;> omega
 
 /-- ... but at £100,000 in band 4 even with one defendant the fast track A
-figure (£17,684) exceeds S1 (£17,601): the 15% rate in Table 12 outruns the
-8% rate in Table 14 from about £98,815. [QA pd45-tables12-14] -/
+figure (£17,684) exceeds S1 (£17,601). From about £98,815 of damages the
+Table 12 figure, at 15%, is higher than the Table 14 figure, at 8%.
+[QA pd45-tables12-14] -/
 theorem ft_A_can_exceed_it_S1 :
     table14 .S1 .four (pounds 100000) true < table12 .A .four (pounds 100000) 0 := by decide
 
@@ -1097,8 +1100,8 @@ interim payment or interim injunction: £750. Any court fee is added.
 Modelling choice: row C is read as overriding rows A and B (it is the
 specific row for those applications). [QA pd45-table1-row-a] Row A reads "A
 claim which would normally be or is assigned to complexity bands 1, 2 of 3
-of Table 12" (PD 45, which is not on legislation.gov.uk); read as "bands 1,
-2 or 3". -/
+of Table 12" (PD 45, which is not on legislation.gov.uk); the model reads it
+as "bands 1, 2 or 3". -/
 def table1 (c : Table1Claim) (k : ApplicationKind) : Nat :=
   match k, c with
   | .summaryJudgmentInterimPaymentOrInjunction, _ => pounds 750
@@ -1146,7 +1149,7 @@ inductive TrackSection
 /-- r 45.6(3): the "value of the claim" (pence) used as "damages" when
 assessing or determining a defendant's Table 12 / Table 14 costs.
 
-Source check: "or determining" was inserted in r 45.6(2) from 1 October 2024
+The words "or determining" were inserted in r 45.6(2) from 1 October 2024
 by S.I. 2024/839 r 11(3) (so the rule also governs Section X fixed costs
 determinations); it does not affect the computation. `nonMoney` says
 whether the claim also (or only) includes a claim with no monetary value

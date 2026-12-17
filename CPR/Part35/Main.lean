@@ -33,11 +33,11 @@ Tracks are `CPR.Track` (r 26.1(2)).
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/35>, up to date with all
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/35>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 35).
-No differences of substance. r 35.4(3A) and r 35.5(2) name only the small
+There are no differences of substance. r 35.4(3A) and r 35.5(2) name only the small
 claims and fast tracks, as modelled; for the intermediate track, r
 26.9(7)(c)(ii) contemplates oral expert evidence from up to two experts per
 party. The only textual difference:
@@ -46,8 +46,8 @@ party. The only textual difference:
   "(Paragraph 7 of Practice Direction 35 sets out some of the circumstances
   the court will consider when deciding whether expert evidence should be
   given by a single joint expert.)", inserted with (3A) by S.I. 2009/2092
-  r 5(g) (1 October 2009). The page goes straight from (3A) to (3B). A
-  note; not modelled.
+  r 5(g) (1 October 2009). The page goes straight from (3A) to (3B). The
+  note is not modelled.
 -/
 
 namespace CPR
@@ -66,7 +66,8 @@ structure EvidenceItem where
 
 /-- r 35.1: expert evidence "shall be restricted" to what is reasonably
 required to resolve the proceedings. This is a duty (of court and parties)
-rather than a power; we state it as a predicate on the evidence. -/
+rather than a power; the model states it as a predicate on the
+evidence. -/
 abbrev restrictedAsRequired (es : List EvidenceItem) : Prop :=
   ∀ e ∈ es, e.reasonablyRequired = true
 
@@ -112,7 +113,7 @@ inductive Duty
 
 /-- r 35.3(2): where the expert's duties conflict, which prevails. The duty
 to the court overrides the other two; as between the other two the rule says
-nothing, and we return the first. -/
+nothing, and the model returns the first. -/
 def prevails : Duty → Duty → Duty
   | .toCourt, _ => .toCourt
   | _, .toCourt => .toCourt
@@ -197,8 +198,8 @@ Modelling choice: "normally" states a default, not a bar, so this is the
 default number per issue and not a hard limit. The intermediate track is
 not within (3A).
 
-Source check: legislation.gov.uk (current to 14 Dec 2026) confirms (3A)
-still names only the small claims track and the fast track. -/
+On legislation.gov.uk (current to 14 Dec 2026), (3A) names only the small
+claims track and the fast track. -/
 def normalExpertsPerIssue : Track → Option Nat
   | .smallClaims => some 1
   | .fast => some 1
@@ -614,7 +615,7 @@ theorem no_instructions_disclosure_without_grounds :
 
 /-! ## rr 35.11, 35.13: use of reports at trial
 
-We bring together r 35.4(1) (permission), r 35.11 (any party may use a
+This section combines r 35.4(1) (permission), r 35.11 (any party may use a
 disclosed report) and r 35.13 (an undisclosed report cannot be used without
 permission).
 -/
@@ -704,7 +705,7 @@ abbrev JointStatement.compliant (s : JointStatement) : Prop :=
   s.disagreed = [] ∨ s.reasonsForEachDisagreement = true
 
 /-- r 35.12(4): the content of the discussion may be referred to at trial
-only if the parties agree. (The joint statement is a different thing.) -/
+only if the parties agree. (The joint statement is a separate document.) -/
 abbrev discussionReferable (partiesAgree : Bool) : Prop := partiesAgree = true
 
 /-- r 35.12(5): an agreement between the experts binds the parties only if
@@ -814,7 +815,8 @@ theorem Assessor.waits_for_deposit (a : Assessor) (hpub : a.publicMoney = false)
     (ho : a.depositOrdered = true) (hp : a.depositPaid = false) : ¬ a.mayBeAskedToAct := by
   rintro (h | h | h) <;> simp_all
 
-/-- **r 35.15(7)**: a publicly funded assessor never waits for a deposit. -/
+/-- **r 35.15(7)**: a publicly funded assessor may be asked to act without
+any deposit being paid. -/
 theorem Assessor.public_no_deposit_wait (a : Assessor) (h : a.publicMoney = true) :
     a.mayBeAskedToAct := .inl h
 

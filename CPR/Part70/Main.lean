@@ -7,7 +7,7 @@ import CPR.Part40.Main
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/70> (up to date to
 14 December 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part70>
-(page "Updated: Tuesday, 6 April 2021"). The legislation.gov.uk text is modelled. Differences:
+(page "Updated: Tuesday, 6 April 2021"). The legislation.gov.uk text is modelled. The differences are:
 
 * rr 70.2(1), 70.5(2A)(b), (5) and (8) [QA r70-2-1-r70-5]: justice.gov.uk
   says "Practice Direction 70"; legislation.gov.uk says "[Practice Direction
@@ -145,7 +145,10 @@ structure Fine where
 /-- **r 70.1A(3)**: default in paying any one instalment may be treated as
 default in payment of the whole fine. `paidByDue i` is the amount paid
 towards instalment `i` by its due date (`paidByDue 0` is the amount paid by
-the due date where the fine is payable in one sum). -/
+the due date where the fine is payable in one sum).
+
+Modelling choice: r 70.1A(3) says default on an instalment "may be taken"
+as default on the whole fine; the model always takes it so. -/
 def Fine.inDefault (f : Fine) (paidByDue : Nat → Nat) (today : Date) : Bool :=
   if f.instalments.isEmpty then
     decide (f.dueDate.num < today.num) && decide (paidByDue 0 < f.amount)
@@ -179,8 +182,10 @@ structure RepaymentApplication where
 abbrev RepaymentApplication.mayOrderRepayment (a : RepaymentApplication) : Prop :=
   a.finePaid = true ∧ a.satisfiedLowerFine = true
 
-/-- Missing a single instalment puts the whole fine in default, however
-much has been paid on the other instalments. -/
+/-- Where default on an instalment is taken as default on the whole fine
+(r 70.1A(3) says it "may be taken" so, and the model always takes it so),
+missing a single instalment puts the whole fine in default, however much
+has been paid on the other instalments. -/
 theorem one_missed_instalment_defaults_whole (amt : Nat) (due today : Date)
     (rest : List (Nat × Date)) (total : Nat) (d : Date) (paid : Nat → Nat)
     (hlate : due.num < today.num) (hshort : paid 0 < amt) :
@@ -541,8 +546,8 @@ theorem arbitration_excluded (m : OtherBodyMatter) (h : m.excluded = some .arbit
     m.procedure = none := by
   simp [OtherBodyMatter.procedure, OtherBodyMatter.ruleApplies, h]
 
-/-- Application served Monday 7 December 2026: a response filed on Monday
-21 December is in time; one filed on Tuesday 22 December is not, and the
+/-- If the application is served on Monday 7 December 2026, a response filed
+on Monday 21 December is in time; one filed on Tuesday 22 December is not, and the
 court will make the order. -/
 example : (ConditionalResponse.mk (ofYMD 2026 12 7) (some (ofYMD 2026 12 21))).inTime
     Calendar.englandWales := by decide
@@ -580,7 +585,8 @@ theorem setAside_ends_enforcement (e : EnforcementStep) (s d : Date) (h : s.num 
     e.hasEffectOn (some s) false d = false := by
   simp [EnforcementStep.hasEffectOn]; omega
 
-/-- The court may order otherwise and keep the enforcement alive. -/
+/-- The court may order otherwise, and the enforcement then continues to have
+effect. -/
 theorem court_may_preserve (e : EnforcementStep) (s d : Date) :
     e.hasEffectOn (some s) true d = true := by
   simp [EnforcementStep.hasEffectOn]
@@ -589,8 +595,8 @@ theorem court_may_preserve (e : EnforcementStep) (s d : Date) :
 
 Part 70 does not itself say when enforcement may begin. The judgment
 or order fixes the time for payment (r 40.11, `Part40.MoneyJudgment`);
-the next definition records when a debtor is out of time, which is the
-practical trigger for the methods of r 70.2. -/
+the next definition records when a debtor is out of time, which in practice
+is when the creditor turns to the methods of r 70.2. -/
 
 /-- Modelling choice: a money judgment is "in default" on day `d` if it is not
 stayed and `d` is after the last day for payment computed by r 40.11. Part 70
@@ -616,7 +622,8 @@ theorem stayed_never_in_default (j : Part40.MoneyJudgment) (h : j.stayed = true)
 /-- **r 70.7**: a practice direction may make provision for, and modify or
 disapply any provision of the Rules in relation to, a debt respite scheme
 under s 7 Financial Guidance and Claims Act 2018 (the Breathing Space
-regulations). Structural: whether a provision is disapplied is an input. -/
+regulations). The rule is modelled as structural, and whether a provision is
+disapplied is an input. -/
 structure DebtRespite where
   /-- The PD disapplies the relevant provision for this debtor. -/
   pdDisapplies : Bool

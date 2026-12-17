@@ -4,8 +4,8 @@ import CPR.Part23.Main
 /-!
 # CPR Part 88: Proceedings under the Counter-Terrorism and Security Act 2015
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/88> (up to date to
-14 December 2026), compared with
+Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/88> (up to date to
+14 December 2026) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-88-proceedings-under-the-counter-terrorism-and-security-act-2015>
 (page "Updated: Monday, 30 January 2017"). Part 88 was inserted from 27 February 2015 by S.I.
 2015/406 and amended by S.I. 2015/877 and S.I. 2016/788. The
@@ -286,8 +286,9 @@ abbrev furtherInformationPower (a : FurtherInfoApplication) : Prop :=
   a.byTEOSubjectOrSA = true ∧ a.statesInformation = true ∧ a.statesNecessity = true ∧
     a.necessary = true ∧ a.proportionate = true
 
-/-- r 88.13(7)(b): information that is necessary but disproportionately
-costly to provide can never be ordered under r 88.13(7). -/
+/-- r 88.13(7)(b): information that is necessary but cannot be provided
+without disproportionate cost, time or effort can never be ordered under
+r 88.13(7). -/
 theorem no_order_if_disproportionate (a : FurtherInfoApplication) (h : a.proportionate = false) :
     ¬ furtherInformationPower a := by
   rintro ⟨-, -, -, -, h'⟩; simp_all
@@ -489,8 +490,9 @@ to serve (r 88.28(7)(a)). -/
 abbrev availableConsequences (m : Material) : List Consequence :=
   ClosedMaterial.availableConsequences true m
 
-/-- When the Secretary of State keeps back material the court would not let
-be withheld, the court always has some direction available. -/
+/-- When the Secretary of State does not serve material that the court has
+not permitted to be withheld, the court always has some direction
+available. -/
 theorem some_consequence (m : Material) : availableConsequences m ≠ [] :=
   ClosedMaterial.some_consequence true m
 
@@ -513,8 +515,8 @@ party before that time expires): `ClosedMaterial.reconsiderationInTime` and
 `ClosedMaterial.courtMayServeParty`. `ClosedMaterial.no_service_in_window`
 shows that no day is both one on which the Secretary of State may still
 apply and one on which the court may serve; `ClosedMaterial.courtMayServe_late`
-that, the 5 days running on business days only (r 2.8(4)), no service is
-possible within 5 calendar days. [QA r88-32-5-part88-contents] r 88.32(5)
+shows that, because the 5 days count business days only (r 2.8(4)), the
+court cannot serve within 5 calendar days. [QA r88-32-5-part88-contents] r 88.32(5)
 refers to the time for "the Secretary of State or relevant person" to apply,
 and the contents entry for r 88.32 has the same words; Part 88 has no "relevant
 person" (the term of Part 82), and only the Secretary of State may apply

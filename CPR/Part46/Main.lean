@@ -74,13 +74,14 @@ of £19 per hour (`lipHourlyRateOn`).
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/46> ("up to date with
-all changes known to be in force on or before 14 December 2026"; the
+The legislation.gov.uk text
+<https://www.legislation.gov.uk/uksi/1998/3132/part/46> is "up to date with
+all changes known to be in force on or before 14 December 2026"; its
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
-rr 77.1A(c) and 77.2A, which do not touch Part 46). The justice.gov.uk text
+rr 77.1A(c) and 77.2A, which do not touch Part 46. The justice.gov.uk text
 served on 14 December 2026 contains every amendment shown on
-legislation.gov.uk (despite its 2023 footer); no differences of substance.
+legislation.gov.uk (despite its 2023 footer), so the two texts do not differ
+in substance.
 Cosmetic differences [QA b3-part46]: "district judge" in lower case,
 "sub-sections", "(a )£5,000" spacing in rr 46.26 and 46.28, and footnote
 numbers run into Act years.
@@ -96,7 +97,7 @@ text current): the £24 figure in para 3.4 was substituted for £19 by the
 186th Practice Direction Update (signed 16 July 2025), in force 1 October
 2025, with a transitional provision: the new figure "applies only to an
 amount for the time reasonably spent by a self represented litigant doing
-the work ... on or after" that date. That transitional is modelled
+the work ... on or after" that date. That transitional provision is modelled
 (`lipHourlyRateOn`, `WorkItem.amountOn`); `lipHourlyRate` (£24) and
 `WorkItem.amount` use the current figure. [QA pd46-para3-4] The PD 46 page
 prints "3.4 The amount, which may be allowed to a self represented litigant
@@ -221,7 +222,8 @@ theorem no_order_without_joinder (c : Consideration) (h : c.ruleApplies = true)
     (hj : c.addedForCostsOnly = false) : ¬ c.procedureMet := by
   intro hp; have := (hp h).1; rw [hj] at this; cases this
 
-/-- Nor without a reasonable opportunity to attend a hearing. -/
+/-- Nor can the order be made without a reasonable opportunity to attend a
+hearing. -/
 theorem no_order_without_opportunity (c : Consideration) (h : c.ruleApplies = true)
     (ho : c.opportunityToAttend = false) : ¬ c.procedureMet := by
   intro hp; have := (hp h).2; rw [ho] at this; cases this
@@ -232,7 +234,7 @@ theorem wasted_costs_outside (c : Consideration) (h : c.wastedCosts = true) :
     c.ruleApplies = false := by
   simp [Consideration.ruleApplies, h]
 
-/-- r 46.2(2)(b): nor do r 46.1 disclosure proceedings. -/
+/-- r 46.2(2)(b): r 46.1 disclosure proceedings need no joinder either. -/
 theorem rule46_1_outside (c : Consideration) (h : c.rule46_1Proceedings = true) :
     c.ruleApplies = false := by
   simp [Consideration.ruleApplies, h]
@@ -340,7 +342,7 @@ def mustAlsoAssessCostsPayableTo (c : Case) : Bool :=
 
 /-- r 46.4(4): where the claimant is a child or protected party and a
 detailed assessment has taken place, the only amount payable by the claimant
-is the amount certified. `none` = r 46.4(4) does not fix the amount. -/
+is the amount certified. `none` means r 46.4(4) does not fix the amount. -/
 def payableByClaimant (c : Case) (assessed : Bool) (certified : Nat) : Option Nat :=
   if c.childOrProtected && c.isClaimant && assessed then some certified else none
 
@@ -497,7 +499,8 @@ theorem allowed_le_two_thirds (c : Claim) :
     c.allowed ≤ twoThirds c.representedAllowance + c.disbursements := by
   unfold Claim.allowed Claim.cap; omega
 
-/-- Hence never more than a represented party would have been allowed. -/
+/-- Hence a litigant in person never recovers more than a represented party
+would have been allowed. -/
 theorem allowed_le_represented (c : Claim) :
     c.allowed ≤ c.representedAllowance + c.disbursements := by
   have := allowed_le_two_thirds c
@@ -568,7 +571,7 @@ def Litigant.isLiP (l : Litigant) : Bool :=
 /-- A solicitor represented by her own firm is not a litigant in person (her
 costs are not subject to the two-thirds cap). -/
 example : (Litigant.mk .solicitor true true).isLiP = false := by decide
-/-- A company acting without a lawyer is. -/
+/-- A company acting without a lawyer is a litigant in person. -/
 example : (Litigant.mk .corporation true false).isLiP = true := by decide
 
 /-! ### Worked examples -/
@@ -580,12 +583,12 @@ example : ex1.allowed = 29000 := by decide
 example : ex1.cap = 133333 := by decide
 
 /-- 20 hours of proven loss at £150/h (£3,000), represented allowance £3,000:
-capped at two-thirds, £2,000. -/
+the costs are capped at two-thirds, £2,000. -/
 def ex2 : Claim := ⟨[⟨1200, some 300000⟩], 0, 0, 0, 300000⟩
 example : ex2.allowed = 200000 := by decide
 
-/-- As `ex2` but with £400 of court fees (disbursements): £2,400, the
-disbursements passing through the cap. -/
+/-- As `ex2` but with £400 of court fees (disbursements): £2,400, because
+the disbursements are outside the cap. -/
 example : ({ ex2 with disbursements := 40000 } : Claim).allowed = 240000 := by decide
 
 end LitigantInPerson
@@ -759,13 +762,14 @@ theorem no_order_without_opportunity (c : Case) (h : c.reasonableOpportunity = f
     ¬ c.mayMakeOrder := by
   intro hm; have := hm.1; rw [h] at this; cases this
 
-/-- Nor without improper, unreasonable or negligent conduct, however much
-cost was wasted (PD 46 para 5.5(a)). -/
+/-- Nor can an order be made without improper, unreasonable or negligent
+conduct, however much cost was wasted (PD 46 para 5.5(a)). -/
 theorem no_order_without_fault (c : Case) (h : c.improperUnreasonableOrNegligent = false) :
     ¬ c.mayMakeOrder := by
   intro hm; have := hm.2.1; rw [h] at this; cases this
 
-/-- Nor where the conduct caused no wasted costs (PD 46 para 5.5(b)). -/
+/-- Nor can an order be made where the conduct caused no wasted costs
+(PD 46 para 5.5(b)). -/
 theorem no_order_without_causation (c : Case) (h : c.causation = false) :
     ¬ c.mayMakeOrder := by
   intro hm; have := hm.2.2.1; rw [h] at this; cases this
@@ -878,8 +882,8 @@ theorem approved_warned (i : Item) (ha : i.approvedIncurring = true) (hw : i.war
 
 /-! ### The "one fifth" rule (s 70(9) Solicitors Act 1974)
 
-Not a CPR rule, but the rule that decides who pays the costs of an
-assessment under Part III of the Act (to which r 46.10 applies). -/
+This is not a CPR rule. It decides who pays the costs of an assessment
+under Part III of the Act (to which r 46.10 applies). -/
 
 inductive Payer
   | solicitor
@@ -899,7 +903,7 @@ structure Outcome where
 
 /-- s 70(9): the bill is "reduced by one fifth".
 
-Modelling choice: read as reduced by *at least* one fifth. -/
+Modelling choice: the model reads this as reduced by *at least* one fifth. -/
 def Outcome.reducedByFifth (o : Outcome) : Bool := decide (o.billed ≤ 5 * (o.billed - o.assessed))
 
 /-- s 70(9): who pays the costs of the assessment; `none` where s 70(9)(a)
@@ -998,7 +1002,8 @@ end AssessmentProcedure
 
 /-! # Section III: costs on allocation and re-allocation
 
-rr 46.11, 46.12 and r 46.13(2) are "Omitted" on the page. -/
+rr 46.11 and 46.12 and r 46.13(2) were omitted by S.I. 2023/572 r 16(3)–(5)
+(1 October 2023). -/
 
 namespace Allocation
 

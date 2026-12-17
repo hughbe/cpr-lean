@@ -19,7 +19,7 @@ Differences (justice.gov.uk → legislation.gov.uk):
   with effect from 1 October 2026 (S.I. 2026/817); the justice.gov.uk page,
   despite its 2017 date, already carries them.
 * The footnotes differ: legislation.gov.uk's footnotes to r 67.1 and
-  r 67.3 cite unrelated chapter numbers (see below); no effect on the text.
+  r 67.3 cite unrelated chapter numbers (see below), which does not affect the text.
   justice.gov.uk also adds table-cell separators in the r 67.4(5) table
   [QA b3-part67].
 
@@ -139,8 +139,8 @@ abbrev DeliveryApplication.powerExists (a : DeliveryApplication) : Prop :=
   a.relationshipExistsOrExisted = true ∧ a.applicant ≠ .other
     ∧ vehicleOk a.inExistingProceedings a.vehicle = true
 
-/-- r 67.2(1): a former client may still apply: the relationship need only
-"have existed". -/
+/-- r 67.2(1): a former client may still apply, because the relationship need
+only "have existed". -/
 theorem former_client_may_apply (a : DeliveryApplication) (hr : a.relationshipExistsOrExisted = true)
     (ha : a.applicant = .client) (hv : a.vehicle = .part8ClaimForm) : a.powerExists := by
   refine ⟨hr, ?_, ?_⟩
@@ -223,7 +223,7 @@ inductive Judge
   | districtJudge
   deriving DecidableEq, Repr
 
-/-- The business to which the costs relate, as r 67.3(3)(c) sees it. -/
+/-- The business to which the costs relate, as classified by r 67.3(3)(c). -/
 inductive Business
   /-- (c)(i) contentious business in proceedings in the judge's own District
   Registry. -/
@@ -308,7 +308,8 @@ is the defendant, whoever the solicitor is. -/
 theorem society_defends_challenges (h : Holder) :
     defendant .p6_4 h = .lawSociety ∧ defendant .p9_8 h = .lawSociety := ⟨rfl, rfl⟩
 
-/-- r 67.4(5): money held for a firm means suing every partner. -/
+/-- r 67.4(5): on a para 5 application about money held for a firm, every
+partner must be made a defendant. -/
 theorem firm_money_every_partner : defendant .p5 .firm = .everyPartner := rfl
 
 /-- r 67.4(3): on issue under para 6(4) or 9(8) the court gives directions
@@ -364,8 +365,8 @@ example : (⟨true, 500000⟩ : AssessmentClaim).permittedCourts = [.countyCourt
   decide
 example : (⟨true, 500001⟩ : AssessmentClaim).permittedCourts = [.highCourt] := by decide
 
-/-- Post addressed to an LLP: the LLP is the defendant to a para 10
-application. -/
+/-- Where the post is addressed to an LLP, the LLP is the defendant to a
+para 10 application. -/
 example : defendant .p10 .llpOrOtherCorporation = .theLLPOrCorporation := rfl
 
 end Part67

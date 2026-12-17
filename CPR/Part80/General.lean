@@ -3,8 +3,9 @@ import CPR.Part80.Main
 /-!
 # CPR Part 80, Section 4: general provisions (rr 80.13–80.30)
 
-Continuation of `CPR.Part80.Main` (sources, the differences between
-justice.gov.uk and legislation.gov.uk, and the rule table are there).
+This file continues `CPR.Part80.Main`, which has the sources, the
+differences between justice.gov.uk and legislation.gov.uk, and the rule
+table.
 This is the Part 80 closed material procedure. Rules stated in the same
 terms as in Part 76 (and in some cases Parts 79, 82 and 88) are modelled in
 `CPR.ClosedMaterial`; this file keeps the rules particular to Part 80. The
@@ -155,8 +156,9 @@ concessions or takes such other steps as the court specifies". -/
 abbrev availableConsequences (m : Material) : List Consequence :=
   ClosedMaterial.availableConsequences true m
 
-/-- Material that might assist the relevant party opens both limb (i)
-directions: withdrawal of the matter, or concessions or other steps. -/
+/-- Where the material might assist the relevant party, both limb (i)
+directions are available: withdrawal of the matter, or concessions or other
+steps. -/
 theorem helpful_material_withdraws (m : Material) (h : m.mightAssistParty = true) :
     availableConsequences m = [.withdrawMatter, .concessionsOrSteps] := by
   simp [availableConsequences, ClosedMaterial.availableConsequences, h]

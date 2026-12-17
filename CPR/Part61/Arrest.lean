@@ -83,8 +83,9 @@ arrest. -/
 theorem caution_no_bar (a : ArrestApplication) (b : Bool) :
     { a with cautionAgainstArrestInForce := b }.mayIssue ↔ a.mayIssue := Iff.rfl
 
-/-- r 61.5(6): without permission or r 61.5(5) notice, no warrant against a
-Consular Relations Act ship within 2 weeks of notice to the consul. -/
+/-- r 61.5(6): without permission or r 61.5(5) notice, no warrant may issue
+against a Consular Relations Act ship within 2 weeks of notice to the
+consul. -/
 theorem consular_wait (a : ArrestApplication) (n : Date)
     (hs : a.consularRelationsActShip = true) (hp : a.courtPermission = false)
     (hc : a.consularNoticeServedAndAttached = false) (hn : a.noticeToConsulOn = some n)
@@ -192,7 +193,7 @@ theorem no_increase_at_value (s : SecurityVariation) (h : s.propertyValue ≤ s.
 
 end SecurityVariation
 
-/-- A ship worth £2m when arrested; security of £1.5m may be raised to £2m
+/-- A ship is worth £2m when arrested: security of £1.5m may be raised to £2m
 but not to £2.1m. -/
 example : SecurityVariation.mayIncrease ⟨false, 150000000, 200000000, 200000000⟩ := by decide
 example : ¬ SecurityVariation.mayIncrease ⟨false, 150000000, 210000000, 200000000⟩ := by decide
@@ -550,9 +551,10 @@ example : LimitationFund.commenceLastDay ⟨ofYMD 2027 3 5, none⟩ = ofYMD 2027
 example : LimitationFund.lapsed ⟨ofYMD 2027 3 5, none⟩ (ofYMD 2027 5 20) := by decide
 example : ¬ LimitationFund.lapsed ⟨ofYMD 2027 3 5, some (ofYMD 2027 5 19)⟩ (ofYMD 2027 12 1) := by
   decide
-/-- Limitation claim form served 1 February 2027: defence or admission by
-1 March 2027; a jurisdiction acknowledgment by 15 February. A named defendant
-who has done nothing faces a restricted decree from 2 March. -/
+/-- Limitation claim form served 1 February 2027: the defence or admission is
+due by 1 March 2027 and a jurisdiction acknowledgment by 15 February. A
+restricted decree may be obtained from 2 March against a named defendant who
+has done nothing. -/
 example : defenceOrAdmissionLastDay (ofYMD 2027 2 1) = ofYMD 2027 3 1 := by decide
 example : jurisdictionAosLastDay (ofYMD 2027 2 1) none = ofYMD 2027 2 15 := by decide
 example : (LimitationDefendant.mk true (ofYMD 2027 2 1) none none).restrictedDecreeAvailable

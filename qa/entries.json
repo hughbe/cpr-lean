@@ -197,7 +197,7 @@
    }
   ],
   "why": [
-   "With £100,000 damages and one defendant, fast track pre-issue settlement (A) gives £17,684 but intermediate track S1 only £17,601. The inversion starts at about £98,815, because 15% outruns 8%. At trial with £100,000 damages and three extra defendants, fast track C gives £50,510 against intermediate S8 (no bundle) £50,493.",
+   "With £100,000 damages and one defendant, fast track pre-issue settlement (A) gives £17,684 but intermediate track S1 only £17,601. The inversion starts at about £98,815, because 15% grows faster than 8%. At trial with £100,000 damages and three extra defendants, fast track C gives £50,510 against intermediate S8 (no bundle) £50,493.",
    "Within the fast track’s own value range (damages up to £25,000), the intermediate figures are never lower (`it_S1_ge_ft_A`, with up to 9 extra defendants). For one defendant and damages up to £100,000, S8 is never below C (`it_trial_ge_ft_trial`). So the inversion arises only where a fast-track claim produces damages far above the £25,000 track limit. Its practical significance is therefore low, but it shows the percentages are not coordinated across the two tables."
   ],
   "fix": "None proposed beyond noting it for any review of the tables.",
@@ -534,7 +534,7 @@
   ],
   "why": [
    "Paragraph (1A), for s 27(3) of the 2006 Act, applies “rule 65.4”, “rule 65.6” paragraphs (1), (2), (4) and (5), and “rule 65.7” paragraphs (1) and (2). legislation.gov.uk shows rules 65.4, 65.6 and 65.7 as “. . . .” (omitted).",
-   "Read as written, r 65.10 now does nothing. Every provision it applies has gone, so a local-authority injunction with a power of arrest under s 27(3) of the Police and Justice Act 2006 has no CPR procedure for the arrested person: no delivery to the police, no hearing after arrest and no recognizance. The 2018 amendment may have meant this result, but leaving the rule in place suggests an oversight."
+   "Read as written, r 65.10 now does nothing. Every provision it applies has been omitted, so a local-authority injunction with a power of arrest under s 27(3) of the Police and Justice Act 2006 has no CPR procedure for the arrested person: no delivery to the police, no hearing after arrest and no recognizance. The 2018 amendment may have meant this result, but leaving the rule in place suggests an oversight."
   ],
   "steps": [
    "A constable arrests D under s 27(4) of the Police and Justice Act 2006.",
@@ -1142,7 +1142,7 @@
    }
   ],
   "why": [
-   "Grammar only. S.I. 2023/105 replaced one “he” with “they” in each paragraph but left the second “he” in (6) and the verb in (8)(b). The slips are trivial."
+   "The point is one of grammar only. S.I. 2023/105 replaced one “he” with “they” in each paragraph but left the second “he” in (6) and the verb in (8)(b). The slips are trivial."
   ],
   "history": "S.I. 2023/105 r 12(14)(c) and (e)(ii)(aa) (6 April 2023) substituted “they” for “he” once in each paragraph. The second “he” in (6) and the verb in (8)(b) were not changed.",
   "justice": "“as if they were a party” in (6); “they acknowledges” in (8)(b) (footer “Updated: Saturday, 6 April 2024”).",
@@ -1703,7 +1703,7 @@
    }
   ],
   "why": [
-   "The provision needs the verb, which in British spelling is “practise”. Low priority."
+   "The provision needs the verb, which in British spelling is “practise”. The point has low priority."
   ],
   "history": "Original 1998 text; not amended.",
   "justice": "The same (footer “Updated: Wednesday, 6 April 2022”).",
@@ -1751,7 +1751,7 @@
    }
   ],
   "why": [
-   "A typing error."
+   "“Apples” is a typing error for “applies”."
   ],
   "history": "S.I. 2023/572, r 15 and Sch 3 (Part 45 substituted, 1 October 2023). The misprint is in Sch 3 as made.",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
@@ -1862,7 +1862,7 @@
    }
   ],
   "why": [
-   "A typographical error: the second “)” is surplus."
+   "The second “)” is surplus. This is a typographical error."
   ],
   "history": "S.I. 2023/572, Sch 3 as made, which has the same stray parenthesis.",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
@@ -1887,7 +1887,7 @@
    }
   ],
   "why": [
-   "A typing error for “1, 2 or 3”. The point is in PD 45, which is not on legislation.gov.uk."
+   "“of” is a typing error for “or”. The point is in PD 45, which is not on legislation.gov.uk."
   ],
   "model": "`CPR/Part45/Tracks.lean`: `table1` (read as “bands 1, 2 or 3”)."
  },
@@ -2072,7 +2072,7 @@
    }
   ],
   "why": [
-   "The fund established by s 5 of the Access to Justice Act 1999 is the “Community Legal Service Fund”. Rule 47.8(4), the Section VI heading, the Part 47 contents table and r 47.19(1) use that name, so the Part is internally inconsistent. Low priority."
+   "The fund established by s 5 of the Access to Justice Act 1999 is the “Community Legal Service Fund”. Rule 47.8(4), the Section VI heading, the Part 47 contents table and r 47.19(1) use that name, so the Part is internally inconsistent. The point has low priority."
   ],
   "history": "Carried over from old r 47.17; re-enacted by S.I. 2013/262. S.I. 2013/534, Sch para 2(d)–(e) quotes the misspelling.",
   "justice": "The same (footer “Updated: Wednesday, 6 April 2022”).",
@@ -2313,7 +2313,7 @@
   "ref": "Part 54 heading",
   "cat": "A2",
   "conf": "medium: the facts are certain; whether the heading should change is a judgement for the Committee",
-  "title": "Part 54 heading: “Statutory Review” referred to immigration review Sections that have been gone since 2010",
+  "title": "Part 54 heading: “Statutory Review” referred to immigration review Sections that were omitted in 2008 and 2010",
   "texts": [
    {
     "src": "leg",
@@ -2327,7 +2327,7 @@
    }
   ],
   "why": [
-   "“Statutory Review” in the heading referred to the review procedures under the Nationality, Immigration and Asylum Act 2002, which have been gone since 2010. Environmental review under s 38 of the Environment Act 2021, and “statutory challenges” in the Planning Court, arguably fall under the phrase. If the heading is kept, that is now a coincidence rather than the original design."
+   "“Statutory Review” in the heading referred to the review procedures under the Nationality, Immigration and Asylum Act 2002, whose rules were omitted in 2008 and 2010. Environmental review under s 38 of the Environment Act 2021, and “statutory challenges” in the Planning Court, arguably fall under the phrase. If the heading is kept, that is now a coincidence rather than the original design."
   ],
   "fix": "Retitle, for example “Judicial Review, the Planning Court and Environmental Review”.",
   "history": "The heading was substituted by S.I. 2003/364, r 3 (1 April 2003). The statutory review Sections were then removed. Section II (review under s 101(2) Nationality, Immigration and Asylum Act 2002, rr 54.21–54.27) was omitted by S.I. 2007/3543, r 7(d) (6 April 2008). Section III (review under s 103A of the same Act) was omitted by S.I. 2009/3390, r 29(c) (15 February 2010). The present Section II (Planning Court, 6 April 2014, S.I. 2014/610) and Section III (environmental review) replaced them under the same numbers.",
@@ -2761,7 +2761,7 @@
    }
   ],
   "why": [
-   "A spelling slip, present in the instrument as made. justice.gov.uk has the correct spelling."
+   "This is a spelling slip, and it is in the instrument as made. justice.gov.uk has the correct spelling."
   ],
   "history": "The misspelling is in S.I. 2001/4015, Sch 6, as made.",
   "justice": "“…out of the jurisdiction must specify…” (footer “Updated: Saturday, 1 October 2022”).",
@@ -2825,7 +2825,7 @@
   ],
   "why": [
    "Paragraph (2) has limbs (a) and (b), not (a)(i) and (ii). A harassment claim under s 3 of the 1997 Act concerns no property, so the test in the note does not fit.",
-   "Read literally, “(a)(i) or (ii)” lands on r 65.28(1)(a)(i) and (ii), which name the High Court and the County Court, not an address.",
+   "Read literally, “(a)(i) or (ii)” refers to r 65.28(1)(a)(i) and (ii), which name the High Court and the County Court, not an address.",
    "The paragraph also says “the application” for what is a “claim”."
   ],
   "history": "Inserted on 22 April 2014 by S.I. 2014/407, r 28(e)(iv). Both slips are in the S.I. as made. The wording follows r 65.43(2A), whose limbs really are (b)(i) and (ii), and the r 65.14(1) note on demotion claims, which concern property.",
@@ -2850,7 +2850,7 @@
    }
   ],
   "why": [
-   "A typographical slip.",
+   "The stray quotation mark is a typographical slip.",
    "Sub-paragraph (b) also spells the 2014 Act “Anti-Social” where its short title is “Anti-social”. So do r 65.1(i) and r 65.50(2), inserted by S.I. 2026/817, while r 65.50(1) and the Section VIII heading have “Anti-social”. justice.gov.uk has the same spellings."
   ],
   "fix": "Also read “Anti-social” in (b).",
@@ -3132,7 +3132,7 @@
    }
   ],
   "why": [
-   "A spelling slip. Everywhere else the CPR use “judgment”, including the same paragraph (“the judgment creditor”)."
+   "This is a spelling slip. Everywhere else the CPR use “judgment”, including the same paragraph (“the judgment creditor”)."
   ],
   "history": "r 73.7 as substituted by S.I. 2016/234 (6 April 2016).",
   "justice": "The same: “judgement” (footer “Updated: Monday, 14 August 2023”).",
@@ -3468,7 +3468,7 @@
    }
   ],
   "why": [
-   "A typing slip for “claimant”. The same sentence goes on to name “the claimant or the special advocate”."
+   "“Clamant” is a typing slip for “claimant”. The same sentence goes on to name “the claimant or the special advocate”."
   ],
   "history": "Section 3 (rr 77.16–77.33) inserted on 31 December 2025 by S.I. 2025/1229. “Clamant” is in the S.I. as made.",
   "justice": "“Where the claimant or special advocate fails …”: the slip is silently corrected (footer “Updated: Thursday, 6 April 2023”).",
@@ -3683,7 +3683,7 @@
    "In r 83.14(1), S.I. 2020/747 replaced the committal and sequestration limbs with “(b) proceedings for contempt …; (c) where no such proceedings are brought, by a writ of sequestration.” r 83.13(1) follows the same pattern. In (2), the only sequestration limb became “proceedings for contempt …;”, ending with a semicolon and nothing after it.",
    "The trailing semicolon, and the contrast with rr 83.13(1)(c) and 83.14(1)(c), suggest that a further item (d) was intended. As the text stands, the 2020 amendment removed sequestration as a means of enforcing a delivery-or-value judgment. At the least, the semicolon should be a full stop."
   ],
-  "fix": "The Committee to confirm whether sequestration was meant to be removed from r 83.14(2). If not, add (d) as marked. If it was, end (c) with a full stop instead.",
+  "fix": "The Committee should confirm whether sequestration was meant to be removed from r 83.14(2). If not, add (d) as marked. If it was, end (c) with a full stop instead.",
   "history": "S.I. 2020/747 r 16(3) (1 October 2020) substituted r 83.14(1)(b), (1)(c) and (2)(c). Before that, (2)(c) read “in a case in which rule 81.20 applies, writ of sequestration”.",
   "justice": "The same, ending “Part 81.” (footer “Updated: Monday, 14 August 2023”).",
   "model": "`CPR/Part83/Writs.lean`: `deliveryMeans`, `no_sequestration_with_alternative`. `CPR/Part83/Main.lean`: module docstring."
@@ -3780,7 +3780,7 @@
    }
   ],
   "why": [
-   "A typographical slip: a hyphen before the dash."
+   "A stray hyphen stands before the dash. This is a typographical slip."
   ],
   "history": "S.I. 2014/407 Sch (6 April 2014). The stray hyphen is in the S.I. as made.",
   "justice": "“… of those Regulations—” (footer “Updated: Monday, 14 August 2023”).",
@@ -3812,7 +3812,7 @@
    }
   ],
   "why": [
-   "Two trivial slips. rr 84.6(b) and 84.7(b) have “moved or otherwise disposed of”. “Moved to be disposed of” in r 84.8(3)(b) is narrower and is probably a slip for the same words.",
+   "There are two trivial slips. rr 84.6(b) and 84.7(b) have “moved or otherwise disposed of”. “Moved to be disposed of” in r 84.8(3)(b) is narrower and is probably a slip for the same words.",
    "“A explanation” in r 84.11(2)(a) should be “an explanation”."
   ],
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
@@ -3836,7 +3836,7 @@
    }
   ],
   "why": [
-   "An agreement slip: the subject of “relate” is “the application”."
+   "The verb does not agree with its subject, which is “the application”."
   ],
   "history": "In S.I. 2014/407 Sch as made (6 April 2014). Unamended.",
   "justice": "The same (footer “Updated: Monday, 14 August 2023”).",
@@ -4005,10 +4005,10 @@
    }
   ],
   "why": [
-   "An agreement slip: “persons who … assert”."
+   "The verb does not agree with its subject; it should read “persons who … assert”."
   ],
   "after": [
-   "Also cosmetic: the r 86.3 heading “Powers of court hearing a stakeholder application” differs from its contents entry “Powers of the court hearing …”."
+   "A further cosmetic point is that the r 86.3 heading “Powers of court hearing a stakeholder application” differs from its contents entry “Powers of the court hearing …”."
   ],
   "history": "S.I. 2014/407 (6 April 2014).",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
@@ -4672,7 +4672,7 @@
   ],
   "why": [
    "S.I. 2013/534 amended the headings of Section VI and r 47.18 but not the Part’s table of contents, which is part of the Rules. The official contents table therefore still gives the headings as they stood before the Legal Aid, Sentencing and Punishment of Offenders Act 2012 changes. Later instruments amend contents tables expressly, for example S.I. 2022/783 r 18(1).",
-   "A minor point: the r 47.24 entry reads “Powers of court on appeal”, while the heading reads “Powers of the court on appeal”."
+   "As a minor point, the r 47.24 entry reads “Powers of court on appeal”, while the heading reads “Powers of the court on appeal”."
   ],
   "fix": "Update the Section VI and r 47.18 contents entries to match the amended headings. As shown on justice.gov.uk, the amended Section VI heading reads “… OR PERSON TO WHOM LEGAL AID IS MADE AVAILABLE … OR BY THE LORD CHANCELLOR UNDER PART 1 OF [LASPO 2012]”.",
   "history": "S.I. 2013/534 Sch para 2(c)–(d) amended the Section VI and r 47.18 headings but not the contents table.",
@@ -4817,7 +4817,7 @@
    }
   ],
   "why": [
-   "The rules carry two different numbers. Every other lettered Part uses the form “63A.1” (Part 63A), so “57.A1” looks like a slip. No other rule in this range cites these rules by number, so nothing breaks yet."
+   "The rules carry two different numbers. Every other lettered Part uses the form “63A.1” (Part 63A), so “57.A1” looks like a slip. No other rule in this range cites these rules by number, so the mismatch has no effect yet."
   ],
   "history": "Part 57A was substituted from 1 October 2026 by S.I. 2026/817, r 1(4), r 14, Sch 1. The mismatch is in Sch 1 as made.",
   "justice": "The same mismatch: contents “Rule 57A.1”, body “57.A1” (footer “Updated: Monday, 1 October 2018”).",
@@ -5523,7 +5523,7 @@
    }
   ],
   "why": [
-   "A typing error in the annotation."
+   "The annotation has a typing error."
   ],
   "model": "`CPR/Part23/Main.lean`, module docstring `## Source check` (annotation only; `mayApplyAt` follows the renumbered r 23.2(6))."
  },
@@ -5609,8 +5609,8 @@
    }
   ],
   "why": [
-   "The words of S.I. 2025/106 match the old text exactly. Applied correctly, the result is “Where the determination that … under Part 1 of the [2012 Act] is withdrawn—”. legislation.gov.uk replaced only “certificate of a person to whom legal aid is” and left “provided is revoked or” in place. The garble therefore comes from the consolidation, not from the Rules. This is for The National Archives.",
-   "justice.gov.uk prints a different garble, dealt with separately as a B2 point."
+   "The words of S.I. 2025/106 match the old text exactly. Applied correctly, the result is “Where the determination that … under Part 1 of the [2012 Act] is withdrawn—”. legislation.gov.uk replaced only “certificate of a person to whom legal aid is” and left “provided is revoked or” in place. The garbled wording therefore comes from the consolidation, not from the Rules. This is for The National Archives.",
+   "justice.gov.uk prints different garbled wording, dealt with separately as a B2 point."
   ],
   "history": "Before 6 April 2025 the lead-in read “Where the certificate of a person to whom legal aid is provided is revoked or withdrawn—” (legislation.gov.uk point-in-time text for 5 April 2025; also S.I. 2013/534 Sch para 13(a)(i)). S.I. 2025/106 r 8(a)(i), as made, says: “for “certificate of a person to whom legal aid is provided is revoked or”, substitute “determination that a person qualifies for civil legal services under Part 1 of the [LASPO 2012] is”” (in force 6 April 2025).",
   "justice": "“Where the determination that a person qualifies for civil legal services under Part 1 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012 is –” (footer “Updated: Wednesday, 6 April 2022”).",
@@ -6066,7 +6066,7 @@
   ],
   "why": [
    "Before the amendment, (b) ended “; and” (the 2024-01-01 version on legislation.gov.uk), not with a comma. Read literally, the instruction has no comma to replace. legislation.gov.uk has applied the evident intention, which gives a sensible text, and no change is needed to the consolidated text.",
-   "For the Committee and The National Archives: the instruction in S.I. 2024/595 was inverted, and annotation F38, “comma substituted for word”, does not describe what the S.I. says."
+   "This point is for the Committee and The National Archives. The instruction in S.I. 2024/595 was inverted, and annotation F38, “comma substituted for word”, does not describe what the S.I. says."
   ],
   "history": "S.I. 2024/595, r 4(5)(b), as made: “at the end of sub-paragraph (b), substitute ‘; and’ for a comma”. Before that amendment, (b) ended “; and” (the 2024-01-01 version on legislation.gov.uk), not with a comma.",
   "model": "`CPR/Part74/Main.lean`: `mayOrderSecurity` (docstring; the consolidated text is modelled)."
@@ -6421,7 +6421,7 @@
    }
   ],
   "why": [
-   "justice.gov.uk prints “any and any other”, a garble that never was the law. legislation.gov.uk reads “means any Convention (including the Hague Convention) entered into by the United Kingdom regarding service out of the jurisdiction”."
+   "justice.gov.uk prints “any and any other”, garbled wording that was never the law. legislation.gov.uk reads “means any Convention (including the Hague Convention) entered into by the United Kingdom regarding service out of the jurisdiction”."
   ],
   "justice": "“‘Civil Procedure Convention’ means any and any other Convention (including the Hague Convention) …” (footer “Updated: Thursday, 6 April 2023”).",
   "model": "`CPR/Part06/OutOfJurisdiction.lean`, section docstring for rr 6.30–6.31, and `CPR/Part06/ClaimForm.lean`, module docstring `## Source check` (not modelled)."
@@ -6700,7 +6700,7 @@
    }
   ],
   "why": [
-   "justice.gov.uk leaves out (a). The official text is fine, and its references (r 10.4, notice to the claimant; r 10.5, contents) still fit Part 10 as it stands after 2022."
+   "justice.gov.uk leaves out (a). The official text is correct, and its references (r 10.4, notice to the claimant; r 10.5, contents) still fit Part 10 as it stands after 2022."
   ],
   "justice": "“(9) The following rules of Part 10 (acknowledgment of service) apply – (b) rule 10.5, subject to the modification…” (footer “Updated: Saturday, 6 April 2024”).",
   "model": "`CPR/Part19/Main.lean`: `R19_13_9.applies`, `NoticeAcknowledgment`."
@@ -6942,7 +6942,7 @@
    }
   ],
   "why": [
-   "A duplicated word, and a footnote marker run into the text. These are misprints on justice.gov.uk only. legislation.gov.uk reads “raises an issue relating to the application of Chapter I or II of Part I of the Competition Act 1998”."
+   "The text has a duplicated word and a footnote marker run into it. Both are misprints on justice.gov.uk only. legislation.gov.uk reads “raises an issue relating to the application of Chapter I or II of Part I of the Competition Act 1998”."
   ],
   "justice": "“relating to the application of of Chapter I or II of Part I of the Competition Act 1998[2]or to a claim under section 101…” (footer “Updated: Thursday, 6 April 2023”).",
   "model": "`CPR/Part30/Main.lean`, `## Source check`."
@@ -7386,7 +7386,7 @@
   ],
   "why": [
    "The PD page shows the new figure with no note that time spent before 1 October 2025 is still paid at £19 an hour. A reader assessing a litigant in person’s costs that span the change would over-allow the time spent before October 2025.",
-   "The page footer (April 2024) is also older than the October 2025 content. Nothing can be marked in the paragraph itself: what is missing is a note of the transitional provision."
+   "The page footer (April 2024) is also older than the October 2025 content. Nothing can be marked in the paragraph itself, because what is missing is a note of the transitional provision."
   ],
   "history": "The 186th PD Update (signed 16 July 2025; PD 46 change in force 1 October 2025) says: “In paragraph 3.4 for ‘£19’ substitute ‘£24’.” Its transitional provision 1 says that the amendment “applies only to an amount for the time reasonably spent by a self represented litigant doing the work … on or after the date that the amendment comes into force.”",
   "justice": "PD 46 page, footer “Updated: Saturday, 6 April 2024”.",
@@ -7691,7 +7691,7 @@
    }
   ],
   "why": [
-   "A dropped word, in a note only."
+   "One word is missing, and only in a note."
   ],
   "justice": "“(Section 31(4) of the Supreme Court Act sets out the circumstances…)”.",
   "model": "`CPR/Part54/Main.lean`: `Remedy.monetary` (notes are not modelled)."
@@ -7765,7 +7765,7 @@
    }
   ],
   "why": [
-   "These are not just cosmetic run-ins. justice.gov.uk turned the S.I.’s footnote letters into plain-text subsection numbers, so the page cites s 116(2) and s 78(3). The rule refers to the whole sections."
+   "justice.gov.uk turned the S.I.’s footnote letters into plain-text subsection numbers, so the page cites s 116(2) and s 78(3). The rule refers to the whole sections. Elsewhere a footnote marker run into the text is a cosmetic point; here it changes the provision cited."
   ],
   "history": "S.I. 2022/783 (printed) reads “section 116(b)” and “section 78(c)”, where (b) and (c) are footnote markers.",
   "justice": "“(ii) for a prohibited conduct standard contract order under section 116(2) of the 2016 Act;” and “and includes an appeal under section 78(3) of the 2016 Act;” (footer 1 October 2023).",
@@ -8012,7 +8012,7 @@
    }
   ],
   "why": [
-   "justice.gov.uk prints revoked text, which points to a CCR Order that has itself gone."
+   "justice.gov.uk prints revoked text, which points to a CCR Order that has itself been revoked."
   ],
   "history": "Omitted 22 April 2014 by S.I. 2014/407, r 28(b). legislation.gov.uk shows “(2) . . . . . . . . .”.",
   "justice": "“(2) CCR Order 29, rule 1 shall apply where an application is made in a county court to commit a person for breach of an injunction.” (footer “Updated: Sunday, 1 October 2023”).",
@@ -8148,7 +8148,7 @@
    }
   ],
   "why": [
-   "Wrong lettering on justice.gov.uk."
+   "The lettering on justice.gov.uk is wrong."
   ],
   "history": "Wording as made (S.I. 2004/1306).",
   "justice": "“(a) must be made in accordance with Part 23; and (a) may be made without notice.” (footer “Updated: Sunday, 1 October 2023”).",
@@ -8489,7 +8489,7 @@
    }
   ],
   "why": [
-   "The r 79.26 entry still names the Treasury (B1). The r 79.29 entry has a stray possessive (a B2 garble). The body headings on justice.gov.uk are correct."
+   "The r 79.26 entry still names the Treasury (B1). The r 79.29 entry has a stray possessive (a B2 error). The body headings on justice.gov.uk are correct."
   ],
   "history": "S.I. 2019/147 r 3(3)(d)–(e) (1 March 2019).",
   "justice": "“Consideration of the Treasury’s application | Rule 79.26”; “Application by appropriate Minister’s for reconsideration of order, direction or judgment | Rule 79.29” (footer “Updated: Monday, 6 September 2021”).",
@@ -8572,7 +8572,7 @@
    }
   ],
   "why": [
-   "Typing slip on justice.gov.uk."
+   "This is a typing slip on justice.gov.uk."
   ],
   "history": "Words substituted 1 October 2022 by S.I. 2022/783 r 31 (annotation F10).",
   "justice": "“that judgment i transcribed and published on the website of the judiciary of England and Wales.” (footer “Updated: Saturday, 6 April 2024”).",
@@ -8657,7 +8657,7 @@
    }
   ],
   "why": [
-   "Stray “the” on justice.gov.uk."
+   "justice.gov.uk has a stray “the”."
   ],
   "history": "Words substituted 1 October 2026 by S.I. 2026/817 r 27.",
   "justice": "“(ca) where the proceedings are in the any other part of the Business and Property Division, the court office at the Rolls Building;” (footer “Updated: Monday, 14 August 2023”).",

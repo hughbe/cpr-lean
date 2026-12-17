@@ -51,9 +51,11 @@ inductive ClaimValue
 /-- £10 million, the r 3.12(1)(a)–(b) threshold, in pounds. -/
 def tenMillion : Nat := 10000000
 
-/-- 22 April 2014: r 3.12(1)(a)–(b) apply to claims commenced on or after. -/
+/-- 22 April 2014: r 3.12(1)(a)–(b) apply to claims commenced on or after
+this date. -/
 def valueExceptionStart : Date := Date.ofYMD 2014 4 22
-/-- 6 April 2016: r 3.12(1)(c) applies to proceedings commenced on or after. -/
+/-- 6 April 2016: r 3.12(1)(c) applies to proceedings commenced on or after
+this date. -/
 def childExceptionStart : Date := Date.ofYMD 2016 4 6
 
 /-- The facts relevant to r 3.12. -/
@@ -219,15 +221,16 @@ theorem bdrInTime_iff (cal : Calendar) (cmc d : Date) :
   atLeastDaysBefore_long cal (by decide) _ _
 
 /-- Anything filed in time for the budget deadline is also in time for the
-budget discussion report deadline: the BDR deadline is two weeks later. -/
+budget discussion report deadline, because the BDR deadline is two weeks
+later. -/
 theorem budget_deadline_before_bdr (cal : Calendar) (cmc d : Date)
     (h : budgetInTime cal cmc d) : bdrInTime cal cmc (d + 14) := by
   rw [budgetInTime_iff] at h
   rw [bdrInTime_iff]
   simp; omega
 
-/-- First CMC on Tuesday 3 March 2026: budgets by Monday 9 February, budget
-discussion report by Monday 23 February. -/
+/-- For a first CMC on Tuesday 3 March 2026, budgets must be filed by Monday
+9 February and the budget discussion report by Monday 23 February. -/
 example : budgetInTime Calendar.englandWales (Date.ofYMD 2026 3 3) (Date.ofYMD 2026 2 9) := by
   decide
 example : ¬ budgetInTime Calendar.englandWales (Date.ofYMD 2026 3 3) (Date.ofYMD 2026 2 10) := by
@@ -324,11 +327,11 @@ theorem budgeting_costs_le_three_percent (a b t : Nat) (ht : 10000000 ≤ t)
     100 * (a + b) ≤ 3 * t := by
   simp only [withinPrecedentHLimit, withinOtherBudgetingLimit, oneThousandPounds] at *; omega
 
-/-- Incurred and budgeted costs of £250,000: Precedent H cap £2,500, other
-budgeting costs £5,000. -/
+/-- Where incurred and budgeted costs total £250,000, the Precedent H cap is
+£2,500 and the cap on other budgeting costs is £5,000. -/
 example : precedentHCap 25000000 = 250000 := by decide
 example : otherBudgetingCap 25000000 = 500000 := by decide
-/-- Total £50,000: the £1,000 floor applies. -/
+/-- Where the total is £50,000, the £1,000 floor applies. -/
 example : precedentHCap 5000000 = 100000 := by decide
 
 /-- r 3.15(5) applies "save in exceptional circumstances". -/
@@ -449,8 +452,8 @@ comments made pursuant to rule 3.15(4) or 3.17(3) and recorded on the face of
 the order" (r 3.18(c) inserted by S.I. 2017/95; "3.17(3)" substituted by
 S.I. 2020/747 r 4(6)). The justice.gov.uk page reads only "rule 3.17(3)",
 dropping r 3.15(4). The reference to r 3.15(4) has been in r 3.18(c) since
-it was inserted, so the justice.gov.uk wording never was the law; the rules
-themselves are sound. The model follows legislation.gov.uk:
+it was inserted, so the justice.gov.uk wording was never the law; the rules
+themselves are sound. The model follows legislation.gov.uk, and
 `ignoring_r3_15_4_comment` shows the difference. -/
 inductive RecordedComment
   /-- r 3.15(4): comments about incurred costs recorded on the face of a
@@ -608,7 +611,7 @@ abbrev CappingConditions.mayMake (c : CappingConditions) : Prop :=
 
 /-- If case management and detailed assessment can adequately control the
 risk, no costs capping order may be made, however disproportionate the costs
-threaten to be. -/
+are likely to be. -/
 theorem no_cap_if_otherwise_controlled (c : CappingConditions)
     (h : c.adequatelyControlledOtherwise = true) : ¬ c.mayMake := by
   rintro ⟨-, -, -, h'⟩; rw [h] at h'; cases h'

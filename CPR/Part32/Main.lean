@@ -45,12 +45,12 @@ document was disclosed under Part 31 (`DisclosedDoc.underPart31`,
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/32>, up to date with all
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/32>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 32).
-No differences of substance (r 32.7's omitted closing words, S.I. 2019/521,
-are absent from the page). The Part 22 and Part 31 facts above are
+There are no differences of substance; the closing words of r 32.7, omitted
+by S.I. 2019/521, are also absent from the page. The Part 22 and Part 31 facts above are
 consistent with the current text of those Parts. The
 r 81.3(5)(b) permission requirement for a r 32.14 contempt application is
 Part 81 procedure and stays out of scope.
@@ -290,8 +290,9 @@ hearsay. -/
 abbrev otherPartyMayUseAsHearsay (s : ServedStatement) (witnessCalled : Bool) : Prop :=
   s.served = true ∧ witnessCalled = false ∧ s.putInAsHearsay = false
 
-/-- A served statement cannot be buried: if the serving party does nothing
-with it, another party may always put it in as hearsay. -/
+/-- The serving party cannot keep a served statement out of evidence: if
+the serving party does nothing with it, another party may always put it in as
+hearsay. -/
 theorem served_statement_not_buried (s : ServedStatement) (h : s.served = true) :
     otherPartyMayUseAsHearsay { s with putInAsHearsay := false } false :=
   ⟨h, rfl, rfl⟩
@@ -523,7 +524,8 @@ inspection during the trial unless the court otherwise directs. -/
 def openToInspection (standsAsEvidenceInChief duringTrial directionMade : Bool) : Bool :=
   standsAsEvidenceInChief && duringTrial && !directionMade
 
-/-- No ground, no direction. -/
+/-- If none of the grounds in r 32.13(3) applies, the court may not direct
+that the statement is not open to inspection. -/
 theorem no_ground_no_direction : ¬ mayDirectNoInspection ⟨false, false, false, false, false⟩ := by
   decide
 
@@ -560,7 +562,7 @@ theorem honest_belief_protects (f : FalseStatementFacts) (h : f.honestBelief = t
     ¬ contemptMayBeBrought f := by
   rintro ⟨-, -, -, -, h'⟩; simp_all
 
-/-- r 32.14 bites only on documents verified by a statement of truth. -/
+/-- r 32.14 applies only to documents verified by a statement of truth. -/
 theorem unverified_outside_r32_14 (f : FalseStatementFacts)
     (h : f.verifiedByStatementOfTruth = false) : ¬ contemptMayBeBrought f := by
   rintro ⟨-, -, -, h', -⟩; simp_all
@@ -672,7 +674,7 @@ served by then); relief from that is for the court, not modelled here. -/
 abbrev DisclosedDoc.deemedAdmitted (doc : DisclosedDoc) : Prop :=
   doc.underPart31 = true ∧ doc.noticeToProveOn.all (fun d => decide (¬ doc.noticeInTime d)) = true
 
-/-- The deadline is genuinely the later of the two dates. -/
+/-- The deadline is no earlier than either of the two dates. -/
 theorem noticeDeadline_ge (doc : DisclosedDoc) :
     doc.wsDeadline.num ≤ doc.noticeDeadline.num ∧
       doc.disclosedOn.num + 7 ≤ doc.noticeDeadline.num := by

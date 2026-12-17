@@ -54,8 +54,8 @@ Files: this file covers rr 73.1–73.9 and r 73.10ZA's time limit;
 
 r 73.10C(1) is "subject to the provisions of any enactment". Three
 restrictions on orders for sale come from statute, and are modelled because
-the power in r 73.10C cannot be stated correctly without them. Text read on
-legislation.gov.uk on 14 December 2026:
+the power in r 73.10C cannot be stated correctly without them. In the text
+on legislation.gov.uk on 14 December 2026, they are:
 
 * Charging Orders Act 1979 s 1(6)–(8): a charging order may be made although
   instalments are not in default (the court must take that into account);
@@ -65,8 +65,8 @@ legislation.gov.uk on 14 December 2026:
   fallen due remains unpaid at the time of enforcement;
 * Charging Orders (Orders for Sale: Financial Thresholds) Regulations 2013
   (S.I. 2013/491) regs 2–4: where the judgment enforces a regulated
-  agreement (Consumer Credit Act 1974 s 189(1)), no order for sale to recover
-  less than £1,000, unless the application was made before 6 April 2013.
+  agreement (Consumer Credit Act 1974 s 189(1)), an order for sale may not be
+  made to recover less than £1,000, unless the application was made before 6 April 2013.
 
 Money is in pence throughout.
 
@@ -254,7 +254,7 @@ structure Application where
   statementOfTruth : Bool
   deriving DecidableEq, Repr
 
-/-- r 73.3(2)–(3): where a County Court application must be made: the CNBC,
+/-- r 73.3(2)–(3): a County Court application must be made at the CNBC
 or, for a charging order over an interest in a fund in court, the hearing
 centre where the order or judgment was made. For High Court applications the
 rule names no particular office (`none`). -/
@@ -454,8 +454,8 @@ theorem accountantGeneral_served_for_fund (f : ServiceFacts) (h : f.asset = .fun
     Person.accountantGeneral ∈ personsToServe f := by
   simp [personsToServe, h]
 
-/-- r 73.7(1): on the paper track, service within 21 days of the date of the
-interim order.
+/-- r 73.7(1): on the paper track, service must be within 21 days of the
+date of the interim order.
 
 Modelling choice: "within 21 days of" the order is read as "within 21 days
 after" it, counted under r 2.8. -/
@@ -469,8 +469,8 @@ elsewhere, and the same paragraph, use "judgment" [QA r73-7-2]. -/
 abbrev paperCertificateInTime (cal : Calendar) (made filed : Date) : Prop :=
   withinDaysAfter cal 28 made filed
 
-/-- r 73.7(5): on the hearing track, service not less than 21 days before
-the hearing. -/
+/-- r 73.7(5): on the hearing track, service must be not less than 21 days
+before the hearing. -/
 abbrev hearingServiceInTime (cal : Calendar) (hearing served : Date) : Prop :=
   atLeastDaysBefore cal 21 hearing served
 
@@ -580,7 +580,8 @@ theorem breachLiability_le_debt (v d : Nat) : breachLiability v d ≤ d := Nat.m
 
 theorem breachLiability_le_value (v d : Nat) : breachLiability v d ≤ v := Nat.min_le_left v d
 
-/-- £50,000 of shares transferred against a £12,000 debt: liability £12,000. -/
+/-- Where £50,000 of shares are transferred and the debt is £12,000, the
+liability is £12,000. -/
 example : breachLiability 5000000 1200000 = 1200000 := by decide
 
 /-! ## Dated examples -/
@@ -588,16 +589,16 @@ example : breachLiability 5000000 1200000 = 1200000 := by decide
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- Interim order made at the CNBC on Monday 2 March 2026: serve by Monday
-23 March, file certificates by Monday 30 March. -/
+/-- For an interim order made at the CNBC on Monday 2 March 2026, service is
+due by Monday 23 March and certificates by Monday 30 March. -/
 example : paperServiceInTime ew (ymd 2026 3 2) (ymd 2026 3 23) := by decide
 example : ¬ paperServiceInTime ew (ymd 2026 3 2) (ymd 2026 3 24) := by decide
 example : paperCertificateInTime ew (ymd 2026 3 2) (ymd 2026 3 30) := by decide
 example : ¬ paperCertificateInTime ew (ymd 2026 3 2) (ymd 2026 3 31) := by decide
 
-/-- Hearing track: hearing Tuesday 26 May 2026. Serve by Monday 4 May (the
-Early May bank holiday counts, as 21 days is over 5); objections by Monday
-18 May; a certificate filed instead of produced must be filed by Wednesday
+/-- On the hearing track, with the hearing on Tuesday 26 May 2026, service is
+due by Monday 4 May (the Early May bank holiday counts, as 21 days is over 5),
+objections are due by Monday 18 May, and a certificate filed instead of produced must be filed by Wednesday
 20 May, as Saturday 23, Sunday 24 and the Spring bank holiday Monday 25 May
 do not count towards the 2 days (r 2.8(4)). -/
 example : hearingServiceInTime ew (ymd 2026 5 26) (ymd 2026 5 4) := by decide
@@ -607,8 +608,8 @@ example : lastDayBefore ew 2 (ymd 2026 5 26) = some (ymd 2026 5 20) := by decide
 example : hearingCertificateOk ew (ymd 2026 5 26) (.filed (ymd 2026 5 20)) := by decide
 example : ¬ hearingCertificateOk ew (ymd 2026 5 26) (.filed (ymd 2026 5 21)) := by decide
 
-/-- r 73.5: notice of a court officer's decision served Tuesday 1 December
-2026; the request must be filed by Tuesday 15 December. -/
+/-- r 73.5: where notice of a court officer's decision is served on Tuesday
+1 December 2026, the request must be filed by Tuesday 15 December. -/
 example : officerReviewInTime ew (ymd 2026 12 1) (ymd 2026 12 15) := by decide
 example : ¬ officerReviewInTime ew (ymd 2026 12 1) (ymd 2026 12 16) := by decide
 

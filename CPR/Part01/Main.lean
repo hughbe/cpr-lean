@@ -28,12 +28,12 @@ Counts: formalised 3, structural 4, omitted 1.
 
 ## Source check
 
-Checked 14 Dec 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/1> ("up to date with all
-changes known to be in force on or before 14 December 2026"; the only
-outstanding changes listed are rr 77.1A(c) and 77.2A, inserted by
-S.I. 2026/97, which are outside Part 1). No differences of substance from
-the justice.gov.uk page. Differences of wording only:
+On 14 Dec 2026 <https://www.legislation.gov.uk/uksi/1998/3132/part/1> was
+"up to date with all changes known to be in force on or before 14 December
+2026"; the only outstanding changes it listed were rr 77.1A(c) and 77.2A,
+inserted by S.I. 2026/97, which are outside Part 1. That text and the
+justice.gov.uk page have no differences of substance. The differences of
+wording are:
 * r 1.2(b): legislation.gov.uk reads "subject to rules 76.2, 79.2, 80.2, 82.2
   and 88.2" (S.I. 2015/406); the justice.gov.uk page reads "76.2, 79.2 and
   80.2, 82.2 and 88.2". Same five rules [QA b3-part1].
@@ -260,9 +260,9 @@ def governingObjective : CourtFunction → GoverningObjective
   | .interpretingRule p =>
     if p ∈ modifyingParts then .subjectTo s!"{p}.2" else .standard
 
-/-- r 1.2 has no gaps: the court must seek to give effect to *some* version
-of the objective whenever it exercises a power or interprets a rule, and the
-only qualified versions are those of the five listed rules. -/
+/-- Under r 1.2 the court must seek to give effect to *some* version of the
+objective whenever it exercises a power or interprets a rule, and the only
+qualified versions are those of the five listed rules. -/
 theorem governingObjective_cases (c : CourtFunction) :
     governingObjective c = .standard ∨
       ∃ p ∈ modifyingParts, governingObjective c = .subjectTo s!"{p}.2" := by

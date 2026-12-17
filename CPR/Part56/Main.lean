@@ -26,32 +26,32 @@ claims, contents of claim forms) is out of scope.
 
 ## Source check
 
-Checked 14 December 2026 against the legislation.gov.uk revised text of
-Part 56 ("up to date with all changes known to be in force on or before
+On 14 December 2026 the legislation.gov.uk revised text of Part 56 was
+marked "up to date with all changes known to be in force on or before
 14 December 2026"; the "outstanding changes" box lists only rr 77.1A(c) and
-77.2A, S.I. 2026/97, which are not in Part 56). The latest amendments
+77.2A, S.I. 2026/97, which are not in Part 56. The latest amendments
 recorded take effect on 6 April 2023 (r 56.5(1)(b)(iv), S.I. 2023/105, r 29)
 and 1 October 2023 (r 56.2(2), S.I. 2023/788, r 26), and the justice.gov.uk
-page already has both. No 2024–2026 instrument amends Part 56, and the
-Renters' Rights Act 2025 has produced no change to it. **No differences of
-substance**, except:
+page includes both. No 2024–2026 instrument amends Part 56, and the
+Renters' Rights Act 2025 has produced no change to it. There are no
+differences of substance except the following:
 
 * r 56.2(3): legislation.gov.uk prints "[Practice Direction 55A] refers to
   circumstances which may justify starting the claim in the High Court";
   justice.gov.uk and the amending S.I. 2009/3390, r 31(a), as made, say
   "Practice Direction 56". This is a legislation.gov.uk editorial error,
   probably taken from r 30 of the same instrument, which substitutes
-  "Practice Direction 55A" in Part 55 [QA r56-2-3]. Modelled as PD 56 (see
-  `Start.proper`); structural.
+  "Practice Direction 55A" in Part 55 [QA r56-2-3]. The model reads it as
+  PD 56 (see `Start.proper`), and r 56.2(3) is structural.
 * r 56.2(4) (omitted 1.6.2004) appears as an omitted paragraph on
   legislation.gov.uk only; justice.gov.uk leaves it out without comment
   [QA b3-part56].
 * r 56.5(1)(b)(ii) and the closing words: "section 116" and "section 78"
   (legislation.gov.uk and S.I. 2022/783) where justice.gov.uk shows
   "116(2)" and "78(3)": the footnote markers "(b)" and "(c)" of the printed
-  S.I. rendered as plain-text subsection numbers, so the page cites
+  S.I. appear there as plain-text subsection numbers, so the page cites
   provisions the rule does not [QA r56-5-1-b]. The docstrings follow
-  legislation.gov.uk; no effect on the model.
+  legislation.gov.uk, and the difference has no effect on the model.
 * Contents table: legislation.gov.uk still gives the pre-2004 entry
   "Claims under section 24 of the Landlord and Tenant Act 1954" for r 56.3,
   because S.I. 2004/1306, r 16, which substituted r 56.3 with its present
@@ -246,7 +246,7 @@ def aosDeadline (k : Kind) (claimFormServed : Date) (p : Particulars) : Date :=
   | .opposed => Part10.deadline claimFormServed p
 
 /-- The two deadlines coincide when the particulars accompany the claim
-form; they part company only when particulars are served later in an
+form; they differ only when particulars are served later in an
 opposed claim. -/
 theorem aosDeadline_agree (cf : Date) :
     aosDeadline .unopposed cf .withClaimForm = aosDeadline .opposed cf .withClaimForm := rfl

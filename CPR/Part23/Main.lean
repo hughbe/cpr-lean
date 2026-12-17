@@ -32,12 +32,12 @@ rr 23.8(3)(b) and 23.10(2) count every day.
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/23>, "up to date with
 all changes known to be in force on or before 14 December 2026" (the only
 outstanding effects listed, rr 77.1A(c) and 77.2A inserted by S.I. 2026/97,
 are not in Part 23). **No differences of substance** from the justice.gov.uk
-text modelled here. Amendments since 2023, all modelled:
+text modelled here. The model includes these amendments made since 2023:
 
 * r 23.8(3) opening words substituted by S.I. 2025/106 r 6 (6 April 2025):
   the r 23.8(3) right arises where the court decides under (1)(c) and the
@@ -47,7 +47,8 @@ text modelled here. Amendments since 2023, all modelled:
   (1 October 2026): it is the original application, decided on the papers,
   that the court must state to be totally without merit
   (`PaperOrder.statedTotallyWithoutMerit`, `PaperOrder.oralHearing`).
-* The rest of the Part as amended by S.I. 2023/788 r 14 (1 October 2023).
+* The rest of the Part is modelled as amended by S.I. 2023/788 r 14
+  (1 October 2023).
 
 Points on the two sites (no effect on the model):
 
@@ -72,8 +73,8 @@ open Date Part02 Calendar
 /-! ## Counting lemmas for r 2.8
 
 `lastDayBefore` (Part 2) computes the last day for "at least `n` days
-before"; here we prove it is sound, and that anything earlier is also in
-time. -/
+before"; the lemmas below show that it is sound, and that any earlier day is
+also in time. -/
 
 /-- The number of `i < m` for which `p` holds of the day `x + i`. -/
 def countFrom (p : Date → Bool) (x : Date) (m : Nat) : Nat :=
@@ -169,8 +170,7 @@ theorem lastDayBefore_sound (cal : Calendar) {n : Nat} (hn : 1 ≤ n) (e d : Dat
     have hm : e.num - x.pred.num - 1 = e.num - x.num := by omega
     rw [hs, hm]; omega
 
-/-- Doing the act earlier never hurts: if day `d` is at least `n` days
-before `e`, so is any earlier day. -/
+/-- If day `d` is at least `n` days before `e`, so is any earlier day. -/
 theorem atLeastDaysBefore_of_le (cal : Calendar) (n : Nat) (e d d' : Date)
     (h : atLeastDaysBefore cal n e d) (hle : d'.num ≤ d.num) :
     atLeastDaysBefore cal n e d' := by
@@ -274,8 +274,8 @@ theorem must_apply_to_trial_court (v : Venue) (t c : Court) (hs : v.claimStarted
     mayApplyAt v c = false := by
   simp [mayApplyAt, hs, he, ht, hc]
 
-/-- r 23.2(1): with no transfer, trial date or enforcement, only the court
-where the claim started will do. -/
+/-- r 23.2(1): with no transfer, trial date or enforcement, the application
+may be made only to the court where the claim started. -/
 theorem general_rule (v : Venue) (c : Court) (hs : v.claimStarted = true)
     (he : v.enforcementAt = none) (ht : v.trialFixedAt = none) (htr : v.transferredTo = none) :
     mayApplyAt v c = true ↔ c = v.startedAt := by
@@ -439,8 +439,8 @@ namespace PaperOrder
 /-- r 23.8(3): the right to apply to set aside, vary or stay arises when the
 order was made under (1)(c) without an opportunity for representations.
 
-Source check: r 23.8(3) opening words as substituted by S.I. 2025/106 r 6
-(6 April 2025); matches the model. -/
+Source check: the model follows the r 23.8(3) opening words as substituted
+by S.I. 2025/106 r 6 (6 April 2025). -/
 def reconsiderationRight (o : PaperOrder) : Bool :=
   o.ground == .hearingInappropriate && o.noOpportunityForRepresentations
 
@@ -469,7 +469,7 @@ def permissionNeededToChallenge (o : PaperOrder) : Bool := o.ground == .agreedNo
 
 end PaperOrder
 
-/-- r 23.8(3)(b) reads with r 2.8: the default deadline, served day + 7, is
+/-- r 23.8(3)(b) read with r 2.8: the default deadline, served day + 7, is
 exactly "within 7 days after" service. -/
 theorem reconsideration_deadline_is_7_days (cal : Calendar) (o : PaperOrder)
     (hs : o.specifiedPeriodEnds = none) (d : Date) (hd : o.servedOn.num ≤ d.num) :
@@ -600,31 +600,32 @@ theorem granted_no_twm_duty (o : ApplicationOrder) (hd : o.dismissed = false) :
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- r 2.8(4)'s own example: hearing Monday 20 October 2014; last day for
-service Tuesday 14 October. -/
+/-- The example in r 2.8(4): for a hearing on Monday 20 October 2014, the last
+day for service is Tuesday 14 October. -/
 example : lastDayBefore ew 3 (ymd 2014 10 20) = some (ymd 2014 10 14) := by decide
 example : servedInTime ew none (ymd 2014 10 20) (ymd 2014 10 14) := by decide
 example : ¬ servedInTime ew none (ymd 2014 10 20) (ymd 2014 10 15) := by decide
 
-/-- Hearing Friday 20 October 2017: last day Monday 16 October. -/
+/-- For a hearing on Friday 20 October 2017, the last day for service is
+Monday 16 October. -/
 example : lastDayBefore ew 3 (ymd 2017 10 20) = some (ymd 2017 10 16) := by decide
 
-/-- Hearing Tuesday 22 April 2025: Easter Monday, the weekend and Good Friday
-do not count, so the last day is Monday 14 April. -/
+/-- For a hearing on Tuesday 22 April 2025, Easter Monday, the weekend and
+Good Friday do not count, so the last day is Monday 14 April. -/
 example : lastDayBefore ew 3 (ymd 2025 4 22) = some (ymd 2025 4 14) := by decide
 example : ¬ servedInTime ew none (ymd 2025 4 22) (ymd 2025 4 15) := by decide
 
-/-- Hearing Tuesday 6 January 2026: the weekend and New Year's Day do not
-count, so the last day is Tuesday 30 December 2025. -/
+/-- For a hearing on Tuesday 6 January 2026, the weekend and New Year's Day
+do not count, so the last day is Tuesday 30 December 2025. -/
 example : lastDayBefore ew 3 (ymd 2026 1 6) = some (ymd 2025 12 30) := by decide
 example : ¬ servedInTime ew none (ymd 2026 1 6) (ymd 2025 12 31) := by decide
 
-/-- A court order requiring 7 days' notice: every day counts. Hearing
-Monday 15 June 2026: last day Sunday 7 June. -/
+/-- Where a court order requires 7 days' notice, every day counts. For a
+hearing on Monday 15 June 2026, the last day is Sunday 7 June. -/
 example : lastDayBefore ew 7 (ymd 2026 6 15) = some (ymd 2026 6 7) := by decide
 
-/-- A without-notice order served on Friday 19 December 2025: the r 23.10(2)
-period ends on Friday 26 December (Boxing Day). Taking the court office to be
+/-- A without-notice order is served on Friday 19 December 2025, and the
+r 23.10(2) period ends on Friday 26 December (Boxing Day). Taking the court office to be
 open on business days only, r 2.8(5) lets an application received on Monday
 29 December count; one received on Tuesday 30 December is late. -/
 def boxingDayOrder (received : Date) : SetAsideApplication :=

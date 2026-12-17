@@ -3,8 +3,9 @@ import CPR.Part79.Main
 /-!
 # CPR Part 79, Section 4: general provisions applicable to Sections 2 and 3 (rr 79.15–79.30)
 
-Continuation of `CPR.Part79.Main` (sources, differences between the two
-source pages and the rule table for the whole Part are there).
+This file continues `CPR.Part79.Main`, which has the sources, the
+differences between the two source pages and the rule table for the whole
+Part.
 
 This Section is the Part 79 closed material procedure. Rules stated in the
 same terms as in Parts 76, 80, 82 or 88 are modelled in `CPR.ClosedMaterial`
@@ -109,8 +110,8 @@ sit in private, "but attended by a special advocate". -/
 abbrev ClosedHearing.lawful (h : ClosedHearing) : Prop :=
   h.exclusionNecessary = true → h.inPrivate = true ∧ h.saAttends = true
 
-/-- Under Part 79 no party is ever shut out of a hearing without a special
-advocate in the room to represent it. -/
+/-- Under Part 79 a party is never excluded from a hearing unless a special
+advocate attends to represent it. -/
 theorem no_closed_hearing_without_sa (h : ClosedHearing) (hl : h.lawful)
     (he : h.exclusionNecessary = true) : h.saAttends = true := (hl he).2
 
@@ -188,8 +189,8 @@ rr 79.21(1) and 79.26(1): the court will fix a hearing unless (a), (b) or
 `.communicationObjection` for r 79.21 and `.withholdingApplication` for
 r 79.26), and `ClosedMaterial.sa_heard_orally`. r 79.21(1)(b)(ii) reads "to
 uphold or dismiss that objection" where r 76.29(2)(b) reads "to uphold that
-objection"; both are the court being satisfied that it would be just to
-decide without a hearing. rr 79.21(2), 79.26(2): notice of non-challenge
+objection"; in both, the condition is that the court is satisfied that it
+would be just to decide without a hearing. rr 79.21(2), 79.26(2): notice of non-challenge
 "within 14 days after" service, or such other period as the court directs:
 `ClosedMaterial.nonChallengeNoticeInTime`. -/
 
@@ -278,7 +279,7 @@ def DisclosableItem.mustServe (i : DisclosableItem) : Bool :=
   !i.closed && (i.reliedOn || i.adverseToDiscloser || i.supportsOtherParty)
 
 /-- The disclosure duty is two-way and includes adverse material: a party
-must serve non-closed material that hurts its own case. -/
+must serve non-closed material that adversely affects its own case. -/
 theorem adverse_must_be_served (i : DisclosableItem) (hc : i.closed = false)
     (ha : i.adverseToDiscloser = true) : i.mustServe = true := by
   simp [DisclosableItem.mustServe, hc, ha]
@@ -330,8 +331,8 @@ abbrev ClosedState.mayRely (s : ClosedState) : Prop :=
   s.saAppointed = true ∧ s.saAttends = true ∧ s.appliedForPermission = true ∧
     s.permissionGiven = true
 
-/-- An appointed special advocate who does not attend is as good as none:
-the Minister cannot rely on closed material at that hearing. -/
+/-- If an appointed special advocate does not attend, the Minister cannot
+rely on closed material at that hearing, as if none had been appointed. -/
 theorem no_reliance_if_sa_absent (s : ClosedState) (h : s.saAttends = false) : ¬ s.mayRely := by
   rintro ⟨-, h', -⟩
   rw [h] at h'
@@ -400,7 +401,7 @@ served under (2). -/
 abbrev mayApplyToAmend (closedJudgmentServed : Bool) (a : AmendmentApplication) : Prop :=
   closedJudgmentServed = true ∧ a.groundStated = true ∧ a.servedOnMinister = true
 
-/-- r 79.28(5): both sides get the chance to file written submissions; the
+/-- r 79.28(5): both sides may file written submissions; the
 court may decide with or without a hearing. -/
 def writtenSubmissionsOpportunity : Person → Bool
   | .specialAdvocate | .minister => true

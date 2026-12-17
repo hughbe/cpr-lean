@@ -3,8 +3,8 @@ import CPR.Part84.Main
 /-!
 # CPR Part 84 (continued): rr 84.9–84.20
 
-Warrants, sale otherwise than by auction, abandoned goods, the debtor's
-remedy, exceptional disbursements, co-owners' shares, fee assessment and
+This file covers warrants, sale otherwise than by auction, abandoned
+goods, the debtor's remedy, exceptional disbursements, co-owners' shares, fee assessment and
 Section IV (certificates under s 64 of the 2007 Act). See
 `CPR/Part84/Main.lean` for the sources, the rule-status table and the
 differences between justice.gov.uk and legislation.gov.uk.
@@ -67,8 +67,8 @@ structure AlternativeSaleApplication where
   /-- The day fixed for the hearing. -/
   hearing : Date
 
-/-- r 84.11(2): the application is accompanied by what it must be, the
-notice having been served "not less than 4 days before" the hearing.
+/-- r 84.11(2): the application is accompanied by the required documents,
+the notice having been served "not less than 4 days before" the hearing.
 That is a CPR period of 5 days or less, so r 2.8(4) excludes weekends,
 bank holidays, Christmas Day and Good Friday. -/
 abbrev AlternativeSaleApplication.compliant (cal : Calendar) (a : AlternativeSaleApplication) :
@@ -77,7 +77,7 @@ abbrev AlternativeSaleApplication.compliant (cal : Calendar) (a : AlternativeSal
     (a.creditorList = true ∧ a.noticeCopy = true ∧ a.proofOfService = true ∧
       atLeastDaysBefore cal 4 a.hearing a.lastServedOn)
 
-/-- Without a para 41(4) statement, r 84.11(2) imposes nothing. -/
+/-- Without a para 41(4) statement, r 84.11(2) imposes no requirement. -/
 theorem no_statement_no_extra_requirements (cal : Calendar) (a : AlternativeSaleApplication)
     (h : a.otherCreditorStatement = false) : a.compliant cal := Or.inl h
 
