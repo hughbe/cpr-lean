@@ -37,6 +37,96 @@ def _inline(s):
     s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
     return s
 
+# ------------------------------------------------------------- source links
+REPO = 'https://github.com/hughbe/cpr-lean/blob/main/'
+LEG = 'https://www.legislation.gov.uk/uksi/1998/3132/'
+_LEAN = {}
+
+def lean_lines(path):
+    if path not in _LEAN:
+        f = ROOT / path
+        _LEAN[path] = f.read_text(encoding='utf-8').split('\n') if f.is_file() else None
+    return _LEAN[path]
+
+DECL = r'^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial)\s+)*(?:theorem|lemma|def|abbrev|structure|inductive|class|instance)\s+'
+
+def lean_line(path, name):
+    """1-based line of `name` in the Lean file at `path`: a declaration, a
+    structure field, a constructor or a `## ` heading. None if not found."""
+    lines = lean_lines(path)
+    if not lines or name.startswith('.') or not re.match(r"^(#+ .+|[A-Za-z_][\w'.]*)$", name):
+        return None
+    if name.startswith('#'):
+        pats = [r'^\s*' + re.escape(name) + r'\s*$']
+    else:
+        last = name.split('.')[-1]
+        pats = [DECL + re.escape(name) + r'(?![\w\'.])', DECL + r"(?:[\w']+\.)*" + re.escape(last) + r'(?![\w\'.])']
+        if '.' not in name:
+            pats += [r'^\s+' + re.escape(name) + r'\s*:(?!=)', r'^\s*\|\s*' + re.escape(name) + r'(?![\w\'.])']
+    for pat in pats:
+        for i, l in enumerate(lines):
+            if re.match(pat, l):
+                return i + 1
+    if '.' in name and not name.startswith('#'):
+        # `Type.field` or `Type.ctor`: the first field or constructor of that
+        # name after the structure or inductive `Type`.
+        *pre, last = name.split('.')
+        head = DECL + r"(?:[\w']+\.)*" + re.escape(pre[-1]) + r'(?![\w\'.])'
+        for i, l in enumerate(lines):
+            if re.match(head, l) and re.search(r'\b(structure|inductive)\b', l):
+                for j in range(i + 1, len(lines)):
+                    if re.match(r'^\S', lines[j]) and not lines[j].startswith(('deriving', '--', '/-')):
+                        break
+                    if re.match(r'^\s+' + re.escape(last) + r'\s*:(?!=)', lines[j]) or re.match(r'^\s*\|\s*' + re.escape(last) + r'(?![\w\'.])', lines[j]):
+                        return j + 1
+    return None
+
+def lean_find(cur, name):
+    """(path, line) of `name`, looked up in `cur`, or for a name that starts
+    with a Part namespace such as `Part26.`, in that Part's files."""
+    if (n := lean_line(cur, name)):
+        return cur, n
+    if (m := re.match(r'^Part(\d+[A-Z]?)\.(.+)$', name)):
+        for f in sorted((ROOT / 'CPR' / f'Part{m.group(1)}').glob('*.lean')):
+            rel = f.relative_to(ROOT).as_posix()
+            if (n := lean_line(rel, m.group(2))):
+                return rel, n
+    return None
+
+def model_inline(s):
+    """Like inline(), but a `CPR/....lean` code span links to the file on
+    GitHub, and a later code span naming a declaration, field, constructor or
+    heading in that file links to its line."""
+    out, pos, cur = [], 0, None
+    for m in re.finditer(r'`([^`]+)`', s):
+        out.append(_inline(s[pos:m.start()]))
+        code, href = m.group(1), None
+        if re.match(r'^CPR(/[\w.-]+)*\.lean$', code) and lean_lines(code):
+            cur, href = code, REPO + code
+        elif cur and (hit := lean_find(cur, code)):
+            href = f'{REPO}{hit[0]}#L{hit[1]}'
+        c = '<code>' + esc(code) + '</code>'
+        out.append(f'<a href="{href}">{c}</a>' if href else c)
+        pos = m.end()
+    out.append(_inline(s[pos:]))
+    return ''.join(out)
+
+def leg_url(e):
+    """The entry's rule, or failing that its Part, on legislation.gov.uk.
+    None for practice directions, which legislation.gov.uk does not publish."""
+    r = e['ref']
+    if r.startswith('PD '):
+        return None
+    if m := re.match(r'^rr? (\d+[A-Z]?\.[A-Z]?\d+[A-Z]?)', r):
+        return LEG + 'rule/' + m.group(1)
+    if r.startswith(('Sch 1', 'RSC')):
+        return LEG + 'schedule/1'
+    if r.startswith(('Sch 2', 'CCR')):
+        return LEG + 'schedule/2'
+    if m := re.match(r'^Parts? (\d+[A-Z]?)', e['part'] or ''):
+        return LEG + 'part/' + m.group(1)
+    return None
+
 def marked(s):
     """Rule text: escape, then [-deleted-] and {+inserted+}."""
     s = esc(s)
@@ -133,6 +223,8 @@ def entry(e):
     side = [f'<a class="ref" href="#{esc(e["id"])}">{esc(e["ref"])}</a>',
             f'<p>{esc(e["part"])}{": " + esc(ptitle) if ptitle else ""}</p>',
             f'<p>{esc(cat)}</p>', f'<p>Confidence: {inline(e["conf"])}</p>']
+    if (u := leg_url(e)):
+        side.append(f'<p><a class="leg" href="{u}">Text on legislation.gov.uk</a></p>')
     texts = []
     for t in e.get('texts', []):
         cap = t.get('cap') or SRC_CAP.get(t.get('src'))
@@ -149,7 +241,7 @@ def entry(e):
     det = [(k, e[f]) for k, f in (('History', 'history'), ('justice.gov.uk', 'justice'), ('Model', 'model')) if e.get(f)]
     det += [tuple(x) for x in e.get('extra', [])]
     if det:
-        main.append('<details><summary>Details</summary><dl>' + ''.join(f'<dt>{inline(k)}</dt><dd>{inline(v)}</dd>' for k, v in det) + '</dl></details>')
+        main.append('<details><summary>Details</summary><dl>' + ''.join(f'<dt>{inline(k)}</dt><dd>{model_inline(v) if k == "Model" else inline(v)}</dd>' for k, v in det) + '</dl></details>')
     words = ' '.join([e['ref'], e['part'], ptitle, e['title'], e['cat'], *e.get('why', []),
                       *[' '.join(t['lines']) for t in e.get('texts', [])]])
     words = re.sub(r'\[-|-\]|\{\+|\+\}|`|\*', '', words).lower()

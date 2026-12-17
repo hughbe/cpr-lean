@@ -4,11 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CPR QA note</title>
+<meta name="description" content="{{TOTAL}} places where the text of the Civil Procedure Rules 1998 on legislation.gov.uk is wrong, out of date or unclear, or where justice.gov.uk prints something other than the law, with the suggested change marked in each rule.">
+<link rel="canonical" href="https://hughbellamy.com/cpr-lean/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hughbellamy.com/cpr-lean/">
+<meta property="og:title" content="Civil Procedure Rules 1998: QA note">
+<meta property="og:description" content="{{TOTAL}} places where the text of the Civil Procedure Rules 1998 on legislation.gov.uk is wrong, out of date or unclear, or where justice.gov.uk prints something other than the law, with the suggested change marked in each rule.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110f'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='%23ffffff'%3E%C2%A7%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="A quality-assurance note on the Civil Procedure Rules 1998 for England and Wales, set as a legal document. Each entry shows the rule's official text with the suggested amendment marked up, deletions struck through and insertions underlined, with a one-line statement of the defect and reasoning beneath. Entries are grouped by who can act on them, filtered by Part or searched; supporting history folds away under each entry.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+/* Inter and Spectral, Latin subset, SIL Open Font License 1.1 (fonts/OFL-*.txt) */
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2')}
+@font-face{font-family:Spectral;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/spectral-400.woff2) format('woff2')}
+@font-face{font-family:Spectral;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/spectral-400-italic.woff2) format('woff2')}
+@font-face{font-family:Spectral;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spectral-500.woff2) format('woff2')}
+@font-face{font-family:Spectral;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/spectral-600.woff2) format('woff2')}
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#0d0e18);
   --ink:light-dark(#14110f,#e9e7ef);
@@ -75,6 +86,7 @@ article{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 28px;paddin
 .side a.ref{display:block;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;margin-bottom:6px}
 .side a.ref:hover{text-decoration:underline}
 .side p{margin:0 0 3px;color:var(--soft)}
+.side a.leg{color:var(--acc)}
 .main{max-width:44em}
 article h3{font-weight:500;font-size:22px;line-height:1.25;margin:0 0 14px}
 @media(max-width:700px){article{grid-template-columns:minmax(0,1fr)}.side{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:8px}.side a.ref{margin:0}.side p{margin:0}}
@@ -151,7 +163,7 @@ footer p{margin:0 0 6px;max-width:48em}
 </section>
 
 <nav class="navl" aria-label="Sections">
-  <a href="#committee">Rule Committee</a><a href="#tna">The National Archives</a><a href="#moj">Ministry of Justice</a><a href="#annex-a">Annex A</a><a href="#annex-b">Annex B</a><a href="#annex-c">Annex C</a><a href="#about">About this note</a>
+  <a href="#committee">Rule Committee</a><a href="#tna">The National Archives</a><a href="#moj">Ministry of Justice</a><a href="#annex-a">Annex A</a><a href="#annex-b">Annex B</a><a href="#annex-c">Annex C</a><a href="#about">About this note</a><a href="https://github.com/hughbe/cpr-lean">Lean source on GitHub</a>
 </nav>
 <div class="tools">
   <label for="q">Search</label>
@@ -166,7 +178,7 @@ footer p{margin:0 0 6px;max-width:48em}
 
 <footer>
   <p>legislation.gov.uk is the definitive text. Quotations are from it unless marked as from justice.gov.uk, a practice direction or another instrument. A “medium” confidence rating means the text supports the point but the Committee or a court could reasonably read it another way.</p>
-  <p>Each point was found by stating the rules as definitions and theorems in the Lean 4 proof assistant; the “Model” line under Details names the place in that model.</p>
+  <p>Each point was found by stating the rules as definitions and theorems in the Lean 4 proof assistant; the “Model” line under Details names the place in that model. The model and the source of this page are at <a href="https://github.com/hughbe/cpr-lean">github.com/hughbe/cpr-lean</a>.</p>
 </footer>
 </div>
 <script>
@@ -182,7 +194,12 @@ const filt=()=>{
   count.textContent=(t||p)?`${shown} of ${arts.length} entries`:`${arts.length} entries`;
   none.hidden=shown>0;
 };
-q.addEventListener('input',filt);part.addEventListener('change',filt);filt();
+const url=new URLSearchParams(location.search);
+q.value=url.get('q')||'';
+if([...part.options].some(o=>o.value&&o.value===url.get('part')))part.value=url.get('part');
+const save=()=>{const u=new URLSearchParams();if(q.value.trim())u.set('q',q.value.trim());if(part.value)u.set('part',part.value);
+  const s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)};
+q.addEventListener('input',()=>{filt();save()});part.addEventListener('change',()=>{filt();save()});filt();
 addEventListener('beforeprint',()=>{q.value='';part.value='';filt();for(const d of document.querySelectorAll('details'))d.open=true});
 }
 </script>
