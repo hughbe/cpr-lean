@@ -177,8 +177,8 @@ Good Friday or Christmas Day). The theorems take the office's opening days
 as a parameter. -/
 def ewOfficeOpen (d : Date) : Bool := Calendar.englandWales.isBusinessDay d
 
-/-- Decision Friday 1 March 2024, no direction: the last day is Friday
-22 March 2024; filing on Saturday 23 March is late. -/
+/-- For a decision on Friday 1 March 2024 with no direction, the last day is
+Friday 22 March 2024, and filing on Saturday 23 March is late. -/
 def exampleNotice (filed : Date) : AppellantsNotice :=
   { decisionDate := Date.ofYMD 2024 3 1, lowerCourtPeriod := none, specialPeriod := none,
     appealCourtExtension := none, agreedExtension := none, filed := filed,
@@ -200,10 +200,11 @@ example : ({ exampleNotice (Date.ofYMD 2024 3 25) with
       ewOfficeOpen := by
   decide
 
-/-- Decision Monday 11 March 2024: day 21 is Easter Monday, 1 April 2024, a
-bank holiday when the court office is closed, so by r 2.8(5) a notice filed
-on Tuesday 2 April (day 22) is in time; one filed on Wednesday 3 April is
-not. This is why `late_on_day_22` needs the office to be open on day 21. -/
+/-- For a decision on Monday 11 March 2024, day 21 is Easter Monday,
+1 April 2024, a bank holiday when the court office is closed, so by r 2.8(5)
+a notice filed on Tuesday 2 April (day 22) is in time; one filed on
+Wednesday 3 April is not. This is why `late_on_day_22` needs the office to
+be open on day 21. -/
 def easterNotice (filed : Date) : AppellantsNotice :=
   { exampleNotice filed with decisionDate := Date.ofYMD 2024 3 11 }
 
@@ -339,8 +340,9 @@ theorem lastDay_appeal_court_permission (cal : Calendar) (r : RespondentsNotice)
 
 end RespondentsNotice
 
-/-- Appellant's notice served Monday 8 April 2024 where the lower court gave
-permission: the respondent's notice is due by Monday 22 April 2024. -/
+/-- Where the lower court gave permission and the appellant's notice is
+served on Monday 8 April 2024, the respondent's notice is due by Monday
+22 April 2024. -/
 def exampleRN (filed : Date) : RespondentsNotice :=
   { position := .grantedByLowerCourt, appellantsNoticeServed := Date.ofYMD 2024 4 8,
     notificationServed := Date.ofYMD 2024 4 8, lowerCourtPeriod := none, filed := filed }
@@ -658,7 +660,7 @@ theorem minor_irregularity (a : LowerDecisionAssessment) (hw : a.wrong = false)
     (hs : a.seriousIrregularity = false) : outcome a = .dismissed := by
   simp [outcome, hw, hs]
 
-/-- A wrong decision is always set right ("will allow"). -/
+/-- An appeal against a wrong decision is always allowed ("will allow"). -/
 theorem wrong_allowed (a : LowerDecisionAssessment) (hw : a.wrong = true) :
     outcome a = .allowed := by simp [outcome, hw]
 

@@ -255,7 +255,8 @@ theorem cannot_rely_without_inspection (r : Reliance) (h : r.failedToPermitInspe
     (hp : r.courtPermission = false) : ¬ r.mayRely := by
   rintro (⟨-, h'⟩ | h'') <;> simp_all
 
-/-- r 31.21: with permission, the default can be cured. -/
+/-- r 31.21: with the court's permission, the party may rely on the document
+despite the failure. -/
 theorem permission_cures (r : Reliance) (hp : r.courtPermission = true) : r.mayRely := .inr hp
 
 /-! ## r 31.22: subsequent use of disclosed documents -/
@@ -288,8 +289,8 @@ with (a) subject to any r 31.22(2) order.
 
 Modelling choice: a restriction order under r 31.22(2) displaces
 exceptions (a) and (c) (the order binds the parties whatever they agree);
-exception (b) is the court's own permission, treated as the court's latest
-word, so it is not displaced. The restriction is read as aimed at
+exception (b) is the court's own permission, treated as the court's most
+recent decision, so it is not displaced. The restriction is read as aimed at
 collateral use, not use in the proceedings themselves. -/
 abbrev exception (u : Use) : Prop :=
   (u.readAtPublicHearing = true ∧ u.restrictionOrder = false)
@@ -314,7 +315,7 @@ theorem collateral_use_only_by_exception (u : Use) (h : u.permitted)
   · exact .inr (.inr h)
 
 /-- r 31.22(2): once a restriction order is made, reading the document in
-open court no longer frees it for collateral use; only the court's
+open court no longer permits collateral use of it; only the court's
 permission does. -/
 theorem restriction_overrides_public_hearing (u : Use) (hr : u.restrictionOrder = true)
     (hc : u.forTheseProceedings = false) (hp : u.courtPermission = false) :

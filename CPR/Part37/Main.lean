@@ -23,11 +23,11 @@ Amounts are in pence.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/37> ("up to date with
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/37>, is "up to date with
 all changes known to be in force on or before 14 December 2026"; the only
 outstanding changes listed are rr 77.1A(c) and 77.2A, S.I. 2026/97, outside
-this Part). No differences of substance. The only textual amendment since
+this Part. There are no differences of substance. The only textual amendment since
 the Part was substituted in 2007 is the r 36.11 cross-reference in the note
 to r 37.3 (S.I. 2014/3299). Legislation.gov.uk also records that Part 37 is
 applied by various special administration rules, most recently S.I.
@@ -86,7 +86,7 @@ on day `d` only once the amount he says was tendered has been paid into
 court.
 
 Modelling choice: the rule says "a payment into court of the amount he says
-was tendered"; we treat payments in (possibly in instalments) totalling at
+was tendered"; the model treats payments in (possibly in instalments) totalling at
 least that amount as satisfying it, and a shortfall as leaving the defence
 unavailable. -/
 abbrev Tender.available (t : Tender) (d : Date) : Prop :=
@@ -149,8 +149,8 @@ structure PaymentOut where
   courtPermission : Bool
   deriving DecidableEq, Repr
 
-/-- r 37.3: the exception to the permission requirement (Source check:
-legislation.gov.uk numbers the limbs r 37.3(a)–(b), with no paragraph (1)). Both limbs (a)
+/-- r 37.3: the exception to the permission requirement (legislation.gov.uk
+numbers the limbs r 37.3(a)–(b), with no paragraph (1)). Both limbs (a)
 and (b) must be met: they are joined by "and". -/
 abbrev PaymentOut.exceptionApplies (p : PaymentOut) : Prop :=
   p.part36AcceptedWithoutPermission = true ∧ p.defendantAgreesToApply = true
@@ -175,7 +175,8 @@ theorem PaymentOut.acceptance_alone_insufficient (b : Basis) :
 
 /-- r 37.4: a practice direction may make special provision for payments
 into court under various enactments. Out of scope: practice directions are
-not modelled, so a payment under an enactment is just tagged. -/
+not modelled, so a payment under an enactment is only recorded with its enactment and
+amount. -/
 structure EnactmentPayment where
   enactment : String
   amount : Nat

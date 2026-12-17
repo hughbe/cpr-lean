@@ -13,7 +13,8 @@ r 62.10(4)(a) omitted on 1 October 2025 by S.I. 2025/893 and the new
 r 62.10A inserted on 1 October 2026 by S.I. 2026/817). Compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part62>
 ("Updated: Saturday, 1 October 2022", although the page already shows
-r 62.10A). Differences, all resolved in favour of legislation.gov.uk:
+r 62.10A). The two texts differ as follows; the model follows
+legislation.gov.uk in each case.
 
 * r 62.10A: the legislation text has the heading "Decisions under the 1996
   Act where the permission of the court which made the decision is required
@@ -145,7 +146,7 @@ def Classification.section (c : Classification) : Option Section :=
   else if c.oldLaw then some .II
   else some .I
 
-/-- Section III takes every enforcement proceeding except a claim on the
+/-- Section III governs every enforcement proceeding except a claim on the
 award, even under the old law (r 62.11(3)(a), r 62.17). -/
 theorem enforcement_is_III (c : Classification) (he : c.enforcement = true)
     (hc : c.claimOnAward = false) : c.section = some .III := by
@@ -235,8 +236,8 @@ corresponding date one month later (r 2.10). -/
 def serviceLastDay (issued : Date) (courtOrdered : Option Date) : Date :=
   courtOrdered.getD (issued.addMonths 1)
 
-/-- Issued Sunday 31 January 2027: serve by 28 February 2027, not by 31 May
-2027 as under r 7.5. -/
+/-- Issued Sunday 31 January 2027: the claim form must be served by
+28 February 2027, not by 31 May 2027 as under r 7.5. -/
 example : serviceLastDay (ofYMD 2027 1 31) none = ofYMD 2027 2 28 := by decide
 example : Part07.lastDayForStep (ofYMD 2027 1 31) = ofYMD 2027 5 31 := by decide
 
@@ -542,7 +543,7 @@ example : s70LastDay exChallenge.applicable = ofYMD 2027 4 2 := by decide
 example : exChallenge.inTime := by decide
 example : ¬ { exChallenge with issuedOn := ofYMD 2027 4 5 }.inTime := by decide
 /-- Issued on 5 April with an extension sought in the claim form (with
-grounds) and granted to 9 April: in time. -/
+grounds) and granted to 9 April: the challenge is in time. -/
 def exChallengeExtended : Challenge :=
   { exChallenge with
     issuedOn := ofYMD 2027 4 5
@@ -557,7 +558,7 @@ application before it. -/
 example : ¬ { exChallengeExtended with extensionInClaimFormWithGrounds := false }.inTime := by
   decide
 /-- Where the tribunal corrected the award on 19 March 2027 (s 70(3A)(b)),
-time runs from the correction: to 16 April 2027. -/
+time runs from the correction, to 16 April 2027. -/
 example : s70LastDay (.materialCorrection (ofYMD 2027 3 19)) = ofYMD 2027 4 16 := by decide
 example : { exChallenge with
     applicable := .materialCorrection (ofYMD 2027 3 19)

@@ -28,12 +28,12 @@ Counts: 8 formalised, 1 partial, 2 structural (r 14.2(10), r 14.5), 0 omitted.
 Note on "the time for admitting": the current Part 14 sets **no** period
 within which an admission must be made (the former r 14.2 "14 days after
 service of the particulars of claim" is not in the substituted text). The
-only 14-day period on the page is r 14.6(5) (request for re-determination),
+only 14-day period in the Part is r 14.6(5) (request for re-determination),
 which is formalised below. Money is in pence throughout.
 
 ## Source check
 
-Checked 14 Dec 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/14> ("up to date with all
 changes known to be in force on or before 14 December 2026"; Part 14 as
 substituted by S.I. 2023/788, Sch. 1, from 1 October 2023, with no later
@@ -102,9 +102,9 @@ structure Withdrawal where
 Modelling choice: r 14.3 covers only pre-action admissions in protocol cases.
 A pre-action admission in any other case may, after commencement, be
 withdrawn only with the court's permission (r 14.1(2)(b)); the consent of all
-parties is not enough, because the page provides a consent route only in
+parties is not enough, because Part 14 provides a consent route only in
 r 14.3. Before commencement, an admission in a protocol case that r 14.3(2)(a)
-does not reach (a non-causation admission) falls back on r 14.1(1)(b).
+does not reach (a non-causation admission) is governed by r 14.1(1)(b).
 
 Modelling choice: r 14.3(3) is read as an additional route, available at any
 time, for RTA Small Claims Protocol cases. -/
@@ -337,7 +337,7 @@ theorem rejected_offer_court_decides (o paid : Nat) (f : PaymentFacts) :
       = some ⟨.decidedByCourt, none⟩ := rfl
 
 /-- r 14.2(6)(b): where there is no agreement and the defendant has asked for
-time, the claimant cannot dictate the terms: the court decides them. -/
+time, the court decides the terms, not the claimant. -/
 theorem request_for_time_court_decides (f : PaymentFacts)
     (ha : f.agreed = none) (hr : f.defendantRequestedTime = true) :
     f.terms = .decidedByCourt := by
@@ -496,17 +496,18 @@ theorem cnbc_sends_to_preferred (p : String) :
 
 /-! ## Worked examples with dates -/
 
-/-- An admission of £1,200 of a £2,000 specified claim, £200 paid, no request
-for time, claimant specifies payment by 1 March 2024 but judgment is entered
-on 4 March 2024: judgment for £1,000 payable immediately (r 14.2(6)(c), (8)(a)). -/
+/-- The defendant admits £1,200 of a £2,000 specified claim, has paid £200 and
+makes no request for time. The claimant specifies payment by 1 March 2024, but
+judgment is entered on 4 March 2024. Judgment is for £1,000, payable
+immediately (r 14.2(6)(c), (8)(a)). -/
 example :
     judgmentOnRequest (.specified 200000 120000) false 20000
       ⟨none, false, some (.byDate (ofYMD 2024 3 1)), ofYMD 2024 3 4⟩
       = some ⟨.fixed 100000, some .immediately⟩ := by decide
 
-/-- Agreed monthly instalments from 15 January 2024; judgment on 31 January
-2024: the first instalment moves to 29 February 2024 (r 14.2(8)(b), corresponding
-date rule in a leap year). -/
+/-- The parties agreed monthly instalments from 15 January 2024, and judgment
+is entered on 31 January 2024. The first instalment falls on 29 February 2024
+(r 14.2(8)(b), applying the corresponding date rule in a leap year). -/
 example :
     (PaymentFacts.terms ⟨some (.instalments (ofYMD 2024 1 15) 5000 1), true, none,
       ofYMD 2024 1 31⟩) = .instalments (ofYMD 2024 2 29) 5000 1 := by decide

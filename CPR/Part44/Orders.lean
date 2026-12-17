@@ -32,10 +32,9 @@ anything in rr 44.9–44.12.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/44> (current to
-14 December 2026): rr 44.9–44.12 and 44.18 are identical in substance to
-the text modelled here. The r 44.9(1) proviso ("save that where the claim is
+The model follows the legislation.gov.uk text of rr 44.9–44.12 and 44.18
+(<https://www.legislation.gov.uk/uksi/1998/3132/part/44>, current to
+14 December 2026). The r 44.9(1) proviso ("save that where the claim is
 one to which the provisions of Part 27 or Part 45 would otherwise apply ...")
 was inserted by S.I. 2024/839 r 10(2), in force 1 October 2024, and is
 modelled.
@@ -425,7 +424,7 @@ theorem DbaCase.recoverable_le_assessed (c : DbaCase) : c.recoverable ≤ c.asse
   Nat.min_le_left _ _
 
 /-- Costs assessed at £30,000 under a DBA payment of 25% of £100,000
-damages (£25,000): recoverable £25,000. -/
+damages (£25,000): £25,000 is recoverable. -/
 example : (⟨3000000, 2500000⟩ : DbaCase).recoverable = 2500000 := by decide
 
 end Part44

@@ -11,7 +11,7 @@ date to 14 December 2026), compared with
 (page "Updated: Wednesday, 14 April 2021"). Where they differ the legislation.gov.uk text is
 modelled; the differences are listed at the end of this docstring.
 
-Sections on the page: I (foreign judgments registered in England and Wales,
+The Sections in force are I (foreign judgments registered in England and Wales,
 rr 74.2–74.11), II (High Court and County Court judgments for enforcement
 abroad, rr 74.12–74.13), III (UK judgments in other parts of the UK,
 rr 74.14–74.18), VI (protection measures, rr 74.34–74.50). Sections IV
@@ -50,16 +50,16 @@ Convention (s 4C of the 1982 Act).
 | r 74.49 | Refusal of recognition or enforcement under Article 13 | formalised |
 | r 74.50 | Article 14 certificates from other Member States | formalised |
 
-Counts (one per rule number, 50 rule numbers): 22 formalised, 0 partial,
-3 structural (74.11, 74.35, 74.48), 25 omitted (74.8, 74.19–74.33,
+Counts (one per rule number, 50 rule numbers): 21 formalised, 0 partial,
+3 structural (74.11, 74.35, 74.48), 26 omitted (74.8, 74.19–74.33,
 74.36–74.45). The omitted lettered rules 74.3A, 74.4A, 74.7A–C and 74.11A
 are not counted.
 
 ## Time limits that are not in the rules
 
 The rules contain no limitation period for registration. The time limits
-come from the Acts and are modelled as statutory context (text read on
-legislation.gov.uk on 14 December 2026):
+come from the Acts and are modelled as statutory context (the
+legislation.gov.uk text as at 14 December 2026):
 
 * 1933 Act s 2(1): within six years after the date of the judgment or, where
   there has been an appeal, of the last judgment in the appeal proceedings;
@@ -144,7 +144,7 @@ def euExit : Date := ofYMD 2020 12 31
 
 /-! ## r 74.2: interpretation -/
 
-/-- r 74.2(1)(c): the forms a foreign "judgment" may take, whatever called. -/
+/-- r 74.2(1)(c): the forms a foreign "judgment" may take, whatever it is called. -/
 inductive JudgmentForm
   | decree
   | order
@@ -215,8 +215,8 @@ abbrev properCourt (c : Court) : Prop := c = .highCourt
 def withoutNoticePermitted : Bool := true
 
 /-- The date on which the S.I. 2024/595 amendments (2019 Hague Convention)
-came into force: the day the 2019 Convention entered into force for the
-United Kingdom (S.I. 2024/595 r 1(1)).
+came into force, which is the day the 2019 Convention entered into force
+for the United Kingdom (S.I. 2024/595 r 1(1)).
 
 legislation.gov.uk does not state the date. 1 July 2025 follows from the
 Convention's entry-into-force rule (Art 28(2)(a): the first day of the month
@@ -294,7 +294,7 @@ abbrev Evidence.common (e : Evidence) : Prop :=
     (e.moneyJudgment = true → e.amountUnsatisfied = true) ∧
     (e.interestRecoverable = true → e.interestParticulars = true)
 
-/-- r 74.4(5), as cut down by r 74.10(2) for a recognition-only application. -/
+/-- r 74.4(5), as limited by r 74.10(2) for a recognition-only application. -/
 abbrev Evidence.act1982 (e : Evidence) (recognitionOnly : Bool) : Prop :=
   (recognitionOnly = false → e.enforceableAndServed = true) ∧
     (e.defaultJudgment = true → e.institutingDocumentServed = true) ∧
@@ -338,7 +338,7 @@ theorem hague_enforcement_needs_5a (e : Evidence) (r : Regime) (hr : r.under1982
   · exact h.2.1.1 rfl
   · exact h.2.1.1 rfl
 
-/-- r 74.10(2): concretely, evidence complete for recognition only can lack
+/-- r 74.10(2): evidence that is complete for recognition only can lack
 the (5)(a) documents altogether. -/
 example : ∃ e : Evidence, e.complete .hague2005 true ∧ e.enforceableAndServed = false :=
   ⟨{ judgmentCopy := true, inEnglish := true, translation := false, partiesAndGrounds := true,
@@ -364,10 +364,10 @@ substitute '; and' for a comma", but before that amendment (b) ended "; and",
 not with a comma. legislation.gov.uk has applied the evident intention; the
 consolidated text needs no change.
 
-* (2): under the 1982 Act, not solely because the creditor is resident out
-  of the jurisdiction: residence abroad is disregarded as a ground.
-* (3): under the 1933 Act, not at all if the relevant Order in Council
-  otherwise provides. -/
+* (2): under the 1982 Act, security may not be ordered solely because the
+  creditor is resident out of the jurisdiction.
+* (3): under the 1933 Act, security may not be ordered at all if the
+  relevant Order in Council otherwise provides. -/
 abbrev mayOrderSecurity (r : Regime) (orderInCouncilExcludes just enactment : Bool)
     (f : Part25.ClaimantFacts) : Prop :=
   ¬ (r = .act1933 ∧ orderInCouncilExcludes = true) ∧
@@ -386,8 +386,8 @@ theorem hague_residence_alone_no_security (r : Regime) (hr : r.under1982 = true)
   exact Part25.impecunious_individual_no_security just { f with residentAbroad := false } rfl
     h2 h3 h4 h5 h6 h
 
-/-- r 74.5(1): by contrast, under the 1920 Act residence abroad suffices
-(if just). -/
+/-- r 74.5(1): under the 1920 Act, by contrast, residence abroad is a
+sufficient ground if it is just to order security. -/
 theorem act1920_residence_suffices (oic : Bool) (f : Part25.ClaimantFacts)
     (h : f.residentAbroad = true) : mayOrderSecurity .act1920 oic true false f :=
   ⟨(by rintro ⟨h', -⟩; cases h'),
@@ -455,8 +455,8 @@ last day of the period fixed by the order, as extended. -/
 abbrev setAsideInTime (fixed : Date) (exts : List (Date × Date)) (made : Date) : Prop :=
   made ≤ periodEnd fixed exts
 
-/-- r 74.7(2): an extension sought after the period has run out changes
-nothing. -/
+/-- r 74.7(2): an extension sought after the period has run out has no
+effect. -/
 theorem late_extension_ignored (fixed applied newEnd : Date) (h : fixed < applied)
     (rest : List (Date × Date)) :
     periodEnd fixed ((applied, newEnd) :: rest) = periodEnd fixed rest := by
@@ -479,7 +479,7 @@ structure Registration where
   deriving DecidableEq, Repr
 
 /-- r 74.9(2)–(3): may steps be taken to enforce on day `d`? Preservation
-orders under r 74.9(4) are always open to the court and are not "steps to
+orders under r 74.9(4) are always available to the court and are not "steps to
 enforce". -/
 abbrev mayEnforce (r : Registration) (d : Date) : Prop :=
   r.setAsideEnds < d ∧ r.setAsidePending = false ∧ r.serviceEvidenceFiled = true
@@ -492,7 +492,8 @@ theorem no_enforcement_within_period (r : Registration) (d : Date) (h : d ≤ r.
   simp only [Date.lt_iff, Date.le_iff] at h h1
   omega
 
-/-- r 74.9(2)(b): nor while a set-aside application is pending. -/
+/-- r 74.9(2)(b): nothing can be enforced while a set-aside application is
+pending. -/
 theorem no_enforcement_while_pending (r : Registration) (d : Date) (h : r.setAsidePending = true) :
     ¬ mayEnforce r d := by
   rintro ⟨-, h2, -⟩; rw [h] at h2; cases h2
@@ -638,8 +639,8 @@ order's set-aside period.
 under Schedule 7 to the 1982 Act as it applies to judgments registered under
 section 4 of that Act". Section 4 of the 1982 Act was omitted from 31
 December 2020 (S.I. 2019/479 reg 10), and S.I. 2019/521 removed the matching
-reference from r 74.3(1)(c) but not from r 74.16(4). The rule still works,
-because r 74.6 governs any "order granting permission to register a
+reference from r 74.3(1)(c) but not from r 74.16(4). Paragraph (4) still has
+effect, because r 74.6 governs any "order granting permission to register a
 judgment"; the closing words are surplus. -/
 def rulesAppliedToSchedule7 : List String := ["74.6", "74.7"]
 
@@ -779,8 +780,8 @@ theorem article14Certificate_undefined :
 
 abbrev ymd := Date.ofYMD
 
-/-- A judgment of a 1933 Act country on 15 March 2020, affirmed on appeal on
-10 June 2021: the last day to apply is 10 June 2027. -/
+/-- For a judgment of a 1933 Act country on 15 March 2020, affirmed on appeal
+on 10 June 2021, the last day to apply is 10 June 2027. -/
 example : act1933LastDay (ymd 2020 3 15) (some (ymd 2021 6 10)) = ymd 2027 6 10 := by decide
 example : registrationInTime .act1933 (ymd 2020 3 15) (some (ymd 2021 6 10)) none (ymd 2027 6 10) := by
   decide
@@ -790,13 +791,13 @@ example : ¬ registrationInTime .act1933 (ymd 2020 3 15) (some (ymd 2021 6 10)) 
 /-- Without the appeal the six years would have ended on 15 March 2026. -/
 example : act1933LastDay (ymd 2020 3 15) none = ymd 2026 3 15 := by decide
 
-/-- A 1920 Act judgment of 29 February 2024: twelve months run to
+/-- For a 1920 Act judgment of 29 February 2024, the twelve months run to
 28 February 2025 unless the court allows longer. -/
 example : act1920LastDay (ymd 2024 2 29) none = ymd 2025 2 28 := by decide
 example : registrationInTime .act1920 (ymd 2024 2 29) none (some (ymd 2025 6 30)) (ymd 2025 5 1) := by
   decide
 
-/-- r 74.7: registration order fixes 30 January 2026 as the last day to apply
+/-- r 74.7: the registration order fixes 30 January 2026 as the last day to apply
 to set aside. An extension to 27 February sought on 30 January is effective;
 one sought on 31 January is not. -/
 example : periodEnd (ymd 2026 1 30) [(ymd 2026 1 30, ymd 2026 2 27)] = ymd 2026 2 27 := by decide

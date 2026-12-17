@@ -4,8 +4,8 @@ import CPR.Part23.Main
 /-!
 # CPR Part 84: Enforcement by Taking Control of Goods
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/84> (up to date to
-14 December 2026), compared with
+Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/84> (up to date to
+14 December 2026) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-84enforcement-by-taking-control-of-goods>
 (page "Updated: Monday, 14 August 2023"). The legislation.gov.uk text is modelled. The rule text is
 word-for-word the same on both sites; the only differences are cosmetic:
@@ -235,7 +235,7 @@ theorem clearDaysBefore_gap (cal : Calendar) (n : Nat) (g a : Date)
   unfold tcgClearDays at h2
   omega
 
-/-- Giving notice earlier never hurts. -/
+/-- Notice given earlier than a notice that is in time is also in time. -/
 theorem clearDaysBefore_of_earlier (cal : Calendar) (n : Nat) (g g' a : Date)
     (h : clearDaysBefore cal n g a) (hle : g'.num ≤ g.num) :
     clearDaysBefore cal n g' a := by
@@ -420,7 +420,7 @@ Modelling choice: times are to the minute, so 6.00 a.m. and 9.00 p.m.
 themselves are not prohibited. -/
 def prohibitedForControl (minute : Nat) : Bool := minute < 6 * 60 || 21 * 60 < minute
 
-/-- reg 13(2): when the prohibition does not bite. -/
+/-- reg 13(2): when the prohibition does not apply. -/
 structure HoursExceptions where
   /-- (a) the court has ordered otherwise on a r 84.6 application. -/
   courtOrder : Bool
@@ -602,7 +602,7 @@ structure ExtensionFollowUp where
 def ExtensionFollowUp.complete (i : Instrument) (f : ExtensionFollowUp) : Bool :=
   f.servedOnDebtor && f.servedOnOthers && (!i.endorsable || f.endorsed)
 
-/-- Where the power comes straight from an enactment there is nothing to
+/-- Where the power comes directly from an enactment there is nothing to
 endorse. -/
 theorem enactment_no_endorsement (f : ExtensionFollowUp) :
     ExtensionFollowUp.complete .enactment f = (f.servedOnDebtor && f.servedOnOthers) := by

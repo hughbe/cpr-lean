@@ -109,7 +109,8 @@ theorem only_parenting_bypasses_19_2 (s : Section) :
 /-! ## Section VI (rr 65.31–65.36): drinking banning orders -/
 
 /-- r 65.35: evidence for an order under s 4(7) VCRA 2006 must include
-evidence of compliance with s 4(6) (consultation). Same shape as r 65.25. -/
+evidence of compliance with s 4(6) (consultation). It has the same structure
+as r 65.25. -/
 abbrev dboEvidenceOk (e : Evidence) : Prop := e.ok
 
 /-- r 65.36(3): an interim drinking banning order application. -/
@@ -127,8 +128,8 @@ structure InterimDBO where
 abbrev InterimDBO.ok (i : InterimDBO) : Prop :=
   i.part25 = true ∧ ((i.withoutService = true ∨ i.heardInAbsence = true) → i.permission = true)
 
-/-- r 65.36(3): an interim DBO application cannot be heard behind the
-defendant's back without the court's permission. -/
+/-- r 65.36(3): an interim DBO application cannot be heard in the
+defendant's absence without the court's permission. -/
 theorem interim_dbo_absence_needs_permission (i : InterimDBO) (h : i.heardInAbsence = true)
     (hp : i.permission = false) : ¬ i.ok := by
   rintro ⟨-, h'⟩
@@ -184,8 +185,9 @@ def disapplied65_43 : List Disapplied := [.r8_3, .r8_4, .r8_5_2to6, .r8_6_1, .r8
 /-- r 65.53(1)(b)–(c). -/
 def disapplied65_53 : List Disapplied := disapplied65_43 ++ [.part20]
 
-/-- Without notice, a respect order application disapplies everything a
-2014 Act injunction application does, and Part 20 as well. -/
+/-- Every rule disapplied for a without-notice 2014 Act injunction application
+is also disapplied for a without-notice respect order application, and for the
+respect order application Part 20 is disapplied as well. -/
 theorem respect_disapplies_more :
     (∀ x ∈ disapplied65_43, x ∈ disapplied65_53) ∧ Disapplied.part20 ∈ disapplied65_53
       ∧ Disapplied.part20 ∉ disapplied65_43 := by
@@ -240,7 +242,8 @@ theorem needs_legal_aid_statement (a : InjunctionApplication) (h : a.legalAidSta
     ¬ a.compliant := by
   rintro ⟨-, -, h', -⟩; rw [h] at h'; cases h'
 
-/-- r 65.43(4)(a): a without-notice application must explain itself. -/
+/-- r 65.43(4)(a): the witness statement for a without-notice application
+must state why notice has not been given. -/
 theorem without_notice_needs_reasons (a : InjunctionApplication) (hw : a.withoutNotice = true)
     (hr : a.reasonsForNoNotice = false) : ¬ a.compliant := by
   rintro ⟨-, -, -, -, -, h, -⟩; rw [h hw] at hr; cases hr
@@ -259,7 +262,8 @@ end InjunctionApplication
 
 /-- r 65.43(6)(b): at an early-listed hearing the defendant may take part
 whether or not they have acknowledged service. This agrees with Part 8: r 8.4
-cannot bite at a hearing inside the acknowledgment period. -/
+cannot prevent the defendant from taking part in a hearing inside the
+acknowledgment period. -/
 theorem early_listing_consistent_with_part8 (d : Part08.DefendantAtHearing)
     (h : d.hearing.num ≤ (Part08.aosDeadline d.claimFormServed).num) : d.mayTakePart :=
   Part08.DefendantAtHearing.no_r84_within_period d h
@@ -300,8 +304,8 @@ abbrev ArrestProvisions.ok (p : ArrestProvisions) : Prop :=
         ∀ x, p.deliveredToPoliceOn = some x →
           ∃ s, p.defendantServedOn = some s ∧ s.num ≤ x.num)
 
-/-- r 65.44(3): after a without-notice injunction, the police copy may not
-go before the defendant is served. -/
+/-- r 65.44(3): after a without-notice injunction, the copy may not be
+delivered to the police before the defendant is served. -/
 theorem no_police_copy_before_service (p : ArrestProvisions) (x s : Date)
     (hw : p.grantedWithoutNotice = true) (hx : p.deliveredToPoliceOn = some x)
     (hs : p.defendantServedOn = some s) (hlt : x.num < s.num) : ¬ p.ok := by
@@ -309,8 +313,8 @@ theorem no_police_copy_before_service (p : ArrestProvisions) (x s : Date)
   obtain ⟨s', hs', hle⟩ := h hw x hx
   rw [hs] at hs'; cases hs'; omega
 
-/-- r 65.44(3): nor may it go to the police if the defendant has not been
-served at all. -/
+/-- r 65.44(3): nor may it be delivered to the police if the defendant has
+not been served at all. -/
 theorem no_police_copy_unserved (p : ArrestProvisions) (x : Date)
     (hw : p.grantedWithoutNotice = true) (hx : p.deliveredToPoliceOn = some x)
     (hs : p.defendantServedOn = none) : ¬ p.ok := by
@@ -420,12 +424,12 @@ abbrev mustRelease (satisfiedRecognizancesTaken : Bool) : Prop := satisfiedRecog
 
 Not a rule of the CPR. The old CPR remand limit (r 65.47(5)) was revoked
 in 2018; the limit is now found only in statute. For the 2014 Act,
-Sch 1 para 4(1): no remand "for a period exceeding 8 clear days" unless
+Sch 1 para 4(1) forbids a remand "for a period exceeding 8 clear days" unless
 para 5 (medical report) or para 6 (mental health) applies, or the person is
 remanded on bail and both that person and the applicant for the injunction
 consent; para 7(5) disapplies the limit to further remand of a person unable
-through illness or accident to appear. Para 4(2): committal to the custody of
-a constable only for a remand of not more than 3 clear days. -/
+through illness or accident to appear. Para 4(2) permits committal to the
+custody of a constable only for a remand of not more than 3 clear days. -/
 
 inductive RemandKind
   | custody
@@ -468,14 +472,14 @@ abbrev lawful (r : Remand) : Prop :=
   r.clear ≤ 8 ∨ r.medicalOrMentalHealth = true ∨ r.illnessFurtherRemand = true
     ∨ (r.kind = .bail ∧ r.personConsents = true ∧ r.applicantConsents = true)
 
-/-- A remand of not more than 8 clear days is lawful: the return date may
+/-- A remand of not more than 8 clear days is lawful, so the return date may
 be up to 9 days after the remand. -/
 theorem within_eight_clear_days (r : Remand) (h : r.returnDate.num ≤ r.remandedOn.num + 9) :
     r.lawful := by
   left; rw [clear_eq]; omega
 
 /-- Sch 1 para 4(1): a remand **in custody** cannot exceed 8 clear days by
-consent, however many parties consent (absent paras 5–7): the return date
+consent, however many parties consent (absent paras 5–7), so the return date
 must be within 9 days. -/
 theorem custody_consent_irrelevant (r : Remand) (hk : r.kind = .custody)
     (hm : r.medicalOrMentalHealth = false) (hi : r.illnessFurtherRemand = false) :
@@ -596,11 +600,12 @@ structure RespectService where
 
 namespace RespectService
 
-/-- rr 65.52–65.53. On notice: claim form, witness statement, draft order and
-notice of the first hearing, personally; if listed before the r 8.3 time
-expires, at least 2 days before the hearing. Without notice: reasons; then,
-once the without-notice aspect is determined, the same papers plus any order
-made, personally.
+/-- rr 65.52–65.53. On an application on notice, the claim form, witness
+statement, draft order and notice of the first hearing are served personally,
+and, if the hearing is listed before the r 8.3 time expires, at least 2 days
+before the hearing. On an application without notice, the witness statement
+gives the reasons for not giving notice; once the without-notice aspect is
+determined, the same papers and any order made are served personally.
 
 Modelling choice: r 65.53(2) requires service of "any draft order, any order
 made and any notice of the first hearing that the defendant may attend",
@@ -634,8 +639,8 @@ structure OrderNotification where
 /-- rr 65.54, 65.55(2)(b): delivery follows personal service and carries
 a certificate of service.
 
-Modelling choice: days only; delivery on the day of service counts as
-"after service". "As soon as practicable" is not given a fixed length. -/
+Modelling choice: time is tracked in days only, so delivery on the day of
+service counts as "after service". "As soon as practicable" is not given a fixed length. -/
 abbrev OrderNotification.ok (n : OrderNotification) : Prop :=
   n.withCertificateOfService = true
     ∧ ∃ s d, n.servedPersonallyOn = some s ∧ n.deliveredOn = some d ∧ s.num ≤ d.num
@@ -660,8 +665,9 @@ section Examples
 
 private def ymd := Date.ofYMD
 
-/-- A 2014 Act injunction listed on Friday 18 December 2026, within the
-acknowledgment period, served on Tuesday 15 December: in time. -/
+/-- A 2014 Act injunction application listed for Friday 18 December 2026,
+within the acknowledgment period, and served on Tuesday 15 December is served
+in time. -/
 private def inj (served : Date) : InjunctionApplication :=
   { cal := Calendar.englandWales, claimForm := true, witnessStatement := true,
     legalAidStatement := true, r8_2Matters := true, terms := true, withoutNotice := false,
@@ -671,9 +677,9 @@ private def inj (served : Date) : InjunctionApplication :=
 example : (inj (ymd 2026 12 15)).compliant := by decide
 example : ¬ (inj (ymd 2026 12 16)).compliant := by decide
 
-/-- Remanded in custody on Friday 4 December 2026: return by Sunday 13
-December at the latest (8 clear days: 5–12 December), whatever the
-consents. -/
+/-- A person remanded in custody on Friday 4 December 2026 must be brought
+back by Sunday 13 December at the latest (8 clear days, 5–12 December),
+whatever the consents. -/
 private def remand (ret : Date) (k : RemandKind) (consents : Bool) : Remand :=
   ⟨k, ymd 2026 12 4, ret, false, false, consents, consents⟩
 

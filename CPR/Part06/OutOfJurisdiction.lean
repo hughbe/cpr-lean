@@ -179,8 +179,8 @@ def mayServeOut (s : ServiceOut) (permissionGranted : Bool) : Bool :=
   s.location.outOfJurisdiction &&
     (noPermission632 s || noPermission633 s || (permissionGranted && s.pd6bGround))
 
-/-- A defendant in Scotland, domiciled in the UK, every claim within the
-1982 Act, nothing pending elsewhere in the UK. -/
+/-- A defendant in Scotland who is domiciled in the UK, where every claim is
+within the 1982 Act and nothing is pending elsewhere in the UK. -/
 def scotsDefendant : ServiceOut :=
   { location := .scotland, claims := [{ power1982Act := true }], domiciledInUK := true }
 
@@ -204,7 +204,7 @@ theorem pending_defeats_632_1 (s : ServiceOut) (hp : s.pendingElsewhereInUK = tr
   simp [ServiceOut.r632_1, hp]
 
 /-- r 6.32 is confined to Scotland and Northern Ireland; r 6.33 to places
-out of the UK: they never both apply. -/
+out of the UK, so they never both apply. -/
 theorem not_both_632_633 (s : ServiceOut) :
     ¬ (noPermission632 s = true ∧ noPermission633 s = true) := by
   cases h : s.location <;>
@@ -307,8 +307,8 @@ theorem aos_seven_days_longer (cf : Date) (p : Part07.Particulars) :
   rw [Part15.particularsServed_eq_aosStart]
   simp [deadline635, period635, Part10.deadline]
 
-/-- Particulars served in Edinburgh on Monday 3 March 2025 under r 6.32: the
-acknowledgment is due by 24 March and, if one is filed, the defence by
+/-- Where particulars are served in Edinburgh on Monday 3 March 2025 under
+r 6.32, the acknowledgment is due by 24 March and, if one is filed, the defence by
 7 April 2025. -/
 example : deadline635 (Date.ofYMD 2025 3 3) true .acknowledgment = Date.ofYMD 2025 3 24 := by
   decide
@@ -369,11 +369,11 @@ theorem no_permission_unless_proper_place (a : PermissionApplication)
 Source check: r 6.37(5)(b) now reads only "it may give directions about the
 method of service" (words substituted by S.I. 2022/783 r 7(5), 1.10.2022).
 The former limb (5)(b)(ii), permission to serve other documents out of the
-jurisdiction, is gone: under r 6.38 (as substituted by S.I. 2022/783
+jurisdiction, is no longer in the rule: under r 6.38 (as substituted by S.I. 2022/783
 r 7(6)) such documents need no permission. justice.gov.uk prints the new
 words followed by the old limbs "(i) give directions about the method of
 service; and (ii) give permission for other documents in the proceedings to
-be served out of the jurisdiction", a splice that never was the law
+be served out of the jurisdiction", a mixture of old and new text that was never the law
 [QA r6-37-5-b-justice]. The model therefore has `methodDirectionsGiven` and no field for permission to
 serve other documents. -/
 structure PermissionOrder where
@@ -714,7 +714,7 @@ abbrev Translation.complete (t : Translation) : Prop :=
 
 /-! ## r 6.47: proof of service before judgment -/
 
-/-- r 6.47: facts. -/
+/-- r 6.47: the facts on which the rule turns. -/
 structure Judgment647 where
   hearingFixedAtIssue : Bool
   servedOutOfJurisdiction : Bool

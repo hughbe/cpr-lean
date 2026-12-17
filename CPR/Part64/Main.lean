@@ -27,8 +27,8 @@ footnotes.
   Wales", and r 64.6(1) still cites "section 33(5) of the Act". The 1993 Act
   was repealed and consolidated by the Charities Act 2011 (s 115 now governs
   charity proceedings) and the Commissioners were replaced by the Charity
-  Commission. The references still work through the Interpretation Act 1978
-  and the transitional provisions, but r 64.6(3)–(5) require "the
+  Commission. The references still take effect through the Interpretation Act
+  1978 and the transitional provisions, but r 64.6(3)–(5) require "the
   Commissioners" to be made defendants and to file reasons, and no body of
   that name exists. The rule text is modelled as it stands; see
   `CharityApplication`.
@@ -143,8 +143,8 @@ def beddoe : ClaimKind := .trustQuestion
 abbrev properlyIssued (k : ClaimKind) (usedPart8 : Bool) : Prop :=
   k.sectionI = true → usedPart8 = true
 
-/-- The r 8.1 question for a Part 64 claim: for a Section I claim a rule
-(r 64.3) requires Part 8. -/
+/-- The r 8.1 question for a Part 64 claim. For a Section I claim, a rule
+(r 64.3) requires the Part 8 procedure. -/
 def part8Question (k : ClaimKind) (substantialDisputeOfFact : Bool) : Part08.Question :=
   ⟨if k.sectionI then .requiresOrPermits else .none, substantialDisputeOfFact⟩
 
@@ -217,8 +217,8 @@ join having regard to the nature of the order sought. -/
 abbrev mayJoin (hasInterestOrClaim appropriate : Bool) : Prop :=
   hasInterestOrClaim = true ∧ appropriate = true
 
-/-- **Leaving out a trustee is fatal** (r 64.4(1)(a)) in any Section I claim
-other than a s 48 application. -/
+/-- **A Section I claim that leaves out a trustee is defective**
+(r 64.4(1)(a)), unless it is a s 48 application. -/
 theorem missing_trustee (p : Parties) (h : p.trusteeRulesApply = true) (t : Nat)
     (ht : t ∈ p.trustees) (hn : ¬ p.isParty t) : ¬ p.compliant :=
   fun hc => hn ((hc.1 h).1 t ht)
@@ -243,8 +243,8 @@ theorem settlor_required (p : Parties) (hk : p.kind = .variationOfTrusts)
   fun hc => hn (hc.2 hk hd s hs)
 
 /-- Trustees 1, 2 and 3 seek directions (a Beddoe application); trustee 3
-declines to be a claimant and is a defendant with beneficiary 4: compliant.
-Naming trustee 3 as a claimant instead is not. -/
+declines to be a claimant and is a defendant with beneficiary 4. The parties
+comply with r 64.4. If trustee 3 is named as a claimant instead, they do not. -/
 example : (⟨beddoe, [1, 2, 3], [1, 2], [3, 4], true, [1, 2], [], false⟩ : Parties).compliant ∧
     ¬ (⟨beddoe, [1, 2, 3], [1, 2, 3], [4], true, [1, 2], [], false⟩ : Parties).compliant := by
   decide
@@ -346,9 +346,9 @@ abbrev permittedDisposal (d : Disposal) : Prop :=
 hearing** (on the exhaustive reading of r 64.6(6)). -/
 theorem no_refusal_on_papers : ¬ permittedDisposal .refusalWithoutHearing := by decide
 
-/-- Refusal on Tuesday 1 December 2026: the last day is Tuesday 22 December
-2026 (the Christmas holidays do not matter for a 21-day period); an
-application on Wednesday 23 December is late. -/
+/-- If the Commissioners refused on Tuesday 1 December 2026, the last day for
+the application is Tuesday 22 December 2026 (the Christmas holidays do not
+affect a 21-day period), and an application on Wednesday 23 December is late. -/
 example :
     (⟨Date.ofYMD 2026 12 1, Date.ofYMD 2026 12 22, true, true, true⟩ :
       CharityApplication).properlyMade Calendar.englandWales ∧

@@ -26,13 +26,14 @@ with effect from 6 April 2021 (S.I. 2021/117, rr 1(1), 12(2)).
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/51> ("up to date with all
-changes known to be in force on or before 12 December 2026"; the
-"outstanding changes" box lists only rr 77.1A(c) and 77.2A, S.I. 2026/97,
-which are not in Part 51). **No differences of substance**: r 51.1 is
-omitted (S.I. 2021/117) and rr 51.2–51.3 are worded as on the justice.gov.uk
-page. No amendment to Part 51 since 6 April 2021. The Part 51 practice
+As at 14 December 2026,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/51> states that it is
+"up to date with all changes known to be in force on or before 12 December
+2026"; its "outstanding changes" box lists only rr 77.1A(c) and 77.2A,
+S.I. 2026/97, which are not in Part 51. There are **no differences of
+substance**. r 51.1 is omitted (S.I. 2021/117) and rr 51.2–51.3 are worded
+as on the justice.gov.uk page. Part 51 has not been amended since 6 April
+2021. The Part 51 practice
 direction list (`Part51PD`) matches the rules index as at
 14 December 2026: 12 listed as live (51R, 51Y, 51ZA–51ZH,
 with 51ZG1–51ZG3), 51ZF "for use on extension to England and Wales from
@@ -280,8 +281,9 @@ abbrev ruleApplies {C R : Type} (pds : List (TemporaryPD C R)) (d : Date) (c : C
     Prop :=
   ∀ pd ∈ pds, pd.effectOn d c r ≠ .disapplied
 
-/-- Once every pilot and emergency practice direction has run its course,
-every provision of the Rules applies again in every court. -/
+/-- Once the specified periods of every pilot and emergency practice
+direction have ended, every provision of the Rules applies again in every
+court. -/
 theorem ruleApplies_after_all {C R : Type} (pds : List (TemporaryPD C R)) (d : Date)
     (h : ∀ pd ∈ pds, pd.lastDay < d) (c : C) (r : R) : ruleApplies pds d c r := by
   intro pd hpd

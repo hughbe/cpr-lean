@@ -8,9 +8,8 @@ compared with the justice.gov.uk Part 45 page ("Updated: Saturday, 6 April
 2024"), and PD 45 Tables
 2–9 (page "Updated: Thursday, 28 March 2024"); see `CPR/Part45/Main.lean`
 for URLs and the rule-status table of the whole Part. This file type-checks
-on its own. Compared on 14 December 2026
-(both sites and the PD 45 page): no difference of substance in Sections II–III or
-Tables 2–9.
+on its own. As at 14 December 2026 the sources (both sites and the PD 45
+page) show no difference of substance in Sections II–III or Tables 2–9.
 
 | Rule / table | Status here |
 |---|---|
@@ -120,8 +119,9 @@ inductive Table2Band
   deriving DecidableEq, Repr
 
 /-- r 45.17(1)(b): the band, from the amount claimed or the value of goods
-(pence), `none` = only delivery of goods, no value stated. Values of £25 or
-less are outside Section II (`none` result). -/
+(pence; an input of `none` means only delivery of goods, with no value
+stated). Values of £25 or less are outside Section II (the result is
+`none`). -/
 def table2Band : Option Nat → Option Table2Band
   | none => some .upTo5000OrGoodsNoValue
   | some v =>
@@ -165,8 +165,9 @@ def commencementCosts (value : Option Nat) (personal : Bool) (extraPersonallySer
   | none => 0
   | some b => table2Base b personal + extraPersonallyServed * table2PerAdditionalDefendant
 
-/-- Table 2 boundaries: £500 → £50; £500.01 → £70; £1,000 → £70;
-£1,000.01 → £80; £5,000 → £80; £5,000.01 → £100; £25 → nothing. -/
+/-- Table 2 boundaries: £500 gives £50, £500.01 gives £70, £1,000 gives £70,
+£1,000.01 gives £80, £5,000 gives £80, £5,000.01 gives £100, and £25 gives
+nothing. -/
 example : commencementCosts (some (pounds 500)) false 0 = pounds 50 := by decide
 example : commencementCosts (some (pounds 500 + 1)) false 0 = pounds 70 := by decide
 example : commencementCosts (some (pounds 1000)) false 0 = pounds 70 := by decide
@@ -175,8 +176,8 @@ example : commencementCosts (some (pounds 5000)) false 0 = pounds 80 := by decid
 example : commencementCosts (some (pounds 5000 + 1)) false 0 = pounds 100 := by decide
 example : commencementCosts (some (pounds 25)) false 0 = 0 := by decide
 example : commencementCosts none true 0 = pounds 90 := by decide
-/-- £8,000 claim, claimant personally serves three defendants at separate
-addresses: £110 + 2 × £15 = £140. -/
+/-- An £8,000 claim in which the claimant personally serves three defendants
+at separate addresses: £110 + 2 × £15 = £140. -/
 example : commencementCosts (some (pounds 8000)) true 2 = pounds 140 := by decide
 
 /-- Table 2: personal service by the claimant always adds exactly £10. -/
@@ -443,7 +444,8 @@ def table9 (v : Nat) : Nat := if v ≤ pounds 5000 then pounds 15 else pounds 20
 /-- r 45.26: HMRC charges included in the judgment: Table 8 + Table 9. -/
 def hmrcJudgmentCharges (v : Nat) : Nat := table8 v + table9 v
 
-/-- Table 8/9 boundaries: £1,000 → nil commencement + £15; £1,000.01 → £60 + £15. -/
+/-- Table 8/9 boundaries: £1,000 gives nil commencement costs + £15, and
+£1,000.01 gives £60 + £15. -/
 example : hmrcJudgmentCharges (pounds 1000) = pounds 15 := by decide
 example : hmrcJudgmentCharges (pounds 1000 + 1) = pounds 75 := by decide
 example : hmrcJudgmentCharges (pounds 15000 + 1) = pounds 120 := by decide

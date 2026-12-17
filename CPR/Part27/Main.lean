@@ -37,12 +37,13 @@ Practice Direction 27A para 7.2–7.3 (page "Updated: Thursday, 6 April 2023":
 per day per person for loss of earnings or leave; £750 per expert) and in
 Table 2 of Practice Direction 45 (page "Updated: Thursday, 28 March 2024")
 for the fixed issue costs. They are kept as separate, named data
-(`pd27A`, `table2Band`) so they can be updated without touching the rules.
+(`pd27A`, `table2Band`) so they can be updated without changing the rule
+definitions.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/27>, "up to date with
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/27>, is "up to date with
 all changes known to be in force on or before 14 December 2026" (outstanding
 effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). No
 amendment to Part 27 since S.I. 2023/788 r 17 (1 October 2023). Differences
@@ -53,7 +54,8 @@ from the justice.gov.uk page:
   words after "small claims track" are omitted, as are r 27.14(5)–(6), by
   S.I. 2013/262 r 9(c) (1 April 2013) (annotation F19). The rule applies to
   any case allocated to the small claims track (`r27_14Applies`). The
-  dangling "(5)" is on the justice.gov.uk page only, not in the rule.
+  reference to paragraph "(5)" appears only on the justice.gov.uk page, not in
+  the rule.
 * **Note after r 27.14** [QA r27-14-note]: legislation.gov.uk prints "(Rule
   26.7(3) allows the parties to consent to a claim being allocated to a track
   where the financial value of the claim exceeds the limit for that track)".
@@ -76,16 +78,17 @@ from the justice.gov.uk page:
   the text of the note.
 * **Note to r 27.5** [QA r27-5]: justice.gov.uk prints "( Rule 27.14(3)(d)
   provides for the payment of an expert’s fees)". legislation.gov.uk shows the
-  words omitted by S.I. 2012/2208 r 4(a) (1 October 2012; annotation F15). The
-  cross-reference is dead in any case: experts' fees are now in
-  r 27.14(2)(f). Not modelled.
+  words omitted by S.I. 2012/2208 r 4(a) (1 October 2012; annotation F15). In
+  any case the cross-reference is out of date, because experts' fees are now
+  in r 27.14(2)(f). The note is not modelled.
 * **r 27.14 on legislation.gov.uk** [QA r27-14-3]: the live paragraph "(3) A
   party’s rejection of an offer in settlement will not of itself constitute
   unreasonable behaviour …" is followed by "F41(3) . . . .", the old (3)
   omitted by S.I. 2006/1689 r 5(b) when r 5(c) renumbered (2A) as (3)
   (2 October 2006). The record is accurate, but the page shows two
   paragraphs "(3)" in sequence. Annotation F36 reads "(S.I. 2012/2208), rues
-  1, 4(b)(iii)" for "rules". Display points for legislation.gov.uk only.
+  1, 4(b)(iii)" for "rules". Both are display points on legislation.gov.uk
+  only.
 * rr 27.12–27.13: revoked by S.I. 2000/2092 r 11 (2 October 2000); same
   status on both sites.
 
@@ -303,8 +306,8 @@ also consider whether any sanction is appropriate in all the circumstances,
 having regard to whether the parties attended mediation by the Mediation
 Service.
 
-Source check: not in the rule text on legislation.gov.uk (r 27.8 unamended).
-This is the PD 51ZE modification, which applies only to pilot claims. -/
+This paragraph is not in the rule text on legislation.gov.uk, where r 27.8
+is unamended. It is the PD 51ZE modification, which applies only to pilot claims. -/
 abbrev HearingConduct.compliesUnderPilot (h : HearingConduct) (pilotClaim
     consideredMediationSanction : Bool) : Prop :=
   h.complies ∧ (pilotClaim = true → consideredMediationSanction = true)
@@ -592,9 +595,9 @@ unreasonably under (2)(g), the court may also take into account a party's
 failure to attend mediation provided by the Mediation Service under
 r 26.6.
 
-Source check: not in the rule text on legislation.gov.uk (r 27.14 has no
-paragraph (2A) in force). This is the PD 51ZE modification, for pilot claims
-only.
+This paragraph is not in the rule text on legislation.gov.uk, where r 27.14
+has no paragraph (2A) in force. It is the PD 51ZE modification, for pilot
+claims only.
 
 Modelling choice: a failure to attend mediation counts as conduct other than
 the bare rejection of an offer, so for a pilot claim it can supply the

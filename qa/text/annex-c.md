@@ -1,4 +1,4 @@
-These were checked against the official text and are not defects.
+Read with the official text, none of the following points is a defect.
 
 - **r 6.15(4)(c):** periods joined by "or". This is the CPR's usual style (compare r 6.37(5)(a)).
 - **Two-item lists with no connector** (for example r 3.2): original 1998 drafting style.

@@ -65,16 +65,16 @@ Counts over the whole Part: 28 formalised, 3 partial, 0 structural,
 Money is in **pence** (`Nat`) throughout Part 36, because the
 consequences involve percentages; interest rates are in **basis points**
 (1% = 100). Periods of days are counted with r 2.8 (`CPR.Part02.Time`):
-every period in Section I is more than 5 days, so by the `_long` lemmas the
-calendar never matters.
+every period in Section I is more than 5 days, so by the `_long` lemmas
+weekends and bank holidays never affect the count.
 
 ## Source check
 
-Checked 14 December 2026 against legislation.gov.uk (Part 36 "up to date
-with all changes known to be in force on or before 14 December 2026"; the
-last amendments shown are those of 1 October 2023 by S.I. 2023/572 and
-S.I. 2023/788; the "outstanding changes" box lists only rr 77.1A(c) and
-77.2A inserted by S.I. 2026/97, which are not in Part 36). The justice.gov.uk
+On legislation.gov.uk Part 36 is "up to date with all changes known to be
+in force on or before 14 December 2026"; the last amendments shown are those
+of 1 October 2023 by S.I. 2023/572 and S.I. 2023/788, and the "outstanding
+changes" box lists only rr 77.1A(c) and 77.2A inserted by S.I. 2026/97,
+which are not in Part 36. The justice.gov.uk
 page (17 October 2023) already carries the 2023 fixed recoverable costs
 restructuring (Section II = rr 36.22–36.24; Section III renumbered
 rr 36.25–36.31; old rr 36.20 and 36.21 omitted and rr 36.22, 36.23
@@ -207,7 +207,7 @@ judgment in it is given or handed down; `none` means there is no such
 trial or judgment (yet).
 
 Modelling choice: r 36.3(c) counts any trial (of all issues, liability,
-quantum or another issue). We record a single trial: the one by
+quantum or another issue). The model records a single trial, the one by
 reference to which the relevant period and r 36.5(2) are judged, namely
 the next trial after the offer. -/
 structure Case where
@@ -563,7 +563,7 @@ namespace Case
 * An automatic withdrawal term operates only after expiry
   (r 36.9(4)(b)).
 
-All three collapse into one test: the withdrawal date has passed *and*
+The three cases reduce to one test: the withdrawal date has passed *and*
 the relevant period has expired.
 
 Modelling choice: an acceptance served on the same day as a notice of

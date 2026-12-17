@@ -21,7 +21,7 @@ is a `Bool` input to `believer`.
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/22> (up to date with all
 changes in force on or before 14 December 2026; latest amendment shown
 1 October 2023, S.I. 2023/788). The only outstanding changes listed are the

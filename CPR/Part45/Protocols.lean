@@ -8,9 +8,9 @@ compared with the justice.gov.uk Part 45 page ("Updated: Saturday, 6 April
 2024"), and PD 45 Tables
 10–11 (page "Updated: Thursday, 28 March 2024"); see `CPR/Part45/Main.lean`
 for URLs and the rule-status table of the whole Part. This file type-checks
-on its own. Compared on 14 December 2026
-(both sites and the PD 45 page): no difference of substance in Sections IV–V or
-Tables 10–11 (r 45.40(3) reads "determine", as substituted by S.I. 2024/839
+on its own. As at 14 December 2026 the sources (both sites and the PD 45
+page) show no difference of substance in Sections IV–V or Tables 10–11
+(r 45.40(3) reads "determine", as substituted by S.I. 2024/839
 r 11(5)).
 
 ## Points in the official text
@@ -130,7 +130,8 @@ theorem stage3_uniform (p p' : Protocol) (o o' : Bool) (i : Item)
     (h : i = .typeA ∨ i = .typeB ∨ i = .typeC) : table p o i = table p' o' i := by
   rcases h with h | h | h <;> subst h <;> cases p <;> cases p' <;> cases o <;> cases o' <;> rfl
 
-/-- Table 10 boundary: Stage 2 is £300 for a £10,000 RTA claim, £600 for £10,000.01. -/
+/-- Table 10 boundary: Stage 2 is £300 for a £10,000 RTA claim and £600 for a
+£10,000.01 claim. -/
 example : table .rta (over10000 (pounds 10000)) .stage2 = pounds 300 := by decide
 example : table .rta (over10000 (pounds 10000 + 1)) .stage2 = pounds 600 := by decide
 
@@ -177,7 +178,9 @@ example : r45_30 .rta true false .hearing = pounds 1300 := by decide
 £300 + £1,300 + £250 + £250 + £150 = £2,250. -/
 example : r45_30 .elpl true false .hearingChild = pounds 2250 := by decide
 
-/-- r 45.30: papers ≤ hearing ≤ hearing with a child. -/
+/-- r 45.30: the costs on the papers are no more than the costs at a hearing,
+which are no more than the costs at a hearing where the claimant is a
+child. -/
 theorem r45_30_mono (p : Protocol) (o paid : Bool) :
     r45_30 p o paid .papers ≤ r45_30 p o paid .hearing ∧
       r45_30 p o paid .hearing ≤ r45_30 p o paid .hearingChild := by
@@ -332,7 +335,7 @@ defendant's Protocol offer) the **claimant** pays Type A (papers) or Type A
 and B (hearing), plus Stage 3 disbursements (not computed here).
 
 [QA r45-37-a] Both limbs of r 45.37(a) are numbered "(i)" ("(i) on the
-papers, ...; or (i) at a hearing, ..."); the second is read as (a)(ii).
+papers, ...; or (i) at a hearing, ..."); the model reads the second as (a)(ii).
 
 Modelling choice: r 45.37 does not mention a child; a hearing involving a
 child is treated as a hearing (A + B), Type C not being payable. -/

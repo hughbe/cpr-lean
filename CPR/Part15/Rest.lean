@@ -30,7 +30,7 @@ Counts: 9 formalised (+2 in `Defence.lean`), 0 partial, 1 structural (r 15.2), 0
 
 ## Source check
 
-Checked 14 Dec 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/15> ("up to date with all
 changes known to be in force on or before 14 December 2026"; Part 15 as
 substituted by S.I. 2022/783, with r 15.7 amended by S.I. 2023/105 and the
@@ -98,7 +98,8 @@ structure Reply where
   dqFiledOn : Date
   /-- Each other party, with the date (if any) the reply was served on it. -/
   service : List (String × Option Date)
-  /-- Is there a defence to counterclaim? If so, the date each is due. -/
+  /-- Is there a defence to counterclaim? If so, the dates on which the reply
+  and the defence to counterclaim are due. -/
   defenceToCounterclaim : Option (Date × Date)
   /-- Reply and defence to counterclaim form one document, reply first. -/
   oneDocumentReplyFirst : Bool
@@ -286,15 +287,16 @@ theorem judgment_application_prevents_stay (c : DormantClaim)
     (h : c.judgmentEnteredOrApplied = true) (t : Date) : ¬ c.stayedOn t := by
   simp [DormantClaim.stayedOn, h]
 
-/-- Once stayed, the claim stays stayed on every later day while the facts are
+/-- Once stayed, the claim remains stayed on every later day while the facts are
 unchanged (absent an order under r 15.11(2)). -/
 theorem stay_persists (c : DormantClaim) (t t' : Date) (h : c.stayedOn t)
     (ht : t.num ≤ t'.num) : c.stayedOn t' := by
   obtain ⟨h1, h2, h3, h4⟩ := h
   exact ⟨Nat.lt_of_lt_of_le h1 ht, h2, h3, h4⟩
 
-/-- Worked example: particulars served with a claim form deemed served on
-Wednesday 10 January 2024; acknowledgment filed, no extension. The defence
+/-- Worked example: the particulars are served with a claim form deemed served
+on Wednesday 10 January 2024, the defendant files an acknowledgment of service,
+and there is no extension. The defence
 period ends on 7 February 2024 (28 days); six months later is 7 August 2024.
 The claim is not stayed on 7 August 2024, but is stayed from 8 August 2024. -/
 example :
@@ -303,17 +305,19 @@ example :
     c.defencePeriodEnds = ofYMD 2024 2 7 ∧ ¬ c.stayedOn (ofYMD 2024 8 7) ∧
       c.stayedOn (ofYMD 2024 8 8) := by decide
 
-/-- Worked example: no acknowledgment, 28-day agreed extension: the defence
-period ends 14 + 28 days after service of the particulars on 31 August 2023,
-i.e. on 12 October 2023; the stay arises on 13 April 2024. -/
+/-- Worked example: the defendant files no acknowledgment of service and the
+parties agree a 28-day extension. The particulars are served on 31 August 2023,
+so the defence period ends 14 + 28 days later, on 12 October 2023, and the stay
+arises on 13 April 2024. -/
 example :
     let c : DormantClaim := ⟨ofYMD 2023 8 31, .withClaimForm, false, ⟨28, by decide, true⟩,
       false, false, false⟩
     c.defencePeriodEnds = ofYMD 2023 10 12 ∧ ¬ c.stayedOn (ofYMD 2024 4 12) ∧
       c.stayedOn (ofYMD 2024 4 13) := by decide
 
-/-- Worked example for r 15.10(3): notice served on 1 March 2024, no response:
-stayed from 30 March 2024 (the 28th day after service is 29 March). -/
+/-- Worked example for r 15.10(3): the court's notice is served on 1 March 2024
+and the claimant does not respond. The claim is stayed from 30 March 2024 (the
+28th day after service is 29 March). -/
 example :
     let p : PaidDefence := ⟨true, true, ofYMD 2024 3 1, none, false⟩
     ¬ p.stayedOn Calendar.englandWales (ofYMD 2024 3 29) ∧

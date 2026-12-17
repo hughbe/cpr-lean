@@ -126,7 +126,8 @@ abbrev StopNoticeRequest.complies (r : StopNoticeRequest) : Prop :=
     r.identifiesSecurities = true ∧ r.describesInterest = true ∧ r.addressForService = true
 
 /-- r 73.17(3): if the court officer considers the request complies, the
-officer "will issue" the notice: issue is a duty, not a discretion. -/
+officer "will issue" the notice, so issuing it is a duty and not a
+discretion. -/
 def officerIssues (r : StopNoticeRequest) [Decidable r.complies] : Bool := decide r.complies
 
 /-- A stop notice's life (rr 73.18–73.21). -/
@@ -137,7 +138,8 @@ structure StopNotice where
   ended : Option Date
   deriving DecidableEq, Repr
 
-/-- r 73.18(1): in force from service until withdrawal or discharge.
+/-- r 73.18(1): a stop notice is in force from service until it is withdrawn
+or discharged.
 
 Modelling choice: a notice withdrawn or discharged on day `e` is not in
 force on `e`. -/
@@ -148,9 +150,9 @@ def StopNotice.inForce (n : StopNotice) (d : Date) : Bool :=
       | none => true
       | some e => decide (d < e))
 
-/-- r 73.18(2)(a)–(b): may the person served register a transfer (or take any
-other restrained step) on day `d`, having given notice to the person who
-obtained the stop notice on `notified` (if at all)?
+/-- r 73.18(2)(a)–(b): whether the person served may register a transfer (or
+take any other restrained step) on day `d`, having given notice to the person
+who obtained the stop notice on `notified` (if notice was given at all).
 
 Modelling choice: "14 days' notice ... and that period has expired" is read
 with r 2.8 as at least 14 clear days after the notice, so the step may be
@@ -161,14 +163,16 @@ abbrev mayRegisterTransfer (cal : Calendar) (n : StopNotice) (notified : Option 
     | some g => atLeastDaysAfter cal 14 g d
     | none => False
 
-/-- r 73.18(2)(a): while the notice is in force, no transfer without notice. -/
+/-- r 73.18(2)(a): while the notice is in force, a transfer may not be
+registered unless notice has been given. -/
 theorem no_transfer_without_notice (cal : Calendar) (n : StopNotice) (d : Date)
     (h : n.inForce d = true) : ¬ mayRegisterTransfer cal n none d := by
   rintro (h' | h')
   · rw [h] at h'; cases h'
   · exact h'
 
-/-- r 73.18(2)(a): within 14 days of the notice, the transfer is blocked. -/
+/-- r 73.18(2)(a): within 14 days of the notice, the transfer may not be
+registered. -/
 theorem no_transfer_within_14_days (cal : Calendar) (n : StopNotice) (g d : Date)
     (h : n.inForce d = true) (hd : d.num ≤ g.num + 14) :
     ¬ mayRegisterTransfer cal n (some g) d := by
@@ -219,9 +223,9 @@ def partnershipProcedureIn : String := "Practice Direction 73"
 
 /-! ## Dated examples -/
 
-/-- Stop notice served on a company on 2 February 2026. A transfer is lodged
-and the company gives notice on Monday 2 March 2026: it may register the
-transfer from Tuesday 17 March, not before. -/
+/-- A stop notice is served on a company on 2 February 2026. A transfer is
+lodged and the company gives notice on Monday 2 March 2026. The company may
+register the transfer from Tuesday 17 March, and not before. -/
 def exNotice : StopNotice := ⟨some (Date.ofYMD 2026 2 2), none⟩
 
 example : ¬ mayRegisterTransfer Calendar.englandWales exNotice (some (Date.ofYMD 2026 3 2)) (Date.ofYMD 2026 3 16) := by decide

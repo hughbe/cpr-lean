@@ -1,11 +1,12 @@
 /-!
 # Calendar dates
 
-The CPR reason about calendar days (r 2.8), calendar months (r 2.10) and
+The CPR count in calendar days (r 2.8), calendar months (r 2.10) and
 weekdays (r 2.8(4), r 6.2). We model a date as a day number counted from
-0000-03-01 in the proleptic Gregorian calendar, which makes day arithmetic
-trivial, and convert to and from year/month/day with Howard Hinnant's
-`days_from_civil` / `civil_from_days` algorithms (all in `Nat`).
+0000-03-01 in the proleptic Gregorian calendar, so that adding or subtracting
+days is addition or subtraction on that number, and convert to and from
+year/month/day with Howard Hinnant's `days_from_civil` / `civil_from_days`
+algorithms (all in `Nat`).
 
 Only dates from 0001-03-01 onwards are meaningful, which is ample.
 -/

@@ -5,8 +5,8 @@ import CPR.Part02.Time
 
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/40>, compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part40>
-(page "Updated: Sunday, 1 October 2023") on 14 December 2026:
-no differences in rr 40.9A–40.14B (see "Source check" in
+(page "Updated: Sunday, 1 October 2023") on 14 December 2026. There are no
+differences in rr 40.9A–40.14B (see "Source check" in
 `CPR/Part40/Main.lean`).
 
 This file holds rr 40.9A, 40.13A, 40.14, 40.14A and 40.14B. The rule-status

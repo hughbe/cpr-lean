@@ -30,14 +30,14 @@ and interest is r 12.7.
 
 ## Source check
 
-Checked 14 Dec 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/12> ("up to date with all
-changes known to be in force on or before 14 December 2026"; Part 12 as
-substituted by S.I. 2022/101, amended by S.I. 2022/783, S.I. 2023/105 and
-S.I. 2023/788). The page's "outstanding changes" box lists only the insertion
-of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch Part 12. No
-differences of substance from the justice.gov.uk text (for this file and
-`DefaultJudgment.lean`); that text already has the 2023
+On 14 Dec 2026 <https://www.legislation.gov.uk/uksi/1998/3132/part/12> was
+"up to date with all changes known to be in force on or before 14 December
+2026" (Part 12 as substituted by S.I. 2022/101, amended by S.I. 2022/783,
+S.I. 2023/105 and S.I. 2023/788). The page's "outstanding changes" box listed
+only the insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not
+affect Part 12. That text and the justice.gov.uk text have no differences of
+substance (for this file and `DefaultJudgment.lean`); the justice.gov.uk text
+already has the 2023
 amendments ("at the time the court is considering the issue" in r 12.3(3),
 S.I. 2023/105; "admitted liability to pay all the money claimed ..." in
 r 12.3(3)(c)(ii) and r 12.12(6)(d), S.I. 2023/788). The only wording
@@ -45,7 +45,7 @@ difference is r 12.12(6)(d): legislation.gov.uk reads "admitted liability to
 pay all the money claimed and requested time to pay" where justice.gov.uk
 has "but has requested"; `courtSatisfied` models it that way. The
 legislation.gov.uk words are exactly those substituted by S.I. 2023/788
-r 5(2), so the justice.gov.uk wording never was the law. The meaning is the
+r 5(2), so the justice.gov.uk wording was never the law. The meaning is the
 same [QA r12-12-6-d-justice].
 
 ## Points in the official text
@@ -77,12 +77,12 @@ S.I. 2022/101 Sch 2 as made.
   See `stateAosLastDay`.
 * r 12.12(10)(e)–(g): "and" follows (e), not (f), and "(g) 'the 2005 Hague
   Convention' means …" runs on in the same paragraph as (f) (as made)
-  [QA r12-12-10-e-g]. No effect.
+  [QA r12-12-10-e-g]. This has no effect.
 * r 12.12(8)(c): service of a judgment or application notice on a State
   follows the procedure "for serving a claim form under Section III of
   Part 6". Since 1 October 2008 service out of the jurisdiction, including
   r 6.44 on service on a State, has been in Section IV; Section III deals
-  with documents other than the claim form [QA r12-12-8-c]. No effect.
+  with documents other than the claim form [QA r12-12-8-c]. This has no effect.
 -/
 
 namespace CPR
@@ -193,7 +193,7 @@ inductive Procedure
   deriving DecidableEq, Repr
 
 /-- r 12.4(3)(a) with r 12.4(4): an "other remedy" that has not been
-abandoned forces an application. -/
+abandoned means an application is required. -/
 def Sought.otherRemedyLive (s : Sought) : Bool :=
   s.remedies.otherRemedy && !s.otherRemedyAbandoned
 
@@ -230,8 +230,8 @@ theorem abandoning_other_remedy (s : Sought) (h : s.otherRemedyAbandoned = true)
     s.procedure = .request := by
   simp [Sought.procedure, Sought.otherRemedyLive, h, hc, hcost]
 
-/-- r 12.4(3)(a): a live claim for another remedy (an injunction, say) means
-an application. -/
+/-- r 12.4(3)(a): a claim for another remedy (an injunction, say) that has not
+been abandoned means an application is required. -/
 theorem other_remedy_needs_application (s : Sought) (h : s.otherRemedyLive = true) :
     s.procedure = .application := by
   simp [Sought.procedure, h]
@@ -312,7 +312,7 @@ def InterestClaim.includable (i : InterestClaim) : Bool :=
 
 /-- The rate on judgment debts under s 17 Judgments Act 1838 has been 8% a
 year since 1 April 1993 (Judgment Debts (Rate of Interest) Order 1993). It
-is outside the rule text; supplied for examples only. -/
+is not in the rule text and is given here for the examples only. -/
 def judgmentsActRateBp : Nat := 800
 
 /-- Simple interest in pence on `principal` pence at `rateBp` for `days`.
@@ -549,9 +549,10 @@ structure ApplicationFacts where
   powerToHear : Bool
   noExclusiveJurisdictionElsewhere : Bool
   properlyServedUnderConvention : Bool
-  /-- r 12.12(9): State cases — evidence by affidavit setting out the grounds,
-  facts excepting the State from immunity (s 1 SIA 1978), service through
-  the FCDO (or as agreed), and expiry of the time for acknowledging.
+  /-- r 12.12(9): in a case against a State, the evidence is by affidavit and
+  sets out the grounds, the facts excepting the State from immunity (s 1 SIA
+  1978), service through the FCDO (or as agreed), and expiry of the time for
+  acknowledging.
 
   [QA r12-12-9] The rule reads "the evidence must be way of affidavit"; "by"
   is missing. The meaning is clear. -/
@@ -565,8 +566,8 @@ structure ApplicationFacts where
   [QA r12-12-9-c-d]. -/
   serviceThroughFCOShown : Bool
   timeExpiredShown : Bool
-  /-- r 12.12(12): delivery of goods without the value alternative — the
-  evidence identifies the goods, where they are believed to be and why
+  /-- r 12.12(12): where delivery of goods is sought without the value
+  alternative, the evidence identifies the goods, where they are believed to be and why
   specific delivery is sought. -/
   goodsWithoutValueAlternative : Bool
   goodsIdentified : Bool
@@ -655,8 +656,9 @@ theorem stateAosLastDay_before_statute (d : Date) (n : Nat) (h : 0 < n) :
     (stateAosLastDay d).num < (stateAosLastDayStatute d n).num := by
   simp only [stateAosLastDay, stateAosLastDayStatute, Date.add_num]; omega
 
-/-- Received 31 December 2025 with a 22-day period: the rule's wording gives
-28 February 2026, the statute 22 March 2026. -/
+/-- Where the claim is received on 31 December 2025 and the period is 22 days,
+the rule's wording gives 28 February 2026 and the statute gives 22 March
+2026. -/
 example : stateAosLastDayStatute (ofYMD 2025 12 31) 22 = ofYMD 2026 3 22 := by decide
 
 /-- r 12.12(2): evidence need not be served on a party who has failed to
@@ -673,9 +675,10 @@ structure ForeignCurrencyJudgment where
 
 /-! ## Examples -/
 
-/-- A £5,000 debt claim, £1,000 paid on account, no payment terms specified,
-interest under s 69 CCA 1984 at 8% (equal to the judgment rate) properly
-claimed: judgment for £4,000 plus £150 interest, payable immediately. -/
+/-- For a £5,000 debt claim with £1,000 paid on account, no payment terms
+specified and interest under s 69 CCA 1984 at 8% (equal to the judgment rate)
+properly claimed, judgment is for £4,000 plus £150 interest, payable
+immediately. -/
 def debtRequest : SpecifiedRequest where
   claimAmount := 500000
   paymentsMade := 100000
@@ -684,7 +687,8 @@ def debtRequest : SpecifiedRequest where
 
 example : debtRequest.judgment = .sum 400000 15000 false .immediately := by decide
 
-/-- The same at 9%: the interest is for the court to decide (r 12.7(2)). -/
+/-- If the same claim gives the rate as 9%, the interest is for the court to
+decide (r 12.7(2)). -/
 example : { debtRequest with interest := { debtRequest.interest with rateBp := 900 } }.judgment
     = .sum 400000 0 true .immediately := by decide
 

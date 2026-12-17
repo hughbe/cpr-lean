@@ -17,7 +17,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/7>, compared with
 | 7.1B | Such claims received in England forwarded to Wales | formalised |
 | 7.2 | Proceedings start on issue; date of issue | formalised |
 | 7.2A | Partnerships (PD 7A) | structural (PD only) |
-| 7.3 | One claim form for several claims | structural (convenience is a judgment call) |
+| 7.3 | One claim form for several claims | structural (convenience is a matter for the court) |
 | 7.4 | Particulars of claim | partial: (1)–(2) in `ClaimForm.lean`; (3)–(4) here |
 | 7.5 | Service of a claim form | formalised in `ClaimForm.lean` (not this file) |
 | 7.6 | Extension of time for service | formalised in `ClaimForm.lean` (not this file) |
@@ -33,12 +33,11 @@ they are words omitted (1.10.2013) by S.I. 2013/1974 r 5.
 
 ## Source check
 
-Checked 14 December 2026 against legislation.gov.uk (SI 1998/3132, Part 7
-"up to date with all changes known to be in force on or before 14 December
-2026"; the "outstanding changes" box lists only S.I. 2026/97 insertions in
-Part 77). No differences of substance from the justice.gov.uk page. The
-2023–2026 amendments to Part 7 are both in that page and in this
-formalisation:
+On 14 December 2026 legislation.gov.uk (SI 1998/3132, Part 7) was "up to
+date with all changes known to be in force on or before 14 December 2026";
+the "outstanding changes" box listed only S.I. 2026/97 insertions in Part 77.
+That text and the justice.gov.uk page have no differences of substance. The
+2023–2026 amendments to Part 7 are on that page and in this formalisation:
 
 * r 7.4(4): "Civil National Business Centre" substituted (14.8.2023) by S.I.
   2023/788 r 4 (`ParticularsFiling.atCentre`);
@@ -56,7 +55,7 @@ r 8(2)), as `CPR/Part06/Service.lean` assumes. `CPR/Part07/ClaimForm.lean`
   has no entry for r 7.2A (inserted by S.I. 2006/1689), r 7.11 ("Human
   Rights") or r 7.12 ("Electronic issue of claims"), all in force.
   justice.gov.uk lists rr 7.11 and 7.12 but not r 7.2A [QA part7-contents].
-  No effect.
+  The omission has no effect.
 -/
 
 namespace CPR
@@ -150,14 +149,15 @@ theorem serviceDeadline_from_entered_date (c : ClaimFormRecord) (d : Date)
     c.dateOfIssue.map lastDayForStep = some (lastDayForStep d) := by
   simp [ClaimFormRecord.dateOfIssue, h]
 
-/-- A claim form requested on Friday 28 March 2025 but entered as issued on
-Wednesday 2 April 2025: the r 7.5(1) step may be taken up to 2 August 2025. -/
+/-- For a claim form requested on Friday 28 March 2025 but entered as issued on
+Wednesday 2 April 2025, the r 7.5(1) step may be taken up to 2 August 2025. -/
 example : lastDayForStep (Date.ofYMD 2025 4 2) = Date.ofYMD 2025 8 2 := by decide
 
 /-! ## r 7.2A: partnerships
 
 Practice Direction 7A governs claims by or against a partnership within the
-jurisdiction. Out of scope (practice direction only). -/
+jurisdiction. The rule is out of scope because its content is in the
+practice direction only. -/
 
 /-! ## r 7.3: one claim form for several claims -/
 
@@ -326,7 +326,7 @@ theorem Notice77.compliance_protects (cal : Calendar) (a : Application) (d : Dat
   apply hn; rw [hd]
   exact (Notice77.compliedBy_iff cal a.notice hv d).mpr ⟨h1, h2⟩
 
-/-- r 7.7 can cut down the r 7.5 four months. A claim form issued on 6 January
+/-- r 7.7 can shorten the four months allowed by r 7.5. A claim form issued on 6 January
 2025 may otherwise be served up to 6 May 2025; a 14-day notice served on
 3 February 2025 brings the claimant's last day forward to 17 February 2025. -/
 example :
@@ -338,8 +338,8 @@ example :
 /-- A notice giving only 10 days is not a valid r 7.7 notice. -/
 example : ¬ (Notice77.valid ⟨true, false, Date.ofYMD 2025 2 3, 10⟩) := by decide
 
-/-- A valid notice served on 3 February 2025: an application heard on
-18 February 2025 with no step taken by the claimant engages r 7.7(3). -/
+/-- Where a valid notice is served on 3 February 2025, an application heard
+on 18 February 2025 with no step taken by the claimant engages r 7.7(3). -/
 example : Application.powerExists Calendar.englandWales
     ⟨⟨true, false, Date.ofYMD 2025 2 3, 14⟩, none, Date.ofYMD 2025 2 18⟩ := by
   refine ⟨by decide, by decide, ?_⟩

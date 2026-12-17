@@ -25,7 +25,7 @@ single `Bool`). Money is in pence.
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/16>, which states that
 Part 16 is up to date with all changes in force on or before
 **10 December 2026** (the latest amendment shown is S.I. 2023/572 /
@@ -62,7 +62,7 @@ abbrev applies (part8Procedure : Bool) : Prop := part8Procedure = false
 
 /-! ## r 16.3: statement of value -/
 
-/-- £1 in pence. -/
+/-- `n` pounds, in pence. -/
 def pounds (n : Nat) : Nat := n * 100
 
 /-- r 16.3(2)(b): the bands for the amount the claimant expects to recover. -/
@@ -365,9 +365,10 @@ whether the claim includes a money claim.
 * an express admission admits (r 16.5(1)(c));
 * r 16.5(4): an allegation about the amount in a money claim must be proved
   unless expressly admitted (so a denial of it leaves it to be proved);
-* r 16.5(3): failure to deal + the defendant's case on the issue set out:
-  the claimant must prove it;
-* r 16.5(5): otherwise failure to deal means it is taken as admitted.
+* r 16.5(3): if the defence fails to deal with the allegation but sets out
+  the defendant's case on the issue, the claimant must prove it;
+* r 16.5(5): otherwise an allegation the defence fails to deal with is taken
+  as admitted.
 
 Modelling choice: a denial that breaches r 16.5(2) (no reasons, or no
 alternative version) is still a denial: r 16.5 attaches no deemed admission
@@ -534,7 +535,7 @@ abbrev mayDispenseWithStatements (issuedPerR7_2 : Bool) (issued step : Date) : P
   issuedPerR7_2 = true ∧ stepInTime issued step
 
 /-- r 16.8 with r 7.5(1): a claim form issued on 31 October 2025 and posted
-on 28 February 2026 qualifies; posted on 1 March 2026 it does not. -/
+on 28 February 2026 qualifies; one posted on 1 March 2026 does not. -/
 example : mayDispenseWithStatements true (ofYMD 2025 10 31) (ofYMD 2026 2 28) := by decide
 example : ¬ mayDispenseWithStatements true (ofYMD 2025 10 31) (ofYMD 2026 3 1) := by decide
 

@@ -146,17 +146,17 @@ theorem saved_section_III (c : SavedCase) (hc : c ≠ .withdrawalAgreementProcee
     ∀ k ∈ savedRules c, 23 ≤ k.num := by
   cases c <;> first | exact absurd rfl hc | decide
 
-/-- Outside the saving, Part 78 is entirely gone: for a matter in none of
-the saved classes, no old rule applies. -/
+/-- For a matter in none of the saved classes, no rule of the old Part 78
+applies. -/
 theorem revoked_outside_saving (m : Matter) (h1 : m.savingProvisionApplies = false)
     (h2 : m.mseoApplicationMade = none) (h3 : m.mediationDirectiveAppliedFrom = none)
     (k : RuleNo) : m.ruleApplies k = false := by
   simp [Matter.ruleApplies, Matter.cases, h1, h2, h3]
 
 /-- The European order for payment and small claims rules (r 78.1 and
-Sections I and II, rr 78.1–78.22 including rr 78.5A and 78.5B) survive only
-for withdrawal-agreement proceedings: no other saved class brings any of
-them back. -/
+Sections I and II, rr 78.1–78.22 including rr 78.5A and 78.5B) apply only
+in withdrawal-agreement proceedings; no other saved class applies any of
+them. -/
 theorem sections_I_II_only_wa (c : SavedCase) (k : RuleNo) (hn : k.num ≤ 22)
     (h : k ∈ savedRules c) : c = .withdrawalAgreementProceedings := by
   by_cases hc : c = .withdrawalAgreementProceedings

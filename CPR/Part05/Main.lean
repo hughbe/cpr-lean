@@ -27,18 +27,18 @@ The statements of case are those of r 2.3(1), from
 
 ## Source check
 
-Checked 14 Dec 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/5> ("up to date with all
-changes known to be in force on or before 14 December 2026"; outstanding
-changes listed are only rr 77.1A(c) and 77.2A, S.I. 2026/97). No differences
-of substance. Wording only:
+On 14 Dec 2026 <https://www.legislation.gov.uk/uksi/1998/3132/part/5> was
+"up to date with all changes known to be in force on or before 14 December
+2026"; the only outstanding changes it listed were rr 77.1A(c) and 77.2A,
+S.I. 2026/97. That text and the justice.gov.uk page have no differences of
+substance. The differences of wording are these:
 * r 5.4A(1): legislation.gov.uk prints "section 42 of the Supreme Court Act
   1981"; the justice.gov.uk page has "Senior Courts Act 1981", which is
   right. Constitutional Reform Act 2005 Sch 11 para 1(2), read with
   s 140(1)(c), substituted "Senior Courts Act 1981" for those words in any
   enactment, including subordinate legislation, from 1 Oct 2009, and
-  legislation.gov.uk has not applied the change [QA r5-4a-1]. Same
-  provision either way.
+  legislation.gov.uk has not applied the change [QA r5-4a-1]. The
+  provision is the same either way.
 * r 5.5: words in (1)(a) ("the use of an electronic filing and case
   management system") substituted and new (2)(d) inserted by S.I. 2025/893
   (1 Oct 2025); both sources agree in substance and `ElectronicFilingPD`
@@ -61,7 +61,7 @@ open Part02
 
 Part 5 contains general provisions about (a) documents used in court
 proceedings and (b) the obligations of a court officer in relation to them.
-No content to model. -/
+It has no content to model. -/
 
 /-! ## r 5.2: preparation of documents -/
 
@@ -348,11 +348,12 @@ abbrev para3bConjunctive : Prop :=
   1 < r.defendants.length ∧ r.allFiled = true ∧ r.someFiled = true ∧ r.permission = true
 
 /-- Read conjunctively, r 5.4C(3)(b) would always require the court's
-permission, leaving limb (i) with no work to do [QA r5-4c-3-b]. -/
+permission, so that limb (i) would have no effect [QA r5-4c-3-b]. -/
 theorem multi_defendant_conjunctive_needs_permission (h : r.para3bConjunctive) :
     r.permission = true := h.2.2.2
 
-/-- r 5.4C(4), (6): any order does not stand in the way. Orders under
+/-- r 5.4C(4), (6): no r 5.4C(4) order prevents the non-party obtaining the
+copy. Orders under
 r 5.4C(4) are modelled as affecting statements of case only, as (a)–(c)
 expressly do.
 
@@ -378,7 +379,7 @@ abbrev underPara2 : Prop :=
 
 /-- The route requiring no permission at all: a r 5.4C(1) document, not
 caught by (1A), meeting one of the (3) conditions that need no permission,
-with no (4) order in the way. -/
+with no (4) order preventing it. -/
 abbrev withoutPermission : Prop :=
   r.doc.generalRule = true ∧ ¬ r.legacy ∧ r.conditionsWithoutPermission
     ∧ (r.doc.isStatementOfCase = false ∨ r.order.allows r.wantsUnedited = true)
@@ -580,11 +581,11 @@ def journalist (on : Date) (perm : Bool) : NonPartyRequest where
   applicationNoticeFiled := perm
   writtenRequestFiled := !perm
 
-/-- On 10 March 2026 (no response yet) the claim form cannot be had at all. -/
+/-- On 10 March 2026 (no response yet) the claim form cannot be obtained at all. -/
 example : ¬ (journalist (ymd 2026 3 10) true).mayObtain := by decide
 
-/-- On 20 March 2026, only D1 has acknowledged: no copy without permission
-(r 5.4C(3)(b)(i) fails) ... -/
+/-- On 20 March 2026 only D1 has acknowledged service, so no copy may be
+obtained without permission (r 5.4C(3)(b)(i) is not met) ... -/
 example : ¬ (journalist (ymd 2026 3 20) false).mayObtain := by decide
 
 /-- ... but with permission under r 5.4C(3)(b)(ii) and an application notice,
@@ -611,8 +612,8 @@ example :
     r.mayObtain ∧ ¬ r.para3bConjunctive := by
   decide
 
-/-- An order under r 5.4C(4)(c) that copies be edited blocks an unedited
-copy, but not an edited one. -/
+/-- An order under r 5.4C(4)(c) that copies be edited prevents supply
+of an unedited copy, but not of an edited one. -/
 example : ¬ ({ journalist (ymd 2026 6 2) false with order := .editedOnly, wantsUnedited := true }).mayObtain := by
   decide
 example : ({ journalist (ymd 2026 6 2) false with order := .editedOnly }).mayObtain := by
@@ -650,7 +651,8 @@ abbrev protectiveOrderApplicationValid (applicantIsPartyOrIdentifiedPerson
 
 r 5.5 enables practice directions to provide for electronic filing and case
 management systems or other electronic means, and lists what such a practice
-direction may do. Modelled as the structure of permitted provisions. -/
+direction may do. It is modelled as a structure listing the permitted
+provisions. -/
 
 /-- [QA r5-5-2] r 5.5(2) reads "(b)provide that particular provisions only
 apply in specific courts; (c)specify the requirements … by such means;

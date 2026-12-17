@@ -41,8 +41,8 @@ and r 28.14(3)(a) is marked "Omitted" on the page.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/28>, up to date with all
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/28>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 28).
 No differences of substance. The Part as substituted from 1.10.2023 by
@@ -288,7 +288,7 @@ theorem protected_needs_application (tt : Timetable) (e : ProtectedEvent) (d : D
     ¬ (AgreedVariation.mk (.protectedDate e) d w).permitted tt := by
   simp [AgreedVariation.permitted]
 
-/-- The headline consequence of r 28.3(2): the parties cannot by agreement
+/-- The main consequence of r 28.3(2): the parties cannot by agreement
 vary a date if that would make it necessary to vary the trial date. -/
 theorem cannot_agree_if_trial_must_move (tt : Timetable) (s : Step) (d td : Date) (g : Nat)
     (w : Bool) (hc : (ProtectedEvent.trial, g) ∈ s.mustPrecede) (ht : tt.trial = some td)
@@ -498,7 +498,8 @@ in exceptional circumstances, the court directs shorter notice.
 Modelling choice: "3 weeks' notice" is read as notice given on a day at
 least 21 calendar days before the trial (same weekday three weeks earlier or
 before). Reading it as 21 clear days under r 2.8 would be one day stricter;
-`clear_days_notice_suffices` shows the clear-days reading implies ours. -/
+`clear_days_notice_suffices` shows that the clear-days reading implies the
+modelled one. -/
 abbrev noticeOk (notice trial : Date) (exceptionalShorterNotice : Bool) : Prop :=
   exceptionalShorterNotice = true ∨ notice.num + 21 ≤ trial.num
 
@@ -568,8 +569,8 @@ structure LimitationPreliminary (D : Type) where
 
 /-- r 28.10(1): when the power exists.
 
-Modelling choice: r 28.10(2) is a duty on the party seeking the order; we do
-not read it as removing the court's power where the court acts of its own
+Modelling choice: r 28.10(2) is a duty on the party seeking the order; it is
+not read as removing the court's power where the court acts of its own
 initiative, so the power depends only on the interests of justice. -/
 abbrev LimitationPreliminary.mayOrder {D : Type} (p : LimitationPreliminary D) : Prop :=
   p.necessaryInInterestsOfJustice = true
@@ -724,8 +725,8 @@ theorem typical_timetable_complies (a : Date) :
   simp [checklistDateOk, withinStandardPeriod, weeksAfter, typical,
     TrialFixing.start, TrialFixing.finish]
 
-/-- ... and it is tight: a check list filing date one day earlier than the
-typical date would be more than 8 weeks before the hearing, breaching r 28.4(2). -/
+/-- A check list filing date one day earlier than the typical date would be
+more than 8 weeks before the hearing, in breach of r 28.4(2). -/
 theorem typical_checklist_tight (a : Date) :
     ¬ checklistDateOk (weeksAfter a typical.checklistsFiled - 1)
       (.date (weeksAfter a typical.hearing)) := by

@@ -3,8 +3,8 @@ import CPR.Part23.Main
 /-!
 # CPR Part 89: Attachment of Earnings
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/89> (up to date to
-14 December 2026), compared with
+Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/89> (up to date to
+14 December 2026) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/art-89-attachment-of-earnings>
 (the index links Part 89 at this "art-89" address), page "Updated: Monday,
 14 August 2023". Part 89 was inserted from 6 April 2016 by S.I. 2016/234,
@@ -17,7 +17,7 @@ presentational [QA b3-part89]:
 * Section numbering: justice.gov.uk "SECTION I / II / III" (and "SECTION 1"
   in its table of contents), legislation.gov.uk "Section 1 / 2 / 3".
 * r 89.17(4): justice.gov.uk prints "“4)" for "(4)": an opening quotation
-  mark in place of the bracket (a relic of the 2020 substitution).
+  mark in place of the bracket (left over from the 2020 substitution).
 
 Both sites share these points in the official text:
 * [QA r89-2] r 89.2 has a sub-paragraph "(a)" followed, after "; and", by
@@ -295,7 +295,7 @@ def belowMinimum (debt remaining : Nat) : Bool :=
   debt < minimumPence || remaining < minimumPence
 
 /-- Since what remains payable can never exceed the debt, the r 89.7(14)
-bar turns only on the amount remaining. -/
+bar depends only on the amount remaining. -/
 theorem belowMinimum_iff (debt remaining : Nat) (h : remaining ≤ debt) :
     belowMinimum debt remaining = true ↔ remaining < 5000 := by
   unfold belowMinimum minimumPence
@@ -374,8 +374,8 @@ def CostsItem.allowable (attended preparedR89_7_13 courtDirectsService : Bool) :
   | .service => courtDirectsService
   | .courtFee => true
 
-/-- r 89.10(2): preparing the r 89.7(13) statement earns the attendance
-charge without attending. -/
+/-- r 89.10(2): a legal representative who prepares the r 89.7(13)
+statement may be allowed the attendance charge without attending. -/
 theorem prepared_statement_counts_as_attendance (d : Bool) :
     CostsItem.attendance.allowable false true d = true := rfl
 
@@ -454,7 +454,7 @@ def ownInitiativePowers : OwnInitiativeCase → List OwnInitiativePower
   | .bankruptcy => [.discharge]
   | .executionPermitted => [.discharge]
 
-/-- In every case the court may at least do something. -/
+/-- In every case at least one power is available to the court. -/
 theorem some_power (c : OwnInitiativeCase) : ownInitiativePowers c ≠ [] := by
   cases c with
   | administrationOrder s => cases s <;> simp [ownInitiativePowers]
@@ -524,7 +524,7 @@ default in the whole fine. -/
 def wholeFineInDefault (instalmentsPaid : List Bool) : Bool := instalmentsPaid.any (· == false)
 
 /-- r 89.17(8): the court may order the whole or part of a paid fine to be
-repaid: never more than the fine. -/
+repaid; the amount repaid never exceeds the fine. -/
 abbrev repaymentValid (fine repayment : Nat) : Prop := repayment ≤ fine
 
 /-! ## Section 3: consolidated attachment orders -/
@@ -708,7 +708,8 @@ theorem fees_first (payment fees : Nat) (amounts : List Nat) (h : payment ≤ fe
   have : payment - fees = 0 := by omega
   simp [this]
 
-/-- Pro rata: a creditor owed more never receives less. -/
+/-- Because the division is pro rata, a creditor owed more never receives
+less than a creditor owed less. -/
 theorem share_monotone (rem total a b : Nat) (h : a ≤ b) : rem * a / total ≤ rem * b / total :=
   Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
 
@@ -726,8 +727,8 @@ example : replyInTime ew (ymd 2026 12 18) (ymd 2026 12 26) := by decide
 example : ¬ replyInTime ew (ymd 2026 12 18) (ymd 2026 12 27) := by decide
 
 /-- A show-cause hearing on Monday 4 January 2027: five clear business days
-(23, 24, 29, 30, 31 December) must precede service, so the notice must be
-served personally by Tuesday 22 December 2026. -/
+(23, 24, 29, 30, 31 December) must fall between service and the hearing, so
+the notice must be served personally by Tuesday 22 December 2026. -/
 example : lastDayBefore ew 5 (ymd 2027 1 4) = some (ymd 2026 12 22) := by decide
 example : showCauseServedInTime ew (ymd 2027 1 4) (ymd 2026 12 22) true := by decide
 example : ¬ showCauseServedInTime ew (ymd 2027 1 4) (ymd 2026 12 23) true := by decide
@@ -737,8 +738,9 @@ business days (29, 30, 31 December) are needed, so notice is due by Monday
 28 December 2026. -/
 example : lastDayBefore ew 3 (ymd 2027 1 4) = some (ymd 2026 12 28) := by decide
 
-/-- An offence hearing on Monday 4 January 2027: 14 clear days, so personal
-service by Sunday 20 December 2026. -/
+/-- An offence hearing on Monday 4 January 2027: 14 clear days must
+intervene, so personal service must be effected by Sunday 20 December
+2026. -/
 example : lastDayBefore ew 14 (ymd 2027 1 4) = some (ymd 2026 12 20) := by decide
 example : offenceNoticeInTime ew (ymd 2027 1 4) (ymd 2026 12 20) := by decide
 

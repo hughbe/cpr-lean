@@ -11,8 +11,8 @@ includes later amendments, such as the reference to s 101 of the Digital
 Markets, Competition and Consumers Act 2024 in r 30.8(1); the model follows
 legislation.gov.uk).
 
-The rules' geography (which hearing centre, which district registry) is
-abstract: `C` is a type of County Court hearing centres and `R` a type of
+Hearing centres and district registries are not named in the model: `C` is
+a type of County Court hearing centres and `R` a type of
 High Court district registries.
 
 | Rule | Subject | Status |
@@ -31,11 +31,11 @@ omitted/revoked 0 (r 30.2(2) is an omitted paragraph within r 30.2).
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/30>, which is up to date
-with all changes in force on or before 14 December 2026 (its "outstanding
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/30>, is up to date with
+all changes in force on or before 14 December 2026 (its "outstanding
 changes" box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, which do not
-touch Part 30). Differences from the justice.gov.uk page; the model follows the
+affect Part 30). Differences from the justice.gov.uk page; the model follows the
 legislation.gov.uk text:
 
 * [QA r30-1-r30-3-1-a] r 30.1(1) reads "between the High Court and the County
@@ -67,7 +67,7 @@ legislation.gov.uk text:
   "Certiorari or prohibition", the rule revoked by S.I. 2000/2092 r 14; the
   heading in the body is "Transfer of competition law claims" (r 30.8 as
   substituted by S.I. 2004/1306 r 5, 1 June 2004). Neither instrument, as
-  made, amends the table; legislation.gov.uk reproduces the text faithfully.
+  made, amends the table; legislation.gov.uk reproduces the text accurately.
   justice.gov.uk's table has the body heading.
 -/
 

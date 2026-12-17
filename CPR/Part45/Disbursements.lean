@@ -8,10 +8,10 @@ compared with the justice.gov.uk Part 45 page ("Updated: Saturday, 6 April
 2024"), and PD 45
 Table 16 (page "Updated: Thursday, 28 March 2024"); see
 `CPR/Part45/Main.lean` for URLs and the rule-status table of the whole
-Part. This file type-checks on its own. Compared on 14 December 2026
-(both sites and the PD 45 page): r 45.58(e)(ii)(bb) as
-amended by S.I. 2026/97 r 5(2) and the S.I. 2025/106 r 2(1) transitional
-provision for r 45.62 are modelled; no difference in Table 16.
+Part. This file type-checks on its own. The model includes r 45.58(e)(ii)(bb)
+as amended by S.I. 2026/97 r 5(2) and the S.I. 2025/106 r 2(1) transitional
+provision for r 45.62. As at 14 December 2026 the sources (both sites and
+the PD 45 page) show no difference in Table 16.
 
 ## Points in the official text
 
@@ -74,7 +74,7 @@ inductive Kind
   /-- r 45.58(e)(ii)(aa): a search of the records of the DVLA (RTA
   Protocol). [QA r45-58-e-ii-aa] The rule names "the Driver Vehicle
   Licensing Authority"; the body is the Driver and Vehicle Licensing
-  Agency. Read as a search of that Agency's records. -/
+  Agency. The model reads it as a search of that Agency's records. -/
   | dvlaSearch
   /-- r 45.58(e)(ii)(bb): a search of the records of Navigate (Motor Insurance
   Policy Database) (RTA Protocol).
@@ -112,7 +112,7 @@ inductive Regime
   /-- Section IV (Stage 3 Procedure) under the RTA (`rta = true`) or EL/PL Protocol. -/
   | sectionIV (rta : Bool)
   /-- Section VI, claim started under a Protocol to which Section IV applies
-  (r 45.59(a)); `rta` = it arises from a road traffic accident. -/
+  (r 45.59(a)); `rta` means it arises from a road traffic accident. -/
   | sectionVIProtocol (rta : Bool)
   /-- Section VI, any other claim (r 45.59(b)). -/
   | sectionVIOther
@@ -219,10 +219,10 @@ Table 16 rate for each person for each day. -/
 def lossOfEarningsAllowed (damages claimed personDays : Nat) : Nat :=
   min claimed (personDays * table16 damages)
 
-/-- Table 16 boundary: £10,000 → £95; £10,000.01 → £135. -/
+/-- Table 16 boundary: £10,000 gives £95 and £10,000.01 gives £135. -/
 example : table16 (pounds 10000) = pounds 95 := by decide
 example : table16 (pounds 10000 + 1) = pounds 135 := by decide
-/-- Two witnesses for two days in a £12,000 claim, claiming £700: capped at £540. -/
+/-- Two witnesses for two days in a £12,000 claim, claiming £700, are capped at £540. -/
 example : lossOfEarningsAllowed (pounds 12000) (pounds 700) 4 = pounds 540 := by decide
 
 /-- Table 16 is monotone in the value of the claim. -/
@@ -275,7 +275,8 @@ def medicalRecordsFees (directCosts : List Nat) : Nat := (directCosts.map medica
 theorem medicalRecordsFee_le (c : Nat) : medicalRecordsFee c ≤ pounds 100 := by
   simp only [medicalRecordsFee, pounds]; omega
 
-/-- r 45.62(2)(c): direct cost £50 → £88; direct cost £80 → capped at £100. -/
+/-- r 45.62(2)(c): a direct cost of £50 gives £88, and a direct cost of £80 is
+capped at £100. -/
 example : medicalRecordsFee (pounds 50) = pounds 88 := by decide
 example : medicalRecordsFee (pounds 80) = pounds 100 := by decide
 
@@ -285,7 +286,7 @@ theorem orthopaedic_max (i : MedicalItem) : medicalFee i ≤ medicalFee .orthopa
 
 /-! ### r 45.62(2) before 6 April 2025 (S.I. 2025/106 r 2(1))
 
-Source check: S.I. 2025/106 r 10 uprated every r 45.62(2) figure from
+S.I. 2025/106 r 10 uprated every r 45.62(2) figure from
 6 April 2025 (£180 → £226, £420 → £527, £360 → £451, records £30 → £38 and
 £80 → £100, addendum £50 → £63, Part 35 answers £80 → £100). By r 2(1) of
 that instrument the new figures apply only to claims where the claim
@@ -333,7 +334,8 @@ theorem medicalRecordsFeePre2025_le (c : Nat) :
 5 April 2025, £226 where sent on 6 April 2025. -/
 example : medicalFeeFor (Date.ofYMD 2025 4 5) .firstMedCoReport = pounds 180 := by decide
 example : medicalFeeFor (Date.ofYMD 2025 4 6) .firstMedCoReport = pounds 226 := by decide
-/-- Records with a £60 direct cost: capped at £80 (old) or £98 (new). -/
+/-- Records with a £60 direct cost: the fee is capped at £80 under the old
+figures and is £98 under the new. -/
 example : medicalRecordsFeeFor (Date.ofYMD 2024 12 1) (pounds 60) = pounds 80 := by decide
 example : medicalRecordsFeeFor (Date.ofYMD 2025 5 1) (pounds 60) = pounds 98 := by decide
 

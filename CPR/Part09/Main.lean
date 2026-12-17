@@ -18,11 +18,10 @@ rr 15.4–15.5 (`CPR.Part15`); their consequences from Part 12
 
 ## Source check
 
-Checked 14 December 2026 against legislation.gov.uk (SI 1998/3132, Part 9
-"up to date with all changes known to be in force on or before 14 December
-2026"; the "outstanding changes" box lists only S.I. 2026/97 insertions in
-Part 77). No differences of substance: the text of rr 9.1–9.2 is identical
-on both sites. The only amendment since 1999 is the omission of words at the
+On 14 December 2026 legislation.gov.uk (SI 1998/3132, Part 9) was "up to
+date with all changes known to be in force on or before 14 December 2026";
+the "outstanding changes" box listed only S.I. 2026/97 insertions in
+Part 77. The text of rr 9.1–9.2 is identical on both sites. The only amendment since 1999 is the omission of words at the
 end of r 9.2 (6.4.2010) by S.I. 2009/3390 r 8; no 2023–2026 instrument
 amends Part 9.
 -/
@@ -64,8 +63,8 @@ theorem no_default_before_particulars_plus_14 (c : Part12.Claim) (d t : Date)
   apply Part12.Claim.no_default_before_aos_deadline
   simp [Part12.Claim.aosDeadline, Part10.deadline, Part10.periodStart, hp, ht]
 
-/-- In particular, no default judgment while the defendant need not yet
-respond under r 9.1(2). -/
+/-- In particular, no default judgment can be entered while the defendant
+need not yet respond under r 9.1(2). -/
 theorem no_default_while_waiting (c : Part12.Claim) (t : Date)
     (h : needNotRespondYet c.particulars t) : ¬ c.mayObtainDefaultJudgment t := by
   cases hp : c.particulars with
@@ -93,7 +92,7 @@ admit, defend, or "do both, if he admits only part of the claim", or
 acknowledge service.
 
 Modelling choice: r 9.2 lists the defendant's first step. An acknowledgment
-of service does not shut out a later defence or admission (r 10.1(3),
+of service does not prevent a later defence or admission (r 10.1(3),
 r 15.4(1)(b)), so we do not treat (c) as exclusive of (a) and (b); the only
 combination ruled out is admitting the whole claim while defending it. -/
 abbrev Response.permitted (r : Response) : Prop :=

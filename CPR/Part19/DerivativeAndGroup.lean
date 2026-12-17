@@ -12,10 +12,9 @@ Part is in `CPR/Part19/Main.lean`. This file type-checks on its own (it does
 not import `Main`), and its names live in the sub-namespaces
 `CPR.Part19.Derivative` and `CPR.Part19.GLO` so the two files do not clash.
 
-Source check (14 December 2026, against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/19>, current to
-14 December 2026): rr 19.14–19.26 match the legislation.gov.uk text in
-substance. The one 2024–2026 change is to r 19.22(2)(d) (S.I. 2026/817 r 7,
+Source check: rr 19.14–19.26 as modelled here match in substance the
+legislation.gov.uk text (<https://www.legislation.gov.uk/uksi/1998/3132/part/19>,
+current to 14 December 2026). The one 2024–2026 change is to r 19.22(2)(d) (S.I. 2026/817 r 7,
 1 October 2026), reflected in `GLO.Venue`; see the note there and the
 `## Source check` section of `CPR/Part19/Main.lean`.
 -/
@@ -139,7 +138,8 @@ theorem oralHearing_deadline (cal : Calendar) (notified request : Date) :
   exact withinDaysAfter_long cal (by decide) _ _
 
 /-- r 19.15(12): if the application is not dismissed under s 261(2), the
-company must be made a respondent: the bar in r 19.15(3) lifts. -/
+company must be made a respondent, and the bar in r 19.15(3) no longer
+applies. -/
 def companyRespondentAfter (dismissedUnderS261_2 : Bool) : Bool := !dismissedUnderS261_2
 
 /-! ## rr 19.16–19.18: which procedure applies -/
@@ -362,8 +362,8 @@ def testOrderBinds (o s : Date) (courtOrdersOtherwise : Bool) : Bool :=
 def claimA : RegisteredClaim := ⟨Date.ofYMD 2024 1 10, none⟩
 def claimB : RegisteredClaim := ⟨Date.ofYMD 2024 9 1, none⟩
 
-/-- Judgment on a GLO issue on 1 June 2024: claim A (entered in January) is
-bound and may seek permission to appeal; claim B (entered in September) is
+/-- Judgment on a GLO issue is given on 1 June 2024. Claim A (entered in
+January) is bound and may seek permission to appeal; claim B (entered in September) is
 bound only as directed and may not appeal. -/
 example : effect claimA (Date.ofYMD 2024 6 1) false = .binding := by decide
 example : effect claimB (Date.ofYMD 2024 6 1) false = .asDirected := by decide
@@ -377,9 +377,9 @@ example : (Contents.mk true true true .countyCourt (some .presidentKBD)).valid =
 
 end GLO
 
-/-- Permission application dismissed on paper; claimant notified on Monday
-2 December 2024: a written request on 9 December is in time, on 10 December
-it is not. -/
+/-- A permission application is dismissed on paper, and the claimant is
+notified on Monday 2 December 2024. A written request on 9 December is in
+time; one on 10 December is not. -/
 example : Derivative.mayRequestOralHearing Calendar.englandWales (Date.ofYMD 2024 12 2)
     (Date.ofYMD 2024 12 9) true := by decide
 example : ¬ Derivative.mayRequestOralHearing Calendar.englandWales (Date.ofYMD 2024 12 2)

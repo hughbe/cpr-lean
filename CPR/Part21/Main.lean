@@ -31,7 +31,7 @@ corresponding-date rule of `Date.addMonths` (see `eighteenthBirthday`).
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/21> (up to date with all
 changes in force on or before 14 December 2026). The latest amendment to
 Part 21 shown there is of 1 October 2023 (S.I. 2023/572, rr 21.10(6) and
@@ -43,8 +43,8 @@ the justice.gov.uk text:
 * **r 21.12(7)** [QA r21-12-7]: legislation.gov.uk opens "Subject to
   paragraph (8)" (S.I. 2023/105 r 14(13)(f)); justice.gov.uk prints
   "(7) Subject to paragraph (7)", which pairs the new numbering with the old
-  cross-reference, so the paragraph refers to itself. Not a problem in the
-  rules. The caps apply together, as the official text requires
+  cross-reference, so the paragraph refers to itself. The legislation.gov.uk
+  text does not have this defect. The caps apply together, as the official text requires
   (`withinBothCaps`).
 * **r 21.12(8)** [QA r21-12-8-b]: the base for the 25% costs cap is general
   damages for PSLA plus damages for past financial loss "net of any sums
@@ -85,7 +85,8 @@ open Date Part02
 
 /-! ## r 21.1: scope and definitions -/
 
-/-- r 21.1(2)(b): a child is a person under 18. The day a person reaches 18.
+/-- r 21.1(2)(b): a child is a person under 18. `eighteenthBirthday dob` is the
+day on which a person born on `dob` reaches 18.
 
 Modelling choice: a person reaches 18 on the corresponding date 216
 calendar months after birth (`Date.addMonths`), so a person born on
@@ -274,7 +275,7 @@ litigation friend has no effect unless the court orders otherwise.
 Modelling choice: "any step" is read literally: it includes the steps that
 r 21.3(2)(b) allows without permission (issuing and serving the claim form),
 since r 21.3(2) is about permission and r 21.3(4) about effect; the court's
-power to "order otherwise" is what saves such steps. -/
+power to "order otherwise" is what gives such steps effect. -/
 def stepHasEffect (c : StepContext) (courtOrdersOtherwise : Bool) : Bool :=
   !c.ruleApplies || c.hasLitigationFriend || courtOrdersOtherwise
 
@@ -592,7 +593,7 @@ abbrev mayStayOrStrikeOut (cal : Calendar) (ceasedOn : Date) (servedOn : Option 
   noticeInTime cal ceasedOn servedOn = false ∧ ceasedOn.num + 28 < t.num
 
 /-- Serving the r 21.9(4) notice no later than 28 days after the appointment
-ceased keeps the party safe from r 21.9(6). -/
+ceased means that the r 21.9(6) power never arises. -/
 theorem notice_by_day_28_safe (cal : Calendar) (ceasedOn d t : Date)
     (h1 : ceasedOn.num ≤ d.num) (h2 : d.num ≤ ceasedOn.num + 28) :
     ¬ mayStayOrStrikeOut cal ceasedOn (some d) t := by
@@ -756,7 +757,7 @@ decision; an amount below £100,000 is outside r 21.11(9)(a). -/
 def mayRetainInCourtLiteral (amountPounds : Nat) (copDecided : Bool) : Bool :=
   decide (amountPounds < 100000) || (decide (100000 < amountPounds) && copDecided)
 
-/-- [QA r21-11-9-a-e] The two readings part only at exactly £100,000: a fund
+/-- [QA r21-11-9-a-e] The two readings differ only at exactly £100,000: a fund
 of that amount must go to the Court of Protection under (a), and, read
 literally, (e) does not let that court keep it in court. -/
 theorem retention_readings_differ :
@@ -864,8 +865,8 @@ r 21.12(7), the costs element stays within 25% of the net (a) + (b) damages. -/
 theorem direction_does_not_lift_costs_cap (s r g p cru c : Nat)
     (h : withinBothCaps s r true g p cru c) : 100 * c ≤ 25 * (g + p - cru) := h.2
 
-/-- £4,000 settlement: £3,000 PSLA, £1,000 past loss of which £400 is
-recoverable by the CRU. Costs of £900 are within the r 21.12(8) cap (25% of
+/-- A £4,000 settlement comprises £3,000 PSLA and £1,000 past loss, of which
+£400 is recoverable by the CRU. Costs of £900 are within the r 21.12(8) cap (25% of
 £3,600); £901 are not, even though £1,000 would be within 25% of the gross
 £4,000. -/
 example : withinCostsCapNet 300000 100000 40000 90000 := by decide
@@ -879,7 +880,8 @@ theorem small_sum_never_over_half (s r : Nat) (d : Bool) (hs : s ≤ 500000)
   have := h hs
   cases d <;> simp at this <;> omega
 
-/-- £4,000 awarded: £1,000 is recoverable without a direction, £1,001 is not. -/
+/-- Where £4,000 is awarded, £1,000 is recoverable without a direction and
+£1,001 is not. -/
 example : withinSmallSumCap 400000 100000 false := by decide
 example : ¬ withinSmallSumCap 400000 100100 false := by decide
 example : withinSmallSumCap 400000 200000 true := by decide
@@ -940,7 +942,8 @@ theorem guardian_ends_at_18 (g : GuardianGrounds) (dob t : Date)
 example : eighteenthBirthday (ofYMD 2007 3 14) = ofYMD 2025 3 14 := by decide
 example : isChildOn (ofYMD 2007 3 14) (ofYMD 2025 3 13) = true := by decide
 example : isChildOn (ofYMD 2007 3 14) (ofYMD 2025 3 14) = false := by decide
-/-- Born on 29 February 2008: 18 on 28 February 2026 (modelling choice). -/
+/-- A person born on 29 February 2008 reaches 18 on 28 February 2026
+(modelling choice). -/
 example : eighteenthBirthday (ofYMD 2008 2 29) = ofYMD 2026 2 28 := by decide
 
 /-- The litigation friend of a child born 14 March 2007 ceases to act on

@@ -14,8 +14,8 @@ rule-status table for the whole Part is in `CPR/Part36/Main.lean`.
 * Section II (rr 36.22–36.24): Part 36 offers in claims to which Section VI
   (fast track fixed costs), VII (intermediate track fixed costs) or VIII
   (noise-induced hearing loss) of Part 45 applies. The fixed sums come from
-  Tables 10–15 of Practice Direction 45, which are out of scope here: we
-  model a table abstractly as a stage function (which stage applies on a
+  Tables 10–15 of Practice Direction 45, which are out of scope here. The
+  model represents a table abstractly as a stage function (which stage applies on a
   given day) and a costs function (fixed costs for a stage and an amount),
   both monotone.
 * Section III (rr 36.25–36.31): Protocol offers in the Stage 3 Procedure
@@ -144,7 +144,7 @@ gives the claimant the r 36.23(1) entitlement at the date of acceptance,
 with no liability for the defendant's costs, as where the court finds the
 r 36.13(5) orders unjust [QA r36-23-5].
 
-Source check (legislation.gov.uk, 14 December 2026): r 36.23(4) applies
+On legislation.gov.uk (14 December 2026), r 36.23(4) applies
 where the claimant accepts the defendant's Protocol offer "after the date on
 which the claim leaves the Protocol"; unlike r 36.23(3) it is not limited to
 acceptance after the relevant period. It is therefore tested before the
@@ -169,9 +169,9 @@ def FixedAcceptance.outcome (t : FixedTable) (a : FixedAcceptance) : FixedOutcom
     ⟨c, defendantFixed t a.accepted a.amount c (t.stageAt a.expiry == t.stageAt a.accepted)⟩  -- (3), (8), (9)
 
 /-- **r 36.23(1)**: acceptance within the relevant period gives the claimant
-the fixed costs for the stage reached at acceptance and costs nothing
-(Source check: unless r 36.23(4) applies to a Protocol offer accepted after
-the claim left the Protocol, hence the hypothesis `hp`). -/
+the fixed costs for the stage reached at acceptance and leaves the claimant
+liable for no costs, unless r 36.23(4) applies to a Protocol offer accepted
+after the claim left the Protocol (hence the hypothesis `hp`). -/
 theorem fixed_within_period (t : FixedTable) (a : FixedAcceptance) (h : a.accepted ≤ a.expiry)
     (hp : a.protocolOfferAfterLeaving = false) :
     a.outcome t = ⟨t.at_ a.accepted a.amount, 0⟩ := by
@@ -252,7 +252,7 @@ theorem fixed_claimant_ge (t : FixedTable) (j : FixedJudgment) :
   unfold FixedJudgment.claimantEnhancedTotal; omega
 
 /-- **r 36.24(2), (9)**: when the claimant fails to beat a defendant's offer,
-the claimant's fixed costs are frozen at expiry and the defendant's costs are
+the claimant's fixed costs are those for the stage at expiry and the defendant's costs are
 the difference up to judgment: together they never exceed the fixed costs at
 judgment. -/
 theorem fixed_defendant_split (t : FixedTable) (j : FixedJudgment) (hp : j.protocolOfferNotBeaten = false)
@@ -404,12 +404,12 @@ example : protocolOrder Calendar.englandWales exProtocol 280000 0 50000 100000 =
 /-- Judgment £4,000: between the offers; the defendant pays r 45.30 costs. -/
 example : protocolOrder Calendar.englandWales exProtocol 400000 0 50000 100000 = .defendantPays 100000 := by
   decide
-/-- Judgment £5,000: the claimant's offer is matched; enhanced
-consequences with an additional amount of £500. -/
+/-- Judgment £5,000: the claimant's offer is matched, so the r 36.30(4)
+order (`enhanced`) applies, with an additional amount of £500. -/
 example : protocolOrder Calendar.englandWales exProtocol 500000 0 50000 100000 =
     .enhanced (some (Date.ofYMD 2026 12 29)) 100000 50000 := by decide
 
-/-- A two-stage toy table (stage 0 before 1 June 2024, stage 1 from then;
+/-- A two-stage example table (stage 0 before 1 June 2024, stage 1 from then;
 £1,000 and £2,500), for the Section II rules. -/
 def toyTable : FixedTable where
   stageAt d := if d.num < (Date.ofYMD 2024 6 1).num then 0 else 1
@@ -437,13 +437,13 @@ example : FixedAcceptance.outcome toyTable
       amount := 1000000 } = ⟨100000, 100000⟩ := by decide
 
 /-- r 36.23(5): soft tissue claim, report received 10 February 2024, offer
-made earlier; acceptance on 1 March (20 days after) — (3) has no effect. -/
+made earlier; acceptance on 1 March (20 days after), so (3) has no effect. -/
 example : FixedAcceptance.outcome toyTable
     { byDefendantOffer := true, accepted := Date.ofYMD 2024 3 1, expiry := Date.ofYMD 2024 2 1,
       amount := 1000000, softTissueEarlyOffer := true,
       reportReceived := some (Date.ofYMD 2024 2 10) } = ⟨100000, 0⟩ := by decide
 
-/-- r 36.23(4) (Source check): the defendant's Protocol offer accepted after
+/-- r 36.23(4): the defendant's Protocol offer accepted after
 the claim left the Protocol but on 1 February 2024, within a relevant period
 ending that day: the claimant has only the Stage 1 and 2 costs (£800 here)
 and the defendant the stage-at-acceptance costs less that sum. -/

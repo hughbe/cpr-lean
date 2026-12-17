@@ -10,7 +10,7 @@ Sources:
 * <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part66>
   (page "Updated: Thursday, 6 April 2023").
 
-Differences: none of substance. justice.gov.uk prints r 66.6(1)(b) as
+There are no differences of substance. justice.gov.uk prints r 66.6(1)(b) as
 "Omitted" where legislation.gov.uk shows it as omitted (22 April 2014), and
 ends (a) with "; and;"; otherwise only footnotes and amendment markers
 differ [QA b3-part66].
@@ -23,7 +23,7 @@ differ [QA b3-part66].
   `SequestrationSource`, `r66_7_1_c_bars_nothing`.
 
 Part 66 itself says nothing about default or summary judgment: those
-restrictions are in r 12.4(5) and r 24.4(2), which both borrow the
+restrictions are in r 12.4(5) and r 24.4(2), which both use the
 r 66.1(2) definition of "civil proceedings against the Crown". This file
 connects them to that definition. **Note:** neither rule requires the
 court's *permission* for default judgment against the Crown: r 12.4(5)
@@ -133,7 +133,7 @@ namespace CrossClaim
 Modelling choice: paras (1) and (2) bind "the defendant" in a claim by the
 Crown; paras (3) and (4) are not limited to any party and are read as
 applying to whoever makes the counterclaim or additional claim or raises the
-set-off. Paras (1) and (2) admit no permission. -/
+set-off. The bars in paras (1) and (2) cannot be lifted by permission. -/
 abbrev mayRaise (c : CrossClaim) : Prop :=
   ¬ (c.claimByCrown = true ∧ c.byDefendant = true ∧ c.crownClaimForTaxes = true)
     ∧ ¬ (c.claimByCrown = true ∧ c.byDefendant = true ∧ c.basedOnTaxRepayment = true)
@@ -152,8 +152,8 @@ theorem tax_repayment_barred (c : CrossClaim) (h1 : c.claimByCrown = true)
     (h2 : c.byDefendant = true) (h3 : c.basedOnTaxRepayment = true) : ¬ c.mayRaise :=
   fun h => h.2.1 ⟨h1, h2, h3⟩
 
-/-- r 66.4(3): in Attorney-General proceedings no cross-claim without
-permission. -/
+/-- r 66.4(3): in Attorney-General proceedings no cross-claim may be made
+or raised without permission. -/
 theorem attorney_general_needs_permission (c : CrossClaim) (h : c.name = .attorneyGeneral)
     (hp : c.permission = false) : ¬ c.mayRaise := by
   rintro ⟨-, -, h3, -⟩
@@ -176,8 +176,9 @@ theorem related_department_free (c : CrossClaim) (h : c.name = .department true)
   · intro h'; rw [h] at h'; cases h'
   · intro h'; rw [h] at h'; cases h'
 
-/-- Permission cures (3) and (4) but never (1) or (2): with permission, a
-cross-claim may be raised iff neither tax bar applies. -/
+/-- Permission removes the bars in (3) and (4) but never those in (1) or (2).
+With permission, a cross-claim may be raised if and only if neither tax bar
+applies. -/
 theorem with_permission_iff (c : CrossClaim) (hp : c.permission = true) :
     c.mayRaise ↔
       ¬ (c.claimByCrown = true ∧ c.byDefendant = true ∧ c.crownClaimForTaxes = true)
@@ -267,7 +268,7 @@ theorem no_execution_against_crown (r : Respondent) (f : Forum)
   rcases hn with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
 
 /-- An order against an officer personally is not an "order against the
-Crown", so r 66.6 does not shield it. -/
+Crown", so r 66.6 does not apply to it. -/
 theorem officer_personally_unaffected (p : Provision) (f : Forum) :
     available p .other f = true := by
   simp [available, isOrderAgainstCrown]
@@ -329,7 +330,7 @@ def r66_7_1_c_bars (src : SequestrationSource) (m : CrownMoney) : Bool :=
   src == .rscOrder45 && m.isDueFromCrown
 
 /-- [QA r66-7-1-c] Read literally, r 66.7(1)(c) bars only sequestration under
-a provision that no longer exists, so the bar attaches to nothing. -/
+a provision that no longer exists, so the bar has nothing to apply to. -/
 theorem r66_7_1_c_bars_nothing (src : SequestrationSource) (m : CrownMoney)
     (h : r66_7_1_c_bars src m = true) : src.inForce = false := by
   cases src <;> simp_all [r66_7_1_c_bars, SequestrationSource.inForce]
@@ -458,7 +459,7 @@ section Examples
 
 private def ymd := Date.ofYMD
 
-/-- A s 27 application listed for Monday 18 January 2027: notice must be
+/-- For a s 27 application listed for Monday 18 January 2027, notice must be
 served on the Crown and the person restrained by Sunday 10 January. -/
 private def s27 (c p : Date) : Section27Application :=
   ⟨Calendar.englandWales, true, true, true, false, false, some c, some p, ymd 2027 1 18⟩
@@ -467,7 +468,7 @@ example : (s27 (ymd 2027 1 10) (ymd 2027 1 8)).ok := by decide
 example : ¬ (s27 (ymd 2027 1 11) (ymd 2027 1 8)).ok := by decide
 
 /-- A taxpayer sued by HMRC (a department) for unpaid VAT cannot set off a
-repayment claim, whatever the court thinks. -/
+repayment claim, even with the court's permission. -/
 example : ¬ (⟨true, true, true, true, .department true, true⟩ : CrossClaim).mayRaise := by decide
 
 /-- A contractor sued by a department over a building contract may

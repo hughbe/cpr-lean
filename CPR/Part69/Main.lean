@@ -9,7 +9,7 @@ Sources:
 * <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part69>
   (page "Updated: Monday, 30 January 2017").
 
-Differences: none in the rule text.
+There are no differences in the rule text.
 
 This file imports `CPR.Part66.Main` for the Crown restrictions on receivers
 (r 66.6(1)(a): Part 69 does not apply to orders against the Crown;
@@ -84,12 +84,13 @@ abbrev mayAppoint (a : Appointment) : Prop :=
 theorem body_never (a : Appointment) (h : a.appointee = .body) : ¬ a.mayAppoint := by
   rintro ⟨h', -⟩; rw [h] at h'; cases h'
 
-/-- r 69.2(1): the stage of the proceedings never stands in the way. -/
+/-- r 69.2(1): if the court may appoint a receiver at one stage of the
+proceedings, it may appoint one at any other stage. -/
 theorem any_stage (a : Appointment) (s : Stage) (h : a.mayAppoint) :
     ({ a with stage := s }).mayAppoint := h
 
-/-- r 66.7(1)(b): no receiver over money due (or accruing, or alleged to be
-due or accruing) from the Crown. -/
+/-- r 66.7(1)(b): no receiver may be appointed over money due (or accruing,
+or alleged to be due or accruing) from the Crown. -/
 theorem not_over_crown_money (a : Appointment) (h : a.crownMoney.isDueFromCrown = true) :
     ¬ a.mayAppoint := by
   rintro ⟨-, h', -⟩
@@ -97,7 +98,7 @@ theorem not_over_crown_money (a : Appointment) (h : a.crownMoney.isDueFromCrown 
   rw [h] at h'; cases h'
 
 /-- r 66.6(1)(a): Part 69 does not apply to an order against the Crown, so no
-receiver by way of enforcing one. -/
+receiver may be appointed by way of enforcing one. -/
 theorem not_against_crown (a : Appointment) (r : Part66.Respondent) (f : Part66.Forum)
     (he : a.enforcing = some (r, f)) (hc : Part66.isOrderAgainstCrown r f = true) :
     ¬ a.mayAppoint := by
@@ -130,7 +131,8 @@ structure Application where
 
 abbrev Application.ok (a : Application) : Prop := a.writtenEvidence = true
 
-/-- r 69.3(a): going without notice is never itself a defect. -/
+/-- r 69.3(a): making the application without notice is never itself a
+defect. -/
 theorem without_notice_fine (a : Application) (h : a.ok) : ({ a with withoutNotice := true }).ok := h
 
 /-! ## r 69.4: service of the order -/
@@ -217,7 +219,8 @@ theorem complied_safe (s : Security) (d c : Date) (hd : s.dueBy = some d)
   rw [hd] at hd'; cases hd'
   exact hn ⟨c, hc, hle⟩
 
-/-- No direction, no security ground. -/
+/-- If the court has not directed a date for security, there is no security
+ground for termination. -/
 theorem no_direction_no_ground (s : Security) (h : s.dueBy = none) (t : Date) :
     ¬ s.terminationGround t := by
   rintro ⟨d, hd, -⟩; rw [h] at hd; cases hd
@@ -249,7 +252,8 @@ remuneration. -/
 abbrev Remuneration.mayRecover (r : Remuneration) : Prop :=
   r.courtDirects = true ∧ r.basisSpecified = true ∧ (r.amountForCourt = true → r.determined = true)
 
-/-- r 69.7(1): no direction, no fee. -/
+/-- r 69.7(1): without a direction from the court, the receiver may not
+recover remuneration. -/
 theorem no_direction_no_fee (r : Remuneration) (h : r.courtDirects = false) : ¬ r.mayRecover := by
   rintro ⟨h', -⟩; rw [h] at h'; cases h'
 
@@ -338,7 +342,7 @@ theorem late_objection (o : Objection) (h : o.accountsServed.num + 14 < o.notice
     ¬ o.inTime := fun h' => by have := inTime_deadline o h'; omega
 
 /-- r 69.8(3)(c), (5): a receiver who does nothing for 14 days after
-receiving the notice exposes himself to a party's application. -/
+receiving the notice may face an application by a party under r 69.8(5). -/
 theorem silence_lets_party_apply (o : Objection) (h : o.inTime) (ha : o.acceptedOn = none)
     (hp : o.appliedOn = none) (today : Date) (ht : o.noticeReceived.num + 14 < today.num) :
     o.partyMayApply today := by
@@ -352,7 +356,7 @@ theorem no_party_application_within_14_days (o : Objection) (today : Date)
   rintro ⟨-, h, -⟩; omega
 
 /-- r 69.8(3)(c), (5): a receiver who applies for examination within 14 days
-of receipt shuts out a party's r 69.8(5) application. -/
+of receipt prevents a party from applying under r 69.8(5). -/
 theorem prompt_application_shuts_out (o : Objection) (d : Date) (hp : o.appliedOn = some d)
     (hd : o.noticeReceived.num ≤ d.num) (hd' : d.num ≤ o.noticeReceived.num + 14)
     (today : Date) : ¬ o.partyMayApply today := by
@@ -425,8 +429,8 @@ section Examples
 
 private def ymd := Date.ofYMD
 
-/-- Accounts served on Monday 1 February 2027: an objection may be served
-up to Monday 15 February; if received that day, the receiver has until
+/-- If the accounts are served on Monday 1 February 2027, an objection may be
+served up to Monday 15 February; if received that day, the receiver has until
 Monday 1 March 2027 to accept it or apply; if he does neither, a party may
 apply for an examination from Tuesday 2 March. -/
 private def obj (served : Date) (applied : Option Date) : Objection :=

@@ -15,7 +15,7 @@ import CPR.Part07.Rest
 
 Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/58> (stated to be
 up to date with all changes in force on or before 14 December 2026; this is
-the text modelled) cross-checked against
+the text modelled) compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part58>
 (page "Updated: Sunday, 1 October 2023", although it already contains the
 r 58.16 inserted from 1 October 2026 by S.I. 2026/817).
@@ -171,7 +171,7 @@ structure Transfer where
 /-- r 58.4(2): r 30.5 applies, except that a Commercial Court judge may
 order a claim to be transferred to any other specialist list.
 (legislation.gov.uk prints "[Rule 30.5 applies] applies to claims in the
-commercial list", the second "applies" left over from the words
+commercial list", the second "applies" left over from the words that
 S.I. 2005/3515, r 14, replaced [QA r58-4-2].)
 
 Modelling choice: the exception is read as a free-standing power, not
@@ -340,15 +340,15 @@ theorem jurisdiction_general_in_time (cal : Calendar) (aos d : Date)
   have := jurisdiction_fourteen_more aos
   omega
 
-/-- r 58.7(3): must the claimant serve particulars before the hearing of the
-jurisdiction application? Not if the acknowledgment indicates an intention
-to dispute jurisdiction. -/
+/-- r 58.7(3): whether the claimant must serve particulars before the hearing
+of the jurisdiction application. It need not if the acknowledgment indicates
+an intention to dispute jurisdiction. -/
 def particularsRequiredBeforeHearing (aosDisputesJurisdiction : Bool) : Bool :=
   !aosDisputesJurisdiction
 
 /-! ## r 58.8: default judgment
 
-We reuse `Part12.Claim`. Only the acknowledgment deadline changes: under
+The model reuses `Part12.Claim`. Only the acknowledgment deadline changes: under
 r 58.6(2) it runs from service of the claim form, and by r 58.8(1) the
 claimant need not serve particulars before obtaining judgment in default of
 acknowledgment. The defence deadline is `Part12.Claim.defenceDeadline` (the
@@ -476,13 +476,13 @@ theorem part_admitter_needs_no_permission :
     permissionToWithdrawRequired 100000000 40000000 = false ∧
       permissionToWithdrawRequired 100000000 100000000 = true := by decide
 
-/-- The lighter regime holds for every part admission. -/
+/-- r 14.2(11) does not apply to any part admission of a specified sum. -/
 theorem part_admission_no_r14_2_11 (claimed admitted : Nat) (h : partAdmission claimed admitted) :
     permissionToWithdrawRequired claimed admitted = false := by
   simp [permissionToWithdrawRequired, h]
 
-/-- r 58.9: may the claimant file a *request* for judgment (r 14.2(4))?
-Not on a part admission of a specified sum: r 14.2 does not apply, and the
+/-- r 58.9: whether the claimant may file a *request* for judgment
+(r 14.2(4)). It may not on a part admission of a specified sum: r 14.2 does not apply, and the
 claimant must apply under Part 14.
 
 Modelling choice: the disapplication in r 58.9 is confined to the case the
@@ -651,8 +651,8 @@ example : part29Applies "29.5" = true ∧ part29Applies "29.6" = false ∧
 the date for return of a pre-trial check list is not a protected date. -/
 def protectedInList (e : Part29.ProtectedEvent) : Bool := e != .checklistReturn
 
-/-- r 29.5(2) as applied: would the agreed date make it necessary to vary a
-protected date? -/
+/-- r 29.5(2) as applied: whether the agreed date would make it necessary to
+vary a protected date. -/
 def requiresProtectedChange (tt : Part29.Timetable) (s : Part29.Step) (d : Date) : Bool :=
   s.mustPrecede.any (fun c => protectedInList c.1 && Part29.breaches tt d c)
 
@@ -696,8 +696,9 @@ theorem trial_still_protected (tt : Part29.Timetable) (e : Part29.ProtectedEvent
   rintro ⟨h, -⟩
   cases e <;> simp_all [protectedInList]
 
-/-- The difference: a step that must be done by the check-list date can be
-moved past it by agreement in the commercial list, but not under r 29.5. -/
+/-- The two regimes differ in one case. A step that must be done by the
+check-list date can be moved past it by agreement in the commercial list,
+but not under r 29.5. -/
 example :
     let tt : Part29.Timetable :=
       ⟨none, none, some (ofYMD 2026 6 1), some (ofYMD 2026 9 7), none⟩

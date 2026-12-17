@@ -255,8 +255,8 @@ response period. -/
 abbrev furtherEvidenceApplicationInTime (cal : Calendar) (expiry d : Date) : Prop :=
   withinDaysAfter cal 10 expiry d
 
-/-- r 77.12(3): further evidence served on the defendant within 4 days of
-filing it. A period of 4 days, so r 2.8(4) excludes weekends and bank
+/-- r 77.12(3): further evidence is served on the defendant within 4 days of
+filing it. The period is 4 days, so r 2.8(4) excludes weekends and bank
 holidays. -/
 abbrev furtherEvidenceServiceInTime (cal : Calendar) (filed d : Date) : Prop :=
   withinDaysAfter cal 4 filed d
@@ -273,9 +273,9 @@ theorem determinationPermitted_iff (cal : Calendar) (expiry d : Date) :
   simp only [determinationPermitted, withinDaysAfter_long cal (by decide : 5 < 10)]
   omega
 
-/-- rr 77.12(1) and 77.13(2) dovetail: on any day on which the claimant may
-still apply to file further evidence, the application to quash cannot be
-determined. -/
+/-- On any day on which the claimant may still apply to file further evidence
+under r 77.12(1), the application to quash cannot be determined
+(r 77.13(2)). -/
 theorem no_determination_while_further_evidence_possible (cal : Calendar) (expiry d : Date)
     (h : furtherEvidenceApplicationInTime cal expiry d) : ¬ determinationPermitted cal expiry d :=
   fun ⟨_, h'⟩ => h' h
@@ -339,8 +339,9 @@ abbrev mayDismissHearingApplication (cal : Calendar) (h : HearingApplication)
     ¬ withinDaysAfter cal 7 filed today ∧ filed.num ≤ today.num
 
 /-- An applicant who never files a certificate of service cannot get the
-application for a hearing determined under r 77.14(4); r 77.14(5) is then
-the only route, and it leads to dismissal. -/
+application for a hearing determined under r 77.14(4). The only provision
+that then applies is r 77.14(5), under which the court may dismiss the
+application. -/
 theorem no_certificate_no_determination (h : HearingApplication)
     (hc : h.certificateOfServiceFiled = false) : ¬ h.mayDetermine := by
   rintro ⟨h', -⟩
@@ -362,12 +363,12 @@ section Examples
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- Certificate under s 54(2) issued 1 June 2026: the application must be
-made by 29 June 2026. -/
+/-- A certificate under s 54(2) is issued on 1 June 2026, so the application
+must be made by 29 June 2026. -/
 example : applicationInTime ew (ymd 2026 6 1) (ymd 2026 6 29) := by decide
 example : ¬ applicationInTime ew (ymd 2026 6 1) (ymd 2026 6 30) := by decide
 
-/-- Claim form served on the acquitted person on Monday 6 July 2026. The
+/-- The claim form is served on the acquitted person on Monday 6 July 2026. The
 response period expires on 3 August; further evidence may be sought until
 13 August; a hearing may be sought until 10 August; the earliest
 determination is 14 August. -/

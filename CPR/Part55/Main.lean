@@ -89,14 +89,14 @@ but is modelled as printed.
 
 ## Source check
 
-Checked 14 December 2026 against the legislation.gov.uk revised text of
-Part 55 ("up to date with all changes known to be in force on or before
+On 14 December 2026 the legislation.gov.uk revised text of Part 55 was
+marked "up to date with all changes known to be in force on or before
 12 December 2026"; the "outstanding changes" box lists only rr 77.1A(c) and
-77.2A, S.I. 2026/97, which are not in Part 55). The latest amendment to
+77.2A, S.I. 2026/97, which are not in Part 55. The latest amendment to
 Part 55 recorded there takes effect on 1 October 2023 (S.I. 2023/572 and
-2023/788), and the justice.gov.uk page already has it. **No differences of
-substance in the rule text** other than the two justice.gov.uk errors noted
-below (r 55.11(1)(b) and r 55.41(c)(iv)). Points noted:
+2023/788), and the justice.gov.uk page includes it. There are no differences
+of substance in the rule text other than the two justice.gov.uk errors listed
+below (r 55.11(1)(b) and r 55.41(c)(iv)). The points of difference are:
 
 * r 55.10A is in the body on both sites but missing from the table of
   contents on legislation.gov.uk, which goes from "Possession claims
@@ -133,7 +133,7 @@ below (r 55.11(1)(b) and r 55.41(c)(iv)). Points noted:
   [QA r55-a1-r55-29] (`stayEnds`, `stay_spent`).
 * **Renters' Rights Act 2025.** No CPR amendment made in 2025 or 2026
   (S.I. 2025/106, 2025/893, 2025/1229, 2026/97, 2026/817) amends Part 55.
-  No such amendment has been made and not yet brought into force, and none
+  No amendment to Part 55 has been made that is not yet in force, and none
   appears among the outstanding changes. Section II (accelerated possession
   under s 21 Housing Act 1988) is therefore unchanged in the Rules. The
   statute behind it has changed: s 2(b) of the 2025 Act (omitting the
@@ -144,9 +144,9 @@ below (r 55.11(1)(b) and r 55.41(c)(iv)). Points noted:
   (`S21Facts`, `rraPermitsS21Claim`, `Claim.maySectionIIInForce`):
   for English private-sector tenancies no new s 21 claim can be started
   after 31 July 2026 (the end of the three months beginning with 1 May 2026:
-  Sch 6 para 4). Section II does not signpost this [QA part55-section2]. Its
-  commencement for social housing assured tenancies
-  has not been made, and is recorded as not yet in force.
+  Sch 6 para 4). Section II does not mention this [QA part55-section2]. Section 2(b)
+  has not been brought into force for social housing assured tenancies, and
+  the model treats it as not in force for them.
   Possession-claim PD changes (PD 55A/55B) are out of scope.
 * Renting Homes (Wales) Sections IV–V: no amendment since 1 December 2022
   other than r 55.32(2), r 55.36(3)(a) and r 55.37 (October 2023), already
@@ -362,8 +362,8 @@ abbrev hearingDateOk (cal : Calendar) (issued hearing : Date) : Prop :=
   atLeastDaysAfter cal 28 issued hearing
 
 /-- r 55.5(3)(b): "the standard period between the issue of the claim form
-and the hearing will be not more than 8 weeks". A standard, not a condition
-of validity: the court may list outside it. -/
+and the hearing will be not more than 8 weeks". It is a standard, not a
+condition of validity, so the court may list the hearing outside it. -/
 abbrev withinStandardPeriod (issued hearing : Date) : Prop :=
   hearing.num ≤ issued.num + 8 * 7
 
@@ -505,7 +505,8 @@ abbrev Response.costsMayReflectLateDefence (r : Response) : Prop :=
   r.againstTrespassers = false ∧
     ¬ (r.defenceFiledOn.any (·.num ≤ (defenceDeadline r.claimFormServed r.defenceExtension).num))
 
-/-- A trespasser who files nothing suffers no r 55.7(3) costs point. -/
+/-- In a claim against trespassers, r 55.7(3) never lets the court take a
+failure to file a defence into account on costs. -/
 theorem trespasser_no_costs_point (r : Response) (h : r.againstTrespassers = true) :
     ¬ r.costsMayReflectLateDefence := by
   rintro ⟨h', -⟩; simp_all
@@ -834,7 +835,8 @@ structure Scope where
   rentingHomesPossessionClaim : Bool
   /-- (2)(b) the claimant uses the accelerated procedure of Section V. -/
   usesSectionV : Bool
-  /-- (2)(c) an extended possession order (s 65) may be sought: irrelevant. -/
+  /-- (2)(c) an extended possession order (s 65) may be sought. This does not
+  affect whether Section IV must be used. -/
   extendedPossessionOrderPossible : Bool
   deriving DecidableEq, Repr
 
@@ -923,8 +925,9 @@ def smallClaimsCosts (allPartiesAgree orderedR27_14 : Bool) : SmallClaimsCosts :
 /-! r 55.38: a practice direction may provide for electronic issue of
 Renting Homes possession claims (as r 55.10A). Structural. -/
 
-/-- Issued Tuesday 1 December 2026: earliest hearing Wednesday 30 December 2026; with
-that hearing, service by Tuesday 8 December 2026. -/
+/-- Issued Tuesday 1 December 2026: the earliest hearing is Wednesday
+30 December 2026, and for that hearing the claim form must be served by
+Tuesday 8 December 2026. -/
 example : hearingDateOk Calendar.englandWales (Date.ofYMD 2026 12 1) (Date.ofYMD 2026 12 30) ∧
     ¬ hearingDateOk Calendar.englandWales (Date.ofYMD 2026 12 1) (Date.ofYMD 2026 12 29) ∧
     serviceInTime Calendar.englandWales (Date.ofYMD 2026 12 30) (Date.ofYMD 2026 12 8) ∧

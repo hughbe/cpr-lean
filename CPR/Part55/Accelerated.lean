@@ -15,7 +15,7 @@ Part 55 is in `CPR/Part55/Main.lean`; this file type-checks on its own.
 * Section V (rr 55.39–55.48): Renting Homes (Wales) accelerated possession
   claims of dwellings let on a standard contract.
 
-Both run on paper: the court serves the claim form by post, the defendant
+Both are decided on the papers: the court serves the claim form by post, the defendant
 has 14 days after service to file a defence, the court refers the papers to
 a judge (or, if no defence comes, the claimant requests an order), and the
 judge makes a possession order without a hearing unless one of the listed
@@ -151,8 +151,8 @@ example : (sample (Date.ofYMD 1997 2 28)).maySectionII := by decide
 example : ¬ (sample (Date.ofYMD 1997 2 27)).maySectionII := by decide
 
 /-- r 55.11(2): the claim may be brought in any County Court hearing centre
-and is issued there. (Contrast r 55.3(1)(c): it is not sent on to the local
-hearing centre at issue; only if a hearing is directed, r 55.16(1A).) -/
+and is issued there. (Contrast r 55.3(1)(c): the claim is not sent on to the local
+hearing centre at issue, but only if a hearing is directed (r 55.16(1A)).) -/
 def issuingCentre {α : Type} (broughtAt : α) : α := broughtAt
 
 /-! ## r 55.13: the claim form -/
@@ -200,8 +200,8 @@ def defenceDeadlineFromPosting (cal : Calendar) (posted : Date) : Option Date :=
 
 /-- Posted on Tuesday 23 December 2025: deemed served Monday 29 December
 (Christmas, Boxing Day and the weekend are not business days), so the defence
-is due by Monday 12 January 2026. Posted Monday 2 March 2026: served
-Wednesday 4 March, defence due Wednesday 18 March. -/
+is due by Monday 12 January 2026. Posted on Monday 2 March 2026: deemed
+served Wednesday 4 March, so the defence is due by Wednesday 18 March. -/
 example : defenceDeadlineFromPosting Calendar.englandWales (Date.ofYMD 2025 12 23)
       = some (Date.ofYMD 2026 1 12) ∧
     defenceDeadlineFromPosting Calendar.englandWales (Date.ofYMD 2026 3 2)
@@ -218,7 +218,7 @@ theorem defence_at_least_16_days_after_posting (cal : Calendar) (p d : Date)
 
 /-! ## r 55.15: referral to a judge; request; stay -/
 
-/-- The paper progress of an accelerated claim (Section II or V). -/
+/-- The progress of an accelerated claim (Section II or V) on the papers. -/
 structure Progress where
   /-- Date of service of the claim form. -/
   served : Date
@@ -244,7 +244,7 @@ Modelling choice: a late defence filed before the request blocks a request
 abbrev mayRequest (p : Progress) (t : Date) : Prop :=
   p.deadline.num < t.num ∧ filedBy p.defenceFiledOn t = false
 
-/-- The request actually filed (if any) was one r 55.15(2) permits. -/
+/-- The request filed (if any) was one that r 55.15(2) permits. -/
 def requestValid (p : Progress) : Bool :=
   p.requestFiledOn.any (fun r => decide (p.mayRequest r))
 
@@ -395,7 +395,7 @@ theorem must_order_possession (f : Findings) (h1 : f.satisfiedServed = true)
     (h : f.permitted o) : o = .possessionOrder := by
   cases o <;> simp_all [Findings.permitted]
 
-/-- Some outcome is always open: the judge is never left without a course. -/
+/-- On any findings, at least one outcome is open to the judge. -/
 theorem some_outcome (f : Findings) : ∃ o, f.permitted o := by
   by_cases h3 : f.noReasonableGrounds = true
   · exact ⟨.strikeOut, h3⟩
@@ -513,13 +513,14 @@ rules in Sch 6 paras 3–4 to the 2025 Act are:
 
 So by 14 December 2026 the accelerated procedure can no longer be started
 for an English private-sector tenancy. It remains available for English
-social housing assured shorthold tenancies (not yet commenced; no
-commencement regulations for them had been made by 14 December 2026) and for
+social housing assured shorthold tenancies (the abolition of s 21 is not in
+force for them, and no commencement regulations for them had been made by
+14 December 2026) and for
 claims requested in time under the transitional provisions. Later
 commencement regulations (S.I. 2026/638, 2026/1231) do not affect s 21.
 
 This block is statutory context, not CPR text. [QA part55-section2]
-Section II is unchanged and does not signpost the change: r 55.11(1)(a)
+Section II is unchanged and does not mention the change: r 55.11(1)(a)
 still opens the procedure where "the claim is brought under section 21 of
 the 1988 Act to recover possession of residential property let under an
 assured shorthold tenancy", although since 1 August 2026 no such claim can be
@@ -545,7 +546,7 @@ that day and ends on the day before the corresponding date in the n-th
 month after it (the corresponding date rule used throughout the project,
 via `Date.addMonths`).
 
-It is `Date.lastDayOfMonthsBeginning`, which ends a period beginning on a day with
+This definition is `Date.lastDayOfMonthsBeginning`, which ends a period beginning on a day with
 no corresponding date (e.g. 29 February) on the last day of the later month,
 not the day before it. -/
 def lastDayOfMonthsBeginning (d : Date) (n : Nat) : Date := Date.lastDayOfMonthsBeginning d n
@@ -731,14 +732,14 @@ s 186 (end of fixed term) claim. -/
 example : ¬ (Claim.mk .s186 true true [173]).maySectionV ∧ (Claim.mk .s178 true true [173]).maySectionV := by
   decide
 
-/-- r 55.40(2)–(4): any County Court hearing centre, issued there, and (unlike
-Section II) sent on after issue to the hearing centre serving the address of
-the dwelling. Returns (issuing centre, centre that handles the claim). -/
+/-- r 55.40(2)–(4): the claim may be made at any County Court hearing centre,
+is issued there, and (unlike Section II) is sent on after issue to the hearing
+centre serving the address of the dwelling. Returns (issuing centre, centre that handles the claim). -/
 def centres {α : Type} [DecidableEq α] (madeAt servingAddress : α) : α × α :=
   (madeAt, if madeAt = servingAddress then madeAt else servingAddress)
 
-/-- r 55.42: claim form as r 55.13 (all information and documents the form
-requires); served by the court by first class post. -/
+/-- r 55.42: the claim form is as under r 55.13 (all information and documents
+the form requires), and the court serves it by first class post. -/
 abbrev ClaimForm := Accelerated.ClaimForm
 
 /-- r 55.43: defence within 14 days after service, as r 55.14. -/
@@ -778,8 +779,8 @@ structure Findings where
   deriving DecidableEq, Repr
 
 /-- r 55.45(3): the issues that call for a hearing.
-(b) bites only on claims under s 178 or s 199; (c) on claims under any of
-the five sections.
+(b) applies only to claims under s 178 or s 199, and (c) to claims under any
+of the five sections.
 
 [QA r55-45] The list in (3) has no "or" between (b) and (c) (it ends
 "...under section 217 of the 2016 Act;" and goes on "(c) the claim is a

@@ -358,7 +358,8 @@ abbrev FurtherInfoApplication.mayOrder (a : FurtherInfoApplication) : Prop :=
   a.byClaimantOrSA = true ∧ a.statesInformation = true ∧ a.statesNecessity = true ∧
     a.necessary = true ∧ a.proportionate = true
 
-/-- Necessity alone is not enough: disproportionate requests fail. -/
+/-- Necessity alone is not enough: the court may not order information that
+cannot be provided without disproportionate cost, time or effort. -/
 theorem disproportionate_refused (a : FurtherInfoApplication) (h : a.proportionate = false) :
     ¬ a.mayOrder := by
   rintro ⟨-, -, -, -, h'⟩
@@ -419,7 +420,8 @@ abbrev notificationNoticeInTime (cal : Calendar) (claimFormServed d : Date) : Pr
   withinDaysAfter cal 14 claimFormServed d
 
 /-- The r 79.31(2) deadline is exactly the Part 8 acknowledgment deadline
-(r 8.3(1)(a)): the notice rides on the acknowledgment. -/
+(r 8.3(1)(a)), because the notice is filed and served with the
+acknowledgment. -/
 theorem notification_matches_part8 (cal : Calendar) (s d : Date) :
     notificationNoticeInTime cal s d ↔ Part08.aosInTime cal s d := Iff.rfl
 

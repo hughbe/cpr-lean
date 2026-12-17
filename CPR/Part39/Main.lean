@@ -31,12 +31,12 @@ every day.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/39> ("up to date with
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/39>, is "up to date with
 all changes known to be in force on or before 13 December 2026"; the only
 outstanding changes listed are rr 77.1A(c) and 77.2A, S.I. 2026/97, outside
-this Part). The last amendments recorded are those of 1 October 2023; there
-is **no 2024–2026 amendment to r 39.2** or any other rule of Part 39 (no
+this Part. The last amendments recorded are those of 1 October 2023; there
+is no 2024–2026 amendment to r 39.2 or any other rule of Part 39 (no
 open-justice change in force on or before that date). Differences from the
 justice.gov.uk page (1 October 2023):
 
@@ -395,7 +395,7 @@ theorem no_prospect_fatal (a : Application) (hr : a.relief = .setAside)
   have := (set_aside_only_if_all_three a hr h).2.2
   simp_all
 
-/-- The converse: with all three conditions and supporting evidence, the
+/-- Conversely, with all three conditions and supporting evidence, the
 power to set aside exists. -/
 theorem all_three_suffice (a : Application) (hr : a.relief = .setAside)
     (hj : a.judgmentAgainstApplicantInAbsence = true) (ha : a.applicantFailedToAttend = true)
@@ -404,7 +404,7 @@ theorem all_three_suffice (a : Application) (hr : a.relief = .setAside)
   simp only [withinRule, hr]
   exact ⟨ha, hj⟩
 
-/-- r 39.3(5) bites only on a party who failed to attend: an attending
+/-- r 39.3(5) applies only to a party who failed to attend: an attending
 party's application to restore struck-out proceedings is not subject to the
 three conditions. -/
 theorem attending_party_restore (a : Application) (hr : a.relief = .restore)
@@ -427,7 +427,8 @@ theorem trial_absence_stricter_than_default :
    fun a hr hp => Application.delay_fatal a hr hp⟩
 
 /-- A defendant who did not attend, applied promptly with evidence and a
-good reason, but has no reasonable prospect at trial: no power. -/
+good reason, but has no reasonable prospect at trial: the court has no power
+to set aside. -/
 example : ¬ (Application.mk .setAside true true true true true false).courtMayGrant := by decide
 
 example : (Application.mk .setAside true true true true true true).courtMayGrant := by decide
@@ -637,7 +638,7 @@ abbrev TranscriptRequest.entitled (r : TranscriptRequest) : Prop :=
     (r.requesterIsParty = false ∧ r.hearingInPrivate = true → r.courtOrdered = true)
 
 /-- [QA r39-9-4] r 39.9(3)–(4) read literally: no hearing is "held in
-private under rule 39(2)", so the restriction in paragraph (4) never bites
+private under rule 39(2)", so the restriction in paragraph (4) never applies
 and any person who pays the charges may require a transcript. -/
 abbrev TranscriptRequest.entitledLiteral (r : TranscriptRequest) : Prop :=
   r.chargesPaid = true

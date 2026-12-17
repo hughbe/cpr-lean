@@ -36,10 +36,10 @@ Differences between the two (justice.gov.uk → legislation.gov.uk):
 * r 65.12(1) [QA r65-12-1]: justice.gov.uk reads "the claim must be made in
   the County Court in accordance with rule 55.3(1)"; legislation.gov.uk reads
   "the claim must be made [in accordance with rule 55.3(1)]" (S.I. 2014/407,
-  r 28(c)). No practical difference.
+  r 28(c)). The difference has no practical effect.
 * Section IV heading: justice.gov.uk adds the word "MADE" [QA b3-part65].
 * r 65.28(1): justice.gov.uk labels the venue limb "(b)"; legislation.gov.uk
-  shows the old (b) words as omitted, leaving (i)–(ii) hanging off (a)
+  shows the old (b) words as omitted, so that (i)–(ii) follow on from (a)
   [QA b3-part65].
 * r 65.29(1) [QA r65-29-1]: justice.gov.uk letters both limbs "(a)";
   legislation.gov.uk has "(a) must be made in accordance with Part 23; and"
@@ -49,7 +49,7 @@ Differences between the two (justice.gov.uk → legislation.gov.uk):
 * r 65.48(1)(c) [QA r65-48-1-c]: justice.gov.uk reads "a justices' clerk";
   legislation.gov.uk reads "a justices' [legal adviser]" (substituted on
   6 April 2020 by S.I. 2020/100, Sch para 5(3)).
-No other differences of wording (beyond footnote numbers run into the text,
+There are no other differences of wording (beyond footnote numbers run into the text,
 punctuation, amendment markers and link artefacts) [QA b3-part65].
 
 ## Points in the official text
@@ -57,8 +57,8 @@ punctuation, amendment markers and link artefacts) [QA b3-part65].
 * r 65.10(1), (1A) [QA r65-10-1-1a]: both paragraphs apply only rules of
   Section I that were omitted on 1 October 2018 (`appliedBy65_10`,
   `r65_10_applies_only_revoked_rules`).
-* Sections IV and VI [QA part65-sections-iv-vi]: the powers to which they
-  give procedure have been repealed (`Section.powerRepealed`).
+* Sections IV and VI [QA part65-sections-iv-vi]: the powers whose procedure
+  they set out have been repealed (`Section.powerRepealed`).
 * r 65.28(2) [QA r65-28-2]: the paragraph cites limbs "(a)(i) or (ii)" that
   it does not have, and its note refers to "the property" (`mustSendOn`,
   `sendOnTo`).
@@ -66,7 +66,7 @@ punctuation, amendment markers and link artefacts) [QA b3-part65].
 
 **Remand.** Neither source contains any remand limit. The former r 65.6
 and r 65.47(5) were omitted on 1 October 2018 (S.I. 2018/975). The "8 clear
-days" limit now lives only in the statutes, e.g. Sch 1 para 4 to the
+days" limit is now found only in the statutes, e.g. Sch 1 para 4 to the
 Anti-social Behaviour, Crime and Policing Act 2014; that paragraph is modelled
 as statutory context in `Injunctions.lean` because r 65.48 operates on it.
 
@@ -108,8 +108,8 @@ open Date Part02
 
 Several rules of this Part require service "not less than 2 days before the
 hearing" (rr 65.9(3), 65.18(4), 65.30(2)(b), 65.43(6)(a), 65.47(3)(b),
-65.49(3), 65.52(2)(a)). Under r 2.8(2)–(3) these are clear days, and being a
-period of 5 days or less, r 2.8(4) excludes weekends, bank holidays,
+65.49(3), 65.52(2)(a)). Under r 2.8(2)–(3) these are clear days, and because the
+period is 5 days or less, r 2.8(4) excludes weekends, bank holidays,
 Christmas Day and Good Friday. -/
 
 /-- "Not less than 2 days before the hearing": doing the act on `served` is
@@ -208,8 +208,8 @@ theorem only_section_I_revoked : Section.all.filter Section.revoked = [.housingA
   decide
 
 /-- [QA part65-sections-iv-vi] Sections IV and VI remain in the Part although
-the powers they serve are repealed; Section I, likewise overtaken by the 2014
-Act, was omitted in 2018. -/
+the powers whose procedure they set out have been repealed; Section I, which
+the 2014 Act likewise superseded, was omitted in 2018. -/
 theorem sections_iv_vi_unrevoked_but_repealed :
     Section.all.filter (fun s => s.powerRepealed && !s.revoked) = [.asbo, .drinkingBanning] := by
   decide
@@ -369,13 +369,13 @@ def sentTo {Centre : Type} [DecidableEq Centre] (madeAt propertyCentre : Centre)
     Option Centre :=
   if madeAt = propertyCentre then none else some propertyCentre
 
-/-- Where the claim ends up after r 65.14(1)(c). -/
+/-- The centre at which the claim proceeds after r 65.14(1)(c). -/
 def finalCentre {Centre : Type} [DecidableEq Centre] (madeAt propertyCentre : Centre) :
     Centre :=
   (sentTo madeAt propertyCentre).getD madeAt
 
-/-- r 65.14(1): wherever the claim is made, it ends up at the centre serving
-the property. -/
+/-- r 65.14(1): wherever the claim is made, it proceeds at the centre
+serving the property. -/
 theorem ends_at_property_centre {Centre : Type} [DecidableEq Centre] (m p : Centre) :
     finalCentre m p = p := by
   unfold finalCentre sentTo
@@ -536,19 +536,19 @@ abbrev procedurallyOk (h : Hearing) : Prop :=
     ∧ (h.claimantServed = true → h.certificateOfServiceProduced = true)
 
 /-- r 65.18(3): before allocation, and absent a contrary direction, the claim
-may be proved on paper. -/
+may be proved by evidence in writing. -/
 theorem unallocated_written (h : Hearing) (ha : h.allocatedTo = none)
     (hd : h.courtDirectsOralEvidence = false) : h.writtenEvidencePermitted := by
   simp [writtenEvidencePermitted, ha, hd, heavyTrack]
 
 /-- r 65.18(3): a claim allocated to the small claims track may still be
-proved on paper absent a contrary direction. -/
+proved by evidence in writing absent a contrary direction. -/
 theorem small_claims_written (h : Hearing) (ha : h.allocatedTo = some .smallClaims)
     (hd : h.courtDirectsOralEvidence = false) : h.writtenEvidencePermitted := by
   simp [writtenEvidencePermitted, ha, hd, heavyTrack]
 
 /-- r 65.18(3)(a): once allocated to the fast, intermediate or multi-track,
-the general rule (oral evidence at trial) returns. -/
+the general rule (oral evidence at trial) applies again. -/
 theorem heavy_track_not_written (h : Hearing) (t : Track) (ha : h.allocatedTo = some t)
     (ht : t ≠ .smallClaims) : ¬ h.writtenEvidencePermitted := by
   rintro ⟨hh, -⟩
@@ -623,15 +623,16 @@ circumstances when it defended must apply with its defence. -/
 theorem defendant_applies_with_defence :
     requiredVehicle .defendant false = .applicationNoticeWithDefence := rfl
 
-/-- r 65.22(2): later knowledge always means a separate application notice,
-whether the authority is claimant or defendant. -/
+/-- r 65.22(2): an authority that becomes aware of the circumstances later
+must always apply by a separate application notice, whether it is claimant or
+defendant. -/
 theorem later_knowledge_notice (p : Position) (hp : p ≠ .notParty) :
     requiredVehicle p true = .applicationNoticeASAP := by
   cases p <;> simp_all [requiredVehicle]
 
 /-- r 65.22(3), r 65.23(3), r 65.24(2)(b), r 65.26(2)(b): an application by
-application notice "should normally" be made on notice. Modelled as a
-default, not a condition: the court keeps its general power to hear
+application notice "should normally" be made on notice. This is modelled
+as a default, not a condition: the court keeps its general power to hear
 without notice. -/
 def Vehicle.normallyOnNotice : Vehicle → Bool
   | .claimForm => false
@@ -744,8 +745,8 @@ theorem sendOn_readings_differ {Centre : Type} [DecidableEq Centre] (m d c : Cen
     sendOnTo .literal m d c = [] ∧ sendOnTo .limbsAB m d c = [d, c] := by
   simp [sendOnTo, h]
 
-/-- r 65.28(1)(a): a s 3 claim uses the Part 8 procedure. Its Part 8 status
-(no r 8.1(4) order) for the r 12.2(b) exclusion. -/
+/-- r 65.28(1)(a): a s 3 claim uses the Part 8 procedure. This is its Part 8
+status (no r 8.1(4) order), used for the r 12.2(b) exclusion. -/
 def harassmentStatus : Part08.Status := ⟨true, false⟩
 
 /-- r 65.28(1)(a) with r 8.1(5) and r 12.2(b): there is no default judgment
@@ -827,8 +828,8 @@ section Examples
 private def ymd := Date.ofYMD
 private def ew := Calendar.englandWales
 
-/-- 16 November 2026 is a Monday: two days' notice must be given by the
-previous Wednesday. -/
+/-- For a hearing on Monday 16 November 2026, two days' notice must be given
+by the previous Wednesday. -/
 example : twoDaysBefore ew (ymd 2026 11 16) (ymd 2026 11 11) := by decide
 example : ¬ twoDaysBefore ew (ymd 2026 11 16) (ymd 2026 11 12) := by decide
 example : lastDayBefore ew 2 (ymd 2026 11 16) = some (ymd 2026 11 11) := by decide
@@ -837,9 +838,9 @@ example : lastDayBefore ew 2 (ymd 2026 11 16) = some (ymd 2026 11 11) := by deci
 hearing on Tuesday 7 April notice must be given by Tuesday 31 March. -/
 example : lastDayBefore ew 2 (ymd 2026 4 7) = some (ymd 2026 3 31) := by decide
 
-/-- A demotion claim issued on Monday 2 November 2026: the earliest hearing
-is Tuesday 1 December 2026; listing then requires service by Monday 9
-November; the standard period runs to 28 December. -/
+/-- For a demotion claim issued on Monday 2 November 2026, the earliest
+hearing is Tuesday 1 December 2026; a hearing listed then requires service by
+Monday 9 November; the standard period runs to 28 December. -/
 private def demotion (hearing served : Date) : Timetable :=
   ⟨ew, ymd 2026 11 2, hearing, true, served⟩
 
@@ -849,8 +850,8 @@ example : ¬ (demotion (ymd 2026 12 1) (ymd 2026 11 10)).serviceOk := by decide
 example : (demotion (ymd 2026 12 28) (ymd 2026 11 10)).withinStandardPeriod := by decide
 example : ¬ (demotion (ymd 2026 12 29) (ymd 2026 11 10)).withinStandardPeriod := by decide
 
-/-- After arrest and release, appearance on Tuesday 1 December 2026: the
-adjourned matter must be dealt with by Tuesday 29 December 2026. For that
+/-- Where the arrested person is released and appears on Tuesday 1 December
+2026, the adjourned matter must be dealt with by Tuesday 29 December 2026. For that
 date, notice must be given by Tuesday 22 December: 25 December, the weekend
 and Monday 28 December (the Boxing Day substitute bank holiday) do not
 count, so notice on Wednesday 23 December leaves only one counting day. -/

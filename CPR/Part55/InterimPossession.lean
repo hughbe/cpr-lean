@@ -264,8 +264,8 @@ structure HearingFacts where
 
 /-- r 55.25(2): "the court will make an IPO if" these hold.
 
-Modelling choice: read as the exact test: the court makes an IPO if and only
-if these hold (if they do not, (5) applies). -/
+Modelling choice: this is read as the exact test, so the court makes an IPO
+if and only if these hold (if they do not, (5) applies). -/
 abbrev HearingFacts.ipoMade (h : HearingFacts) : Prop :=
   (h.certificateFiled = true ∨ h.serviceProved = true) ∧ h.conditionsSatisfied = true ∧
     h.undertakingsAdequate = true

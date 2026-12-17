@@ -30,11 +30,11 @@ supplied by Part 25 (interim remedies) and by the rest of Part 44 are inputs:
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/38> ("up to date with
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/38>, is "up to date with
 all changes known to be in force on or before 14 December 2026"; the only
 outstanding changes listed are rr 77.1A(c) and 77.2A, S.I. 2026/97, outside
-this Part). No differences of substance: the justice.gov.uk page
+this Part. There are no differences of substance. The justice.gov.uk page
 (1 October 2023) already carries the 2023 amendments (S.I. 2023/105 r 21:
 "claim" includes a cause of action or part of one, r 38.1(1); "At any
 time", r 38.2(1); r 38.2(3) omitted; "discontinued part", r 38.6(2)(a);
@@ -124,8 +124,8 @@ theorem Restrictions.as_of_right (r : Restrictions) (h : r.unrestricted) : r.may
   · intro h; simp_all
   · intro h; simp_all
 
-/-- **r 38.2(2)(a)**: where an interim injunction has been granted, no amount
-of consent from the other parties is enough: only the court's permission. -/
+/-- **r 38.2(2)(a)**: where an interim injunction has been granted, consent
+from the other parties is never enough; only the court's permission is. -/
 theorem Restrictions.injunction_needs_court (r : Restrictions)
     (hi : r.interimInjunction = true) (hp : r.courtPermission = false) : ¬ r.mayDiscontinue :=
   fun h => by have := h.1 (.inl hi); simp_all
@@ -256,8 +256,8 @@ abbrev claimEndedAgainst (servedOn : Date) (noticeSetAside : Bool) (d : Date) : 
   (effectiveDate servedOn).num ≤ d.num ∧ noticeSetAside = false
 
 /-- r 38.5(3): ending the claim does not affect proceedings to deal with any
-question of costs. Modelled as: costs proceedings remain available whether or
-not the claim has ended. -/
+question of costs. In the model, costs proceedings remain available whether
+or not the claim has ended. -/
 abbrev costsProceedingsAvailable (_servedOn : Date) (_d : Date) : Prop := True
 
 /-- **r 38.5(1)–(2)**: before the notice is served on a defendant the claim
@@ -446,7 +446,8 @@ theorem CostsCase.qocs_le_cap (c : CostsCase) (q : Part44.QOCS.Case)
     (c.withQocs q).enforceable ≤ q.cap :=
   Part44.QOCS.Case.enforceable_le_cap (c.withQocs q) hs h
 
-/-- Never more than the r 38.6 liability and the other costs orders. -/
+/-- The enforceable amount is never more than the r 38.6 liability and the
+other costs orders together. -/
 theorem CostsCase.qocs_le_liability (c : CostsCase) (q : Part44.QOCS.Case) :
     (c.withQocs q).enforceable ≤ (c.liability.getD 0) + q.totalAgainst := by
   rw [← c.withQocs_totalAgainst q]
@@ -484,7 +485,8 @@ example : (qocsDiscontinuance.withQocs
     { qocsPI with r44_16 := ⟨true, [], false⟩, permission := .full }).enforceable = 200000 := by
   decide
 
-/-- **r 38.6(2) with r 44.14(1)**: one cap for all orders. The claimant
+/-- **r 38.6(2) with r 44.14(1)**: a single cap applies to all the orders.
+The claimant
 discontinues one cause of action (the £2,000 relates to that part), is
 awarded £4,000 damages on the rest, and has a £3,000 costs order against them
 on an interim application. Once the proceedings have concluded and the costs

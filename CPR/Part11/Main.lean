@@ -16,23 +16,22 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/11>
 | r 11(2) | Acknowledgment must be filed first | formalised (`Dispute.properlyMade`) |
 | r 11(3) | Acknowledging does not waive the right to dispute | formalised (`aos_alone_does_not_accept`) |
 | r 11(4) | 14 days after filing the acknowledgment; evidence | formalised |
-| r 11(5) | Failure to apply in time = acceptance of jurisdiction | formalised |
+| r 11(5) | Failure to apply in time treated as acceptance of jurisdiction | formalised |
 | r 11(6) | Further provision with a declaration | structural (`FurtherProvision`) |
 | r 11(7) | No declaration: acknowledgment lapses, further acknowledgment, directions | formalised |
-| r 11(8) | Further acknowledgment = acceptance of jurisdiction | formalised |
+| r 11(8) | Further acknowledgment treated as acceptance of jurisdiction | formalised |
 | r 11(9) | Evidence with application; no defence needed before hearing | formalised (`defenceTime`) |
 | r 11(10) | — | revoked (omitted by S.I. 2001/4015, r 12(e), from 25 March 2002) |
 
 ## Source check
 
-Checked 14 Dec 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/11> ("up to date with all
-changes known to be in force on or before 14 December 2026"). The page's
-"outstanding changes" box lists only the insertion of rr 77.1A(c) and 77.2A
-by S.I. 2026/97, which do not touch Part 11. No differences of substance from
-the justice.gov.uk text: the latest amendments to r 11 are S.I. 2001/4015
-(r 11(4)(a), (5), (9), (10)) and S.I. 2005/2292 (r 11(7)(c)), both already
-in that text.
+On 14 Dec 2026 <https://www.legislation.gov.uk/uksi/1998/3132/part/11> was
+"up to date with all changes known to be in force on or before 14 December
+2026". The page's "outstanding changes" box listed only the insertion of
+rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not affect Part 11. That text
+and the justice.gov.uk text have no differences of substance. The latest
+amendments to r 11 are S.I. 2001/4015 (r 11(4)(a), (5), (9), (10)) and
+S.I. 2005/2292 (r 11(7)(c)), and both are already in the justice.gov.uk text.
 -/
 
 namespace CPR
@@ -125,7 +124,7 @@ the r 11(4) period has run out by `t`, and no application was made within it.
 Modelling choice: r 11(5) speaks of "such an application within the period
 specified in paragraph (4)", so we test timing only. An in-time application
 that lacks evidence (r 11(4)(b)) is defective but is still an application
-within the period; its fate is left to the court (r 3.10). -/
+within the period; what follows from the defect is for the court (r 3.10). -/
 abbrev acceptsUnderR11_5 (d : Dispute) (t : Date) : Prop :=
   match d.aosFiledOn with
   | some aos => (applicationLastDay aos).num < t.num ∧ ¬ d.appliedInTime
@@ -200,8 +199,8 @@ theorem no_application_in_period_accepts (d : Dispute) (aos t : Date)
   simp only [acceptsUnderR11_5, ha]
   exact ⟨ht, hno⟩
 
-/-- **r 11(3)**: filing an acknowledgment does not by itself lose the right
-to dispute jurisdiction: during the 14-day period there is no deemed
+/-- **r 11(3)**: filing an acknowledgment does not by itself take away the
+right to dispute jurisdiction: during the 14-day period there is no deemed
 acceptance under r 11(5). -/
 theorem aos_alone_does_not_accept (d : Dispute) (aos t : Date)
     (ha : d.aosFiledOn = some aos) (ht : t.num ≤ aos.num + 14) : ¬ d.acceptsUnderR11_5 t := by
@@ -307,7 +306,7 @@ def defenceTime (d : Dispute) (rule15Deadline : Date) : DefenceTime :=
   | some _, .declaration => .notRequired
 
 /-- r 11(9)(a): while the application is pending, the r 15.4 deadline does
-not bite: the defendant need not file a defence before the hearing. -/
+not apply: the defendant need not file a defence before the hearing. -/
 theorem pending_application_suspends_defence (d : Dispute) (dl : Date) (a : Application)
     (ha : d.application = some a) (ho : d.outcome = .pending) :
     defenceTime d dl = .notBeforeHearing := by
@@ -323,8 +322,8 @@ theorem no_application_ordinary_period (d : Dispute) (cf : Date) (p : Particular
 
 /-! ## Examples -/
 
-/-- Acknowledgment filed Monday 3 March 2025: the application must be made by
-17 March. -/
+/-- Where the acknowledgment is filed on Monday 3 March 2025, the application
+must be made by 17 March. -/
 def example1 : Dispute where
   cal := Calendar.englandWales
   aosFiledOn := some (ofYMD 2025 3 3)
@@ -337,7 +336,8 @@ example : example1.properlyMade := by decide
 example : ¬ example1.treatedAsAcceptingJurisdiction (ofYMD 2025 4 1) := by decide
 example : defenceTime example1 (ofYMD 2025 3 31) = .notBeforeHearing := by decide
 
-/-- One day late (18 March): treated as accepting jurisdiction from 18 March. -/
+/-- Where the application is one day late (18 March), the defendant is treated
+as accepting jurisdiction from 18 March. -/
 def example2 : Dispute :=
   { example1 with application := some ⟨.noJurisdiction, ofYMD 2025 3 18, true⟩ }
 
@@ -346,7 +346,8 @@ example : ¬ example2.treatedAsAcceptingJurisdiction (ofYMD 2025 3 17) := by dec
 example : example2.treatedAsAcceptingJurisdiction (ofYMD 2025 3 18) := by decide
 
 /-- The court declines a declaration on 2 June 2025 and the defendant files a
-further acknowledgment on 13 June: treated as accepting (r 11(8)). -/
+further acknowledgment on 13 June. The defendant is treated as accepting
+jurisdiction (r 11(8)). -/
 def example3 : Dispute :=
   { example1 with outcome := .noDeclaration (ofYMD 2025 6 2) none,
                   furtherAosFiledOn := some (ofYMD 2025 6 13) }

@@ -22,7 +22,7 @@ second is treated as one instance of a "rule of law to the contrary".
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/18> (up to date with all
 changes in force on or before 14 December 2026; latest amendment shown
 1 October 2023, S.I. 2023/788). The only outstanding changes listed are the
@@ -194,9 +194,9 @@ theorem direction_bars_other_use :
 
 /-! ## Examples -/
 
-/-- An order made on Monday 6 January 2025 giving 14 days: a response filed
-on 17 January and served on 20 January complies; service on 21 January is
-too late. -/
+/-- An order made on Monday 6 January 2025 gives 14 days. A response filed on
+17 January and served on 20 January complies; service on 21 January is too
+late. -/
 example : complies ⟨.clarify, Date.ofYMD 2025 1 20⟩
     ⟨some (Date.ofYMD 2025 1 17), some (Date.ofYMD 2025 1 20), true⟩ := by decide
 example : ¬ complies ⟨.clarify, Date.ofYMD 2025 1 20⟩

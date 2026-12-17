@@ -36,19 +36,19 @@ when there are to be no witness statements.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/33>, up to date with all
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/33>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 33).
-No differences of substance (rr 33.1–33.9, incl. r 33.3(aa) and r 33.9, as
-on the page).
+There are no differences of substance; rr 33.1–33.9, including r 33.3(aa)
+and r 33.9, are as on the page.
 
 ## Points in the official text
 
 * [QA part33-contents] The contents table ends at r 33.8 ("Evidence of
   consent of trustee to act") and has never listed r 33.9, "Human Rights",
   which S.I. 2000/2092 r 15 inserted (2 October 2000) without amending the
-  table; legislation.gov.uk reproduces the text faithfully. justice.gov.uk
+  table; legislation.gov.uk reproduces the text accurately. justice.gov.uk
   lists r 33.9.
 -/
 
@@ -359,8 +359,8 @@ theorem atLeast21_iff (cal : Calendar) (h d : Date) :
     (NoticeTime.atLeast21Before h).met cal d ↔ d.num + 22 ≤ h.num := by
   rw [NoticeTime.met, atLeastDaysBefore_long cal (by decide)]
 
-/-- Evidence produced for a non-evidential purpose (r 33.6(7)) always runs to
-the 21-day rule, whether or not there are witness statements. -/
+/-- Evidence produced for a non-evidential purpose (r 33.6(7)) is always subject
+to the 21-day rule, whether or not there are witness statements. -/
 theorem other_purpose_21 (p : PlanEvidence) (ds : PlanDates) (hp : p.purpose = .other) :
     noticeTime p ds = .atLeast21Before ds.hearing := by
   simp [noticeTime, hp]

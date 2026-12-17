@@ -5,8 +5,8 @@ import CPR.Part26.Main
 /-!
 # CPR Part 82: Closed Material Procedure
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/82> (stated to be
-up to date to 14 December 2026), cross-checked against
+Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/82> (stated to be
+up to date to 14 December 2026) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-82-closed-material-procedure>
 (footer "Updated: Monday, 30 January 2017", although its text already
 includes the amendments of 6 April 2026, S.I. 2026/97).
@@ -81,9 +81,9 @@ Files: this file covers Sections I–II (rr 82.1–82.18);
 `CPR/Part82/Declarations.lean` covers Sections III–VI (rr 82.19–82.32).
 Rules of Section II stated in the same terms as rules of Parts 76, 79, 80 or
 88 are modelled in `CPR.ClosedMaterial`; the table names the shared
-definition for each. Part 82's own persons (the relevant person, the
-Secretary of State and the specially represented party) and its national
-security test keep most of Section II here.
+definition for each. Because Part 82 has its own persons (the relevant
+person, the Secretary of State and the specially represented party) and its
+own national security test, most of Section II is modelled in this file.
 -/
 
 namespace CPR
@@ -135,7 +135,8 @@ theorem objective_is_modified :
 objective. -/
 theorem part82_modifies : 82 ∈ Part01.modifyingParts := by decide
 
-/-- A proposed disclosure, as the court sees it under r 82.2. -/
+/-- A proposed disclosure, described by the facts the court considers under
+r 82.2. -/
 structure Disclosure where
   /-- Disclosure in this way would be damaging to the interests of national
   security (r 82.2(2)). -/
@@ -213,7 +214,7 @@ def cmoCovers (declaredOn : Option Date) (incurred : Date) : Bool :=
   | none => true
   | some d => incurred.num ≤ d.num
 
-/-- No costs management order reaches costs incurred after a declaration. -/
+/-- No costs management order covers costs incurred after a declaration. -/
 theorem post_declaration_costs_uncovered (d incurred : Date) (h : d.num < incurred.num) :
     cmoCovers (some d) incurred = false := by
   simp [cmoCovers]; omega
@@ -235,7 +236,7 @@ attended by a special advocate. -/
 /-- r 82.7: unless the court directs otherwise, notice of every hearing goes
 to every party (whether or not entitled to attend) and to the special
 advocate or those instructing them. The Secretary of State is served as a
-party: where the Secretary of State is the relevant person or has otherwise
+party where the Secretary of State is the relevant person or has otherwise
 become a party (for example by joinder under r 82.25).
 
 Modelling choice: the relevant person is treated as a party (the person
@@ -341,7 +342,7 @@ def mayCommunicate (s : CommState) : Counterparty → Bool
       | .representedParty => s.agreed || s.courtDirection
       | .other => s.courtDirection
 
-/-- Once sensitive material is served, the special advocate may not speak to
+/-- Once sensitive material is served, the special advocate may not communicate with
 the represented party or its lawyers without the r 82.11(3A) agreement or a
 court direction. -/
 theorem no_contact_after_service (s : CommState) (hs : s.materialServed = true)
@@ -349,7 +350,7 @@ theorem no_contact_after_service (s : CommState) (hs : s.materialServed = true)
     s.mayCommunicate .representedParty = false := by
   simp [mayCommunicate, hs, ha, hd]
 
-/-- Before service, communication with the represented party is free
+/-- Before service, communication with the represented party is not restricted
 (r 82.11(1)). -/
 theorem free_before_service (s : CommState) (hs : s.materialServed = false) (c : Counterparty) :
     s.mayCommunicate c = true := by
@@ -478,7 +479,7 @@ inductive Consequence
   | noRelianceOnMaterial
   deriving DecidableEq, Repr
 
-/-- r 82.14(9)(b): the consequence turns on whether the material might
+/-- r 82.14(9)(b): the consequence depends on whether the material might
 adversely affect the relevant person's case or support another party's. -/
 def consequence (adverseOrSupportive : Bool) : Consequence :=
   if adverseOrSupportive then .concessionsOrNoReliance else .noRelianceOnMaterial

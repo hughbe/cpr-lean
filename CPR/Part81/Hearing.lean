@@ -3,10 +3,10 @@ import CPR.Part81.Main
 /-!
 # CPR Part 81 (continued): directions, hearing, punishment, discharge
 
-Rules 81.7 to 81.10, the criminal standard of proof stated in r 81.4(2)(o),
-and the statutory maximum term of committal under s 14 Contempt of Court Act
-1981. The rule-status table for the whole Part, the sources and the
-cross-check notes are in `CPR/Part81/Main.lean`.
+This file covers rules 81.7 to 81.10, the criminal standard of proof stated
+in r 81.4(2)(o), and the statutory maximum term of committal under s 14
+Contempt of Court Act 1981. The rule-status table for the whole Part, the
+sources and the differences between them are in `CPR/Part81/Main.lean`.
 -/
 
 namespace CPR
@@ -69,13 +69,14 @@ abbrev maySitInPrivate (hr : Hearing) : Prop :=
   hr.part.privacyProperlyOrdered ∧ hr.mediaNotified = true ∧ hr.submissionsConsidered = true
     ∧ hr.publicReasonsGiven = true
 
-/-- r 81.8(1): consent of the parties cannot take a contempt hearing into
-private. -/
+/-- r 81.8(1): the consent of the parties does not allow the court to hear a
+contempt application in private. -/
 theorem consent_irrelevant (hr : Hearing) (b : Bool) :
     ({ hr with part := { hr.part with partiesConsent := b } }).maySitInPrivate
       ↔ hr.maySitInPrivate := Iff.rfl
 
-/-- No notice to the media, no private hearing (r 81.8(3)). -/
+/-- Without notice to the media, the court may not sit in private
+(r 81.8(3)). -/
 theorem private_needs_media_notice (hr : Hearing) (h : hr.mediaNotified = false) :
     ¬ hr.maySitInPrivate := by
   rintro ⟨-, h', -⟩; simp_all
@@ -202,7 +203,7 @@ theorem committal_at_most_two_years (c : CourtLevel) (terms : List Nat)
     (h : withinStatutoryMaximum c terms) : terms.sum ≤ 24 :=
   Nat.le_trans h (maxTerm_le_two_years c)
 
-/-- And so is each individual term. -/
+/-- Each individual term is also at most 24 months. -/
 theorem each_term_at_most_two_years (c : CourtLevel) (terms : List Nat)
     (h : withinStatutoryMaximum c terms) (t : Nat) (ht : t ∈ terms) : t ≤ 24 := by
   have hle : ∀ (l : List Nat), t ∈ l → t ≤ l.sum := by
@@ -216,7 +217,7 @@ theorem each_term_at_most_two_years (c : CourtLevel) (terms : List Nat)
       · have := ih hx; omega
   exact Nat.le_trans (hle terms ht) (committal_at_most_two_years c terms h)
 
-/-- The county court has the same two-year ceiling as the High Court. -/
+/-- The county court has the same two-year maximum as the High Court. -/
 example : maxTermMonths .countyCourt = 24 ∧ maxTermMonths .inferior = 1 := by decide
 
 /-- Three consecutive terms of 9 months on one occasion (27 months) exceed

@@ -74,18 +74,18 @@ The Part is split into three files, each type-checking on its own:
 Counts (39 rules: 24 in Section I, 4 in Section II, 11 in Section III):
 formalised 33, partial 0, structural 6 (rr 54.10, 54.17, 54.20, 54.22,
 54.23, 54.24), omitted/revoked 0 (only the sub-paragraphs r 54.1(2)(b)–(d),
-r 54.19(3) and r 54.32(2)–(3) are revoked or omitted). The costs factors in rr 54.9(2) and 54.33(2) are structural
-parts of otherwise formalised rules.
+r 54.19(3) and r 54.32(2)–(3) are revoked or omitted). The costs factors in
+rr 54.9(2) and 54.33(2) are structural parts of otherwise formalised rules.
 
 ## Source check
 
-Checked 14 December 2026 against the legislation.gov.uk revised text of
-Part 54 ("up to date with all changes known to be in force on or before
-14 December 2026"; the "outstanding changes" box lists only rr 77.1A(c) and
-77.2A, S.I. 2026/97, which are not in Part 54). **No differences of
-substance** from the justice.gov.uk text; the
-justice.gov.uk page (although dated 6 April 2024) carries the
-2026 amendments. Points noted:
+As at 14 December 2026, the legislation.gov.uk revised text of Part 54
+states that it is "up to date with all changes known to be in force on or
+before 14 December 2026"; its "outstanding changes" box lists only
+rr 77.1A(c) and 77.2A, S.I. 2026/97, which are not in Part 54. There are
+**no differences of substance** from the justice.gov.uk text; the
+justice.gov.uk page (although dated 6 April 2024) carries the 2026
+amendments. The points of difference are these:
 
 * Structure [QA part54-heading]: legislation.gov.uk has the same three
   Sections (I Judicial Review, II Planning Court, III Environmental Review
@@ -93,7 +93,8 @@ justice.gov.uk page (although dated 6 April 2024) carries the
   although the Part is still headed "[JUDICIAL REVIEW AND STATUTORY REVIEW]"
   (heading substituted by S.I. 2003/364, r 3, 1 April 2003). "Statutory
   Review" referred to the review procedures under the Nationality,
-  Immigration and Asylum Act 2002, gone since 2010 (see above); environmental
+  Immigration and Asylum Act 2002, which have not been in the Part since
+  2010 (see above); environmental
   review and Planning Court "statutory challenges" arguably fall under the
   phrase, but only by coincidence.
 * Contents table [QA part54-contents-r54-8a-r54-11a]: the legislation.gov.uk
@@ -121,14 +122,14 @@ justice.gov.uk page (although dated 6 April 2024) carries the
 * r 54.5(4) and (6A): word inserted and para (6A) (Procurement Act 2023
   s 106(1)–(2)) inserted with effect from 6 April 2026 by S.I. 2026/97,
   r 6; r 54.5(7) (Transport PSO Regulations 2023) inserted 6 April 2024 by
-  S.I. 2024/106, r 10(2)(b). Both modelled.
+  S.I. 2024/106, r 10(2)(b). Both are modelled.
 * r 54.8(1), (4) (renumbering) and r 54.8A (reply) from 6 April 2024
   (S.I. 2024/106, r 10); r 54.6(1) words substituted 1 October 2023
-  (S.I. 2023/572, r 18). Modelled.
+  (S.I. 2023/572, r 18). These are modelled.
 * r 54.19(3) (omitted 2008) and r 54.32(2)–(3) (omitted 6 April 2023,
   S.I. 2023/105, r 28(4)) appear on legislation.gov.uk as omitted
   paragraphs; the justice.gov.uk page leaves them out silently
-  [QA b3-part54]. Recorded in the table only.
+  [QA b3-part54]. They are recorded in the table only.
 * Wording only: r 54.1A(1)(a) "a barrister;" (justice.gov.uk "a
   barrister,") [QA b3-part54]; r 54.21(2)(a)(ix) on legislation.gov.uk reads
   "any other matter the judge appointed under rule 54.22(2) [considers
@@ -850,11 +851,12 @@ private def gen (g f : Date) (p : Bool) : Claim :=
 (corresponding date rule; June has no 31st). -/
 example : lastDay .general (ymd 2026 3 31) = ymd 2026 6 30 := by decide
 
-/-- A leap-year month end: grounds arising on 29 November 2023 end on
-29 February 2024. -/
+/-- A leap-year month end: for grounds arising on 29 November 2023, the
+3 months end on 29 February 2024. -/
 example : lastDay .general (ymd 2023 11 29) = ymd 2024 2 29 := by decide
 
-/-- Grounds arising on 31 August 2026: 30 November 2026 (a Monday). -/
+/-- For grounds arising on 31 August 2026, the 3 months end on 30 November
+2026 (a Monday). -/
 example : lastDay .general (ymd 2026 8 31) = ymd 2026 11 30 := by decide
 example : (gen (ymd 2026 8 31) (ymd 2026 11 30) true).inTime := by decide
 example : ¬ (gen (ymd 2026 8 31) (ymd 2026 12 1) true).inTime := by decide
@@ -875,7 +877,8 @@ example : lastDay .general (ymd 2026 9 25) = ymd 2026 12 25 := by decide
 example : (gen (ymd 2026 9 25) (ymd 2026 12 29) true).inTime := by decide
 example : ¬ (gen (ymd 2026 9 25) (ymd 2026 12 30) true).inTime := by decide
 
-/-- Filed a week after the grounds arose but not promptly: out of time. -/
+/-- A claim filed a week after the grounds arose, but not promptly, is out
+of time. -/
 example : ¬ (gen (ymd 2026 8 31) (ymd 2026 9 7) false).inTime := by decide
 
 /-- An agreement purporting to extend time to 31 January 2027 changes
@@ -887,8 +890,8 @@ example : ¬ ({ gen (ymd 2026 8 31) (ymd 2027 1 15) true with
 example : ({ gen (ymd 2026 8 31) (ymd 2027 1 15) false with
     courtExtendedTo := some (ymd 2027 1 31) } : Claim).inTime := by decide
 
-/-- Planning: a decision of 31 December 2025; six weeks end on Wednesday
-11 February 2026. Filing then is in time even if not "prompt". -/
+/-- Planning: for a decision of 31 December 2025, the six weeks end on
+Wednesday 11 February 2026. Filing then is in time even if not "prompt". -/
 example : lastDay .planning (ymd 2025 12 31) = ymd 2026 2 11 := by decide
 example : ({ gen (ymd 2025 12 31) (ymd 2026 2 11) false with kind := .planning } :
     Claim).inTime := by decide
@@ -905,7 +908,7 @@ end on 30 June; 30 days beginning with 1 June also end on 30 June. -/
 example : s106LastDay (ymd 2026 6 1) (some (ymd 2026 1 1)) = ymd 2026 6 30 := by decide
 
 /-- ... and with knowledge on 15 June 2026 the six-month long-stop (30 June)
-bites before the 30 days (14 July). -/
+ends before the 30 days (14 July). -/
 example : s106LastDay (ymd 2026 6 15) (some (ymd 2026 1 1)) = ymd 2026 6 30 := by decide
 example : s106LastDay (ymd 2026 6 15) none = ymd 2026 7 14 := by decide
 
@@ -914,8 +917,8 @@ Thursday 17 December 2026. -/
 example : doneWithin ew 7 (ymd 2026 12 10) (some (ymd 2026 12 17)) := by decide
 example : ¬ doneWithin ew 7 (ymd 2026 12 10) (some (ymd 2026 12 18)) := by decide
 
-/-- r 54.7A(2): notice of the Upper Tribunal's refusal sent on 1 December
-2026; the claim form must be filed by 17 December 2026. -/
+/-- r 54.7A(2): where notice of the Upper Tribunal's refusal is sent on
+1 December 2026, the claim form must be filed by 17 December 2026. -/
 example : withinDaysAfter ew 16 (ymd 2026 12 1) (ymd 2026 12 17) := by decide
 example : ¬ withinDaysAfter ew 16 (ymd 2026 12 1) (ymd 2026 12 18) := by decide
 

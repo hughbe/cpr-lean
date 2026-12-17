@@ -17,12 +17,10 @@ file type-checks on its own and does not import it. All sums are in whole
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/46> (current to
-14 December 2026): Sections V–IX are identical in substance to the text
-modelled here (Section IX inserted by S.I. 2023/572 r 16(6), 1 October 2023).
-The IPEC overall
-caps (r 46.21(1): £60,000 / £30,000) and the PD 46 para 11.1 Tables A and B
+The model follows the legislation.gov.uk text of Sections V–IX
+(<https://www.legislation.gov.uk/uksi/1998/3132/part/46>, current to
+14 December 2026). Section IX was inserted by S.I. 2023/572 r 16(6),
+1 October 2023. The IPEC overall caps (r 46.21(1): £60,000 / £30,000) and the PD 46 para 11.1 Tables A and B
 match the current PD 46 page.
 
 ## Points in the official text
@@ -41,7 +39,7 @@ match the current PD 46 page.
   2022/783 r 18(2) as made (`EnvironmentalReview.notifiedInTime`,
   `EnvironmentalReview.literal_duty_never_arises`).
 
-The Section V–IX sections are each in their own namespace (`Interveners`,
+Sections V–IX are each in their own namespace (`Interveners`,
 `CostsCapping`, `IPEC`, `EnvironmentalReview`, `Aarhus`) so that nothing here
 clashes with `Main.lean`.
 -/
@@ -317,8 +315,8 @@ theorem total_le (ph : Phase) (owed setOff : Nat) (e : Extras) :
     totalPayable ph owed setOff e ≤ overallCap ph + e.sum := by
   unfold totalPayable netCapped; omega
 
-/-- The Table A maxima add up to £89,000, so the £60,000 cap bites before
-every stage can be recovered in full; Table B adds up to £45,000 against
+/-- The Table A maxima add up to £89,000, so the £60,000 cap stops every
+stage being recovered in full; Table B adds up to £45,000 against
 £30,000. -/
 example : total (StageA.all.map StageA.max) = 89000 := by decide
 example : total (StageB.all.map StageB.max) = 45000 := by decide
@@ -329,7 +327,7 @@ example : netCapped .liability (stageCapped StageA.max (StageA.all.map fun s => 
     = 60000 := by decide
 
 /-- £70,000 owed on liability, £15,000 owed back on an application: net
-£55,000, under the cap. Without the set-off the cap would have bitten. -/
+£55,000, under the cap. Without the set-off the cap would have applied. -/
 example : netCapped .liability 70000 15000 = 55000 := by decide
 example : netCapped .liability 70000 0 = 60000 := by decide
 
@@ -372,7 +370,7 @@ structure Proposed where
 unreasonable or improper conduct. -/
 def Proposed.mayOrder (p : Proposed) : Bool := p.unreasonableOrImproper
 
-/-- No-costs is the default, whoever wins. -/
+/-- The default is no order for costs, whoever wins. -/
 theorem no_costs_without_misconduct (p : Proposed) (h : p.unreasonableOrImproper = false) :
     p.mayOrder = false := h
 
@@ -652,16 +650,18 @@ def defendantTotal (variation : Option Limit) (orders : List Nat)
 /-- An individual ordered to pay £12,000 to the defendant and £3,000 to an
 interested party pays £5,000 in total. -/
 example : payable true (.claimant .individual) none [12000, 3000] = 5000 := by decide
-/-- An environmental charity (not claiming as an individual): £10,000. -/
+/-- An environmental charity (not claiming as an individual) with the same
+orders pays £10,000. -/
 example : payable true (.claimant .other) none [12000, 3000] = 10000 := by decide
-/-- A defendant ordered to pay £50,000: £35,000. -/
+/-- A defendant ordered to pay £50,000 pays £35,000. -/
 example : payable true .defendant none [50000] = 35000 := by decide
-/-- A defendant whose challenge to Aarhus status failed: £35,000 plus the
+/-- A defendant whose challenge to Aarhus status failed pays £35,000 plus the
 claimant's £4,000 costs of the challenge. -/
 example : defendantTotal none [50000] 4000 = 39000 := by decide
 /-- Under the limit, the order is paid in full. -/
 example : payable true (.claimant .individual) none [3200] = 3200 := by decide
-/-- A limit varied down to £2,000 for an individual of modest means. -/
+/-- Where the limit is varied down to £2,000 for an individual of modest
+means, the individual pays £2,000. -/
 example : payable true (.claimant .individual) (some (.pounds 2000)) [12000] = 2000 := by decide
 /-- A claimant who opted out pays in full. -/
 example : payable false (.claimant .individual) none [12000] = 12000 := by decide

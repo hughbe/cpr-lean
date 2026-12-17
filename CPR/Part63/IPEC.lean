@@ -3,7 +3,7 @@ import CPR.Part63.Main
 /-!
 # CPR Part 63, Section V: the Intellectual Property Enterprise Court (rr 63.17–63.28)
 
-Source and cross-check as in `CPR/Part63/Main.lean`, whose module docstring
+Source and comparison as in `CPR/Part63/Main.lean`, whose module docstring
 holds the rule-status table for the whole Part. This file covers Section V:
 the £500,000 limit (r 63.17A), transfer (r 63.18), judges (r 63.19),
 statements of case and truth (rr 63.20–63.21), the defence and reply periods
@@ -151,8 +151,8 @@ structure TruthSignature where
 /-- r 63.21: signed by a person with knowledge of the facts alleged, or, if no
 one person knows them all, by persons who between them know all of them.
 
-Modelling choice: the two limbs together require that the signatories are not
-none and that every fact alleged is known to some signatory; a single
+Modelling choice: the two limbs together require at least one signatory and
+that every fact alleged is known to some signatory; a single
 signatory who knows everything is the first limb. -/
 abbrev TruthSignature.valid (t : TruthSignature) : Prop :=
   t.signatories ≠ [] ∧ ∀ f ∈ t.facts, ∃ s ∈ t.signatories, f ∈ s
@@ -212,7 +212,7 @@ def ipecDefenceDeadline (particularsServed : Date) (aosFiled confirmation : Bool
   particularsServed + (ipecDefencePeriod aosFiled confirmation r15_4_2 + ext.effectiveDays)
 
 /-- **r 63.22(6): the parties cannot agree an extension of time for the IPEC
-defence** — an agreed extension leaves the deadline unchanged. -/
+defence**, and an agreed extension leaves the deadline unchanged. -/
 theorem agreed_extension_ineffective (ps : Date) (aos conf : Bool) (o : Option Nat) (n : Nat) :
     ipecDefenceDeadline ps aos conf o (.agreed n) = ipecDefenceDeadline ps aos conf o ⟨0, false, false⟩ := by
   simp [ipecDefenceDeadline, IPECExtension.agreed, IPECExtension.effectiveDays]
@@ -251,8 +251,8 @@ theorem patents_reply_ipec_in_time (cal : Calendar) (e d : Date) (ext : IPECExte
   omega
 
 /-- Particulars served Monday 2 November 2026, acknowledgment filed, pre-action
-compliance confirmed: defence due Monday 14 December 2026; without the
-confirmation, Monday 11 January 2027. -/
+compliance confirmed: the defence is due by Monday 14 December 2026, or
+without the confirmation by Monday 11 January 2027. -/
 example : ipecDefenceDeadline (Date.ofYMD 2026 11 2) true true none ⟨0, false, false⟩
       = Date.ofYMD 2026 12 14 ∧
     ipecDefenceDeadline (Date.ofYMD 2026 11 2) true false none ⟨0, false, false⟩
@@ -336,8 +336,8 @@ abbrev TransferOrStayApplication.considered (a : TransferOrStayApplication) : Pr
   a.made.num ≤ a.cmc.num ∨ (a.kind = .transfer ∧ a.exceptionalCircumstances = true)
 
 /-- **An application to stay IPEC proceedings made after the CMC can never be
-considered**, however exceptional the circumstances (r 63.25(5) rescues only
-transfers). -/
+considered**, however exceptional the circumstances (the exception for exceptional
+circumstances in r 63.25(5) applies only to transfers). -/
 theorem late_stay_never (a : TransferOrStayApplication) (hk : a.kind = .stay)
     (hl : a.cmc.num < a.made.num) : ¬ a.considered := by
   rintro (h | ⟨h, -⟩)
@@ -436,7 +436,7 @@ theorem objection_blocks (f : SmallClaimFacts) (h : f.defenceObjects = true) :
     f.allocation ≠ .smallClaims := by
   rw [Ne, small_iff]; simp [h]
 
-/-- r 63.27(3): the tracks open after each outcome — under Part 26 the court
+/-- r 63.27(3): the tracks open after each outcome. Under Part 26 the court
 chooses between the small claims track and the multi-track only. -/
 def Allocation.tracks : Allocation → List Track
   | .smallClaims => [.smallClaims]
@@ -455,16 +455,18 @@ abbrev dqInTime (cal : Calendar) (sent d : Date) : Prop := withinDaysAfter cal 1
 claims track (modifying r 27.2(1)(a)). -/
 def interimRemediesAvailable (ipecSmallClaim : Bool) : Bool := !ipecSmallClaim
 
-/-- £8,000 trade mark claim, claimant asks for the small claims track, no
-objection: small claims. Exactly £10,000 qualifies; £10,000.01 does not. -/
+/-- An £8,000 trade mark claim in which the claimant asks for the small claims
+track and the defendant does not object is allocated to the small claims
+track. A claim of exactly £10,000 qualifies; one of £10,000.01 does not. -/
 example : (⟨.registeredTradeMark, pounds 8000, true, false, false⟩ : SmallClaimFacts).allocation
       = .smallClaims ∧
     (⟨.copyright, pounds 10000, true, false, false⟩ : SmallClaimFacts).allocation = .smallClaims ∧
     (⟨.copyright, pounds 10000 + 1, true, false, false⟩ : SmallClaimFacts).allocation = .multi := by
   decide
 
-/-- £5,000 passing-off claim; the claimant did not ask, the defendant does:
-the court decides under Part 26. A £1,000 patent claim: multi-track. -/
+/-- In a £5,000 passing-off claim where the claimant did not ask for the small
+claims track but the defendant does, the court decides under Part 26. A £1,000
+patent claim goes to the multi-track. -/
 example : (⟨.passingOff, pounds 5000, false, false, true⟩ : SmallClaimFacts).allocation
       = .courtDecides ∧
     (⟨.patent, pounds 1000, true, false, true⟩ : SmallClaimFacts).allocation = .multi := by

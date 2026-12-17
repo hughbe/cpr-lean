@@ -11,7 +11,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/53>
 
 The Part as printed has six rules only. Defamation-specific statements of
 case, offers of amends, rulings on meaning and the other defamation
-applications live in Practice Direction 53B (out of scope: rules only).
+applications are in Practice Direction 53B (out of scope: rules only).
 The SLAPP strike-out ground is in r 3.4(2)(d) (modelled in `CPR.Part03.Main`),
 not in this Part. Of the Defamation Act 1996, the rules mention only
 summary disposal under ss 8–9 and the offer of amends under s 2 (r 53.5);
@@ -30,12 +30,12 @@ Counts (6 rules): formalised 4, partial 1, structural 1, omitted/revoked 0.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/53> ("up to date with all
-changes known to be in force on or before 14 December 2026"; the
-"outstanding changes" box lists only rr 77.1A(c) and 77.2A, S.I. 2026/97,
-which are not in Part 53). No differences of substance from the
-justice.gov.uk text:
+As at 14 December 2026,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/53> states that it is
+"up to date with all changes known to be in force on or before 14 December
+2026"; its "outstanding changes" box lists only rr 77.1A(c) and 77.2A,
+S.I. 2026/97, which are not in Part 53. There are no differences of
+substance from the justice.gov.uk text:
 
 * r 53.2(3) and (4)(a): "Business and Property Division" (words substituted
   with effect from 1 October 2026 by S.I. 2026/817, rr 1(4), 12(a)–(b));
@@ -187,7 +187,7 @@ structure Matter where
 Modelling choice: r 53.2(4)(b) is read as exclusive: absent a contrary order,
 a money-enforcement application is dealt with *only* by a King's Bench Master
 or a District Judge. Where the court orders otherwise, such an application
-falls back under the general rule (a list judge or a Master). -/
+is governed by the general rule (a list judge or a Master). -/
 abbrev mayHear (j : Judge) (m : Matter) : Prop :=
   if m.moneyEnforcement = true ∧ m.courtOrderedOtherwise = false then
     j = .kbMaster ∨ j = .districtJudge
@@ -270,9 +270,9 @@ Part 24 in force before 1 October 2023 (S.I. 2023/788 substituted Part 24;
 r 53.5(2) has not been amended since). The current headings are r 24.4
 "Timing of applications and hearing", r 24.5 "Application notice and
 evidence" and r 24.6 "Disposal of applications" (`descriptions_stale`). The
-numbers still reach roughly the right content (r 24.4(5) notice of hearing,
-r 24.5 evidence, r 24.6 directions), but r 24.4(1)–(3), on who may apply and
-when, is now drawn in as well.
+numbers still cover roughly the right content (r 24.4(5) notice of hearing,
+r 24.5 evidence, r 24.6 directions), but they now also bring in
+r 24.4(1)–(3), on who may apply and when.
 
 Modelling choice: the list is recorded by number, as printed; which content
 is meant is left open. -/
@@ -442,7 +442,8 @@ example : ¬ ({ defamationHC with
       defamation := false, claimantConsidersSuitable := true, inList := false } :
     Claim).isMediaAndCommunicationsClaim := by decide
 
-/-- A pending application for summary disposal under the Act: no Part 24. -/
+/-- While an application for summary disposal under the Act is pending, no
+Part 24 application may be made. -/
 example : SummaryDisposal.barsPart24
     { applicationMade := true, applicationDisposedOf := false,
       summaryReliefGranted := false } := by decide

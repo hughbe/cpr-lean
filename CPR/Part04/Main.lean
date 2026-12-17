@@ -19,11 +19,11 @@ printed on the page as "4." with paragraphs (1)–(7) (cited here as r 4.1).
 
 ## Source check
 
-Checked 14 Dec 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/4> ("up to date with all
-changes known to be in force on or before 14 December 2026"; outstanding
-changes listed are only rr 77.1A(c) and 77.2A, S.I. 2026/97). No differences
-of substance. legislation.gov.uk prints the Part as a single rule "4" and its
+On 14 Dec 2026 <https://www.legislation.gov.uk/uksi/1998/3132/part/4> was
+"up to date with all changes known to be in force on or before 14 December
+2026"; the only outstanding changes it listed were rr 77.1A(c) and 77.2A,
+S.I. 2026/97. That text and the justice.gov.uk page have no differences of
+substance. legislation.gov.uk prints the Part as a single rule "4" and its
 annotations cite "rule 4(1)" etc.; this file keeps the citation "r 4.1(n)".
 Paragraph (1) ("forms" includes model orders) and the last sentence of (5)
 (no bar on varying model orders) were inserted, and the old (1)–(6)

@@ -25,46 +25,47 @@ modelled, compared with
 
 ## Source check
 
-Checked 14 December 2026 against legislation.gov.uk (SI 1998/3132, Part 8
-"up to date with all changes known to be in force on or before 14 December
-2026"; the "outstanding changes" box lists only S.I. 2026/97 insertions in
-Part 77). The 2023–2026 amendments to Part 8 are:
+On 14 December 2026 legislation.gov.uk (SI 1998/3132, Part 8) was "up to
+date with all changes known to be in force on or before 14 December 2026";
+the "outstanding changes" box listed only S.I. 2026/97 insertions in
+Part 77. The 2023–2026 amendments to Part 8 are:
 
 * r 8.7 and its heading: "counterclaim or other additional claim"
-  (6.4.2023, S.I. 2023/105 r 7(2)–(3)) — modelled;
-* r 8.9(b)(i): "rule 14.2 does not apply" (6.4.2024, S.I. 2024/106 r 3) —
-  see below;
+  (6.4.2023, S.I. 2023/105 r 7(2)–(3)), which is modelled;
+* r 8.9(b)(i): "rule 14.2 does not apply" (6.4.2024, S.I. 2024/106 r 3),
+  discussed below;
 * r 8.2 renumbered r 8.2(1), r 8.2(2) inserted (rr 7.5 and 7.6 apply to
   service of the claim form) and words omitted; r 8.5(3) words inserted
   (time for evidence where jurisdiction is to be contested); r 8.5(4) words
-  substituted (1.10.2025, S.I. 2025/893 r 5) — modelled
+  substituted (1.10.2025, S.I. 2025/893 r 5), which are modelled
   (`serviceStepDeadline`, `defendantEvidenceDeadline`);
 * r 8.8(2) cross-reference note now "Rule 8.1(4)" (1.10.2026, S.I. 2026/817
-  r 6) — a note only, as modelled.
+  r 6), which is a note only and is modelled as one.
 
 The one difference between the two sources is r 8.9(b)(i): justice.gov.uk
 prints "rule 14.2 does apply"; legislation.gov.uk reads "rule 14.2 does not
 apply". S.I. 2024/106 r 3 substituted only "rule 14.2 does" for "rules 14.4
-to 14.7 do" and never touched "not", so the justice.gov.uk text never was
+to 14.7 do" and never touched "not", so the justice.gov.uk text was never
 the law [QA r8-9-b-i].
 r 14.2(4)–(5) is the rule under which the claimant files a request
 for judgment on an admission, so the legislation.gov.uk text is the one that
 fits the "therefore" of r 8.9(b). The model treats judgment by request on
 an admission as unavailable (`appliesInPart8`, theorem
-`no_judgment_on_admission`). Otherwise no differences of substance.
+`no_judgment_on_admission`). Otherwise the two sources have no differences
+of substance.
 
 ## Points in the official text
 
 * The contents table goes from "Contents of the claim form | Rule 8.2" to
   "Acknowledgment of service | Rule 8.3" with no entry for r 8.2A, which is
   in force; justice.gov.uk lists "Issue of claim form without naming
-  defendants | Rule 8.2A" [QA part8-contents-r8-2a]. No effect.
+  defendants | Rule 8.2A" [QA part8-contents-r8-2a]. The omission has no effect.
 * The contents entries for rr 8.1 and 8.8 read "Types of claim in which
   Part 8 procedure may be followed" and "Procedure where defendant objects
   to use of Part 8 procedure". The headings over the rules read "Types of
   claim in which the Part 8 procedure is used" (substituted with r 8.1 by
   S.I. 2022/783 r 9(1)) and "Procedure where defendant objects to use of the
-  Part 8 procedure" [QA part8-contents-r8-1-r8-8]. No effect.
+  Part 8 procedure" [QA part8-contents-r8-1-r8-8]. The difference has no effect.
 -/
 
 namespace CPR
@@ -160,7 +161,7 @@ theorem no_default_judgment_even_in_default (s : Status) (c : Part12.Claim) (t :
   apply no_default_judgment c _ t
   simp [hc, exclusionsFor, Status.part8Applies, hs, ho]
 
-/-- Conversely the r 12.2(b) exclusion lifts once the court orders under
+/-- Conversely the r 12.2(b) exclusion ceases to apply once the court orders under
 r 8.1(4) that the claim continue as if Part 8 had not been used. -/
 theorem exclusion_lifts_on_r81_4_order (s : Status) (cc rp : Bool)
     (h : s.orderedToContinueOtherwise = true) :
@@ -210,8 +211,8 @@ theorem ClaimFormContents.needs_part8_statement (c : ClaimFormContents)
 by the same date as in a Part 7 claim. -/
 def serviceStepDeadline (issued : Date) : Date := lastDayForStep issued
 
-/-- r 8.2(2) and r 7.6: an extension application made late and without
-promptness fails in Part 8 exactly as in Part 7 (the same rule applies). -/
+/-- r 8.2(2) and r 7.6: an extension application made late by a claimant
+who did not act promptly fails in Part 8 exactly as in Part 7 (the same rule applies). -/
 theorem late_extension_fails (a : ExtensionApplication)
     (hlate : a.periodEnds.num < a.madeOn.num) (hslow : a.actedPromptly = false) :
     ¬ a.courtMayExtend :=
@@ -236,7 +237,7 @@ structure UnnamedDefendantIssue where
 
 /-- r 8.2A: the claim form may be issued without naming a defendant. The
 application notice need not be served on anyone (r 8.2A(3)(a)), so service
-is no condition. -/
+is not a condition. -/
 abbrev UnnamedDefendantIssue.mayIssue (u : UnnamedDefendantIssue) : Prop :=
   u.pdAllows = true ∧
     (u.permissionRequired = true → u.noticeWithCopyClaimForm = true ∧ u.permissionGiven = true)
@@ -276,8 +277,8 @@ abbrev AoSContents.complete (a : AoSContents) : Prop :=
   a.statesWhetherContests = true ∧
     (a.seeksDifferentRemedy = true → a.statesDifferentRemedy = true)
 
-/-- A claim form deemed served on Monday 22 December 2025: the acknowledgment
-is due by Monday 5 January 2026 (r 2.8(4) does not apply to a 14-day period,
+/-- Where a claim form is deemed served on Monday 22 December 2025, the
+acknowledgment is due by Monday 5 January 2026 (r 2.8(4) does not apply to a 14-day period,
 so Christmas and New Year count). -/
 example : aosDeadline (Date.ofYMD 2025 12 22) = Date.ofYMD 2026 1 5 := by decide
 example : aosInTime Calendar.englandWales (Date.ofYMD 2025 12 22) (Date.ofYMD 2026 1 5) := by
@@ -329,7 +330,7 @@ theorem silent_defendant_needs_permission (d : DefendantAtHearing)
   have := h ⟨by simp [Part12.Claim.filedBy, ha], ht⟩
   simp [hp] at this
 
-/-- r 8.4 never bites at a hearing held within the acknowledgment period. -/
+/-- r 8.4 never applies at a hearing held within the acknowledgment period. -/
 theorem no_r84_within_period (d : DefendantAtHearing)
     (h : d.hearing.num ≤ (aosDeadline d.claimFormServed).num) : d.mayTakePart := by
   rintro ⟨-, h'⟩; omega
@@ -405,8 +406,9 @@ def minutesOf (t : Part06.Instant) : Nat := t.date.num * 1440 + t.minute
 abbrev replyAgreementFiledInTime (agreedAt filedAt : Part06.Instant) : Prop :=
   minutesOf agreedAt ≤ minutesOf filedAt ∧ minutesOf filedAt ≤ minutesOf agreedAt + 48 * 60
 
-/-- Agreed at 3 p.m. on Friday 7 March 2025: filing at 2.59 p.m. on Sunday
-9 March is in time; at 3.01 p.m. it is not (48 hours are clock hours). -/
+/-- Where the agreement is made at 3 p.m. on Friday 7 March 2025, filing at
+2.59 p.m. on Sunday 9 March is in time and filing at 3.01 p.m. is not (the
+48 hours are clock hours). -/
 example : replyAgreementFiledInTime (.at (Date.ofYMD 2025 3 7) 15 0) (.at (Date.ofYMD 2025 3 9) 14 59) ∧
     ¬ replyAgreementFiledInTime (.at (Date.ofYMD 2025 3 7) 15 0) (.at (Date.ofYMD 2025 3 9) 15 1) := by
   decide
@@ -448,9 +450,10 @@ theorem evidence_closes_within_70_days (cf aos D : Date) (dExt : Agreement 14)
   have h2 := replyDeadline_le D rExt
   simp at h1; omega
 
-/-- A worked timetable. Claim form deemed served Monday 3 March 2025;
-acknowledgment filed (with evidence, served by email that day) on 17 March;
-no agreed extensions: evidence in reply is due by 31 March 2025. With both
+/-- A worked timetable. The claim form is deemed served on Monday 3 March
+2025, and the acknowledgment is filed (with evidence, served by email that
+day) on 17 March. With no agreed extensions, evidence in reply is due by
+31 March 2025. With both
 maximum agreed extensions (14 and 28 days), it is due by 12 May 2025. -/
 example :
     aosInTime Calendar.englandWales (Date.ofYMD 2025 3 3) (Date.ofYMD 2025 3 17) ∧
@@ -548,7 +551,7 @@ theorem AdditionalClaim.part8_needs_permission (cal : Calendar) (a : AdditionalC
 
 /-- Outside Part 8, an additional claim of any kind made on the day the
 defence is filed needs no permission (rr 20.4(2)(a), 20.6(2)(a)(i),
-20.7(3)(a)); r 8.7 removes that freedom in a Part 8 claim. -/
+20.7(3)(a)); in a Part 8 claim r 8.7 requires permission even then. -/
 theorem AdditionalClaim.with_defence_outside_part8 (cal : Calendar) (a : AdditionalClaim)
     (d : Date) (hd : a.position.defenceFiledOn = some d) (hm : a.madeOn = d) :
     a.mayMake cal false := by
@@ -557,8 +560,8 @@ theorem AdditionalClaim.with_defence_outside_part8 (cal : Calendar) (a : Additio
   subst hd hm
   exact Or.inr ⟨rfl, Part20.with_defence_never_needs_permission cal k t aos add⟩
 
-/-- A counterclaim filed with the defence on 14 April 2026: no permission is
-needed in an ordinary claim, but in a Part 8 claim it needs permission. -/
+/-- A counterclaim filed with the defence on 14 April 2026 needs no permission
+in an ordinary claim, but in a Part 8 claim it needs permission. -/
 example :
     let a : AdditionalClaim :=
       ⟨.counterclaimAgainstClaimant, ⟨some (Date.ofYMD 2026 4 1), some (Date.ofYMD 2026 4 14)⟩,

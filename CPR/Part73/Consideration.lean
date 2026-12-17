@@ -70,7 +70,7 @@ def lastObjection : List Servee → Nat
   | s :: ss => max (match s.objected with | some d => d.num | none => 0) (lastObjection ss)
 
 /-- r 73.10(3)–(4): the day the matter must be transferred to the home court
-for a hearing, if anyone has objected: the earlier of the day by which all
+for a hearing, if anyone has objected. It is the earlier of the day by which all
 persons served have objected and the expiry of the last objection period.
 
 Modelling choice: a period "expires" at the end of its last day, so
@@ -109,7 +109,7 @@ abbrev mayConsiderOnPaper (ss : List Servee) (d : Date) : Prop :=
   transferDay ss = none ∧ (periodEnd ss).num < d.num
 
 /-- No final charging order can be made on the paper track earlier than the
-29th day after the interim order: every objection period is 28 days from a
+29th day after the interim order, because every objection period is 28 days from a
 service that cannot precede the order. -/
 theorem paper_final_not_before_day_29 (made : Date) (ss : List Servee) (s : Servee)
     (hs : s ∈ ss) (hafter : made ≤ s.servedOn) (d : Date) (h : mayConsiderOnPaper ss d) :
@@ -120,8 +120,8 @@ theorem paper_final_not_before_day_29 (made : Date) (ss : List Servee) (s : Serv
   simp only [Date.le_iff] at hafter
   omega
 
-/-- If everyone was served within the 21 days of r 73.7(1), the objection
-window closes no later than the 49th day after the interim order. -/
+/-- If everyone was served within the 21 days of r 73.7(1), the last
+objection period ends no later than the 49th day after the interim order. -/
 theorem periodEnd_le_49 (cal : Calendar) (made : Date) (ss : List Servee)
     (h : ∀ s ∈ ss, paperServiceInTime cal made s.servedOn) :
     (periodEnd ss).num ≤ made.num + 49 := by
@@ -238,7 +238,7 @@ def dischargeFiling : FinalMade → Venue
   | .withoutHearing => .cnbc
   | .atHearing v => v
 
-/-- r 73.10B(2): where it is heard: an application filed at the CNBC is
+/-- r 73.10B(2): where it is heard. An application filed at the CNBC is
 transferred to the debtor's home court. -/
 def dischargeHearing (home : Venue) : FinalMade → Venue
   | .withoutHearing => home
@@ -355,9 +355,10 @@ def instalmentsBarChargingOrder : Bool := false
 
 /-! ## Dated examples -/
 
-/-- Served on the debtor on 10 March and the co-owner on 20 March 2026;
-nobody objects. The last objection day is Friday 17 April 2026 and the
-application may be considered on paper from Saturday 18 April. -/
+/-- The application notice and interim order are served on the debtor on
+10 March and on the co-owner on 20 March 2026, and nobody objects. The last
+objection day is Friday 17 April 2026 and the application may be considered
+on paper from Saturday 18 April. -/
 def exServees : List Servee :=
   [⟨.judgmentDebtor, ymd 2026 3 10, none⟩, ⟨.coOwner, ymd 2026 3 20, none⟩]
 
@@ -366,23 +367,24 @@ example : transferDay exServees = none := by decide
 example : mayConsiderOnPaper exServees (ymd 2026 4 18) := by decide
 example : ¬ mayConsiderOnPaper exServees (ymd 2026 4 17) := by decide
 
-/-- The co-owner objects on 1 April 2026; the debtor does not. Transfer to
-the home court follows the expiry of the co-owner's period, on 18 April. -/
+/-- The co-owner objects on 1 April 2026; the debtor does not. The matter is
+transferred to the home court on 18 April, after the co-owner's period
+expires. -/
 def exObjection : List Servee :=
   [⟨.judgmentDebtor, ymd 2026 3 10, none⟩, ⟨.coOwner, ymd 2026 3 20, some (ymd 2026 4 1)⟩]
 
 example : transferDay exObjection = some (ymd 2026 4 18) := by decide
 
-/-- Both object (2 and 6 April 2026): transfer on 6 April, without waiting
-for the period to run out. -/
+/-- Both object, on 2 and 6 April 2026. The matter is transferred on 6 April,
+without waiting for the objection period to expire. -/
 def exBothObject : List Servee :=
   [⟨.judgmentDebtor, ymd 2026 3 10, some (ymd 2026 4 2)⟩,
    ⟨.coOwner, ymd 2026 3 20, some (ymd 2026 4 6)⟩]
 
 example : transferDay exBothObject = some (ymd 2026 4 6) := by decide
 
-/-- A £800 credit-card judgment (regulated agreement) in default: no order
-for sale on an application of 1 June 2026. The same debt at £1,500 can be
+/-- A judgment for £800 on a credit card (a regulated agreement) is in
+default. No order for sale may be made on an application of 1 June 2026. The same debt at £1,500 can be
 enforced by sale. -/
 def exSale (amount : Nat) : SaleClaim :=
   { hasChargingOrder := true, madeAtCnbc := true, makingCourt := .cnbc,

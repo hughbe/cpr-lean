@@ -9,8 +9,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/29>
 (page "Updated: Sunday, 1 October 2023").
 
 Tracks: this file uses `CPR.Track` and does not import Part 26 or
-Part 28. The r 29.5 variation machinery below parallels (and is proved
-independently of) the r 28.3 machinery in `CPR/Part28/Main.lean`.
+Part 28. The r 29.5 variation model below parallels (and is proved
+independently of) the r 28.3 model in `CPR/Part28/Main.lean`.
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -29,8 +29,8 @@ omitted/revoked 0.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/29>, up to date with all
+The legislation.gov.uk text,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/29>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 29).
 No differences of substance: r 29.1 "or intermediate track" (S.I. 2023/572)
@@ -76,7 +76,8 @@ open Date Part02 Part03
 the multi-track only.
 
 [QA r29-1] The rule has a paragraph "(2)" but its first paragraph is not
-numbered "(1)". Numbering only; the model calls it the first paragraph. -/
+numbered "(1)". The defect is in the numbering only; the model calls it the
+first paragraph. -/
 abbrev partApplies (t : Track) : Prop := t = .multi
 
 theorem not_fast_or_intermediate : ¬ partApplies .fast ∧ ¬ partApplies .intermediate := by
@@ -330,8 +331,8 @@ theorem rules_otherwise_bars (tt : Timetable) (s : Step) (d : Date) (w : Bool)
 
 /-- Example: PTR fixed for Monday 7 September 2026, trial Monday 5 October.
 Supplemental expert reports due Friday 3 July must precede the PTR by 14 days.
-A written agreement to Monday 24 August works (exactly 14 days before);
-Tuesday 25 August does not. -/
+A written agreement moving them to Monday 24 August is effective (exactly 14
+days before); one moving them to Tuesday 25 August is not. -/
 example :
     let tt : Timetable :=
       ⟨none, some (Date.ofYMD 2026 9 7), none, some (Date.ofYMD 2026 10 5), none⟩

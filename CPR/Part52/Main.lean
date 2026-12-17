@@ -74,9 +74,9 @@ plain date arithmetic by the `_long` lemmas.
 
 ## Source check
 
-Checked 14 December 2026 against the legislation.gov.uk revised text of
-Part 52 ("up to date with all changes known to be in force on or before
-14 December 2026"). Its "outstanding changes" box lists only rr 77.1A(c)
+As at 14 December 2026, the legislation.gov.uk revised text of Part 52
+states that it is "up to date with all changes known to be in force on or
+before 14 December 2026". Its "outstanding changes" box lists only rr 77.1A(c)
 and 77.2A (S.I. 2026/97), which are not in Part 52. Differences from the
 justice.gov.uk page (updated 1 October 2023, but carrying the
 2024–2026 amendments):
@@ -84,8 +84,8 @@ justice.gov.uk page (updated 1 October 2023, but carrying the
 * r 52.3(2)–(3): legislation.gov.uk has the words "or the appeal is of a
   decision that is within rule 62.10A" in r 52.3(2) (inserted 1.10.2026 by
   S.I. 2026/817, r 11(1)); justice.gov.uk has them in r 52.3(3).
-  legislation.gov.uk is right: S.I. 2026/817, r 11(1) as made amends
-  r 52.3(2); as printed on justice.gov.uk the words were never the law
+  legislation.gov.uk is right, because S.I. 2026/817, r 11(1) as made amends
+  r 52.3(2); the words as printed on justice.gov.uk were never the law
   [QA r52-3-2-3]. The words are not in r 52.3(3), which therefore still
   offers a further application to the appeal court for a r 62.10A decision,
   in conflict with r 62.10A(2) [QA r52-3-3]. Modelled as in
@@ -426,9 +426,9 @@ S.I. 2026/817, rr 1(3), 11(1). legislation.gov.uk places these words in
 r 52.3(2), as r 11(1) of the instrument as made directs ("In rule 52.3(2),
 after “paragraph (1)(c)” insert …"); the justice.gov.uk page prints r 52.3(2)
 as "Unless the appeal is within paragraph (1)(c), an application…" and puts
-the words in r 52.3(3) instead [QA r52-3-2-3]. The legislation.gov.uk text is
-modelled: r 52.3(2) does not apply to a
-r 62.10A decision, and r 62.10A(2) instead requires the application to be
+the words in r 52.3(3) instead [QA r52-3-2-3]. The model follows the
+legislation.gov.uk text, so r 52.3(2) does not apply to a r 62.10A decision,
+and r 62.10A(2) instead requires the application to be
 made to the court which made the decision (at the decision hearing or an
 adjournment of it if there was one, otherwise within 14 days after the
 decision; the 14-day limit is not modelled here). -/
@@ -596,7 +596,7 @@ abbrev mayRequestOral (cal : Calendar) (r : PaperRefusal) (filed : Date) : Prop 
 apply to an order barring oral renewal. -/
 def rule335Applies (r : PaperRefusal) : Bool := !r.noRenewalOrder
 
-/-- A totally-without-merit order made within the power shuts out oral
+/-- A totally-without-merit order made within the power prevents oral
 renewal however promptly the request is filed. -/
 theorem barred_no_oral (cal : Calendar) (r : PaperRefusal) (h : r.renewalBarred) (d : Date) :
     ¬ r.mayRequestOral cal d := fun ⟨_, hb, _⟩ => hb h
@@ -607,8 +607,9 @@ theorem otherCircuitJudge_cannot_bar (r : PaperRefusal) (h : r.judge = .otherCir
     ¬ r.barPowerExists := by
   simp [barPowerExists, h, Judge.mayBarRenewal]
 
-/-- Without an effective bar, oral renewal is available iff the request is
-filed on or within 7 days after service of the notice of refusal. -/
+/-- Without an effective bar, oral renewal is available if and only if the
+request is filed on or within 7 days after service of the notice of
+refusal. -/
 theorem mayRequestOral_iff (cal : Calendar) (r : PaperRefusal) (ho : r.otherwiseProvided = false)
     (hb : ¬ r.renewalBarred) (d : Date) :
     r.mayRequestOral cal d ↔ r.noticeServed.num ≤ d.num ∧ d.num ≤ r.noticeServed.num + 7 := by
@@ -617,17 +618,18 @@ theorem mayRequestOral_iff (cal : Calendar) (r : PaperRefusal) (ho : r.otherwise
 
 end PaperRefusal
 
-/-- Notice of a paper refusal by a Circuit Judge served Wednesday 1 May 2024:
-an oral renewal request filed Wednesday 8 May is in time, Thursday 9 May is
-too late. -/
+/-- Where notice of a paper refusal by a Circuit Judge is served on Wednesday
+1 May 2024, an oral renewal request filed on Wednesday 8 May is in time and
+one filed on Thursday 9 May is too late. -/
 example : PaperRefusal.mayRequestOral Calendar.englandWales
     ⟨.otherCircuitJudge, true, false, false, Date.ofYMD 2024 5 1⟩ (Date.ofYMD 2024 5 8) := by
   decide
 example : ¬ PaperRefusal.mayRequestOral Calendar.englandWales
     ⟨.otherCircuitJudge, true, false, false, Date.ofYMD 2024 5 1⟩ (Date.ofYMD 2024 5 9) := by
   decide
-/-- The same refusal by a High Court judge who certifies the application
-totally without merit and bars renewal: no oral reconsideration at all. -/
+/-- If the same refusal is made by a High Court judge who certifies the
+application totally without merit and bars renewal, there can be no oral
+reconsideration. -/
 example : ¬ PaperRefusal.mayRequestOral Calendar.englandWales
     ⟨.highCourtJudge, true, true, false, Date.ofYMD 2024 5 1⟩ (Date.ofYMD 2024 5 2) := by
   decide
@@ -669,8 +671,8 @@ abbrev OralListing.complies (cal : Calendar) (l : OralListing) : Prop :=
   l.courtDirectedOtherwise = true ∨
     (withinDaysAfter cal 14 l.directionDate l.hearingDate ∧ l.beforeDirectingJudge = true)
 
-/-- A direction on Friday 6 December 2024 must (absent other direction) be
-listed by Friday 20 December 2024. -/
+/-- An oral hearing directed on Friday 6 December 2024 must (absent another
+direction) be listed by Friday 20 December 2024. -/
 example : OralListing.complies Calendar.englandWales
     ⟨Date.ofYMD 2024 12 6, Date.ofYMD 2024 12 20, true, false⟩ := by decide
 example : ¬ OralListing.complies Calendar.englandWales

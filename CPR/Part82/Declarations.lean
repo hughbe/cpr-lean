@@ -3,12 +3,12 @@ import CPR.Part82.Main
 /-!
 # CPR Part 82 (continued): declarations under s 6 Justice and Security Act 2013
 
-Sections III to VI of Part 82 (rr 82.19–82.32): notification of the
+This file covers Sections III to VI of Part 82 (rr 82.19–82.32): notification of the
 Secretary of State, notice of intention to apply for a declaration (and its
 effect on default judgment under r 12.3(3)(d)), the application and its
 directions, the special advocate's position statement, review and revocation
 of declarations, review of certification, and appeals. The rule-status table
-for the whole Part, the sources and the cross-check notes are in
+for the whole Part, the sources and the differences between them are in
 `CPR/Part82/Main.lean`.
 -/
 
@@ -50,7 +50,7 @@ def stay : Option SoSResponse → StayPower
   | some .willApply | some .requestsTime => .mustStay
   | _ => .mayStay
 
-/-- A request for more time compels a stay just as an intention to apply. -/
+/-- A request for more time compels a stay just as an intention to apply does. -/
 example : stay (some .requestsTime) = .mustStay ∧ stay (some .willNotApply) = .mayStay := by decide
 
 /-- r 82.20(2)(a)(ii), (3)(a): pending the Secretary of State's response, the

@@ -33,7 +33,8 @@ paragraphs; the Part has one rule).
 
 Most RSC Orders and CCR Orders have been revoked (the legislation.gov.uk
 annotations record about 50 whole-Order revocations or omissions in
-Schedule 1 and about 25 in Schedule 2, besides Orders emptied rule by rule). The Orders containing at least one rule still in force are
+Schedule 1 and about 25 in Schedule 2, besides Orders emptied rule by
+rule). The Orders containing at least one rule still in force are
 enumerated in `InForceOrder`: RSC Orders 79, 109 and 115 (Schedule 1) and
 CCR Orders 1, 28, 39, 44 and 49 (Schedule 2).
 
@@ -52,12 +53,13 @@ separate projects); only the rule numbers still in force are recorded.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/50> and `.../schedule/1`,
-`.../schedule/2` (all "up to date with all changes known to be in force on or
-before 14 December 2026"; the "outstanding changes" box lists only
-rr 77.1A(c) and 77.2A, S.I. 2026/97). Rule 50 has the same wording on both
-sites, except that in r 50(4)(c) legislation.gov.uk has "[County Court]"
+As at 14 December 2026,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/50>, `.../schedule/1` and
+`.../schedule/2` all state that they are "up to date with all changes known
+to be in force on or before 14 December 2026"; the "outstanding changes" box
+lists only rr 77.1A(c) and 77.2A, S.I. 2026/97. Rule 50 has the same wording
+on both sites, except that in r 50(4)(c) legislation.gov.uk has
+"[County Court]"
 (substituted on 22.4.2014 by S.I. 2014/407, rr 2(1), 4(a)(iii)), while the
 justice.gov.uk page still reads "applies only to proceedings in the county
 court." [QA r50-4-c]. Both sites print "Supreme Court Act 1981" in
@@ -251,8 +253,8 @@ practice direction (if any) and the CPR say about a matter, return what
 governs.
 
 Modelling choice: r 50(2) puts both the Schedules and the relevant practice
-directions above the Rules but does not rank them against each other; we
-let the Schedule provision prevail over the practice direction, since the
+directions above the Rules but does not rank them against each other; the
+model lets the Schedule provision prevail over the practice direction, since the
 Schedules are part of the rules themselves (a practice direction cannot
 override a rule). -/
 def governing {α : Type} (schedule practiceDirection : Option α) (cpr : α) : α :=
@@ -268,8 +270,8 @@ theorem governing_schedule {α : Type} (s : α) (pd : Option α) (cpr : α) :
 provision, the CPR apply. -/
 theorem governing_default {α : Type} (cpr : α) : governing none none cpr = cpr := rfl
 
-/-- The CPR govern only where nothing in the Schedules or practice
-direction speaks. -/
+/-- The CPR govern only where neither the Schedules nor the relevant practice
+direction makes provision. -/
 theorem governing_eq_cpr_of_silent {α : Type} (pd : Option α) (cpr : α)
     (h : pd = none) : governing none pd cpr = cpr := by
   subst h; rfl
@@ -442,7 +444,7 @@ theorem menuOrders_not_in_force :
 /-- In particular, habeas corpus is no longer governed by Schedule 1. -/
 theorem habeasCorpus_not_in_schedule : isInForce .rsc 54 = false := by decide
 
-/-- Every Order omitted from the menu list went in or after April 2014. -/
+/-- Every Order in the menu list was omitted in or after April 2014. -/
 theorem menuOrders_omitted_since_2014 :
     ∀ m ∈ MenuOrder.all, 2014 ≤ m.omitted.1 := by decide
 

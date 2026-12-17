@@ -57,18 +57,18 @@ above).
 
 ## Source check
 
-Checked 14 Dec 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/3> ("up to date with all
-changes known to be in force on or before 14 December 2026"; the only
-outstanding changes listed are rr 77.1A(c) and 77.2A, S.I. 2026/97, outside
-Part 3). Although dated 5 September 2023, the justice.gov.uk page already
-carries the later amendments, and the two texts agree except:
+On 14 Dec 2026 <https://www.legislation.gov.uk/uksi/1998/3132/part/3> was
+"up to date with all changes known to be in force on or before 14 December
+2026"; the only outstanding changes it listed were rr 77.1A(c) and 77.2A,
+S.I. 2026/97, outside Part 3. Although dated 5 September 2023, the
+justice.gov.uk page already carries the later amendments, and the two texts
+agree except as follows.
 * r 3.18(c): legislation.gov.uk cross-refers to comments under "rule 3.15(4)
-  or 3.17(3)"; the justice.gov.uk page has "rule 3.17(3)" only, which never
-  was the law [QA r3-18-c-justice].
-  Modelled (`CostsManagement.StandardBasisAssessment`, in `Costs.lean`).
+  or 3.17(3)"; the justice.gov.uk page has "rule 3.17(3)" only, which was
+  never the law [QA r3-18-c-justice]. This is modelled by
+  `CostsManagement.StandardBasisAssessment` in `Costs.lean`.
 * r 3.16(2) omitted by S.I. 2026/817 (1 Oct 2026); both sources show it as
-  omitted. Not modelled.
+  omitted. It is not modelled.
 * Wording only: r 3.7(8)(a) "at which a claimant" (justice.gov.uk "the
   claimant"); table-of-contents heading of r 3.5A; r 3.5(3) "deliver the
   goods" (justice.gov.uk drops "the"); stray closing marks "'; and" at the
@@ -84,9 +84,9 @@ carries the later amendments, and the two texts agree except:
   but not r 3.6A. Both rules are modelled (`rule36ADestination`;
   `CostsManagement.VariationParticulars` in `Costs.lean`).
 * [QA r3-12-1-d] r 3.12(1)(d) reads "where the proceeding are the subject of
-  fixed costs or scale costs"; "proceeding" should be plural. Wording only
-  (`CostsManagement.Claim.fixedOrScaleCosts` in `Costs.lean`).
-Also confirmed against legislation.gov.uk (both sources agree):
+  fixed costs or scale costs"; "proceeding" should be plural. The slip affects
+  wording only (`CostsManagement.Claim.fixedOrScaleCosts` in `Costs.lean`).
+Both sources agree on the following points.
 * r 3.1(2): (bb) renumbered (c), old (c)–(ll) renumbered (d)–(n), new (o)
   "order the parties to engage in alternative dispute resolution" and old
   (m) renumbered (p), all by S.I. 2024/839 (1 Oct 2024); r 3.1(3A) now
@@ -567,7 +567,7 @@ def rule36ADestination (appliedToSetAside specifiedSum startedInCNBC notYetSent
 
 /-! ## rr 3.7–3.7B: sanctions for non-payment of fees
 
-All five rules share one shape: the court serves a notice fixing a date; if
+All five rules work in the same way. The court serves a notice fixing a date; if
 by that date the fee is neither paid nor (except under r 3.7B) the subject
 of an application for remission, the relevant statement of case is struck
 out automatically. If remission is refused, or only partly granted, a
@@ -611,7 +611,8 @@ def FeeRule.costsConsequence : FeeRule → Bool
   | .r37 | .r37A1 | .r37B _ => true
   | .r37A | .r37AA => false
 
-/-- Whether an application for remission stops the clock (not under r 3.7B). -/
+/-- Whether an application for remission made by the notice date can prevent
+strike-out (not under r 3.7B). -/
 def FeeRule.remissionRelevant : FeeRule → Bool
   | .r37B _ => false
   | _ => true
@@ -703,9 +704,9 @@ r 2.8(4)). -/
 abbrev Reinstatement.conditionMet (cal : Calendar) (r : Reinstatement) : Prop :=
   doneWithin cal r.period r.start r.compliedOn
 
-/-- Relief ordered at a hearing on Friday 12 December 2025 with the party
-present: the fee must be paid by Tuesday 16 December (the weekend does not
-count). -/
+/-- Where relief is ordered at a hearing on Friday 12 December 2025 with the
+party present, the fee must be paid by Tuesday 16 December (the weekend does
+not count). -/
 example : withinDaysAfter Calendar.englandWales 2 (Date.ofYMD 2025 12 12) (Date.ofYMD 2025 12 16) := by
   decide
 example : ¬ withinDaysAfter Calendar.englandWales 2 (Date.ofYMD 2025 12 12) (Date.ofYMD 2025 12 17) := by
@@ -787,12 +788,12 @@ abbrev AgreedExtension.effective (e : AgreedExtension) : Prop :=
 
 namespace AgreedExtension
 
-/-- The 28-day bound: an effective agreed extension never carries the time
+/-- Under the 28-day bound, an effective agreed extension never moves the time
 for doing the act more than 28 days past the original deadline. -/
 theorem le_28 (e : AgreedExtension) (h : e.effective) :
     e.newDeadline.num ≤ e.originalDeadline.num + 28 := h.2.2.2.1
 
-/-- Parties cannot rescue a missed deadline by agreement after the event
+/-- Parties cannot extend a deadline by agreement after it has passed
 (r 3.8(3): only the r 3.8(4) prior agreement is allowed). -/
 theorem no_retrospective (e : AgreedExtension) (h : e.originalDeadline.num < e.agreedOn.num) :
     ¬ e.effective := by
@@ -815,8 +816,9 @@ theorem over_28_ineffective (e : AgreedExtension)
 
 end AgreedExtension
 
-/-- Deadline Friday 6 March 2026: a written agreement of 2 March extending
-to Friday 3 April (28 days) works; to Saturday 4 April it does not. -/
+/-- Where the deadline is Friday 6 March 2026, a written agreement of 2 March
+extending it to Friday 3 April (28 days) is effective, and one extending it to
+Saturday 4 April is not. -/
 example : AgreedExtension.effective
     ⟨Date.ofYMD 2026 3 6, Date.ofYMD 2026 4 3, Date.ofYMD 2026 3 2, true, false, false⟩ := by
   decide
@@ -826,7 +828,7 @@ example : ¬ AgreedExtension.effective
 
 /-- r 2.11 (Part 2) lets the parties vary time limits by written agreement
 with no upper limit, but names r 3.8 among the rules that provide otherwise:
-a time limit flowing from r 3.8 is not variable under r 2.11. -/
+a time limit arising under r 3.8 is not variable under r 2.11. -/
 theorem r38_not_variable_under_r211 :
     (TimeLimit.mk (.rule "3.8") false false).variableByAgreement = false := by decide
 

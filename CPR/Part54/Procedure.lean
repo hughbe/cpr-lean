@@ -90,7 +90,7 @@ abbrev filedInTime (cal : Calendar) (a : Acknowledgment) : Prop :=
       ∧ a.agreedFilingDay.isSome = true)
 
 /-- **r 54.8(3)**: an agreement between the parties is of no effect; the
-acknowledgment is in time iff filed within 21 days after service. -/
+acknowledgment is in time if and only if filed within 21 days after service. -/
 theorem filedInTime_iff (cal : Calendar) (a : Acknowledgment) :
     a.filedInTime cal ↔
       a.claimFormServed.num ≤ a.filedOn.num ∧ a.filedOn.num ≤ a.claimFormServed.num + 21 := by
@@ -190,7 +190,7 @@ comply with r 54.14 or the court's directions. -/
 abbrev NonAcknowledger.mayTakePartInFinalHearing (n : NonAcknowledger) : Prop :=
   n.compliedWithResponseRules = true
 
-/-- Failing to acknowledge service does not by itself shut a person out of
+/-- Failing to acknowledge service does not by itself exclude a person from
 the final hearing: a person barred from the permission stage may still take
 part at the substantive hearing (r 54.9(1)). -/
 theorem excluded_at_permission_but_heard_at_trial :
@@ -198,7 +198,7 @@ theorem excluded_at_permission_but_heard_at_trial :
   ⟨⟨false, true⟩, by decide⟩
 
 /-- r 54.9(2): where such a person takes part, the court may take the failure
-into account on costs. A discretion: recorded as a factor. -/
+into account on costs. This is a discretion, so it is recorded as a factor. -/
 structure CostsFactor where
   failedToAcknowledge : Bool
   tookPartInHearing : Bool
@@ -342,8 +342,8 @@ theorem twm_no_renewal (cal : Calendar) (o : PaperOutcome) (hd : o.decision = .r
     (ht : o.totallyWithoutMeritRecorded = true) (filed : Date) : ¬ o.validRenewal cal filed :=
   fun ⟨h, _⟩ => h ⟨hd, ht⟩
 
-/-- **r 54.12(4)**: a renewal request is in time iff filed within 7 calendar
-days after service of the reasons (7 > 5, so every day counts). -/
+/-- **r 54.12(4)**: a renewal request is in time if and only if filed within
+7 calendar days after service of the reasons (7 > 5, so every day counts). -/
 theorem requestInTime_iff (cal : Calendar) (o : PaperOutcome) (filed : Date) :
     o.requestInTime cal filed ↔
       o.reasonsServed.num ≤ filed.num ∧ filed.num ≤ o.reasonsServed.num + 7 :=
@@ -496,7 +496,7 @@ theorem remit_always_available (e : Bool) : QuashingPower.remitAndDirect.availab
 /-! ## r 54.20: transfer -/
 
 /-- r 54.20: the court may order the claim to continue as if not started
-under Section I and give management directions. A pure discretion
+under Section I and give management directions. This is a pure discretion
 (transfer between courts is under Part 30). -/
 structure TransferOrder where
   continueOutsideSection : Bool
@@ -515,21 +515,22 @@ section Examples
 private abbrev ew : Calendar := Calendar.englandWales
 private abbrev ymd := Date.ofYMD
 
-/-- r 54.8: claim form served on Monday 7 December 2026; the acknowledgment
-must be filed by Monday 28 December 2026 — a bank holiday, but r 54.8 is a
-period of more than 5 days, so r 2.8(4) does not help. -/
+/-- r 54.8: where the claim form is served on Monday 7 December 2026, the
+acknowledgment must be filed by Monday 28 December 2026. That day is a bank
+holiday, but r 54.8 is a period of more than 5 days, so r 2.8(4) does not
+help. -/
 example : withinDaysAfter ew 21 (ymd 2026 12 7) (ymd 2026 12 28) := by decide
 example : ¬ withinDaysAfter ew 21 (ymd 2026 12 7) (ymd 2026 12 29) := by decide
 
-/-- r 54.11A(3): a hearing on Monday 14 December 2026. Notice on Thursday
-10 December is too short (only Friday counts); Wednesday 9 December is
-enough (Thursday and Friday). -/
+/-- r 54.11A(3): for a hearing on Monday 14 December 2026, notice given on
+Thursday 10 December is too short (only Friday counts), and notice given on
+Wednesday 9 December is enough (Thursday and Friday count). -/
 example : ¬ twoDaysNotice ew (ymd 2026 12 14) (ymd 2026 12 10) := by decide
 example : twoDaysNotice ew (ymd 2026 12 14) (ymd 2026 12 9) := by decide
 
-/-- r 54.12(4): reasons served on Friday 18 December 2026; the renewal
-request must be filed by Friday 25 December 2026 (Christmas Day: if the
-office is closed, r 2.8(5) applies, not modelled here). -/
+/-- r 54.12(4): where reasons are served on Friday 18 December 2026, the
+renewal request must be filed by Friday 25 December 2026. That is Christmas
+Day; if the office is closed, r 2.8(5) applies, which is not modelled here. -/
 example : PaperOutcome.validRenewal ew
     { decision := .refused, totallyWithoutMeritRecorded := false,
       reasonsServed := ymd 2026 12 18 } (ymd 2026 12 24) := by decide
@@ -537,8 +538,8 @@ example : ¬ PaperOutcome.validRenewal ew
     { decision := .refused, totallyWithoutMeritRecorded := true,
       reasonsServed := ymd 2026 12 18 } (ymd 2026 12 19) := by decide
 
-/-- r 54.14: permission order served on 1 March 2027: detailed grounds by
-5 April 2027. -/
+/-- r 54.14: where the permission order is served on 1 March 2027, detailed
+grounds are due by 5 April 2027. -/
 example : actWithin ew 35 (ymd 2027 3 1) (some (ymd 2027 4 5)) := by decide
 example : ¬ actWithin ew 35 (ymd 2027 3 1) (some (ymd 2027 4 6)) := by decide
 

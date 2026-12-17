@@ -50,13 +50,13 @@ and other points; what is modelled follows the legislation.gov.uk text:
   Act years ("Supreme Court Act 19812") [QA b3-part2].
 * r 2.3(1): "designated money claim" omitted by S.I. 2022/783 (1 Oct 2022);
   the justice.gov.uk page still prints it [QA r2-3-1-designated-money-claim].
-  Marked revoked below.
+  It is marked revoked below.
 * r 2.3(1): "Online Procedure Rules" defined (rules made under Chapter 2 of
   the Judicial Review and Courts Act 2022), S.I. 2026/97 (7 Sep 2026); not
   on the justice.gov.uk page [QA r2-1-1-4-r2-3-1-opr].
 * r 2.3(1): "justices' legal adviser" (inserted by S.I. 2020/100 Sch
   para 5(2), in force 6 Apr 2020) is not on the justice.gov.uk page
-  [QA r2-3-1-justices-legal-adviser]. Not modelled.
+  [QA r2-3-1-justices-legal-adviser]. It is not modelled.
 * r 2.3(1): "jurisdiction" means, "unless the context otherwise requires"
   (justice.gov.uk: "unless the context requires otherwise"); r 2.5(2) "a
   Fees Order" (justice.gov.uk: "a fees order") [QA b3-part2].
@@ -69,8 +69,8 @@ and other points; what is modelled follows the legislation.gov.uk text:
   S.I. 2022/783 r 3(6) substituted "a matter for judicial decision" for "to
   a judge" only, and did not touch "before", so legislation.gov.uk has
   dropped a word [QA r2-5-note]. The note is not modelled.
-* rr 2.3 ("judge") and 2.4(1)(a) (ICC Judge) as substituted by
-  S.I. 2024/839: both sources agree.
+* rr 2.3 ("judge") and 2.4(1)(a) (ICC Judge), as substituted by
+  S.I. 2024/839, are the same in both sources.
 -/
 
 namespace CPR
@@ -772,8 +772,8 @@ example : SealMethod.permitted .electronic = true := rfl
 
 /-! ## r 2.7: venue
 
-The court may deal with a case at any place that it considers appropriate:
-the only condition on the power is the court's own view. -/
+The court may deal with a case at any place that it considers appropriate.
+The power has no condition other than the court's own view. -/
 
 abbrev mayDealWithCaseAt {Place : Type} (consideredAppropriate : Place → Bool) (p : Place) : Prop :=
   consideredAppropriate p = true

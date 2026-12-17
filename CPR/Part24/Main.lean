@@ -30,11 +30,11 @@ that day.
 
 ## Source check
 
-Checked 14 December 2026 against
+The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/24>, "up to date with
 all changes known to be in force on or before 14 December 2026" (outstanding
-effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). Confirmed:
-the whole Part was substituted by S.I. 2023/788 r 1(1) and Sch. 2 with effect
+effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). The
+whole Part was substituted by S.I. 2023/788 r 1(1) and Sch. 2 with effect
 from 1 October 2023 (immediately after S.I. 2023/572), and has not been
 amended since. **No differences of substance** between that text and the
 justice.gov.uk text modelled here. rr 24.1–24.6 agree word for word apart
@@ -60,8 +60,8 @@ abbrev Role := Part03.Role
 
 /-! ## r 24.1: scope -/
 
-/-- r 24.1(b): Part 24 yields to other Parts making special provision for
-particular types of case. A flag recorded on the proceedings. -/
+/-- r 24.1(b): Part 24 is subject to other Parts making special provision for
+particular types of case. This is modelled as a flag on the proceedings. -/
 structure Scope where
   /-- Another Part makes special provision displacing Part 24 for this case. -/
   otherPartDisplaces : Bool
@@ -497,8 +497,9 @@ example : lastDayBefore ew 4 (ymd 2027 4 1) = some (ymd 2027 3 23) := by decide
 example : propertyNoticeServedInTime ew (ymd 2027 4 1) (ymd 2027 3 23) := by decide
 example : ¬ propertyNoticeServedInTime ew (ymd 2027 4 1) (ymd 2027 3 24) := by decide
 
-/-- A claim form served on 5 January 2026 with particulars. The defendant
-has done nothing by 12 January. -/
+/-- A claim form is served with particulars on 5 January 2026. By 12 January
+the defendant has filed neither an acknowledgment of service nor a
+defence. -/
 private def baseApp : Application :=
   { cal := ew, applicant := .claimant, madeOn := ymd 2026 1 12,
     claimFormServed := ymd 2026 1 5, claimFormServedYet := true,
@@ -507,7 +508,8 @@ private def baseApp : Application :=
     ruleOrPDOtherwise := false, crownProceedings := false,
     propertyAgreementClaim := false }
 
-/-- Premature without permission (r 24.4(1)). -/
+/-- Without permission, the claimant's application is premature
+(r 24.4(1)). -/
 example : ¬ baseApp.mayApply := by decide
 
 /-- With permission, the claimant may apply (r 24.4(1)(a)). -/
@@ -521,7 +523,8 @@ example : ({ baseApp with aosFiledOn := some (ymd 2026 1 10) } : Application).ma
 apply on 12 January, after service, without permission (r 24.4(3)). -/
 example : ({ baseApp with propertyAgreementClaim := true } : Application).mayApply := by decide
 
-/-- Against the Crown, with an acknowledgment filed on 10 January 2026. -/
+/-- A claim against the Crown, with an acknowledgment of service filed on
+10 January 2026. -/
 private def crownApp (madeOn : Date) (permission : Bool) : Application :=
   { baseApp with crownProceedings := true, courtPermission := permission,
                  aosFiledOn := some (ymd 2026 1 10), madeOn := madeOn }
@@ -533,7 +536,7 @@ example : (crownApp (ymd 2026 2 2) true).crownDefenceDeadline = ymd 2026 2 2 := 
 /-- An application on 2 February is premature even with permission. -/
 example : ¬ (crownApp (ymd 2026 2 2) true).mayApply := by decide
 
-/-- One on 3 February needs no permission. -/
+/-- An application on 3 February needs no permission. -/
 example : (crownApp (ymd 2026 2 3) false).mayApply := by decide
 
 end Examples

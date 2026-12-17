@@ -52,8 +52,8 @@ claim, "more advantageous" means better in money terms by any amount,
 however small, and "at least as advantageous" is construed accordingly.
 
 Modelling choice: the rule gives no test for non-money elements or for
-claims mixing money and non-money relief. We combine the elements by
-dominance: if they agree, or one is neutral, that is the result; if they
+claims mixing money and non-money relief. The model combines the
+elements by dominance: if they agree, or one is neutral, that is the result; if they
 conflict, the court's overall evaluation decides. -/
 def Comparison.result (c : Comparison) : Ordering :=
   match c.money.map (fun p => compare p.1 p.2), c.nonMoney with
@@ -153,13 +153,13 @@ theorem additionalAmount_500000 : additionalAmount 50000000 = 5000000 := by deci
 exactly there). -/
 theorem additionalAmount_1000000 : additionalAmount 100000000 = 7500000 := by decide
 
-/-- Up to £500,000 the additional amount is simply 10%. -/
+/-- Up to £500,000 the additional amount is 10% of the sum. -/
 theorem additionalAmount_low (a : Nat) (h : a ≤ 50000000) : additionalAmount a = a / 10 := by
   unfold additionalAmount prescribed fiveHundredThousand additionalCap
   split <;> omega
 
-/-- Between £500,000 and £1,000,000 the cap does not bite: £50,000 plus 5%
-of the excess. -/
+/-- Between £500,000 and £1,000,000 the cap is not reached, and the
+additional amount is £50,000 plus 5% of the excess. -/
 theorem additionalAmount_mid (a : Nat) (h1 : 50000000 < a) (h2 : a ≤ 100000000) :
     additionalAmount a = 5000000 + (a - 50000000) * 5 / 100 := by
   unfold additionalAmount prescribed fiveHundredThousand additionalCap
@@ -259,7 +259,7 @@ def Exclusions.ofCase (c : Case) (o : Offer) (h : History) (judgmentDay : Date)
 limb being subject to its own "unless it considers it unjust".
 
 Modelling choice: the court may find some of the four orders unjust and
-not others; we record each separately. -/
+not others; the model records each separately. -/
 structure Unjust where
   interest : Bool := false
   indemnityCosts : Bool := false
@@ -440,7 +440,7 @@ theorem total_interest_capped (p d baseBp otherBp r36Bp : Nat) (h : ratesLawful 
 
 /-! ## r 36.17(4): the claimant is never worse off
 
-We compare the claimant's recovery under the ordinary rules (standard
+This section compares the claimant's recovery under the ordinary rules (standard
 costs throughout, ordinary interest) with the recovery under an
 r 36.17(4) order. -/
 
@@ -663,7 +663,7 @@ def reducedPayable (net furtherDeductiblesPaid : Nat) : Nat := net - furtherDedu
 /-- r 36.21(2): where the offeror's costs are limited to court fees (e.g.
 under r 3.14), "costs" in rr 36.13(5)(b), 36.17(3)(a) and 36.17(4)(b) means
 50% of the limited costs assessed without the limitation, plus any other
-recoverable costs. Pence, rounded down. -/
+recoverable costs. Amounts are in pence, rounded down. -/
 def limitedOfferorCosts (assessedWithoutLimitation otherRecoverable : Nat) : Nat :=
   assessedWithoutLimitation / 2 + otherRecoverable
 

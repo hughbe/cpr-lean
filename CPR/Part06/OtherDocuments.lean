@@ -47,7 +47,7 @@ inductive DocRoute
   | companiesAct
   deriving DecidableEq, Repr
 
-/-- The kind of party to be served, as far as r 6.20(2)–(3) cares. -/
+/-- The kind of party to be served, as distinguished by r 6.20(2)–(3). -/
 inductive PartyKind
   | individualOrOther
   | company
@@ -157,7 +157,7 @@ def addressForServiceOk (f : AddressFacts) (k : AddressKind) : Bool :=
       else k == .otherUK)
 
 /-- r 6.23(2)(a): a party with a solicitor acting must give the solicitor's
-address; its own home address will not do. -/
+address; its own home address is not a valid address for service. -/
 theorem solicitor_address_required (f : AddressFacts) (hs : f.solicitorActing = true)
     (ho : f.courtOrdersOtherwise = false) :
     addressForServiceOk f .residenceOrBusinessUK = false := by
@@ -256,14 +256,14 @@ Monday 23 December 2024. -/
 example : deemedServiceOther Calendar.englandWales .otherElectronic
     (.at (Date.ofYMD 2024 12 20) 17 0) = some (Date.ofYMD 2024 12 23) := by decide
 
-/-- A document posted first class on Monday 23 December 2024: the second day
-after posting is Christmas Day, so it is deemed served on the next business
+/-- For a document posted first class on Monday 23 December 2024, the second
+day after posting is Christmas Day, so it is deemed served on the next business
 day, Friday 27 December 2024 (Boxing Day is a bank holiday). -/
 example : deemedServiceOther Calendar.englandWales .firstClassPost
     (.at (Date.ofYMD 2024 12 23) 9 0) = some (Date.ofYMD 2024 12 27) := by decide
 
-/-- Left at the address for service at 4.29 p.m. on Thursday 2 January 2025:
-served that day. -/
+/-- A document left at the address for service at 4.29 p.m. on Thursday
+2 January 2025 is deemed served that day. -/
 example : deemedServiceOther Calendar.englandWales .leavingAtPlace
     (.at (Date.ofYMD 2025 1 2) 16 29) = some (Date.ofYMD 2025 1 2) := by decide
 
@@ -286,7 +286,8 @@ abbrev DocAlternativeService.courtMayOrder (a : DocAlternativeService) : Prop :=
 structure DocDispenseApplication where
   /-- r 6.28(2): supported by evidence. -/
   evidence : Bool
-  /-- Not a requirement of r 6.28 (contrast r 6.16(1)); recorded to show it. -/
+  /-- Exceptional circumstances. r 6.28 does not require them (contrast
+  r 6.16(1)); the field is recorded to show that. -/
   exceptionalCircumstances : Bool
   deriving DecidableEq, Repr
 
@@ -309,7 +310,7 @@ structure Certified where
   includesTime : Bool
   deriving DecidableEq, Repr
 
-/-- r 6.29, the table. `none` where the table fixes no particular detail:
+/-- r 6.29, the table. The result is `none` where the table fixes no particular detail:
 for an alternative method or place the table says only "As required by the
 court", and it has no row for a method permitted under the Companies Act
 2006 (r 6.20(2)(b), (3)(b)). -/

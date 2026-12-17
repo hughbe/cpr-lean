@@ -6,7 +6,7 @@ import CPR.Part57.Main
 Rectification of wills, substitution and removal of personal
 representatives, the Inheritance (Provision for Family and Dependants) Act
 1975, the Presumption of Death Act 2013 and the Guardianship (Missing
-Persons) Act 2017. Source and cross-check as in `CPR/Part57/Main.lean`
+Persons) Act 2017. Source and comparison as in `CPR/Part57/Main.lean`
 (legislation.gov.uk text, up to date to 14 December 2026, modelled).
 
 | Rule | Subject | Status |
@@ -246,7 +246,7 @@ abbrev prEvidenceDuty (isPR evidenceFiledAndServed : Bool) : Prop :=
 
 [QA r57-17-2] r 57.17(2) opens "In this Section, terms used in the
 Presumption of Death Act 2013 Act have the meaning given by that Act":
-"Act" is printed twice. Wording only; nothing in the model turns on it. -/
+"Act" is printed twice. The error is in the wording only, and nothing in the model turns on it. -/
 inductive DeathClaim
   /-- s 1: a declaration that a missing person is presumed to be dead. -/
   | declaration
@@ -598,8 +598,8 @@ abbrev Intervention.timely (i : Intervention) : Prop :=
   atLeastDaysBefore i.cal 14 i.firstHearing i.steppedOn
 
 /-- **r 57.31(3)–(4), (6)**: who may intervene. An entitled person may
-intervene even after failing to give timely notice (lateness bears only on
-costs); anyone else needs the court's permission. -/
+intervene even after failing to give timely notice (lateness is relevant only
+to costs); anyone else needs the court's permission. -/
 abbrev Intervention.mayIntervene (i : Intervention) : Prop :=
   i.entitledS21 = true ∨ i.permissionGranted = true
 
@@ -648,7 +648,7 @@ inductive GuardianshipOrderKind
   deriving DecidableEq, Repr
 
 /-- **r 57.32**: the court sends a copy of the order to the Public
-Guardian. Note that refusals of permission to intervene are included. -/
+Guardian. Refusals of permission to intervene are included. -/
 def mustSendToPublicGuardian : GuardianshipOrderKind → Bool
   | .other => false
   | _ => true

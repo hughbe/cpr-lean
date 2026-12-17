@@ -19,12 +19,13 @@ Counts: 4 formalised, 0 partial, 0 structural, 0 omitted.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/42> ("up to date with
-all changes known to be in force on or before 14 December 2026"; the
+The legislation.gov.uk text
+<https://www.legislation.gov.uk/uksi/1998/3132/part/42> is "up to date with
+all changes known to be in force on or before 14 December 2026"; its
 outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), which insert
-rr 77.1A(c) and 77.2A and do not touch Part 42). Points on the two sites
-(the justice.gov.uk page still shows the pre-April-2013 r 42.2(6)(a)):
+rr 77.1A(c) and 77.2A and do not touch Part 42. The points below concern
+both sites (the justice.gov.uk page still shows the pre-April-2013
+r 42.2(6)(a)):
 
 * [QA r42-2-6] r 42.2(6) lead-in. S.I. 2025/106 r 8(a)(i) (in force 6 April
   2025) substitutes, for "certificate of a person to whom legal aid is
@@ -52,9 +53,9 @@ rr 77.1A(c) and 77.2A and do not touch Part 42). Points on the two sites
   under regulation 4 of the Community Legal Service (Costs) Regulations
   2000; or (ii) under regulation 83 of the Civil Legal Aid (General)
   Regulations 1989; and".
-* r 42.2(7) omitted by S.I. 2025/106 r 8(b); justice.gov.uk also prints no
-  paragraph (7).
-* [QA b3-part42] Cosmetic only: justice.gov.uk uses single quotes
+* r 42.2(7) was omitted by S.I. 2025/106 r 8(b), and justice.gov.uk also
+  prints no paragraph (7).
+* [QA b3-part42] The remaining differences are cosmetic: justice.gov.uk uses single quotes
   ('solicitor') and runs footnote numbers into the regulation years
   ("Regulations 20001").
 
@@ -203,8 +204,8 @@ solicitor on day `t` unless, by then, (a) notice has been both filed *and*
 served, or (b) a r 42.3 order has been made and served, or the solicitor
 has ceased to act under r 42.2(6)(a) or been removed under r 42.4.
 
-Modelling choice: r 42.2(5) names only (a) and (b); we also treat a served
-r 42.4 order as ending the solicitor's status, since that is the order's
+Modelling choice: r 42.2(5) names only (a) and (b); the model also treats a
+served r 42.4 order as ending the solicitor's status, since that is the order's
 purpose, and r 42.2(6)(a) is expressly an exception ("Subject to
 paragraph (6)"). -/
 def onRecord (h : History) (t : Date) : Bool :=
@@ -391,7 +392,7 @@ structure SolicitorStatus where
   /-- (a)(ii) has become bankrupt. -/
   bankrupt : Bool
   /-- (a)(iii) [QA r42-4-1-a-iii] the rule prints "has ceased to practice;
-  or"; the verb is "practise". Read as ceasing to practise. -/
+  or"; the verb is "practise". The model reads it as ceasing to practise. -/
   ceasedToPractise : Bool
   /-- (a)(iv) cannot be found. -/
   cannotBeFound : Bool

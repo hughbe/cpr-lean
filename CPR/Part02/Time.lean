@@ -10,19 +10,19 @@ of the period is defined by reference to an event, the day of that event.
 r 2.8(4): where the period is 5 days or less and includes a Saturday, Sunday,
 Bank Holiday, Christmas Day or Good Friday, that day does not count.
 
-The rules phrase time limits in three shapes, each of which we model as a
+The rules phrase time limits in three forms, each of which we model as a
 predicate saying whether doing the act on a given day complies:
 
 * `withinDaysAfter n e d`   "within n days after e" (e.g. r 7.4(1)(b))
 * `atLeastDaysBefore n e d` "at least n days before e" (e.g. notice of a hearing)
 * `atLeastDaysAfter n e d`  "at least n days after e" (e.g. earliest hearing date)
 
-Source check (14 Dec 2026): rr 2.8–2.11 compared with
+Source check (14 Dec 2026): rr 2.8–2.11 on
 <https://www.legislation.gov.uk/uksi/1998/3132/part/2> (up to date to
-13 Dec 2026). No differences of substance. Wording only: r 2.8(5) opens
-"When the period specified" ("When" substituted for "Where" by S.I. 2025/893, 1 Oct 2025); the r 2.11
-note cites r 28.3 as covering the fast track and intermediate track
-(S.I. 2023/572). The rest of Part 2 and its source check are in
+13 Dec 2026) and on the justice.gov.uk page have no differences of substance.
+On both, r 2.8(5) opens "When the period specified" ("When" substituted for
+"Where" by S.I. 2025/893, 1 Oct 2025), and the r 2.11 note cites r 28.3 as
+covering the fast track and intermediate track (S.I. 2023/572). The rest of Part 2 and its source check are in
 `CPR/Part02/Interpretation.lean`.
 -/
 
@@ -65,7 +65,7 @@ abbrev atLeastDaysAfter (cal : Calendar) (n : Nat) (e d : Date) : Prop :=
 /-! ## Periods of more than 5 days
 
 For such periods r 2.8(4) does not apply, every day counts, and each of the
-three shapes reduces to simple arithmetic on day numbers. These lemmas are
+three forms reduces to simple arithmetic on day numbers. These lemmas are
 what later Parts use to state their deadlines as calendar dates (r 2.9).
 -/
 

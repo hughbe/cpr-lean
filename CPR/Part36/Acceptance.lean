@@ -8,7 +8,8 @@ defendants, restriction on disclosure
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/36>, compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>
 (page "Updated: Tuesday, 17 October 2023") on 14 December 2026 (see "Source check" in
-`CPR/Part36/Main.lean`; no differences of substance in rr 36.13–36.16).
+`CPR/Part36/Main.lean`; there are no differences of substance in
+rr 36.13–36.16).
 The rule-status table for the whole Part is in `CPR/Part36/Main.lean`.
 Money is in pence.
 -/
@@ -71,7 +72,7 @@ claim, accepted in time with the balance abandoned) displaces (4)(c);
 then (4)(b)–(c); then (1).
 
 Modelling choice: r 36.13(5) does not say on which basis its orders are
-made; we use the standard basis (r 44.3(4)(a): the default where an order
+made; the model uses the standard basis (r 44.3(4)(a): the default where an order
 does not specify), or fixed costs where the Rules fix them. -/
 def Case.acceptanceCosts (c : Case) (o : Offer) (x : Acceptance) : AcceptanceCosts :=
   let basis : Basis := if x.costsFixed then .fixed else .assessed .standard
@@ -99,9 +100,10 @@ theorem accept_within_period_standard_costs (c : Case) (o : Offer) (x : Acceptan
     c.acceptanceCosts o x = .entitled [⟨.claimant, none, x.on, .assessed .standard⟩] := by
   simp [Case.acceptanceCosts, hs, hw, hin, hf]
 
-/-- **r 36.13(4)(b), (5)**: late acceptance of a whole-claim offer, costs not
-agreed and no injustice: the claimant has costs up to expiry of the relevant
-period and the offeree pays the offeror's costs from expiry to acceptance. -/
+/-- **r 36.13(4)(b), (5)**: where a whole-claim offer is accepted late, costs
+are not agreed and the court does not consider the r 36.13(5) orders unjust,
+the claimant has costs up to expiry of the relevant period and the offeree
+pays the offeror's costs from expiry to acceptance. -/
 theorem late_acceptance_default (c : Case) (o : Offer) (x : Acceptance)
     (hs : c.shortOfTrial o.made = false) (hw : o.scope = .whole) (hin : c.within o x.on = false)
     (ha : x.costsAgreed = false) (hu : x.unjust = false) (hf : x.costsFixed = false) :
@@ -300,7 +302,7 @@ def mayTellTerms (f : DisclosureFacts) : Bool :=
 whether there are other offers ... -/
 def mayTellExistenceOfOthers (f : DisclosureFacts) : Bool := f.caseDecided || f.someIssueDecided || f.generalException
 
-/-- **r 36.16(2)**: before the case is decided, an offer touching undecided
+/-- **r 36.16(2)**: before the case is decided, an offer relating to undecided
 issues cannot be disclosed to the trial judge without tender, a stay or
 written agreement. -/
 theorem undecided_no_disclosure (f : DisclosureFacts) (hd : f.caseDecided = false)

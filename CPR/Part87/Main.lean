@@ -4,8 +4,8 @@ import CPR.Part52.Main
 /-!
 # CPR Part 87: Applications for Writ of Habeas Corpus
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/87> (up to date to
-14 December 2026), compared with
+Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/87> (up to date to
+14 December 2026) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-87-applications-for-writ-of-habeas-corpus>
 (page "Updated: Thursday, 6 April 2023"). Part 87 was inserted from 6 April 2015 by S.I. 2014/3299,
 replacing RSC Order 54. The legislation.gov.uk text is modelled. The two
@@ -278,7 +278,8 @@ abbrev hearingNoticeInTime (cal : Calendar) (hearing toApplicant toRespondent : 
   atLeastDaysBefore cal 2 hearing toApplicant ∧ atLeastDaysBefore cal 2 hearing toRespondent
 
 /-- If notice to either party is given on the last permissible day computed
-by r 2.8, the notice is in time; any earlier day also works. -/
+by r 2.8, the notice is in time; notice given on any earlier day is also in
+time. -/
 theorem notice_on_lastDay_in_time (cal : Calendar) (hearing d a r : Date)
     (h : lastDayBefore cal 2 hearing = some d) (hd : 0 < d.num)
     (ha : a.num ≤ d.num) (hr : r.num ≤ d.num) :
@@ -529,7 +530,8 @@ the second respondent is served personally with a copy. -/
 example : properlyServed
     [ ⟨⟨true, false⟩, .leaveWithEmployeeAtPlaceOfDetention, .originalWrit⟩,
       ⟨⟨false, false⟩, .personal, .copyOfWrit⟩ ] = true := by decide
-/-- Serving the original on the second-named respondent is wrong. -/
+/-- Serving the original on the second-named respondent does not comply with
+r 87.9(3). -/
 example : properlyServed
     [ ⟨⟨true, false⟩, .leaveWithEmployeeAtPlaceOfDetention, .copyOfWrit⟩,
       ⟨⟨false, false⟩, .personal, .originalWrit⟩ ] = false := by decide

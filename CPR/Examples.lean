@@ -57,7 +57,8 @@ example : lastDayWithin ew 2 (ymd 2025 4 17) = some (ymd 2025 4 23) := by decide
 /-! ## r 2.10 and r 7.5(1): calendar months
 
 A claim form issued on 31 October 2025 must have the r 7.5(1) step completed
-by 28 February 2026 (no 31 February: corresponding date rule). In a leap year
+by 28 February 2026 (February has no 31st day, so the corresponding date
+rule applies). In a leap year
 the date is 29 February. -/
 
 example : lastDayForStep (ymd 2025 10 31) = ymd 2026 2 28 := by decide
@@ -66,37 +67,43 @@ example : lastDayForStep (ymd 2026 1 15) = ymd 2026 5 15 := by decide
 
 /-! ## r 6.14: deemed service of a claim form
 
-Posted on Thursday 18 December 2025: the second business day after is
-Monday 22 December. Posted on Tuesday 23 December 2025: Christmas Day and
-Boxing Day (Thursday and Friday) and the weekend do not count, so the
-claim form is deemed served on Monday 29 December. -/
+A claim form posted on Thursday 18 December 2025 is deemed served on the
+second business day after, Monday 22 December. For one posted on Tuesday
+23 December 2025, Christmas Day and Boxing Day (Thursday and Friday) and the
+weekend do not count, so the claim form is deemed served on Monday
+29 December. -/
 
 example : deemedServiceClaimForm ew (ymd 2025 12 18) = some (ymd 2025 12 22) := by decide
 example : deemedServiceClaimForm ew (ymd 2025 12 23) = some (ymd 2025 12 29) := by decide
 
 /-! ## r 6.26: deemed service of other documents -/
 
-/-- Email sent at 4.29 p.m. on a business day: served that day. -/
+/-- An email sent at 4.29 p.m. on a business day is deemed served that day. -/
 example : deemedServiceOther ew .otherElectronic (.at (ymd 2025 3 12) 16 29)
     = some (ymd 2025 3 12) := by decide
-/-- Email sent at 4.30 p.m.: not "before 4.30 p.m.", so the next business day. -/
+/-- An email sent at 4.30 p.m. is not sent "before 4.30 p.m.", so it is deemed
+served on the next business day. -/
 example : deemedServiceOther ew .otherElectronic (.at (ymd 2025 3 12) 16 30)
     = some (ymd 2025 3 13) := by decide
-/-- Personal service on Friday evening: deemed served Monday. -/
+/-- A document served personally on a Friday evening is deemed served on the
+Monday. -/
 example : deemedServiceOther ew .personal (.at (ymd 2025 3 14) 18 0)
     = some (ymd 2025 3 17) := by decide
-/-- First class post on a Thursday: the second day is Saturday, so the next
-business day, Monday. -/
+/-- A document sent by first class post on a Thursday is deemed served on the
+Monday, because the second day after posting is a Saturday and service is
+then deemed on the next business day. -/
 example : deemedServiceOther ew .firstClassPost (.at (ymd 2025 3 13) 10 0)
     = some (ymd 2025 3 17) := by decide
-/-- First class post on a Monday: Wednesday. -/
+/-- A document sent by first class post on a Monday is deemed served on the
+Wednesday. -/
 example : deemedServiceOther ew .firstClassPost (.at (ymd 2025 3 10) 10 0)
     = some (ymd 2025 3 12) := by decide
 
 /-! ## Part 12: a worked default judgment timeline
 
-Claim form issued 3 March 2025, posted 4 March, deemed served Thursday
-6 March (r 6.14) with particulars. No acknowledgment, no defence. -/
+The claim form, with particulars, is issued on 3 March 2025, posted on
+4 March and deemed served on Thursday 6 March (r 6.14). The defendant files
+no acknowledgment and no defence. -/
 
 def silentDefendant : Part12.Claim where
   cal := ew
@@ -113,15 +120,15 @@ def silentDefendant : Part12.Claim where
   certificateOfServiceFiled := true
 
 example : deemedServiceClaimForm ew (ymd 2025 3 4) = some (ymd 2025 3 6) := by decide
-/-- Acknowledgment due 20 March (r 10.3(1)(b)). -/
+/-- The acknowledgment is due by 20 March (r 10.3(1)(b)). -/
 example : silentDefendant.aosDeadline = ymd 2025 3 20 := by decide
-/-- No default judgment on 20 March … -/
+/-- Default judgment is not available on 20 March … -/
 example : ¬ silentDefendant.mayObtainDefaultJudgment (ymd 2025 3 20) := by decide
-/-- … but available from 21 March. -/
+/-- … but is available from 21 March. -/
 example : silentDefendant.mayObtainDefaultJudgment (ymd 2025 3 21) := by decide
 
-/-- The same defendant files an acknowledgment on 19 March: the defence is
-now due 3 April (r 15.4(1)(b)), and default judgment is unavailable until
+/-- If the same defendant files an acknowledgment on 19 March, the defence is
+due by 3 April (r 15.4(1)(b)), and default judgment is unavailable until
 4 April. -/
 def acknowledgingDefendant : Part12.Claim :=
   { silentDefendant with aosFiledOn := some (ymd 2025 3 19) }

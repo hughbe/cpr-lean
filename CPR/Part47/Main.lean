@@ -76,9 +76,9 @@ they decide are inputs.
 
 ## Source check
 
-Checked 14 December 2026 against
-<https://www.legislation.gov.uk/uksi/1998/3132/part/47>, which for this
-Part states it is "up to date with all changes known to be in force on or
+As at 14 December 2026,
+<https://www.legislation.gov.uk/uksi/1998/3132/part/47> states for this
+Part it is "up to date with all changes known to be in force on or
 before **11 December 2026**" (not 14 December like the neighbouring Parts);
 its outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4),
 inserting rr 77.1A(c) and 77.2A, which do not touch Part 47. The latest
@@ -557,8 +557,8 @@ theorem DelayCase.application_excludes_interest_sanction (c : DelayCase) (h : c.
   | none => exact absurd happ h
   | some _ => simp [mayImpose, happ]
 
-/-- **r 47.8(2) / r 47.14(3)**: compliance with the unless direction saves
-the costs. -/
+/-- **r 47.8(2) / r 47.14(3)**: if the receiving party takes the step within
+the time fixed by the unless direction, the costs cannot be disallowed. -/
 theorem DelayCase.complied_no_disallowance (c : DelayCase) (t u : Date)
     (ht : c.stepTaken = some t) (hu : c.unlessDeadline = some u) (hle : t.num ≤ u.num) :
     c.mayImpose .disallowCosts = false := by
@@ -709,8 +709,8 @@ abbrev latePointsServerMayBeHeard (cal : Calendar) (noticeServed served : Date)
     (permission : Bool) : Prop :=
   pointsInTime cal noticeServed served ∨ permission = true
 
-/-- **r 47.9(3)**: points served on the 22nd day, without permission, shut
-the party out. -/
+/-- **r 47.9(3)**: a party who serves points on the 22nd day, without
+permission, may not be heard further. -/
 theorem late_points_not_heard (cal : Calendar) (n : Date) :
     ¬ latePointsServerMayBeHeard cal n (n + 22) false := by
   rw [latePointsServerMayBeHeard, pointsInTime_iff]
@@ -845,8 +845,9 @@ aside (r 47.12(1)). -/
 example : (DefaultCostsCertificate.mk exampleFacts (Date.ofYMD 2024 5 1) (Date.ofYMD 2024 5 7)
     true false).mustSetAside := by decide
 
-/-- Requested on 2 May and issued on 7 May with no points served: the receiving
-party was entitled, so setting aside needs a good reason (r 47.12(2)). -/
+/-- A certificate requested on 2 May and issued on 7 May, with no points
+served, is one to which the receiving party was entitled, so it may be set
+aside only for a good reason (r 47.12(2)). -/
 example : ¬ (DefaultCostsCertificate.mk exampleFacts (Date.ofYMD 2024 5 2) (Date.ofYMD 2024 5 7)
     true false).mustSetAside := by decide
 
@@ -859,7 +860,8 @@ example : (DefaultCostsCertificate.mk (DefaultFacts.mk true (Date.ofYMD 2024 4 1
     [Date.ofYMD 2024 5 3]) (Date.ofYMD 2024 5 2) (Date.ofYMD 2024 5 7) true false).mustSetAside := by
   decide
 
-/-- Fixed costs in that certificate, with an illustrative court fee of £66: £146. -/
+/-- With an illustrative court fee of £66, the fixed costs in that certificate
+are £146. -/
 example : dccFixedCosts 6600 false false = some 14600 := by decide
 
 /-! ## Section IV: procedure where points of dispute are served -/
