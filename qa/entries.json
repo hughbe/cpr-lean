@@ -2085,7 +2085,7 @@
   "part": "Part 47",
   "ref": "r 47.3(1)(b)(ii)",
   "cat": "A1",
-  "conf": "high that the full stop is stray; medium on whether it is in S.I. 2022/101 as made",
+  "conf": "high",
   "title": "Authorised court officers: the cross-reference to r 47.14(3) is printed “47.14.(3)”",
   "texts": [
    {
@@ -2093,10 +2093,18 @@
     "lines": [
      "(ii) [rules] 47.8 (sanction for delay in commencing detailed assessment proceedings) [and 47.14[-.-](3) and (4) (sanction for delay in requesting a detailed assessment hearing)];"
     ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2022/101, r 14, as made (printed PDF on legislation.gov.uk)",
+    "lines": [
+     "14. In rule 47.3(1)(b)(ii)— (a) for “rule” substitute “rules”; and (b) at the end insert “and 47.14.(3) and (4) (sanction for delay in requesting a detailed assessment hearing)”."
+    ]
    }
   ],
   "why": [
-   "A stray full stop sits between the rule number and the paragraph number. The meaning is clear: r 47.14(3) and (4)."
+   "A stray full stop sits between the rule number and the paragraph number. The meaning is clear: r 47.14(3) and (4).",
+   "The full stop is in the words inserted by S.I. 2022/101 r 14(b), as printed in the instrument as made."
   ],
   "history": "Words inserted by S.I. 2022/101 r 14(b) (6 April 2022); “rules” substituted by r 14(a).",
   "justice": "The same: “47.14.(3) and (4)” (footer “Updated: Wednesday, 6 April 2022”).",
@@ -20406,7 +20414,7 @@
   "part": "Part 51",
   "ref": "PD 51ZC para 1.2",
   "cat": "A3",
-  "conf": "high that the page gives 31 October 2025 as the end of the Pilot Period and records no extension; medium on whether an extension has been made that the page does not show",
+  "conf": "high",
   "title": "PD 51ZC: the Pilot Period ended on 31 October 2025 on the page’s own terms, but the rules index still lists the pilot as live",
   "texts": [
    {
@@ -20425,14 +20433,14 @@
    }
   ],
   "why": [
-   "The page records no extension of the Pilot Period. On its own terms the pilot ended on 31 October 2025 and now governs only claims listed for paper determination by that date (para 1.5).",
-   "The civil rules index lists “Practice Direction 51ZC – The small claims paper determination pilot” among the live Part 51 practice directions, without the “expired” marking it gives PD 51Z. A reader cannot tell from the published material whether a Pilot Court may still direct a paper determination without the parties’ agreement."
+   "The 176th Practice Direction Update, signed on 18 November 2024, substituted “31 October 2025” for “01 December 2024” in para 1.2. None of the 177th to 199th Practice Direction Updates published on justice.gov.uk amends PD 51ZC, and the page records no extension. The pilot therefore ended on 31 October 2025 and now governs only claims listed for paper determination by that date (para 1.5).",
+   "The civil rules index lists “Practice Direction 51ZC – The small claims paper determination pilot” among the live Part 51 practice directions, without the “expired” marking it gives PD 51Z. A reader of the index would take the pilot to be still running."
   ],
   "steps": [
    "A small claim is issued at the County Court at Cardiff on 3 March 2026. On 1 December 2026 one party asks for a hearing, and the court considers the claim suitable for determination on paper.",
    "Para 4.3 allows a paper determination only “during the Pilot Period”, which on the page ended on 31 October 2025. r 27.10 then applies, and the claim can be dealt with without a hearing only if all parties agree."
   ],
-  "fix": "If the pilot has been extended, amend para 1.2 to give the current end date. If not, mark PD 51ZC as expired on the rules index, keeping the text for claims within para 1.5.",
+  "fix": "Mark PD 51ZC as expired on the rules index, keeping the text for claims within para 1.5. If the pilot is to run again, extend the Pilot Period by a Practice Direction Update.",
   "model": "`CPR/PD/PD51ZC.lean`: `pilotApplies`, `pilot_closed_to_new_listings`."
  },
  {

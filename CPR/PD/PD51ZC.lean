@@ -47,11 +47,12 @@ requires permission to appeal a decision of a County Court judge. Points in
 the text:
 
 * [QA pd51zc-para1-2] Para 1.2 says the Pilot "will terminate on 31 October
-  2025 unless extended". The page records no extension, yet the rules index
-  lists PD 51ZC as a live practice direction, without the "expired" marking
-  it gives PD 51Z (`Part51.Part51PD.status`). On the page's own terms the
-  pilot now applies only to claims listed for paper determination by
-  31 October 2025 (para 1.5; `pilot_closed_to_new_listings`).
+  2025 unless extended". The 176th PD Update set that date, and no later
+  PD Update amends PD 51ZC, yet the rules index lists PD 51ZC as a live
+  practice direction, without the "expired" marking it gives PD 51Z
+  (`Part51.Part51PD.status`). The pilot now applies only to claims listed
+  for paper determination by 31 October 2025 (para 1.5;
+  `pilot_closed_to_new_listings`).
 * [QA pd51zc-para6-1] Para 6.1(2) ends with a closing quotation mark that
   has no opening one.
 
