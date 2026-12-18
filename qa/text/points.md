@@ -37,4 +37,19 @@ These are the findings that could change what a court or a party does. Each refe
 
     Above about £98,815, [fast-track](#pd45-tables12-14) figures can also exceed intermediate-track figures. The Lean model proves these thresholds exactly.
 
+The practice directions have points of the same kind:
+
+19. **[PD 57AA para 4.2(j)](#pd57aa-para4-2-j), Inheritance Act claims.** The practice direction says 1975 Act claims "must not be started in the Business and Property Division". Since 1 October 2026, r 57.15(1)(a) provides for them to be issued in a Property, Trusts and Probate List of that Division. (A3, high)
+20. **[PD 51R paras 6.3(6)(a) and 6A.6(2)(a)](#pd51r-para6-3-6-a), online money claims.** A legal adviser may consider the forms only where the claim is £10,000 or less, but both paragraphs apply only to claims over £10,000. The limb can never be met. (A3, high)
+21. **[PD 51ZF note after para 22.13](#pd51zf-para22-note), domestic abuse protection orders.** The note lets the county court vary or discharge another court's order of its own initiative. Section 45(5) and (6) of the Domestic Abuse Act 2021 reserve that to the Crown Court and the High Court for their own orders. (A3, high) [Para 15.2](#pd51zf-para15-2) joins the bars to electronic monitoring with "and", where s 37 makes each one a separate bar. (A2, high)
+22. **[PD 41A para 5.1](#pd41a-para5-1), provisional damages.** The protection against default judgment applies where the defendant has failed to file an acknowledgment of service "and" a defence. Read literally, it never covers judgment in default of defence, so a defendant who acknowledges service and files no defence has less protection than one who files nothing. (A3)
+23. **[PD 57AB para 2.29](#pd57ab-para2-29), Shorter Trials Scheme.** The defence is served 28 days after the acknowledgment of service, but r 15.4(1) requires it to be filed 28 days after service of the particulars of claim. The two dates can be 14 days apart. (A3, medium)
+24. **[PD 62 para 10.2](#pd62-para10-2), arbitration claims out of time.** After an order extending time, the defendant has 21 days from service of the order to serve evidence. Under r 62.9(3)(c) with para 6.2(1) the period is 35 days. (A3, medium)
+25. **[County Court Closures PD](#pdcountycourtclosures-status).** The practice direction transfers work between county courts under s 2 of the County Courts Act 1984. That section was repealed when the single County Court began on 22 April 2014, so the procedure has nothing to operate on. (A2, high)
+26. **Practice directions that rely on ones now omitted or revoked:**
+    - [the Insolvency PD](#pdinsolvency-pd51o) and [the Temporary Insolvency PD](#pdtemporaryinsolvency-pd51o) (PD 51O, the source of the 7-day rule for the petition deposit);
+    - [PD 53B para 7.1(2)](#pd53b-para7-1-pd24) (PD 24);
+    - [PD 58 para 6 and PD 59 para 5](#pd58-pd59-pd12-pd14) (PD 12 and PD 14);
+    - [the note to PD 16 para 14.1](#pd16-para14-1-pd19a) (PD 19A, which now deals only with derivative claims).
+
 There are also many small typographical slips in the official text, listed by Part under [Drafting slips and stale references](#rules). Examples: "apples" ([r 45.15(b)](#r45-15-b)), "they wishes" ([r 20.11(3)(b)](#r20-11-3-b)), "the the court's permission" ([r 21.3](#r21-3-2-3)), "clamant" ([r 77.30(1)](#r77-30-1)), "jursidiction" ([r 62.16(5)](#r62-16-5)) and "must be way of affidavit" ([r 12.12(9)](#r12-12-9)).

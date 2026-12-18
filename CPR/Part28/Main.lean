@@ -695,7 +695,9 @@ Not rule text. PD 28 para 3.11: the standard period between directions and
 trial is not more than 30 weeks; para 10.1: on the fast track the latest
 proposed trial date or end of the trial period is no more than 30 weeks from
 the directions order; para 9.5: the typical fast track timetable, in weeks
-from allocation. PD 28 gives no timetable for the intermediate track. -/
+from allocation. PD 28 gives no timetable for the intermediate track.
+PD 28 as a whole is modelled in `CPR/PD/PD28.lean`, which uses the
+definitions in this section. -/
 
 /-- PD 28 para 10.1: the trial (end of the trial period) within 30 weeks of
 the directions order. -/

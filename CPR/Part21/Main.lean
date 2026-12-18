@@ -26,7 +26,8 @@ page "Updated: Sunday, 1 October 2023".
 
 Counts: 11 formalised, 2 partial, 0 structural, 0 omitted.
 
-Practice Direction 21 is out of scope. Ages are computed with the
+The civil rules index on justice.gov.uk lists Practice Direction 21 as
+revoked. Ages are computed with the
 corresponding-date rule of `Date.addMonths` (see `eighteenthBirthday`).
 
 ## Source check

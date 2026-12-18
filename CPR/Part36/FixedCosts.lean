@@ -14,8 +14,8 @@ rule-status table for the whole Part is in `CPR/Part36/Main.lean`.
 * Section II (rr 36.22–36.24): Part 36 offers in claims to which Section VI
   (fast track fixed costs), VII (intermediate track fixed costs) or VIII
   (noise-induced hearing loss) of Part 45 applies. The fixed sums come from
-  Tables 10–15 of Practice Direction 45, which are out of scope here. The
-  model represents a table abstractly as a stage function (which stage applies on a
+  Tables 10–15 of Practice Direction 45 (modelled in `CPR/Part45/` and listed
+  in `CPR/PD/PD45.lean`). The model here represents a table abstractly as a stage function (which stage applies on a
   given day) and a costs function (fixed costs for a stage and an amount),
   both monotone.
 * Section III (rr 36.25–36.31): Protocol offers in the Stage 3 Procedure

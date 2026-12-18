@@ -6,10 +6,15 @@ import CPR.Part02.Time
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/52> (see "Source check"
 below), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part52>
-(page "Updated: Sunday, 1 October 2023"). Rules only: Practice Directions
-52A–52E (and the routes of appeal in PD 52A / the Access to Justice Act 1999
-(Destination of Appeals) Order 2016) are out of scope, so the court *to*
-which an appeal lies is an input, never computed.
+(page "Updated: Sunday, 1 October 2023"). This Part's files model the
+rules only. The routes of appeal are in PD 52A and the Access to Justice
+Act 1999 (Destination of Appeals) Order 2016, so here the court *to* which
+an appeal lies is an input, never computed. Practice Directions 52A, 52B,
+52C, 52D and 52E are modelled in `CPR/PD/PD52A.lean`, `CPR/PD/PD52B.lean`,
+`CPR/PD/PD52C.lean`, `CPR/PD/PD52D/` and `CPR/PD/PD52E.lean`; Tables 1–3 of
+PD 52A are `PD52A.table1`, `PD52A.table2` and `PD52A.table3`. The routes of
+appeal in insolvency proceedings are modelled in
+`CPR/PD/PDInsolvency/Appeals.lean`.
 
 The Part is split into four files, each of which type-checks on its own
 (they share no definitions, and their names are distinct so they can be
@@ -235,7 +240,10 @@ def ContemptAppealFacts.isContemptAppeal (f : ContemptAppealFacts) : Bool :=
   (f.byDefendant && f.orderInContemptJurisdiction) || f.byApplicantOnCommittalApplication
 
 /-- r 52.2: all parties must comply with these practice directions
-(structural: their content is out of scope). -/
+(structural: their content is not modelled here). PD 52A is modelled in
+`CPR/PD/PD52A.lean`, PD 52B in `CPR/PD/PD52B.lean`, PD 52C in
+`CPR/PD/PD52C.lean`, PD 52D in `CPR/PD/PD52D/` and PD 52E in
+`CPR/PD/PD52E.lean`. -/
 def practiceDirections : List String := ["52A", "52B", "52C", "52D", "52E"]
 
 /-! ## Section II: permission to appeal (rr 52.3–52.7A) -/
@@ -259,7 +267,10 @@ structure Decision where
   /-- The court (or tribunal) whose decision is appealed. -/
   lower : Court
   /-- The court to which the appeal lies. Routes of appeal are in PD 52A and
-  the Destination of Appeals Order, not in the rules, so this is an input. -/
+  the Destination of Appeals Order, not in the rules, so this is an input.
+  PD 52A Tables 1–3 are `PD52A.table1`, `PD52A.table2` and `PD52A.table3` in
+  `CPR/PD/PD52A.lean`; the insolvency routes are
+  `PDInsolvency.appealLiesTo` in `CPR/PD/PDInsolvency/Appeals.lean`. -/
   to : Court
   subject : Subject
   /-- A High Court decision made by a Divisional Court (not a single judge). -/

@@ -38,7 +38,7 @@ rule refers to the overriding objective we say so in the docstring only.
 | r 3.8 | Sanctions have effect unless relief; agreed extensions | formalised: (1)–(4), including the 28-day bound | Main |
 | r 3.9 | Relief from sanctions | partial: evidence requirement and mandatory considerations; the weighing is a discretion and is not modelled | Main |
 | r 3.10 | Errors of procedure | formalised | Main |
-| r 3.11 | Civil restraint orders | structural (content is in a practice direction) | Main |
+| r 3.11 | Civil restraint orders | structural (content is in PD 3C, which is modelled in `CPR/PD/PD03C.lean`) | Main |
 | r 3.12 | Application of costs management | formalised (£10m thresholds, dates, exceptions, r 3.12(1A)) | Costs |
 | r 3.13 | Filing budgets and budget discussion reports | formalised (who, when: DQ or 21 days; BDR 7 days; form) | Costs |
 | r 3.14 | Failure to file a budget | formalised | Costs |
@@ -912,7 +912,8 @@ abbrev Step.mayRemedy (s : Step) : Prop := s.errors ≠ []
 Structural: civil proceedings orders and all proceedings orders under
 s 42(1A) Senior Courts Act 1981 must include provision for applying to
 begin, continue or make an application in civil proceedings; the rest of
-the civil restraint order regime is in a practice direction. -/
+the civil restraint order regime is in Practice Direction 3C, which is
+modelled in `CPR/PD/PD03C.lean`. -/
 
 inductive Section42Order | civilProceedingsOrder | allProceedingsOrder
   deriving DecidableEq, Repr

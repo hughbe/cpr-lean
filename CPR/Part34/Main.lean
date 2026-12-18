@@ -18,7 +18,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/34>
 | r 34.4 | Witness summons in aid of inferior court or tribunal | formalised |
 | r 34.5 | Time for serving a witness summons | formalised (7-day binding rule; court direction; duration) |
 | r 34.6 | Who is to serve a witness summons | formalised |
-| r 34.7 | Travelling expenses and compensation for loss of time | formalised (in pence; the PD 34A sum is a parameter) |
+| r 34.7 | Travelling expenses and compensation for loss of time | formalised (in pence; the PD 34A sum is a parameter here, which `PD34A.compensation` in `CPR/PD/PD34A.lean` computes; `PD34A.offerSufficient` applies it) |
 | r 34.7A | Fines under s 55 County Courts Act 1984 | formalised (when the power exists) |
 | r 34.8 | Evidence by deposition | formalised (who may examine; contents of the order; conduct money); (4), (7) structural |
 | r 34.9 | Conduct of examination | formalised (examining unnamed persons; record; distribution of copies); (3) structural |
@@ -323,8 +323,9 @@ structure ConductMoney where
 
 /-- r 34.7: the money offered or paid at service is enough. `reasonableTravel`
 is the sum reasonably sufficient for travel to and from court;
-`pdCompensation` is the sum specified in PD 34A (out of scope, so a
-parameter).
+`pdCompensation` is the sum specified in PD 34A, a parameter here.
+PD 34A is modelled in `CPR/PD/PD34A.lean`, where `PD34A.compensation`
+computes the sum and `PD34A.offerSufficient` supplies it to this predicate.
 
 Modelling choice: "reasonably sufficient" is modelled as at least a figure
 the court would treat as reasonable, supplied as a parameter. Rule 34.7 does

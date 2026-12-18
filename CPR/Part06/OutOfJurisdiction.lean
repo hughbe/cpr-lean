@@ -19,7 +19,7 @@ the Part's "Source check" section, are in `CPR/Part06/ClaimForm.lean`.
 | 6.32 | No permission needed: Scotland and Northern Ireland | formalised (`noPermission632`) |
 | 6.33 | No permission needed: out of the UK | formalised (`noPermission633`); (1), (2)(b)(i), (iv), (v) and (2A) omitted by S.I. 2019/521 |
 | 6.34 | Notice of grounds | formalised (`mayServeNow634`) |
-| 6.35 | Response periods where no permission needed | partial: (2) formalised (`period635`); (5) refers to PD 6B, out of scope; (3)–(4) omitted by S.I. 2019/521 |
+| 6.35 | Response periods where no permission needed | formalised: (2) here (`period635`); (5) refers to PD 6B, whose periods `PD06B.period` in `CPR/PD/PD06B.lean` computes; (3)–(4) omitted by S.I. 2019/521 |
 | 6.36 | Permission needed | formalised (`permissionRequired`, `mayServeOut`) |
 | 6.37 | Application for permission | formalised (`PermissionApplication.courtMayGrant`, `PermissionOrder`); the (5)(a) periods are in PD 6B |
 | 6.38 | Other documents | formalised (`otherDocNoPermission`, `r638Applies`) |
@@ -39,7 +39,8 @@ the Part's "Source check" section, are in `CPR/Part06/ClaimForm.lean`.
 | 6.52 | After service | formalised (contents of process server's return and certificate) |
 
 Practice Direction 6B (the para 3.1 gateways, the response-period table for
-r 6.33 and r 6.37(5)) is out of scope: the PD facts are `Bool` fields.
+r 6.33 and r 6.37(5)) is modelled in `CPR/PD/PD06B.lean`. In this file the
+PD facts are `Bool` fields.
 -/
 
 namespace CPR
@@ -274,7 +275,8 @@ def period635 (aosFiled : Bool) : Response → Nat
   | .defence => if aosFiled then 35 else 21
 
 /-- r 6.35(2) and (5): the response period, if fixed by the rule itself.
-For r 6.33 service (out of the UK) the period is in PD 6B (`none` here). -/
+For r 6.33 service (out of the UK) the period is in PD 6B (`none` here;
+`PD06B.period` in `CPR/PD/PD06B.lean` computes it). -/
 def responsePeriodServedOut (s : ServiceOut) (aosFiled : Bool) (r : Response) : Option Nat :=
   if noPermission632 s then some (period635 aosFiled r) else none
 

@@ -2,4 +2,6 @@
 
 **Compared with:** the rules pages on justice.gov.uk.
 
-**Date of check:** 14 and 15 December 2026.
+**Practice directions:** every practice direction listed in the civil rules index on justice.gov.uk, as served on 17 and 18 December 2026. Practice directions are not published on legislation.gov.uk, so the justice.gov.uk text is the only source; the rules and statutes they cite were read on legislation.gov.uk.
+
+**Date of check:** 14 and 15 December 2026 for the rules; 17 and 18 December 2026 for the practice directions.

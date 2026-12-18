@@ -13,7 +13,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/37>
 | r 37.1 | Payment into court under a court order: notice and certificate of service | formalised |
 | r 37.2 | Defence of tender before claim: payment in required | formalised |
 | r 37.3 | Payment out only with permission, save for accepted Part 36 offers | formalised |
-| r 37.4 | Payments under enactments | structural (a practice direction may make provision) |
+| r 37.4 | Payments under enactments | structural (a practice direction may make provision; PD 37 paras 4 to 8 do, and are modelled in `CPR/PD/PD37.lean`) |
 
 Counts: 3 formalised, 1 structural.
 
@@ -174,9 +174,9 @@ theorem PaymentOut.acceptance_alone_insufficient (b : Basis) :
 /-! ## r 37.4: payments under enactments -/
 
 /-- r 37.4: a practice direction may make special provision for payments
-into court under various enactments. Out of scope: practice directions are
-not modelled, so a payment under an enactment is only recorded with its enactment and
-amount. -/
+into court under various enactments. Here a payment under an enactment is
+recorded only with its enactment and amount. PD 37 paras 4 to 8 make that
+provision and are modelled in `CPR/PD/PD37.lean`. -/
 structure EnactmentPayment where
   enactment : String
   amount : Nat

@@ -15,10 +15,10 @@ Persons) Act 2017. Source and comparison as in `CPR/Part57/Main.lean`
 | r 57.13 | Substitution/removal of PRs: PTP List; every PR joined; applications | formalised ((4) structural) |
 | r 57.14 | Section IV scope | structural |
 | r 57.15 | 1975 Act: PTP List or Family Division; orders regime in the Family Division | formalised |
-| r 57.16 | 1975 Act: Part 8; claimant's evidence; claim without a grant; 21-day response; PR's evidence | formalised (PD 57 content of (5) out of scope) |
+| r 57.16 | 1975 Act: Part 8; claimant's evidence; claim without a grant; 21-day response; PR's evidence | formalised (the PD 57 content of (5) is PD 57 para 16, which is modelled in `CPR/PD/PD57.lean`) |
 | r 57.17 | Section V scope and definitions | formalised |
 | r 57.18 | 2013 Act: PTP List or Family Division | formalised |
-| r 57.19 | 2013 Act: Part 8 as modified; intervention 21 days; out of jurisdiction +7 | formalised ((2) PD 57B content out of scope) |
+| r 57.19 | 2013 Act: Part 8 as modified; intervention 21 days; out of jurisdiction +7 | formalised (the PD 57B content of (2) is PD 57B para 1.1, which is modelled in `CPR/PD/PD57B.lean`) |
 | r 57.20 | 2013 Act: who must be given notice; 7 days | formalised |
 | r 57.21 | 2013 Act: advertisement within 7 days; newspaper page filed 5 days before hearing | formalised |
 | r 57.22 | 2013 Act: interveners | formalised ((3) structural) |
@@ -236,7 +236,8 @@ theorem inheritance_no_default_judgment (c : Part12.Claim)
   Part08.no_default_judgment c h
 
 /-- **r 57.16(5)**: a defendant who is a personal representative of the
-deceased must file and serve written evidence (contents in PD 57). -/
+deceased must file and serve written evidence (contents in PD 57 para 16,
+which is modelled in `CPR/PD/PD57.lean`). -/
 abbrev prEvidenceDuty (isPR evidenceFiledAndServed : Bool) : Prop :=
   isPR = true → evidenceFiledAndServed = true
 

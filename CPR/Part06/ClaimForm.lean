@@ -56,7 +56,7 @@ The page has five Sections (I–V); there is no Section VI in the current text.
 | 6.32 | No permission: Scotland and NI | formalised | OutOfJurisdiction |
 | 6.33 | No permission: out of the UK | formalised ((1), (2)(b)(i), (iv), (v), (2A) omitted by S.I. 2019/521) | OutOfJurisdiction |
 | 6.34 | Notice of grounds | formalised | OutOfJurisdiction |
-| 6.35 | Response periods (no permission) | partial: (2) formalised; (5) refers to PD 6B (out of scope); (3)–(4) omitted by S.I. 2019/521 | OutOfJurisdiction |
+| 6.35 | Response periods (no permission) | formalised: (2) here; (5) refers to PD 6B, whose periods `PD06B.period` in `CPR/PD/PD06B.lean` computes; (3)–(4) omitted by S.I. 2019/521 | OutOfJurisdiction |
 | 6.36 | Permission required | formalised (PD 6B para 3.1 ground is a fact) | OutOfJurisdiction |
 | 6.37 | Application for permission | formalised (periods in (5) come from PD 6B; (5)(b) as substituted by S.I. 2022/783) | OutOfJurisdiction |
 | 6.38 | Other documents: permission | formalised | OutOfJurisdiction |
@@ -75,13 +75,14 @@ The page has five Sections (I–V); there is no Section VI in the current text.
 | 6.51 | Senior Master decides method | structural | OutOfJurisdiction |
 | 6.52 | After service | formalised (contents lists) | OutOfJurisdiction |
 
-Totals over rr 6.1–6.52 (52 rule numbers): formalised 40, partial 2
-(6.2, 6.35), structural 9 (6.16, 6.19, 6.24, 6.30, 6.31, 6.39, 6.48, 6.49,
+Totals over rr 6.1–6.52 (52 rule numbers): formalised 41, partial 1
+(6.2), structural 9 (6.16, 6.19, 6.24, 6.30, 6.31, 6.39, 6.48, 6.49,
 6.51), revoked 1 (6.41).
 
-Practice directions (PD 6A, PD 6B) are out of scope: where a rule turns on
-them (e.g. the "senior position" of r 6.5(3)(b), the PD 6B para 3.1
-gateways) the PD fact is a `Bool` field.
+Where a rule turns on PD 6A or PD 6B (e.g. the "senior position" of
+r 6.5(3)(b), the PD 6B para 3.1 gateways) the PD fact is a `Bool` field
+here. PD 6A is modelled in `CPR/PD/PD06A.lean` and PD 6B in
+`CPR/PD/PD06B.lean`.
 
 ## Source check
 
@@ -95,7 +96,7 @@ justice.gov.uk page; no 2024–2026 instrument (including S.I. 2024/106,
 particular the rules on electronic service (rr 6.3(1)(d), 6.20(1)(d),
 6.23(6), 6.26 row 5, 6.29 row 5) and on service out of the jurisdiction
 (rr 6.32–6.47) are unchanged since 2022; any 2025–2026 changes to electronic
-service in PD 6A, or to PD 6B, are outside the rules and out of scope.
+service in PD 6A, or to PD 6B, are outside the rules.
 
 Differences between the justice.gov.uk page and legislation.gov.uk:
 

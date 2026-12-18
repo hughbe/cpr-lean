@@ -25,14 +25,15 @@ r 57A.1–57A.3.
 | Rule | Subject | Status |
 |---|---|---|
 | r 57A.1 | Interpretation: BPD at the Rolls Building, BPD DR, Business and Property Division | formalised |
-| r 57A.2 | Compliance with practice directions: start under PD 57AA; parties comply with Part 57A PDs | structural (duties, modelled as predicates; PD content out of scope) |
-| r 57A.3 | Business and property work in the County Court | formalised (when the alternative exists; PD 57AA para 4.1 is an input) |
+| r 57A.2 | Compliance with practice directions: start under PD 57AA; parties comply with Part 57A PDs | structural (duties, modelled as predicates; PDs 57AA, 57AB, 57AC and 57AD are modelled in `CPR/PD/PD57AA.lean`, `CPR/PD/PD57AB.lean`, `CPR/PD/PD57AC.lean` and `CPR/PD/PD57AD/`) |
+| r 57A.3 | Business and property work in the County Court | formalised (when the alternative exists; PD 57AA para 4.1 is an input, which `PD57AA.toIntendedClaim` in `CPR/PD/PD57AA.lean` computes) |
 
 Counts: 2 formalised, 0 partial, 1 structural, 0 omitted.
 
 **The lists.** The current Part 57A does not itself create or name any
 list: the lists of the Division (and which proceedings belong in each) are
-in Practice Direction 57AA, which is out of scope. `BPDList` below names
+in Practice Direction 57AA, which is modelled in `CPR/PD/PD57AA.lean`
+(`PD57AA.CourtOrList.toBPDList` maps its lists to `BPDList`). `BPDList` below names
 only the lists and courts that the *rules themselves* refer to as being of
 the Business and Property Division (r 57.2(2), r 57.13(2), r 57.15(1)(a),
 r 57.18(1)(a), r 57.26(1)(a); r 30.2(8), r 30.8(3)), with a catch-all for
@@ -98,8 +99,8 @@ theorem inBPD_iff (s : HighCourtSeat) :
     simp [HighCourtSeat.inBPD, HighCourtSeat.isRollsBuildingBPD, HighCourtSeat.isBPDDR]
 
 /-- The lists and courts of the Division that the rules themselves name.
-The full set of lists is in PD 57AA (out of scope); everything else is
-`other`. -/
+The full set of lists is in PD 57AA, which is modelled in
+`CPR/PD/PD57AA.lean`; everything else is `other`. -/
 inductive BPDList
   /-- A Property, Trusts and Probate List (r 57.2(2), r 57.13(2),
   r 57.15(1)(a), r 57.18(1)(a), r 57.26(1)(a), r 30.2(8)). -/
@@ -130,7 +131,9 @@ structure Proceedings where
   /-- r 57A.2(1): they were started in accordance with PD 57AA. -/
   startedPerPD57AA : Bool
   /-- r 57A.2(2): the parties have complied with the practice directions
-  under Part 57A (PDs 57AA, 57AB, 57AC, 57AD among others). -/
+  under Part 57A (PDs 57AA, 57AB, 57AC, 57AD among others). These four are
+  modelled in `CPR/PD/PD57AA.lean`, `CPR/PD/PD57AB.lean`,
+  `CPR/PD/PD57AC.lean` and `CPR/PD/PD57AD/`. -/
   partiesCompliedWithPart57APDs : Bool
   deriving DecidableEq, Repr
 
@@ -153,7 +156,8 @@ structure IntendedClaim where
   mayStartInBPD : Bool
   /-- Starting them in the County Court would be in accordance with
   paragraph 4.1 of PD 57AA (e.g. at a hearing centre that paragraph lists).
-  This is an input, because the PD is out of scope. -/
+  This is an input here. `PD57AA.toIntendedClaim` in `CPR/PD/PD57AA.lean`
+  computes it from the para 4.1 hearing centres. -/
   inAccordanceWithPD57AA_4_1 : Bool
   deriving DecidableEq, Repr
 

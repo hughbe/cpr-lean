@@ -33,7 +33,7 @@ Differences between the two texts:
 * r 59.11(2)(a): legislation.gov.uk records the omission of the word "and"
   (2025); the justice.gov.uk text already reads that way.
 
-Practice Direction 59 is out of scope.
+Practice Direction 59 is modelled in `CPR/PD/PD59.lean`.
 
 | Rule | Subject | Status |
 |---|---|---|

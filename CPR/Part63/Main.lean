@@ -41,7 +41,7 @@ Money is in **pence** (`Part16.pounds n = n * 100`), as in Part 26.
 | r 63.3 | Patents Court a specialist list for r 30.5 | structural |
 | r 63.4 | (Patents judge) | omitted (revoked 1 October 2010) |
 | r 63.5 | Start by Part 7 claim form or under Part 20 | formalised |
-| r 63.6 | Particulars in infringement / validity claims (PD 63) | structural (contents are in PD 63) |
+| r 63.6 | Particulars in infringement / validity claims (PD 63) | structural (contents are in PD 63, which is modelled in `CPR/PD/PD63.lean`) |
 | r 63.7 | Defence 42 days; r 15.4(2) longer period; reply 21 days | formalised |
 | r 63.8 | No directions questionnaire; which rules of Part 29 apply; CMC | formalised ((3) structural) |
 | r 63.9 | Disclosure modified by PD 63 | structural |
@@ -242,7 +242,8 @@ theorem patent_not_part8 : ¬ validStart .patent .part8ClaimForm := by decide
 
 /-- r 63.6: a statement of case in an infringement claim, or one challenging
 validity of a patent or registered design, must contain the particulars set
-out in PD 63. Structural: the PD's list is out of scope. -/
+out in PD 63. Structural: the PD's list is not modelled here. PD 63 is
+modelled in `CPR/PD/PD63.lean`, whose paras 4.1–4.6 give the particulars. -/
 structure Particulars63_6 where
   infringementOrValidity : Bool
   /-- The statement of case contains the PD 63 particulars. -/

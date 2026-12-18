@@ -408,7 +408,9 @@ def overvaluedOutOfProtocol (l : LeftSmallClaimsProtocol) : Bool :=
   decide (pounds 10000 < l.overallValuation) || decide (pounds 5000 < l.injuryValuation)
 
 /-- r 45.41(2): when the court may limit the defendant's liability to fixed
-costs and the PD 27B paras 1.13–1.14 disbursements. -/
+costs and the PD 27B paras 1.13–1.14 disbursements. PD 27B is modelled in
+`CPR/PD/PD27B/`; `PD27B.r45_41_and_para1_8` relates this rule to PD 27B
+para 1.8(2)(a). -/
 abbrev r45_41MayLimit (l : LeftSmallClaimsProtocol) : Prop :=
   (l.valuationUnreasonable = true ∧ overvaluedOutOfProtocol l = true)
     ∨ l.unreasonableElection = true ∨ l.otherUnreasonable = true ∨ l.ignoredProtocol = true

@@ -15,8 +15,8 @@ page "Updated: Sunday, 1 October 2023".
 
 Counts: 4 formalised, 0 partial, 0 structural, 0 omitted.
 
-Practice Direction 22 (form of words, who signs for companies, etc.) is out
-of scope. Whether a party has a litigation friend (Part 21)
+Practice Direction 22 (form of words, who signs for companies, etc.) is
+modelled in `CPR/PD/PD22.lean`. Whether a party has a litigation friend (Part 21)
 is a `Bool` input to `believer`.
 
 ## Source check

@@ -31,18 +31,19 @@ Differences between the two texts (none of substance):
   the law already reads "Senior Courts Act 1981" and legislation.gov.uk has
   not applied the change [QA r60-1-4].
 
-Practice Direction 60 is out of scope (it lists the County Court hearing
-centres of r 60.4(c), examples of TCC claims, and the variations of Part 29
-referred to in r 60.6(2)).
+Practice Direction 60 lists the County Court hearing centres of r 60.4(c),
+examples of TCC claims, and the variations of Part 29 referred to in
+r 60.6(2). In this file those are inputs. PD 60 is modelled in
+`CPR/PD/PD60.lean`.
 
 | Rule | Subject | Status |
 |---|---|---|
 | r 60.1 | Scope; "TCC claim", "Technology and Construction Court", "TCC judge"; when a claim may be brought as a TCC claim; official referees' business; who deals with TCC claims | formalised |
 | r 60.2 | TCC claims form a specialist list; judge in charge | structural |
 | r 60.3 | CPR apply unless Part 60 or a PD provides otherwise | structural |
-| r 60.4 | Where a TCC claim must be issued | formalised (PD 60 list of hearing centres taken as input) |
+| r 60.4 | Where a TCC claim must be issued | formalised (PD 60 list of hearing centres taken as input; `PD60.venuePermitted` in `CPR/PD/PD60.lean` supplies it) |
 | r 60.5 | Reply within 21 days after service of the defence | formalised |
-| r 60.6 | Multi-track; Part 26 disapplied; Part 29 and PD 29 apply save as varied by PD 60 | formalised (PD 60 variations not modelled) |
+| r 60.6 | Multi-track; Part 26 disapplied; Part 29 and PD 29 apply save as varied by PD 60 | formalised (PD 60 variations are an input here; `PD60.part29Applies` in `CPR/PD/PD60.lean` supplies them) |
 | r 60.7 | Judgments and orders drawn up by the parties; consent order drafts; r 40.6 disapplied | formalised |
 | r 60.8 | Enforcement of money judgments of the TCC in London by a KBD Master | formalised |
 

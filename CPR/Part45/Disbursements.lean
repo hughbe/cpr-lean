@@ -311,7 +311,13 @@ limited to £80 for each set of records. -/
 def medicalRecordsFeePre2025 (directCost : Nat) : Nat := min (pounds 30 + directCost) (pounds 80)
 
 /-- S.I. 2025/106 r 2(1): the r 45.62(2) fee for `item` in a claim whose
-claim notification form or letter of claim was sent on `sent`. -/
+claim notification form or letter of claim was sent on `sent`.
+
+PD 27B para 1.14(2) gives only the fees as raised on 6 April 2025 and has
+no provision keeping the earlier fees for claims notified before that date
+[QA pd27b-para1-14]. PD 27B is modelled in `CPR/PD/PD27B/`, where
+`PD27B.para1_14_vs_r45_62_transitional` shows the two fees for a claim
+notified on 1 March 2025. -/
 def medicalFeeFor (sent : Date) (item : MedicalItem) : Nat :=
   if april2025.num ≤ sent.num then medicalFee item else medicalFeePre2025 item
 

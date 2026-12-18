@@ -25,18 +25,19 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/70> (up to date to
 
 The list of methods of enforcement referred to by r 70.2(1) is in Practice
 Direction 70A para 1.1 (page "Updated: Thursday, 10 August 2023"); it is
-modelled because r 70.2 cannot be read without it. "PD 70" in this file
-means that practice direction, formerly Practice Direction 70.
+modelled because r 70.2 cannot be read without it. PD 70A was formerly
+Practice Direction 70. The whole of PD 70A is modelled in
+`CPR/PD/PD70A.lean`.
 
 | Rule | Subject | Status |
 |---|---|---|
 | r 70.1 | Scope; "judgment creditor", "judgment debtor", "judgment or order", "judgment or order for the payment of money" | formalised |
 | r 70.1A | County Court fines: report, instalment default, warrant of control, repayment | formalised |
-| r 70.2 | Methods of enforcement (PD 70 para 1.1); any method, several at once or in turn | formalised |
+| r 70.2 | Methods of enforcement (PD 70A para 1.1); any method, several at once or in turn | formalised |
 | r 70.2A | Act done at the expense of the disobedient party | formalised |
 | r 70.3 | Transfer of High Court proceedings to the County Court for enforcement | formalised ((2) structural) |
 | r 70.4 | Enforcement by or against a non-party | formalised |
-| r 70.5 | Decisions of other bodies and compromises enforceable by enactment | formalised ((5), (8): PD form and content not modelled) |
+| r 70.5 | Decisions of other bodies and compromises enforceable by enactment | formalised ((5), (8): PD form and content not modelled here; PD 70A paras 4.1–5.2 are modelled in `CPR/PD/PD70A.lean`) |
 | r 70.6 | Effect of setting aside the judgment or order | formalised |
 | r 70.7 | Debt respite scheme: practice direction may modify the Rules | structural |
 
@@ -197,9 +198,9 @@ theorem one_missed_instalment_defaults_whole (amt : Nat) (due today : Date)
 /-! ## r 70.2: methods of enforcement
 
 r 70.2(1) refers to the practice direction for the methods of enforcing a
-judgment or order for the payment of money. PD 70 para 1.1 lists them. -/
+judgment or order for the payment of money. PD 70A para 1.1 lists them. -/
 
-/-- The methods of enforcing a money judgment (PD 70 para 1.1). -/
+/-- The methods of enforcing a money judgment (PD 70A para 1.1). -/
 inductive Method
   /-- Writ of control (High Court) or warrant of control (County Court):
   Parts 83 and 84 (para 1.1(1)). -/
@@ -214,7 +215,7 @@ inductive Method
   | receiver
   deriving DecidableEq, Repr
 
-/-- All the methods listed in PD 70 para 1.1. -/
+/-- All the methods listed in PD 70A para 1.1. -/
 def Method.all : List Method :=
   [.controlOfGoods, .thirdPartyDebtOrder, .chargingOrder, .attachmentOfEarnings, .receiver]
 
@@ -232,7 +233,7 @@ inductive Court
   | countyCourt
   deriving DecidableEq, Repr
 
-/-- PD 70 para 1.1(4): an attachment of earnings order is available only in
+/-- PD 70A para 1.1(4): an attachment of earnings order is available only in
 the County Court; the other methods are not so limited by the list. -/
 def Method.availableIn : Method → Court → Bool
   | .attachmentOfEarnings, c => c == .countyCourt
@@ -279,7 +280,7 @@ theorem no_attachment_of_earnings_in_highCourt (p : EnforcementPlan) (d : Date)
   rw [hc] at this
   simp [Method.availableIn] at this
 
-/-- Further orders against a judgment debtor which PD 70 para 1.2 lists
+/-- Further orders against a judgment debtor which PD 70A para 1.2 lists
 alongside the methods of para 1.1. -/
 inductive FurtherOrder
   /-- An order in contempt proceedings under Part 81, only if the debtor is
@@ -289,7 +290,7 @@ inductive FurtherOrder
   | sequestration
   deriving DecidableEq, Repr
 
-/-- PD 70 para 1.2: when each further order may be made. -/
+/-- PD 70A para 1.2: when each further order may be made. -/
 def FurtherOrder.mayBeMade : FurtherOrder → Court → (foundInContempt : Bool) → Bool
   | .contempt, _, c => c
   | .sequestration, ct, _ => ct == .highCourt
@@ -424,11 +425,11 @@ def OtherBodyMatter.isConditionalCompromise (m : OtherBodyMatter) : Bool :=
 inductive Procedure
   /-- r 70.5(2A): apply directly for a specific method under Parts 71–73,
   81, 83, 84, 89 or CCR Order 28, filing a copy of the decision or
-  compromise and giving the PD 70 information. -/
+  compromise and giving the PD 70A information. -/
   | applyForMethod
   /-- r 70.5(3)–(7A): apply for an order that it be enforceable. -/
   | applyForOrder
-  /-- r 70.5(8): apply to the High Court for registration under PD 70. -/
+  /-- r 70.5(8): apply to the High Court for registration under PD 70A. -/
   | applyForRegistration
   deriving DecidableEq, Repr
 
@@ -460,9 +461,9 @@ def correctCourt (respondentDistrictCourt : String) (otherProvisionOrOrder : Opt
 
 /-- Contents of a r 70.5 application for an order (r 70.5(5)–(6)). -/
 structure ApplicationForOrder where
-  /-- In the form required by PD 70 (r 70.5(5)(a)). -/
+  /-- In the form required by PD 70A (r 70.5(5)(a)). -/
   inPDForm : Bool
-  /-- Contains the PD 70 information (r 70.5(5)(b)). -/
+  /-- Contains the PD 70A information (r 70.5(5)(b)). -/
   hasPDInformation : Bool
   /-- A copy of the decision or compromise is filed with it (r 70.5(6)). -/
   copyFiled : Bool
@@ -475,7 +476,7 @@ def ApplicationForOrder.complete (a : ApplicationForOrder) : Bool :=
 structure DirectApplication where
   /-- A copy of the decision or compromise is filed (r 70.5(2A)(a)). -/
   copyFiled : Bool
-  /-- The PD 70 information is provided (r 70.5(2A)(b)). -/
+  /-- The PD 70A information is provided (r 70.5(2A)(b)). -/
   pdInformation : Bool
   deriving DecidableEq, Repr
 

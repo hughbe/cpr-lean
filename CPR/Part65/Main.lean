@@ -6,7 +6,8 @@ import CPR.Part25.Main
 
 This file: r 65.1 and Sections I–V (rr 65.2–65.30), plus the notice
 periods shared by the whole Part. Sections VI–IX (rr 65.31–65.55) are in
-`CPR/Part65/Injunctions.lean`, which imports this file.
+`CPR/Part65/Injunctions.lean`, which imports this file. Practice
+Direction 65 is modelled in `CPR/PD/PD65.lean`.
 
 Sources:
 * <https://www.legislation.gov.uk/uksi/1998/3132/part/65> (up to date to
@@ -86,7 +87,7 @@ as statutory context in `Injunctions.lean` because r 65.48 operates on it.
 | r 65.17 | No acknowledgment; late defence; no default judgment | formalised (Part 12 link) |
 | r 65.18 | The hearing; allocation; written evidence; certificate of service | formalised; (1) choice between deciding and directions structural |
 | r 65.19 | Allocation factors | structural |
-| r 65.20 | Practice direction on demoted tenancies etc. | structural |
+| r 65.20 | Practice direction on demoted tenancies etc. | structural (PD 65 paras 10.1–12.1 make that provision and are modelled in `CPR/PD/PD65.lean`) |
 | r 65.21 | Section IV scope and interpretation | formalised (`Position`) |
 | r 65.22 | Authority a party: how to apply | formalised (`requiredVehicle`) |
 | r 65.23 | Joining a person to principal proceedings | formalised |
@@ -573,7 +574,8 @@ structure AllocationFactors where
 
 /-- r 65.20: a practice direction may make provision about proceedings
 relating to demoted tenancies or prohibited conduct standard contracts
-(structural). -/
+(structural). PD 65 paras 10.1–12.1 make that provision and are modelled in
+`CPR/PD/PD65.lean`. -/
 def r65_20PDMayProvide : Bool := true
 
 /-! ## Section IV (rr 65.21–65.26): anti-social behaviour orders under the

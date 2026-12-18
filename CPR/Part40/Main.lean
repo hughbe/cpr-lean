@@ -30,7 +30,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/40>
 | r 40.14 | Part owners: detention of goods | formalised (`Rest.lean`) |
 | r 40.14A | County Court: certificate of judgment | formalised (`Rest.lean`) |
 | r 40.14B | Order of an appeal court to be deposited | structural (`Rest.lean`) |
-| **Section II** | **Sale of land etc. and conveyancing counsel** | |
+| **Section II** | **Sale of land etc. and conveyancing counsel** (supplemented by PD 40D, which is modelled in `CPR/PD/PD40D.lean`) | |
 | r 40.15 | Scope; "land" | structural |
 | r 40.16 | Power to order sale, mortgage, partition or exchange | formalised |
 | r 40.17 | Delivery up of possession or receipt of rents | formalised |
@@ -608,7 +608,10 @@ orders remains. -/
 example (c : Nat) : balance c c = none ∧ maySeparateCosts true true :=
   ⟨balance_equal c, rfl, rfl⟩
 
-/-! ## Section II: sale of land etc. (rr 40.15–40.19) -/
+/-! ## Section II: sale of land etc. (rr 40.15–40.19)
+
+Practice Direction 40D supplements this Section and is modelled in
+`CPR/PD/PD40D.lean`. -/
 
 /-- r 40.15(1)(a), 40.16: the dealings the court may order. r 40.15(2):
 "land" includes any interest in, or right over, land. -/

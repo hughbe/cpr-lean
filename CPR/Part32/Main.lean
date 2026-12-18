@@ -17,7 +17,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/32>
 | r 32.5 | Use at trial of served witness statements | formalised (duty to call; evidence in chief; amplification permission test; other party's hearsay right) |
 | r 32.6 | Evidence in proceedings other than at trial | formalised |
 | r 32.7 | Order for cross-examination | formalised |
-| r 32.8 | Form of witness statement | structural (requirements are in PD 32, out of scope) |
+| r 32.8 | Form of witness statement | structural (requirements are in PD 32, which is modelled in `CPR/PD/PD32.lean`; `PD32.properFormPD` computes the flag from `PD32.StatementForm.complies`) |
 | r 32.9 | Witness summaries | formalised (when one may be sought; contents; time; r 32.9(5) recorded as a list) |
 | r 32.10 | Consequence of failure to serve witness statement or summary | formalised |
 | r 32.11 | Cross-examination on a witness statement | formalised |
@@ -25,7 +25,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/32>
 | r 32.13 | Availability of witness statements for inspection | formalised (default; grounds for a direction; (4) structural) |
 | r 32.14 | False statements (contempt) | formalised (when proceedings may be brought; Part 81 procedure out of scope) |
 | r 32.15 | Affidavit evidence | formalised (when an affidavit is required; costs of a voluntary affidavit) |
-| r 32.16 | Form of affidavit | structural (requirements are in PD 32) |
+| r 32.16 | Form of affidavit | structural (requirements are in PD 32, which is modelled in `CPR/PD/PD32.lean`) |
 | r 32.17 | Affidavit made outside the jurisdiction | formalised |
 | r 32.18 | Notice to admit facts | formalised (21-day limit; limits on use of admissions); (4) structural |
 | r 32.19 | Notice to admit or produce documents | formalised (deemed admission of authenticity; "whichever is later" deadline) |
@@ -353,11 +353,13 @@ theorem no_r32_7_at_trial (m : Mode) : ¬ mayApplyToCrossExamine .trial m := by
 
 /-! ## r 32.8: form of witness statement
 
-Structural: a witness statement must comply with PD 32 (out of scope). The
-Part 22 requirement of verification is `Statement.verified`. -/
+Structural: a witness statement must comply with PD 32, which is modelled
+in `CPR/PD/PD32.lean`. The Part 22 requirement of verification is
+`Statement.verified`. -/
 
 /-- r 32.8 with the Part 22 note: a statement in proper form. PD 32
-compliance is an opaque flag. -/
+compliance is a flag here; `PD32.properFormPD` in `CPR/PD/PD32.lean` sets it
+to `PD32.StatementForm.complies`. -/
 abbrev properForm (s : Statement) (compliesWithPD32 : Bool) : Prop :=
   s.isWitnessStatement ∧ compliesWithPD32 = true ∧ s.verified = true
 

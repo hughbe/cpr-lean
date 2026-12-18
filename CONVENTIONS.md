@@ -30,9 +30,9 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
    justice.gov.uk page
    `https://www.justice.gov.uk/courts/procedure-rules/civil/rules/partNN`
    and record every difference in a `## Source check` section. Read the
-   exact text (download the page and strip the HTML), not a summary. Rules
-   only: practice directions are out of scope unless a rule cannot be read
-   without one.
+   exact text (download the page and strip the HTML), not a summary.
+   Practice directions have their own files (see "Practice directions"
+   below).
    Every defect recorded in the Lean must be an entry in `qa/entries.json`
    or a cosmetic line in `qa/text/b3.md`, and is cited by tag: `[QA <id>]`
    for an entry, `[QA b3-partNN]` for a cosmetic difference. Where a defect
@@ -73,6 +73,43 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
    say so in a docstring beginning `Modelling choice:`.
 7. No `sorry`, no `native_decide`, no new `axiom`. The file must type-check
    with no errors and no warnings (fix deprecations).
+
+## Practice directions
+
+Practice directions follow the rules above, with these differences.
+
+- **Files.** One file per practice direction: `CPR/PD/PDNNX.lean`, with the
+  number in two digits (`PD02A`, `PD23A`, `PD51ZB`, `PD57AD`). A practice
+  direction without a number takes a name from its subject
+  (`PDInsolvency`, `PDPreActionConduct`). Split into a folder
+  (`CPR/PD/PD27B/Main.lean` and others) only past ~800 lines. Namespace
+  `CPR.PDNNX` (e.g. `namespace CPR` / `namespace PD23A`). Import the Parts
+  the practice direction supplements and reuse their types.
+- **Source.** Practice directions are not published on legislation.gov.uk.
+  The text is the justice.gov.uk page; the "Source:" line gives its URL and
+  its "Updated" date. The rules a practice direction cites are read from
+  legislation.gov.uk (through the Part's Lean file, or the rule's page).
+- **Table.** The module docstring's table lists every paragraph (or group of
+  paragraphs) with its status, as for rules.
+- **Source check.** There is no second text to compare against. The
+  `## Source check` section records instead: cross-references to rules or
+  paragraphs that do not exist or say something else; references to revoked
+  rules, renamed courts or repealed Acts; conflicts with the rules; slips
+  in the text; and contents tables that do not match the body. Each is a
+  `qa/entries.json` entry for the Committee (groups `rules`, `anomalies` or
+  `contents`; `"src": "pd"` for quoted practice-direction text). Problems
+  with the website itself (broken links, pages marked "Private:", two pages
+  for one practice direction) are Ministry of Justice entries (group
+  `justice`, category `B2`). An entry's `part` is the Part the practice
+  direction supplements (`"Part 23"`), or a short name for one that
+  supplements no Part (`"Insolvency PD"`). Its `ref` starts with the
+  practice direction (`"PD 23A para 9.4"`). An "Updated" date older than
+  the text it sits above is not an entry, because the footers are known
+  not to show how current a page is.
+- **Content.** Paragraphs that say what a party "should" do are duties
+  without a sanction; model them as fields or predicates like any other
+  requirement. Model forms, time limits, money sums and lists of contents as
+  for rules. `CPR/PD/PD23A.lean` is a worked example.
 
 ## Shared API
 
