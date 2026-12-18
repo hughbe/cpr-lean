@@ -73,7 +73,8 @@ legislation.gov.uk to 14 December 2026. Points in the text:
   Service", and speak of "the court's decision to grant permission to apply
   for judicial review". r 54.8A is in Section I of Part 54 and applies to
   claims for judicial review; a planning statutory review is a Part 8 claim
-  (para 4.1) in which para 4.39(b) disapplies the Part 8 reply (`Reply`).
+  (para 4.1) in which para 4.39(b) disapplies r 8.5(5)–(6), on further
+  written evidence in reply (`Reply`).
 * [QA pd54d-para4-25-26] Para 4.25 says the court serves its reasons with
   the order "in accordance with paragraph 4.33"; service of the order is in
   para 4.35. Para 4.26 says "Subject to paragraph 4.28, the claimant may not
@@ -465,9 +466,10 @@ def disappliedRules : List String :=
 
 [QA pd54d-para4-19] The paragraphs are headed "Rule 54.8A" and refer to
 permission "to apply for judicial review". r 54.8A applies to claims for
-judicial review, and para 4.39(b) disapplies the Part 8 reply (r 8.5(5)–(6))
-in a planning statutory review, so no rule provides for the reply that
-these paragraphs regulate. The model records the page limit only. -/
+judicial review, and para 4.39(b) disapplies r 8.5(5)–(6), on further
+written evidence in reply, in a planning statutory review. Nothing in Section
+II of Part 54 or in PD 54D applies r 54.8A, so no rule provides for the reply
+that these paragraphs regulate. The model records the page limit only. -/
 structure Reply where
   pages : Nat
   /-- 4.19(2): the court has given permission to exceed 5 pages. -/

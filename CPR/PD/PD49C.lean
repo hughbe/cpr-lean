@@ -236,9 +236,10 @@ as printed.
 
 [QA pd49c-para6-3] Para 6.3 applies r 26.7(3) and (4). r 26.7(3) concerns
 claims referred to the Mediation Service under r 26.6. Before 1 October 2023
-the paragraph applied former r 26.5(3) to (5): an order for further
-information, allocation, and an allocation hearing. In the substituted
-Part 26 those are r 26.7(4) and (5). -/
+the paragraph applied former r 26.5(3) to (5). Former r 26.5(3) provided for
+further information and r 26.5(4) for an allocation hearing; r 26.5(5) was
+omitted from 1 April 2013. In the substituted Part 26 those provisions are
+r 26.7(4) and (5). -/
 def allocationRulesApplied : List String := ["26.7(3)", "26.7(4)", "26.9", "26.10", "26.11",
   "26.12", "26.13", "26.14", "26.15", "26.16", "26.17", "26.18"]
 

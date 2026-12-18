@@ -169,9 +169,9 @@ inductive Writ
   | fieriFaciasDeBonisEcclesiasticis
   /-- A further writ in aid of one of the above. [QA r74-2-1-f] The official
   text of r 74.2(1)(f) says "and any further writ in favour of any such
-  writs", in S.I. 2014/407 as made. The same S.I. inserted the same
-  definition in r 83.1(2) and r 85.2(1)(s), which say "any further writ in
-  aid of any such writs"; a writ in aid is the term of art. Modelling
+  writs", in S.I. 2014/407 as made. The same S.I. inserted definitions of
+  "writ of execution" in r 83.1(2)(l) and r 85.2(1)(s), which both say "any
+  further writ in aid of any such writs"; a writ in aid is the term of art. Modelling
   choice: read as "in aid of". -/
   | inAid
   | control

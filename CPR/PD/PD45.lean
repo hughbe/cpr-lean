@@ -71,8 +71,8 @@ assume. Points already recorded against the tables in the Part 45 files are
   listed for trial") no number (`s16Limbs`).
 * [QA pd45-section2] Section II lists Bromley, Croydon and Uxbridge among the
   hearing centres "(outside London)". All three are in Greater London
-  (London Government Act 1963 s 1; the London Boroughs of Bromley, Croydon
-  and Hillingdon). Only Dartford is outside London. The label has no effect
+  (London Government Act 1963 s 2(1) and Sch 1 Pt I; the London Boroughs of
+  Bromley, Croydon and Hillingdon). Only Dartford is outside London. The label has no effect
   on r 45.3(1), which treats every listed area alike (`label_mismatch`).
   The section also names "Mayors and City of London" for the Mayor's and
   City of London Court.

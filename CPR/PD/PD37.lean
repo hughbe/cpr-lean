@@ -53,9 +53,9 @@ in the text:
   (`TrusteeFilingPlace`).
 * [QA pd37-para8-3] Para 8.3(2)(d) refers to a determination "of the Lands
   Tribunal". The Lands Tribunal was abolished in 2009 and its functions
-  passed to the Upper Tribunal (Lands Chamber); reg 10 of the 2002
-  Regulations still names the Lands Tribunal on legislation.gov.uk
-  (`VehicularAccessStatement`).
+  passed to the Upper Tribunal (Lands Chamber). legislation.gov.uk holds the
+  2002 Regulations only as made, and reg 10 names the Lands Tribunal; the
+  2009 Order does not amend it (`VehicularAccessStatement`).
 * [QA pd37-page-link] Between the heading and "This Practice Direction
   supplements CPR Part 37" the page shows a link whose text is "part37",
   pointing to the Part 37 page.

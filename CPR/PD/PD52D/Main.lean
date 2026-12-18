@@ -77,10 +77,10 @@ the page:
 * [QA pd52d-para6-1] Para 6.1 provides for appeals against a "decree nisi of
   divorce or nullity of marriage" from the County Court, a district registry
   or "the Principal Registry of the Family Division". Divorce and nullity
-  proceedings have been in the family court since 22 April 2014, where
-  appeals follow the Family Procedure Rules 2010, and the Divorce,
-  Dissolution and Separation Act 2020 replaced the decree nisi with the
-  conditional order from 6 April 2022 (`AppropriateDistrictJudge`).
+  proceedings have been in the family court since 22 April 2014, and para
+  6.1(6) names no District Judge for an appeal from the family court. The
+  Divorce, Dissolution and Separation Act 2020 replaced the decree nisi with
+  the conditional order from 6 April 2022 (`AppropriateDistrictJudge`).
 * [QA pd52d-para7-1] Para 7.1 has several slips. (1) omits "of" in "the
   application Chapter I". (2)(a) defines "the 1988 Act" as "the Competition
   Act 1998 or to a claim under section 101 of the Digital Markets,
