@@ -68,7 +68,7 @@
    "Because “if any” appears in (3) and not in (5), it can be argued that the duty in (5) does not depend on a conference being fixed, though without one it has no date."
   ],
   "fix": "State what applies where no case management conference is fixed. As well as inserting “, if any,” in (5), the Committee could add to (3), (5) and (7) “or, where none is fixed, not less than [14/7] days before the date by which the court has directed the parties to file proposed directions” (or such other event as the Committee prefers).",
-  "history": "S.I. 2024/106 r 8 (6 April 2024), as made: “(a) omit paragraph (1); (b) in paragraph (2), after “apply to all” insert “intermediate and” ; and (c) in paragraph (3), after “case management conference” insert “, if any,””. Paragraphs (5) and (7) were not amended. The same instrument substituted r 28.2(2)–(3) (r 7(1)(c)): “(3) When it allocates a case to the intermediate track, the court may give directions or fix a case management conference under rule 28.12.” r 28.2(4)(a) requires directions to include “an order in relation to disclosure”.",
+  "history": "S.I. 2024/106 r 8 (6 April 2024), as made: “(a) omit paragraph (1); (b) in paragraph (2), after “apply to all” insert “intermediate and”; and (c) in paragraph (3), after “case management conference” insert “, if any,””. Paragraphs (5) and (7) were not amended. The same instrument substituted r 28.2(2)–(3) (r 7(1)(c)): “(3) When it allocates a case to the intermediate track, the court may give directions or fix a case management conference under rule 28.12.” r 28.2(4)(a) requires directions to include “an order in relation to disclosure”.",
   "justice": "The same (footer “Updated: Saturday, 6 April 2024”).",
   "model": "`CPR/Part31/Main.lean`: `Claim` (field `firstCMC`: the model covers only claims in which a case management conference is fixed, marked as a modelling choice), `Claim.reportComplies`, `Claim.discussionComplies`, `NoCMC` and `no_cmc_discussion_duty_has_no_date` (with no conference fixed, the report duty in (3) falls away, the duty to discuss in (5) remains without a date, and (7) gives the court no occasion to decide)."
  },
@@ -121,7 +121,7 @@
    "Where the claimant accepts late but within 21 days of the defendant receiving the report, paragraphs (3) and (4) have no effect, and nothing in r 36.23 takes their place. Section I applies to an offer to which Section II applies “unless otherwise stated” (r 36.2(1)(a)), so r 36.13(4)(b) to (6) may be meant to govern: the court determines costs and makes the r 36.13(5) orders unless it considers them unjust. The rule does not say so."
   ],
   "fix": "State what applies where paragraph (5) disapplies paragraphs (3) and (4), for example the claimant’s r 36.23(1) entitlement at the date of acceptance.",
-  "history": "Section II of Part 36 as substituted by S.I. 2023/572 (1 October 2023); the former r 36.23 was renumbered r 36.21 by r 12(8) and (9).",
+  "history": "Section II of Part 36 as inserted by S.I. 2023/572 r 12(10) (1 October 2023); the former r 36.23 was renumbered r 36.21 by r 12(9)(b).",
   "justice": "The same.",
   "model": "`CPR/Part36/FixedCosts.lean`: the r 36.23 docstring (modelling choice: the claimant has the r 36.23(1) entitlement at the date of acceptance and no liability for the defendant’s costs)."
  },
@@ -146,7 +146,7 @@
    "The closing words are not limited to a counterclaim or additional claim “to which this Section applies”. Read literally, any defendant in proceedings that include a personal injury claim who counterclaims for anything becomes a “claimant” for Section II; an example is a counterclaim for vehicle damage only. Under r 44.14, costs orders against that defendant then become unenforceable beyond its own recoveries, including the costs of the personal injury claim it lost.",
    "The Court of Appeal has read rr 44.13–44.16 as concerning “claimants who are themselves making a claim for damages for personal injuries, whether in the claim itself or in a counterclaim or by an additional claim” (*Wagenaar v Weekend Travel Ltd* [2014] EWCA Civ 1105 at [38]), so a defendant’s additional claim for a contribution is outside the Section. That passage does not decide how far the protection of a defendant who counterclaims for personal injury extends to the costs of the claimant’s claim, and the words of the rule do not settle it."
   ],
-  "history": "Unamended since Part 44 was substituted by S.I. 2013/262 (1 April 2013). legislation.gov.uk shows no annotation.",
+  "history": "Unamended since Part 44 was substituted by S.I. 2013/262 (1 April 2013). legislation.gov.uk’s only annotation (F1) records that substitution.",
   "justice": "Identical (footer “Updated: Sunday, 1 October 2023”).",
   "model": "`CPR/Part44/QOCS.lean`: `Position.isClaimant` and the example `Position.counterclaimant.isClaimant = true` (the model follows the literal text and does not ask what the counterclaim is for); `CounterclaimFacts` and `counterclaim_readings_differ` (the literal and the limited readings differ for a counterclaim outside Section II); `enforceableAgainst`, `vehicleCounterclaim` and `vehicle_counterclaim_consequence` (a £20,000 costs order against a defendant who recovers £1,500 on a counterclaim for vehicle damage only is enforceable without permission to £1,500 on the literal reading, and in full on the limited one)."
  },
@@ -579,7 +579,7 @@
   "part": "Part 2",
   "ref": "r 2.1(2) Table, row 6",
   "cat": "A1",
-  "conf": "medium: the result depends on how the mismatched omission is read",
+  "conf": "high",
   "title": "Excluded proceedings table: the adoption entry now begins with a stray “or”",
   "texts": [
    {
@@ -591,9 +591,9 @@
    }
   ],
   "why": [
-   "The enactments column of row 6 starts with “or”. This is trivial. S.I. 2011/1045 directed the omission of words that do not match the text, and legislation.gov.uk took out only “Adoption Act 1976, s.66”, leaving the leading “or”."
+   "The enactments column of row 6 starts with “or”. This is trivial. S.I. 2011/1045 art 18(b)(i) directs the omission of “Adoption Act 1976, s.66(1) or”, where “(1)” is the reference to the Order’s footnote recording that s 66 was repealed by the Adoption and Children Act 2002. The words to be omitted are therefore “Adoption Act 1976, s.66 or”, which match the row as it then stood: S.I. 1999/1008 r 3 inserted “Adoption Act 1976, s.66” and S.I. 2005/3515 r 3 inserted after it “or Adoption and Children Act 2002, s.141”. legislation.gov.uk shows only “Adoption Act 1976, s.66” as omitted (annotation F6) and still prints the “or” that begins the words inserted in 2005 (annotation F7)."
   ],
-  "history": "Row 6 originally read “Adoption Act 1976, s.66”, and S.I. 2005/3515 added “or Adoption and Children Act 2002, s.141”. S.I. 2011/1045 art 18(b)(i) says “omit ‘Adoption Act 1976, s.66(1) or’”. Those words (with “(1)” and “or”) do not match the text, so legislation.gov.uk took out only “Adoption Act 1976, s.66” and left the leading “or”.",
+  "history": "Row 6 originally read “Adoption Act 1976, s.66”, and S.I. 2005/3515 added “or Adoption and Children Act 2002, s.141”. S.I. 2011/1045 art 18(b)(i) says “omit ‘Adoption Act 1976, s.66(1) or’”. The “(1)” is the Order’s footnote marker, so the words to be omitted are “Adoption Act 1976, s.66 or”. legislation.gov.uk took out only “Adoption Act 1976, s.66” and left the leading “or”.",
   "model": "`CPR/Part02/Interpretation.lean`: `ExcludedKind.enactments` (modelling choice: the two adoption alternatives, with no leading “or”)."
  },
  {
@@ -782,7 +782,7 @@
   "part": "Part 12",
   "ref": "r 12.11(b)(i)",
   "cat": "A1",
-  "conf": "medium",
+  "conf": "high",
   "title": "Default judgment by application: the bracketed description fits only one of the two rules cited",
   "texts": [
    {
@@ -1570,7 +1570,7 @@
   "part": "Part 31",
   "ref": "r 31.23 heading",
   "cat": "A1",
-  "conf": "medium: the stray comma is on the legislation.gov.uk transcription of the S.I. as made; it is not established whether the printed copy has it",
+  "conf": "high",
   "title": "False disclosure statements: a stray comma in the heading of r 31.23",
   "texts": [
    {
@@ -1582,7 +1582,7 @@
    }
   ],
   "why": [
-   "The heading has a stray comma."
+   "The heading has a stray comma. The printed S.I. 2000/221 as made (r 16, page 3 of the PDF on legislation.gov.uk) has the same comma: “False, disclosure statements”."
   ],
   "history": "S.I. 2000/221, r 16 as made (legislation.gov.uk transcription) reads “False, disclosure statements”.",
   "justice": "“False disclosure statements”.",
@@ -2085,7 +2085,7 @@
   "part": "Part 47",
   "ref": "r 47.3(1)(b)(ii)",
   "cat": "A1",
-  "conf": "high that the full stop is stray; medium on whether it is in S.I. 2022/101 as made",
+  "conf": "high",
   "title": "Authorised court officers: the cross-reference to r 47.14(3) is printed “47.14.(3)”",
   "texts": [
    {
@@ -2093,10 +2093,18 @@
     "lines": [
      "(ii) [rules] 47.8 (sanction for delay in commencing detailed assessment proceedings) [and 47.14[-.-](3) and (4) (sanction for delay in requesting a detailed assessment hearing)];"
     ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2022/101, r 14, as made (printed PDF on legislation.gov.uk)",
+    "lines": [
+     "14. In rule 47.3(1)(b)(ii)— (a) for “rule” substitute “rules”; and (b) at the end insert “and 47.14.(3) and (4) (sanction for delay in requesting a detailed assessment hearing)”."
+    ]
    }
   ],
   "why": [
-   "A stray full stop sits between the rule number and the paragraph number. The meaning is clear: r 47.14(3) and (4)."
+   "A stray full stop sits between the rule number and the paragraph number. The meaning is clear: r 47.14(3) and (4).",
+   "The full stop is in the words inserted by S.I. 2022/101 r 14(b), as printed in the instrument as made."
   ],
   "history": "Words inserted by S.I. 2022/101 r 14(b) (6 April 2022); “rules” substituted by r 14(a).",
   "justice": "The same: “47.14.(3) and (4)” (footer “Updated: Wednesday, 6 April 2022”).",
@@ -2441,7 +2449,7 @@
   "ref": "rr 55.A1 and 55.29",
   "cat": "A2",
   "conf": "medium: it is a judgement whether any residual claims still need them",
-  "title": "Coronavirus stay: rr 55.29 and 55.A1 have been spent since 20 September 2020 but still head Part 55",
+  "title": "Coronavirus stay: rr 55.29 and 55.A1 have been spent since 20 September 2020 but remain in Part 55",
   "texts": [
    {
     "src": "leg",
@@ -2459,7 +2467,7 @@
    }
   ],
   "why": [
-   "Rule 55.29(1) stays possession proceedings until 20 September 2020, so it has been spent since that date. Rule 55.A1 exists only to manage the end of that stay. Both rules still head the Part and appear in its contents table."
+   "Rule 55.29(1) stays possession proceedings until 20 September 2020, so it has been spent since that date. Rule 55.A1 exists only to manage the end of that stay. Rule 55.A1 still heads the Part, r 55.29 still stands after Section III, and both appear in the Part’s contents table."
   ],
   "fix": "Revoke both rules (and PD 55C) once it is confirmed that no stayed claim still depends on them.",
   "history": "r 55.29 was inserted on 25 June 2020 (S.I. 2020/582), and r 55.A1 on 23 August 2020 (S.I. 2020/751).",
@@ -2501,7 +2509,7 @@
   "part": "Part 55",
   "ref": "r 55.16(1A)(a)",
   "cat": "A1",
-  "conf": "medium to high",
+  "conf": "high",
   "title": "Accelerated possession: r 55.16(1A)(a) cites paragraph (2) for a power that is in paragraph (1)(b)",
   "texts": [
    {
@@ -2514,7 +2522,7 @@
    }
   ],
   "why": [
-   "The power to direct that a date be fixed for a hearing is in r 55.16(1)(b)(i). Paragraph (2) lists the matters of which the judge must be satisfied and contains no such power."
+   "The power to direct that a date be fixed for a hearing is in r 55.16(1)(b)(i). Paragraph (2) lists the matters of which the judge must be satisfied and contains no such power. Paragraph (3) refers to “a hearing fixed under paragraph (1)(b)(i)”."
   ],
   "justice": "The same (footer “Updated: Sunday, 1 October 2023”).",
   "model": "`CPR/Part55/Accelerated.lean`: `triggersTransferLiteral`, `triggersTransfer`, `transfer_readings_differ`, `mustTransfer` (reads “paragraph (2)” as “paragraph (1)(b)”)."
@@ -2739,7 +2747,7 @@
   "why": [
    "Part 61 does not define “the Act”. The intended Act, the Senior Courts Act 1981, has to be inferred from the earlier words of the same sub-paragraph."
   ],
-  "history": "Inserted on 6 April 2019 by S.I. 2019/342, r 10(a). As made, a footnote explains that s 91(1) is of the 1981 Act.",
+  "history": "Inserted on 6 April 2019 by S.I. 2019/342, r 10(a). Part 61 does not define “the Act”, and the footnote to s 91(1) in the instrument as made does not name it.",
   "justice": "The same (footer “Updated: Wednesday, 12 April 2023”).",
   "model": "`CPR/Part61/Main.lean` (module docstring)."
  },
@@ -2865,7 +2873,7 @@
   "part": "Part 65",
   "ref": "Part 65, Sections IV and VI",
   "cat": "A2",
-  "conf": "medium: it is not established in detail whether any saved applications can still arise",
+  "conf": "high",
   "title": "Anti-social behaviour and drinking banning orders: Sections IV and VI of Part 65 give procedure under repealed powers",
   "texts": [
    {
@@ -2884,7 +2892,7 @@
    }
   ],
   "why": [
-   "The provisions under which these applications were made have been repealed. Sections IV (rr 65.21–65.26) and VI (rr 65.31–65.36) therefore give procedure for applications that can no longer be made, except under the transitional savings, which were time-limited."
+   "The provisions under which these applications were made have been repealed. Sections IV (rr 65.21–65.26) and VI (rr 65.31–65.36) therefore give procedure for applications that can no longer be made. Section 21(2) of the Anti-social Behaviour, Crime and Policing Act 2014 kept the repealed provisions for an application made before the commencement day, for an order applied for before that day and for anything done in connection with them. The commencement day is the day on which Part 1 of that Act came into force (s 21(8)); s 21 is in force from 23 March 2015. Under s 21(5), at the end of the period of 5 years beginning with that day, subsections (2) to (4) ceased to have effect, and an anti-social behaviour order or drinking banning order still in force has effect as if its provisions were provisions of an injunction under s 1 of the 2014 Act."
   ],
   "fix": "The Committee may wish to consider omitting Sections IV and VI (and the matching entries in r 65.1), as was done for Section I in 2018.",
   "history": "Crime and Disorder Act 1998 ss 1–1K (anti-social behaviour orders) were repealed by the Anti-social Behaviour, Crime and Policing Act 2014, s 185(1), Sch 11 para 24(a) (S.I. 2014/2590). Violent Crime Reduction Act 2006 ss 1–7 (drinking banning orders) were repealed by Sch 11 para 44(a) (20 October 2014 for specified purposes, 23 March 2015 otherwise). Both repeals were subject to the savings in the 2014 Act. legislation.gov.uk shows the sections as repealed. S.I. 2018/975 removed Section I (Housing Act 1996 injunctions, likewise replaced by the 2014 Act) but kept Sections IV and VI.",
@@ -3182,7 +3190,7 @@
    }
   ],
   "why": [
-   "The same S.I. inserted the same definition of “writ of execution” in r 83.1(2) and r 85.2(1)(s), and both of those say “any further writ in aid of any such writs”. A writ in aid is the term of art. “In favour of” appears to be a slip."
+   "The same S.I. inserted definitions of “writ of execution” in r 83.1(2)(l) and r 85.2(1)(s), and both of those say “any further writ in aid of any such writs”. A writ in aid is the term of art. “In favour of” appears to be a slip."
   ],
   "history": "Inserted by S.I. 2014/407 r 34(b)(iii) (6 April 2014). “In favour of” is the wording of the S.I. as made.",
   "justice": "The same (footer “Updated: Wednesday, 14 April 2021”).",
@@ -4228,7 +4236,7 @@
   "part": "Part 7",
   "ref": "Part 7 contents",
   "cat": "A1",
-  "conf": "medium (it is not established whether the inserting instruments amend the table)",
+  "conf": "high",
   "title": "Contents of Part 7: no entries for rr 7.2A, 7.11 and 7.12",
   "texts": [
    {
@@ -4242,7 +4250,8 @@
    }
   ],
   "why": [
-   "The official contents table is incomplete. It ends at r 7.10 and has no r 7.2A entry. The body contains r 7.2A (S.I. 2006/1689), r 7.11 (“Human Rights”) and r 7.12 (“Electronic issue of claims”, S.I. 2003/3361). This is a minor point."
+   "The official contents table is incomplete. It ends at r 7.10 and has no r 7.2A entry. The body contains r 7.2A (S.I. 2006/1689), r 7.11 (“Human Rights”) and r 7.12 (“Electronic issue of claims”, S.I. 2003/3361). This is a minor point.",
+   "The rules that inserted rr 7.2A, 7.11 and 7.12 (S.I. 2006/1689 r 4, S.I. 2000/2092 r 6 and S.I. 2003/3361 r 3, each as made) insert the rule only and do not amend the contents table. legislation.gov.uk records no amendment of the table for these rules."
   ],
   "fix": "Also insert a table entry for r 7.2A.",
   "history": "No annotation records a table entry for these rules. Compare the r 7.1A/7.1B entries, which S.I. 2020/747 r 5(1) did insert.",
@@ -4256,7 +4265,7 @@
   "part": "Part 8",
   "ref": "Part 8 contents",
   "cat": "A1",
-  "conf": "medium",
+  "conf": "high",
   "title": "Contents of Part 8: no entry for r 8.2A",
   "texts": [
    {
@@ -4270,7 +4279,8 @@
    }
   ],
   "why": [
-   "The official contents table is incomplete. The body has r 8.2A (“A practice direction may set out the circumstances in which a claim form may be issued under this Part without naming a defendant”), but the table goes straight from r 8.2 to r 8.3. This is a minor point. The inserted wording is the entry on justice.gov.uk."
+   "The official contents table is incomplete. The body has r 8.2A (“A practice direction may set out the circumstances in which a claim form may be issued under this Part without naming a defendant”), but the table goes straight from r 8.2 to r 8.3. This is a minor point. The inserted wording is the entry on justice.gov.uk.",
+   "S.I. 2000/221 r 5, as made, inserts r 8.2A after r 8.2 and does not amend the contents table."
   ],
   "justice": "Lists “Issue of claim form without naming defendants | Rule 8.2A” (footer “Updated: Saturday, 6 April 2024”).",
   "model": "`CPR/Part08/Main.lean`, module docstring `## Points in the official text` (contents table only; no effect)."
@@ -4913,7 +4923,7 @@
   "part": "Part 73",
   "ref": "Part 73 contents, rr 73.15, 73.22",
   "cat": "A1",
-  "conf": "medium (the origin of the old entries before 2016 is not established)",
+  "conf": "high",
   "title": "Part 73 contents table: r 73.15 entry inverts the heading, and r 73.22 has no entry",
   "texts": [
    {
@@ -4927,7 +4937,8 @@
    }
   ],
   "why": [
-   "The r 73.15 entry reads “Discharge or variation of order”, while the heading of the rule reads “Variation or discharge of order”. The contents table ends at “Rule 73.21”, so r 73.22, inserted in 2006, is not listed. Rule 73.22 itself has no heading. The point is cosmetic."
+   "The r 73.15 entry reads “Discharge or variation of order”, while the heading of the rule reads “Variation or discharge of order”. The contents table ends at “Rule 73.21”, so r 73.22, inserted in 2006, is not listed. Rule 73.22 itself has no heading. The point is cosmetic.",
+   "The r 73.15 entry and the heading have differed since Part 73 was made (S.I. 2001/2792, Sch 4, as made). S.I. 2006/1689 r 10, as made, inserts r 73.22 after r 73.21 without a heading and does not amend the contents table."
   ],
   "fix": "The wording of the new r 73.22 entry is an example only. Rule 73.22 would need a matching heading.",
   "history": "S.I. 2016/234 r 15 replaced only the entries for rr 73.1–73.10. The r 73.15 entry and the missing r 73.22 entry come from earlier versions of the table. r 73.22 was inserted by S.I. 2006/1689.",
@@ -5623,7 +5634,7 @@
   "part": "Part 44",
   "ref": "r 44.1(1) “authorised court officer”",
   "cat": "A4",
-  "conf": "medium-high (no amendment that renumbers it is recorded; legislation.gov.uk shows no annotation)",
+  "conf": "high",
   "title": "“Authorised court officer”: legislation.gov.uk numbers the Costs Office head “(v)”, leaving no “(iv)”",
   "texts": [
    {
@@ -5635,7 +5646,8 @@
    }
   ],
   "why": [
-   "The heads of the definition run (i), (ii), (iii), (iiia), (v), leaving a gap in the numbering. In the text as made the Costs Office head is “(iv)”, and no instrument renumbers it. This looks like an editorial renumbering error, for The National Archives."
+   "The heads of the definition run (i), (ii), (iii), (iiia), (v), leaving a gap in the numbering. In the text as made the Costs Office head is “(iv)”, and no instrument renumbers it. This looks like an editorial renumbering error, for The National Archives.",
+   "legislation.gov.uk’s point-in-time text for 21 April 2014 numbers the Costs Office head “(iv)”; its text for 22 April 2014 numbers it “(v)”, with no annotation. S.I. 2014/407 r 18, as made, substitutes “the Family Court;” in (iii) and inserts “(iiia) the High Court; or” after (iii); it does not renumber (iv)."
   ],
   "history": "In S.I. 2013/262 as made, and on legislation.gov.uk’s point-in-time text for 21 April 2014, the Costs Office head is “(iv)”. S.I. 2014/407 r 18 only substituted words in (iii) and inserted (iiia). No instrument renumbers (iv), and no annotation is attached to “(v)”.",
   "justice": "“(iiia) the High Court; or (iv) the Costs Office,” (footer “Updated: Sunday, 1 October 2023”).",
@@ -5909,7 +5921,7 @@
   "part": "Part 61",
   "ref": "r 61.4(7)",
   "cat": "A4",
-  "conf": "medium: the layout of S.I. 2001/4015 as made decides the point; justice.gov.uk and the parallel r 61.11(5) on legislation.gov.uk both set the words full out",
+  "conf": "high",
   "title": "Admiralty service out: legislation.gov.uk runs the permission requirement of r 61.4(7) into sub-paragraph (b)",
   "texts": [
    {
@@ -5934,10 +5946,11 @@
   ],
   "why": [
    "legislation.gov.uk prints the closing words of r 61.4(7) inside sub-paragraph (b), with no space after “and”. Printed that way, the court’s permission appears to be a condition of (b) alone, so that a claim within (a) could be served out without permission.",
-   "justice.gov.uk sets “the court gives permission in accordance with Section IV of Part 6” on a line of its own, and legislation.gov.uk sets the parallel words of r 61.11(5) full out. Annotation F26 describes the substituted words “Section IV” as “Words in rule 61.4(7)(b)”."
+   "justice.gov.uk sets “the court gives permission in accordance with Section IV of Part 6” on a line of its own, and legislation.gov.uk sets the parallel words of r 61.11(5) full out. Annotation F26 describes the substituted words “Section IV” as “Words in rule 61.4(7)(b)”.",
+   "In the printed S.I. 2001/4015 as made (Sch 5, page 20 of the PDF on legislation.gov.uk), “the court gives permission in accordance with Section III of Part 6.” stands on a line of its own, full out, after sub-paragraph (b). The legislation.gov.uk text of the instrument as made runs those words into (b), as the revised text does."
   ],
   "fix": "Set “the court gives permission in accordance with Section IV of Part 6; or” full out after sub-paragraph (b), as in r 61.11(5).",
-  "history": "Annotations F26–F28: “Section IV” substituted by S.I. 2008/2178, r 33(a) (1 October 2008); “in personam”, “; or” and (c) by S.I. 2019/342, r 12(a) (6 April 2019).",
+  "history": "Annotations F25–F28: “Section IV” substituted by S.I. 2008/2178, r 33(a) (1 October 2008); “in personam”, “; or” and (c) by S.I. 2019/342, r 12(a) (6 April 2019).",
   "justice": "“(b) the defendant has submitted to or agreed to submit to the jurisdiction; and”, followed on its own line by “the court gives permission in accordance with Section IV of Part 6.” (footer “Updated: Wednesday, 12 April 2023”).",
   "model": "`CPR/Part61/Main.lean`: `ServiceOut.allowed` (reads “((a) or (b)) and permission, or (c)”)."
  },
@@ -6020,7 +6033,7 @@
   "part": "Part 70",
   "ref": "Part 70 heading",
   "cat": "A4",
-  "conf": "medium (as to category)",
+  "conf": "high",
   "title": "Part 70 heading: legislation.gov.uk prints “OFJUDGMENTS” without a space",
   "texts": [
    {
@@ -6033,7 +6046,7 @@
   ],
   "why": [
    "A space is missing in the Part heading.",
-   "It is not established whether the S.I. inserting Part 70 has the slip as made. The category therefore assumes that the slip is in publication rather than in the instrument, which is why confidence is medium as to category."
+   "In the printed S.I. 2001/2792 as made (Sch 1, page 6 of the PDF on legislation.gov.uk), the heading is set on two lines, “GENERAL RULES ABOUT ENFORCEMENT OF” and “JUDGMENTS AND ORDERS”. The legislation.gov.uk text of the instrument as made joins the two lines without a space, as the revised text does. The slip is therefore in publication and not in the instrument."
   ],
   "justice": "“… ENFORCEMENT OF JUDGMENTS AND ORDERS”.",
   "model": "`CPR/Part70/Main.lean` (module docstring)."
@@ -10878,10 +10891,10 @@
    },
    {
     "src": "leg",
+    "cap": "CPR rr 32.1(3) and 32.4(3) (legislation.gov.uk, up to date to 18 December 2026)",
     "lines": [
-     "32.1 (3) The court may limit cross-examination.",
-     "32.4 (3) The court may give directions as to— …",
-     "(b) whether the witness statements are to be filed."
+     "32.1 (3) The court may limit cross-examination(GL).",
+     "32.4 (3) The court may give directions as to— (a) the order in which witness statements are to be served; and (b) whether or not the witness statements are to be filed."
     ]
    }
   ],
@@ -11100,11 +11113,9 @@
    },
    {
     "src": "leg",
+    "cap": "CPR r 34.8(3) (legislation.gov.uk, up to date to 18 December 2026)",
     "lines": [
-     "34.8 (3) The order under this rule may be for a deponent to be examined on oath before—",
-     "(a) a judge;",
-     "(b) an examiner of the court; or",
-     "(c) such other person as the court appoints."
+     "(3) An order under this rule shall be for a deponent to be examined on oath before— (a) a judge; (b) an examiner of the court; or (c) such other person as the court appoints. (Rule 34.15 makes provision for the appointment of examiners of the court)"
     ]
    }
   ],
@@ -11998,9 +12009,9 @@
    },
    {
     "src": "leg",
-    "cap": "r 52.3(2), SI 1998/3132 on legislation.gov.uk, up to date to 14 December 2026",
+    "cap": "CPR r 52.3(2) (legislation.gov.uk, up to date to 18 December 2026)",
     "lines": [
-     "(2) An application for permission to appeal may be made— (a) to the lower court at the hearing at which the decision to be appealed was made or any adjournment of that hearing; or (b) to the appeal court in an appeal notice."
+     "(2) Unless the appeal is within paragraph (1)(c) or the appeal is of a decision that is within rule 62.10A, an application for permission to appeal may be made— (a) to the lower court at the hearing at which the decision to be appealed was made or any adjournment of that hearing; or (b) to the appeal court in an appeal notice."
     ]
    }
   ],
@@ -12433,7 +12444,7 @@
    }
   ],
   "why": [
-   "Bromley, Croydon and Uxbridge are in Greater London (London Government Act 1963 s 1): they are in the London Boroughs of Bromley, Croydon and Hillingdon. Of the four centres labelled “outside London”, only Dartford, in Kent, is outside London. The labels have no effect on r 45.3(1), which treats every listed area alike. The section also gives “Mayors” for the Mayor’s and City of London Court."
+   "Bromley, Croydon and Uxbridge are in Greater London, which is the area of the London boroughs, the City and the Temples (London Government Act 1963 s 2(1)). Under Part I of Schedule 1 to that Act, London borough 19 includes the former borough of Bromley, London borough 20 the former county borough of Croydon, and London borough 26 the former borough of Uxbridge. They are the London Boroughs of Bromley, Croydon and Hillingdon. Of the four centres labelled “outside London”, only Dartford, in Kent, is outside London. The labels have no effect on r 45.3(1), which treats every listed area alike. The section also gives “Mayors” for the Mayor’s and City of London Court."
   ],
   "fix": "Move Bromley, Croydon and Uxbridge into the list of areas within London, leaving Dartford as the only area outside London, and write “Mayor’s” for “Mayors”.",
   "model": "`CPR/PD/PD45.lean`: `printedLabel`, `inGreaterLondon`, `label_mismatch`."
@@ -13516,7 +13527,7 @@
    }
   ],
   "why": [
-   "Before Part 26 was substituted on 1 October 2023 the paragraph (then in PD 7B) applied former r 26.5(3) to (5): an order for further information, allocation, and an allocation hearing. In the substituted Part 26 those provisions are r 26.7(4) and (5).",
+   "Before Part 26 was substituted on 1 October 2023 the paragraph (then in PD 7B) applied former r 26.5(3) to (5). Former r 26.5(3) allowed the court to order a party to provide further information before deciding the track, and r 26.5(4) allowed it to hold an allocation hearing. Former r 26.5(5), on a party’s failure to file an allocation questionnaire, was omitted from 1 April 2013 by S.I. 2013/262 r 8(e)(ii). In the substituted Part 26 the provisions on further information and allocation hearings are r 26.7(4) and (5).",
    "r 26.7(3) is about claims referred to the Mediation Service under r 26.6 and the four-week limit from the last directions questionnaire. A claim allocated under para 6.2 after a Consumer Credit Act hearing has had no directions questionnaire stage, so r 26.7(3) has nothing to apply to, while r 26.7(5), on allocation hearings, is left out."
   ],
   "fix": "In para 6.3, for “Rule 26.7 (3) and (4)” substitute “Rule 26.7(4) and (5)”.",
@@ -13657,7 +13668,7 @@
   "part": "Part 49",
   "ref": "PD 49D para 1.1(k)",
   "cat": "A2",
-  "conf": "medium: claims for arrears of the former duties may still arise, but alcohol duty itself is outside the list",
+  "conf": "high: alcohol duty is outside the list; claims for arrears of the former duties may still arise",
   "title": "PD 49D para 1.1(k) lists beer, cider, spirits and wine duties, replaced from 1 August 2023 by alcohol duty, which is not listed",
   "texts": [
    {
@@ -13678,6 +13689,7 @@
   ],
   "why": [
    "Part 2 of the Finance (No. 2) Act 2023 introduced alcohol duty from 1 August 2023 in place of beer duty, cider duty, spirits duty and wine and made-wine duty under the Alcoholic Liquor Duties Act 1979.",
+   "Section 113(1) of the 2023 Act provides that “The Alcoholic Liquor Duties Act 1979 is repealed.” It came into force on 1 August 2023 (S.I. 2023/884, reg 2(1)(i)), subject to transitional provision in that instrument.",
    "The list in para 1.1 is closed. A claim by HM Revenue and Customs for alcohol duty due after 1 August 2023 is therefore outside the practice direction, while a claim for the abolished duties is within it."
   ],
   "fix": "In para 1.1(k), add “alcohol duty and penalties thereon”, keeping the former duties for arrears if the Committee wishes.",
@@ -14322,10 +14334,11 @@
    }
   ],
   "why": [
-   "Since 22 April 2014 proceedings for divorce, nullity and the dissolution of a civil partnership have been in the family court, not the County Court or a High Court district registry, and appeals in them are governed by Part 30 of the Family Procedure Rules 2010, not by Part 52. The Principal Registry of the Family Division was replaced by the Central Family Court on the same date.",
-   "From 6 April 2022 the Divorce, Dissolution and Separation Act 2020 replaced the decree nisi with the conditional order for divorce and nullity of marriage, as it already was for civil partnerships."
+   "Since 22 April 2014 proceedings for divorce, nullity and the dissolution of a civil partnership have been in the family court, not the County Court or a High Court district registry. The family court was established on that date by s 31A of the Matrimonial and Family Proceedings Act 1984, inserted by s 17(3) of the Crime and Courts Act 2013. The Principal Registry of the Family Division was replaced by the Central Family Court on the same date.",
+   "Part 30 of the Family Procedure Rules 2010 applies only to appeals to the High Court and the family court (FPR r 30.1(1)). An appeal to the Court of Appeal, which is what para 6.1 deals with, is within CPR Part 52 (r 52.1(1)(a)), and r 52.3(1)(a) provides for appeals to the Court of Appeal from a judge in the family court. Para 6.1(6) defines “the appropriate District Judge” only where the lower court is the County Court, a district registry or the Principal Registry, so it names no District Judge for an appeal from the family court.",
+   "From 6 April 2022 the Divorce, Dissolution and Separation Act 2020 replaced the decree nisi with the conditional order for divorce and nullity of marriage, as it already was for civil partnerships. For divorce, s 1(4) of the Matrimonial Causes Act 1973, as substituted by that Act, provides that a divorce order is, in the first instance, a conditional order."
   ],
-  "fix": "Omit para 6.1, its contents entry and the two rows of the Table that cite it, or, if it is kept for proceedings started before 22 April 2014, say so and keep the references to the old courts only for those proceedings.",
+  "fix": "Bring para 6.1 up to date by referring to conditional orders, defining “the appropriate District Judge” for an appeal from the family court, and removing the references to the County Court, district registries and the Principal Registry. If para 6.1 is kept for proceedings started before 22 April 2014, say so and keep the references to the old courts only for those proceedings.",
   "model": "`CPR/PD/PD52D/Main.lean`: `AppropriateDistrictJudge`, `DecreeAppeal`."
  },
  {
@@ -14481,7 +14494,7 @@
   "part": "Part 52",
   "ref": "PD 52D para 22.1",
   "cat": "A2",
-  "conf": "medium: whether appeals under the 2014 Act should take the place of the 1965 Act is for the Committee",
+  "conf": "high: the 1965 Act is repealed; whether appeals under the 2014 Act should take its place is for the Committee",
   "title": "PD 52D paras 5.1 and 22.1 apply to appeals under the Industrial and Provident Societies Act 1965, which has been repealed",
   "texts": [
    {
@@ -14496,7 +14509,7 @@
    }
   ],
   "why": [
-   "legislation.gov.uk shows the Industrial and Provident Societies Act 1965 as repealed; it was replaced by the Co-operative and Community Benefit Societies Act 2014. Para 5.1(3) and the heading of para 22 (“Appeals affecting industrial and provident societies etc.”) also refer to it. In para 22.1(1)(b) the word “and” stands before the semicolon."
+   "legislation.gov.uk shows the Industrial and Provident Societies Act 1965 as repealed. It was repealed on 1 August 2014 by the Co-operative and Community Benefit Societies Act 2014 (s 154 and Sch 7, with the transitional provisions in Sch 5), which replaced it. Para 5.1(3) and the heading of para 22 (“Appeals affecting industrial and provident societies etc.”) also refer to it. In para 22.1(1)(b) the word “and” stands before the semicolon."
   ],
   "fix": "In paras 5.1(3) and 22.1(1)(c), and the heading of para 22, refer to the Co-operative and Community Benefit Societies Act 2014 (if appeals under it are meant to be covered), and in para 22.1(1)(b) put “and” after the semicolon.",
   "model": "`CPR/PD/PD52D/HighAndCounty.lean`: `SocietiesEnactment`."
@@ -14557,7 +14570,7 @@
   "part": "Part 52",
   "ref": "PD 52D para 27.1(1)",
   "cat": "A2",
-  "conf": "medium: transitional provisions may still allow appeals under the revoked Regulations",
+  "conf": "high: the title is wrong and the Regulations are revoked; transitional provisions may still allow appeals under them",
   "title": "PD 52D para 27.1(1) cites the 2015 professional qualifications Regulations under a wrong title; they have been revoked",
   "texts": [
    {
@@ -14569,7 +14582,7 @@
    }
   ],
   "why": [
-   "The title of S.I. 2015/2059 is “The European Union (Recognition of Professional Qualifications) Regulations 2015”. legislation.gov.uk shows the Regulations as revoked, so the reference is also out of date."
+   "The title of S.I. 2015/2059 is “The European Union (Recognition of Professional Qualifications) Regulations 2015”. legislation.gov.uk shows the Regulations as revoked on 1 December 2023 by the Professional Qualifications Act 2022 (s 5(1)), subject to s 12 of that Act and the Schedule to S.I. 2023/1081, so the reference is also out of date."
   ],
   "fix": "In para 27.1(1), correct the title of the 2015 Regulations, or omit the reference to them if no appeal under them remains possible.",
   "model": "`CPR/PD/PD52D/HighAndCounty.lean`: `SolicitorsAppealSource`."
@@ -14593,9 +14606,10 @@
    }
   ],
   "why": [
-   "legislation.gov.uk shows the 2007 Order as revoked on 18 July 2025 by the Senedd Cymru (Representation of the People) Order 2025 (S.I. 2025/864, art 1(2), Sch 12 para 1). Paras 31.1(1)(b), (2)(b), (4)(a) and 31.3(1)(b), and the headings of paras 31.1 and 31.3, still refer to it."
+   "legislation.gov.uk shows the 2007 Order as revoked on 18 July 2025 by the Senedd Cymru (Representation of the People) Order 2025 (S.I. 2025/864, art 1(2), Sch 12 para 1). Paras 31.1(1)(b), (2)(b), (4)(a) and 31.3(1)(b), and the headings of paras 31.1 and 31.3, still refer to it.",
+   "Article 5 of the 2007 Order is headed “Registration appeals”. The table of contents of the 2025 Order has no provision headed as one on registration appeals; its only article headed “Appeals” is article 109, which follows the articles on the withdrawal and costs of election petitions."
   ],
-  "fix": "Replace the references to the 2007 Order in paras 31.1 and 31.3 and their headings with references to the corresponding provisions of the Senedd Cymru (Representation of the People) Order 2025.",
+  "fix": "Replace the references to the 2007 Order in paras 31.1 and 31.3 and their headings with references to the corresponding provisions of the Senedd Cymru (Representation of the People) Order 2025, or omit them if that Order has no corresponding provision.",
   "model": "`CPR/PD/PD52D/HighAndCounty.lean`: `RegistrationAppealSource`."
  },
  {
@@ -15145,7 +15159,7 @@
    }
   ],
   "why": [
-   "Section IV of PD 54D governs planning statutory review, which uses the Part 8 procedure as modified by that Section (para 4.1). r 54.8A is in Section I of Part 54 and applies to a claim for judicial review; nothing in Section II of Part 54 or in PD 54D applies it to planning statutory review. Para 4.39(b) disapplies the Part 8 reply in r 8.5(5)–(6).",
+   "Section IV of PD 54D governs planning statutory review, which uses the Part 8 procedure as modified by that Section (para 4.1). r 54.8A is in Section I of Part 54, which “contains rules about judicial review” (r 54.1(1)). It gives a right to reply to “A claimant who has been served with any acknowledgment of service in accordance with rule 54.8(2)(b)(i)”, that is, an acknowledgment of service in a claim for judicial review. r 54.23 applies the Rules and their practice directions to Planning Court claims unless Section II or a practice direction provides otherwise, but nothing in Section II of Part 54 or in PD 54D applies r 54.8A to planning statutory review. Para 4.18 disapplies Part 15 (defence and reply), and para 4.39(b) disapplies r 8.5(5) and (6), under which the claimant may file and serve further written evidence in reply within 14 days.",
    "Paras 4.19–4.20 are copied from PD 54A para 7 and still speak of “permission to apply for judicial review”. They regulate the length and use of a reply whose filing no rule or paragraph in Section IV provides for, and the time for filing it is not stated."
   ],
   "fix": "Either provide in Section IV for a reply in planning statutory review (time for filing and service) and replace the heading and the words “permission to apply for judicial review” with references to planning statutory review, or omit paras 4.19–4.20.",
@@ -18019,7 +18033,7 @@
   "part": "Part 65",
   "ref": "PD 65 Sections IV and VI (paras 13.1–13.2, 15.1–15.2)",
   "cat": "A2",
-  "conf": "medium: it is not established in detail whether any saved applications can still arise",
+  "conf": "high",
   "title": "PD 65 Sections IV and VI give procedure for anti-social behaviour and drinking banning orders, repealed by the 2014 Act",
   "texts": [
    {
@@ -18032,7 +18046,8 @@
    }
   ],
   "why": [
-   "Sections 1 to 1K of the Crime and Disorder Act 1998 (anti-social behaviour orders) and ss 1 to 7 and 9 to 14 of the Violent Crime Reduction Act 2006 (drinking banning orders) were repealed by the Anti-social Behaviour, Crime and Policing Act 2014 (s 185(1), Sch 11 paras 24(a), 44(a) and 44(c)), subject to time-limited savings. The matching Sections IV and VI of Part 65 remain in the rules (see part65-sections-iv-vi). If those Sections are omitted, Sections IV and VI of PD 65 should be omitted with them."
+   "Sections 1 to 1K of the Crime and Disorder Act 1998 (anti-social behaviour orders) and ss 1 to 7 and 9 to 14 of the Violent Crime Reduction Act 2006 (drinking banning orders) were repealed by the Anti-social Behaviour, Crime and Policing Act 2014 (s 185(1), Sch 11 paras 24(a), 44(a) and 44(c)), subject to time-limited savings. The matching Sections IV and VI of Part 65 remain in the rules (see part65-sections-iv-vi). If those Sections are omitted, Sections IV and VI of PD 65 should be omitted with them.",
+   "Section 21(2) of the 2014 Act kept the repealed provisions for applications made, and orders applied for, before the day on which Part 1 of that Act came into force, and for anything done in connection with them. Section 21 is in force from 23 March 2015. Under s 21(5), at the end of the period of 5 years beginning with that day, subsections (2) to (4) ceased to have effect, and an order still in force has effect as if its provisions were provisions of an injunction under s 1 of the 2014 Act. No order under s 1B(4) or 1D of the 1998 Act, or under s 4(7) or 9 of the 2006 Act, can therefore be made for paras 13.1 and 15.1 to apply to."
   ],
   "fix": "Omit Sections IV and VI of PD 65 when Sections IV and VI of Part 65 are omitted, together with their entries in the contents table.",
   "model": "`CPR/PD/PD65.lean`: `RepealedOrder`."
@@ -20399,7 +20414,7 @@
   "part": "Part 51",
   "ref": "PD 51ZC para 1.2",
   "cat": "A3",
-  "conf": "high that the page gives 31 October 2025 as the end of the Pilot Period and records no extension; medium on whether an extension has been made that the page does not show",
+  "conf": "high",
   "title": "PD 51ZC: the Pilot Period ended on 31 October 2025 on the page’s own terms, but the rules index still lists the pilot as live",
   "texts": [
    {
@@ -20418,14 +20433,14 @@
    }
   ],
   "why": [
-   "The page records no extension of the Pilot Period. On its own terms the pilot ended on 31 October 2025 and now governs only claims listed for paper determination by that date (para 1.5).",
-   "The civil rules index lists “Practice Direction 51ZC – The small claims paper determination pilot” among the live Part 51 practice directions, without the “expired” marking it gives PD 51Z. A reader cannot tell from the published material whether a Pilot Court may still direct a paper determination without the parties’ agreement."
+   "The 176th Practice Direction Update, signed on 18 November 2024, substituted “31 October 2025” for “01 December 2024” in para 1.2. None of the 177th to 199th Practice Direction Updates published on justice.gov.uk amends PD 51ZC, and the page records no extension. The pilot therefore ended on 31 October 2025 and now governs only claims listed for paper determination by that date (para 1.5).",
+   "The civil rules index lists “Practice Direction 51ZC – The small claims paper determination pilot” among the live Part 51 practice directions, without the “expired” marking it gives PD 51Z. A reader of the index would take the pilot to be still running."
   ],
   "steps": [
    "A small claim is issued at the County Court at Cardiff on 3 March 2026. On 1 December 2026 one party asks for a hearing, and the court considers the claim suitable for determination on paper.",
    "Para 4.3 allows a paper determination only “during the Pilot Period”, which on the page ended on 31 October 2025. r 27.10 then applies, and the claim can be dealt with without a hearing only if all parties agree."
   ],
-  "fix": "If the pilot has been extended, amend para 1.2 to give the current end date. If not, mark PD 51ZC as expired on the rules index, keeping the text for claims within para 1.5.",
+  "fix": "Mark PD 51ZC as expired on the rules index, keeping the text for claims within para 1.5. If the pilot is to run again, extend the Pilot Period by a Practice Direction Update.",
   "model": "`CPR/PD/PD51ZC.lean`: `pilotApplies`, `pilot_closed_to_new_listings`."
  },
  {
@@ -21059,7 +21074,7 @@
   ],
   "why": [
    "Each other kind of judge appears in both the permission paragraph and the appeal paragraph. A Recorder appears only in the appeal paragraphs. Worked example: a Recorder sitting in the County Court refuses to set aside a statutory demand. Para 17.2(5) says the appeal lies to a High Court Judge, not a deputy; para 17.2(3) says nothing about where the application for permission lies, and so does not say whether a deputy High Court Judge may deal with it.",
-   "IR 2016 r 12.59(2) also does not mention Recorders. Confidence is medium because the gap may be filled by reading “Circuit Judge” as including a Recorder sitting in the County Court."
+   "IR 2016 r 12.59(2) also does not mention Recorders. Rule 12.59(4) defines “Circuit Judge sitting in the county court” as a judge sitting under s 5(1)(a) of the County Courts Act 1984, which covers Circuit judges; a Recorder is a judge of the County Court under s 5(1)(c) and (2)(k). Confidence is medium because the gap may be filled by reading “Circuit Judge” in the practice direction as including a Recorder sitting in the County Court, although the definition in r 12.59(4) does not support that reading."
   ],
   "fix": "In paras 17.2(3) and 17.4(3), add “a Recorder” to the list of judges.",
   "model": "`CPR/PD/PDInsolvency/Appeals.lean`: `permissionLiesTo`, `recorder_gap`."
@@ -22016,7 +22031,8 @@
    }
   ],
   "why": [
-   "Article 2 of the Transfer of Tribunal Functions (Lands Tribunal and Miscellaneous Amendments) Order 2009 (S.I. 2009/1307) transferred the functions of the Lands Tribunal to the Upper Tribunal and abolished the Lands Tribunal, from 1 June 2009. A determination of a matter referred under regulation 10 of the Vehicular Access Across Common and Other Land (England) Regulations 2002 since that date is one of the Upper Tribunal (Lands Chamber). Regulation 10 on legislation.gov.uk still refers to the Lands Tribunal and the Lands Tribunal Rules 1996."
+   "Article 2 of the Transfer of Tribunal Functions (Lands Tribunal and Miscellaneous Amendments) Order 2009 (S.I. 2009/1307) transferred the functions of the Lands Tribunal to the Upper Tribunal and abolished the Lands Tribunal, from 1 June 2009. A determination of a matter referred under regulation 10 of the Vehicular Access Across Common and Other Land (England) Regulations 2002 since that date is one of the Upper Tribunal (Lands Chamber).",
+   "legislation.gov.uk holds the 2002 Regulations only as made, and regulation 10 as made refers to the Lands Tribunal and the Lands Tribunal Rules 1996. Schedule 2 to the 2009 Order, which makes the consequential amendments to secondary legislation, does not amend the 2002 Regulations."
   ],
   "fix": "In para 8.3(2)(d), for “the Lands Tribunal” substitute “the Upper Tribunal (or, before 1 June 2009, the Lands Tribunal)”.",
   "model": "`CPR/PD/PD37.lean`: `VehicularAccessStatement`."

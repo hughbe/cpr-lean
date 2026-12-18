@@ -129,7 +129,8 @@ below (r 55.11(1)(b) and r 55.41(c)(iv)). The points of difference are:
 * rr 55.A1 and 55.29: r 55.29(1) stays the proceedings "until 20 September
   2020", and r 55.A1(1) provides for how claims "are to proceed following
   the expiry of the stay provided for by rule 55.29". Both rules have been
-  spent since that date but still head the Part and its contents table
+  spent since that date, but r 55.A1 still heads the Part, r 55.29 still
+  stands after Section III, and both are in its contents table
   [QA r55-a1-r55-29] (`stayEnds`, `stay_spent`).
 * **Renters' Rights Act 2025.** No CPR amendment made in 2025 or 2026
   (S.I. 2025/106, 2025/893, 2025/1229, 2026/97, 2026/817) amends Part 55.
@@ -787,7 +788,8 @@ structure StayCandidate where
 
 [QA r55-a1-r55-29] The stay has been spent since that date (`stay_spent`),
 and r 55.A1, which exists only to manage its expiry through PD 55C, is
-spent with it; both rules still head Part 55 and its contents table. -/
+spent with it. Rule 55.A1 still heads Part 55, r 55.29 still stands after
+Section III, and both are in the Part's contents table. -/
 def stayEnds : Date := Date.ofYMD 2020 9 20
 
 /-- r 55.29(1)–(2): the proceedings are stayed on day `t`. `commencement` is
