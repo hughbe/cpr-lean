@@ -23,11 +23,13 @@ Points in the text, Sections III and IV:
 * [QA pdcivilrecovery-para16-2] Para 16.2(3)(a) requires a customer
   information order to state "the offences relating to disclosure orders
   under section 366 of the Act". Para 15.2(3)(a) places the offences
-  relating to disclosure orders in s 359; the words appear to be carried over
-  from it, and s 366 is cited for customer information orders.
+  relating to disclosure orders in s 359. Section 366 of the Act and article
+  25 of the 2013 Order create the offences relating to customer information
+  orders, so the words appear to be carried over from para 15.2(3)(a).
 * [QA pdcivilrecovery-para18-1-2] Para 18.1(2) refers to a responsible
-  officer specified "pursuant to section 362(2A) of the Act". Para 18.2(1)
-  cites s 362A(2A) for the same matter.
+  officer specified "pursuant to section 362(2A) of the Act". Section 362
+  has no subsection (2A). The responsible officer is specified under
+  s 362A(2A), which para 18.2(1) cites for the same matter.
 * [QA pdcivilrecovery-para18-10] Para 18.10(2) refers to "the enforcement
   agency"; the term used in the Act and elsewhere in the practice direction
   is "enforcement authority".

@@ -21797,7 +21797,7 @@
   "part": "Civil Recovery PD",
   "ref": "Civil Recovery PD para 16.2(3)(a)",
   "cat": "A2",
-  "conf": "medium: the point rests on the practice direction’s own references (paras 15.2(3)(a) and 16.2); not on the text of the Act",
+  "conf": "high",
   "title": "Civil Recovery PD para 16.2(3)(a) describes the s 366 offences as offences “relating to disclosure orders”",
   "texts": [
    {
@@ -21812,10 +21812,18 @@
      "(3) contain a statement of –",
      "(a) the offences relating to [-disclosure-]{+customer information+} orders under section 366 of the Act or (where applicable) article 25 of the 2013 Order; and"
     ]
+   },
+   {
+    "src": "statute",
+    "lines": [
+     "Proceeds of Crime Act 2002, s 359(1): A person commits an offence if without reasonable excuse he fails to comply with a requirement imposed on him under a disclosure order.",
+     "Proceeds of Crime Act 2002, s 366(1): A financial institution commits an offence if without reasonable excuse it fails to comply with a requirement imposed on it under a customer information order.",
+     "Proceeds of Crime Act 2002 (External Investigations) Order 2013, art 25(1): A financial institution commits an offence if without reasonable excuse it fails to comply with a requirement imposed on it under a customer information order."
+    ]
    }
   ],
   "why": [
-   "Para 16.2 sets out what a customer information order must contain. Para 15.2(3)(a) places the offences relating to disclosure orders in s 359 of the Act and article 18 of the 2013 Order; para 16.2(3)(a) gives the same description to s 366 and article 25. The sections cited in para 16.2(3)(a) are the ones for customer information orders, so the words “disclosure orders” appear to have been carried over from para 15.2(3)(a)."
+   "Para 16.2 sets out what a customer information order must contain. Section 366 of the Act and article 25 of the 2013 Order, which para 16.2(3)(a) cites, create the offences of failing to comply with a customer information order and of making a false or misleading statement in purported compliance with one. The offences relating to disclosure orders are in s 359 and article 18, which para 15.2(3)(a) cites. The words “disclosure orders” in para 16.2(3)(a) appear to have been carried over from para 15.2(3)(a)."
   ],
   "fix": "In para 16.2(3)(a), for “disclosure orders” substitute “customer information orders”.",
   "model": "`CPR/PD/PDCivilRecovery/Investigations.lean`: `customerInformationOffences`, `CustomerInformationOrder`."
@@ -21827,7 +21835,7 @@
   "part": "Civil Recovery PD",
   "ref": "Civil Recovery PD para 18.1(2)",
   "cat": "A2",
-  "conf": "medium: the point rests on the practice direction’s own references (paras 1.5(13A) and 18.2(1)); not on the text of the Act",
+  "conf": "high",
   "title": "Civil Recovery PD para 18.1(2) cites “section 362(2A)” for the responsible officer; para 18.2(1) cites s 362A(2A)",
   "texts": [
    {
@@ -21838,10 +21846,16 @@
      "…",
      "(1) state the matters required by section 362A(2) and, if applicable, section 362A(2A) of the Act; and"
     ]
+   },
+   {
+    "src": "statute",
+    "lines": [
+     "Proceeds of Crime Act 2002, s 362A(2A): In a case where the respondent is not an individual, the application may also specify a person who is a responsible officer of the respondent (and a person specified may include a person outside the United Kingdom)."
+    ]
    }
   ],
   "why": [
-   "Para 18.2(1) refers to s 362A(2A) for the same matter, and the practice direction cites s 362A for every other provision on unexplained wealth orders, including the definition of “responsible officer” in para 1.5(13A) (s 362A(8)). The reference in para 18.1(2) appears to omit the letter “A”."
+   "Section 362 of the Act (supplementary provisions on disclosure orders) has no subsection (2A). The provision that lets an application for an unexplained wealth order specify a responsible officer of a respondent that is not an individual is s 362A(2A), which para 18.2(1) cites for the same matter. The practice direction cites s 362A for every other provision on unexplained wealth orders. The reference in para 18.1(2) omits the letter “A”."
   ],
   "fix": "In para 18.1(2), for “section 362(2A)” substitute “section 362A(2A)”.",
   "model": "`CPR/PD/PDCivilRecovery/Investigations.lean`: `UWOApplication`."
