@@ -11,7 +11,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/53>
 
 The Part as printed has six rules only. Defamation-specific statements of
 case, offers of amends, rulings on meaning and the other defamation
-applications are in Practice Direction 53B (out of scope: rules only).
+applications are in Practice Direction 53B, which is modelled in
+`CPR/PD/PD53B.lean`.
 The SLAPP strike-out ground is in r 3.4(2)(d) (modelled in `CPR.Part03.Main`),
 not in this Part. Of the Defamation Act 1996, the rules mention only
 summary disposal under ss 8–9 and the offer of amends under s 2 (r 53.5);

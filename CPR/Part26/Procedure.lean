@@ -11,7 +11,8 @@ in `CPR/Part26/Main.lean`. The sources are those given there (page "Updated:
 Saturday, 6 April 2024"). The `## Source check` section of `Main.lean`, which
 compares the text with legislation.gov.uk as up to date to 14 December 2026,
 covers this file as well. This file also models r 26.6
-as modified by the PD 51ZE automatic-referral mediation pilot.
+as modified by the PD 51ZE automatic-referral mediation pilot. The whole of
+PD 51ZE is modelled in `CPR/PD/PD51ZE.lean`.
 -/
 
 namespace CPR
@@ -333,7 +334,8 @@ Source check: the rule text of r 26.6 is unamended on legislation.gov.uk
 mediation from 22 May 2024 was made by Practice Direction 51ZE under r 51.2,
 which for pilot claims substitutes r 26.6(2), rewrites r 26.6(4) and adds
 r 26.6(6) (PD 51ZE paras 2, 3, 6 and Annex). That modified rule is modelled
-here alongside, not instead of, `MediationFacts.referred`. -/
+here alongside, not instead of, `MediationFacts.referred`. The rest of
+PD 51ZE is modelled in `CPR/PD/PD51ZE.lean`. -/
 
 /-- 22 May 2024: the pilot applies to claims issued on or after this day
 (PD 51ZE para 2). -/
@@ -477,7 +479,9 @@ example : ¬ mediationAllocationInTime (ofYMD 2024 2 1) (ofYMD 2024 3 1) := by d
 
 /-! ## r 26.8: Practice Direction 27B claims -/
 
-/-- r 26.8: a claim under PD 27B (RTA small claims protocol). Money in pence. -/
+/-- r 26.8: a claim under PD 27B (RTA small claims protocol). Money in pence.
+PD 27B is modelled in `CPR/PD/PD27B/`; `PD27B.para1_5_agrees_within_limits`
+compares its para 1.5 with `PD27BClaim.trackOnIssue`. -/
 structure PD27BClaim where
   /-- (3)(a)(i) the amount claimed on the court form. -/
   amountClaimed : Nat

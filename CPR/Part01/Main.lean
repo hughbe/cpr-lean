@@ -22,7 +22,7 @@ interpretation of a rule in a given Part.
 | r 1.4(1) | Court must further the objective by active case management | structural (`Duty`) |
 | r 1.4(2) | Elements (a)–(l) of active case management | formalised (`ManagementActivity`) |
 | r 1.5 | Welsh language principles not undermined; parties must assist | structural (`Duty`) |
-| r 1.6 | Vulnerable parties and witnesses: provision made by PD 1A | omitted (the rule only refers to PD 1A, which is out of scope) |
+| r 1.6 | Vulnerable parties and witnesses: provision made by PD 1A | omitted here (the rule only refers to PD 1A, which is modelled in `CPR/PD/PD01A.lean`) |
 
 Counts: formalised 3, structural 4, omitted 1.
 

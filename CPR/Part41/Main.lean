@@ -20,10 +20,10 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/41>
 | r 41.4 | Scope and interpretation | structural |
 | r 41.5 | Statement of case: preference for periodical payments or lump sum | formalised |
 | r 41.6 | Court's indication to the parties | structural |
-| r 41.7 | Factors to be taken into account | structural (the factors are in PD 41B) |
+| r 41.7 | Factors to be taken into account | structural (the factors are in PD 41B, which is modelled in `CPR/PD/PD41B.lean`) |
 | r 41.8 | The award: contents of the order | formalised |
 | r 41.9 | Continuity of payment: s 2(4) funding or an alternative reasonably secure method | formalised |
-| r 41.10 | Assignment or charge | structural (the factors are in PD 41B) |
+| r 41.10 | Assignment or charge | structural (the factors are in PD 41B, which is modelled in `CPR/PD/PD41B.lean`) |
 
 Counts: 7 formalised, 0 partial, 4 structural, 0 omitted.
 
@@ -405,7 +405,9 @@ structure Indication where
 /-- r 41.7: in considering its indication or whether to order periodical
 payments, the court must have regard to all the circumstances, in
 particular the form of award that best meets the claimant's needs, and to
-the factors in PD 41B. Structural. -/
+the factors in PD 41B. Structural. PD 41B is modelled in
+`CPR/PD/PD41B.lean`, where `PD41B.considerations` sets `pd41BFactors` from
+the para 1 factors. -/
 structure Considerations where
   allCircumstances : Bool
   claimantsNeeds : Bool
@@ -497,7 +499,8 @@ structure ContinuityFindings where
 /-- **r 41.9(1), (2)**: the funding the order may specify. The s 2(4) method
 is always available; an alternative only if continuity is reasonably
 secure and the PD 41B criteria are met. r 41.9(3) is satisfied because an
-`alternative` names its method. -/
+`alternative` names its method. PD 41B is modelled in `CPR/PD/PD41B.lean`,
+where `PD41B.findings` sets `pd41BCriteriaMet` from the para 3 criteria. -/
 abbrev mayOrderFunding (f : ContinuityFindings) : Funding → Prop
   | .section2_4 => True
   | .alternative _ => f.reasonablySecure = true ∧ f.pd41BCriteriaMet = true
@@ -521,7 +524,9 @@ theorem section2_4_always (f : ContinuityFindings) : mayOrderFunding f .section2
 that special circumstances make an assignment or charge of periodical
 payments necessary, it must, in deciding whether to approve it, have
 regard to the factors in PD 41B. The power to approve exists only on that
-satisfaction. -/
+satisfaction. PD 41B is modelled in `CPR/PD/PD41B.lean`, where
+`PD41B.assignment_needs_factors` applies this predicate to the para 4
+factors. -/
 abbrev mayApproveAssignment (specialCircumstancesNecessary hadRegardToPD41B : Bool) : Prop :=
   specialCircumstancesNecessary = true ∧ hadRegardToPD41B = true
 

@@ -16,15 +16,15 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/7>, compared with
 | 7.1A | Claims against Welsh public bodies issued and heard in Wales | formalised |
 | 7.1B | Such claims received in England forwarded to Wales | formalised |
 | 7.2 | Proceedings start on issue; date of issue | formalised |
-| 7.2A | Partnerships (PD 7A) | structural (PD only) |
+| 7.2A | Partnerships (PD 7A) | structural (the content is in PD 7A paras 7–8, which are modelled in `CPR/PD/PD07A.lean`) |
 | 7.3 | One claim form for several claims | structural (convenience is a matter for the court) |
 | 7.4 | Particulars of claim | partial: (1)–(2) in `ClaimForm.lean`; (3)–(4) here |
 | 7.5 | Service of a claim form | formalised in `ClaimForm.lean` (not this file) |
 | 7.6 | Extension of time for service | formalised in `ClaimForm.lean` (not this file) |
 | 7.7 | Defendant's notice requiring service or discontinuance | formalised |
 | 7.8 | Response pack served with particulars | formalised |
-| 7.9 | Fixed date and other claims (practice direction) | structural |
-| 7.10 | Production Centre (PD 7B) | structural |
+| 7.9 | Fixed date and other claims (practice direction) | structural (PD 7D, modelled in `CPR/PD/PD07D.lean` with `PD07D.underR7_9`, is one such practice direction; PD 49D, modelled in `CPR/PD/PD49D.lean`, has the same headings and paragraphs) |
+| 7.10 | Production Centre (PD 7B) | structural (`PD07B.toUse` in `CPR/PD/PD07B.lean` computes the r 7.10(2) facts from PD 7B) |
 | 7.11 | Human Rights Act claims: which court | formalised |
 | 7.12 | Electronic issue (practice direction) | structural |
 
@@ -156,8 +156,9 @@ example : lastDayForStep (Date.ofYMD 2025 4 2) = Date.ofYMD 2025 8 2 := by decid
 /-! ## r 7.2A: partnerships
 
 Practice Direction 7A governs claims by or against a partnership within the
-jurisdiction. The rule is out of scope because its content is in the
-practice direction only. -/
+jurisdiction. The rule has no content of its own. PD 7A paras 7–8
+(partnerships and membership statements) are modelled in
+`CPR/PD/PD07A.lean`. -/
 
 /-! ## r 7.3: one claim form for several claims -/
 
@@ -383,7 +384,8 @@ theorem ResponsePack.complete_has_aos (b : Bool) (p : ResponsePack) (h : p.compl
 /-! ## r 7.9: fixed date and other claims -/
 
 /-- r 7.9: what a practice direction may do. Structural: the practice
-directions (e.g. PD 7A) supply the content. -/
+directions (e.g. PD 7A) supply the content. `PD07D.underR7_9` in
+`CPR/PD/PD07D.lean` gives the value for PD 7D. -/
 structure FixedDatePD where
   /-- (a) circumstances in which the court may give a fixed hearing date on
   issue. -/
@@ -401,7 +403,8 @@ abbrev mayGiveFixedDate (pd : FixedDatePD) (withinPDCircumstances : Bool) : Prop
 
 /-! ## r 7.10: Production Centre -/
 
-/-- r 7.10(2): matters for Practice Direction 7B. Structural. -/
+/-- r 7.10(2): matters for Practice Direction 7B. Structural.
+`PD07B.toUse` in `CPR/PD/PD07B.lean` computes both fields from PD 7B. -/
 structure ProductionCentreUse where
   /-- (a) the claimant is one who may use the Production Centre. -/
   eligibleClaimant : Bool

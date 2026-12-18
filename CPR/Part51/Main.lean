@@ -81,7 +81,9 @@ with 51ZG1–51ZG3), 51ZF "for use on extension to England and Wales from
 The model is abstract over the type `C` of courts (a pilot may be confined
 to named hearing centres, so `Part02.Court` is too coarse) and the type `R`
 of provisions of the Rules. The contents of the individual practice
-directions are out of scope.
+directions are not modelled in this file. PD 51R is modelled in
+`CPR/PD/PD51R/`, and PDs 51ZB, 51ZC, 51ZD, 51ZE, 51ZF, 51ZG1, 51ZG2, 51ZG3
+and 51ZH in `CPR/PD/PD51ZB.lean` to `CPR/PD/PD51ZH.lean`.
 -/
 
 namespace CPR
@@ -319,6 +321,12 @@ def all : List Part51PD :=
 
 theorem mem_all (p : Part51PD) : p ∈ all := by cases p <;> decide
 
+/-- The status the rules index gives each practice direction.
+
+The rules index lists PD 51ZC as live, but PD 51ZC para 1.2 ends the Pilot
+Period on 31 October 2025 and the page records no extension
+[QA pd51zc-para1-2]. `status` follows the index. PD 51ZC is modelled in
+`CPR/PD/PD51ZC.lean`. -/
 def status : Part51PD → IndexStatus
   | pd51A | pd51O | pd51P | pd51S | pd51U | pd51V | pd51W | pd51X => .omitted
   | pd51M => .revoked

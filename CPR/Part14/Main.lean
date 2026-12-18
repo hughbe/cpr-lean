@@ -25,6 +25,14 @@ effect from 1 October 2023).
 
 Counts: 8 formalised, 1 partial, 2 structural (r 14.2(10), r 14.5), 0 omitted.
 
+PD 27B para 1.9(3) refers to an application to withdraw a pre-action
+admission "in accordance with rule 14.1B and Part 23". Part 14 as
+substituted from 1 October 2023 has no r 14.1B, and withdrawal of an
+admission made under the RTA Small Claims Protocol is governed by r 14.3
+[QA pd27b-para1-9-3]. PD 27B is modelled in `CPR/PD/PD27B/`, where
+`PD27B.withdrawalUnderPara1_9` gives the para 1.9(3) withdrawal as a
+`Part14.Withdrawal`.
+
 Note on "the time for admitting": the current Part 14 sets **no** period
 within which an admission must be made (the former r 14.2 "14 days after
 service of the particulars of claim" is not in the substituted text). The

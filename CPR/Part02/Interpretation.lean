@@ -15,7 +15,7 @@ page "Updated: Sunday, 1 October 2023" (see "Source check" below).
 | 2.1 | Application of the Rules | formalised: the three courts, the seven excluded kinds of proceedings with their enactments, the "applied by another enactment" saving, companies proceedings (r 2.1(3)), proceedings governed by Online Procedure Rules (r 2.1(4)) |
 | 2.2 | The glossary | structural: (1) is interpretive only; the four unmarked glossary words of (3) are listed |
 | 2.3 | Interpretation | partial: modelled are civil restraint order, claim for personal injuries, claimant, defendant, court officer, defendant's home court, filing, judge, jurisdiction, legal representative, statement of case, child (r 21.1(2), `Part21.isChildOn`) and "the court" (r 2.3(3)); pure cross-references (Business and Property Division / BPD DR / Business and Property Division at the Rolls Building, CCR, RSC, judge of the County Court, litigation friend, MyHMCTS, Online Procedure Rules, preferred hearing centre, protected party, statement of value, summary judgment, tape recorded) and (1A)–(2) are recorded in docstrings only; "designated money claim" was omitted from r 2.3(1) by S.I. 2022/783 (modelled below as in force before 1 Oct 2022, marked revoked) |
-| 2.4 | Power to perform an act of the court | formalised (which judges may act; legal advisers under PD 2E as an opaque flag) |
+| 2.4 | Power to perform an act of the court | formalised (which judges may act; legal advisers under PD 2E as a flag, which `PD02E.toCourtAct` in `CPR/PD/PD02E.lean` computes) |
 | 2.5 | Court staff | formalised (formal or administrative acts; fee condition) |
 | 2.6 | Court documents to be sealed | formalised |
 | 2.7 | Court's discretion as to where it deals with cases | structural |
@@ -108,7 +108,9 @@ structure Enactment where
 /-- r 2.1(2): the seven kinds of proceedings to which the Rules do not apply
 (first column of the table). -/
 inductive ExcludedKind
-  /-- 1. Insolvency proceedings. -/
+  /-- 1. Insolvency proceedings. The Practice Direction on Insolvency
+  Proceedings is modelled in `CPR/PD/PDInsolvency/`; its
+  `PDInsolvency.insolvency_excluded_from_CPR` restates this exclusion. -/
   | insolvency
   /-- 2. Non-contentious or common form probate proceedings. -/
   | nonContentiousProbate
@@ -680,7 +682,9 @@ structure CourtAct where
   /-- r 2.5(1): the act is of a formal or administrative character. -/
   formalOrAdministrative : Bool
   /-- r 2.4(2): the act is within the County Court jurisdiction that
-  Practice Direction 2E lets a legal adviser exercise. -/
+  Practice Direction 2E lets a legal adviser exercise. PD 2E is modelled in
+  `CPR/PD/PD02E.lean`, where `PD02E.toCourtAct` sets this flag from the
+  Schedule to that practice direction. -/
   withinPD2E : Bool
   /-- r 2.4(1): an enactment, rule or practice direction "provides
   otherwise", stating which judicial offices may perform the act. -/

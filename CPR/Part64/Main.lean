@@ -39,8 +39,9 @@ dealt with in PD 64B (para 7, "Applications for directions whether or not to
 take or defend or pursue litigation"); in the rules it is a claim "for the
 court to determine any question arising in … the execution of a trust"
 (r 64.2(a)(ii)). It is modelled as such (`beddoe`), so Section I (Part 8
-claim form, parties) applies to it. PD 64A/64B content (e.g. prospective
-costs orders, PD 64A para 6) is out of scope.
+claim form, parties) applies to it. The content of PD 64A and PD 64B
+(e.g. prospective costs orders, PD 64A para 6) is not modelled here; PD 64A
+is modelled in `CPR/PD/PD64A.lean` and PD 64B in `CPR/PD/PD64B.lean`.
 
 | Rule | Subject | Status |
 |---|---|---|

@@ -38,7 +38,8 @@ per day per person for loss of earnings or leave; £750 per expert) and in
 Table 2 of Practice Direction 45 (page "Updated: Thursday, 28 March 2024")
 for the fixed issue costs. They are kept as separate, named data
 (`pd27A`, `table2Band`) so they can be updated without changing the rule
-definitions.
+definitions. PD 27A is modelled in `CPR/PD/PD27A.lean`, which uses `pd27A`
+for paras 7.2–7.3 (`PD27A.limits`).
 
 ## Source check
 
@@ -96,7 +97,8 @@ The PD 51ZE small claims mediation pilot (22 May 2024 to 6 April 2027)
 adds r 27.8(7) and r 27.14(2A) for pilot claims. These are modelled
 separately at the end of the r 27.8 and r 27.14 sections (`pilot…`
 declarations), apart from the rule-text model. Source: PD 51ZE paras
-7–8, justice.gov.uk page "Updated: Thursday, 1 October 2026".
+7–8, justice.gov.uk page "Updated: Thursday, 1 October 2026". The whole of
+PD 51ZE is modelled in `CPR/PD/PD51ZE.lean`.
 
 [QA pd51ze-annex-r27-14] PD 51ZE para 4 says that the rules "as so modified
 are set out in the annex", but the annex prints r 27.14 as it stood before
@@ -530,7 +532,8 @@ theorem issueFixedCosts_le (v : Nat) (g : Bool) (s : IssueService) (k : Nat) :
     have e2 : pounds 110 = 11000 := rfl
     cases s <;> simp only [] <;> omega
 
-/-- The limits set by Practice Direction 27A para 7.2–7.3 (pence). -/
+/-- The limits set by Practice Direction 27A para 7.2–7.3 (pence). PD 27A is
+modelled in `CPR/PD/PD27A.lean`. -/
 structure PD27ALimits where
   /-- r 27.14(2)(b): legal advice and assistance on an injunction or specific
   performance claim. -/
@@ -541,7 +544,9 @@ structure PD27ALimits where
   expertFee : Nat
   deriving DecidableEq, Repr
 
-/-- PD 27A para 7.2–7.3: £260, £95 per day per person, £750 per expert. -/
+/-- PD 27A para 7.2–7.3: £260, £95 per day per person, £750 per expert.
+`PD27A.limits` in `CPR/PD/PD27A.lean` states these sums against the
+practice direction. -/
 def pd27A : PD27ALimits := ⟨pounds 260, pounds 95, pounds 750⟩
 
 /-- r 27.14(2)(h): when unpaid RTA / EL-PL Protocol Stage 1 and 2 fixed costs

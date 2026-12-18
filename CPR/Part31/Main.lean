@@ -7,12 +7,15 @@ import CPR.Part03.Main
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/31>
 (the definitive text, up to date to 14 Dec 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part31>
-(page "Updated: Saturday, 6 April 2024"). Rules only; PD 31A, 31B and 31C
-are out of scope except where a rule points to them (r 31.5(4), r 31.5(9),
-r 31.6(c), r 31.10(2), r 31.10(9), r 31.22(4)), which are recorded as flags.
+(page "Updated: Saturday, 6 April 2024"). This file models the rules. Where
+a rule points to PD 31A, 31B or 31C (r 31.5(4), r 31.5(9), r 31.6(c),
+r 31.10(2), r 31.10(9), r 31.22(4)), the practice direction's answer is
+recorded as a flag. PD 31A, PD 31B and PD 31C are modelled in
+`CPR/PD/PD31A.lean`, `CPR/PD/PD31B.lean` and `CPR/PD/PD31C.lean`.
 
 **Business and Property Courts.** Practice Direction 57AD (the disclosure
-regime in the Business and Property Courts) is out of scope. The
+regime in the Business and Property Courts) is modelled in
+`CPR/PD/PD57AD/`. The
 legislation.gov.uk text of Part 31 says nothing about PD 57AD, so nothing
 here records an exclusion of r 31.5 or any other rule for those courts. It is
 PD 57AD itself that displaces Part 31, and it binds the parties
@@ -475,7 +478,8 @@ structure Claim where
   reportFiledOn : Option Date
   reportServedOn : Option Date
   /-- r 31.5(4): whether the parties have exchanged an Electronic Documents
-  Questionnaire (PD 31B), and if so whether it was filed with the report. -/
+  Questionnaire (PD 31B), and if so whether it was filed with the report.
+  PD 31B is modelled in `CPR/PD/PD31B.lean`. -/
   edqExchanged : Bool
   edqFiledWithReport : Bool
   /-- r 31.5(5): date on which the parties met or spoke to seek to agree a

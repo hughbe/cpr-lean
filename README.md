@@ -20,14 +20,22 @@ CI runs both on pushes to `main` and on pull requests.
 
 - Every Part, 1–89, including 57A and 63A. Part 43 does not exist (revoked in 2013).
   Part 78 is revoked; only its saving provision is modelled.
-- 144 Lean files under `CPR/`, about 77,000 lines.
-- 2,253 theorems and 1,384 worked examples, all checked by the Lean kernel.
-- No `sorry`, no `native_decide`, no new axioms. All 49,198 declarations
+- Every practice direction listed in the civil rules index on justice.gov.uk
+  on 18 December 2026, in 134 files and folders under `CPR/PD/`. The two
+  Part 36 practice-direction pages share one file. Not modelled: the
+  practice directions the index lists as omitted or revoked (PD 10, 12, 14,
+  21, 24, 25A, 25B, 51O, 74B and 81) and those whose provisions have expired
+  (PD 51A, 51I, 51Y, 51ZA and 55C).
+- 298 Lean files under `CPR/`, about 141,000 lines: 144 files (77,000 lines)
+  for the rules and 154 files (63,000 lines) for the practice directions.
+- 3,460 theorems and 2,537 worked examples, all checked by the Lean kernel.
+- No `sorry`, no `native_decide`, no new axioms. All 95,792 declarations
   were checked: they use only Lean's three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`).
 - Each Part's main file opens with a table listing every rule in the Part and
   its status: formalised, partial, structural (a discretion or a
   practice-direction pointer with nothing to compute) or omitted/revoked.
+  Each practice direction's file has the same kind of table, by paragraph.
 
 ## Sources
 
@@ -40,6 +48,11 @@ heading.
 The justice.gov.uk pages are not reliable as the current text: some still
 print rules revoked years ago, and the "Updated" footer dates do not show how
 current a page is.
+
+Practice directions are not published on legislation.gov.uk, so each file
+under `CPR/PD/` follows the justice.gov.uk page as served on 17 or 18 December
+2026. The file's header records the page's "Updated" date and the rules and
+statutes the practice direction relies on, as read on legislation.gov.uk.
 
 ## Findings
 
@@ -83,6 +96,7 @@ changes `qa/` or `site/` republishes the page to GitHub Pages
 |---|---|
 | `CPR/Basic/` | Dates, calendar-month arithmetic (*Dodds v Walker*), Easter, England & Wales bank holidays, business days; the four tracks (r 26.1(2)) and the complexity bands (r 26.14) |
 | `CPR/ClosedMaterial.lean` | The closed material procedure rules stated in the same terms in Parts 76, 79, 80, 82 and 88 |
+| `CPR/PD/` | One file per practice direction, named by number (`PD23A.lean`) or, for the unnumbered ones, by subject (`PDPreActionConduct.lean`). Long ones are folders (`PD27B/`, `PD47/`, `PD51R/`, `PDInsolvency/` and others) |
 | `CPR/PartNN/` | One folder per Part. Usually `Main.lean`; long Parts are split by Section (e.g. `Part36/{Main,Acceptance,Consequences,FixedCosts}`, `Part45/{Main,Commencement,Protocols,Tracks,NoiseInducedHearingLoss,Disbursements}`) |
 | `CPR/Examples.lean` | The worked examples printed in r 2.8, plus timelines that cross Christmas, Easter and leap years |
 | `CPR.lean` | Imports everything |
@@ -128,7 +142,7 @@ Parts are linked by import, not by copying. For example:
 ## Modelling choices and points to review
 
 Every reading the text does not settle is marked `Modelling choice:` in the
-source; there are about 500 (`grep -rn "Modelling choice" CPR`). The main ones:
+source; there are about 690 (`grep -rn "Modelling choice" CPR`). The main ones:
 
 **Readings and conventions**
 - **Months:** when the later month has no matching day, the period ends on the last day of that month (*Dodds v Walker*).
@@ -146,15 +160,14 @@ source; there are about 500 (`grep -rn "Modelling choice" CPR`). The main ones:
 
 ## Out of scope
 
-Practice directions, pre-action protocols, and the substantive statutes the
-rules refer to.
+Pre-action protocols, the forms, and the substantive statutes the rules and
+practice directions refer to. The annex to PD 51R (the affordability formula)
+is published as a separate document and is not modelled.
 
-The exception is where a rule cannot be applied without a statute or practice
-direction. The figures needed are then modelled and labelled as "statutory
-context". Examples:
+The exception is where a rule cannot be applied without a statute. The
+figures needed are then modelled and labelled as "statutory context".
+Examples:
 
-- the PD 45 fixed-costs tables;
-- PD 47's £75,000 limit for provisional assessment;
 - Taking Control of Goods Regulations 2013 reg 6, with 14 clear days' notice from 1 May 2026;
 - the remand limits in Sch 1 to the Anti-social Behaviour, Crime and Policing Act 2014;
 - s 14 Contempt of Court Act 1981;

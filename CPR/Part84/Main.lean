@@ -107,7 +107,7 @@ it; a notice given on or after 1 May 2026 gets the amended periods.
 | 84.15 | Co-owner's share of proceeds (Fees Regulations reg 15); Table 1 | formalised |
 | 84.16 | Assessment of fees and disbursements (Fees Regulations reg 16) | formalised |
 | 84.17 | Interpretation for Section IV | structural |
-| 84.18 | Application for a certificate under s 64 of the 2007 Act | formalised (PD 84 document lists not modelled) |
+| 84.18 | Application for a certificate under s 64 of the 2007 Act | formalised (PD 84 document lists modelled in `CPR/PD/PD84.lean`) |
 | 84.19 | Replacement and surrender of certificates: issuing hearing centre | formalised |
 | 84.20 | Complaints as to fitness: 14 days, costs | formalised |
 

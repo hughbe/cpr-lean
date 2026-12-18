@@ -103,8 +103,8 @@ provides otherwise. -/
 abbrev rulesApply (sectionOrPDProvidesOtherwise : Bool) : Prop :=
   sectionOrPDProvidesOtherwise = false
 
-/-- r 54.24: further provision (timescales) is in PD 54D, outside this
-formalisation. -/
+/-- r 54.24: further provision (timescales) is in PD 54D, which is modelled
+in `CPR/PD/PD54D/`. -/
 def furtherProvision : String := "Practice Direction 54D"
 
 end Planning

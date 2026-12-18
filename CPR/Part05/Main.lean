@@ -16,8 +16,8 @@ page "Updated: Thursday, 6 July 2023".
 | 5.3 | Signature of documents by mechanical means | formalised |
 | 5.4 | Register of claims | formalised (whether a register is kept is the court's choice: an input) |
 | 5.4A | Supply of documents to Attorney-General | formalised |
-| 5.4B | Supply of documents to a party | partial: the PD 5A para 4.2A list is an input flag |
-| 5.4C | Supply of documents to a non-party | formalised: (1) documents obtainable as of right, (1A) pre-2 October 2006 statements of case, (2) permission route, (3) timing conditions with dates, (4)–(6) restriction orders and permission to lift them; the pre-2006 regime that (1A) revives is omitted (it is in PD 5A) |
+| 5.4B | Supply of documents to a party | formalised: the PD 5A para 4.2A list is an input flag here, which `PD05A.PartyDocument.listed` in `CPR/PD/PD05A.lean` computes |
+| 5.4C | Supply of documents to a non-party | formalised: (1) documents obtainable as of right, (1A) pre-2 October 2006 statements of case, (2) permission route, (3) timing conditions with dates, (4)–(6) restriction orders and permission to lift them; the pre-2006 regime that (1A) revives is in PD 5A para 4A, which is modelled in `CPR/PD/PD05A.lean` |
 | 5.4D | Supply of documents – general | formalised: fee, application notice or written request, without-notice applications, disapplication |
 | 5.5 | Filing and sending documents | structural (enables practice directions) |
 | 5.6 | Documents in the Welsh language | formalised |
@@ -208,7 +208,9 @@ theorem ag_must_name (r : AGRequest) (h : r.namesSubject = false) : ¬ r.mayInsp
 
 structure PartyRequest where
   doc : FileDocument
-  /-- r 5.4B(1): the document is listed in para 4.2A of PD 5A. -/
+  /-- r 5.4B(1): the document is listed in para 4.2A of PD 5A.
+  `PD05A.PartyDocument.listed` in `CPR/PD/PD05A.lean` computes it from that
+  list. -/
   listedInPD5A : Bool
   /-- r 5.4B(1): the court has ordered otherwise. -/
   courtOrderedOtherwise : Bool

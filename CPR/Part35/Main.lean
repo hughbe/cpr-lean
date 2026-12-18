@@ -19,7 +19,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/35>
 | r 35.7 | Direction for a single joint expert; selection | formalised (when the power exists) |
 | r 35.8 | Instructions to a single joint expert; fees | formalised: copies at the same time, fee cap and payment in before instruction, joint and several liability |
 | r 35.9 | Direction to provide information | formalised (when the power exists) |
-| r 35.10 | Contents of report; instructions not privileged | formalised: contents checklist (PD 35 compliance an input), (4) when disclosure/questioning on instructions may be ordered |
+| r 35.10 | Contents of report; instructions not privileged | formalised: contents checklist (PD 35 compliance an input, which `PD35.toRule` in `CPR/PD/PD35.lean` computes), (4) when disclosure/questioning on instructions may be ordered |
 | r 35.11 | Use by one party of a report disclosed by another | formalised |
 | r 35.12 | Discussions between experts | formalised: power, statement, (4) without-prejudice content, (5) agreement not binding unless expressly agreed |
 | r 35.13 | Failure to disclose a report | formalised |
@@ -570,8 +570,10 @@ abbrev mayDirectInformation (hasAccess reasonablyAvailableToOther : Bool) : Prop
 
 /-- r 35.10(1)–(3): what a report must contain. -/
 structure ReportContents where
-  /-- (1) compliance with Practice Direction 35 (taken as an input; PDs are
-  out of scope). -/
+  /-- (1) compliance with Practice Direction 35, taken as an input here.
+  PD 35 is modelled in `CPR/PD/PD35.lean`, where `PD35.toRule` sets this
+  field from the paras 3.2–3.3 contents and `PD35.complete_meets_r35_10` shows
+  that a complete report meets r 35.10. -/
   compliesWithPD35 : Bool
   /-- (2) at the end, a statement that the expert understands and has
   complied with their duty to the court. -/

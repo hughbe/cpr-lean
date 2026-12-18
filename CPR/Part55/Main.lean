@@ -21,7 +21,7 @@ The Part as printed has five Sections, plus r 55.A1:
 
 There is no Section on "possession claims online" on the page: electronic
 issue is the subject of r 55.10A and r 55.38 only, which hand the detail to a
-practice direction (PD 55B, out of scope).
+practice direction (PD 55B, which is modelled in `CPR/PD/PD55B.lean`).
 
 The Part is split across three files, each of which type-checks on its own
 (none imports another):
@@ -147,7 +147,8 @@ below (r 55.11(1)(b) and r 55.41(c)(iv)). The points of difference are:
   Sch 6 para 4). Section II does not mention this [QA part55-section2]. Section 2(b)
   has not been brought into force for social housing assured tenancies, and
   the model treats it as not in force for them.
-  Possession-claim PD changes (PD 55A/55B) are out of scope.
+  The possession-claim practice directions PD 55A and PD 55B are modelled
+  in `CPR/PD/PD55A.lean` and `CPR/PD/PD55B.lean`.
 * Renting Homes (Wales) Sections IV–V: no amendment since 1 December 2022
   other than r 55.32(2), r 55.36(3)(a) and r 55.37 (October 2023), already
   in the justice.gov.uk text.

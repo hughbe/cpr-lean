@@ -768,7 +768,13 @@ def DefaultCostsCertificate.includesOrderToPay (_ : DefaultCostsCertificate) : B
 a default costs certificate are £80 plus the court fee on issue of the
 certificate (in pence). PD 47 para 10.7 disapplies this where PD 45 para 1.2
 (small claims fixed costs) applies or the court orders otherwise; both are
-inputs. -/
+inputs.
+
+PD 45 on justice.gov.uk is "Practice Direction 45 – Tables of Fixed Costs
+(2024)" and has no numbered paragraphs, so the "paragraph 1.2 of Practice
+Direction 45 (Fixed Costs in Small Claims)" that PD 47 para 10.7 refers to
+does not exist [QA pd47-para10-7]. PD 47 is modelled in `CPR/PD/PD47/`, where
+`PD47.includedFixedCosts` gives para 10.7. -/
 def dccFixedCosts (courtFee : Nat) (pd45SmallClaims courtOrdersOtherwise : Bool) : Option Nat :=
   if pd45SmallClaims || courtOrdersOtherwise then none else some (8000 + courtFee)
 

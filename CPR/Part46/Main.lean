@@ -14,7 +14,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/46>
 without it: the hourly rate of r 46.5(4)(b) (PD 46 para 3.4), the stage
 maxima of r 46.21(3) (PD 46 para 11.1, Tables A and B), and the
 wasted-costs conditions of PD 46 paras 5.5–5.8, which say when an order
-under r 46.8 is appropriate.
+under r 46.8 is appropriate. The whole of PD 46 is modelled in
+`CPR/PD/PD46.lean`.
 
 This file covers Sections I–IV (rr 46.1–46.14). Sections V–IX
 (rr 46.15–46.28: judicial review interveners, judicial review costs capping,
@@ -306,7 +307,9 @@ structure Case where
   /-- The child or protected party is the claimant (r 46.4(4)(a)). -/
   isClaimant : Bool
   /-- r 46.4(3) with PD 46 para 2.1(a)–(d): a circumstance in which the
-  court need not order detailed assessment. -/
+  court need not order detailed assessment. PD 46 is modelled in
+  `CPR/PD/PD46.lean`, where `PD46.withExceptions` sets this flag from the
+  para 2.1 circumstances. -/
   pdException : Bool
   /-- r 46.4(5): the costs are only a CFA success fee or DBA balance. -/
   onlySuccessFeeOrDBA : Bool
@@ -1047,7 +1050,9 @@ structure Dispute where
   amountAgreed : Bool
   /-- r 46.14(1)(c) negated: proceedings have been started. -/
   proceedingsStarted : Bool
-  /-- r 46.14(1A): the PD 27B section 10 procedure applies. -/
+  /-- r 46.14(1A): the PD 27B section 10 procedure applies. PD 27B is
+  modelled in `CPR/PD/PD27B/`; `PD27B.section10_not_costs_only` restates
+  r 46.14(1A) from that side. -/
   pd27BSection10 : Bool
   deriving Repr
 

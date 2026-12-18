@@ -22,7 +22,8 @@ Counts (7 rules): formalised 4, partial 0, structural 3, omitted/revoked 0
 
 The time limits for *bringing* 1954 Act claims (ss 29A–29B of the Act) are
 statutory, not in the rule, and are not modelled. PD 56 (evidence in opposed
-claims, contents of claim forms) is out of scope.
+claims, contents of claim forms) is modelled in `CPR/PD/PD56.lean`, and
+PD 56A (Renting Homes (Wales) claims) in `CPR/PD/PD56A.lean`.
 
 ## Source check
 
@@ -124,7 +125,8 @@ structure Start where
   deriving DecidableEq, Repr
 
 /-- r 56.2(1)–(2): the claim was properly started. Whether the High Court
-reasons are good ones is for PD 56 (r 56.2(3)) and is not modelled.
+reasons are good ones is for PD 56 (r 56.2(3)) and is not modelled here.
+PD 56 paras 2.2–2.6 are modelled in `CPR/PD/PD56.lean`.
 
 Source check: the legislation.gov.uk revised text of r 56.2(3) reads
 "Practice Direction 55A" (annotation F11: words substituted 6.4.2010 by

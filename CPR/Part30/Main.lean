@@ -464,7 +464,12 @@ structure CompetitionCase where
   Consumers Act 2024. -/
   dmccS101Claim : Bool
   /-- Already in the Competition List, or in the Admiralty or Commercial Court
-  at the Rolls Building (outside r 30.8). -/
+  at the Rolls Building (outside r 30.8). r 30.8(1) refers to "a Competition
+  List of the Business and Property Division", and PD 57AA para 1.1 lists a
+  Competition List at each Business and Property Courts district registry
+  as well as at the Rolls Building. `competitionList` covers all of them;
+  `PD57AA.competitionList_outside_r30_8` in `CPR/PD/PD57AA.lean` states the
+  consequence. -/
   alreadyIn : Option CompetitionVenue
   /-- r 30.8(4): the proceedings fall within r 58.1(2) (commercial claims). -/
   within58_1_2 : Bool

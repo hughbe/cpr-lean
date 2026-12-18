@@ -15,7 +15,7 @@ proceedings".
 
 | Rule | Subject | Status |
 |---|---|---|
-| r 49.1 | Practice directions apply to the proceedings they describe and may modify or disapply any provision of the Rules in connection with them | formalised (the PDs' own contents are out of scope and are abstract) |
+| r 49.1 | Practice directions apply to the proceedings they describe and may modify or disapply any provision of the Rules in connection with them | formalised (the PDs' own contents are abstract here; PDs 49A–49H are modelled in `CPR/PD/PD49A.lean` to `CPR/PD/PD49H.lean`) |
 
 Counts: 1 formalised, 0 partial, 0 structural, 0 omitted.
 
@@ -89,7 +89,14 @@ theorem mem_all (p : SpecialistPD) : p ∈ all := by cases p <;> decide
 theorem all_length : all.length = 8 := rfl
 
 /-- The kind of proceedings each practice direction describes (r 49.1:
-"proceedings of the types described in them"), as given by its title. -/
+"proceedings of the types described in them"), as given by its title.
+
+The title of PD 49C names the Consumer Credit Act 2006 and unfair
+relationships, but para 1.1 defines "the Act" as the Consumer Credit Act
+1974 and para 3.1 applies the practice direction to claims under many
+sections of that Act, of which only ss 140A–140C concern unfair
+relationships [QA pd49c-title]. PD 49C is modelled in
+`CPR/PD/PD49C.lean`. -/
 def subject : SpecialistPD → String
   | pd49A => "Applications under the Companies Acts and related legislation"
   | pd49B => "Mesothelioma claims"

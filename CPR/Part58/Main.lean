@@ -33,8 +33,8 @@ Differences between the two texts (none of substance):
 * Punctuation only: the dash in the r 58.14 heading, the full stop in the
   bracketed note to r 58.4 [QA b3-part58].
 
-Practice Direction 58 is out of scope (several rules defer to it, e.g. the
-fixing of the CMC in r 58.13(3)).
+Several rules defer to Practice Direction 58 (e.g. the fixing of the CMC
+in r 58.13(3)). PD 58 is modelled in `CPR/PD/PD58.lean`.
 
 | Rule | Subject | Status |
 |---|---|---|
