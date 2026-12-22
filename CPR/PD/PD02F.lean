@@ -55,6 +55,8 @@ Points in the text:
   Business and Property Division". A Division cannot give concurrence;
   para 2.2(a) requires the concurrence of an office-holder (the Senior
   Presiding Judge).
+* [QA pd02f-para2-5-1-debt] Para 2.5(1) lists an application "for third
+  party debtor order". Part 72 calls the order a "third party debt order".
 * [QA pd02f-para2-5-1] Para 2.5(1) allows an application in August "for
   transfer to a county court". Since 22 April 2014 there has been a single
   County Court.
@@ -202,6 +204,16 @@ inductive Marking
   | fitForVacation
   deriving DecidableEq, Repr
 
+/-- Para 2.3(2): the business brought before a Judge in vacation. -/
+inductive JudgeBusiness
+  /-- An appeal to a Judge. `onPara2_5Matter` records that it concerns a
+  matter set out in para 2.5(1). -/
+  | appeal (onPara2_5Matter : Bool)
+  /-- An application to a Judge. `realUrgency` records that it is an
+  application of real urgency. -/
+  | application (realUrgency : Bool)
+  deriving DecidableEq, Repr
+
 /-- Para 2.3: whether a Judge will normally hear an appeal or application
 to a Judge in month `m` (8 for August, 9 for September).
 
@@ -210,11 +222,19 @@ in September, subject to the Judge's discretion. Para 2.3(2): in August,
 appeals are limited to the para 2.5(1) matters and only applications of
 real urgency are dealt with, unless a Judge gives permission. Para 2.3(3):
 papers marked "fit for August" are normally heard in August, and papers
-marked "fit for vacation" in September. -/
-def judgeHearsInVacationMonth (m : Nat) (marking : Option Marking) (realUrgency permission : Bool) :
-    Bool :=
+marked "fit for vacation" in September.
+
+Para 2.3(2) also excepts business "under arrangements for vacation sittings
+in courts outside the Royal Courts of Justice" (para 2.2); the function
+does not cover those arrangements. -/
+def judgeHearsInVacationMonth (m : Nat) (marking : Option Marking) (b : JudgeBusiness)
+    (permission : Bool) : Bool :=
   match m with
-  | 8 => realUrgency || permission || marking == some .fitForAugust
+  | 8 =>
+    permission || marking == some .fitForAugust ||
+      match b with
+      | .appeal onPara2_5Matter => onPara2_5Matter
+      | .application realUrgency => realUrgency
   | 9 => true
   | _ => false
 
@@ -223,7 +243,24 @@ trespassers, needed under r 83.13(3) once 3 months have passed since the
 order, is an example given by para 2.3(2) of an application of real urgency
 in August. -/
 example : Part83.trespasserNeedsPermission (ymd 2027 4 15) (ymd 2027 8 2) = true ∧
-    judgeHearsInVacationMonth 8 none true false = true := by decide
+    judgeHearsInVacationMonth 8 none (.application true) false = true := by decide
+
+/-- Para 2.3(2): in August an appeal on a para 2.5(1) matter is heard
+without permission; an appeal on any other matter is not, however urgent,
+unless a Judge gives permission or the papers are marked "fit for August". -/
+example : judgeHearsInVacationMonth 8 none (.appeal true) false = true ∧
+    judgeHearsInVacationMonth 8 none (.appeal false) false = false ∧
+    judgeHearsInVacationMonth 8 none (.appeal false) true = true := by decide
+
+/-- Para 2.3(2): in August an application that is not of real urgency is
+not dealt with unless a Judge gives permission or the papers are marked
+"fit for August". -/
+theorem august_application_needs_urgency (mk : Option Marking)
+    (h : mk ≠ some .fitForAugust) :
+    judgeHearsInVacationMonth 8 mk (.application false) false = false := by
+  cases mk with
+  | none => rfl
+  | some x => cases x <;> simp_all [judgeHearsInVacationMonth]
 
 /-- Para 2.4: business before the Masters of the Business and Property
 Division continues through vacation. -/
@@ -254,7 +291,8 @@ inductive AugustPurpose
   | reliefFromForfeiture
   /-- For a charging order. -/
   | chargingOrder
-  /-- For a third party debt order. -/
+  /-- For a third party debt order. [QA pd02f-para2-5-1-debt] The text
+  reads "for third party debtor order". -/
   | thirdPartyDebtOrder
   /-- For appointment or discharge of a receiver. -/
   | receiver

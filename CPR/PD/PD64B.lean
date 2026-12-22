@@ -283,6 +283,12 @@ inductive Consultee
   | members
   deriving DecidableEq, Repr
 
+/-- Para 7.7(1)–(4): the persons to be consulted, by kind of trust.
+
+Modelling choice: para 7.7(4) says that no particular steps are required for
+a pension trust "unless the members are very few in number" and does not say
+what is required when they are. The members are then taken to be the
+persons to consult. -/
 def consultees : TrustKind → List Consultee
   | .smallPrivate => [.allAdultBeneficiaries]
   | .largePrivate => [.principalAdultBeneficiaries]

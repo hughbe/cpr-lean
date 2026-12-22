@@ -50,11 +50,15 @@ the text:
   2025 unless extended". The 176th PD Update set that date, and no later
   PD Update amends PD 51ZC, yet the rules index lists PD 51ZC as a live
   practice direction, without the "expired" marking it gives PD 51Z
-  (`Part51.Part51PD.status`). The pilot now applies only to claims listed
-  for paper determination by 31 October 2025 (para 1.5;
+  (`Part51.Part51PD.status`). After 31 October 2025 the pilot applies only
+  to claims listed for paper determination by that date (para 1.5;
   `pilot_closed_to_new_listings`).
-* [QA pd51zc-para6-1] Para 6.1(2) ends with a closing quotation mark that
-  has no opening one.
+* [QA pd51zc-para5-4] Para 5.4 calls the new r 5.4C(1)(c) a "sub-section",
+  and the words it sets out read "may obtain from the court records a copy
+  of— … (c) a copy of a note of reasons", with "a copy of" twice
+  (`PilotDocument`).
+* [QA pd51zc-para6-1] Para 6.1(2) ends "without a hearing.”.", with a
+  closing quotation mark that has no opening one and a second full stop.
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). The
 periods in paras 5.1 and 5.2 (21 and 7 days) are longer than 5 days, so
@@ -176,7 +180,11 @@ theorem pilot_closed_to_new_listings (c : Claim) (today : Date)
 /-! ## Paras 2 and 3: transfer and re-allocation -/
 
 /-- Para 2.1: a small claim transferred into a Pilot Court from another court
-comes within the pilot (unless para 1.4 excludes it). -/
+comes within the pilot (unless para 1.4 excludes it).
+
+Modelling choice: para 2.1 says only that "the Pilot will apply" and does not
+mention the date of issue. The model keeps the condition of para 1.3 that
+the claim was issued after the Commencement Date (`transfer_in_pilot`). -/
 def afterTransferIn (c : Claim) (to : PilotCourt) : Claim := { c with court := .pilot to }
 
 theorem transfer_in_pilot (c : Claim) (to : PilotCourt) (hs : c.smallClaim = true)
@@ -325,7 +333,11 @@ party objected under para 5.2. -/
 def NoteOfReasons.complies (n : NoteOfReasons) (objected : Bool) : Bool :=
   n.reasons && (!objected || n.suitabilityReasons) && n.sentToEachParty
 
-/-- Para 5.4: the documents of r 5.4C(1) with the pilot's new (c). -/
+/-- Para 5.4: the documents of r 5.4C(1) with the pilot's new (c).
+
+[QA pd51zc-para5-4] Para 5.4 calls (c) a "sub-section" of r 5.4C(1), and the
+words it sets out give "a copy of— … (c) a copy of a note of reasons". The
+model reads (c) as the note of reasons. -/
 inductive PilotDocument
   /-- A document of the kinds Part 5 deals with. -/
   | rule (d : Part05.FileDocument)

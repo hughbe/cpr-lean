@@ -57,7 +57,7 @@ own:
 | 10.1–10.3   | Application notice, evidence and draft order                  | formalised | Investigations |
 | 11.1        | Hearing in private                                            | formalised | Investigations |
 | 12.1–12.4   | Variation or discharge of orders and warrants                 | formalised | Investigations |
-| 12.5–12.10  | Management receiving orders with an interim freezing order    | formalised | Investigations |
+| 12.5–12.10  | Management receiving orders with an interim freezing order    | formalised (`MROApplication`, with para 18.8) | Investigations |
 | 13.1–13.5   | Production orders and orders to grant entry                   | formalised | Investigations |
 | 14.1        | Omitted                                                       | omitted | Investigations |
 | 14.2–14.9   | Search and seizure warrants                                   | formalised (14.4(6) period computed) | Investigations |
@@ -86,7 +86,14 @@ listed in `Investigations.lean`):
   Council for Section II, article 141I for Section IIA, s 362N for
   Section III), and para 1.5(11) as an order under s 245E of the Act only.
   Para 1.5(10)(a) also names "Article 150" of the Order in Council, where
-  paras 1.2(d) and 5.3(3) name article 150A.
+  paras 1.2(d) and 5.3(3) name article 150A. Article 150 of S.I. 2005/3181
+  restricts proceedings and remedies while a property freezing order has
+  effect; the power to appoint a receiver is in article 150A(2).
+* [QA pdcivilrecovery-para2-1] Paras 1.1 and 2.1 name Parts 5 and 8 of the
+  Act and Parts 4A and 5 of the Order in Council. Neither names Part 1 of
+  the 2013 Order, under which Sections III and IV provide for applications
+  to the High Court, so para 2.1 sets no venue for those applications
+  (`venue`).
 * [QA pdcivilrecovery-quotes] Para 1.5(6) opens "the 2013 Order" with a
   single quotation mark and closes it with a double one; para 1.5(8) opens
   "interim receiving order" with two single quotation marks; paras 7.2B and
@@ -95,6 +102,18 @@ listed in `Investigations.lean`):
   "containing the information set out in paragraph 7H.3". The contents of a
   statement of assets for Section IIA are in para 7H.4; para 7H.3 is the bar
   on exclusions without one.
+* [QA pdcivilrecovery-para7e-1] Paras 7E.1(2) and 7G.4(3), in Section IIA,
+  and para 12.1C(3), in Section III, refer to para 7A.3 for the statement of
+  assets. Section IIA has its own para 7H.4 and Section III its own
+  para 18.14, each with a different limit on the use of the information,
+  and para 7.3(3) treats those two paragraphs as the ones that apply to
+  prohibition orders and interim freezing orders (`StatementOfAssets`).
+* [QA pdcivilrecovery-para7h-1] Para 7H.1 begins "Subject to paragraph
+  7H.2". Para 7A.1, on which it is modelled, is subject to para 7A.2, the
+  bar on exclusions without a statement of assets; the Section IIA
+  counterpart of that bar is para 7H.3, and para 7H.2 is the power to order
+  an estimate of costs. Para 18.11 is likewise "Subject to paragraph 18.12",
+  the power to order an estimate (`ExclusionRequest.mayMake`).
 * [QA pdcivilrecovery-para7b-6] Para 7B.6 requires copies of exclusions from
   "property freezing orders or interim freezing orders"; para 7B.1 ties the
   costs to exclusions from property freezing orders, prohibition orders and
@@ -115,7 +134,8 @@ listed in `Investigations.lean`):
   and an estimate of costs to come.
 * [QA pdcivilrecovery-slips] Para 5.5A runs "does not apply; and(2)" into one
   line; para 6.1(2) reads "article 150C of under the Order in Council"; para
-  7D.3 reads "in the circumstances set out article 141E(1)".
+  7A.2 reads "has made , served and filed"; para 7D.3 reads "in the
+  circumstances set out article 141E(1)".
 * [QA pdcivilrecovery-contents] The contents table has no entry for the
   heading before para 12.5 ("Management receiving order in connection with
   an interim freezing order: application for directions"), and gives the
@@ -129,6 +149,10 @@ from 6 April 2025 (S.I. 2025/106) in six Sections; "Sections I to V"
 disapplies everything except Section VI (security for costs)
 (`disappliedSections`). PD 44 para 9.5(2)–(3), PD 47 paras 5.2 and 5.5,
 PD 69 paras 2.1, 4.1 and 4.2 and r 47.6(2) exist and say what is cited.
+Articles 141D–141I, 145, 148, 150, 150A, 150C and 156 of the Order in
+Council (S.I. 2005/3181, legislation.gov.uk) say what paras 4.5, 6.1, 7.2A,
+7D.3, 7D.4, 7G.3 and 7H.7 cite them for; article 141E(4) is the duty to hear
+those affected before a prohibition order is varied or set aside.
 
 Periods: the two months of para 7B.5 are calendar months (r 2.10,
 `Date.addMonths`). Money is in pence.
@@ -196,7 +220,11 @@ inductive Proceeding
   for a recovery order already issued. -/
   | interimAfterClaim
   /-- Any other application under Part 5 or Part 8 of the Act or Parts 4A
-  and 5 of the Order in Council. -/
+  and 5 of the Order in Council.
+
+  [QA pdcivilrecovery-para2-1] Para 2.1 does not name Part 1 of the 2013
+  Order, so an application under it for an order or warrant in connection
+  with an external investigation is not within this case as printed. -/
   | otherApplication
   deriving DecidableEq, Repr
 
@@ -360,13 +388,19 @@ structure FreezingEvidence where
 def FreezingEvidence.complete (e : FreezingEvidence) : Bool :=
   e.grounds && e.itemDetails && e.valueEstimate && e.para5_5_2Information
 
-/-- Paras 5.5, 5.5A, 7D.5, 12.5 and 18.8: the enforcement authority's evidence
-for appointing an interim or management receiver, under Part 69 and PD 69. -/
+/-- Paras 5.5, 5.5A and 7D.5: the enforcement authority's evidence for
+appointing an interim or management receiver under Section II or IIA, under
+Part 69 and PD 69. (Paras 12.5, 12.6 and 18.8, for Section III, are in
+`Investigations.lean`.) -/
 structure ReceiverEvidence where
-  /-- The order sought. -/
+  /-- The Section under which the application is made (II or IIA). -/
+  pdSection : PDSection
+  /-- The order sought is an interim receiving order (para 5.5) and not a
+  management receiving order (paras 5.5A, 7D.5). -/
   interim : Bool
-  /-- PD 69 para 4.1 matters (required for an interim receiving order by
-  para 5.5(2)). -/
+  /-- The PD 69 para 4.1 matters. Paras 5.5, 5.5A and 7D.5 apply PD 69 with
+  modifications, none of which removes para 4.1, so they are required for
+  every receiver; para 5.5(2) adds to them for an interim receiving order. -/
   pd69_4_1 : Bool
   /-- 5.5(2): for an interim receiving order, the kind of each item and the
   facts relied on, and for associated property who holds it or the steps
@@ -376,19 +410,27 @@ structure ReceiverEvidence where
   information. Under PD 69 para 4.2 this is "normally" required; here it is
   always required. -/
   nominee : Bool
-  /-- 5.6: a draft of the order is filed with the application notice. -/
+  /-- 5.6: a draft of the order is filed with the application notice.
+  Section IIA has no counterpart of para 5.6. -/
   draftOrder : Bool
   deriving DecidableEq, Repr
 
 /-- The receiver evidence is complete. PD 69 para 2.1 (notice before
-proceedings are started) does not apply. -/
+proceedings are started) does not apply. The draft order of para 5.6 is
+required under Section II only. -/
 def ReceiverEvidence.complete (e : ReceiverEvidence) : Bool :=
-  e.nominee && e.draftOrder && (!e.interim || (e.pd69_4_1 && e.propertyAllegations))
+  e.pd69_4_1 && e.nominee && (e.pdSection == .IIA || e.draftOrder)
+    && (!e.interim || e.propertyAllegations)
 
 /-- A receiver application without a nominee never complies. -/
 theorem nominee_always_required (e : ReceiverEvidence) (h : e.nominee = false) :
     e.complete = false := by
   simp [ReceiverEvidence.complete, h]
+
+/-- A management receiving order application under Section IIA (para 7D.5)
+is complete without a draft order; under Section II (para 5.6) it is not. -/
+example : (ReceiverEvidence.mk .IIA false true false true false).complete = true := by decide
+example : (ReceiverEvidence.mk .II false true false true false).complete = false := by decide
 
 /-- Para 5A: an order made before a claim for a recovery order is started. -/
 structure PreClaimOrder where
@@ -429,7 +471,12 @@ structure ExclusionRequest where
   otherProperty : Bool
   deriving DecidableEq, Repr
 
-/-- Paras 7A.2, 7A.4, 7H.3, 7H.5: the court may make the exclusion. -/
+/-- Paras 7A.2, 7A.4, 7H.3, 7H.5: the court may make the exclusion.
+
+[QA pdcivilrecovery-para7h-1] Para 7H.1 is "Subject to paragraph 7H.2", the
+power to order an estimate of costs. The bar modelled here for Section IIA
+is that of para 7H.3, the counterpart of para 7A.2, to which para 7A.1 is
+subject. -/
 def ExclusionRequest.mayMake (r : ExclusionRequest) : Bool :=
   !r.otherProperty && (r.initialSteps || r.statementOfAssets)
 
@@ -447,7 +494,13 @@ theorem needs_statement (r : ExclusionRequest) (h1 : r.initialSteps = false)
 
 /-- Para 7A.3, 7H.4: a statement of assets is a witness statement setting out
 all property the maker owns, holds or controls or has an interest in, with
-value, location and details. -/
+value, location and details.
+
+[QA pdcivilrecovery-para7e-1] Paras 7E.1(2) and 7G.4(3) refer to para 7A.3
+for a statement of assets under Section IIA, and para 12.1C(3) for one under
+Section III, where paras 7H.4 and 18.14 are the paragraphs for those
+Sections. The three paragraphs require the same contents and differ in the
+purposes for which the information may be used. -/
 structure StatementOfAssets where
   witnessStatement : Bool
   allProperty : Bool
@@ -515,7 +568,10 @@ inductive Applicant
   | other
   deriving DecidableEq, Repr
 
-/-- Paras 6.1 and 7F.1: who may apply for directions to the receiver. -/
+/-- Paras 6.1 and 7F.1: who may apply for directions to the receiver: the
+receiver, any party to the proceedings (which includes the enforcement
+authority) and any person affected by action taken or proposed by the
+receiver. -/
 def mayApplyForDirections : Applicant → Bool
   | .receiver => true
   | .party => true

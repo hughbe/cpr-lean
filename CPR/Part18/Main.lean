@@ -16,7 +16,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/18>
 | r 18.2 | Restriction on collateral use of information | formalised (power and effect of a direction) |
 
 The bracketed notes to r 18.1 (Part 22 statement of truth; Part 53 sources
-in defamation claims) are cross-references, not rules of this Part. The
+of information) are cross-references, not rules of this Part. The
 first is modelled as an extra, separate check (`Response.verified`); the
 second is treated as one instance of a "rule of law to the contrary".
 
@@ -29,6 +29,14 @@ changes in force on or before 14 December 2026; latest amendment shown
 insertion of rr 77.1A(c) and 77.2A by S.I. 2026/97, which do not touch
 Part 18. **No differences of substance**: the rule text is word-for-word the
 same as on justice.gov.uk.
+
+[QA r18-1-note-part53] The second note to r 18.1 on both sites reads "(Part
+53 (defamation) restricts requirements for providing further information
+about sources of information in defamation claims)". The note was inserted by
+S.I. 2000/221, r 8, from 28 February 2000. Part 53 was substituted by
+S.I. 2019/1118 from 1 October 2019 and is now headed "Media and
+Communications Claims"; its r 53.6 is not confined to defamation claims. See
+`Matter.ruleOfLawToContrary`; r 53.6 is modelled in `CPR/Part53/Main.lean`.
 -/
 
 namespace CPR
@@ -54,8 +62,10 @@ structure Matter where
   r 18.1(1) says this makes no difference. -/
   inStatementOfCase : Bool
   /-- r 18.1(2): some rule of law to the contrary (privilege, public interest
-  immunity, the Part 53 restrictions on sources in defamation claims, ...)
-  prevents the order. -/
+  immunity, the r 53.6 restriction on further information about the identity
+  of the defendant's sources, ...) prevents the order.
+  [QA r18-1-note-part53] The note to r 18.1 describes Part 53 as
+  "(defamation)" and the restriction as one "in defamation claims". -/
   ruleOfLawToContrary : Bool
   deriving DecidableEq, Repr
 

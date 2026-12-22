@@ -12,7 +12,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/39>
 | Rule | Subject | Status |
 |---|---|---|
 | r 39.1 | Interpretation ("hearing", "judge"); subject to r 62.10 | formalised (definition of hearing as a predicate) |
-| r 39.2 | Hearings in public; exhaustive grounds for privacy; anonymity; publication of orders | formalised |
+| r 39.2 | Hearings in public; exhaustive grounds for privacy; anonymity; publication of orders | formalised; (2A), reasonable steps to ensure that hearings are of an open and public character, is not modelled |
 | r 39.3 | Failure to attend the trial: strike out, restoration, setting aside | formalised |
 | r 39.4 | Timetable for trial fixed in consultation with the parties | structural |
 | r 39.5 | Trial bundles: contents; filing 3 to 7 days before trial | formalised |
@@ -49,10 +49,13 @@ justice.gov.uk page (1 October 2023):
 * [QA r39-4] r 39.4: legislation.gov.uk reads "rule 28.5 (fixing or
   confirming the trial date and giving directions ...) or rule 29.8 (setting
   a trial timetable and ...confirming the trial date or week—multi-track)",
-  the words omitted being "– fast track" (S.I. 2023/572 r 13(b)) and "fixing
-  or" (S.I. 2013/1974 r 16). The page has "fixing or" in the r 29.8
-  parenthetical and not in the r 28.5 one. The cross-references (rr 28.5,
-  29.8) are the same on both sites. No effect on the model.
+  the words omitted being "—fast track" (S.I. 2023/572 r 13(b)) and "fixing
+  or" (S.I. 2013/1974 r 16). The justice.gov.uk page has "fixing or" in the
+  r 29.8 parenthetical and not in the r 28.5 one. The cross-references
+  (rr 28.5, 29.8) are the same on both sites. No effect on the model.
+* [QA b3-part39] justice.gov.uk prints `”.` after r 39.10(2), "(opens in a
+  new tab)" after "www.judiciary.uk" in r 39.2(5), and a footnote marker
+  after "Contempt of Court Act 1981" in r 39.9(2).
 
 ## Points in the official text
 
@@ -223,8 +226,8 @@ theorem privacy_confined (ps : List HearingPart) (p : HearingPart) (hp : p.inPub
   intro hm
   exact hp (of_decide_eq_true (List.mem_filter.mp hm).2)
 
-/-- r 39.2(4): non-disclosure of the identity of any person (S.I. 2022/101
-r 11).
+/-- r 39.2(4): non-disclosure of the identity of any person (the first
+"person" in the paragraph was substituted by S.I. 2022/101 r 11).
 
 [QA r39-2-4] Since S.I. 2023/788 r 21(2) the interests to be protected are
 those of "any person", not only of the person whose identity is in issue
@@ -467,9 +470,10 @@ before) is in time but `e - 9` is too early. -/
 abbrev notMoreThanDaysBefore (cal : Calendar) (n : Nat) (e d : Date) : Prop :=
   d.num < e.num ∧ clearDays cal n d e ≤ n
 
-/-- **r 39.5(2)**: unless the court orders otherwise, the claimant must file
-the trial bundle not more than 7 days and not less than 3 days before the
-start of the trial. -/
+/-- **r 39.5(2)**: the claimant must file the trial bundle "not more than 7
+days and not less than 3 days before the start of the trial". The words
+"Unless the court orders otherwise" are in r 39.5(1); an order to the
+contrary is not modelled. -/
 abbrev bundleInTime (cal : Calendar) (trialStart filedOn : Date) : Prop :=
   notMoreThanDaysBefore cal 7 trialStart filedOn ∧ atLeastDaysBefore cal 3 trialStart filedOn
 
@@ -521,8 +525,8 @@ structure CorporateRepresentation where
 abbrev CorporateRepresentation.mayRepresent (r : CorporateRepresentation) : Prop :=
   r.authorisedByCompany = true ∧ r.courtPermission = true
 
-/-- Authorisation by the board is not enough without the court's
-permission. -/
+/-- Authorisation by the company or corporation is not enough without the
+court's permission. -/
 theorem company_needs_permission (r : CorporateRepresentation)
     (h : r.courtPermission = false) : ¬ r.mayRepresent := by
   simp [CorporateRepresentation.mayRepresent, h]
@@ -544,7 +548,11 @@ abbrev ReleaseRequest.mayRelease (r : ReleaseRequest) : Prop :=
   r.courtOrder = true ∨ r.writtenRequestByLawOfficerOrDPP = true
 
 /-- r 39.7(2): a document released under (1)(b) goes into the custody of the
-person who requested it (otherwise as the order directs). -/
+person who requested it.
+
+Modelling choice: where there is both a court order and a written request,
+the release is treated as made under (1)(a), and r 39.7(2) does not
+apply. -/
 def ReleaseRequest.custodyWithRequester (r : ReleaseRequest) : Bool :=
   !r.courtOrder && r.writtenRequestByLawOfficerOrDPP
 

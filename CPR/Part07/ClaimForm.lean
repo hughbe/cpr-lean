@@ -92,7 +92,10 @@ structure ExtensionApplication where
 
 /-- Whether the court *has power* to extend time. An application within
 time (r 7.6(2)) leaves the matter to the court's discretion; one made after
-the period has ended may be granted only if r 7.6(3) is satisfied. -/
+the period has ended may be granted only if r 7.6(3) is satisfied.
+
+r 7.6(4) (the application "must be supported by evidence" and "may be made
+without notice") is not modelled. -/
 abbrev ExtensionApplication.courtMayExtend (a : ExtensionApplication) : Prop :=
   a.madeOn.num ≤ a.periodEnds.num ∨
     ((a.courtFailedToServe ∨ a.claimantTookAllReasonableSteps) ∧ a.actedPromptly)

@@ -476,7 +476,7 @@ not apply (r 55.7(1)) the defendant never "files an acknowledgment of service
 under Part 10", so the period is 14 days (r 15.4(1)(a)), extendable by
 agreement under r 15.5.
 
-Modelling choice: we read r 55.7(1) as making the 28-day period of
+Modelling choice: r 55.7(1) is read as making the 28-day period of
 r 15.4(1)(b) unavailable. -/
 def defenceDeadline (claimFormServed : Date) (ext : Part15.Extension) : Date :=
   Part15.deadline claimFormServed .withClaimForm aosRequired ext

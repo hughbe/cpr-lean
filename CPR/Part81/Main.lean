@@ -14,7 +14,10 @@ effect from 1 October 2020 by S.I. 2020/747, as later amended (S.I.
 The two texts agree word for word, apart from a typing slip on the
 justice.gov.uk page in r 81.8(8) [QA r81-8-8]: "that judgment i transcribed
 and published on the website of the judiciary of England and Wales"
-(legislation.gov.uk "that judgment is transcribed").
+(legislation.gov.uk "that judgment is transcribed"). [QA b3-part81] The
+justice.gov.uk page also prints "(m )that", "(o)that" and "(p)that" in
+r 81.4(2), and the link text "#backf0005" after the last word of
+r 81.10(3).
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -36,13 +39,14 @@ rr 81.7–81.10, the standard of proof and s 14 Contempt of Court Act 1981.
 
 The standard of proof (criminal standard) is not stated as an operative rule
 in Part 81; it appears in the statement the application must contain under
-r 81.4(2)(o). We model it in `Finding` with that citation.
+r 81.4(2)(o). `Finding` models it with that citation.
 
 The maximum term of committal is not in the CPR at all: it is fixed by
 s 14(1) Contempt of Court Act 1981 (two years for a superior court, one month
 for an inferior court), with the county court treated as a superior court by
-s 14(4A) and the family court outside the section by s 14(4B). We model it as
-a bound in `maxTermMonths`, following the text of s 14 on legislation.gov.uk.
+s 14(4A) and the family court outside the section by s 14(4B).
+`maxTermMonths` models it as a bound, following the text of s 14 on
+legislation.gov.uk.
 -/
 
 namespace CPR
@@ -168,7 +172,7 @@ Modelling choice: r 81.3 prescribes a route only for applications in
 existing High Court or county court proceedings (Part 23) and for
 interference with the due administration of justice outside them (Part 8).
 For any other application (for example a false statement made in criminal
-proceedings) Part 81 is silent, and we return `none`. -/
+proceedings) Part 81 is silent, and the function returns `none`. -/
 def Application.procedure (a : Application) : Option Procedure :=
   if a.setting.existingHCorCC then some .part23InExisting
   else if a.conduct = .interferenceWithJustice then some .part8InHighCourt
@@ -382,7 +386,7 @@ structure Facts where
 
 /-- r 81.4(2): whether a statement is required on the given facts.
 
-Modelling choice: we read "wholly inapplicable" as follows. (b) and (e)
+Modelling choice: "wholly inapplicable" is read as follows. (b) and (e)
 apply when an order is alleged to have been breached; (c) when, in addition,
 neither the court nor the parties dispensed with personal service (the
 "unless" in (c) is part of the item); (d) when the court dispensed with

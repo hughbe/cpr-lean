@@ -9,9 +9,13 @@ Sources:
   a dotted line, with the annotation: Part 78 revoked (31.12.2020) by the
   Civil Procedure Rules 1998 (Amendment) (EU Exit) Regulations 2019 (S.I.
   2019/521), regs 1(1), 16 (with reg 27), as amended by S.I. 2020/1493;
-* <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part78>
-  returns "page not found"; the rules index lists "Part 78 – European
-  Procedures – REVOKED";
+* justice.gov.uk has no page for Part 78: the address
+  <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part78>
+  returns HTTP 404 ("Page not found"). The rules index at
+  <https://www.justice.gov.uk/courts/procedure-rules/civil/rules> lists
+  "Part 78 – European Procedures – REVOKED" and "Practice Direction 78 –
+  REVOKED" as plain text with no link. There is therefore no justice.gov.uk
+  text of Part 78 to compare with legislation.gov.uk;
 * The pre-revocation text (version of 30 December 2020) at
   <https://www.legislation.gov.uk/uksi/1998/3132/part/78/2020-12-30>, used
   only for the list of rule numbers;

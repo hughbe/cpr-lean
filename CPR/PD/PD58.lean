@@ -68,10 +68,15 @@ days" of para 11.4 is a period of 5 days or less: Saturdays, Sundays, bank
 holidays, Christmas Day and Good Friday do not count (r 2.8(4)). The other
 periods (7, 14 and 28 days) are longer than 5 days, so every day counts.
 
-PD 59 contains provisions in the same words as paras 6, 7, 10.1, 10.2,
-10.4, 10.5 and 13 of this practice direction; para 10.3 differs (in PD 59
-para 7.3 the 14 days run from receipt of the acknowledgment of the
-transfer).
+PD 59 has provisions corresponding to paras 6, 7, 10.1, 10.2, 10.4, 10.5
+and 13 of this practice direction (PD 59 paras 5, 6, 7.1, 7.2, 7.4, 7.5 and
+9). Two of them differ in substance. In PD 59 para 7.3 the 14 days run from
+receipt of the acknowledgment of the transfer (para 10.3 here). PD 59
+para 9.4 allows the parties to agree different periods "provided that the
+agreement does not affect the ability to proceed on the date fixed for the
+hearing of the application"; para 13.4 here has "provided that the
+agreement does not affect the date fixed for the hearing of the
+application".
 -/
 
 namespace CPR
@@ -137,8 +142,9 @@ abbrev mayHear (j : Judge) (m : Matter) : Prop :=
         m.courtOrderedOtherwise = false)
 
 /-- Para 1.2(2) assigns money enforcement to the same judges as r 58.16:
-whoever may deal with it under the practice direction may exercise the
-enforcement jurisdiction under the rule. -/
+whoever may deal with it under the practice direction, on a matter that is
+not an urgent application, may exercise the enforcement jurisdiction under
+the rule. -/
 theorem enforcement_within_r58_16 (j : Judge) (m : Matter) (_hm : m.moneyEnforcement = true)
     (hu : m.urgentApplication = false) (h : mayHear j m) :
     Part58.mayExerciseEnforcement j.toPart58 true m.courtOrderedOtherwise := by
@@ -599,7 +605,10 @@ example : applicationInTime ew (.part7DefencesServed (ymd 2027 3 1)) (ymd 2027 3
 
 /-- For a case management conference on Tuesday 6 April 2027, the
 information sheet must be filed and served by Monday 29 March 2027 (7 clear
-days, Easter included, since the period is longer than 5 days). -/
+days, Easter included, since the period is longer than 5 days). Monday
+29 March 2027 is Easter Monday, so in practice the sheet is filed by
+Thursday 25 March, the court office being closed from Good Friday to Easter
+Monday. -/
 example : cmcDocumentsInTime ew (ymd 2027 4 6) (ymd 2027 3 29) ∧
     ¬ cmcDocumentsInTime ew (ymd 2027 4 6) (ymd 2027 3 30) := by decide
 

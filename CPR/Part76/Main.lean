@@ -21,7 +21,7 @@ residual or transitional control order proceedings; that limitation comes
 from the 2011 Act's transitional provisions, not from the rules, and is not
 modelled. Everything below is the rule text as it stands.
 
-Differences between the two sources (we follow legislation.gov.uk):
+Differences between the two sources (the legislation.gov.uk text is modelled):
 * [QA r76-12-2-a] r 76.12(2)(a): justice.gov.uk prints "rule 52.12
   (permission)"; legislation.gov.uk has "rules 52.3, 52.4 and 52.6
   (permission)" (S.I. 2016/788). justice.gov.uk therefore lists r 52.12
@@ -40,10 +40,22 @@ Differences between the two sources (we follow legislation.gov.uk):
   "applications" (legislation) in the Section 2 heading; justice.gov.uk
   numbers the Sections I–V. No other wording differences.
 
-One point in the official text appears on both sites. [QA r76-10-2-b-ii]
+Three points in the official text appear on both sites. [QA r76-10-2-b-ii]
 r 76.10(2)(b)(ii) fixes the further hearing for a date that "must be 7 days
 from the date on which the court’s determination on the reference is made",
 where (b)(i) says "no later than 7 days" (see `directionsHearingOk`).
+[QA r76-12-3-r79-14b-2] rr 76.12(3) and 76.16(3) read "Rule 52.2 (all
+parties to comply with Practice Directions 52A to 52E) apply": the subject
+is one rule and the verb is plural (see `disappliedPart52`).
+[QA r80-12-3] r 76.16(3) excuses the parties to an appeal to the Court of
+Appeal from "paragraphs 6.3 to 6.6 of Practice Direction 52B and paragraph
+28 of Practice Direction 52C". Practice Direction 52B does not apply to
+appeals to the Court of Appeal (its para 1.1), and para 28 of Practice
+Direction 52C concerns appeals from the Immigration and Asylum Chamber of
+the Upper Tribunal. Rule 80.12(3) is in the same words. Rule 76.12(3), on
+appeals to the High Court, names "paragraphs 5.1 to 5.3 of Practice
+Direction 52A and paragraphs 6.3 to 6.6 of Practice Direction 52B". The
+practice direction paragraphs are not modelled in this file.
 
 ## Files
 
@@ -63,7 +75,7 @@ where (b)(i) says "no later than 7 days" (see `directionsHearingOk`).
 | r 76.3 | Scope of Section 2; Part 23 disapplied | formalised (`part23Applies`) |
 | r 76.4 | Application for derogating control order: what is filed | formalised (`DerogatingApplication`) |
 | r 76.5 | Further hearing within 7 days; directions for full hearing | formalised (`furtherHearingInTime`); (2)–(3) structural |
-| r 76.6 | Applications on notice: renewal, revocation, modification | formalised (`OnNoticeApplication`) |
+| r 76.6 | Applications on notice: renewal, revocation, modification | formalised (`OnNoticeApplication`, `Opposition`) |
 | r 76.7 | Scope of Section 3 | formalised (`Section3Matter`) |
 | r 76.8 | Permission application: what is filed | formalised (`PermissionApplication`) |
 | r 76.9 | Reference under s 3(3): what is filed "promptly" | partial (`ReferenceFiling`; "promptly" not quantified) |
@@ -268,6 +280,29 @@ abbrev OnNoticeApplication.properlyMade (a : OnNoticeApplication) : Prop :=
     a.reasons = true ∧ a.writtenEvidence = true ∧ a.submissions = true ∧
       (a.draftAppropriate = true → a.draftOrder = true) ∧ a.served = true
 
+/-- r 76.6(4)–(5): what a party who wishes to oppose a r 76.6 application
+must do "as soon as practicable" (a standard that is not quantified here). -/
+structure Opposition where
+  /-- The party opposing the application. -/
+  opponent : Applicant
+  /-- (4): written evidence relied on (controlled person). -/
+  writtenEvidence : Bool
+  /-- (4) / (5)(a)(ii): any written submissions. -/
+  submissions : Bool
+  /-- (5)(a)(i): all relevant material (Secretary of State). -/
+  allRelevantMaterial : Bool
+  /-- (4): filed material served on the Secretary of State; (5)(b): open
+  material served on the controlled person. -/
+  served : Bool
+  deriving DecidableEq, Repr
+
+/-- r 76.6(4)–(5): the opposition is properly made. Like r 76.6(2)(b),
+r 76.6(5)(b) has the Secretary of State serve only open material. -/
+abbrev Opposition.properlyMade (o : Opposition) : Prop :=
+  match o.opponent with
+  | .controlledPerson => o.writtenEvidence = true ∧ o.submissions = true ∧ o.served = true
+  | .secretaryOfState => o.allRelevantMaterial = true ∧ o.submissions = true ∧ o.served = true
+
 /-! ## Section 3: non-derogating control orders (rr 76.7–76.15) -/
 
 /-- r 76.7: the matters in Section 3. -/
@@ -361,8 +396,8 @@ the Court of Appeal): Part 52 rules that do not apply.
 
 [QA r76-12-2-a] [QA r76-12-2-b-c] The list follows legislation.gov.uk for
 r 76.12(2)(a) ("rules 52.3, 52.4 and 52.6 (permission)", not justice.gov.uk's
-"rule 52.12 (permission)") and reads r 76.12(2)(b)–(c) ("[52.12]
-(appellant’s notice)", "[52.13] (respondent’s notice)") as references to
+"rule 52.12 (permission)") and reads r 76.12(2)(b)–(c) ("52.12
+(appellant’s notice)", "52.13 (respondent’s notice)") as references to
 rules 52.12 and 52.13. -/
 def disappliedPart52 : AppealCourt → List String
   /- r 76.12(2): permission (52.3, 52.4, 52.6), appellant's notice (52.12),
@@ -408,9 +443,10 @@ structure NoticeOfAppeal where
 
 /-- r 76.13: a compliant notice (the anonymity application is optional).
 
-Modelling choice: r 76.13(4) is printed as a cumulative list ((a) the order
-and (b) the decision); we require (b) only where the appeal concerns a
-decision of the Secretary of State, since otherwise there is none to file. -/
+Modelling choice: r 76.13(4) lists (a) the order and (b) the Secretary of
+State's decision with no "and" or "or" between them. The model requires (a)
+in every case and (b) only where the appeal concerns a decision of the
+Secretary of State, since otherwise there is none to file. -/
 abbrev NoticeOfAppeal.compliant (n : NoticeOfAppeal) : Prop :=
   n.filed = true ∧ n.servedOnSS = true ∧ n.grounds = true ∧
     n.namesAndAddresses = true ∧ n.copyOfOrder = true ∧

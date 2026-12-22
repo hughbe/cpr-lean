@@ -17,7 +17,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/56> (see "Source che
 | r 56.6 | Making a Renting Homes (Wales) claim | formalised |
 | r 56.7 | Further provision by practice direction | structural |
 
-Counts (7 rules): formalised 4, partial 0, structural 3, omitted/revoked 0
+Counts (7 rules): formalised 5, partial 0, structural 2 (rr 56.4, 56.7), omitted/revoked 0
 (r 56.3(3)(b) is printed "Omitted").
 
 The time limits for *bringing* 1954 Act claims (ss 29A–29B of the Act) are
@@ -60,6 +60,10 @@ differences of substance except the following:
   "LANDLORD AND TENANTS CLAIMS" where the body reads "LANDLORD AND TENANT
   CLAIMS" [QA part56-contents-r56-3]. The rule heading itself, and the
   justice.gov.uk contents table, carry the current heading.
+* Contents table: the entry for r 56.6 reads "Making the claim", while the
+  rule is headed "Making the Renting Homes (Wales) claim". legislation.gov.uk
+  and justice.gov.uk both have the two forms, and so does S.I. 2022/783,
+  r 23(2) (contents) and r 23(3) (rule), as made [QA part56-contents-r56-6].
 * Footnotes on legislation.gov.uk cite Acts other than those named in the
   text: the marker after "Landlord and Tenant Act 1927" in r 56.1(1)(a)
   links to "1978 c. 33", the marker after "Chancel Repairs Act 1932" in
@@ -133,8 +137,8 @@ Source check: the legislation.gov.uk revised text of r 56.2(3) reads
 S.I. 2009/3390, r 31(a)), but S.I. 2009/3390 r 31(a) as made substitutes
 "Practice Direction 56", which is what the justice.gov.uk page prints.
 
-Modelling choice: we follow the amending instrument as made (PD 56) and
-treat the legislation.gov.uk wording as an editorial error [QA r56-2-3].
+Modelling choice: the model follows the amending instrument as made (PD 56)
+and treats the legislation.gov.uk wording as an editorial error [QA r56-2-3].
 Nothing turns on it in the model, which leaves r 56.2(3) structural. -/
 abbrev Start.proper (s : Start) : Prop :=
   match s.court with
@@ -367,7 +371,10 @@ theorem joined_to_disrepair_excluded (c : RHWClaim) (h1 : c.sameProceedingsAsExc
 r 56.6: in the County Court it may be made at any hearing centre, is issued
 there, and is sent to the hearing centre serving the address of the land if
 made elsewhere (as `countyCourtCentres`). Unlike r 56.2(1)(a) there is no
-"unless an enactment provides otherwise". -/
+"unless an enactment provides otherwise".
+
+[QA part56-contents-r56-6] The rule is headed "Making the Renting Homes
+(Wales) claim"; the contents table lists it as "Making the claim". -/
 abbrev rhwCentres {α : Type} [DecidableEq α] (madeAt servingAddress : α) : α × α :=
   countyCourtCentres madeAt servingAddress
 

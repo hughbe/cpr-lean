@@ -11,6 +11,12 @@ own.
 
 "Rule" means a rule of the Insolvency (England and Wales) Rules 2016
 ("IR 2016"); "the Act" is the Insolvency Act 1986.
+
+Business days: for the Rules as they relate to Parts 7A to 10 of the Act
+(insolvency of individuals), IR 2016 r 1.2 defines "business day" as any day
+other than a Saturday, a Sunday, Christmas Day, Good Friday or a day which
+is a bank holiday in England and Wales. `Calendar.englandWales` is that
+calendar.
 -/
 
 namespace CPR
@@ -164,7 +170,10 @@ notice. -/
 theorem present_fixed_no_notice : creditorNotified true true true = false := rfl
 
 /-- Para 12.5.3: the evidence of notice of adjournment states when, how and
-where it was sent. -/
+where it was sent.
+
+[QA pdinsolvency-para12-5-4] Para 12.5.4 calls this evidence "this
+certificate" and repeats the two sentences of para 12.5.2. -/
 structure AdjournmentEvidence where
   date : Bool
   manner : Bool
@@ -199,7 +208,12 @@ def nonAttendanceOptionsOpen (served extensionGranted anyoneAttends : Bool) : Bo
 /-! ## Para 12.7: service of a petition other than personally -/
 
 /-- Para 12.7.1: the steps that will usually justify an order for service of
-a bankruptcy petition otherwise than personally. -/
+a bankruptcy petition otherwise than personally. Sub-paragraph (2)(b), on
+what the letter says when the steps are used to serve a statutory demand
+(para 11.2), is not a field, because the structure is for a petition.
+
+[QA pdinsolvency-para12-7-1] Sub-paragraph (2)(b) repeats "the appointment
+letter should state that" after its opening words. -/
 structure ServiceSteps where
   /-- (1) a personal call at every known residence and place of business. -/
   callsAtAllAddresses : Bool
@@ -355,9 +369,17 @@ def PersonalOfficerMatter.officerMayDeal : PersonalOfficerMatter → Bool
   | .other => false
   | _ => true
 
-/-- Para 13.3: on a transfer application the official receiver gives any
-incumbent office-holder 14 days' written notice (clear days, every day
-counting). -/
+/-- Para 13.2: outside the Royal Courts of Justice the para 13.1 applications
+are made to a judge: in a district registry to a District Judge Sitting in
+a District Registry, and in the County Court to a District Judge. -/
+def personalOfficerDealsOutsideRCJ : Bool := false
+
+/-- Para 13.3: on a transfer application the official receiver "must comply
+with rule 12.32, and give any incumbent office-holder 14 days' written
+notice" (clear days, every day counting). The notice to the office-holder
+is the practice direction's requirement; r 12.32(2) concerns consent of, or
+14 days' notice to, the petitioner or the debtor in debt relief order
+proceedings. -/
 abbrev personalTransferNoticeInTime (cal : Calendar) (applicationDay noticeDay : Date) : Prop :=
   atLeastDaysBefore cal 14 applicationDay noticeDay
 
@@ -612,15 +634,16 @@ must be in by Wednesday 24 March. -/
 example : extensionNotLate ew (ymd 2027 3 31) (ymd 2027 3 24) := by decide
 example : ¬ extensionNotLate ew (ymd 2027 3 31) (ymd 2027 3 25) := by decide
 
-/-- Para 14.1(2): a nominee's report filed on Monday 3 May 2027 and
-considered on Monday 10 May 2027 allows a decision date from Tuesday 18 May
-to Monday 7 June 2027. A decision date of 7 June extends the interim order
-to Monday 26 July 2027. -/
-example : decisionDateProper ew (ymd 2027 5 3) (ymd 2027 5 10) (ymd 2027 5 18) := by decide
-example : ¬ decisionDateProper ew (ymd 2027 5 3) (ymd 2027 5 10) (ymd 2027 5 17) := by decide
-example : decisionDateProper ew (ymd 2027 5 3) (ymd 2027 5 10) (ymd 2027 6 7) := by decide
-example : ¬ decisionDateProper ew (ymd 2027 5 3) (ymd 2027 5 10) (ymd 2027 6 8) := by decide
-example : standardOrderExtendsTo (ymd 2027 6 7) = ymd 2027 7 26 := by decide
+/-- Para 14.1(2): a nominee's report filed on Tuesday 4 May 2027 and
+considered on Tuesday 11 May 2027 allows a decision date from Wednesday
+19 May to Tuesday 8 June 2027. A decision date of 8 June extends the interim
+order to Tuesday 27 July 2027. -/
+example : decisionDateProper ew (ymd 2027 5 4) (ymd 2027 5 11) (ymd 2027 5 19) := by decide
+example : ¬ decisionDateProper ew (ymd 2027 5 4) (ymd 2027 5 11) (ymd 2027 5 18) := by decide
+example : decisionDateProper ew (ymd 2027 5 4) (ymd 2027 5 11) (ymd 2027 6 8) := by decide
+example : ¬ decisionDateProper ew (ymd 2027 5 4) (ymd 2027 5 11) (ymd 2027 6 9) := by decide
+example : standardOrderExtendsTo (ymd 2027 6 8) = ymd 2027 7 27 := by decide
+example : (ymd 2027 5 4).weekday = .tuesday ∧ (ymd 2027 7 27).weekday = .tuesday := by decide
 
 /-- Para 14.3(1)(a): permission given by an order of Friday 24 December 2027
 runs from Friday 31 December 2027. -/

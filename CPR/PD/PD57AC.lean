@@ -49,11 +49,15 @@ text:
   divided into Sections, not Parts; its Section III lists only applications
   under s 59 of the Criminal Justice and Police Act 2001 (paras 19 to 25 are
   "Omitted"), and nothing in PD 49A now refers to that Regulation.
+* [QA pd57ac-para1-3-5] Para 1.3(5) excludes "an application under Part II
+  of The Companies (Cross-Border Mergers) Regulations 2007". Those
+  Regulations were revoked on 31 December 2020 by S.I. 2019/348, regs 2 and
+  5(a), before the practice direction first applied (6 April 2021).
 * [QA pd57ac-para4-1] Para 4.1 refers to "rule 22.1(b)"; the requirement for
   a witness statement to be verified is r 22.1(1)(b).
-
-Para 1.4 has no full stop. Appendix para 3.10 ends sub-paragraph (2) with a
-comma and has no sub-paragraph (3).
+* [QA pd57ac-slips] Para 1.4 has no full stop. Appendix para 3.10 is printed
+  "3.10Wherever", joins sub-paragraphs (1) and (2) without "and", and ends
+  sub-paragraph (2) with a comma before a new sentence.
 -/
 
 namespace CPR
@@ -111,7 +115,10 @@ inductive Exclusion
   /-- (4) Companies Act 2006 claims in PD 49A, Part 26A, restoration under
   s 1029, Regulation (EC) 2157/2001. -/
   | companies
-  /-- (5) the Companies (Cross-Border Mergers) Regulations 2007. -/
+  /-- (5) the Companies (Cross-Border Mergers) Regulations 2007.
+
+  [QA pd57ac-para1-3-5] The Regulations were revoked on 31 December 2020
+  (S.I. 2019/348, regs 2 and 5(a)). -/
   | crossBorderMergers
   /-- (6) proceedings within CPR Part 57. -/
   | part57

@@ -39,7 +39,7 @@ Part 77 as it now stands, and nothing on either source page concerns them.
   justice.gov.uk lacks (c), keeps "and" after (a) and ends (b) with a full
   stop, although the page prints Section 3 itself.
 * [QA r77-6-3-d-ii] r 77.6(3)(d)(ii): justice.gov.uk says "a note of the
-  evidence made by the justices' clerk"; legislation.gov.uk "justices' legal
+  evidence made by the justices’ clerk"; legislation.gov.uk "justices’ legal
   adviser" (S.I. 2020/100, from 6 April 2020).
 * [QA r77-30-1] r 77.30(1): legislation.gov.uk prints "Where the clamant or
   special advocate fails to comply with a direction of the court", as in
@@ -95,9 +95,10 @@ inductive Section
   | releaseReferrals
   deriving DecidableEq, Repr
 
-/-- Part 77 does not modify the overriding objective: unlike Parts 76, 79
-and 80 it is not listed in r 1.2(b), so its rules (the Section 3
-non-disclosure procedure included) are read under the ordinary objective. -/
+/-- Part 77 does not modify the overriding objective. r 1.2(b) is "subject
+to rules 76.2, 79.2, 80.2, 82.2 and 88.2" and names no rule of Part 77,
+so its rules (the Section 3 non-disclosure procedure included) are read
+under the ordinary objective. -/
 theorem standard_objective :
     Part01.governingObjective (.interpretingRule 77) = .standard := by decide
 
@@ -150,8 +151,8 @@ inductive Court
 Court (in accordance with PD 77); r 77.8(2) says the same for Section 2.
 
 Modelling choice: r 77.5 sits in Section 1 but says "Applications under
-this Part"; we apply it to every Section. Section 3 contains no separate
-forum rule. -/
+this Part"; it is applied here to every Section. Section 3 contains no
+separate forum rule. -/
 def forum (_ : Section) : Court := .administrativeCourt
 
 /-! ## Section 2: application to quash an acquittal (rr 77.6–77.15) -/
@@ -243,10 +244,11 @@ abbrev defendantServiceInTime (cal : Calendar) (filed d : Date) : Prop :=
 
 Modelling choice: r 77.11(1) sets two periods (14 days for the
 acknowledgment, 28 days for the witness statement). rr 77.12(1), 77.13(2)(a)
-and 77.14(1)(a)(i) refer to "the period allowed" in the singular. We take
-the 28-day period, which is when the defendant's response is complete; the
-14-day reading would make the r 77.12 further-evidence window close before
-the defendant's evidence is due. -/
+and 77.14(1)(a)(i) refer to "the period allowed" in the singular
+[QA r77-11-1-period]. The model takes the 28-day period, at the end of which
+the defendant's response is complete; on the 14-day reading the r 77.12
+further-evidence window would close before the defendant's evidence is
+due. -/
 def responseExpiry (served : Date) : Date := served + 28
 
 /-- r 77.12(1): the claimant may apply, without notice, for permission to

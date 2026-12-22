@@ -8,7 +8,7 @@ days is addition or subtraction on that number, and convert to and from
 year/month/day with Howard Hinnant's `days_from_civil` / `civil_from_days`
 algorithms (all in `Nat`).
 
-Only dates from 0001-03-01 onwards are meaningful, which is ample.
+Only dates from 0000-03-01 onwards can be represented, which is ample.
 -/
 
 namespace CPR

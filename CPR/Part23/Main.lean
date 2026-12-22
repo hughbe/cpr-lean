@@ -17,7 +17,7 @@ page "Updated: Sunday, 1 October 2023".
 | 23.5  | Time when an application is made                         | formalised |
 | 23.6  | What an application notice must include                  | formalised |
 | 23.7  | Service of a copy of an application notice (3 days)      | formalised (the "as soon as practicable" limb of (1)(a) is a plain input) |
-| 23.8  | Applications dealt with without a hearing; 7-day reconsideration | formalised |
+| 23.8  | Applications which may be decided without a hearing; 7 days to apply to set aside, vary or stay | formalised |
 | 23.9  | Service of order and application made without notice     | formalised |
 | 23.10 | Application to set aside or vary a without-notice order (7 days) | formalised |
 | 23.11 | Proceeding in the absence of a party; re-listing          | structural |
@@ -63,6 +63,10 @@ Points on the two sites (no effect on the model):
 * [QA r23-2-annotation-f17] legislation.gov.uk annotation F17 to r 23.2
   begins "Rrule 23.2(5) renumbered as rule 23.2(6)", a typing error for
   "Rule". The model follows the renumbered text (`mayApplyAt`, (6)).
+  Annotation F4 to the table of contents ends "(S.I. 2023/788), rules, 1(1)
+  14(1)(d": the comma is misplaced and the closing bracket is missing. The
+  provision cited is S.I. 2023/788 r 14(1)(d), which substituted the
+  contents entry for r 23.12.
 -/
 
 namespace CPR
@@ -383,22 +387,45 @@ theorem short_notice_needs_direction (cal : Calendar) (o : Option Nat) (hearing 
 
 /-- r 23.7(2), (3), (5): documents to accompany or be filed with the notice. -/
 structure ServicePack where
+  /-- (2) a copy of the application notice is to be served by the court. -/
   servedByCourt : Bool
+  /-- (2), (3)(a) there is supporting written evidence. Both paragraphs
+  require a copy of "any" supporting written evidence, so they require
+  nothing where there is none. -/
+  hasSupportingEvidence : Bool
   /-- (2) supporting evidence filed with the notice, when the court serves. -/
   evidenceFiledWithNotice : Bool
   /-- (3)(a) supporting evidence served with the notice. -/
   evidenceServed : Bool
-  /-- (3)(b) -/
+  /-- (3)(b) the applicant has attached a draft order to the application. -/
   hasDraftOrder : Bool
+  /-- (3)(b) a copy of the draft order accompanies the served notice. -/
   draftOrderServed : Bool
-  /-- (5)(a) evidence already filed; (5)(b) already served on this party. -/
+  /-- (5)(a) the evidence has already been filed. -/
   evidenceAlreadyFiled : Bool
+  /-- (5)(b) the evidence has already been served on this party. -/
   evidenceAlreadyServed : Bool
 
+/-- r 23.7(2), (3), (5): where there is supporting written evidence, a copy is
+filed with the notice if the court is to serve it (unless already filed) and
+a copy accompanies the served notice (unless already served on that party);
+a copy of any draft order attached to the application accompanies the served
+notice. -/
 def ServicePack.complies (s : ServicePack) : Bool :=
-  (!s.servedByCourt || s.evidenceAlreadyFiled || s.evidenceFiledWithNotice)
-    && (s.evidenceAlreadyServed || s.evidenceServed)
+  (!s.hasSupportingEvidence ||
+      ((!s.servedByCourt || s.evidenceAlreadyFiled || s.evidenceFiledWithNotice)
+        && (s.evidenceAlreadyServed || s.evidenceServed)))
     && (!s.hasDraftOrder || s.draftOrderServed)
+
+/-- r 23.7(2)–(3): an application with no supporting written evidence and no
+draft order needs nothing to accompany the notice. -/
+example : (ServicePack.mk false false false false false false false false).complies = true := by
+  decide
+
+/-- r 23.7(3)(a): where there is supporting written evidence that has not
+been served on the party, the served notice must be accompanied by a copy. -/
+example : (ServicePack.mk false true false false false false false false).complies = false := by
+  decide
 
 /-! ## r 23.8: applications dealt with without a hearing -/
 
@@ -495,11 +522,22 @@ structure WithoutNoticeOrder where
   /-- (2) notice and evidence served with the order on each person against
   whom the order was made or sought. -/
   noticeAndEvidenceServed : Bool
-  /-- (3) -/
+  /-- (3) the order contains a statement of the right to apply to set aside
+  or vary it under r 23.10. -/
   statesRightUnder23_10 : Bool
 
+/-- r 23.9(2)–(3): both duties attach to an order. Where the court makes
+one, the application notice and any supporting evidence are served with it
+unless the court orders otherwise, and the order states the r 23.10 right.
+The exception "unless the court orders otherwise" is in paragraph (2) only,
+so it does not remove the paragraph (3) statement. -/
 def WithoutNoticeOrder.complies (o : WithoutNoticeOrder) : Bool :=
-  (!o.orderMade || o.courtOrdersOtherwise || o.noticeAndEvidenceServed) && o.statesRightUnder23_10
+  !o.orderMade ||
+    ((o.courtOrdersOtherwise || o.noticeAndEvidenceServed) && o.statesRightUnder23_10)
+
+/-- r 23.9(3): a direction dispensing with service under paragraph (2) does
+not dispense with the statement of the r 23.10 right. -/
+example : (WithoutNoticeOrder.mk true true false false).complies = false := by decide
 
 /-- An application to set aside or vary under r 23.10. -/
 structure SetAsideApplication where
@@ -600,18 +638,21 @@ theorem granted_no_twm_duty (o : ApplicationOrder) (hd : o.dismissed = false) :
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- The example in r 2.8(4): for a hearing on Monday 20 October 2014, the last
-day for service is Tuesday 14 October. -/
+/-- r 2.8(4) gives the example of an application to be heard on Monday
+20 October, for which the last date for service is Tuesday 14 October. The
+rule names no year. 20 October 2014 was a Monday. -/
 example : lastDayBefore ew 3 (ymd 2014 10 20) = some (ymd 2014 10 14) := by decide
 example : servedInTime ew none (ymd 2014 10 20) (ymd 2014 10 14) := by decide
 example : ¬ servedInTime ew none (ymd 2014 10 20) (ymd 2014 10 15) := by decide
 
-/-- For a hearing on Friday 20 October 2017, the last day for service is
-Monday 16 October. -/
+/-- r 2.8(3) gives the example of an application listed to be heard on Friday
+20 October, for which the last date for service is Monday 16 October.
+20 October 2017 was a Friday. -/
 example : lastDayBefore ew 3 (ymd 2017 10 20) = some (ymd 2017 10 16) := by decide
 
-/-- For a hearing on Tuesday 22 April 2025, Easter Monday, the weekend and
-Good Friday do not count, so the last day is Monday 14 April. -/
+/-- For a hearing on Tuesday 22 April 2025, Good Friday (18 April), the
+weekend and Easter Monday (21 April) do not count, so the last day is Monday
+14 April. -/
 example : lastDayBefore ew 3 (ymd 2025 4 22) = some (ymd 2025 4 14) := by decide
 example : ¬ servedInTime ew none (ymd 2025 4 22) (ymd 2025 4 15) := by decide
 

@@ -388,7 +388,8 @@ def paras9_1to9_5Apply : Outlay → Bool
 inductive AccountsSchedule
   /-- By a specified date. -/
   | byDate (d : Date)
-  /-- At specified intervals of the given number of months. -/
+  /-- At specified intervals. Modelling choice: para 10.1(1) does not say in
+  what unit an interval is specified; months are used here. -/
   | everyMonths (n : Nat)
   deriving DecidableEq, Repr
 

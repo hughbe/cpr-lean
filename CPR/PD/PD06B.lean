@@ -15,7 +15,7 @@ read from legislation.gov.uk (SI 1998/3132, up to date to 14 Dec 2026).
 |---------|---------------------------------------------------------------|--------|
 | 1.1     | Scope                                                         | structural |
 | 2.1     | Form N510 with the r 6.34 notice                              | formalised |
-| 3.1     | Grounds for permission under r 6.36 (the "gateways")          | formalised (each gateway named; (4A), (6), (8), (9), (15B)–(15C) and (16A) given their conditions) |
+| 3.1     | Grounds for permission under r 6.36 (the "gateways")          | partial (each gateway named; (4A), (6), (8), (9), (15B)–(15C) and (16A) given their conditions; the conditions of the other gateways not modelled) |
 | 4.1     | Documents to be filed under r 6.43(2)(c)                      | formalised |
 | 4.2     | Legalisation; letters of request                              | structural |
 | 5.1     | Commonwealth States requiring service through judicial authorities | formalised (linked to r 6.42(3)) |
@@ -26,12 +26,12 @@ read from legislation.gov.uk (SI 1998/3132, up to date to 14 Dec 2026).
 | 7.2     | Foreign Process Section                                       | structural |
 | Table   | Number of days for each place or country (249 entries)       | formalised (`table`) |
 
-Counts: 9 formalised, 0 partial, 3 structural, 0 omitted.
+Counts: 8 formalised, 1 partial, 3 structural, 0 omitted.
 
 ## Source check
 
-The rules cited (rr 6.33, 6.34, 6.35(5), 6.36, 6.37(5), 6.42, 6.43(2)(c),
-6.45, 7.8, 46.2) are current on legislation.gov.uk to 14 December 2026, and
+The rules cited (rr 6.32, 6.33, 6.34, 6.35(5), 6.36, 6.37(5), 6.40, 6.42,
+6.43(2)(c), 6.45, 7.8, 46.2) are current on legislation.gov.uk to 14 December 2026, and
 the references to them are correct. Para 5.1 is the provision "otherwise"
 that r 6.42(3) allows. Points in the text:
 
@@ -41,6 +41,16 @@ that r 6.42(3) allows. Points in the text:
   fiduciary duty committed within the jurisdiction is para (15B)(a). The
   model reads (15B)(a) (`Fiduciary.para15C`); `para15C_readings_differ`
   shows the difference.
+* [QA pd06b-para3-1-4a] In para 3.1(4A) the closing words "and a further
+  claim is made against the same defendant which arises out of the same or
+  closely connected facts" are printed as part of sub-paragraph (c), after
+  "(19) to (23)," with no space. They state the further claim that the
+  gateway is about, so they belong to (a), (b) and (c) alike
+  (`FurtherClaim.holds`; `further_readings_differ`).
+* [QA pd06b-para3-1-punctuation] Para 3.1(6)(b) ends "within the
+  jurisdiction or", with no semicolon; (15C)(a) reads "falls within one of
+  paragraph (15B)(b) or (c) above;" and has no "or" before (b); (19)(b)
+  reads "section 153, 154,175 or 176A"; and (25)(b) has no full stop.
 * [QA pd06b-para3-1-slips] Para 3.1(12E) reads "committed or likely to be
   within the jurisdiction", which omits "committed" after "likely to be";
   (20) has a sub-paragraph (a) and no (b); in (21) an "or" stands after
@@ -54,14 +64,18 @@ that r 6.42(3) allows. Points in the text:
   (the Schedule adds "Islands") and "British Virgin Islands" (the Schedule
   has "Virgin Islands").
 * [QA pd06b-table-timor] The Table gives 25 days for "East Timor" and
-  31 days for "Portuguese Timor". They are the same territory (now
-  Timor-Leste), so the Table gives two periods for one place.
+  31 days for "Portuguese Timor". They are the same territory
+  (Timor-Leste), so the Table gives two periods for one place.
 * [QA pd06b-table-names] The Table has no entry for South Sudan
   (independent since 9 July 2011), and neither r 6.35 nor PD 6B gives a
   period for a place that is not listed. It uses names no longer in use
   ("Swaziland", "Macedonia", "Burma", "Western Samoa", "Zaire" next to
   "Congo (Democratic Republic)", "Antilles (Netherlands)", dissolved in 2010,
   "Falkland Islands and Dependencies").
+* [QA pd06b-table-caroline] The Table gives 31 days for "Caroline Islands"
+  and 23 days each for "Micronesia" and "Palau". The Caroline Islands are
+  divided between the Federated States of Micronesia and Palau, so a place
+  in the islands has two periods.
 -/
 
 namespace CPR
@@ -86,7 +100,9 @@ theorem noticeComplies_rule (n : GroundsNotice) (f : Bool) (h : noticeComplies n
 /-! ## Para 3.1: grounds for permission under r 6.36 -/
 
 /-- Para 3.1: the grounds ("gateways") on which permission to serve out of
-the jurisdiction may be given under r 6.36. -/
+the jurisdiction may be given under r 6.36.
+[QA pd06b-para3-1-punctuation] Sub-paragraphs (6)(b), (15C)(a), (19)(b) and
+(25)(b) have slips of punctuation or wording. -/
 inductive Gateway
   /-- (1) remedy against a person domiciled within the jurisdiction (ss 41–42
   Civil Jurisdiction and Judgments Act 1982). -/
@@ -227,10 +243,29 @@ structure FurtherClaim where
   closelyConnected : Bool
   deriving DecidableEq, Repr
 
-/-- Para 3.1(4A). -/
+/-- Para 3.1(4A).
+
+Modelling choice: [QA pd06b-para3-1-4a] the closing words about the further
+claim are printed inside sub-paragraph (c). They are read as applying to
+(a), (b) and (c), because without them (a) and (b) describe no further
+claim. -/
 def FurtherClaim.holds (f : FurtherClaim) : Bool :=
   (f.servedWithinWithoutAgreement || f.withinR6_33 || f.firstClaimGateways.any Gateway.in4Ac)
     && f.closelyConnected
+
+/-- Para 3.1(4A) with the closing words read as part of sub-paragraph (c)
+only, as printed. -/
+def FurtherClaim.holdsAsPrinted (f : FurtherClaim) : Bool :=
+  f.servedWithinWithoutAgreement || f.withinR6_33
+    || (f.firstClaimGateways.any Gateway.in4Ac && f.closelyConnected)
+
+/-- A defendant was served within the jurisdiction without agreeing to
+accept service, and no further claim arises out of the same or closely
+connected facts. As printed, (4A)(a) is met; on the model's reading the
+gateway is not. -/
+theorem further_readings_differ :
+    FurtherClaim.holds ⟨true, false, [], false⟩ = false ∧
+      FurtherClaim.holdsAsPrinted ⟨true, false, [], false⟩ = true := by decide
 
 /-- Para 3.1(4A)(c) does not list (3): a claim against a defendant served
 only as a necessary or proper party cannot carry further claims through
@@ -366,7 +401,12 @@ the country is one of the Commonwealth States, not party to the Hague
 Convention, whose judicial authorities require service under
 r 6.42(1)(b)(i) and not r 6.42(3). For those States the practice direction
 "provides otherwise" (r 6.42(3)): service through the judicial authorities
-is available and direct service is not. -/
+is available and direct service is not.
+
+Modelling choice: para 5.1 says only that those authorities "require service
+to be in accordance with rule 6.42(1)(b)(i) and not 6.42(3)". The model
+removes direct service and restores r 6.42(1)(b)(i); it leaves the other
+methods as r 6.42 gives them. -/
 def methodPermittedPD (c : Country) (p : OutParty) (listed : Bool) (m : OutMethod) : Bool :=
   if listed then
     match m with
@@ -442,7 +482,9 @@ def Territory.scheduleName : Territory → String
 theorem territory_count : Territory.all.length = 14 := rfl
 
 /-- Four names in para 5.2 differ from Schedule 6: three in substance and one
-(the Sovereign Base Areas) only by the definite article. -/
+(the Sovereign Base Areas) by the definite article. The Schedule adds, after
+that name, "(that is to say the areas mentioned in section 2(1) of the
+Cyprus Act 1960)", which `scheduleName` leaves out. -/
 theorem names_differ :
     (Territory.all.filter (fun t => t.pdName != t.scheduleName)).length = 4 := by decide
 
@@ -753,13 +795,23 @@ theorem scotland_ni_agree (aos : Bool) (r : Response) :
 theorem timor_two_periods : daysFor "East Timor" = some 25 ∧ daysFor "Portuguese Timor" = some 31 := by
   decide
 
+/-- [QA pd06b-table-caroline] The Table gives one period for the Caroline
+Islands and another for Micronesia and for Palau. -/
+theorem caroline_two_periods : daysFor "Caroline Islands" = some 31 ∧
+    daysFor "Micronesia" = some 23 ∧ daysFor "Palau" = some 23 := by decide
+
 /-- [QA pd06b-table-names] The Table has no entry for South Sudan, nor under
 the current names of Eswatini or North Macedonia. -/
 theorem table_gaps : daysFor "South Sudan" = none ∧ daysFor "Eswatini" = none ∧
     daysFor "North Macedonia" = none := by decide
 
 /-- Para 6.5: where a State is served, the periods do not begin to run until
-2 months after the State is served (s 12(2) State Immunity Act 1978). -/
+2 months after the State is served (s 12(2) State Immunity Act 1978).
+
+Modelling choice: paras 6.3 and 6.4 count from service of the particulars of
+claim, and para 6.5 postpones the start. The period is taken to start on the
+later of the day the particulars are served and the day 2 months after the
+State is served. -/
 def periodStart (particularsServed : Date) (stateServed : Option Date) : Date :=
   match stateServed with
   | none => particularsServed
@@ -773,7 +825,9 @@ def deadline (particularsServed : Date) (stateServed : Option Date) (t : Nat) (a
 
 /-- Paras 6.3–6.5 with r 2.8: a response on day `d` is in time if and only if it is not
 before the period starts and not after `deadline`. Every Table period is
-more than 5 days, so r 2.8(4) does not apply. -/
+more than 5 days, so r 2.8(4) does not apply. Rule 2.8(5), which allows an
+act at a court office on the next day the office is open, is not applied
+here. -/
 theorem inTime_iff (cal : Calendar) (ps : Date) (st : Option Date) (t : Nat) (ht : 5 < t)
     (aos : Bool) (r : Response) (d : Date) :
     withinDaysAfter cal (period t aos r) (periodStart ps st) d ↔
@@ -795,7 +849,9 @@ prescribed under r 6.35 or by the order under r 6.37(5). -/
 def formStatementOk (stated prescribed : Nat) : Bool := stated == prescribed
 
 /-- Para 6.2 with r 6.37(5)(a): an order giving permission that states the
-three periods from the Table meets r 6.37(5)(a). -/
+three periods from the Table meets r 6.37(5)(a). The period stated for the
+defence is the one in para 6.4(2), for a defendant who has filed an
+acknowledgment of service. -/
 def permissionOrderFromTable (t : Nat) (directions : Bool) : PermissionOrder :=
   ⟨some (period t false .acknowledgment), some (period t false .admission),
     some (period t true .defence), directions⟩

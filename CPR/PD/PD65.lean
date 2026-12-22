@@ -16,8 +16,9 @@ the Acts from legislation.gov.uk as up to date there. "The 1985 Act", "the
 1988, the Housing Act 1996, the Protection from Harassment Act 1997, the
 Anti-social Behaviour Act 2003, the Policing and Crime Act 2009, the
 Anti-social Behaviour, Crime and Policing Act 2014 and the Renting Homes
-(Wales) Act 2016. "The 2006 Act" is the Police and Justice Act 2006 in
-Section II and the Violent Crime Reduction Act 2006 in Section VI.
+(Wales) Act 2016. "The 1998 Act" in Section IV is the Crime and Disorder
+Act 1998. "The 2006 Act" is the Police and Justice Act 2006 in Section II
+and the Violent Crime Reduction Act 2006 in Section VI.
 
 | Para       | Subject                                                     | Status |
 |------------|-------------------------------------------------------------|--------|
@@ -48,16 +49,36 @@ The rules cited (rr 3.1(2)(a)–(b), 65.16(2)–(4), 65.18(3), 65.28, 65.43,
 65.47, 65.50–65.55, Parts 8 and 55) are current on legislation.gov.uk to
 14 December 2026, and so are ss 10, D1 and K1 and Sch 1 para 6 of the
 2014 Act, s 27 of the Police and Justice Act 2006, ss 26A and 91 of the 2003
-Act, s 82A of the 1985 Act, s 6A of the 1988 Act and s 143N of the 1996 Act.
-Points in the text:
+Act and s 143N of the 1996 Act. legislation.gov.uk shows s 82A(1)(ba) and
+(c) of the 1985 Act (to 16 December 2026) and the whole of s 6A of the 1988
+Act (to 18 December 2026) as omitted on 1 May 2026 "for specified purposes"
+by the Renters' Rights Act 2025 (Sch 2 para 12(a) and s 2(a)). S.I. 2026/421,
+reg 2 brings those provisions of the 2025 Act into force "for the purposes
+of assured tenancies that are not social housing assured tenancies only",
+so both sections remain in force for other purposes. Points in the text:
 
 * [QA pd65-section-i] Section I still provides for injunctions under
   Chapter III of Part V of the 1996 Act (paras 1.1(1), 2.1, 3.1, 4.1) and
   para 1.1(2) still refers to applications "under rules 65.3". Sections 153A
   to 158 of the 1996 Act were repealed on 23 March 2015 by the 2014 Act
-  (s 185(1), Sch 11 para 22), and rr 65.2 to 65.7 were omitted on 1 October
+  (s 181(1), Sch 11 para 22), and rr 65.2 to 65.7 were omitted on 1 October
   2018 (S.I. 2018/975). Section I of the rules has no rule in force
   (`Statute`).
+* [QA pd65-para2-1] Para 2.1 says that it follows s 155(4) of the 1996 Act,
+  s 44(3) of the 2009 Act and s 10(3) of the 2014 Act, but item (2) requires
+  reasonable grounds only "in any proceedings under the 1996 Act or the 2014
+  Act". Section 44(3) of the 2009 Act forbids a warrant "unless the judge
+  has reasonable grounds for believing that the respondent is in breach of
+  any provision of the injunction" (`WarrantApplication.para2_1`,
+  `para2_1_wider_than_s44`).
+* [QA pd65-section-iii-twice] The contents table and the body number two
+  consecutive Sections "SECTION III": the one beginning at para 5.1 and the
+  one beginning at para 10.1 (`Related`).
+* [QA pd65-paras3-2-4-1-11-1-a14-1] Para 3.2(5) reads "where previous
+  application has been refused"; para 4.1 has three provisions as the
+  subject of "provides"; para 11.1 reads "in pursuance to section
+  143M(4)(b)"; para A14.1 reads "sent to County Court hearing centre"
+  (`BailNotice`).
 * [QA pd65-para9-2] Para 9.2 requires evidence of conduct "to which section
   153A or 153B of the 1996 Act … applies". Those sections were repealed on
   23 March 2015. From that date s 82A(4)(a) of the 1985 Act and s 6A(4)(a)
@@ -70,7 +91,7 @@ Points in the text:
   15.1–15.2) set out procedure for anti-social behaviour orders under the
   Crime and Disorder Act 1998 and drinking banning orders under the Violent
   Crime Reduction Act 2006. The powers to make those orders were repealed by
-  the 2014 Act (s 185(1), Sch 11 paras 24(a) and 44(a)), subject to
+  the 2014 Act (s 181(1), Sch 11 paras 24(a), 44(a) and 44(c)), subject to
   time-limited savings; see [QA part65-sections-iv-vi] on the rules
   (`RepealedOrder`).
 * [QA pd65-section-ix] Section IX has "Part Al" for "Part A1", "section DI"
@@ -83,9 +104,10 @@ Points in the text:
 * [QA pd65-para7-1] Para 7.1(1) reads "state whether the demotion claim in a
   claim under section 82A(2)", with "in" for "is" (`DemotionParticulars`).
 * [QA pd65-para7-1a] Para 7.1A opens "In a prohibited conduct standard
-  contract claim", without "order", and 7.1A(a) reads "the prohibited conduct
+  contract claim", without "order", 7.1A(a) reads "the prohibited conduct
   standard conduct claim" for "prohibited conduct standard contract order
-  claim" (`PCSCOParticulars`).
+  claim", and 7.1A(d) reads "the prohibited conduct claim"
+  (`PCSCOParticulars`).
 
 Para 2.1(1) requires a warrant application to be "substantiated on oath".
 r 65.46(2) allows the evidence to be given by affidavit or orally at the
@@ -204,17 +226,40 @@ structure WarrantApplication where
   reasonableGrounds : Bool
   deriving DecidableEq, Repr
 
-/-- Para 2.1: the warrant may be issued. Condition (2) is stated only for
-proceedings under the 1996 Act or the 2014 Act. -/
-def WarrantApplication.mayIssue (w : WarrantApplication) : Bool :=
-  w.statute.inForce && w.onOath
-    && (w.statute == .policingAndCrime2009 || w.reasonableGrounds)
+/-- Para 2.1 as written: the conditions it states for the issue of a warrant.
+Condition (2) is stated only for proceedings under the 1996 Act or the 2014
+Act. -/
+def WarrantApplication.para2_1 (w : WarrantApplication) : Bool :=
+  w.onOath && (w.statute == .policingAndCrime2009 || w.reasonableGrounds)
 
-/-- Under the 2014 Act, a warrant is never issued without reasonable grounds
-for believing the injunction has been breached. -/
-theorem no_warrant_without_grounds (o : Bool) :
-    (WarrantApplication.mk .asbcpa2014 o false).mayIssue = false := by
-  cases o <;> rfl
+/-- The warrant may be issued under para 2.1 and the statute it follows.
+
+Modelling choice: s 44(3) of the 2009 Act requires reasonable grounds for
+believing that the respondent is in breach, as para 2.1(2) does for the
+other two Acts, so reasonable grounds are required under every statute
+([QA pd65-para2-1]). No warrant is available under the 1996 Act, whose
+injunction provisions are repealed ([QA pd65-section-i]). -/
+def WarrantApplication.mayIssue (w : WarrantApplication) : Bool :=
+  w.statute.inForce && w.onOath && w.reasonableGrounds
+
+/-- A warrant that may be issued meets the conditions para 2.1 states. -/
+theorem mayIssue_para2_1 (w : WarrantApplication) (h : w.mayIssue = true) :
+    w.para2_1 = true := by
+  simp only [WarrantApplication.mayIssue, Bool.and_eq_true] at h
+  simp [WarrantApplication.para2_1, h.1.2, h.2]
+
+/-- [QA pd65-para2-1] An application under the 2009 Act made on oath, without
+reasonable grounds, meets the conditions para 2.1 states, but s 44(3) of the
+2009 Act does not allow the warrant. -/
+theorem para2_1_wider_than_s44 :
+    (WarrantApplication.mk .policingAndCrime2009 true false).para2_1 = true ∧
+      (WarrantApplication.mk .policingAndCrime2009 true false).mayIssue = false := ⟨rfl, rfl⟩
+
+/-- A warrant is never issued without reasonable grounds for believing the
+injunction has been breached. -/
+theorem no_warrant_without_grounds (s : Statute) (o : Bool) :
+    (WarrantApplication.mk s o false).mayIssue = false := by
+  cases s <;> cases o <;> rfl
 
 /-! ## Paras 3–4A: bail and remand -/
 
@@ -224,7 +269,9 @@ inductive BailVehicle
   | applicationNotice
   deriving DecidableEq, Repr
 
-/-- Para 3.2(1)–(5): the contents of an application notice seeking bail. -/
+/-- Para 3.2(1)–(5): the contents of an application notice seeking bail.
+[QA pd65-paras3-2-4-1-11-1-a14-1] Para 3.2(5) reads "where previous
+application has been refused". -/
 structure BailNotice where
   fullName : Bool
   placeOfDetention : Bool
@@ -360,8 +407,8 @@ def SuspensionParticulars.complies (p : SuspensionParticulars) (alternative : Bo
 
 /-- Paras 5B.1 and 7.1A: particulars of a prohibited conduct standard
 contract order claim. [QA pd65-para7-1a] Para 7.1A opens "In a prohibited
-conduct standard contract claim" and 7.1A(a) reads "the prohibited conduct
-standard conduct claim". -/
+conduct standard contract claim", 7.1A(a) reads "the prohibited conduct
+standard conduct claim" and 7.1A(d) "the prohibited conduct claim". -/
 structure PCSCOParticulars where
   /-- 5B.1(1), 7.1A(a): the claim is under s 116 of the 2016 Act. -/
   provisionStated : Bool
@@ -394,7 +441,11 @@ structure OtherClaim where
 is sent to the centre serving the property's address. -/
 def otherClaimSendTo : SendTo := .property
 
-/-- Para 6.2: the defence form for each nation. -/
+/-- Para 6.2: the defence form for each nation.
+
+Modelling choice: para 6.2 says "form N11D or N11D (W) as appropriate"
+without saying when each is appropriate. Form N11D (W) is taken to be the
+form for a dwelling in Wales. -/
 def defenceFormFor : Nation → String
   | .england => "N11D"
   | .wales => "N11D (W)"
@@ -454,7 +505,9 @@ theorem attendance_no_adjournment (d : Bool) : normallyAdjourn true d = false :=
 
 /-! ### Paras 10–12: demoted tenancies and costs -/
 
-/-- Paras 10.1 and 11.1: the procedure for related proceedings. -/
+/-- Paras 10.1 and 11.1: the procedure for related proceedings.
+[QA pd65-section-iii-twice] The heading above para 10.1 is numbered
+"SECTION III", the number of the Section that begins at para 5.1. -/
 inductive Related
   /-- 10.1: possession against a demoted tenant or a contract-holder of a
   prohibited conduct standard contract. -/
@@ -482,8 +535,10 @@ def costsRecoverable (inHighCourt couldBeCountyCourt : Bool) : Bool :=
 /-! ## Sections IV and VI: repealed orders -/
 
 /-- Paras 13.1–13.2 and 15.1–15.2. [QA pd65-sections-iv-vi] The powers to
-make these orders were repealed by the 2014 Act, subject to time-limited
-savings. -/
+make these orders were repealed by the 2014 Act (s 181(1), Sch 11 paras
+24(a), 44(a) and 44(c)), subject to the savings in s 21(2) to (4), which
+ceased to have effect at the end of 5 years beginning with 23 March 2015
+(s 21(5)). -/
 inductive RepealedOrder
   /-- Section IV: an order under s 1B(4), or interim order under s 1D, of the
   Crime and Disorder Act 1998. -/

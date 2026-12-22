@@ -14,9 +14,11 @@ Bank holidays differ between the parts of the UK and are partly fixed by
 royal proclamation, so the model takes a `Calendar` as a parameter.
 `Calendar.englandWales` is computed from the standing rules plus the one-off
 changes listed in `ewOneOffAdded` / `ewOneOffRemoved`, which cover 1999 to
-2029. For 2021 to 2029 the result agrees day for day with the list published
-at <https://www.gov.uk/bank-holidays.json> (read 15 Dec 2026). A bank holiday
-appointed by a later proclamation has to be added to those lists.
+2029. For 2021 to 2029 the result agrees day for day with the England and
+Wales list published at <https://www.gov.uk/bank-holidays.json> (read 15 Dec
+2026), apart from Good Friday, which that list includes and the model
+excludes separately under r 6.2(b) (`isGoodFriday`). A bank holiday appointed
+by a later proclamation has to be added to those lists.
 
 Where 26 December falls on a Saturday, the proclamation for the year appoints
 the following Monday "in place of" it under s 1(2) of the 1971 Act (for 2026:
@@ -88,14 +90,20 @@ def ewOneOffAdded : List Date :=
 def ewOneOffRemoved : List Date :=
   [ Date.ofYMD 2002 5 27, Date.ofYMD 2012 5 28, Date.ofYMD 2020 5 4, Date.ofYMD 2022 5 30 ]
 
-/-- Bank holidays in England and Wales in year `y` under the standing rules
-(Banking and Financial Dealings Act 1971, Sch 1, plus the customary
-substitute days and the May and August Mondays). Christmas Day and Good
-Friday are common-law holidays rather than bank holidays in England and
-Wales; they are excluded separately by r 6.2(b), so it does not matter that
-the Christmas pair below may include 25 December itself. Where 26 December
-is a Saturday the pair is 25 and 28 December: the Monday is appointed in
-place of the Saturday (1971 Act s 1(2)). -/
+/-- Bank holidays in England and Wales in year `y` under the standing rules.
+Paragraph 1 of Schedule 1 to the Banking and Financial Dealings Act 1971
+lists Easter Monday, the last Monday in May, the last Monday in August,
+26 December "if it be not a Sunday" and 27 December "in a year in which 25th
+or 26th December is a Sunday". New Year's Day and the first Monday in May
+are not in that paragraph. They are appointed by proclamation under s 1(3)
+(for 2026, 1 January and 4 May, by the proclamation of 9 July 2025). Where
+New Year's Day falls on a weekend the model takes the following Monday, and
+at Christmas it takes the first two weekdays on or after 25 December, as the
+gov.uk list does. Christmas Day and Good Friday are not in paragraph 1;
+r 6.2(b) excludes them separately, so it does not matter that the Christmas
+pair below may include 25 December itself. Where 26 December is a Saturday
+the pair is 25 and 28 December: the Monday is appointed in place of the
+Saturday (1971 Act s 1(2)). -/
 def ewStandingHolidays (y : Nat) : List Date :=
   let newYear := weekdayOnOrAfter (Date.ofYMD y 1 1)
   let easterMonday := easterSunday y + 1

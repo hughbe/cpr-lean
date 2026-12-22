@@ -16,7 +16,7 @@ read from legislation.gov.uk (SI 1998/3132, up to date to 14 Dec 2026).
 |-------|---------------------------------------------------------------|--------|
 | 1–2   | Protocols; scope of the practice direction; false statements  | formalised |
 | 3     | Objectives of pre-action conduct                             | formalised (as a checklist) |
-| 4–5   | Proportionality; disproportionate costs not recoverable       | formalised |
+| 4–5   | Proportionality; disproportionate costs not recoverable       | formalised (`complianceCostsRecoverable`) |
 | 6     | Steps: letter of claim; response in 14 days or up to 3 months; key documents | formalised |
 | 7     | Experts                                                       | structural |
 | 8–11  | Settlement and ADR                                            | structural |
@@ -42,6 +42,8 @@ practice direction says of them, except as follows:
   as a factor in proportionality. The provision on conduct before the
   proceedings, and compliance with this practice direction and the
   protocols, is r 44.2(5)(a).
+* [QA pdpreactionconduct-para2] Para 2 prints "applies.A person who
+  knowingly makes a false statement" with no space after the full stop.
 * [QA pdpreactionconduct-para10] The note after para 10 opens a bracket,
   "(Information on mediation …", that is never closed.
 * [QA pdpreactionconduct-para18] The table in para 18 lists 14 protocols and
@@ -58,7 +60,9 @@ open Date Part02
 /-! ## Paras 1–2: scope -/
 
 /-- Para 2: the practice direction applies where no approved pre-action
-protocol applies; otherwise the protocol governs (para 6). -/
+protocol applies; otherwise the protocol governs (para 6).
+[QA pdpreactionconduct-para2] The second sentence of para 2, on false
+statements in pre-action documents, is run into the first. -/
 def pdApplies (protocolApplies : Bool) : Bool := !protocolApplies
 
 /-! ## Para 3: objectives -/
@@ -77,6 +81,17 @@ structure Objectives where
 def Objectives.met (o : Objectives) : Bool :=
   o.understandPositions && o.decideHowToProceed && o.trySettlement && o.considerADR
     && o.efficientManagement && o.reduceCosts
+
+/-! ## Paras 4–5: proportionality -/
+
+/-- Para 5: the costs of complying with a protocol or the practice direction
+are recoverable as costs of the proceedings only if they are proportionate
+(r 44.3(5)). Para 4 (no tactical use; only reasonable and proportionate
+steps) states a standard of conduct and has no declaration. -/
+def complianceCostsRecoverable (proportionate : Bool) : Bool := proportionate
+
+/-- Disproportionate costs of compliance are not recoverable. -/
+theorem disproportionate_not_recoverable : complianceCostsRecoverable false = false := rfl
 
 /-! ## Para 6: steps before issue -/
 

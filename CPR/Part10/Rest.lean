@@ -29,14 +29,18 @@ cross-reference to r 19.13 substituted by S.I. 2023/105). The page's
 "outstanding changes" box listed only the insertion of rr 77.1A(c) and 77.2A
 by S.I. 2026/97, which do not affect Part 10. That text and the justice.gov.uk
 text have no differences of substance (for this file and for
-`Acknowledgment.lean`, r 10.3). The r 10.5(1) point below is
-the same on both sites.
+`Acknowledgment.lean`, r 10.3). The r 10.5(1) and r 10.5(3) points below
+are the same on both sites.
 
 ## Points in the official text
 
 * r 10.5(1): the "and" follows (b) ("be signed by the defendant or their
   legal representative or litigation friend; and"), and nothing joins (c)
   and (d) [QA r10-5-1]. See `Contents.complete`.
+* r 10.5(3) lets a senior officer of a company or corporation "sign the
+  statement of truth on its behalf", but r 10.5(1)(b) requires a signature
+  and no rule in Part 10 requires a statement of truth [QA r10-5-3]. See
+  `corporateStatementOfTruthValid`.
 -/
 
 namespace CPR
@@ -159,7 +163,7 @@ theorem admission_in_time_closes_gateway (r : Responses) (lastDay d : Date)
 /-! ## r 10.4: notice to the claimant -/
 
 /-- r 10.4: on receipt of an acknowledgment of service the court must notify
-the claimant in writing. Structural: we record the duty only. -/
+the claimant in writing. Structural: only the duty is recorded. -/
 structure CourtNotice where
   aosReceived : Bool
   claimantNotifiedInWriting : Bool
@@ -203,7 +207,7 @@ Modelling choice: a partnership "defendant" signs through a partner or a
 person authorised by a partner (r 10.5(5)(b)), and may also sign through its
 legal representative (r 10.5(1)(b)). A child or protected party may sign only
 by litigation friend or legal representative, unless the court orders
-otherwise, in which case we allow any r 10.5(1)(b) signatory. -/
+otherwise, in which case any r 10.5(1)(b) signatory is allowed. -/
 def validSignatory (k : DefendantKind) (s : Signatory) (courtOrdered : Bool) : Bool :=
   match k, s with
   | .childOrProtectedParty, .defendant => courtOrdered
@@ -223,7 +227,7 @@ theorem child_cannot_sign_personally :
 
 /-- r 10.5(1)(a)–(d): the contents requirements. -/
 structure Contents where
-  /-- (a) on the relevant form (N9). -/
+  /-- (a) on the relevant form. -/
   onRelevantForm : Bool
   /-- (b) signed by a permitted person (`validSignatory`). -/
   properlySigned : Bool
@@ -281,7 +285,20 @@ def seniorPosition : DefendantKind → Office → Bool
   | _, _ => false
 
 /-- r 10.5(3): a person holding a senior position may sign the statement of
-truth for a corporate defendant but must state the position held. -/
+truth for a corporate defendant but must state the position held.
+
+[QA r10-5-3] r 10.5(3) reads "a person holding a senior position in the
+company or corporation may sign the statement of truth on its behalf".
+r 10.5(1)(b) requires an acknowledgment of service to "be signed by the
+defendant or their legal representative or litigation friend" and Part 10
+does not require a statement of truth. r 22.1(1)(c) requires one only for
+"an acknowledgement of service in a claim using the Part 8 procedure".
+r 10.5(5)(b), for a partnership, says "the acknowledgment of service may be
+signed by" a partner. justice.gov.uk has the same words.
+
+Modelling choice: this function gives who may sign for a company or other
+corporation, whether the signature is on the acknowledgment (r 10.5(1)(b))
+or on a statement of truth in it. -/
 def corporateStatementOfTruthValid (k : DefendantKind) (o : Office) (positionStated : Bool) :
     Bool :=
   seniorPosition k o && positionStated

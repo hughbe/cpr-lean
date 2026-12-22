@@ -133,9 +133,11 @@ seven days after the date to which the claim is stayed. -/
 abbrev otherClaimStatementInTime (cal : Calendar) (stayEnds filed : Date) : Prop :=
   withinDaysAfter cal 7 stayEnds filed
 
-/-- Other claims, direction 1(b) (Sections 2 and 4): a draft of the directions
-sought, filed and served at least 7 days (the bracketed default) before the
-listed hearing. -/
+/-- Other claims (Section 2, direction 1(b) and (d); Section 4, the last
+alternative of direction 1): where the claim is listed for a hearing at which
+the court will make further directions, the parties file and serve a draft of
+any directions they seek at least 7 days (the bracketed default) before that
+hearing. -/
 abbrev draftDirectionsInTime (cal : Calendar) (hearing filed : Date) (days : Nat := 7) : Prop :=
   atLeastDaysBefore cal days hearing filed
 

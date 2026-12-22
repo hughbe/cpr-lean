@@ -31,11 +31,19 @@ Counts: 6 formalised, 0 partial, 1 structural, 0 omitted.
 The rules cited (rr 40.14A, 83.1, 83.3, 83.3(7)(b), 83.8A, 83.12, 83.13,
 83.15, 83.19) exist on legislation.gov.uk and say what the practice direction
 attributes to them. Paragraph 10(3) of Schedule 7 to the Courts Act 2003
-says what para 4.2 attributes to it. Points in the text:
+(legislation.gov.uk, up to date to 18 Dec 2026) says what para 4.2
+attributes to it, with "the notice prescribed by Civil Procedure Rules"
+where para 4.2 has "the notice prescribed by these Rules". Points in the
+text:
 
 * [QA pd83-contents] The contents table names Section IV "Warrant of
-  Control"; the heading in the body reads "Section IV – Warrants"
+  Control"; the heading in the body reads "Section IV – Warrants". The table
+  has "Forms of Writs" where the heading in the body reads "Forms of writs"
   (`Section`).
+* [QA pd83-paras5-2-5-3] Paras 5.2 and 5.3 each end "should be in Form …,
+  and a completed draft of which form should accompany the application
+  notice seeking permission". The relative clause "a completed draft of
+  which form" is joined to the main clause by "and" (`possessionForm`).
 -/
 
 namespace CPR
@@ -125,14 +133,18 @@ r 83.12 never applies to it. -/
 theorem control_outside_83_12 (b : Bool) : rule83_12Applies ⟨.writOfControl, b⟩ = false := by
   cases b <;> rfl
 
-/-- Para 4.2 with Sch 7 para 10(3) to the Courts Act 2003: where the person
-who seized the goods has notice of other executions, the court does not
-consider an application to sell privately until the notice prescribed by the
-Rules (r 83.12) has been given to the other execution creditors. -/
+/-- r 83.12(6) and (7): whether an execution creditor named in the
+enforcement officer's list was served with the application notice not less
+than 3 days before the hearing. `none` is a creditor who was not served. -/
 def servedInTime (cal : Calendar) (hearing : Date) : Option Date → Bool
   | none => false
   | some d => decide (saleNoticeOk cal hearing d)
 
+/-- Para 4.2 with Sch 7 para 10(3) to the Courts Act 2003: where the person
+who seized the goods has notice of other executions, the court does not
+consider an application to sell privately until the notice prescribed by the
+Rules (r 83.12(6) and (7)) has been given to the other execution
+creditors. -/
 def mayConsiderPrivateSale (cal : Calendar) (hearing : Date)
     (otherCreditorsServed : List (Option Date)) : Bool :=
   otherCreditorsServed.all (servedInTime cal hearing)
@@ -144,13 +156,21 @@ theorem unserved_blocks (cal : Calendar) (h : Date) (l : List (Option Date)) :
 
 /-! ## Para 5: writs of possession -/
 
-/-- Paras 5.1–5.3: the form for a writ of possession application or order,
-by the facts. -/
+/-- Paras 5.1–5.3: the form for an application for a writ of possession
+(Form PF92) or for the order giving permission to issue one (Forms MO92B and
+MO92C). `transferredCountyCourt` is true where the judgment or order is one
+of the County Court transferred to the High Court for enforcement. Paras 5.1
+and 5.2 deal only with such judgments and orders; para 5.3 deals with a
+notice under s 33D of the Immigration Act 2014, which is not a judgment.
+
+[QA pd83-paras5-2-5-3] Paras 5.2 and 5.3 join "a completed draft of which
+form should accompany the application notice" to the main clause with
+"and". -/
 def possessionForm (w : PossessionWrit) (transferredCountyCourt : Bool) : Option Form :=
   if w.immigrationNotice then some .mo92C
+  else if !transferredCountyCourt then none
   else if w.againstTrespasser && trespasserNeedsPermission w.orderDate w.issueDate then some .mo92B
-  else if transferredCountyCourt then some .pf92
-  else none
+  else some .pf92
 
 /-- Para 5.1: the documents filed with Form PF92. -/
 structure PF92Filing where
@@ -179,13 +199,21 @@ theorem pf92_no_permission (w : PossessionWrit) (t : Bool)
 abbrev ymd := Date.ofYMD
 
 abbrev trespass (issue : Date) : PossessionWrit :=
-  ⟨false, true, ymd 2027 1 10, issue, true, false, false, false⟩
+  ⟨false, true, ymd 2027 1 12, issue, true, false, false, false⟩
 
-/-- Para 5.2: a County Court possession order against trespassers of
-10 January 2027. An application on 10 April 2027 uses Form PF92; one on
-11 April 2027 needs permission and the order is drawn in Form MO92B. -/
-example : possessionForm (trespass (ymd 2027 4 10)) true = some .pf92 := by decide
-example : possessionForm (trespass (ymd 2027 4 11)) true = some .mo92B := by decide
+/-- Paras 5.1 and 5.2: a County Court possession order against trespassers of
+Tuesday 12 January 2027, transferred to the High Court. An application on
+Monday 12 April 2027 uses Form PF92; one on Tuesday 13 April 2027 needs
+permission and the order is drawn in Form MO92B. -/
+example : possessionForm (trespass (ymd 2027 4 12)) true = some .pf92 := by decide
+example : possessionForm (trespass (ymd 2027 4 13)) true = some .mo92B := by decide
+example : (ymd 2027 1 12).weekday = .tuesday ∧ (ymd 2027 4 12).weekday = .monday ∧
+    (ymd 2027 4 13).weekday = .tuesday := by decide
+
+/-- Para 5.2 deals only with a judgment or order of the County Court: the
+practice direction prescribes no form where the order against trespassers
+was made in the High Court. -/
+example : possessionForm (trespass (ymd 2027 4 13)) false = none := by decide
 
 /-- Para 4.2: for a hearing on Monday 11 January 2027, the court may consider
 the sale if both other execution creditors were served by Tuesday 5 January;

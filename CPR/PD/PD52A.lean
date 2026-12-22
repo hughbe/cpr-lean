@@ -37,8 +37,9 @@ Counts: 14 formalised, 0 partial, 1 structural, 1 omitted.
 
 ## Source check
 
-The rules cited (rr 3.1(2), 52.1(3)(b), 52.12, 52.24, 52.30) are current on
-legislation.gov.uk to 14 December 2026. Table 1 matches arts 4 to 6 of the
+The rules cited (rr 3.1(2), 52.12, 52.24 and 52.30) are current on
+legislation.gov.uk to 14 December 2026. Para 2.2(b) restates r 52.1(2)
+without citing it. Table 1 matches arts 4 to 6 of the
 Destination of Appeals Order 2016. Points in the text:
 
 * [QA pd52a-para3-1-order-title] Para 3.1 calls the Order "The Access to
@@ -59,6 +60,12 @@ Destination of Appeals Order 2016. Points in the text:
   The Table now has entries 1, 3, 4A, 5 and 6. See `JudgeGroup`.
 * [QA pd52a-para4-4-b-iii] Para 4.4(b)(iii)(A) ends "to hear the appeal;;",
   with two semicolons.
+* [QA pd52a-registrar-in-bankruptcy] Paras 3.4 and 4.A1 define "Registrar"
+  as "a Registrar in Bankruptcy", and para 4.4(b)(i)(A) refers to "a
+  salaried Registrar in Bankruptcy". The office of Registrar in Bankruptcy
+  of the High Court was renamed Insolvency and Companies Court Judge on 26
+  February 2018 (S.I. 2018/130, art 2(1)), and r 2.3(1) uses "ICC Judge".
+  See `Dest.registrar`, `LowerJudge.registrar`.
 * [QA pd52a-contents] The contents table gives "Definitions" as "Para
   4.1A"; the paragraph is numbered 4.A1 in the body. The list of sections
   also calls Section IV "Obtaining permission to appeal"; its heading in the
@@ -69,8 +76,15 @@ Destination of Appeals Order 2016. Points in the text:
   County Court (s A1 of the County Courts Act 1984, inserted by s 17 of the
   Crime and Courts Act 2013), and family proceedings are in the family
   court. Para 1.1 also gives PD 52B the title "Appeals in the county courts
-  and the High Court"; the PD 52B page is headed "Appeals in the County
-  Court and High Court". Paras 3.3–3.5 and 4.4–4.5A use "the County Court".
+  and the High Court"; the PD 52B page is headed "Practice Direction 52B –
+  appeals in the County Court and high court". Paras 3.5 and 4.4–4.5A use
+  "the County Court".
+* [QA pd52a-para3-2] Para 3.2 says that "'Statutory appeals' and 'Appeals by
+  way of case stated' are dealt with in PD52D". Para 1.1 of this practice
+  direction lists "PD 52E – Appeals by way of case stated", and para 1.1 of
+  Practice Direction 52D says that it does not apply "to appeals by way of
+  case stated (to which Practice Direction 52E applies)"
+  (`SpecialAppeal.practiceDirection`).
 -/
 
 namespace CPR
@@ -97,13 +111,42 @@ theorem aco_assessment_outside :
 
 /-! ## Section III: destinations of appeal -/
 
+/-- Para 3.2: the two kinds of appeal for which para 3.2 sends the reader to
+another practice direction. -/
+inductive SpecialAppeal
+  /-- A statutory appeal. -/
+  | statutory
+  /-- An appeal by way of case stated. -/
+  | caseStated
+  deriving DecidableEq, Repr
+
+/-- **Para 3.2**: the practice direction that deals with each kind.
+
+[QA pd52a-para3-2] Para 3.2 gives PD 52D for both. The function follows
+para 1.1 of this practice direction and para 1.1 of Practice Direction 52D,
+which place appeals by way of case stated in Practice Direction 52E. -/
+def SpecialAppeal.practiceDirection : SpecialAppeal → String
+  | .statutory => "52D"
+  | .caseStated => "52E"
+
+/-- Both are among the practice directions listed in para 1.1, and they
+differ. -/
+theorem special_appeal_pds :
+    SpecialAppeal.statutory.practiceDirection ∈ supplementing
+      ∧ SpecialAppeal.caseStated.practiceDirection ∈ supplementing
+      ∧ SpecialAppeal.statutory.practiceDirection ≠ SpecialAppeal.caseStated.practiceDirection := by
+  decide
+
 /-- The judge or court that decides the appeal, as abbreviated in para 3.4. -/
 inductive Dest
   /-- "CJ(CC)": a Circuit judge in the County Court. -/
   | cjcc
   /-- "HCJ": a single judge of the High Court. -/
   | hcj
-  /-- "Registrar": a Registrar in Bankruptcy. -/
+  /-- "Registrar": a Registrar in Bankruptcy.
+
+  [QA pd52a-registrar-in-bankruptcy] The office has been that of Insolvency
+  and Companies Court Judge since 26 February 2018. -/
   | registrar
   /-- "HCJ(FD)": a single judge of the Family Division. -/
   | hcjfd
@@ -385,12 +428,25 @@ structure CompaniesAppeal where
   allocatedOrAuthorisedA : Bool
   deriving DecidableEq, Repr
 
-/-- **Para 4.4(b)(ii)–(iii)**: who may hear the appeal.
+/-- **Para 4.4(b)(ii)–(iii)**: who may hear the appeal. At the Royal Courts
+of Justice the appeal must be heard by a Registrar. At any other appeal
+centre it may be heard by a Group A Judge who meets proviso (A), or by a
+Group B Judge. Provisos (B) and (C) require authorisation of a Group B Judge
+who is a Group D Judge or a Group C Judge. Para 4.4(b)(iii) attaches no
+proviso to a Group B Judge who is in neither Group C nor Group D.
 [QA pd52a-para4-4-b-iii] -/
 def CompaniesAppeal.mayHearAppeal (x : CompaniesAppeal) : Bool :=
   if x.rcj then x.hearerIsRegistrar
   else (x.hearer.group == .a && x.allocatedOrAuthorisedA)
     || ((x.hearer.group == .d || x.hearer.group == .c) && x.hearer.authorised)
+    || x.hearer.group == .otherB
+
+/-- Outside the Royal Courts of Justice a Group C or Group D Judge hears a
+Companies Acts appeal only with authorisation (para 4.4(b)(iii)(B)–(C)). -/
+theorem companies_c_d_need_authority (x : CompaniesAppeal) (hr : x.rcj = false)
+    (hg : x.hearer.group = .c ∨ x.hearer.group = .d) (hh : x.mayHearAppeal = true) :
+    x.hearer.authorised = true := by
+  rcases hg with hg | hg <;> simpa [CompaniesAppeal.mayHearAppeal, hr, hg] using hh
 
 /-- **Para 4.4(b)(i)**: who may hear the application for permission. -/
 def CompaniesAppeal.mayHearPermission (x : CompaniesAppeal) : Bool :=

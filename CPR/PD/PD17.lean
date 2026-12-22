@@ -28,14 +28,21 @@ Counts: 6 formalised, 0 partial, 3 structural, 0 omitted.
 
 ## Source check
 
-The rules cited (rr 17.1(1), 17.1(2)(a), 23.8; Parts 19 and 22; PD 19A) are
-current on legislation.gov.uk to 14 December 2026, and the references to them
-are correct. Points in the text:
+The rules cited (rr 17.1(1), 17.1(2)(a), 23.8; Parts 19 and 22) are current
+on legislation.gov.uk to 14 December 2026, and the references to them are
+correct. Points in the text:
 
-* [QA pd17-contents] The practice direction opens with a heading "General"
-  and an unnumbered paragraph on costs before para 1.1, and has a second
-  heading "General" before para 2.1. The contents table lists only
-  "Applications to amend where the permission of the court is required".
+* [QA pd17-para2-4-pd19a] The note after para 2.4 reads "(For information
+  about changes to parties see Part 19 and Practice Direction 19A.)".
+  Practice Direction 19A is headed "Derivative Claims" and its four
+  paragraphs concern only derivative claims (`CPR/PD/PD19A.lean`). Changes
+  of parties are in Section I of Part 19 (rr 19.2 to 19.7).
+* The paragraph on costs that opens the practice direction has no number
+  and no heading. It stands between the contents
+  table and the heading "Applications to amend where the permission of the
+  court is required". The contents table lists the two headings of the
+  practice direction, that heading and "General" (before para 2.1), and
+  gives no paragraph numbers.
 -/
 
 namespace CPR

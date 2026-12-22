@@ -26,7 +26,7 @@ read from legislation.gov.uk (SI 1998/3132, Part 29 up to date to
 | 9.1–9.3   | Directions on listing                                       | formalised |
 | 10.1–10.6 | The trial                                                   | formalised (10.1–10.4 structural) |
 
-Counts: 8 formalised, 0 partial, 3 structural, 0 omitted.
+Counts: 9 formalised, 0 partial, 2 structural, 0 omitted.
 
 ## Source check
 
@@ -44,6 +44,19 @@ justice.gov.uk page. Points in the text:
 * [QA pd29-contents] The contents table gives a paragraph number only
   against "Case management – consideration of periodical payments"
   ("Para. 3A"); every other entry has none.
+* [QA pd29-drafting] Four slips of wording. Para 4.4 reads "its contents has
+  been agreed" (PD 28 para 3.4 has "have"). Para 5.7 has a sub-paragraph
+  "(1)" and no other. Para 9.3 reads "The principles set out in paragraph
+  6 … applies equally" (PD 28 para 7.3 has "apply"). Para 10.4(2) reads "to
+  rule 32.5(2) statements and reports to stand as evidence in chief", with
+  no brackets round the description; PD 28 para 8.4(b) has "to rule 32.5(2)
+  (witness statements to stand as evidence in chief)", and r 32.5(2) deals
+  with witness statements only.
+* [QA pd28-para3-9] Para 6.5(1) lists "rule 31.5, 31.10(8) or 31.13
+  (agreements about disclosure)" among the rules under which the parties
+  need not file their written agreement. r 31.5(1) was omitted on 6 April
+  2024 (S.I. 2024/106 r 8(a)), and the remaining paragraphs of r 31.5 provide
+  only for proposals that the court approves (`consentOrderRequired`).
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). The
 3 days of paras 3.7, 6.3(4)(b) and 8.4 are periods of 5 days or less, so
@@ -89,8 +102,11 @@ def RCJClaim.generallyTransferred (c : RCJClaim) : Bool :=
   decide (c.estimatedValue < 100000) &&
     !(c.enactmentRequiresHighCourt || c.specialistList || c.needsHighCourtJudge)
 
-/-- A claim of £100,000 or more is not within the para 2.2 presumption; para
-2.3 keeps the Part 30 power to transfer it. -/
+/-- A claim of £100,000 or more is outside para 2.2. Para 2.3 keeps the
+Part 30 power to transfer a claim "with an estimated value that exceeds
+£100,000". Neither paragraph mentions a claim of exactly £100,000; Part 30
+applies to it in any case, because para 2.3 preserves a power and does not
+confer one. -/
 theorem large_claim_not_presumed (c : RCJClaim) (h : 100000 ≤ c.estimatedValue) :
     c.generallyTransferred = false := by
   have : ¬ c.estimatedValue < 100000 := Nat.not_lt.mpr h
@@ -258,8 +274,13 @@ structure GeneralApproach where
   trialPeriod : Bool
   deriving DecidableEq, Repr
 
-/-- Para 4.10(9): a party who considers the case unsuitable for ADR files a
-witness statement giving its reasons not less than 28 days before the trial. -/
+/-- Para 4.10(9): the court may give directions ordering or encouraging the
+parties to engage in ADR. The paragraph gives a form of words as an example
+("Such directions may be, for example, in the following terms"). Under that
+form, a party who considers the case unsuitable for ADR files a witness
+statement giving its reasons "not less than 28 days before the commencement
+of the trial". The 28 days bind a party only where the court makes a
+direction in those terms. -/
 abbrev adrStatementInTime (cal : Calendar) (trial filed : Date) : Prop :=
   atLeastDaysBefore cal 28 trial filed
 
@@ -327,12 +348,21 @@ def CaseSummary.normal (c : CaseSummary) : Bool :=
 
 example : (CaseSummary.mk 501 true true).normal = false := rfl
 
-/-- Para 5.8: a party who wants an order not routinely made at a CMC, and
-expects opposition, should issue and serve the application in time for the
-CMC and warn the court if the time is too short; failure may attract a
-costs sanction. -/
-def costsSanctionAvailable (issuedInTime warnedOfTime : Bool) : Bool :=
-  !issuedInTime || !warnedOfTime
+/-- Para 5.8: a party who wishes to obtain an order not routinely made at a
+case management conference, and believes the application will be opposed,
+should issue and serve it in time to be heard at the conference
+(para 5.8(1)). If the time allowed for the conference is likely to be
+insufficient for the application to be heard, the party should inform the
+court at once (para 5.8(2)). A costs sanction may be imposed on a party who
+fails to comply with either sub-paragraph (para 5.8(3)). The function
+applies to a party within para 5.8(1). -/
+def costsSanctionAvailable (issuedInTime timeLikelyInsufficient informedCourt : Bool) : Bool :=
+  !issuedInTime || (timeLikelyInsufficient && !informedCourt)
+
+/-- A party who issued in time, where the time allowed is sufficient, has
+complied with para 5.8 without informing the court of anything. -/
+theorem no_sanction_when_time_sufficient (informed : Bool) :
+    costsSanctionAvailable true false informed = false := by cases informed <;> rfl
 
 /-! ## Para 6: variation of directions -/
 
@@ -356,6 +386,17 @@ def challengeRoute (changeOfCircumstances presentOrNotified : Bool) : Challenge 
 /-- Para 6.3(4)(b): at least 3 days' notice of a reconsideration hearing. -/
 abbrev reconsiderationNoticeOk (cal : Calendar) (notice hearing : Date) : Prop :=
   atLeastDaysBefore cal 3 hearing notice
+
+/-- Para 6.5: where the parties agree changes to the directions, they must
+apply for an order by consent, filing a draft of the order and an agreed
+statement of the reasons (para 6.5(2)), unless r 2.11, r 3.8(4) or "rule
+31.5, 31.10(8) or 31.13 (agreements about disclosure)" applies, in which
+case they need not file the written agreement (para 6.5(1)).
+
+[QA pd28-para3-9] r 31.5(1) was omitted on 6 April 2024. Since then r 31.5
+has not provided for an agreement between the parties that takes effect
+without the court. -/
+def consentOrderRequired (withinPara6_5_1Rules : Bool) : Bool := !withinPara6_5_1Rules
 
 /-! ## Para 7: failure to comply -/
 

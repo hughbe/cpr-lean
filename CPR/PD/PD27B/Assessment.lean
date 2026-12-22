@@ -24,9 +24,11 @@ the value of the claim:
   non-protocol vehicle costs.
 
 Points in the text of these sections: [QA pd27b-para3-1] (para 3.1(1)(d)
-defines "uplift application" for "this paragraph" only), [QA pd27b-para5-8]
-(para 5.8 cites para 5.6 for the further evidence filed under para 5.7) and
-[QA pd27b-para6-1] (para 6.1(1) omits "to").
+defines "uplift application" for "this paragraph" only), [QA pd27b-para3-17]
+(para 3.17(1)(d) cites para 3.19 for the certificate of recoverable benefits
+filed under para 3.18), [QA pd27b-para5-8] (para 5.8 cites para 5.6 for the
+further evidence filed under para 5.7) and [QA pd27b-para6-1] (para 6.1(1)
+omits "to").
 -/
 
 namespace CPR
@@ -379,7 +381,13 @@ structure AckContents where
   witnesses : Bool
   deriving DecidableEq, Repr
 
-/-- The acknowledgment contains what the section requires. -/
+/-- The acknowledgment contains what the section requires.
+
+Modelling choice: para 3.11(1) says the acknowledgment "must state whether
+the defendant— (a) disputes the amount of damages claimed; or (b) contends
+that the procedure in this section should not be used". The "or" is read as
+joining two questions, each of which the form answers, so a Section 3
+acknowledgment needs both `amount` and `procedure`. -/
 def AckContents.complete (s : Sec) (paperRequested upliftApplied : Bool) (a : AckContents) : Bool :=
   a.witnesses &&
     match s with
@@ -546,8 +554,12 @@ structure EvidenceItem where
   /-- (c) oral evidence at a hearing from the claimant or a witness of fact
   on value whose evidence is in the Court Pack (para 3.16(2)). -/
   permittedOral : Bool
-  /-- (d) a certificate of recoverable benefits filed and served under
-  para 3.18. -/
+  /-- (d) a certificate of recoverable benefits filed and served on the
+  claimant. The duty to file and serve the certificate is in para 3.18.
+
+  [QA pd27b-para3-17] Para 3.17(1)(d) reads "in accordance with paragraph
+  3.19"; para 3.19 disapplies r 27.9 and says nothing about the
+  certificate. -/
   certificate : Bool
   /-- (e) the court considers the evidence necessary to decide the claim. -/
   necessary : Bool

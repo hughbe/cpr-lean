@@ -179,13 +179,22 @@ def DraftClosed.mayDirect (necessary summaryConsidered : Bool) : DraftClosed →
   | .summary => necessary
   | .defence => necessary && summaryConsidered
 
-/-- r 82.23(1C): a draft closed defence is not a statement of case (nor is a
-draft closed summary). -/
+/-- r 82.23(1C): "A draft closed defence is not a statement of case."
+
+Modelling choice: r 82.23(1C) speaks only of the draft closed defence. The
+draft closed summary, which r 82.23(1A)(a) calls "a draft response
+document", is treated in the same way. -/
 def DraftClosed.isStatementOfCase (_ : DraftClosed) : Bool := false
 
 /-- r 82.23(1B)(a): disclosed only to the r 82.3(2) closed recipients. -/
 def DraftClosed.mayDisclose (_ : DraftClosed) (sos : SoSPosition) (r : Recipient) : Bool :=
   closedRecipient sos r
+
+/-- r 82.23(1B)(b): a draft closed summary or draft closed defence "shall not
+be relied upon other than in determining whether to make a declaration under
+section 6(2) of the Act". -/
+def DraftClosed.mayBeReliedOn (_ : DraftClosed) (determiningDeclaration : Bool) : Bool :=
+  determiningDeclaration
 
 /-- r 82.23(1): a directions hearing must be directed unless the application
 can be determined on the papers. [QA r82-23-1a-1c] On legislation.gov.uk the
@@ -355,7 +364,13 @@ def certificateCourt : Seised → FilingCourt
   | .highCourt | .countyCourt => .highCourt
   | .courtOfAppeal => .courtOfAppeal
 
-/-- r 82.31(4)–(5): the response timetable. -/
+/-- r 82.31(4)–(5): the response timetable.
+
+Modelling choice: r 82.31(4) requires the Secretary of State to "file, and
+serve upon the special advocate" the response within 28 days, and r 82.31(5)
+runs the special advocate's 28 days from "being served under paragraph (4)".
+The model uses one date, `sosResponded`, for the filing of the response and
+its service on the special advocate. -/
 structure CertificateReview where
   notified : Date
   /-- The Secretary of State's response: within 28 days of notification. -/
@@ -377,11 +392,33 @@ theorem certificate_exchange_bound (cal : Calendar) (r : CertificateReview) (h :
   have h2 := (withinDaysAfter_long cal (by decide) _ _).mp h.2
   omega
 
+/-- r 82.28(4), r 82.29(4), r 82.31(6): what the court does on or after
+receipt of the responses. Under r 82.28(4) the court "may" take one of the
+two courses; under rr 82.29(4) and 82.31(6) it "must".
+
+[QA r82-31-6-a-i] r 82.31(6)(a)(i) describes the hearing as one "to
+determine whether the certificate should be revoked". The application under
+r 82.31(1) is "to have a certificate issued under section 17(3)(e) of the
+Act set aside", and r 82.31(4)(a), (4)(b) and (5)(a) speak of "the setting
+aside of the certificate". "Revoked" is the word rr 82.28(4)(a)(i) and
+82.29(4)(a)(i) use of a declaration. Modelling choice: the hearing under
+r 82.31(6)(a)(i) determines whether the certificate should be set aside. -/
+inductive AfterResponses
+  /-- (a): directions for a hearing, with a date and time for written
+  evidence and submissions. -/
+  | directHearing
+  /-- (b): determine the issue without a hearing. -/
+  | determineWithoutHearing
+  deriving DecidableEq, Repr
+
 /-! ## r 82.32: appeals -/
 
 /-- r 82.32: Part 52 applies to the appeal subject to r 82.2, Section II of
-Part 82 (r 82.32(2)(b): "Section 2 of this Part"), and service of the
-appellant's notice on any special advocate. -/
+Part 82 and service of the appellant's notice on any special advocate.
+
+[QA r82-32-2-b] r 82.32(2)(b) reads "Section 2 of this Part". The Sections
+of Part 82 are numbered I to VI, and Section II is headed "General
+provisions". Modelling choice: "Section 2" is read as Section II. -/
 structure AppealModification where
   subjectTo82_2 : Bool
   subjectToSectionII : Bool
@@ -391,8 +428,11 @@ structure AppealModification where
 def AppealModification.complies (a : AppealModification) (saAppointed : Bool) : Bool :=
   a.subjectTo82_2 && a.subjectToSectionII && (!saAppointed || a.noticeServedOnSA)
 
-/-- Appeal proceedings are interpreted under the r 82.2 objective too. -/
-theorem appeal_objective : Part01.governingObjective (.interpretingRule 82) ≠ .standard := by
+/-- r 82.32(2)(a) makes the appeal subject to r 82.2. The rules of Part 82
+that apply on the appeal are interpreted under the objective as qualified by
+r 82.2, not under the unqualified r 1.1 objective. -/
+theorem appeal_objective :
+    Part01.governingObjective (.interpretingRule 82) = .subjectTo "82.2" := by
   decide
 
 end Part82

@@ -31,7 +31,7 @@ current on legislation.gov.uk to 14 December 2026. Point in the text:
   proceedings for order and detailed assessment"; the heading in the body is
   "Evidence in proceedings for order for detailed assessment", which matches
   para 4's subject, a claim "for an order for the detailed assessment of a
-  solicitor's bill of costs".
+  solicitor’s bill of costs".
 -/
 
 namespace CPR

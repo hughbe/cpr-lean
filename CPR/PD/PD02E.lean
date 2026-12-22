@@ -37,6 +37,9 @@ rule on applications for interim payments in Part 25 as substituted on
 * [QA pd02e-schedule-row1] Row 1 of the Schedule has "Limited to errors made
   by the court" in both columns. The first column, which names the work
   type, gives no work type (`WorkType.row1`).
+* [QA pd02e-schedule-row16] Row 16(b) ends "was made by a legal adviser"
+  with no full stop; every other restriction in the second column ends with
+  one.
 * [QA pd02e-schedule-row17] Row 17 ends "Limited to applications where all
   parties consent to the payment.”." with a closing quotation mark and a
   second full stop.
@@ -140,7 +143,8 @@ inductive WorkType
   | extendAllocationNotice
   /-- Row 15: a stay under r 26.5(3), or extending it under r 26.5(4). -/
   | stay
-  /-- Row 16: removing a stay. -/
+  /-- Row 16: removing a stay. [QA pd02e-schedule-row16] Row 16(b) has no
+  full stop. -/
   | removeStay
   /-- Row 17: interim payments (r 25.21). [QA pd02e-schedule-row17] -/
   | interimPayment

@@ -51,9 +51,14 @@ text:
   Parts 71 and 72", and para 9.1 cites only rr 71.2(2)(b)(ii) and
   72.3(1)(b)(ii). A County Court charging order application goes to the Civil
   National Business Centre under r 73.3(2) (`section2Venue`).
+* [QA pd70a-page-link] Above the line "This Practice Direction supplements
+  Parts 70, 71, 72, 73 and 89." the page prints a link whose only text is
+  "part70#id4541512". It is not part of the practice direction.
 
 The 7 days of para 4.4 are longer than 5 days, so every day counts
-(r 2.8(1)(b), (4)).
+(r 2.8(1)(b), (4)). Filing the certificate is an act done at the court
+office, so r 2.8(5) applies where the 7th day is a day on which the office
+is closed.
 -/
 
 namespace CPR
@@ -257,7 +262,8 @@ def OrderNotice.complete (m : Part70.OtherBodyMatter) (n : OrderNotice) : Bool :
 
 /-- Para 4.4: where the application concerns a conditional compromise and the
 applicant serves the notice, the certificate of service is filed within 7
-days of service. -/
+days of service. This counts days only; r 2.8(5) is applied separately
+through `Part02.inTimeAtCourtOffice`. -/
 abbrev certificateInTime (cal : Calendar) (served filed : Date) : Prop :=
   withinDaysAfter cal 7 served filed
 
@@ -445,12 +451,20 @@ abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
 /-- Para 4.4: notice of an application about a conditional compromise served
-on Monday 21 December 2026; the certificate of service is due by Monday
-28 December 2026 (a bank holiday counts in a 7-day period). -/
+on Monday 21 December 2026. The 7 days end on Monday 28 December 2026 (a
+bank holiday counts in a 7-day period), and Tuesday 29 December is outside
+them. -/
 example : certificateInTime ew (ymd 2026 12 21) (ymd 2026 12 28) := by decide
 example : ¬ certificateInTime ew (ymd 2026 12 21) (ymd 2026 12 29) := by decide
 example : (ymd 2026 12 21).weekday = .monday ∧ (ymd 2026 12 28).weekday = .monday ∧
     ew.isBankHoliday (ymd 2026 12 28) = true := by decide
+
+/-- r 2.8(5): the court office is closed on the bank holiday, so a
+certificate filed on Tuesday 29 December 2026, the next day on which the
+office is open, is in time. One filed on Wednesday 30 December is not. The
+office is taken to be open on business days. -/
+example : inTimeAtCourtOffice ew.isBusinessDay (ymd 2026 12 28) (ymd 2026 12 29) := by decide
+example : ¬ inTimeAtCourtOffice ew.isBusinessDay (ymd 2026 12 28) (ymd 2026 12 30) := by decide
 
 end PD70A
 end CPR

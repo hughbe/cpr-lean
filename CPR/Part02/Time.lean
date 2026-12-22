@@ -3,6 +3,13 @@ import CPR.Basic.Calendar
 /-!
 # CPR Part 2: time (rr 2.8–2.11)
 
+| Rule | Title | Status |
+|---|---|---|
+| 2.8 | Time | formalised: clear days ((2)–(3)), periods of 5 days or less ((4)), court office closed ((5)); the examples printed in (3) and (4) are checked in `CPR/Examples.lean` |
+| 2.9 | Dates for compliance to be calendar dates and to include time of day | structural (how orders and documents state a date; `lastDayWithin`, `lastDayBefore` and `earliestDayAfter` return calendar dates) |
+| 2.10 | Meaning of "month" in judgments, etc. | formalised in `CPR/Basic/Date.lean` (`Date.addMonths`, calendar months) |
+| 2.11 | Time limits may be varied by parties | formalised (`TimeLimit.variableByAgreement`) |
+
 r 2.8(2)–(3): a period expressed as a number of days is computed as *clear
 days*: the day on which the period begins is not counted, nor, where the end
 of the period is defined by reference to an event, the day of that event.
@@ -10,7 +17,7 @@ of the period is defined by reference to an event, the day of that event.
 r 2.8(4): where the period is 5 days or less and includes a Saturday, Sunday,
 Bank Holiday, Christmas Day or Good Friday, that day does not count.
 
-The rules phrase time limits in three forms, each of which we model as a
+The rules phrase time limits in three forms, each of which is modelled as a
 predicate saying whether doing the act on a given day complies:
 
 * `withinDaysAfter n e d`   "within n days after e" (e.g. r 7.4(1)(b))
@@ -22,8 +29,8 @@ Source check (14 Dec 2026): rr 2.8–2.11 on
 13 Dec 2026) and on the justice.gov.uk page have no differences of substance.
 On both, r 2.8(5) opens "When the period specified" ("When" substituted for
 "Where" by S.I. 2025/893, 1 Oct 2025), and the r 2.11 note cites r 28.3 as
-covering the fast track and intermediate track (S.I. 2023/572). The rest of Part 2 and its source check are in
-`CPR/Part02/Interpretation.lean`.
+covering the fast track and intermediate track (S.I. 2023/572). The rest of
+Part 2 and its source check are in `CPR/Part02/Interpretation.lean`.
 -/
 
 namespace CPR

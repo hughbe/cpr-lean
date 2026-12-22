@@ -1,7 +1,7 @@
 import CPR.Part02.Time
 
 /-!
-# CPR Part 19: parties and group litigation (Sections I–II, rr 19.1–19.13)
+# CPR Part 19: parties and group litigation (rr 19.1–19.13)
 
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/19>
 (the definitive text, up to date to 14 Dec 2026), compared with
@@ -316,13 +316,13 @@ abbrev courtMayChange (p : Proposal) : Prop :=
 /-! ### Consequences of r 19.6 -/
 
 /-- **After the end of the limitation period, a new party may be added only
-if one of the r 19.6 conditions holds**: either the period was current when
-the proceedings were started and the claim cannot properly be carried on
-without the new party (r 19.6(3)(b)), or the original party has died or
-become bankrupt with their interest or liability passing to the new party
-(r 19.6(3)(c)); or, in a personal injury claim, the court gives a r 19.6(4)
-direction. The mistake ground (r 19.6(3)(a)) is not available for an
-addition. -/
+if the r 19.6 conditions hold.** The period must have been current when the
+proceedings were started (r 19.6(2)(a)), and in addition either the claim
+cannot properly be carried on without the new party (r 19.6(3)(b)) or the
+original party has died or become bankrupt and their interest or liability
+has passed to the new party (r 19.6(3)(c)). The alternative, in a personal
+injury claim, is a r 19.6(4) direction. The mistake ground (r 19.6(3)(a)) is
+not available for an addition. -/
 theorem add_after_limitation (p : Proposal) (l : Limitation)
     (hadd : p.change = .add) (hl : p.limitation = some l)
     (hexp : l.lastDay.num < p.orderDate.num) (h : p.courtMayChange) :
@@ -688,7 +688,14 @@ unless the court otherwise directs. -/
 def judgmentBinds (courtOtherwise : Bool) (_p : RepresentedPerson) : Bool := !courtOtherwise
 
 /-- r 19.8(4)(b) / r 19.9(7)(b): enforcement by or against a represented
-person who is not a party needs the court's permission. -/
+person who is not a party needs the court's permission.
+
+Modelling choice: the opening words "Unless the court otherwise directs"
+govern both sub-paragraphs. `courtOtherwise` here records a direction that
+displaces sub-paragraph (b), so that no permission is needed. It is a
+separate input from the `courtOtherwise` of `judgmentBinds`, which records a
+direction that displaces sub-paragraph (a). The function does not test
+whether the judgment binds the person. -/
 def mayEnforce (courtOtherwise : Bool) (p : RepresentedPerson) (permission : Bool) : Bool :=
   courtOtherwise || p.isParty || permission
 

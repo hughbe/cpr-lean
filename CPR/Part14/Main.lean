@@ -34,8 +34,10 @@ admission made under the RTA Small Claims Protocol is governed by r 14.3
 `Part14.Withdrawal`.
 
 Note on "the time for admitting": the current Part 14 sets **no** period
-within which an admission must be made (the former r 14.2 "14 days after
-service of the particulars of claim" is not in the substituted text). The
+within which an admission must be made. The former r 14.2 ("Period for
+making an admission"), which allowed "14 days after service of the
+particulars" or, where no particulars were to follow, "14 days after service
+of the claim form", is not in the substituted text. The
 only 14-day period in the Part is r 14.6(5) (request for re-determination),
 which is formalised below. Money is in pence throughout.
 

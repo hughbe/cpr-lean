@@ -52,9 +52,14 @@ the Division's name as defined in r 57A.1 (S.I. 2026/817, from 1 October
   10.11.2001) and 6 (S.I. 2007/2974) are cited nowhere in the text; the
   definitions that cited them were removed with paras 2(d) and 2(f).
 * [QA pd49a-para18] Para 18 numbers its two sub-paragraphs "(a)" and "(b)";
-  every other paragraph of the practice direction numbers them "(1)",
-  "(2)".
+  paras 4, 5, 7 to 10, 12 to 15 and 26 number theirs "(1)", "(2)".
 * [QA pd49a-para14-1] Para 14(1) has no full stop.
+* [QA pd49a-para5-2-b] Para 5(2)(b) says a claim form issued in a County
+  Court hearing centre is "issued out of a county court office". Since
+  22 April 2014 there is a single County Court (`IssuingCourt.office`).
+* [QA pd49a-para1-punctuation] The last definition in para 1 ends with a
+  semicolon, and para 2(e), the last item of its list that is not omitted,
+  has no punctuation.
 
 Time: the only period in the practice direction is "as soon as reasonably
 practicable" (para 5(3)), which has no fixed length.
@@ -174,7 +179,8 @@ inductive IssuingCourt
   of the Business and Property Division (para 5(2)(a)). -/
   | highCourt
   /-- A County Court hearing centre: issued out of a county court office
-  (para 5(2)(b)). -/
+  (para 5(2)(b)). [QA pd49a-para5-2-b] The words are "a county court
+  office", in lower case. -/
   | countyCourt
   deriving DecidableEq, Repr
 
@@ -281,7 +287,12 @@ def claimFormPermitted (a : Application2006) (k : ClaimFormKind) : Bool :=
   !mustUsePart7 a || k == .part7
 
 /-- Para 18(b): an application under s 1132 needs no notice to the person
-against whom the order is sought. -/
+against whom the order is sought.
+
+Modelling choice: the function returns `true` for every other application.
+The practice direction does not itself say that notice is needed in those
+cases. Paras 8 to 10 and 12 to 14 require named persons to be notified
+(`personToNotify`), and the rules on service apply to the rest. -/
 def noticeToRespondentNeeded : Application2006 → Bool
   | .s1132 => false
   | _ => true

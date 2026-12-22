@@ -61,6 +61,13 @@ r 25.1(1)(o) is the power to direct a party to file accounts, as para
 * [QA pd44-para4-2] In the table in para 4.2, the entry for "Claimant’s/
   Defendant’s costs in case/application" reads "is awarded costs at the end
   the proceedings"; the word "of" is missing.
+* [QA pd44-para4-2-costs-in-case] In the same entry, the second sentence
+  says that where another party is awarded costs at the end, "the party in
+  whose favour the final costs order is made is not liable to pay the costs
+  of any other party" in respect of that part. It does not say whether that
+  party recovers its own costs of that part. See `CostsOrder.recovers`.
+* [QA pd44-para2-11-5] Para 2.11(5) ends "not to the client" with no full
+  stop.
 * [QA pd44-lsc] Paras 9.5(3)(b), 9.8 and 10.1 refer to an "LSC funded
   client" and to "the LSC". The Legal Services Commission was abolished on
   1 April 2013 by s 38 of the Legal Aid, Sentencing and Punishment of
@@ -125,7 +132,10 @@ theorem vatClaimable_le (vat p : Nat) : vatClaimable vat p ≤ vat := by
   simpa using this
 
 /-- Paras 2.12–2.14 and 2.11: the facts about the costs or the item that
-decide whether VAT may be included. -/
+decide whether VAT may be included.
+
+[QA pd44-para2-11-5] Para 2.11(5) ends "not to the client" with no full
+stop. -/
 structure VatItem where
   /-- 2.12: the work was done by a litigant in person. -/
   litigantInPerson : Bool
@@ -168,6 +178,10 @@ def apportion (changeDay : Date) (work : List (Date × Nat)) : Nat × Nat :=
 /-- **Para 2.10**: a party may apply to vary a detailed assessment for a
 change in the rate of VAT only before the final costs certificate is
 issued.
+
+Modelling choice: dates are whole days. A change of rate on the day the
+assessment concludes is within para 2.10, and a change or an application on
+the day the certificate is issued is not.
 
 [QA pd44-para2-10] The heading before para 2.10 says "detailed settlement".
 -/
@@ -249,6 +263,16 @@ inductive CostsOrder
 which the order relates ([QA pd44-para4-2] for the missing "of" in the
 table), given the party (if any) awarded costs at the end
 of the proceedings. `none` means that each party bears its own costs of that
+part.
+
+Modelling choice: under "Claimant's/Defendant's costs in case/application",
+where another party is awarded costs at the end, the model gives the costs
+of that part to no one.
+
+[QA pd44-para4-2-costs-in-case] The table says for that case only that "the
+party in whose favour the final costs order is made is not liable to pay
+the costs of any other party" in respect of that part. It does not say
+whether the party awarded costs at the end recovers its own costs of that
 part. -/
 def CostsOrder.recovers : CostsOrder → Option Party → Option Party
   | .inAnyEvent p, _ => some p
@@ -269,8 +293,10 @@ theorem reserved_is_costs_in_case (final : Option Party) :
 theorem in_any_event (p : Party) (f g : Option Party) :
     (CostsOrder.inAnyEvent p).recovers f = (CostsOrder.inAnyEvent p).recovers g := rfl
 
-/-- A party with its "costs in the case" never has to pay the other side's
-costs of that part, even if the other side wins at the end. -/
+/-- In the model, a party with its "costs in the case" never has to pay the
+other side's costs of that part, even if the other side wins at the end.
+This follows from the modelling choice in `CostsOrder.recovers`
+[QA pd44-para4-2-costs-in-case]. -/
 theorem party_costs_in_case_never_pays (p : Party) (final : Option Party) :
     (CostsOrder.partyCostsInCase p).recovers final ≠ some p.other := by
   unfold CostsOrder.recovers

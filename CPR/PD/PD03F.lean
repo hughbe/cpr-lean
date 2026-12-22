@@ -20,7 +20,7 @@ guidance: it gives no party a right and sets no time limit.
 |-------|-------------------------------------------------------------|--------|
 | 1–2   | Source of the guidance; who appoints an Advocate to the Court | formalised (para 2: who appoints) |
 | 3     | When the court may seek an Advocate to the Court            | formalised |
-| 4     | The role: represents no one; law, not evidence              | formalised (the refusal of representation in para 4 as a bar) |
+| 4     | The role: represents no one; law, not evidence              | formalised (the refusal of representation as a bar; what the advocate is normally instructed to do) |
 | 5–8   | Five situations distinguished, and what the court does in each | formalised |
 | 9     | The court's request to the Attorney General                 | formalised (contents of the request) |
 | 10    | The Attorney General's decision; withdrawal                 | structural |
@@ -34,6 +34,9 @@ Counts: 6 formalised, 0 partial, 1 structural, 0 omitted.
   Service (CAFCASS)". The body established by s 11 of the Criminal Justice
   and Court Services Act 2000 is the Children and Family Court Advisory and
   Support Service (`Appointer.cafcass`).
+* [QA pd03f-para5-a] Para 5(a) reads "where the court believe that the
+  department may wish to be represented"; para 5(c) has "where the court
+  believes".
 * [QA pd03f-addresses] The address block after para 12 gives the Attorney
   General's Office at "5-8 The Sanctuary, London SW1P 3JS" and the Office of
   the Official Solicitor at "Victory House, 30-34 Kingsway, London WC2B 6EX"
@@ -72,15 +75,31 @@ structure Circumstances where
   /-- Para 4: the only reason is that a defendant in criminal proceedings
   refuses representation. -/
   onlyBecauseDefendantRefusesRepresentation : Bool
-  /-- Para 4: the help wanted is with the law and its application to the
-  facts, not leading evidence, cross-examining or investigating facts. -/
-  lawNotFacts : Bool
   deriving DecidableEq, Repr
 
 /-- Paras 3–4: the court may properly seek the assistance of an Advocate to
 the Court. -/
 def Circumstances.maySeek (c : Circumstances) : Bool :=
-  c.dangerOfUnarguedPoint && !c.onlyBecauseDefendantRefusesRepresentation && c.lawNotFacts
+  c.dangerOfUnarguedPoint && !c.onlyBecauseDefendantRefusesRepresentation
+
+/-- Para 4: what an advocate might be asked to do. -/
+inductive Task
+  /-- Give assistance on the relevant law and its application to the facts. -/
+  | assistOnLaw
+  | leadEvidence
+  | crossExamineWitnesses
+  | investigateFacts
+  deriving DecidableEq, Repr
+
+/-- Para 4: an Advocate to the Court assists on the law and its application
+to the facts, and "will not normally be instructed to lead evidence,
+cross-examine witnesses, or investigate the facts". The word is "normally":
+para 12 lets the court give the Official Solicitor directions "to obtain
+documents, conduct investigations and enquiries", so this is the usual
+position and not a bar. -/
+def Task.normallyInstructed : Task → Bool
+  | .assistOnLaw => true
+  | _ => false
 
 /-- Para 4: a criminal defendant's refusal of representation is never on its
 own a reason to seek an Advocate to the Court. -/
@@ -99,7 +118,8 @@ theorem needs_danger (c : Circumstances) (h : c.dangerOfUnarguedPoint = false) :
 /-- Para 5: the five situations distinguished from those where an Advocate to
 the Court is appropriate. -/
 inductive Situation
-  /-- (a) a point of law affecting an unrepresented government department. -/
+  /-- (a) a point of law affecting an unrepresented government department.
+  [QA pd03f-para5-a] Para 5(a) prints "the court believe". -/
   | departmentUnrepresented
   /-- (b) the Attorney General intervenes as guardian of the public interest. -/
   | attorneyIntervenes
@@ -152,10 +172,10 @@ def Situation.represents : Situation → Represents
   | .unrepresentedCriminalDefendant => .prosecution
   | .sentencingAppealFacts => .prosecution
 
-/-- Paras 4–8: an Advocate to the Court represents no one, while in each of
-the five para 5 situations the advocate represents someone (`represents`
-is total), so none of them is an Advocate to the Court. Each situation has
-its own response. -/
+/-- Paras 6–8 give each of the five situations in para 5 its own response:
+`response` is injective. In each situation the advocate who appears acts
+for someone (`represents`), and an Advocate to the Court represents no one
+(para 4). -/
 theorem responses_distinct (s t : Situation) (h : s.response = t.response) : s = t := by
   cases s <;> cases t <;> first | rfl | cases h
 
@@ -177,15 +197,23 @@ structure Request where
   papers : Bool
   deriving DecidableEq, Repr
 
-/-- Para 9: the request meets every requirement of para 9. Para 9 says
-"ordinarily" in writing; para 12 allows telephone requests to the Official
-Solicitor or CAFCASS in cases of extreme urgency. -/
+/-- Para 9: the request has everything para 9 asks for. Para 9 says the
+request "should ordinarily be made in writing and be accompanied by the
+papers"; para 12 allows telephone requests in cases of extreme urgency.
+
+Modelling choice: "ordinarily" is read as a requirement whose only stated
+exception is the telephone request of para 12. That sentence stands under
+the heading "Requests to the Official Solicitor or CAFCASS", so the
+exception is given to those requests only. The papers are required with a
+written request. Para 9 tells the court to consider whether written
+submissions would be enough; `writtenOrOral` records that the request says
+which is wanted. -/
 def Request.complete (r : Request) (extremeUrgencyToOSOrCafcass : Bool) : Bool :=
   r.circumstances && r.pointOfLaw && r.natureOfAssistance && r.writtenOrOral
     && (r.inWriting || extremeUrgencyToOSOrCafcass) && (r.papers || !r.inWriting)
 
-/-- A telephone request to the Attorney General is never complete under
-para 9. -/
+/-- On that reading, a request to the Attorney General that is not in
+writing is not complete under para 9. -/
 theorem attorney_needs_writing (r : Request) (h : r.inWriting = false) :
     r.complete false = false := by
   simp [Request.complete, h]

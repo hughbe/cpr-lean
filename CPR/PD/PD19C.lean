@@ -16,17 +16,20 @@ through `CPR/Part19/DerivativeAndGroup.lean`.
 [QA pd19c-duplicate] This page is the text of the derivative claims
 practice direction as it stood before 6 April 2023. justice.gov.uk also
 serves "Practice Direction 19A – Derivative Claims" (`CPR/PD/PD19A.lean`),
-which carries paras 1, 5, 6 and 7 of this page as its paras 1 to 4, with the
+whose paras 1 to 4 correspond to paras 1, 5, 6 and 7 of this page, with the
 rule numbers in force since 6 April 2023 and the Business and Property
-Division in place of the Chancery Division. The remaining paragraphs of this
-page are now rules, or spent:
+Division in place of the Chancery Division. PD 19A para 1 gives the scope by
+reference to r 19.14(1), and PD 19A para 4 has only the second sentence of
+para 7, as a statement about "The order under rule 19.20". The remaining
+provisions of this page are now rules, or spent:
 
 | PD 19C | Now |
 |--------|-----|
 | para 2(1) | r 19.14(2) (claim form headed "Derivative Claim") |
-| para 2(2) | r 19.19(2) (the same words) |
+| para 2(2) | r 19.19(2) (the same words without "as the case requires") |
 | para 3    | r 19.15(8)(b) |
 | para 4    | r 19.15(4)(a) ("a notice in the prescribed form") |
+| para 7, first sentence | r 19.20 |
 | para 8    | spent (claims begun before 1 October 2007) |
 
 The model below states what each paragraph says, and the theorems show
@@ -53,9 +56,12 @@ r 12 (6 April 2023). Para 6(1) assigns High Court applications to the
 Chancery Division; since 1 October 2026 claims are in the Business and
 Property Division (S.I. 2026/817), and PD 19A para 3(1) assigns them to an
 Insolvency and Companies List of that Division. Para 6(2) refers to "a county
-court". These points show that the page is the superseded text; they are
-recorded together as [QA pd19c-duplicate], which asks for the page to be
-withdrawn.
+court". Para 4 says that the form to be sent to the company "is set out at
+the end of this practice direction"; the page ends with para 8 and the link
+"Derivative claims (PDF, 123 KB)", which para 8(2) gives as the former
+r 19.9, and prints no form. These points show that the
+page is the superseded text; they are recorded together as
+[QA pd19c-duplicate], which asks for the page to be withdrawn.
 -/
 
 namespace CPR
@@ -67,12 +73,14 @@ open Date Part02 Calendar Part19.Derivative
 
 /-- Para 1(a)–(b): the practice direction applies to derivative claims,
 under Chapter 1 of Part 11 of the Companies Act 2006 or otherwise, and to
-applications to continue or take them over, but not to claims pursuant to an
-order under s 996. This is the scope of r 19.14(1). -/
+applications for permission to continue or take them over, but not to claims
+in pursuance of an order under s 996. r 19.14(1) applies to the same
+derivative claims and makes the same exclusion. -/
 def applies (c : Claim) : Bool := !c.underS996Order
 
-/-- Para 1 and PD 19A para 1 cover the same claims: both exclude exactly the
-s 996 claims. -/
+/-- Para 1 applies to a claim exactly when the claim is not made in pursuance
+of an order under s 996. PD 19A para 1 takes its scope from r 19.14(1), and
+r 19.14(1)(b) excludes the same claims. -/
 theorem applies_iff (c : Claim) : applies c = true ↔ c.underS996Order = false := by
   simp [applies]
 
@@ -91,9 +99,10 @@ theorem started_iff (c : Claim) (h : applies c = true) :
   have h' : c.underS996Order = false := by simpa [applies] using h
   simp [properlyStarted, headingOk, h']
 
-/-- Para 2(2) and r 19.19(2): where the claimant seeks an indemnity for
-costs, the request should be stated in the permission application, the
-claim form, or both, "as the case requires". -/
+/-- Para 2(2): where the claimant seeks an order that the company or other
+body indemnify the claimant against liability for costs, "this should be
+stated in the permission application or claim form or both, as the case
+requires". r 19.19(2) has the same words without "as the case requires". -/
 structure IndemnityRequest where
   /-- What the indemnity is to cover (r 19.19(1)). -/
   scope : IndemnityScope
@@ -167,7 +176,8 @@ def formFor : Body → FormVersion
 
 /-- Para 5: whether the company will normally be allowed the costs of a
 submission or attendance. A company that participates without an invitation
-is not normally allowed those costs. PD 19A para 2 has the same words, with "rule 19.15(9)" for "rule 19.9A(9)". -/
+is not normally allowed those costs. PD 19A para 2 has the same words, with
+"rule 19.15(9)" for "rule 19.9A(9)". -/
 def costsNotNormallyExcluded (participated invited : Bool) : Bool := !participated || invited
 
 theorem volunteer_no_costs : costsNotNormallyExcluded true false = false := rfl
@@ -198,7 +208,11 @@ def judgeFor : Court → Judge
 /-- Para 7: the court may, as a condition of permission to continue or take
 over a derivative claim, order that the claim not be discontinued, settled
 or compromised without its permission. The power arises only on granting
-permission, as under r 19.20. -/
+permission, as under r 19.20. The second sentence of para 7 says that such a
+condition may be appropriate where a future proposal to discontinue or settle
+might not come to the attention of members who might have an interest in
+taking over the claim; PD 19A para 4 says the same of an order under
+r 19.20. -/
 abbrev mayImposeCondition (permissionGranted : Bool) : Prop :=
   mayRestrictSettlement permissionGranted
 

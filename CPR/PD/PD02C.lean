@@ -13,17 +13,18 @@ read from legislation.gov.uk (SI 1998/3132, up to date to 14 Dec 2026).
 
 | Para    | Subject                                                       | Status |
 |---------|---------------------------------------------------------------|--------|
-| 1       | Scope: proceedings in the County Court                         | formalised |
+| 1       | Scope: proceedings in the County Court                         | structural |
 | 2       | A claim may be started in any hearing centre unless otherwise provided | formalised |
 | 3.1     | Claims that must be started at a particular centre; wrong centre | formalised |
 | 3.2     | Part 7 money claims: Civil National Business Centre, Production Centre, Money Claim Online | formalised |
 | 3.3     | Companies Acts and LLP Act 2000 proceedings                   | formalised |
 | 3.4     | Time orders under s 129 Consumer Credit Act 1974              | formalised |
 | 3.5     | Mental Health Act 1983 applications                           | formalised |
-| 4       | Sending a claim to a more appropriate centre; Court Finder     | formalised (4.1); 4.2 structural |
+| 4(1)    | Sending a claim to a more appropriate centre                   | formalised |
+| 4.2     | Court Finder tool                                              | structural |
 | 5.1–5.3 | Where applications in existing claims are made                 | formalised |
 
-Counts: 8 formalised, 0 partial, 1 structural, 0 omitted.
+Counts: 8 formalised, 0 partial, 2 structural, 0 omitted.
 
 ## Source check
 
@@ -33,6 +34,8 @@ PD 2C cites Part 7 and Practice Direction 7B. Practice Direction 7B is
 considers appropriate (`Part02.mayDealWithCaseAt`); PD 2C governs where
 proceedings are started, not where they are dealt with. Points in the text:
 
+* [QA pd02c-para3-3] Para 3.3 consists of a single sub-paragraph numbered
+  "(1)"; there is no sub-paragraph (2).
 * [QA pd02c-para3-4] Para 3.4 refers to a time order under "section
   129(1)(b) or 129(1)(ba) of the Consumer Credit Act 2006". Section 129 is
   in the Consumer Credit Act 1974; para (ba) was inserted into it by the
@@ -58,8 +61,9 @@ inductive ClaimKind
   | productionCentre
   /-- Para 3.2(3): a Part 7 claim to be issued through Money Claim Online. -/
   | moneyClaimOnline
-  /-- Para 3.3: County Court proceedings under the Companies Acts or the
-  Limited Liability Partnerships Act 2000. -/
+  /-- Para 3.3(1): County Court proceedings under the Companies Acts or the
+  Limited Liability Partnerships Act 2000. [QA pd02c-para3-3] Para 3.3 has
+  a sub-paragraph (1) and no other. -/
   | companies
   /-- [QA pd02c-para3-4] Para 3.4: a claim by a debtor or hirer for a time
   order under s 129(1)(b) or (ba) of the Consumer Credit Act 1974. -/
@@ -102,7 +106,8 @@ structure Facts where
   s29Centre : String
   deriving DecidableEq, Repr
 
-/-- Paras 2 and 3: whether starting the proceedings at `p` complies. -/
+/-- Paras 2 and 3: whether starting the proceedings at `p` complies. The
+centres of paras 3.3 to 3.5 are given by name, as `Place.hearingCentre`. -/
 def Facts.correctPlace (f : Facts) (p : Place) : Bool :=
   match f.kind, p with
   | .part7Money, .cnbc => true

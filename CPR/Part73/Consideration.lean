@@ -214,8 +214,9 @@ theorem hearingObjection_iff (cal : Calendar) (hearing objected : Date) :
     hearingObjectionInTime cal hearing objected ↔ objected.num + 8 ≤ hearing.num :=
   atLeastDaysBefore_long cal (by decide) hearing objected
 
-/-- On the hearing track, a creditor who serves on the last permitted day
-leaves each person served 14 clear days in which to object. -/
+/-- On the hearing track, where service is in time under r 73.7(5), the last
+day for an objection (8 days before the hearing) is the 14th day after
+service or later. -/
 theorem hearing_track_objection_window (cal : Calendar) (hearing served : Date)
     (h : hearingServiceInTime cal hearing served) :
     served.num + 14 ≤ (hearing - 8).num := by

@@ -17,8 +17,10 @@ lake env lean scripts/CheckAxioms.lean # confirm only the standard axioms are us
 ## Files
 
 - One folder per Part: `CPR/PartNN/` (two digits: `Part01`, `Part57A`,
-  `Part63A`). Main file `CPR/PartNN/Main.lean`; split into more files only if
-  it passes ~800 lines, and then each file must type-check on its own.
+  `Part63A`). Main file `CPR/PartNN/Main.lean` (Parts 2, 6, 7, 10, 12 and 15
+  have named files such as `CPR/Part02/Time.lean` and no `Main.lean`); split
+  into more files only if it passes ~800 lines, and then each file must
+  type-check on its own.
 - Every module is imported by `CPR.lean`.
 - Namespace `CPR.PartNN` (e.g. `namespace CPR` / `namespace Part36`).
 
@@ -116,7 +118,8 @@ Practice directions follow the rules above, with these differences.
 - `CPR.Basic.Date`: `Date` (`.num : Nat` day number), `Date.ofYMD y m d`,
   `d + n`, `d - n`, `.succ`, `.pred`, `.toYMD`, `.year/.month/.day`,
   `.weekday : Weekday`, `.isWeekend`, `.addMonths n` (corresponding-date
-  rule), `Date.daysInMonth`, `Date.isLeapYear`.
+  rule), `.lastDayOfMonthsBeginning n` ("*n* months beginning with" a day),
+  `Date.daysInMonth`, `Date.isLeapYear`.
 - `CPR.Basic.Calendar`: `Calendar` (`isBankHoliday`), `Calendar.englandWales`,
   `Calendar.noHolidays`, `cal.isBusinessDay`, `cal.nthBusinessDayAfter n d`,
   `cal.nextBusinessDayAfter d` (both `Option Date`), `Calendar.findAfter`,
@@ -144,4 +147,4 @@ Practice directions follow the rules above, with these differences.
   (with `aosDeadline`, `defenceDeadline`, `mayObtainDefaultJudgment`).
 
 Reuse these and the types of other Parts (e.g. `CPR.Track`,
-`Part12.Claim`, `Part02.lastDayBefore_sound`) instead of redefining them.
+`Part12.Claim`, `Part23.lastDayBefore_sound`) instead of redefining them.

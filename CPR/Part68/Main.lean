@@ -20,6 +20,22 @@ There are no differences in the rule text. justice.gov.uk adds a footnote on the
 [QA b3-part68]. Both sites print r 68.2(3) as "(3) ) If the court is
 considering …", with a second closing bracket [QA r68-2-3].
 
+justice.gov.uk prints above the Part the notice "PLEASE NOTE PART 68 is not
+effective until such time as section 6 Retained EU Law (Revocation and
+Reform) Act 2023 might be brought into force."; legislation.gov.uk prints no
+such notice.
+
+## Points in the official text
+
+* Sections 6A to 6C of the 2018 Act [QA part68-ss6a-6c-not-in-force]: the
+  Part gives the procedure for references under ss 6A and 6B and for notices
+  under s 6C. Those sections are to be inserted in the 2018 Act by s 6 of
+  the Retained EU Law (Revocation and Reform) Act 2023. legislation.gov.uk
+  marks that section "Prospective" ("S. 6 not in force at Royal Assent, see
+  s. 22(3)") and has no page for s 6A of the 2018 Act. Part 68 itself is in
+  force from 1 October 2024 (S.I. 2024/839, r 1(1)). The model follows the
+  rules as they would operate with ss 6A to 6C in force (`Reference`).
+
 "The Act" is the European Union (Withdrawal) Act 2018; "the law officers
 listed in section 6C(2)" are not enumerated in the rules and are modelled
 as an abstract set.
@@ -28,7 +44,7 @@ as an abstract set.
 |---|---|---|
 | r 68.1 | Interpretation | structural |
 | r 68.2 | Application to County Court / High Court to refer (s 6A) | formalised |
-| r 68.3 | References to the Court of Appeal (s 6A) | formalised (contents, 14-day submissions, paper/oral decision, listing) |
+| r 68.3 | References to the Court of Appeal (s 6A) | formalised (contents, 14-day submissions, paper/oral decision, listing); (9) directions for the oral hearing and (10) sending the decision are not modelled |
 | r 68.4 | Submissions by any person | structural (any person may submit; weight a discretion) |
 | r 68.5 | Interventions after acceptance | formalised |
 | r 68.6 | References by law officers (s 6B) | formalised |
@@ -97,7 +113,9 @@ abbrev CourtSteps.ok (considering referred : Bool) (s : CourtSteps) : Prop :=
 
 /-! ## r 68.3: s 6A references in the Court of Appeal -/
 
-/-- The timeline and procedure of a s 6A reference. -/
+/-- The timeline and procedure of a s 6A reference. Section 6A is not in
+force [QA part68-ss6a-6c-not-in-force]; the structure records what the rule
+requires of a reference once one can be made. -/
 structure Reference where
   cal : Calendar
   /-- (1) the reference is made when filed with the Court of Appeal. -/

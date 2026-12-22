@@ -178,7 +178,9 @@ as a parameter. -/
 def ewOfficeOpen (d : Date) : Bool := Calendar.englandWales.isBusinessDay d
 
 /-- For a decision on Friday 1 March 2024 with no direction, the last day is
-Friday 22 March 2024, and filing on Saturday 23 March is late. -/
+Friday 22 March 2024, and filing on Saturday 23 March or on Monday 25 March
+is late (the office was open on the last day, so r 2.8(5) gives no extra
+time). -/
 def exampleNotice (filed : Date) : AppellantsNotice :=
   { decisionDate := Date.ofYMD 2024 3 1, lowerCourtPeriod := none, specialPeriod := none,
     appealCourtExtension := none, agreedExtension := none, filed := filed,
@@ -187,6 +189,8 @@ def exampleNotice (filed : Date) : AppellantsNotice :=
 example : (exampleNotice (Date.ofYMD 2024 3 22)).lastDay Calendar.englandWales
     = Date.ofYMD 2024 3 22 := by decide
 example : (exampleNotice (Date.ofYMD 2024 3 22)).inTime Calendar.englandWales ewOfficeOpen := by
+  decide
+example : ¬ (exampleNotice (Date.ofYMD 2024 3 23)).inTime Calendar.englandWales ewOfficeOpen := by
   decide
 example : ¬ (exampleNotice (Date.ofYMD 2024 3 25)).inTime Calendar.englandWales ewOfficeOpen := by
   decide
@@ -428,7 +432,11 @@ lower court. -/
 def partiesMayAgreeExtension : Bool := false
 
 /-- r 52.15A: a defendant in contempt proceedings may apply to extend the
-r 52.3A(1) time (structural: the power is r 3.1(2)(a)'s). -/
+r 52.3A(1) time (structural: the power is r 3.1(2)(a)'s).
+
+[QA r52-15a] The rule says "the time set out at rule 52.3A(1)(a) and (b)".
+r 52.3A(1)(a) names the court to which the application for permission must
+be made and sets no time; the only time is the 28 days in r 52.3A(1)(b). -/
 def mayApplyToExtendContemptTime (isDefendant : Bool) : Bool := isDefendant
 
 /-! ## r 52.16: stay -/
@@ -505,7 +513,10 @@ otherwise. -/
 def costsLimitHearing (courtOrdersHearing : Bool) : Bool := courtOrdersHearing
 
 /-- r 52.19A: an appeal in an Aarhus Convention claim to which rr 46.26–46.28
-apply. -/
+apply.
+
+[QA part52-contents] The contents table of Part 52 has no entry for
+r 52.19A on either site. -/
 structure AarhusAppeal where
   /-- (2)(a): the costs would be prohibitively expensive for a party who was
   a claimant (having regard, by (3), to financial support provided or likely

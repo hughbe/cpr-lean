@@ -10,6 +10,16 @@ type-checks on its own.
 
 "Rule" means a rule of the Insolvency (England and Wales) Rules 2016
 ("IR 2016"); "the Act" is the Insolvency Act 1986 (para 1.1(1)–(2)).
+
+Business days: the practice direction does not define "business day". For
+company insolvency s 251 of the Act defines it as any day other than a
+Saturday, a Sunday, Christmas Day, Good Friday or a day which is a bank
+holiday in any part of Great Britain, and IR 2016 r 1.2 applies that
+definition to the Rules as they relate to Parts A1 to 7 of the Act. Each
+definition below that counts business days takes the calendar as an
+argument. `Calendar.englandWales`, used in the examples, has the England
+and Wales bank holidays only; the example periods contain no day that is a
+bank holiday in Scotland alone.
 -/
 
 namespace CPR
@@ -289,7 +299,10 @@ theorem company_alone_not_entertained : RescissionApplicant.companyAlone.enterta
 
 /-- Para 9.10.2 (IR 2016 r 12.59(3)): an application to rescind is in time if
 made within five business days after the day of the order. The days are
-clear days and, being five, only business days count. -/
+clear days and, being five, only business days count. Rule 12.59(3) is a
+rule relating to Parts A1 to 7 of the Act, so "business day" has the s 251
+meaning and `cal` should treat a bank holiday in any part of Great Britain
+as a non-business day. -/
 abbrev rescissionInTime (cal : Calendar) (order applied : Date) : Prop :=
   withinDaysAfter cal 5 order applied
 
@@ -324,12 +337,20 @@ def RescissionApplication.proper (a : RescissionApplication) : Bool :=
 
 /-- Para 9.10.4: who normally pays the costs of an unsuccessful application:
 the creditor or contributory making or joining in it, so that the costs do
-not fall on the general body of creditors through the company. -/
-def unsuccessfulCostsPayer : RescissionApplicant → Option RescissionApplicant
-  | .creditor => some .creditor
-  | .contributory => some .contributory
-  | .companyJointly => some .companyJointly
-  | _ => none
+not fall on the general body of creditors through the company. On a joint
+application the payer is whichever of a creditor or a contributory joined
+with the company, so both are listed; the company is never the payer. -/
+def unsuccessfulCostsPayers : RescissionApplicant → List RescissionApplicant
+  | .creditor => [.creditor]
+  | .contributory => [.contributory]
+  | .companyJointly => [.creditor, .contributory]
+  | _ => []
+
+/-- Para 9.10.4: the company is never among those normally ordered to pay. -/
+theorem company_never_pays (a : RescissionApplicant) :
+    RescissionApplicant.companyJointly ∉ unsuccessfulCostsPayers a ∧
+      RescissionApplicant.companyAlone ∉ unsuccessfulCostsPayers a := by
+  cases a <;> simp [unsuccessfulCostsPayers]
 
 /-! ## Para 9.11: validation orders (s 127) -/
 
@@ -473,8 +494,18 @@ def OfficerMatter.officerMayDeal : OfficerMatter → Bool
 theorem long_directions_to_judge : (OfficerMatter.directionsHearing 45 true).officerMayDeal = false :=
   rfl
 
-/-- Para 10.3 (with r 12.32): the official receiver gives any incumbent
-office-holder 14 days' written notice of a transfer application.
+/-- Para 10.2: outside the Royal Courts of Justice the para 10.1 applications
+are made to a judge: in a district registry to a District Judge Sitting in
+a District Registry, and in the County Court to a District Judge. -/
+def officerDealsOutsideRCJ : Bool := false
+
+/-- Para 10.3: the official receiver "must comply with rule 12.32 and give
+any incumbent office-holder 14 days' written notice" of a transfer
+application. IR 2016 r 12.32(1)–(2) requires the application to be
+accompanied by the official receiver's report, which states either that the
+petitioner (or the debtor in debt relief order proceedings) consents or that
+that person has had at least 14 days' notice. The notice to an incumbent
+office-holder is a requirement of the practice direction alone.
 
 Modelling choice: 14 clear days (r 2.8(3)) before the day the application
 is made. Being more than 5, every day counts. -/
@@ -547,9 +578,17 @@ def orderAtFirstHearing (p : ContributoryPetition) (contraryOrder : Bool) : Bool
   | _ => false
 
 /-- Para 22.6: the company may apply for an order (without notice if urgent)
-where the petition objects to the standard form. -/
+where the petition "objects to a validation order in the standard form". A
+petitioner who consents only to a modified form also objects to the standard
+form (para 22.3), so both stances are within the paragraph. -/
 def companyMayApply (p : ContributoryPetition) : Bool :=
-  p.stance == some .objects
+  p.stance == some .objects || p.stance == some .consentsModified
+
+/-- Para 22.6 does not apply where the petitioner consents to the standard
+form. -/
+theorem consent_standard_no_company_application (p : ContributoryPetition)
+    (h : p.stance = some .consentsStandard) : companyMayApply p = false := by
+  simp [companyMayApply, h]
 
 /-- Para 22.4: a petitioner who consented and changes their mind before the
 first hearing must notify the respondents, and may apply on notice. -/

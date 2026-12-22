@@ -13,7 +13,8 @@ Five Parts of the CPR set out a closed material procedure:
   (rr 79.15–79.30);
 * Part 80: Terrorism Prevention and Investigation Measures Act 2011 and Part 2
   of the National Security Act 2023, Section 4 (rr 80.13–80.30);
-* Part 82: Justice and Security Act 2013, Section II (rr 82.1–82.18);
+* Part 82: Justice and Security Act 2013, Sections I and II
+  (rr 82.1–82.18);
 * Part 88: Counter-Terrorism and Security Act 2015, Section IV
   (rr 88.16–88.33).
 
@@ -61,9 +62,11 @@ courts) and imports this module for the rest.
 | `part5RuleApplies` | r 76.34 | r 79.30 | r 80.30 | r 82.18 | r 88.33 |
 | `AppealCourt` | rr 76.12, 76.16 | — | rr 80.8, 80.12, 80.14 | — | — |
 
-A dash means that the Part has no rule in the same terms; that Part's own
-file models its rule. Where the shared rules differ in wording without
-differing in substance, the docstring below records the difference.
+A dash means that the Part has no rule in the same terms, or that its rule
+is stated for that Part's own persons or test (for example r 79.26(5) and
+r 82.14(10), which correspond to r 76.29(8)); that Part's own file models
+its rule. Where the shared rules differ in wording without differing in
+substance, the docstring below records the difference.
 
 The persons differ from Part to Part: the Secretary of State and the
 "relevant party" in Parts 76, 80 and 88; "the appropriate Minister" (the
@@ -692,8 +695,11 @@ structure IssueFacts where
   /-- (2)(b) (r 79.21(1)(b)(i), r 79.26(1)(b)(i)): the court has previously
   considered the same or substantially the same objection or material ... -/
   previouslyConsidered : Bool
-  /-- ... and is satisfied that it would be just to decide without a hearing
-  (r 79.21(1)(b)(ii): "to uphold or dismiss that objection"). -/
+  /-- ... and is satisfied that it would be just "to uphold that objection
+  or to give permission without a hearing" (rr 76.29(2)(b), 80.25(2)(b);
+  r 88.28(2)(b): "to give permission or uphold the objection";
+  r 79.26(1)(b)(ii): "to give permission"). Only r 79.21(1)(b)(ii) extends
+  to dismissing the objection: "to uphold or dismiss that objection". -/
   justWithoutHearing : Bool
   /-- (2)(c) (r 79.21(1)(c), r 79.26(1)(c)): the Secretary of State
   (appropriate Minister) and the special advocate consent to a decision

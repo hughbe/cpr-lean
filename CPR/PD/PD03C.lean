@@ -18,7 +18,7 @@ read from legislation.gov.uk (SI 1998/3132, up to date to 14 Dec 2026).
 |----------|----------------------------------------------------------------|--------|
 | 1        | Scope; the TWM duties in rr 3.3(9), 3.4(6), 23.12, 52.20(6)    | formalised (linked to `Part03.twmDuties`, `Part23.ApplicationOrder`, `Part52.TWMOrder`) |
 | 2.1–2.9  | Limited civil restraint orders                                 | formalised |
-| 3.1–3.11 | Extended civil restraint orders                                | formalised |
+| 3.1–3.11 | Extended civil restraint orders                                 | formalised (whether a claim or application concerns a matter related to the proceedings, para 3.2(1), is an input) |
 | 4.1–4.11 | General civil restraint orders                                 | formalised |
 | 5.1–5.3  | Applications by other parties; Part 23; specimen orders        | formalised |
 | Forms    | N19, N19A, N19B                                                | structural |
@@ -162,6 +162,13 @@ inductive Courts
 /-- Paras 2.2(1), 3.2(1)(a)–(c), 4.2(1)(a)–(c): where the restraint
 applies, unless the court otherwise orders.
 
+An extended order restrains only claims and applications "concerning any
+matter involving or relating to or touching upon or leading to the
+proceedings in which the order is made" (para 3.2(1)); a general order
+restrains "any claim" and "any application" (para 4.2(1)). This function
+gives the courts only; whether a step is within the subject matter
+restrained is the `restrained` input of `automaticallyDisposed`.
+
 [QA pd03c-para4-2] For a general order made by a Designated Civil Judge
 para 4.2(1)(c) says "the County Court identified in the order". There is one
 County Court, so this is read as the County Court, as for an extended order
@@ -250,13 +257,19 @@ Modelling choice: 3 years from the day the order is made is read as 36
 months by the corresponding-date rule (`Date.addMonths`). -/
 def withinThreeYears (made ends : Date) : Bool := decide (ends.num ≤ (made.addMonths 36).num)
 
-/-- Paras 2.9, 3.9, 4.9: the duration is of the right kind for the order. -/
+/-- Paras 2.9, 3.9, 4.9: the duration is of the right kind for the order.
+A limited order lasts for the proceedings "unless the court otherwise
+orders" (para 2.9(2)), so the court may give it a specified period, and
+para 2.9 sets no maximum. An extended or general order must be for a
+specified period of not more than 3 years. -/
 def durationOk (k : Kind) (made : Date) : Duration → Bool
   | .forTheProceedings => k == .limited
-  | .specified ends => k != .limited && withinThreeYears made ends
+  | .specified ends => k == .limited || withinThreeYears made ends
 
-/-- Paras 3.10, 4.10: an extension may not exceed 3 years on any occasion;
-it runs from the end of the current period. -/
+/-- Paras 3.10, 4.10: an extension may not exceed 3 years on any occasion.
+
+Modelling choice: the extension is measured from the end of the current
+period; paras 3.10 and 4.10 do not say from when it runs. -/
 def extensionOk (currentEnd newEnd : Date) : Bool := withinThreeYears currentEnd newEnd
 
 /-! ## Para 5: general -/
@@ -289,6 +302,12 @@ abbrev ymd := Date.ofYMD
 not beyond. -/
 example : durationOk .extended (ymd 2027 3 15) (.specified (ymd 2030 3 15)) = true := by decide
 example : durationOk .extended (ymd 2027 3 15) (.specified (ymd 2030 3 16)) = false := by decide
+
+/-- Para 2.9(2): where the court otherwise orders, a limited order may have
+a specified period; an extended order may not last for "the duration of the
+proceedings". -/
+example : durationOk .limited (ymd 2027 3 15) (.specified (ymd 2031 3 15)) = true ∧
+    durationOk .extended (ymd 2027 3 15) .forTheProceedings = false := by decide
 
 /-- An order made on 29 February 2028 may run to 28 February 2031 (there is
 no 29 February 2031). -/

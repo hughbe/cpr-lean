@@ -43,6 +43,10 @@ conditions to be disregarded.
   1981".
 * r 72.3(1)(b)(ii) [QA r72-3-1-b-ii]: "section 2 of Practice Direction 70",
   meaning Section II of Practice Direction 70A (`IssueCourt.perPD70Section2`).
+* r 72.6(2) [QA r72-6-2-creditor]: the bank or building society must
+  disclose "to the court and the creditor"; paragraphs (3) and (4) of the
+  same rule, and the rest of the Part, say "the judgment creditor", the term
+  r 70.1(2)(a) defines for Parts 70 to 73 (`AccountDisclosure`).
 * r 72.9 heading [QA part72-contents-r72-9]: the body heading reads "Effect
   of final third party order"; the contents entry reads "Effect of final
   third party debt order", the Part's own term (r 72.2(1)) (`Discharge`).
@@ -228,7 +232,8 @@ structure InterimOrder where
   /-- The amount remaining due under the judgment (r 72.4(3)(a)). -/
   remainingDue : Nat
   /-- The creditor's fixed costs of the application as specified in PD 72
-  (r 72.4(3)(b)). -/
+  (r 72.4(3)(b)). PD 72 para 2 specifies the amount that r 45.23 would allow
+  if the whole balance of the judgment debt were recovered. -/
   fixedCosts : Nat
   /-- When copies were served on the third party, if they have been. -/
   servedOnThirdParty : Option Date
@@ -401,7 +406,9 @@ structure AccountFacts where
   balanceAtService : Nat
   deriving DecidableEq, Repr
 
-/-- What the bank's disclosure for one account states (r 72.6(2)). -/
+/-- What the bank's disclosure for one account states (r 72.6(2)). The
+disclosure is made "to the court and the creditor", meaning the judgment
+creditor [QA r72-6-2-creditor]. -/
 structure AccountDisclosure where
   /-- The account number (r 72.6(2)(a)). -/
   number : Bool
@@ -718,17 +725,19 @@ private abbrev ew := Calendar.englandWales
 private abbrev ymd := Date.ofYMD
 
 /-- An interim order made on Monday 14 December 2026 for £5,000 remaining due
-plus £110 fixed costs. The hearing is fixed for Tuesday 12 January 2027 (29
-days later), the third party is served on Wednesday 16 December 2026 and the
+plus £98.50 fixed costs (PD 72 para 2; PD 45 Table 7 allows £98.50 under
+r 45.23 on the making of a final third party debt order where £150 or more
+is recovered). The hearing is fixed for Tuesday 12 January 2027 (29 days
+later), the third party is served on Wednesday 16 December 2026 and the
 debtor on Thursday 24 December 2026. -/
 private def ex : InterimOrder :=
   { madeOn := ymd 2026 12 14, hearing := ymd 2027 1 12
-    remainingDue := 500000, fixedCosts := 11000
+    remainingDue := 500000, fixedCosts := 9850
     servedOnThirdParty := some (ymd 2026 12 16)
     servedOnDebtor := some (ymd 2026 12 24) }
 
-/-- r 72.4(3): the bank must retain £5,110. -/
-example : ex.amountToRetain = 511000 := rfl
+/-- r 72.4(3): the bank must retain £5,098.50. -/
+example : ex.amountToRetain = 509850 := rfl
 
 /-- r 72.4(5): 12 January 2027 is the earliest valid hearing date (28 clear
 days: 15 December – 11 January). -/
@@ -741,7 +750,7 @@ example : ex.servedInTime ew := by decide
 
 /-- r 72.5(1)(b)(i): serving the debtor on Wednesday 23 December 2026 (only 6
 clear days after the third party) would be too early. -/
-example : ¬ (InterimOrder.mk (ymd 2026 12 14) (ymd 2027 1 12) 500000 11000
+example : ¬ (InterimOrder.mk (ymd 2026 12 14) (ymd 2027 1 12) 500000 9850
     (some (ymd 2026 12 16)) (some (ymd 2026 12 23))).debtorServedInTime ew := by
   decide
 
@@ -754,8 +763,9 @@ example : Part02.lastDayBefore ew 21 (ymd 2027 1 12) = some (ymd 2026 12 21) := 
 £5,500. -/
 example : ex.paymentPermitted 0 (ymd 2026 12 15) 550000 100000 = true := by decide
 example : ex.paymentPermitted 0 (ymd 2026 12 17) 550000 100000 = false := by decide
-/-- It may still pay £390, leaving exactly £5,110. -/
-example : ex.paymentPermitted 0 (ymd 2026 12 17) 550000 39000 = true := by decide
+/-- It may still pay £401.50, leaving exactly £5,098.50. -/
+example : ex.paymentPermitted 0 (ymd 2026 12 17) 550000 40150 = true := by decide
+example : ex.paymentPermitted 0 (ymd 2026 12 17) 550000 40151 = false := by decide
 
 /-- r 72.6: served Wednesday 16 December 2026, the bank must disclose by
 Wednesday 23 December 2026. -/
@@ -779,9 +789,9 @@ time for the 12 January hearing; one filed on Friday 8 January is not. -/
 example : certificateInTime ew (ymd 2027 1 12) true (.filedOn (ymd 2027 1 7)) := by decide
 example : ¬ certificateInTime ew (ymd 2027 1 12) true (.filedOn (ymd 2027 1 8)) := by decide
 
-/-- r 72.11: of £300 recovered, with costs of £110, £110 goes to the costs
-and £190 reduces the judgment debt. -/
-example : allocate 30000 11000 false = (11000, 19000) := rfl
+/-- r 72.11: of £300 recovered, with costs of £98.50, £98.50 goes to the
+costs and £201.50 reduces the judgment debt. -/
+example : allocate 30000 9850 false = (9850, 20150) := rfl
 
 end Examples
 

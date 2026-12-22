@@ -18,8 +18,42 @@ differences are presentational only [QA b3-part88]:
   sentence case.
 * r 88.33 ends with a stray closing quotation mark (".”") on justice.gov.uk.
 * r 88.28(3)(a): legislation.gov.uk shows an ellipsis after "the date on
-  which" for words omitted by S.I. 2015/877; justice.gov.uk prints the
-  amended text without them. The wording is otherwise identical.
+  which" for the words "the relevant person or", omitted by S.I. 2015/877
+  r 9(d)(ii); justice.gov.uk prints the amended text without them.
+* r 88.7(2)(b): justice.gov.uk runs a footnote marker into the text
+  ("defendants)1").
+
+Both sites share these points in the official text:
+* [QA r88-7-2-a] r 88.7(2)(a) disapplies "rule 8.1(3) (court may order claim
+  to continue as if claimant had not used Part 8 procedure)". Since
+  1 October 2022 (S.I. 2022/783) that power is r 8.1(4); r 8.1(3) is about
+  County Court hearing centres (see `part8Disapplied`).
+* [QA r88-3-b] r 88.3(b) describes a reference under para 3(1) of Sch 2 to
+  the Act as a "reference of the imposition of measures imposed without
+  permission". Para 3(1) requires the Secretary of State to refer "the
+  imposition of the order"; "measures" is the word of r 80.3(b) and the
+  Terrorism Prevention and Investigation Measures Act 2011 (see
+  `Section2Proceeding`).
+* [QA r88-8-3-a-ii] r 88.8(3)(a)(ii) speaks of a notice under s 9 of the
+  Act "imposing any or all of the permitted conditions". Section 11(2)(d) of
+  the Act speaks of "the permitted obligations" imposed "by a notice under
+  section 9" (see `ReviewClaimForm`).
+* [QA r88-13-1] r 88.13(1) speaks of "the court’s powers under section
+  11(3) or (5) of the Act". The court's powers on a review are in s 11(4)
+  and (6); s 11(3) requires the court to apply judicial review principles
+  and s 11(5) requires it, if it exercises neither power under s 11(4), to
+  decide that the TEO continues in force (see `Response`).
+* [QA r88-15-3] r 88.15(3) excuses the parties to an appeal to the Court of
+  Appeal from "paragraphs 3(3), 7.2 and 27 of Practice Direction 52C".
+  Para 3(3) of that practice direction provides for filing by an appellant
+  who is not legally represented; the list of documents to be provided with
+  the appellant's notice is para 3(4) (see `pd52CParagraphsDisapplied`).
+* [QA r88-20-1-c] The bracket opened in r 88.20(1)(c) is not closed.
+* [QA r88-28-6-8] r 88.28(6)–(8) speak of "sensitive material".
+* [QA r88-32-5-part88-contents] r 88.32(5) and the contents entry for
+  r 88.32 speak of the "Secretary of State or relevant person". The contents
+  entry for r 88.8 reads "Review applications"; the heading over the rule
+  reads "Review application".
 
 "TEO" is a temporary exclusion order under the Counter-Terrorism and
 Security Act 2015 ("the Act").
@@ -117,7 +151,13 @@ theorem nondisclosure_prevails (s : Step) (h : s.disclosesContrary = true) :
 
 /-! ## Section II: rr 88.3–88.14 -/
 
-/-- r 88.3: the proceedings covered by Section II. -/
+/-- r 88.3: the proceedings covered by Section II.
+
+[QA r88-3-b] r 88.3(b) describes the reference as a "reference of the
+imposition of measures imposed without permission". What is referred under
+para 3(1) of Sch 2 to the Act is "the imposition of the order", a TEO, as
+the heading of r 88.5 ("Reference of TEO imposed without permission") and
+r 88.22(1)(b) ("reference of urgent TEO imposed without permission") say. -/
 inductive Section2Proceeding
   /-- (a) application under s 3(1)(b) of the Act for permission to impose a TEO. -/
   | permissionApplication
@@ -154,7 +194,16 @@ filed (true if there was nothing to file). -/
 abbrev SoSFiling.complete (f : SoSFiling) : Prop :=
   f.statementOfReasons = true ∧ f.knownRelevantMaterial = true ∧ f.writtenSubmissions = true
 
-/-- r 88.7(2): the Part 8 rules that do not apply to a review application. -/
+/-- r 88.7(2): the Part 8 rules that do not apply to a review application,
+as r 88.7(2) lists them.
+
+[QA r88-7-2-a] r 88.7(2)(a) reads "rule 8.1(3) (court may order claim to
+continue as if claimant had not used Part 8 procedure)". r 8.1 was
+substituted from 1 October 2022 by S.I. 2022/783. The power the bracket
+describes is r 8.1(4); r 8.1(3) provides that in the County Court a Part 8
+claim "may be made at any County Court hearing centre". The list is modelled
+as written, so it does not disapply r 8.1(4)
+(`continuation_power_not_disapplied`). -/
 def part8Disapplied : List String := ["8.1(3)", "8.2A", "8.4", "8.5", "8.6", "8.8"]
 
 /-- r 88.7(1)–(2): whether a Part 8 rule applies to a review application. -/
@@ -164,7 +213,19 @@ def part8Applies (rule : String) : Bool := !part8Disapplied.contains rule
 the consequence of not filing one (r 8.4) does not. -/
 example : part8Applies "8.3" = true ∧ part8Applies "8.4" = false := by decide
 
-/-- r 88.8: the review claim form and what is filed with it. -/
+/-- [QA r88-7-2-a] As written, r 88.7(2) disapplies r 8.1(3) (County Court
+hearing centres) and leaves r 8.1(4), the power to order the claim to
+continue as if the Part 8 procedure had not been used, applying to a review
+application. -/
+theorem continuation_power_not_disapplied :
+    part8Applies "8.1(3)" = false ∧ part8Applies "8.1(4)" = true := by decide
+
+/-- r 88.8: the review claim form and what is filed with it.
+
+[QA r88-8-3-a-ii] r 88.8(3)(a)(ii) calls what a s 9 notice imposes "the
+permitted conditions"; s 11(2)(d) and (6) of the Act call them "permitted
+obligations". The field `section9Notice` is the notice under s 9 either
+way. -/
 structure ReviewClaimForm where
   /-- (2)(a) details of the decision to be reviewed. -/
   decisionDetails : Bool
@@ -183,7 +244,7 @@ structure ReviewClaimForm where
 
 /-- r 88.8(2)–(3).
 
-Modelling choice: r 88.8(3)(a) joins (i) and (ii) with "or"; we read it as
+Modelling choice: r 88.8(3)(a) joins (i) and (ii) with "or"; it is read as
 requiring the s 4 notice, or, where the review concerns a s 9 notice
 imposing conditions, that s 9 notice. -/
 abbrev ReviewClaimForm.complete (c : ReviewClaimForm) : Prop :=
@@ -208,7 +269,8 @@ theorem directionsHearingInWindow_iff (cal : Calendar) (i h : Date) :
     withinDaysAfter_long cal (by decide : 5 < 28)]
   omega
 
-/-- The window is never empty: it always has 14 possible dates. -/
+/-- The window is never empty: its first and last days, the 15th and the
+28th day after issue, are always in it. -/
 theorem directions_window_nonempty (cal : Calendar) (i : Date) :
     directionsHearingInWindow cal i (i + 15) ∧ directionsHearingInWindow cal i (i + 28) := by
   simp only [directionsHearingInWindow_iff, add_num]; omega
@@ -234,10 +296,21 @@ inductive DirectionTopic
   | orderAndTimeOfFiling
   deriving DecidableEq, Repr
 
-/-- r 88.13(1)–(4), (8): the Secretary of State's response. -/
+/-- r 88.13(1)–(4): the Secretary of State's response. r 88.13(8) (an
+application under r 88.27 where the Secretary of State objects to serving
+the further information sought under paragraph (5)) has no field here.
+
+[QA r88-13-1] r 88.13(1) applies where the Secretary of State intends to
+oppose the exercise of "the court’s powers under section 11(3) or (5) of the
+Act". Neither subsection confers a power: the powers to quash, and to give
+directions, are in s 11(4) (review of a decision within s 11(2)(a) to (c))
+and s 11(6) (review of a decision within s 11(2)(d)).
+
+Modelling choice: `opposes` records an intention to oppose the exercise of
+the powers in s 11(4) or (6). -/
 structure Response where
   /-- (1) the Secretary of State intends to oppose the exercise of the
-  court's powers under s 11(3) or (5). -/
+  court's powers on the review (r 88.13(1) cites "section 11(3) or (5)"). -/
   opposes : Bool
   /-- (2)–(3) the Secretary of State objects to disclosure of the grounds and
   evidence to the TEO subject and their legal representative. -/
@@ -281,7 +354,11 @@ structure FurtherInfoApplication where
   proportionate : Bool
   deriving DecidableEq, Repr
 
-/-- r 88.13(7): when the power to order further information exists. -/
+/-- r 88.13(7): when the power to order further information exists.
+
+Modelling choice: r 88.13(7) gives the power "on an application under
+paragraph (5)"; an application that does not set out the two matters
+r 88.13(6) requires is treated as not founding the power. -/
 abbrev furtherInformationPower (a : FurtherInfoApplication) : Prop :=
   a.byTEOSubjectOrSA = true ∧ a.statesInformation = true ∧ a.statesNecessity = true ∧
     a.necessary = true ∧ a.proportionate = true
@@ -305,8 +382,11 @@ inductive EvidenceStep
   | closedMaterialToSA
   deriving DecidableEq, Repr
 
-/-- r 88.14(2)–(4): closed material goes to the special advocate, never to
-the TEO subject, unless the r 88.27 application fails (see r 88.28(7)). -/
+/-- r 88.14(2)–(4): whether the step involves service on the TEO subject.
+Closed material is served on the special advocate (r 88.14(4)) and not on
+the TEO subject. Where the court does not give permission to withhold it,
+r 88.28(7)(a) still does not require the Secretary of State to serve it; the
+consequences of not serving are in r 88.28(7)(b). -/
 def EvidenceStep.servedOnSubject : EvidenceStep → Bool
   | .subjectEvidence => false
   | .soSFurtherEvidence => true
@@ -318,7 +398,14 @@ def EvidenceStep.servedOnSubject : EvidenceStep → Bool
 /-- r 88.15(2): the Part 52 rules that do not apply to TEO appeals. -/
 def part52Disapplied : List String := ["52.12(1)", "52.13"]
 
-/-- r 88.15(3): the paragraphs of PD 52C the parties need not comply with. -/
+/-- r 88.15(3): the paragraphs of PD 52C the parties need not comply with.
+The list records the rule as written.
+
+[QA r88-15-3] Para 3(3) of Practice Direction 52C provides for how an
+appellant who is not legally represented files the appellant's notice. The
+documents that an appellant must provide with the appellant's notice are
+listed in para 3(4). Para 28(1)(c) of the practice direction cites that list
+as "paragraph 3(3)(a) to (e) and (g)". -/
 def pd52CParagraphsDisapplied : List String := ["3(3)", "7.2", "27"]
 
 /-- r 88.15(1): Part 52 applies to TEO appeals subject to r 88.2, Section IV
@@ -461,17 +548,17 @@ and `ClosedMaterial.no_reliance_without_sa`; r 88.27(2):
 r 88.28(1)–(2): `ClosedMaterial.IssueFacts.mustFixHearing`, with
 `ClosedMaterial.sa_heard_orally` (a first, contested, non-consensual
 objection is always heard); (3) `ClosedMaterial.nonChallengeNoticeInTime`
-("no later than the end of 14 days after"), with
+("no later than the end of— (a) 14 days after the date on which …"), with
 `ClosedMaterial.nonChallengeNoticeInTime_default`; (5)
 `ClosedMaterial.mayAttendObjectionHearing`; (6)
 `ClosedMaterial.SummaryDirection`; (8)
 `ClosedMaterial.permissionToWithhold`.
 
 [QA r88-28-6-8] Modelling choice: r 88.28(6)–(8) speak of permission to
-withhold "sensitive material". Part 88 does not define that term (it is the term of Part 82 and
-the Justice and Security Act 2013); everywhere else, including r 88.27 and
-r 88.28(1)(b), Part 88 speaks of closed material. We read "sensitive
-material" in r 88.28(6)–(8) as closed material. -/
+withhold "sensitive material". Part 88 does not define that term (it is the
+term of Part 82 and the Justice and Security Act 2013); everywhere else,
+including r 88.27 and r 88.28(1)(b), Part 88 speaks of closed material.
+"Sensitive material" in r 88.28(6)–(8) is read as closed material. -/
 
 /-- r 88.28(8) leaves no discretion: a national security ground alone
 compels permission. -/

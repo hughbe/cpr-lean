@@ -31,16 +31,16 @@ Counts: 11 formalised, 0 partial, 1 structural, 0 omitted.
 
 ## Source check
 
-The rules cited in the practice direction (Part 1, Part 22, rr 32.14, 35.4,
-35.6, 35.9, 35.12, 35.15 and 45.62(2)(b)) are current on legislation.gov.uk
-to 14 December 2026. The protocol definitions in para 2.6(3) are not on
+The rules cited in the practice direction (Part 22, rr 32.14, 35.4, 35.6,
+35.9, 35.12, 35.15 and 45.62(2)(b)) are current on legislation.gov.uk to
+14 December 2026. The protocol definitions in para 2.6(3) are not on
 legislation.gov.uk and are compared only with r 35.4(3G). Points in the
 text:
 
 * [QA pd35-para2-6-2] Para 2.6(2) refers to "an expert not listed in rule
   35.4(3C)(a) to (d) or (3C)(b)(i) to (iv)". r 35.4(3C) has no paragraphs
   (a) to (d) listing experts. The list for soft tissue injury claims is the
-  unnumbered list (i) to (iv) at the end of r 35.4(3B); since S.I. 2021/196
+  list (i) to (iv) at the end of r 35.4(3B); since S.I. 2021/196
   r 7(a) (31 May 2021) r 35.4(3C)(b)(i) to (iv) is the list for whiplash
   claims. See `furtherReportItem`.
 * [QA pd35-para2-6] In para 2.6(1A)(c) "a fixed costs medical report" is not
@@ -271,8 +271,9 @@ structure InformationDocument where
 def InformationDocument.sufficient (d : InformationDocument) : Bool :=
   d.facts && d.tests && d.experiments && d.assumptions
 
-/-- Para 4 presupposes a r 35.9 direction: one party has access to
-information not reasonably available to the other. -/
+/-- Para 4 applies to a document served under a r 35.9 direction. No such
+direction can be given where the information is reasonably available to the
+other party, even if the first party has access to it. -/
 theorem para4_needs_direction : ¬ mayDirectInformation true true := by
   rintro ⟨-, h⟩; cases h
 

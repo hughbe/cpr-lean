@@ -57,7 +57,9 @@ are current on legislation.gov.uk to 14 December 2026. Points in the text:
 * [QA pd57aa-slips] Para 1.3 reads "paragraph 1 .1" and "BPD DRS" (the term
   defined in r 57A.1(b) is "BPD DR"; "BPD DRS" also appears in paras 5.1
   and 5.2 and the para 5 heading); para 1.4 names "Chapters I and •Il of
-  Part I of the Competition Act 1998"; para 2.5(1) has a double comma.
+  Part I of the Competition Act 1998"; para 2.5(1) has a double comma;
+  para 3.2 says "a county court hearing centre" where paras 4.1 and 4.2 say
+  "County Court hearing centre", and its last item ends with a semicolon.
 * [QA pd57aa-contents] The contents table gives no title for para 1, and
   names para 4 "Business and Property work in the district registries and
   the County Court" where the body heading is "Business and Property work in

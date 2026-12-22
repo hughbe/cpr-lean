@@ -26,11 +26,12 @@ not import Main) so that it type-checks on its own.
 | r 31.22 | formalised: (1)(a)–(c), (2), (3), (4) |
 | r 31.23 | formalised: (1); (2) omitted (S.I. 2012/2208), the permission requirement now in r 81.3(5)(b) |
 
-Source check (14 Dec 2026, legislation.gov.uk current to 14 Dec 2026): see
-the `## Source check` section of `CPR/Part31/Main.lean`. In this file's rules
-justice.gov.uk still prints r 31.23(2), omitted since 1.10.2012
-([QA r31-23-2]), and lacks the S.I. 2026/817 wording in r 31.17(5)(a) and
-r 31.19(3) ([QA r31-17-5-a-r31-19-3]).
+## Source check
+
+The `## Source check` section of `CPR/Part31/Main.lean` covers the whole
+Part. In the rules of this file, justice.gov.uk still prints r 31.23(2),
+omitted since 1.10.2012 ([QA r31-23-2]), and lacks the S.I. 2026/817 wording
+in r 31.17(5)(a) and r 31.19(3) ([QA r31-17-5-a-r31-19-3]).
 -/
 
 namespace CPR
@@ -162,9 +163,14 @@ theorem statutory_preaction_requires_all (a : PreActionApplication) (o : Bool)
 
 /-! ## r 31.19: withholding disclosure or inspection -/
 
-/-- r 31.19(1)–(2), (7): an application without notice for permission to
-withhold disclosure on the ground that disclosure would damage the public
-interest. -/
+/-- r 31.19(1)–(2), (7): an application without notice for an order
+permitting the applicant to withhold disclosure of a document on the ground
+that disclosure would damage the public interest.
+
+[QA r31-19-1] r 31.19(1) reads "an order permitting him to withhold
+disclosure". S.I. 2026/817 r 10 replaced the masculine pronouns in the rest
+of Part 31, including r 31.19(3), and left this one. This affects the
+wording only. -/
 structure PublicInterestApplication where
   /-- r 31.19(7): supported by evidence. -/
   supportedByEvidence : Bool
@@ -207,8 +213,8 @@ theorem withholding_needs_grounds (w : WithholdingClaim) (h : w.groundsStated = 
   rintro ⟨-, h', -⟩; simp_all
 
 /-- r 31.19(5), (7): a party may apply to the court to decide whether a
-claim to withhold disclosure or inspection should be upheld; the
-application must be supported by evidence. (r 31.19(6): the court may
+claim made under r 31.19(3) (a claim to withhold inspection) should be
+upheld; the application must be supported by evidence. (r 31.19(6): the court may
 require production and invite representations; r 31.19(8): other rules of
 law on public interest withholding are preserved; both structural.) -/
 abbrev mayApplyToChallenge (claimMade supportedByEvidence : Bool) : Prop :=

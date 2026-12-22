@@ -84,7 +84,7 @@ served on 14 December 2026 contains every amendment shown on
 legislation.gov.uk (despite its 2023 footer), so the two texts do not differ
 in substance.
 Cosmetic differences [QA b3-part46]: "district judge" in lower case,
-"sub-sections", "(a )£5,000" spacing in rr 46.26 and 46.28, and footnote
+"sub-sections", "(a )" spacing in rr 46.26(2) and 46.28(1), and footnote
 numbers run into Act years.
 Recent amendments, all modelled: r 46.2(3) (rr 19.4, 20.7 disapplied for
 joinder for costs only), S.I. 2025/893 r 8, 1 October 2025; r 46.7(1) and

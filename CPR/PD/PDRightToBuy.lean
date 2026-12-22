@@ -62,6 +62,10 @@ application. Points in the text:
   single County Court since 22 April 2014, and s 42(1) concerns proceedings
   that an enactment requires to be in the High Court; the general power to
   transfer is s 42(2) (`TransferPower`).
+* [QA pdrighttobuy-para5-1] Para 5.1(v) reads "the transfer of any claim",
+  with no destination and no paragraph number. Items (ii) and (iii) cover
+  the transfers of paras 2.2 and 3, and the transfer of a new claim under
+  para 4.2 has no other item (`Event`).
 -/
 
 namespace CPR
@@ -189,7 +193,12 @@ theorem cited_power_not_other_step : citedPower ≠ .otherStep := by decide
 /-! ## Para 5: notification and register -/
 
 /-- Para 5.1: the events that the claimant's solicitors notify to Tandem
-Law, with the parties' names and the address of the property. -/
+Law, with the parties' names and the address of the property.
+
+[QA pdrighttobuy-para5-1] Item (v) is printed as "the transfer of any
+claim". The constructor `otherTransfer` stands for a transfer that is not
+within items (ii) and (iii), which includes the transfer of a new claim
+under para 4.2. -/
 inductive Event
   | assignment          -- (i)
   | transferHighCourt   -- (ii)

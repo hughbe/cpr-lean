@@ -39,7 +39,8 @@ As at 14 December 2026,
 2026"; its outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4),
 inserting rr 77.1A(c) and 77.2A, which do not touch Part 48. The rule text
 is the same on the justice.gov.uk page apart from typography (single quotes;
-footnote numbers run into Act years, "Insolvency Act 19862")
+superscript footnote numbers after "Insolvency Act 1986" and
+"Pneumoconiosis etc. (Workers’ Compensation) Act 1979")
 [QA b3-part48], so there are no differences of substance. Part 48 has not
 been amended since its substitution by S.I. 2013/262.
 
@@ -300,17 +301,34 @@ theorem cutOff_general (rd : RelevantDates) :
     cutOff rd .general = some (Date.ofYMD 2013 4 1) ∧
       cutOffInsurance rd .general = some (Date.ofYMD 2013 4 1) := ⟨rfl, rfl⟩
 
-/-- **r 48.2(1)(a)–(b)**: nothing made on or after the cut-off for the
-proceedings is a pre-commencement funding arrangement. The cut-off must
-exist (the relevant section must be in force for the proceedings). -/
+/-- **r 48.2(1)(a)(i)–(ii), (b)(i)–(ii)**: a conditional fee agreement
+entered into, or an insurance policy taken out, on or after the cut-off for
+the proceedings is not a pre-commencement funding arrangement, whatever
+services were provided under the agreement. The cut-off must exist (the
+relevant section must be in force for the proceedings). -/
 theorem not_preCommencement_after_cutOff (rd : RelevantDates) (c : Category) (a : Arrangement)
     (d co : Date)
-    (ha : (a = .cfa d true none ∨ a = .cfa d false none) ∧ cutOff rd c = some co ∨
+    (ha : (∃ b s, a = .cfa d b s) ∧ cutOff rd c = some co ∨
       a = .insurance d ∧ cutOffInsurance rd c = some co)
     (hd : co.num ≤ d.num) :
     isPreCommencement rd c a = false := by
-  rcases ha with ⟨rfl | rfl, h⟩ | ⟨rfl, h⟩ <;>
-    simp [isPreCommencement, beforeCutOff, h] <;> omega
+  have hb : beforeCutOff d (some co) = false := by
+    simp only [beforeCutOff, decide_eq_false_iff_not]
+    omega
+  rcases ha with ⟨⟨b, s, rfl⟩, h⟩ | ⟨rfl, h⟩
+  · simp [isPreCommencement, h, hb]
+  · simp [isPreCommencement, h, hb]
+
+/-- **r 48.2(1)(a)(iii)**: an agreement with a membership organisation made
+on or after 1 April 2013 is not a pre-commencement funding arrangement in any
+proceedings. -/
+theorem membership_not_preCommencement_after_commencement (rd : RelevantDates) (c : Category)
+    (m : Date) (b : Bool) (hm : commencementDate.num ≤ m.num) :
+    isPreCommencement rd c (.membership m b) = false := by
+  have hd : decide (m.num < commencementDate.num) = false := by
+    simp only [decide_eq_false_iff_not]
+    omega
+  simp [isPreCommencement, hd]
 
 /-- **r 48.2(1)(a)(i)(bb)**: a CFA entered into before the cut-off but not
 specifically for the matter qualifies only if services were provided under

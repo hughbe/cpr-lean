@@ -100,14 +100,14 @@ are read from legislation.gov.uk to 14 December 2026. Points in the text:
   document (as defined at paragraph 2.6)". "Adverse" is defined in para
   2.7; para 2.6 is about electronic information (`isNarrative`).
 * [QA pd57ad-contents] The contents table does not match the body
-  headings for para 2 and for Appendices 5, 6 and 7 (`Form`).
+  headings for para 2 and for Appendices 1, 5, 6 and 7 (`Form`).
 * [QA pd57ad-para10-8] Para 10.8 dispenses with the Certificate of
   Compliance "where a Disclosure Review Document has been dispensed with
   under paragraph 10.5". Para 10.5 does not provide for dispensing with
   the Disclosure Review Document (`Extended.lean`:
   `certificateOfComplianceRequired`).
 * [QA pd57ad-para22-2] Para 22.2 refers to "Form H". The costs budget form
-  is Precedent H (PD 3E para 4(a)) (`Compliance.lean`: `BudgetForm`).
+  is Precedent H (PD 3D para 4(a)) (`Compliance.lean`: `BudgetForm`).
 * [QA pd57ad-r31-17-3-b] Section II prints r 31.17(3)(b) as "dispose
   fairly of the proceedings"; r 31.17(3)(b) reads "dispose fairly of the
   claim" (`Compliance.lean`: `NonPartyCondition`).
@@ -129,6 +129,15 @@ are read from legislation.gov.uk to 14 December 2026. Points in the text:
   proposals of the other party the reasons for the alternative proposals it
   is proposing"; a word joining the two phrases is missing
   (`LessComplex.lean`: `Step3Response`).
+* [QA pd57ad-app7-step1] Step 1 of the Appendix 7 timetable asks each party
+  whether it is likely to request "Extended Disclosure Models A, B and/or
+  D". Para 7.1, Appendix 5 para 10.3 and Step 2 depend on a request for
+  search-based Extended Disclosure, which in a Less Complex Claim is Model D
+  only (`LessComplex.lean`: `Step`).
+* [QA pd57ad-slips] Para 9.9 and Appendix 1 para 1.13 end with a semicolon.
+  Para 11.2 prints "Disclosure Guidance ." with a space before the full
+  stop, para 7.12 prints "need not contain / include a list", and Step 2 of
+  the Appendix 7 timetable prints "(i.e. Models D)".
 
 r 2.8 applies to periods in practice directions (r 2.8(1)(b)). The periods
 in this practice direction of 5 days or less (para 10.7: 5 days; para 10.8
@@ -635,7 +644,9 @@ def complaintAtFirstCMC (exceptionalEarlierResolution : Bool) : Bool :=
 the Disclosure Certificate; para 12.1(1) and the appendix headings give
 Appendix 4.
 
-[QA pd57ad-contents] The contents table names Appendix 5 "Disclosure in
+[QA pd57ad-contents] The contents table names Appendix 1 "Definitions for
+the purposes of Section I" (body: "Definitions for the purpose of Section
+I"), Appendix 5 "Disclosure in
 Less Complex Claims" (body: "Less complex claims"), Appendix 6 "... for use
 in Less Complex Claims" (body: "... for Extended Disclosure in Less Complex
 Claims") and Appendix 7 "Explanatory notes to the Disclosure Review Document

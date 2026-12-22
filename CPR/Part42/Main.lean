@@ -56,13 +56,19 @@ r 42.2(6)(a)):
 * r 42.2(7) was omitted by S.I. 2025/106 r 8(b), and justice.gov.uk also
   prints no paragraph (7).
 * [QA b3-part42] The remaining differences are cosmetic: justice.gov.uk uses single quotes
-  ('solicitor') and runs footnote numbers into the regulation years
-  ("Regulations 20001").
+  (‘solicitor’), an en dash where legislation.gov.uk has an em dash in the
+  heading of r 42.2, and footnotes to the two sets of regulations it cites
+  in r 42.2(6)(a), the second marker run into the year ("Regulations
+  19892"). A third footnote ("1999 c.22.") has no marker in the text.
 
 ## Points in the official text
 
 * [QA r42-4-1-a-iii] r 42.4(1)(a)(iii) reads "has ceased to practice"; the
   verb is "practise" (see `SolicitorStatus.ceasedToPractise`).
+* [QA r42-4-3] r 42.4(3) opens "Where the court makes an order made under
+  this rule—". The second "made" is surplus; r 42.3(3) opens "Where the
+  court makes an order that a solicitor has ceased to act—" (see
+  `OrderService`).
 
 Events are recorded as `Option Date` (the day the event happened, if it
 has); "by day `t`" means on or before `t`.
@@ -239,8 +245,10 @@ theorem off_after_notice (h : History) (t : Date) (hf : by_ h.noticeFiledOn t = 
     (hs : by_ h.noticeServedOn t = true) : h.onRecord t = false := by
   simp [onRecord, hf, hs]
 
-/-- r 42.2(5)(b): an order under r 42.3 does not take the solicitor off the
-record until it has been served. -/
+/-- r 42.2(5)(b): once an order under r 42.3 has been made and served as
+r 42.3(3) requires, the solicitor is off the record. (`filed_not_served`
+and `served_not_filed` show the solicitor staying on the record while no
+such order has been served.) -/
 theorem order_effective_on_service (h : History) (t : Date)
     (h3 : by_ h.rule42_3OrderServedOn t = true) : h.onRecord t = false := by
   simp [onRecord, h3]
@@ -359,7 +367,11 @@ structure SolicitorApplication where
 def SolicitorApplication.properlyMade (a : SolicitorApplication) : Bool :=
   (a.noticeToClient || a.courtDispensedWithNotice) && a.supportedByEvidence
 
-/-- Service of an order under r 42.3 or r 42.4. -/
+/-- Service of an order under r 42.3 or r 42.4.
+
+[QA r42-4-3] r 42.4(3) opens "Where the court makes an order made under this
+rule—", with a surplus "made". The model reads it as "makes an order under
+this rule". -/
 structure OrderService where
   servedOnEveryParty : Bool
   servedBy : Server
@@ -368,7 +380,12 @@ structure OrderService where
 
 /-- r 42.3(3), r 42.4(3): the order is served on every party (r 42.4:
 every *other* party; the field records whichever applies) and, if a party
-or the solicitor served it, a certificate of service is filed. -/
+or the solicitor served it, a certificate of service is filed.
+
+r 42.3(3)(b) names service "by a party or the solicitor"; r 42.4(3)(b)
+names only service "by a party". Modelling choice: one predicate serves
+both rules, so under r 42.4 a `servedBy` value of `.solicitor` is treated
+like service by a party. -/
 def OrderService.complies (s : OrderService) : Bool :=
   s.servedOnEveryParty && (s.servedBy == .court || s.certificateOfServiceFiled)
 

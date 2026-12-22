@@ -16,7 +16,7 @@ read from legislation.gov.uk (SI 1998/3132, Part 28 up to date to
 |----------|-------------------------------------------------------------|--------|
 | 1        | Scope of the two Sections                                   | formalised (linked to r 28.1) |
 | 2.1–2.7  | Case management stages; 3 days' notice of a directions hearing | formalised (2.2–2.4, 2.6–2.7 structural) |
-| 3.1–3.11 | Directions on allocation; agreed directions; 30 weeks       | formalised (3.2–3.3, 3.8 structural) |
+| 3.1–3.11 | Directions on allocation; agreed directions; 30 weeks       | formalised (3.2–3.3, 3.7–3.8 structural) |
 | 4.1–4.5  | Variation of directions; 14 days; appeal or reconsideration | formalised |
 | 5.1–5.4  | Failure to comply with directions                           | formalised (5.2–5.3 structural) |
 | 6.1–6.5  | Pre-trial check lists                                       | formalised (linked to r 28.4) |
@@ -48,12 +48,33 @@ for PD 44, from its justice.gov.uk page. Points in the text:
   intermediate track trial may last up to 3 days (r 26.9(7)(c)(i),
   r 28.14(2)(b)), so a claim with a proper 3-day estimate cannot be listed
   as para 7.1(a) requires (`intermediate_three_day_trial`).
+* [QA pd28-para7-1-b] Para 7.1(b) requires notice of hearing "at least
+  3 weeks before the hearing unless they agree to accept shorter notice or
+  the court authorises shorter service under rule 28.5(2)". r 28.5(2)
+  requires at least 3 weeks' notice of the date of the trial "unless, in
+  exceptional circumstances, the court directs that shorter notice be
+  given". The rule has no exception for agreement between the parties, and
+  para 7.1(b) does not repeat "in exceptional circumstances"
+  (`listingNoticeOk`, `agreed_short_notice_outside_r28_5`).
+* [QA pd28-para10-4] Para 10.4 reads "Save where costs are fixed under
+  Sections VI, Section VIII and Section IX of Part 45". The word "Section"
+  is repeated after the plural "Sections" (`summaryAssessmentApplies`).
+* [QA pd28-para3-9] Para 3.9(b), in Section I, gives the general approach as
+  "to direct disclosure between the parties in accordance with rule 31.5",
+  and para 4.5(1) lists "rule 31.5, 31.10(8) or 31.13 (agreements about
+  disclosure)" among the rules under which a written agreement need not be
+  filed. r 31.5(1) was omitted on 6 April 2024 (S.I. 2024/106 r 8(a)).
+  r 31.5(2)–(9) apply only to intermediate and multi-track claims that
+  include no claim for personal injuries, and the only agreement they
+  mention is the proposals that the court may approve under r 31.5(6). For
+  a fast track claim r 31.5 provides nothing (`GeneralApproach`,
+  `AgreementBasis`).
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). The
 3 days of paras 2.5, 4.3(4)(b) and 6.3(1) are periods of 5 days or less, so
 Saturdays, Sundays, bank holidays, Christmas Day and Good Friday do not count
-(r 2.8(4)). The 7 and 14 days of paras 4.2(2) and 6.5(1) are longer
-periods, in which every day counts. Periods in weeks are counted as 7
+(r 2.8(4)). The 14 days of para 4.2(2) and the 7 days of para 6.5(1) are
+longer periods, in which every day counts. Periods in weeks are counted as 7
 calendar days each.
 -/
 
@@ -133,7 +154,10 @@ def directionsRule : Track → Option String
   | _ => none
 
 /-- Para 3.4: a document of further information filed with the directions
-questionnaire. -/
+questionnaire. The second sentence of para 3.4 (in a noise induced hearing
+loss claim a defendant who asks for a preliminary trial on limitation must
+file a document identifying the evidence and legal argument relied on) is
+not modelled. -/
 structure FurtherInformation where
   /-- It states that its contents have been agreed with every other party. -/
   statesAgreed : Bool
@@ -181,13 +205,38 @@ service of the statements of case. -/
 structure GeneralApproach where
   /-- (a) further information to clarify either party's case. -/
   furtherInformation : Bool
-  /-- (b) disclosure under r 31.5. -/
+  /-- (b) disclosure "in accordance with rule 31.5".
+
+  [QA pd28-para3-9] r 31.5(1) was omitted on 6 April 2024; r 31.5(2)–(9)
+  do not apply to fast track claims. -/
   disclosure : Bool
   /-- (c) simultaneous exchange of witness statements. -/
   witnessStatements : Bool
   /-- (d) a single joint expert unless there is good reason not to. -/
   singleJointExpert : Bool
+  /-- (e)(i) where directions for a single expert are not given, simultaneous
+  exchange of experts' reports. -/
+  expertExchange : Bool
+  /-- (e)(ii) where experts' reports are not agreed, a discussion between the
+  experts for the purpose in r 35.12(1) and a report under r 35.12(3). -/
+  expertsDiscussion : Bool
   deriving DecidableEq, Repr
+
+/-- Para 3.9(d)–(e): the directions on expert evidence under the general
+approach. A single joint expert is directed unless there is good reason not
+to; otherwise reports are exchanged simultaneously and, if they are not
+agreed, the experts hold a discussion and prepare a report. -/
+def generalApproach (singleExpertDirected reportsAgreed : Bool) : GeneralApproach :=
+  { furtherInformation := true, disclosure := true, witnessStatements := true,
+    singleJointExpert := singleExpertDirected,
+    expertExchange := !singleExpertDirected,
+    expertsDiscussion := !singleExpertDirected && !reportsAgreed }
+
+/-- Para 3.9(e) applies only where a single joint expert is not directed. -/
+theorem single_expert_no_exchange (a : Bool) :
+    (generalApproach true a).expertExchange = false ∧
+      (generalApproach true a).expertsDiscussion = false := by
+  cases a <;> exact ⟨rfl, rfl⟩
 
 /-- Para 3.10: where the court proposes on its own initiative to appoint an
 assessor under r 35.15, it must list a directions hearing unless the parties
@@ -230,7 +279,10 @@ inductive AgreementBasis
   | r2_11
   /-- r 3.8(4): extension by written agreement within r 3.8(3). -/
   | r3_8_4
-  /-- r 31.5, 31.10(8) or 31.13: agreements about disclosure. -/
+  /-- r 31.5, 31.10(8) or 31.13: agreements about disclosure.
+
+  [QA pd28-para3-9] Since 6 April 2024 r 31.5 has not provided for an
+  agreement between the parties that takes effect without the court. -/
   | disclosureRule
   /-- Any other agreed change. -/
   | other
@@ -322,10 +374,28 @@ theorem fast_same_day (t : Part26.TrialEstimate) (h : t.fastCriteria = true) :
     sameDayListingPossible t.days :=
   ((fastCriteria_iff t).1 h).1
 
-/-- Para 7.1(b) is r 28.5(2): at least 3 weeks' notice of the hearing unless
-the parties agree to shorter notice or the court authorises it. -/
-abbrev listingNoticeOk (notice trial : Date) (agreedOrAuthorisedShorter : Bool) : Prop :=
-  noticeOk notice trial agreedOrAuthorisedShorter
+/-- Para 7.1(b): the court serves notice of hearing at least 3 weeks before
+the hearing "unless they agree to accept shorter notice or the court
+authorises shorter service under rule 28.5(2)". The 3 weeks and the court's
+authority are those of r 28.5(2) (`Part28.noticeOk`); the parties' agreement
+is a separate exception that para 7.1(b) adds.
+
+[QA pd28-para7-1-b] r 28.5(2) allows shorter notice only where "in
+exceptional circumstances, the court directs that shorter notice be given". -/
+abbrev listingNoticeOk (notice trial : Date) (partiesAgreeShorter courtAuthorisesShorter : Bool) :
+    Prop :=
+  partiesAgreeShorter = true ∨ noticeOk notice trial courtAuthorisesShorter
+
+/-- Notice that satisfies r 28.5(2) satisfies para 7.1(b). -/
+theorem rule_notice_meets_para7_1 (n t : Date) (c a : Bool) (h : noticeOk n t c) :
+    listingNoticeOk n t a c := Or.inr h
+
+/-- [QA pd28-para7-1-b] Notice given 14 days before the trial, which the
+parties agree to accept and for which the court has given no direction,
+meets para 7.1(b) and does not meet r 28.5(2). -/
+theorem agreed_short_notice_outside_r28_5 :
+    listingNoticeOk (ymd 2027 6 7) (ymd 2027 6 21) true false ∧
+      ¬ noticeOk (ymd 2027 6 7) (ymd 2027 6 21) false := by decide
 
 /-- Para 7.1(c): the notice of hearing form. -/
 def hearingNoticeForm : String := "N172"
@@ -418,8 +488,15 @@ example : continuationDay ew (ymd 2027 6 4) = some (ymd 2027 6 7) := by decide
 example : continuationDay ew (ymd 2027 5 28) = some (ymd 2027 6 1) := by decide
 
 /-- Para 10.4: PD 44 para 9.2 (summary assessment at the end of a fast track
-trial) applies unless the costs are fixed under Section VI, VIII or IX of
-Part 45. -/
+trial) applies "Save where costs are fixed under Sections VI, Section VIII
+and Section IX of Part 45".
+
+Modelling choice: the three Sections are read as alternatives, so costs
+fixed under any one of them take the case out of PD 44 para 9.2. Section VI
+(fast track) and Section VIII (noise induced hearing loss) apply to
+different claims, so no claim has costs fixed under all three.
+
+[QA pd28-para10-4] The word "Section" is repeated after "Sections". -/
 def summaryAssessmentApplies (fixedUnder : List Nat) : Bool :=
   !(fixedUnder.any (fun s => s == 6 || s == 8 || s == 9))
 

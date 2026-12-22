@@ -44,7 +44,9 @@ inductive OldLawClaim
   deriving DecidableEq, Repr
 
 /-- r 62.12: claims that must be made in the High Court and are heard by a
-Commercial Court judge unless such a judge directs otherwise. -/
+Commercial Court judge unless such a judge directs otherwise. The rule is
+headed "Applications to Judge"; the contents table on legislation.gov.uk
+lists it as "Application to Judge" [QA part62-contents-r62-12]. -/
 def OldLawClaim.commercialJudge : OldLawClaim → Bool
   | .appeal1979s1_2 | .reasons1979s1_5 | .interlocutory1979s5 => true
   | _ => false

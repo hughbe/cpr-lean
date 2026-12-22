@@ -251,8 +251,8 @@ under reg 16 of the Fees Regulations the court assesses the amounts
 recoverable. Items (b)–(e) are alternative grounds. (b) also speaks of "fees
 or expenses" where the rest of the rule says "fees or disbursements".
 
-Modelling choice: we require (a) and at least one of (b)–(e) (the grounds of
-dispute). -/
+Modelling choice: the model requires (a) and at least one of (b)–(e) (the
+grounds of dispute). -/
 def FeeAssessmentEvidence.sufficient (e : FeeAssessmentEvidence) : Bool :=
   e.amountInDispute &&
     (e.settledBeforeStage || e.regulation11 || e.regulation12 || e.sumToBeRecovered)

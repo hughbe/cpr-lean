@@ -24,6 +24,11 @@ Source check (14 December 2026): r 47.15 on
 11 December 2026) has no differences of substance from the justice.gov.uk
 page. It was last amended by S.I. 2014/407 ("the County Court" in
 r 47.15(1), 22 April 2014). PD 47 para 14.1 still gives £75,000.
+
+r 47.15(2) reads "the parties must comply with the procedure set out in
+Part 47 as modified by paragraph 14 Practice Direction 47" on both sites and
+in S.I. 2013/262 as made. The word "of" is missing before "Practice
+Direction 47" [QA r47-15-2].
 -/
 
 namespace CPR

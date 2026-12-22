@@ -2,9 +2,10 @@
 
     python3 qa/check.py
 
-Checks the fields of every entry, the [-…-] and {+…+} markup, that each
-Lean file named in a "model" field exists and contains the names cited
-from it, and that the prose does not describe the note's own making.
+Checks the fields of every entry, the [-…-] and {+…+} markup, the links
+within the page, that each Lean file named in a "model" field exists and
+contains the names cited from it, and that the prose of the entries and of
+qa/text does not describe the note's own making.
 Standard library only.
 """
 import json, re, sys
@@ -21,6 +22,9 @@ SELF = re.compile(r'\b((?<!enforcement )agents?|workers?|subagents?|this pass|QA
                   r'earlier (version|draft)|previous (version|draft)|was corrected|has been corrected|'
                   r'this note (was|has been) (revised|updated|corrected)|prototype|coordinator)\b', re.I)
 CODE = re.compile(r'`([^`]+)`')
+SECTION_IDS = {'committee', 'tna', 'moj', 'anomalies', 'rules', 'contents', 'sca1981', 'editorial', 'justice', 'b3',
+               'annexes', 'annex-a', 'annex-b', 'annex-c', 'about'}
+LINK = re.compile(r'\]\(#([\w-]+)\)')
 
 errors = []
 def err(e, msg):
@@ -43,6 +47,15 @@ for e in E:
         err(e, f'group {e.get("group")!r} not allowed for {aud}')
     if e.get('cat') not in AUD_CATS[aud]:
         err(e, f'category {e.get("cat")!r} not allowed for {aud}')
+    if 'cat2' in e and (e['cat2'] not in AUD_CATS[aud] or e['cat2'] == e.get('cat')):
+        err(e, f'bad cat2 {e["cat2"]!r}')
+    if not re.match(r'(high|medium-high|medium|low)\b', e.get('conf', '')):
+        err(e, 'conf must begin with high, medium-high, medium or low')
+    for k in ('two', 'extra'):
+        if any(not (isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) for y in x)) for x in e.get(k, [])):
+            err(e, f'{k} must be a list of pairs of strings')
+    if e.get('id') in SECTION_IDS:
+        err(e, 'id is a section id')
     if len(e.get('title', '')) > 130:
         err(e, 'title over 130 characters')
     if not e.get('texts') and not e.get('fix'):
@@ -50,6 +63,11 @@ for e in E:
     for t in e.get('texts', []):
         if t.get('src') not in SRCS:
             err(e, f'bad text src {t.get("src")!r}')
+        if t.get('src') in ('pd', 'si', 'statute') and not t.get('cap'):
+            err(e, f'{t["src"]} text has no caption')
+        m = SELF.search(t.get('cap') or '')
+        if m:
+            err(e, f'caption describes the note itself: {m.group(0)!r}')
         for line in t.get('lines', []):
             if line.count('[-') != line.count('-]') or line.count('{+') != line.count('+}'):
                 err(e, f'unbalanced markup: {line[:70]}')
@@ -74,6 +92,23 @@ for e in E:
             name = tok.split()[0].split('.')[-1]
             if re.fullmatch(r"[A-Za-z_][\w'!?]*", name) and name not in current.read_text(encoding='utf-8'):
                 err(e, f'{name} not found in {current.relative_to(ROOT)}')
+
+# Links within the page, and the prose rule for the note's own text.
+ANCHORS = ids | SECTION_IDS
+for e in E:
+    for s in [e.get('title', ''), *e.get('why', []), *e.get('after', []), *e.get('steps', []), e.get('fix', ''),
+              e.get('history', ''), e.get('justice', ''), e.get('model', '')]:
+        for a in LINK.findall(s):
+            if a not in ANCHORS:
+                err(e, f'link to #{a}, which is not on the page')
+for f in sorted((ROOT / 'qa' / 'text').glob('*.md')):
+    text = f.read_text(encoding='utf-8')
+    for a in LINK.findall(text):
+        if a not in ANCHORS:
+            errors.append(f'qa/text/{f.name}: link to #{a}, which is not on the page')
+    m = SELF.search(text)
+    if m:
+        errors.append(f'qa/text/{f.name}: describes the note itself: {m.group(0)!r}')
 
 # Two-way link with the Lean model. Every entry is tagged "[QA <id>]" in a
 # Lean docstring; every tag names an entry, or a B3 line as "[QA b3-partNN]".

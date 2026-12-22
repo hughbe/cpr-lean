@@ -9,14 +9,17 @@ Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/87> (up to date to
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-87-applications-for-writ-of-habeas-corpus>
 (page "Updated: Thursday, 6 April 2023"). Part 87 was inserted from 6 April 2015 by S.I. 2014/3299,
 replacing RSC Order 54. The legislation.gov.uk text is modelled. The two
-texts differ in numbering the Sections: justice.gov.uk calls them I, II,
-III (and r 87.1(2) speaks of "Sections II and III"), legislation.gov.uk calls
-them 1, 2, 3 ("Sections 2 and 3"); justice.gov.uk also runs footnote markers
-into "Family Procedure Rules 2010" (r 87.1) and "County Courts Act 1984"
-(r 87.12(4)(a)) [QA b3-part87]. In both texts three contents entries differ
-from the rule headings: r 87.2 ("the writ" / "a writ"), r 87.3 ("by a
-judge" / "by a single judge") and r 87.12 ("or answer a charge" / "or to
-answer a charge") [QA b3-part87].
+texts differ in numbering the Sections: legislation.gov.uk heads them
+"SECTION 1", "SECTION 2", "SECTION 3" and r 87.1(2) says "Sections 2 and 3";
+justice.gov.uk heads them "I", "II", "III" without the word "Section", and
+its r 87.1(2) says "Sections II and III" while its r 87.1(a) and (b) keep
+"Section 2" and "Section 3". justice.gov.uk also runs footnote markers into
+"Family Procedure Rules 2010" (r 87.1) and "County Courts Act 1984"
+(r 87.12(4)(a)) [QA b3-part87]. [QA part87-contents] In both texts three
+contents entries differ from the rule headings: r 87.2 ("the writ" in the
+contents, "a writ" in the heading), r 87.3 ("by a judge", heading "by a
+single judge") and r 87.12 ("or answer a charge", heading "or to answer a
+charge").
 
 [QA r87-1] In both texts r 87.1 has a paragraph "(2) In Sections 2 and 3—"
 but its opening words, "87.1 This Part contains rules about applications to
@@ -299,7 +302,10 @@ inductive Custodian
   deriving DecidableEq, Repr
 
 /-- r 87.6: an order under r 87.5(g) is sufficient authorisation for any
-custodian to release the detained person; nothing else in this Part is. -/
+custodian to release the detained person.
+
+Modelling choice: r 87.6 names only the order under r 87.5(g), so no other
+order under r 87.4 or r 87.5 is treated as authority to release. -/
 def sufficientAuthority (_c : Custodian) : HearingPower → Bool
   | .orderRelease => true
   | _ => false
@@ -448,9 +454,11 @@ structure Section3Application where
 abbrev Section3Application.valid (a : Section3Application) : Prop :=
   a.kind ≠ .forRelease ∧ a.madeTo = .highCourtJudge ∧ a.supportedByEvidence = true
 
-/-- r 87.12(4): an application for an order (not a writ) to bring up a
+/-- r 87.12(4)(a): an application for an order (not a writ) to bring up a
 prisoner to give evidence must be made to a High Court judge, or, for an
-order under s 57 County Courts Act 1984, to a judge of the County Court. -/
+order under s 57 County Courts Act 1984, to a judge of the County Court.
+r 87.12(4)(b) requires the application to be supported by a witness
+statement or affidavit; that requirement is not part of this function. -/
 def bringUpForum (underSection57CCA : Bool) : Forum :=
   if underSection57CCA then .countyCourtJudge else .highCourtJudge
 
@@ -489,8 +497,9 @@ theorem refusal_appeal_needs_no_permission (to : Part52.Court) (divisional : Boo
   Part52.Decision.excepted_subject_no_permission _ (Or.inl rfl) (by simp [refusalDecision])
     rfl rfl rfl
 
-/-- By contrast, an appeal against an order for release (r 87.5(g)) by the
-respondent is an ordinary High Court decision: permission is required. -/
+/-- An appeal by the respondent against an order for release (r 87.5(g)) is
+not an appeal against "a refusal to grant habeas corpus", so r 52.3(1)(a)
+requires permission. -/
 theorem release_appeal_needs_permission (to : Part52.Court) :
     ({ refusalDecision to false with subject := .other } : Part52.Decision).permissionRequired
       = true := by

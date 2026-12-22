@@ -93,8 +93,14 @@ theorem no_seal_before_time (r : SealingRequest) (h : r.periodExpired = false) :
 
 /-- r 83.10(2), r 83.18(2): where the name or address in the request differs
 from the judgment and the creditor's witness statement satisfies the court
-officer, the party is described as "CD of [request details] suing [or sued]
-as AD of [judgment details]". Otherwise the judgment description stands. -/
+officer, the party is described as "CD of [name and address as given in the
+request] suing [or sued] as AD of [name and address in the judgment or
+order]". Otherwise the judgment description stands.
+
+[QA r83-10-1-b-r83-23-2] r 83.10(1) lists "(a) a writ of control; (b) writ of
+delivery." without the article in (b); r 83.18(1) has "(a) a warrant of
+control; (b) a warrant of delivery." r 83.23(2) reads "Except where an act
+or rule provides otherwise", with a lower-case "act". -/
 def describeParty (inRequest inJudgment : String) (isCreditor officerSatisfied : Bool) : String :=
   if inRequest = inJudgment || !officerSatisfied then inJudgment
   else s!"{inRequest} {if isCreditor then "suing" else "sued"} as {inJudgment}"
@@ -420,12 +426,12 @@ theorem no_high_court_execution_below_600 (reg : Bool) (sum : Nat) (h : sum < 60
 /-- r 83.20(3)(a)–(c): events on which the enforcement agent must notify
 the creditor and the court. Structural.
 
-As written, sub-paragraphs (a), (b) and (c) of r 83.20(3) are alternatives
-("(b) withdraws from possession of goods seized; or (c) pays over ..."), so
-each event listed here is by itself a trigger. In the rule from which
-r 83.20(3) derives (CCR Order 26 r 8(2)) the duty arose only where the
-officer both received notice of the insolvency event "and" withdrew from
-possession or paid over. -/
+[QA r83-20-3] As written, sub-paragraphs (a), (b) and (c) of r 83.20(3) are
+alternatives ("(b) withdraws from possession of goods seized; or (c) pays
+over to— ..."), so each event listed here is by itself a trigger. In the
+rule from which r 83.20(3) derives (CCR Order 26 r 8(2)) the duty arose
+only where the officer both received notice of the insolvency event "and"
+withdrew from possession or paid over. -/
 inductive InsolvencyEvent
   | bankruptcyOrder
   | provisionalLiquidator
@@ -621,7 +627,7 @@ theorem each_levy_within (a : Nat) (levied : List Nat) (h : concurrentLevyOk a l
 costs of only one warrant.
 
 Modelling choice: the rule does not say which warrant's costs are allowed;
-we cap the allowance at the costs of the most expensive one. -/
+the model caps the allowance at the costs of the most expensive one. -/
 def allowedCosts (costs : List Nat) (courtOrdersOtherwise : Bool) : Nat :=
   if courtOrdersOtherwise then costs.sum else costs.foldl max 0
 

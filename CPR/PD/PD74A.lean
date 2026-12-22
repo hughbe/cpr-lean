@@ -54,11 +54,22 @@ Convention, as para 2(4) says. Points in the text:
   para 4.1, but para 4.1 is under the heading "Registration of judgments for
   enforcement" and "Making an application" stands before para 4.2. It names
   para 5 "Applications under the 1933 Act"; the heading over para 5 reads
-  "Applications under the 1920 Act or 1933 Act".
+  "Applications under the 1920 Act or 1933 Act". It lists "Omitted" at
+  "Para. 9.1", and the body has no para 9; it has no entry for the heading
+  above para 6E.
 * [QA pd74a-para3] Para 3(1)(c) provides for registers of judgments
   registered under "sections 4, 4B and 4C of the 1982 Act". Section 4 was
   omitted from 31 December 2020 by S.I. 2019/479 (the same point as
   [QA r74-16-4] in r 74.16(4)) (`Register`).
+* [QA pd74a-paras2-3-4-7] Para 2(4) prints "section 15 (1)"; para 3(2) reads
+  "under article 13 of the 2005 Hague Convention, article 12 of the 2019
+  Hague Convention" without "and"; para 4.2(1) reads "the Kings Bench
+  Division" where para 4.3(1) has "the King’s Bench Division"; para 4.4(4)
+  ends the list with a semicolon; and the line for paras 7.4 and 7.5 reads
+  "7.4 and 7. 5 Omitted" (`hearer`).
+* [QA pd74a-appendix] The page keeps an "Appendix" that links to a document
+  named "Official Journal of the European Communities". No paragraph of the
+  practice direction refers to an Appendix (`para5Complete`).
 -/
 
 namespace CPR
@@ -175,7 +186,7 @@ inductive Hearer
   deriving DecidableEq, Repr
 
 /-- Paras 4.2 (r 74.12) and 4.3 (rr 74.17, 74.18): the same allocation for
-both. -/
+both. [QA pd74a-paras2-3-4-7] Para 4.2(1) prints "Kings Bench Division". -/
 def hearer (c : JudgmentCourt) (pd2EApplies : Bool) : Hearer :=
   match c with
   | .highCourt .family => .familyDJ
@@ -204,7 +215,8 @@ theorem registration_high_court : properCourt .highCourt := rfl
 agreement, and an Order in Council lists any limits it contains.
 
 [QA pd74a-para5] The paragraph breaks off at "and the rules in Section I of
-P"; what follows is missing from the page. -/
+P"; what follows is missing from the page. [QA pd74a-appendix] No paragraph
+refers to the Appendix that the page keeps. -/
 def para5Complete : Bool := false
 
 /-- Para 5: whether a judgment from a country may be registered under the 1920

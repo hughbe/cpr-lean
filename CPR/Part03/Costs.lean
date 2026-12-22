@@ -109,7 +109,7 @@ Modelling choices:
   to bring in any proceedings, including an excepted Part 7 multi-track
   claim;
 * claims commenced before 22 April 2014 are not within the value exceptions
-  of r 3.12(1)(a)–(b) as now worded; earlier transitional provision is not
+  of r 3.12(1)(a)–(b) as in force; earlier transitional provision is not
   modelled;
 * an unquantified claim with no statement of value is not within (b). -/
 abbrev sectionApplies (c : Claim) : Prop :=

@@ -16,8 +16,8 @@ III (costs management, rr 3.12–3.18, and costs capping, rr 3.19–3.21) are in
 `CPR/Part03/Costs.lean`, which type-checks on its own. The table below covers
 the whole Part.
 
-This file does not import Part 1; where a
-rule refers to the overriding objective we say so in the docstring only.
+This file does not import Part 1; where a rule refers to the overriding
+objective, the docstring says so and the model does not use it.
 
 | Rule | Subject | Status | Where |
 |---|---|---|---|
@@ -71,9 +71,10 @@ agree except as follows.
   omitted. It is not modelled.
 * Wording only: r 3.7(8)(a) "at which a claimant" (justice.gov.uk "the
   claimant"); table-of-contents heading of r 3.5A; r 3.5(3) "deliver the
-  goods" (justice.gov.uk drops "the"); stray closing marks "'; and" at the
-  end of rr 3.3(8) and 3.7(5)(b); section headings in capitals; footnote
-  numbers run into Act years [QA b3-part3].
+  goods" (justice.gov.uk drops "the"); a stray closing quotation mark and
+  "; and" at the end of rr 3.3(8) and 3.7(5)(b) on justice.gov.uk ("…without
+  an oral hearing.”; and"); section headings in capitals; footnote numbers
+  run into Act years [QA b3-part3].
 * [QA part3-contents] The legislation.gov.uk contents table has no entries
   for r 3.6A or r 3.15A, both in force: it runs "Setting aside judgment
   entered after striking out | Rule 3.6" straight to "Sanctions for
@@ -81,15 +82,26 @@ agree except as follows.
   management orders | Rule 3.15" straight to "Costs management conferences
   | Rule 3.16". justice.gov.uk lists r 3.15A ("Revision and variation of
   costs budgets on account of significant developments ('variation costs')")
-  but not r 3.6A. Both rules are modelled (`rule36ADestination`;
+  but not r 3.6A. r 3.6A has no heading in the body on either site. Both
+  rules are modelled (`rule36ADestination`;
   `CostsManagement.VariationParticulars` in `Costs.lean`).
+* [QA r3-7a1-1-d] r 3.7A1(1)(d): legislation.gov.uk prints "the multi-track,
+  intermediate track fast track or small claims track", with no comma after
+  "intermediate track". S.I. 2023/572 r 5(2) inserted ", intermediate track"
+  after "multi-track", so the text in force reads "multi-track, intermediate
+  track, fast track or small claims track", as justice.gov.uk prints it. The
+  definition of "trial fee" is not modelled.
+* [QA r3-7b-6] r 3.7B(6) says that "claim form" includes a counterclaim or
+  other additional claim, but r 3.7B does not use the words "claim form";
+  paragraphs (3)(a) and (4)(a) refer to "the claim". Both sources print the
+  paragraph in the same way. See `FeeRule.struckDocument`.
 * [QA r3-12-1-d] r 3.12(1)(d) reads "where the proceeding are the subject of
   fixed costs or scale costs"; "proceeding" should be plural. The slip affects
   wording only (`CostsManagement.Claim.fixedOrScaleCosts` in `Costs.lean`).
 Both sources agree on the following points.
 * r 3.1(2): (bb) renumbered (c), old (c)–(ll) renumbered (d)–(n), new (o)
   "order the parties to engage in alternative dispute resolution" and old
-  (m) renumbered (p), all by S.I. 2024/839 (1 Oct 2024); r 3.1(3A) now
+  (m) renumbered (p), all by S.I. 2024/839 (1 Oct 2024); r 3.1(3A)
   cites (2)(c). `Power` follows this lettering.
 * r 3.4(2)(d) (SLAPP claim within s 195 Economic Crime and Corporate
   Transparency Act 2023 and claimant not shown more likely than not to
@@ -577,7 +589,7 @@ made at a hearing where the party was present or represented) or 7 days of
 service of the order.
 
 Modelling choice: under rr 3.7A1(7)(b) and 3.7AA(6)(b) ("has not applied to
-have the trial fee remitted") we treat an application as counting only if
+have the trial fee remitted") an application is treated as counting only if
 made on or before the trial fee payment date, as under rr 3.7(4) and 3.7A(4).
 -/
 
@@ -594,6 +606,16 @@ inductive FeeRule
 inductive StruckDocument | claim | counterclaim | defence
   deriving DecidableEq, Repr
 
+/-- What each rule strikes out: the claim (rr 3.7(4), (6), 3.7A1(7)–(8)), the
+counterclaim (rr 3.7A(4), (6), 3.7AA(6)–(7)), or under r 3.7B(3) the claim
+where the fee is payable by the claimant and the defence where it is payable
+by the defendant.
+
+[QA r3-7b-6] r 3.7B(6) extends "claimant" to a claimant in a counterclaim or
+other additional claim and says that "claim form" includes a counterclaim or
+other additional claim. Rule 3.7B refers to "the claim" and never to a "claim
+form". Modelling choice: `.r37B .claimant` gives `.claim`, and the model does
+not distinguish an additional claim from the main claim. -/
 def FeeRule.struckDocument : FeeRule → StruckDocument
   | .r37 | .r37A1 => .claim
   | .r37A | .r37AA => .counterclaim
@@ -601,8 +623,8 @@ def FeeRule.struckDocument : FeeRule → StruckDocument
   | .r37B .defendant => .defence
 
 /-- Whether the rule makes the defaulting party liable for other parties'
-costs unless the court orders otherwise (rr 3.7(4)(ii), 3.7A1(7)–(8),
-3.7B(3)); rr 3.7A and 3.7AA contain no costs provision.
+costs unless the court orders otherwise (rr 3.7(4)(ii), 3.7(6)(b),
+3.7A1(7)–(8), 3.7B(3)); rr 3.7A and 3.7AA contain no costs provision.
 
 Source check: under rr 3.7A1(7)–(8) the liability is for "the defendant's
 costs in accordance with rule 44.9(1)" (S.I. 2024/839); the flag is
@@ -836,7 +858,7 @@ theorem r38_not_variable_under_r211 :
 
 Modelling choice: the three-stage approach of *Denton v TH White Ltd* [2014]
 EWCA Civ 906 (seriousness of the breach, why it occurred, all the
-circumstances) is case law, not rule text, and is not modelled. We model
+circumstances) is case law, not rule text, and is not modelled. The model has
 only what r 3.9 says: an application must be supported by evidence, and the
 court must consider all the circumstances including the two named needs. -/
 

@@ -50,7 +50,13 @@ text:
   disciplines is in para 4.3B(1)(d)(i) to (iv) (`WhiplashReports`).
 * [QA pd16-para4-3-terms] Paras 4.3A(1) and 4.3B(1) use "fixed cost medical
   report", while para 4.3A(2) defines "fixed costs medical report"; para
-  4.3B(5) opens a quotation mark before "MedCo" and does not close it.
+  4.3B(5) opens a quotation mark before "MedCo" and does not close it. Para
+  4.3B(5) lists "fixed cost medical report" before "accredited medical
+  expert" against "paragraph 1.2(1), (17), (19) and (38), respectively" of
+  the RTA Small Claims Protocol. Para 1.2 of the protocol defines
+  "accredited medical expert" at (1) and "fixed cost medical report" at
+  (17), and r 35.4(3G)(b) gives "fixed cost medical report" as para 1.2(17),
+  so the first two terms are paired with each other's paragraphs.
 * [QA pd16-para6-4] Para 6.4(2) refers to "the matters in paragraph (3)".
   Para 6.4 has no sub-paragraph (3); the matters are those in para 6.3
   (`CreditHire`).
@@ -67,9 +73,10 @@ text:
   "section 4 of that Act".
 * [QA pd16-para14-1-pd19a] The note after para 14.1 says that PD 19A
   provides for notice to be given and parties joined in the circumstances
-  in (c), (d) and (f). PD 19A now deals only with derivative claims. Notice
-  to the Crown and joinder of the Crown in Human Rights Act cases are in
-  r 19.5.
+  in (c), (d) and (f). Practice Direction 19A is headed "Derivative Claims"
+  and its four paragraphs concern only derivative claims
+  (`CPR/PD/PD19A.lean`). Notice to the Crown and joinder of the Crown in
+  Human Rights Act cases are in r 19.5.
 -/
 
 namespace CPR
@@ -235,12 +242,29 @@ structure Report where
   medCo : Bool
   deriving DecidableEq, Repr
 
-/-- Para 4.3A(1): in a soft tissue injury claim the first report must be a
-fixed cost medical report from a MedCo-selected accredited expert, and any
-further report from a listed discipline must also be fixed cost. -/
+/-- Para 4.3A(1): in a soft tissue injury claim "the claimant may not
+proceed unless the medical report is a fixed cost medical report". The
+second sentence applies "Where the claimant files more than one medical
+report": the first report obtained must then be a fixed cost medical report
+from an accredited medical expert selected via the MedCo Portal, and any
+further report from a listed discipline must also be fixed cost. The list is
+in the order in which the reports were obtained.
+
+Modelling choice: para 4.3A(1) states the MedCo selection only in that second
+sentence, so a single report is tested for `fixedCost` alone. On the other
+reading the only report is also "the first report obtained" and must come
+from an expert selected via the MedCo Portal. -/
 def softTissueOk : List Report → Bool
   | [] => false
+  | [r] => r.fixedCost
   | r :: rs => r.fixedCost && r.medCo && rs.all (fun x => !x.discipline.listed || x.fixedCost)
+
+/-- Para 4.3A(1): a single fixed cost medical report satisfies the first
+sentence whether or not `medCo` is set; with a second report filed, the
+first must also be from a MedCo-selected expert. -/
+example : softTissueOk [⟨.generalPractitioner, true, false⟩] = true ∧
+    softTissueOk [⟨.generalPractitioner, true, false⟩, ⟨.other, false, false⟩] = false := by
+  decide
 
 /-- Para 4.3A(1A): a further report from an unlisted discipline is not
 subject to the fixed fee in r 45.62(2)(b); its use and cost must be
@@ -413,6 +437,10 @@ structure LandClaim where
 
 def LandClaim.complete (l : LandClaim) : Bool := l.residentialStated && l.landIdentified
 
+/-- Para 7.2: a claim to enforce a right to recover possession of goods must
+contain a statement showing the value of the goods. -/
+def goodsValueStatementRequired (recoveryOfGoods : Bool) : Bool := recoveryOfGoods
+
 /-- Para 7.6: a High Court claim about a consumer credit agreement must state
 that the action is not one to which s 141 Consumer Credit Act 1974 applies. -/
 def s141StatementRequired (highCourt consumerCreditAgreement : Bool) : Bool :=
@@ -515,8 +543,8 @@ def limitationDetailsRequired (reliesOnLimitation : Bool) : Bool := reliesOnLimi
 
 [QA pd16-para12-1] The text cites "Rule 37.3 and paragraph 2 of Practice
 Direction 37"; the defence of tender is r 37.2, and payment into court in
-support of it is PD 37 para 1. -/
-def tenderReference : String × String := ("r 37.2", "PD 37 para 1")
+support of it is PD 37 para 1.1. -/
+def tenderReference : String × String := ("r 37.2", "PD 37 para 1.1")
 
 /-- Para 13: where a party relies on a finding of the Competition and Markets
 Authority, the statement of case says so and identifies the finding. -/

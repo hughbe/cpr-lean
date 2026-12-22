@@ -298,8 +298,13 @@ def applicationSendsOut : AppKind → Bool
   | _ => false
 
 /-- Para 16B.1(9): the respondent gives its information before 4pm on the 5th
-day after notification of the application. The period is 5 days or less, so
-r 2.8(4) leaves out weekends and holidays. -/
+day after notification of the application.
+
+Modelling choice: "before 4pm on the 5th day after the date of notification"
+is read as a period of 5 days under r 2.8. The period is 5 days or less, so
+r 2.8(4) leaves out weekends and holidays. Read as a fixed time on the 5th
+calendar day, the limit for an application notified on Friday 18 December
+2026 would fall on Wednesday 23 December 2026. -/
 def respondentInfoLastDay (cal : Calendar) (notified : Date) : Option Date :=
   lastDayWithin cal 5 notified
 
@@ -334,10 +339,24 @@ example : pilotConsentForm ⟨.other, false, false, true, true, false⟩ = true 
 
 /-! ## Sections 17 to 19: requests and sending out -/
 
-/-- Para 17.1: a request the practice direction does not cater for, but that
-another provision or an order permits, goes to the CTSC or the hearing
-centre. -/
-def requestGoesTo (managedAtHearingCentre : Bool) : Destination := destination managedAtHearingCentre
+/-- The office that a party notifies of a request under para 17.1, or to
+which an application under para 16B.2(2) is made: the CTSC, unless the
+parties have an order from a judge or legal adviser at a County Court
+hearing centre or have been told the claim is to be managed there. -/
+inductive RequestOffice
+  | ctsc
+  | hearingCentre
+  deriving DecidableEq, Repr
+
+/-- Para 17.1 (and para 16B.2(2)): a request the practice direction does not
+cater for, but that another provision or an order permits, goes to the CTSC
+or the hearing centre. -/
+def requestGoesTo (managedAtHearingCentre : Bool) : RequestOffice :=
+  if managedAtHearingCentre then .hearingCentre else .ctsc
+
+/-- A request in a claim that is not managed at a hearing centre goes to the
+CTSC (para 17.1). A claim sent out under para 18.2(2) goes to the CNBC. -/
+example : requestGoesTo false = .ctsc ∧ destination false = .cnbc := by decide
 
 /-- Para 18.2(1): why the court concludes that a claim is not suitable for
 the pilot. -/

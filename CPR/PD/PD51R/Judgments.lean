@@ -39,6 +39,13 @@ Points in the text recorded here:
   (`proposalOutcome`).
 * [QA pd51r-para7-9-za] Condition (za) is printed after (a) in paras 7.9(1),
   7.41C(1) and 7.41D(1) (`settlementRoutePossible`).
+* [QA pd51r-para7-4-note] The notes to paras 7.4(6) and 7.7(3) speak of
+  "any costs other than court fees", although sub-paragraph (c) of each
+  includes fixed costs under Section 2B (`JudgmentPara.includesFixedCosts`).
+* [QA pd51r-para7-15-8] Paras 7.15(8) and 7.42F(8) count the 19 days for a
+  request to redetermine the judge's plan from the date of the judgment,
+  which is entered before the judge orders the plan
+  (`no_time_after_late_plan`).
 -/
 
 namespace CPR
@@ -190,7 +197,12 @@ def all : List JudgmentPara :=
     p7_42D, p7_42E, p7_42F, p11_1, p11_1B]
 
 /-- Whether the judgment includes fixed costs under Section 2B (paras
-7.4(6)(c), 7.7(3)(c), 7.40(8)(c), 7.41B(3)(c), 11.1(7)(c), 11.1B(7)(c)). -/
+7.4(6)(c), 7.7(3)(c), 7.40(8)(c), 7.41B(3)(c), 11.1(7)(c), 11.1B(7)(c)).
+
+[QA pd51r-para7-4-note] The notes to paras 7.4(6) and 7.7(3) say that a
+claimant must apply for "any costs other than court fees". The model follows
+sub-paragraph (c) of each paragraph, which includes fixed costs, as the
+notes to paras 7.40(8) and 7.41B(3) do ("court fees or fixed costs"). -/
 def includesFixedCosts : JudgmentPara → Bool
   | p7_4 | p7_7 | p7_40 | p7_41B | p11_1 | p11_1B => true
   | _ => false
@@ -356,6 +368,24 @@ example : redeterminationInTime Calendar.englandWales (ofYMD 2026 12 18) (ofYMD 
   decide
 example : ¬ redeterminationInTime Calendar.englandWales (ofYMD 2026 12 18) (ofYMD 2027 1 7) := by
   decide
+
+/-- [QA pd51r-para7-15-8] Under paras 7.15(5)–(6) and 7.42F(5)–(6) the
+judgment states that the plan "is to be determined" and a judge orders the
+plan afterwards. Paras 7.15(8) and 7.42F(8) count the 19 days from the date
+of the judgment. Where the judge orders the plan more than 19 days after the
+judgment, no request made on or after the day of that order is on time. -/
+theorem no_time_after_late_plan (cal : Calendar) (judgment planOrdered received : Date)
+    (hp : judgment.num + 19 < planOrdered.num) (hr : planOrdered.num ≤ received.num) :
+    ¬ redeterminationInTime cal judgment received := by
+  rw [redeterminationInTime, withinDaysAfter_long cal (by decide)]
+  omega
+
+/-- Judgment is entered on Friday 18 December 2026 and the judge orders the
+plan on Monday 11 January 2027. A request received on Tuesday 12 January
+2027 is out of time under para 7.15(8). -/
+example : ¬ redeterminationInTime Calendar.englandWales (ofYMD 2026 12 18) (ofYMD 2027 1 12) := by
+  decide
+example : (ofYMD 2027 1 11).weekday = .monday ∧ (ofYMD 2027 1 12).weekday = .tuesday := by decide
 
 /-! ## Settlement agreements and the claimant's silence -/
 

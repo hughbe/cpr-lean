@@ -337,8 +337,8 @@ Modelling choice: the number of days before trial of a settlement or
 removal on day `s` is the number of **business days** (r 6.2) `x` with
 `s ≤ x < trial`. So the weekend before a Monday trial counts 0 days, the
 Friday counts 1 day, and settlement on the day of trial counts 0 days.
-Every printed example in PD 45 is checked below on the 2023 calendar (the
-year in which 23 October is a Monday). Whether a bank holiday counts is not
+The examples below reproduce every printed example in PD 45 on the 2023
+calendar (the year in which 23 October is a Monday). Whether a bank holiday counts is not
 settled by the examples; the model excludes bank holidays because the
 weekend is excluded. -/
 
@@ -414,7 +414,8 @@ example : lateness englandWales 5 (oct2023 20) (oct2023 23) = .withinOneDay := b
 
 /-- PD 45 Table 14 example (2): trial Friday 27 October; settlement "on or
 after Friday 20 October, but before Thursday 26 October" is "more than 1
-day, but not more than 5 days". Both ends and the day after are checked. -/
+day, but not more than 5 days". The examples cover both ends of that period
+and the day after it. -/
 example : lateness englandWales 5 (oct2023 20) (oct2023 27) = .withinSecondLimit := by decide
 example : lateness englandWales 5 (oct2023 25) (oct2023 27) = .withinSecondLimit := by decide
 example : lateness englandWales 5 (oct2023 26) (oct2023 27) = .withinOneDay := by decide
@@ -551,8 +552,9 @@ defendant, band 3 at B(1) gives £3,503 but band 4 only £3,497.
 theorem table12_band3_exceeds_band4 :
     table12 .B1 .four (pounds 1000) 0 < table12 .B1 .three (pounds 1000) 0 := by decide
 
-/-- From damages of **£3,615** Table 12 is monotone in band at every stage
-(so in particular for every claim above the small claims limit).
+/-- From damages of **£3,615** Table 12 is monotone in band at every stage.
+"Damages" are the agreed damages or the amount awarded (r 45.45(1)(a)(iv)),
+so a fast track claim can fall below that figure.
 [QA pd45-table12] -/
 theorem table12_mono_band (s : FTStage) (b b' : Band) (d e : Nat)
     (hd : pounds 3615 ≤ d) (h : b.toNat ≤ b'.toNat) :

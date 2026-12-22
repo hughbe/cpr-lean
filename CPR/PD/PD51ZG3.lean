@@ -46,6 +46,11 @@ The rules cited (rr 3.13–3.18, 44.13) are current on legislation.gov.uk to
   then applies Section II "save as modified", so the pilot reaches claims
   that r 3.12(1) takes out of costs management, such as a personal injury
   claim made by a child (`child_claim_relevant`).
+* [QA pd51zg3-para5] Para 5 speaks of notice of an intention "to seek a
+  direction for either— (a) a split trial or a preliminary issue trial; or
+  (b) that the litigation can only be conducted justly and at proportionate
+  cost if the court manages costs using Precedent H". Limb (b) does not
+  follow from the words "a direction for" (`NoticeGround`).
 * [QA pd51zg3-para10-b] Para 10(b) has the wording of PD 51ZG1 para 9(b):
   "no later than 28 days before— ... (iii)7 days before any pre-trial
   review, whichever is the earlier", which read literally gives 28 days
@@ -113,11 +118,16 @@ theorem child_claim_relevant : childClaim.relevant ∧ ¬ childClaim.cm.sectionA
 /-! ## Paras 4–7 -/
 
 /-- Para 4: the simplified costs budget, at least 21 days before the first
-CMC (as r 3.13(1)(b), `Part03.CostsManagement.budgetInTime`). -/
+CMC (as r 3.13(1)(b), `Part03.CostsManagement.budgetInTime`). The duty is on
+every party except a litigant in person, and applies unless the court orders
+otherwise; those two conditions are not parameters here. -/
 abbrev budgetInTime (cal : Calendar) (cmc d : Date) : Prop :=
   Part03.CostsManagement.budgetInTime cal cmc d
 
-/-- Para 5: the directions a party may give notice of seeking. -/
+/-- Para 5: the directions a party may give notice of seeking.
+
+[QA pd51zg3-para5] Limb (b) is read as a direction that the court manage
+costs using Precedent H. -/
 inductive NoticeGround
   /-- (a) a split trial or a preliminary issue trial. -/
   | splitOrPreliminaryTrial
@@ -178,7 +188,12 @@ inductive Direction
   deriving DecidableEq, Repr
 
 /-- Paras 7–8: a direction managing the defendant's costs needs the para 7
-finding. -/
+finding.
+
+Modelling choice: para 7 restricts "a costs management order in respect of
+the Defendant's costs", and para 8(c) speaks of "costs management
+directions in respect of" the defendant. A para 8(c) direction in respect of
+the defendant is treated as subject to para 7. -/
 def Direction.allowed (d : Direction) (onlyJustWithCMO : Bool) : Bool :=
   match d with
   | .further _ true => mayManageDefendantCosts onlyJustWithCMO
@@ -210,6 +225,7 @@ example : (pilot (ymd 2025 3 1)).effectOn (ymd 2027 5 4) .birminghamDistrictRegi
 
 /-! ## Para 10: where no costs management order is made -/
 
+/-- The earliest date in a list, if the list is not empty. -/
 def earliest : List Date → Option Date
   | [] => none
   | d :: ds => match earliest ds with
@@ -221,22 +237,38 @@ def updatedBudgetIntended (cal : Calendar) (trial window ptr : Option Date) : Op
   earliest ([trial.bind (lastDayBefore cal 28), window.bind (lastDayBefore cal 28),
     ptr.bind (lastDayBefore cal 7)].filterMap id)
 
-/-- Para 10(b), literal reading [QA pd51zg3-para10-b]. -/
+/-- Para 10(b), literal reading [QA pd51zg3-para10-b]: limb (iii) read with
+the opening words gives 28 days before the day 7 days before the pre-trial
+review.
+
+Modelling choice: "7 days before any pre-trial review" names a day, the
+seventh day before the review, and the period of 28 days is counted back
+from that day in clear days. -/
 def updatedBudgetLiteral (cal : Calendar) (trial window ptr : Option Date) : Option Date :=
   earliest ([trial.bind (lastDayBefore cal 28), window.bind (lastDayBefore cal 28),
-    (ptr.bind (lastDayBefore cal 7)).bind (lastDayBefore cal 28)].filterMap id)
+    (ptr.map (· - 7)).bind (lastDayBefore cal 28)].filterMap id)
 
 /-- [QA pd51zg3-para10-b] Trial on Monday 1 November 2027, pre-trial review
-on Monday 4 October 2027: Sunday 26 September 2027 on the intended reading,
-Saturday 28 August 2027 on the literal one. -/
+on Monday 4 October 2027: the intended reading gives Sunday 26 September
+2027 (at least 7 days before the review); the literal reading gives Sunday
+29 August 2027 (at least 28 days before Monday 27 September). -/
 theorem para10b_readings_differ :
     updatedBudgetIntended ew (some (ymd 2027 11 1)) none (some (ymd 2027 10 4)) =
         some (ymd 2027 9 26) ∧
       updatedBudgetLiteral ew (some (ymd 2027 11 1)) none (some (ymd 2027 10 4)) =
-        some (ymd 2027 8 28) := by decide
+        some (ymd 2027 8 29) := by decide
+
+/-- Without a pre-trial review the readings agree: 28 days before trial. -/
+example : updatedBudgetIntended ew (some (ymd 2027 11 1)) none none = some (ymd 2027 10 3) := by
+  decide
+example : updatedBudgetLiteral ew (some (ymd 2027 11 1)) none none = some (ymd 2027 10 3) := by
+  decide
 
 /-! ## Para 11: sanctions -/
 
+/-- Para 11: one sanction the court may impose on a party in default is to
+limit the recovery of the costs to be incurred to the applicable court fees.
+The recoverable amount is then the smaller of the two figures. -/
 def limitedToCourtFees (costsToBeIncurred courtFees : Nat) : Nat := min costsToBeIncurred courtFees
 
 /-! ## Weekdays named above -/
@@ -244,7 +276,8 @@ def limitedToCourtFees (costsToBeIncurred courtFees : Nat) : Nat := min costsToB
 example : (ymd 2027 5 4).weekday = .tuesday ∧ (ymd 2027 11 2).weekday = .tuesday ∧
     (ymd 2027 10 11).weekday = .monday ∧ (ymd 2027 10 18).weekday = .monday ∧
     (ymd 2027 11 1).weekday = .monday ∧ (ymd 2027 10 4).weekday = .monday ∧
-    (ymd 2027 9 26).weekday = .sunday ∧ (ymd 2027 8 28).weekday = .saturday := by decide
+    (ymd 2027 9 26).weekday = .sunday ∧ (ymd 2027 8 29).weekday = .sunday ∧
+    (ymd 2027 9 27).weekday = .monday := by decide
 
 end PD51ZG3
 end CPR

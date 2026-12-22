@@ -77,6 +77,13 @@ Money is in pence throughout.
   [QA b3-part73].
 * r 73.7(8): justice.gov.uk lacks the final full stop. No difference in
   substance [QA b3-part73].
+* Other differences of form on justice.gov.uk, none of substance
+  [QA b3-part73]: a comma after "Civil National Business Centre" in
+  r 73.3(2); "(4) Omitted" at r 73.7(4), where legislation.gov.uk shows a
+  dotted line; the contents entry "Rule 73.22 | Rule 73.22"; single
+  quotation marks in rr 73.11 and 73.16; and Section headings in the form
+  "SECTION I – CHARGING ORDERS" (legislation.gov.uk "SECTION I. CHARGING
+  ORDERS" and "SECTION II—STOP ORDERS").
 
 ## Points in the official text
 
@@ -491,7 +498,8 @@ theorem paperService_iff (cal : Calendar) (made served : Date) :
   withinDaysAfter_long cal (by decide) made served
 
 /-- r 73.7(2): the certificate is due by the 28th day after the interim
-order, so the creditor always has 7 days after the last day for service. -/
+order, which is 7 days after the last day for service under r 73.7(1)
+(`paperService_iff`). -/
 theorem paperCertificate_iff (cal : Calendar) (made filed : Date) :
     paperCertificateInTime cal made filed ↔ made.num ≤ filed.num ∧ filed.num ≤ made.num + 28 :=
   withinDaysAfter_long cal (by decide) made filed

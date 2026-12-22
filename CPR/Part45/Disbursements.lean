@@ -26,6 +26,18 @@ the PD 45 page) show no difference in Table 16.
   disbursement of a type in mentioned in paragraphs (a) and (b)—", with a
   surplus "in" (words substituted by S.I. 2024/839 r 11(9), 1 October 2024;
   see `allowedSectionVIProtocol`).
+* [QA r45-62-5] r 45.62(5) lists seven terms, "‘accredited medical expert’,
+  ‘associate’, ‘associated with’, ‘fixed cost medical report’ ‘MedCo’, ‘soft
+  tissue injury claim’ and ‘whiplash injury’", with no comma after "‘fixed
+  cost medical report’", against six sub-paragraphs, "paragraph 1.1(A1),
+  (1A), (10A), (12A), and (16A) and (20), respectively", with "and" twice
+  (see `MedicalItem`).
+* [QA r45-62-3] r 45.62(3) bars a fee for "a report to which paragraph (1)
+  applies". Paragraph (1) lists the claims to which the rule applies; the
+  reports with fixed fees are listed in paragraph (2). PD 27B para 1.14(3)
+  has "a report to which sub-paragraph (2) applies". The two readings differ
+  for a report from an expert not listed in paragraph (2)
+  (`r45_62_3_readings_differ`).
 
 | Rule / table | Status here |
 |---|---|
@@ -231,7 +243,13 @@ theorem table16_mono (d d' : Nat) (h : d ≤ d') : table16 d ≤ table16 d' := b
 
 /-! ## r 45.62: soft tissue and whiplash injury claims arising from RTAs -/
 
-/-- r 45.62(2): the medical evidence items with fixed fees. -/
+/-- r 45.62(2): the medical evidence items with fixed fees.
+
+[QA r45-62-5] r 45.62(5) gives "accredited medical expert", "fixed cost
+medical report", "MedCo" and the other terms of the rule the meaning they
+have in paragraph 1.1 of the RTA Protocol. Its list of terms lacks a comma
+and its list of sub-paragraphs has "and" twice; neither affects the items
+below. -/
 inductive MedicalItem
   /-- (a) the first report from an accredited medical expert via MedCo: £226. -/
   | firstMedCoReport
@@ -362,7 +380,13 @@ def feeAllowable (e : ExpertIndependence) : Bool :=
 /-- r 45.62(1)–(4): the recoverable sum for an item of medical evidence in a
 soft tissue / whiplash RTA claim: the fixed fee for listed items (if the
 expert is independent), otherwise (an expert not listed in (2)) the
-justified cost, which is not fixed (r 45.62(4)). -/
+justified cost, which is not fixed (r 45.62(4)).
+
+Modelling choice [QA r45-62-3]: r 45.62(3) bars a fee for "a report to which
+paragraph (1) applies". Paragraph (1) says which claims the rule applies to,
+so the words are read here as any report in such a claim, and the bar
+reaches a report from an expert not listed in paragraph (2). For the reading
+"paragraph (2)" see `medicalEvidenceRecoverableListedOnly`. -/
 def medicalEvidenceRecoverable (item : Option MedicalItem) (justifiedCost : Nat)
     (e : ExpertIndependence) : Nat :=
   if feeAllowable e then
@@ -370,6 +394,37 @@ def medicalEvidenceRecoverable (item : Option MedicalItem) (justifiedCost : Nat)
     | some i => medicalFee i
     | none => justifiedCost
   else 0
+
+/-- r 45.62(3) read as referring to paragraph (2), the list of fixed fees:
+the bar applies to the listed reports only, and the justified cost of a
+report from an expert not listed in paragraph (2) is recoverable under
+r 45.62(4) whether or not that expert treated the claimant. PD 27B
+para 1.14(3), which has the same three limbs, refers to "a report to which
+sub-paragraph (2) applies", and sub-paragraph (2) there is the list of
+fees. [QA r45-62-3] -/
+def medicalEvidenceRecoverableListedOnly (item : Option MedicalItem) (justifiedCost : Nat)
+    (e : ExpertIndependence) : Nat :=
+  match item with
+  | some i => if feeAllowable e then medicalFee i else 0
+  | none => justifiedCost
+
+/-- The two readings of r 45.62(3) give the same sum for every listed
+item. -/
+theorem r45_62_3_readings_agree_listed (i : MedicalItem) (c : Nat) (e : ExpertIndependence) :
+    medicalEvidenceRecoverable (some i) c e = medicalEvidenceRecoverableListedOnly (some i) c e := by
+  simp only [medicalEvidenceRecoverable, medicalEvidenceRecoverableListedOnly]
+
+/-- The two readings of r 45.62(3) differ for an expert not listed in
+paragraph (2) who treated the claimant: with a justified cost of £400 the
+reading "paragraph (1)" allows nothing and the reading "paragraph (2)"
+allows £400. [QA r45-62-3] -/
+theorem r45_62_3_readings_differ :
+    let treating : ExpertIndependence :=
+      { treatedClaimant := true, associatedWithTreater := false,
+        recommendsOwnTreatment := false, exceptional := false }
+    medicalEvidenceRecoverable none (pounds 400) treating = 0 ∧
+      medicalEvidenceRecoverableListedOnly none (pounds 400) treating = pounds 400 := by
+  decide
 
 end Disbursements
 end Part45

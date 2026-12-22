@@ -55,7 +55,7 @@ omitted 0.
   "clamant" is a typing error for "claimant". justice.gov.uk prints
   "claimant". The model reads "claimant" (`NonCompliance`).
 * [QA part77-contents-r77-29] The contents entry for r 77.29 reads
-  "Consideration of the claimant's objection under rule 77.27(7)(b)" on both
+  "Consideration of the claimant’s objection under rule 77.27(7)(b)" on both
   sites. Rule 77.27 has paragraphs (1) to (3) only; the objection procedure is
   in r 77.28(7)(b), which the heading over the rule and r 77.29(1) cite.
 * [QA r77-27-2-a-r77-28] r 77.27(2)(a) speaks of "the party", which has no
@@ -156,8 +156,8 @@ abbrev Reliance.mayRely (r : Reliance) : Prop :=
   r.servedUnderRuleOrPD = true ∨ r.servedUnderDirection = true ∨ r.courtPermission = true
 
 /-- r 77.19(5): until the proceedings end, the claimant must file and serve
-material that adversely affects its case or supports the defendant's,
-"without prejudice to Sub-section 2". -/
+material that adversely affects its case or supports the defendant's. The
+paragraph begins "Without prejudice to Sub-section 2". -/
 def mustDiscloseOnContinuingDuty (adverseToClaimant supportsDefendant : Bool) : Bool :=
   adverseToClaimant || supportsDefendant
 
@@ -519,9 +519,9 @@ def part5RuleApplies (courtDirects : Bool) (rule : String) : Bool :=
 theorem register_still_applies : part5RuleApplies false "5.4" = true := rfl
 
 /-- r 77.33: Part 52 applies to appeals concerning a r 77.23(1)
-application, subject to Sub-section 2. r 77.33(3)–(4) apply to appeals
-"in proceedings under paragraph (1)", that is, those with
-`concernsWithholding` true. -/
+application, subject to Sub-section 2. r 77.33(3) and (4) apply only to those
+appeals, which have `concernsWithholding` true: (3) through r 77.33(2)(b),
+and (4) by its own words "in proceedings under paragraph (1)". -/
 structure AppealFacts where
   /-- (1)(a)–(b): the appeal is against an order on or relating to a
   r 77.23(1) application, or involves such a matter. -/

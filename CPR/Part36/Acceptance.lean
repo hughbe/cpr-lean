@@ -8,8 +8,9 @@ defendants, restriction on disclosure
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/36>, compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36>
 (page "Updated: Tuesday, 17 October 2023") on 14 December 2026 (see "Source check" in
-`CPR/Part36/Main.lean`; there are no differences of substance in
-rr 36.13–36.16).
+`CPR/Part36/Main.lean`; the one difference in rr 36.13–36.16 is the note
+after r 36.13(1), which justice.gov.uk prints and legislation.gov.uk does
+not, [QA r36-13-1-note]).
 The rule-status table for the whole Part is in `CPR/Part36/Main.lean`.
 Money is in pence.
 -/
@@ -191,7 +192,13 @@ before the sum is due (`literal_judgment_before_payment_due`).
 
 Modelling choice: the time for payment is taken from r 36.14(6) in both
 cases (`paymentDue`), so that judgment cannot be entered before the sum is
-due. A period fixed by the court is not modelled. -/
+due. A period fixed by the court is not modelled.
+
+Modelling choice: the condition is that of r 36.14(7), that the sum was not
+paid within the time for payment. r 36.14(7) gives judgment "for the unpaid
+sum"; the model does not record how much, if any, remains unpaid on day
+`d`, so the predicate holds on day `d` even where the sum was paid in full
+between the end of the time for payment and day `d`. -/
 abbrev mayEnterJudgment (s : Settlement) (accepted d : Date) : Prop :=
   s.singleSum = true ∧ s.paymentDue accepted < d
     ∧ (s.paid.all fun p => decide (s.paymentDue accepted < p)) = true
@@ -234,7 +241,9 @@ end Settlement
 
 /-- r 36.14(5): a stay does not affect the court's power to enforce the
 terms of the offer or to deal with costs (including interest on costs).
-r 36.14(8): non-money terms may be enforced without a new claim. -/
+r 36.14(8): where an accepted offer (or part of one) is not an offer of a
+single sum of money within r 36.14(6), a party who alleges that the other
+has not honoured its terms may apply to enforce them without a new claim. -/
 structure PowersAfterStay where
   enforceTerms : Bool := true
   dealWithCosts : Bool := true

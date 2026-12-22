@@ -14,7 +14,7 @@ page "Updated: Sunday, 1 October 2023" (see "Source check" below).
 |---|---|---|
 | 2.1 | Application of the Rules | formalised: the three courts, the seven excluded kinds of proceedings with their enactments, the "applied by another enactment" saving, companies proceedings (r 2.1(3)), proceedings governed by Online Procedure Rules (r 2.1(4)) |
 | 2.2 | The glossary | structural: (1) is interpretive only; the four unmarked glossary words of (3) are listed |
-| 2.3 | Interpretation | partial: modelled are civil restraint order, claim for personal injuries, claimant, defendant, court officer, defendant's home court, filing, judge, jurisdiction, legal representative, statement of case, child (r 21.1(2), `Part21.isChildOn`) and "the court" (r 2.3(3)); pure cross-references (Business and Property Division / BPD DR / Business and Property Division at the Rolls Building, CCR, RSC, judge of the County Court, litigation friend, MyHMCTS, Online Procedure Rules, preferred hearing centre, protected party, statement of value, summary judgment, tape recorded) and (1A)–(2) are recorded in docstrings only; "designated money claim" was omitted from r 2.3(1) by S.I. 2022/783 (modelled below as in force before 1 Oct 2022, marked revoked) |
+| 2.3 | Interpretation | partial: modelled are civil restraint order, claim for personal injuries, claimant, defendant, court officer, defendant's home court, filing, judge, jurisdiction, legal representative, statement of case, child (r 21.1(2), `Part21.isChildOn`) and "the court" (r 2.3(3)); pure cross-references (Business and Property Division / BPD DR / Business and Property Division at the Rolls Building, CCR, RSC, judge of the County Court, litigation friend, MyHMCTS, Online Procedure Rules, preferred hearing centre, protected party, statement of value, summary judgment, tape recorded) and (1A)–(2) are recorded in docstrings only; "justices' legal adviser" is not modelled; "designated money claim" was omitted from r 2.3(1) by S.I. 2014/407 (modelled below as in force before 22 Apr 2014, marked revoked) |
 | 2.4 | Power to perform an act of the court | formalised (which judges may act; legal advisers under PD 2E as a flag, which `PD02E.toCourtAct` in `CPR/PD/PD02E.lean` computes) |
 | 2.5 | Court staff | formalised (formal or administrative acts; fee condition) |
 | 2.6 | Court documents to be sealed | formalised |
@@ -40,17 +40,23 @@ and other points; what is modelled follows the legislation.gov.uk text:
   Adoption Act 1976 s 66 alternative omitted), both by S.I. 2011/1045.
   `ExcludedKind.enactments` follows this. The justice.gov.uk page prints
   rows 5 and 6 as they stood before 2011 [QA r2-1-2-table-rows5-6-justice].
-  On legislation.gov.uk row 6 now begins with a stray "or"
-  [QA r2-1-2-table-row6].
+  On legislation.gov.uk row 6 begins with a stray "or", which art 18(b)(i)
+  of S.I. 2011/1045 omitted [QA r2-1-2-table-row6].
 * r 2.1(2) table, row 2: both sources print "Supreme Court Act 1981". By
   Constitutional Reform Act 2005 Sch 11 para 1(2) and s 140(1)(c) the words
   have read "Senior Courts Act 1981" since 1 Oct 2009; legislation.gov.uk
   has not applied the change [QA r2-1-2-table-row2].
 * r 2.1(2) table: the justice.gov.uk page runs footnote numbers into the
   Act years ("Supreme Court Act 19812") [QA b3-part2].
-* r 2.3(1): "designated money claim" omitted by S.I. 2022/783 (1 Oct 2022);
-  the justice.gov.uk page still prints it [QA r2-3-1-designated-money-claim].
-  It is marked revoked below.
+* [QA r2-1-3-a-footnote] r 2.1(3)(a): on legislation.gov.uk the footnote
+  marker after "the Companies Act 1985" is "(2)" and links to "1981 c. 54",
+  the footnote to row 2 of the r 2.1(2) table. S.I. 2022/783 r 3(2), which
+  inserted r 2.1(3), has the marker "(1)" there and the footnote "1985 c. 6."
+  The justice.gov.uk page prints "(a )the Companies Act 1985(1);" and has no
+  footnote for the Act. The footnote has no effect on `companiesPDApplies`.
+* r 2.3(1): "designated money claim" omitted by S.I. 2014/407 r 5(a)(ii)
+  (22 Apr 2014); the justice.gov.uk page still prints it
+  [QA r2-3-1-designated-money-claim]. It is marked revoked below.
 * r 2.3(1): "Online Procedure Rules" defined (rules made under Chapter 2 of
   the Judicial Review and Courts Act 2022), S.I. 2026/97 (7 Sep 2026); not
   on the justice.gov.uk page [QA r2-1-1-4-r2-3-1-opr].
@@ -152,10 +158,15 @@ row 6 and added "or Courts Act 2003, s.75" there; row 6 cites s 141 of the
 
 [QA r2-1-2-table-row6] On legislation.gov.uk the enactments column of row 6
 begins with a stray "or": "… or Adoption and Children Act 2002, s.141 or
-Courts Act 2003, s.75". Art 18(b)(i) of S.I. 2011/1045 omits "Adoption Act
-1976, s.66(1) or", which does not match the text, and only "Adoption Act
-1976, s.66" was taken out. Modelling choice: the list here is the intended
-one, two alternatives with no leading "or".
+Courts Act 2003, s.75". Art 18(b)(i) of S.I. 2011/1045 says: omit "Adoption
+Act 1976, s.66(1) or". The "(1)" is the Order's footnote marker (the
+footnote records the repeal of s 66), so the words omitted are "Adoption Act
+1976, s.66 or". They matched the row: S.I. 2005/3515 r 3 had inserted "or
+Adoption and Children Act 2002, s.141" after "Adoption Act 1976, s.66". The
+text in force therefore has no leading "or". legislation.gov.uk shows only
+"Adoption Act 1976, s.66" as omitted and keeps the "or" that begins the
+words inserted in 2005 (annotations F8 and F9 on the Part 2 page). The list
+here is the text in force, two alternatives with no leading "or".
 
 [QA r2-1-2-table-row2] Row 2: both sites print "Supreme Court Act 1981(2),
 s.127". Constitutional Reform Act 2005 Sch 11 para 1(2), read with
@@ -538,11 +549,12 @@ example : claimForPersonalInjuries [⟨true, .mentalImpairment, true⟩] := by d
 /-! ### Designated money claim (revoked)
 
 [QA r2-3-1-designated-money-claim] The definition of "designated money
-claim" was omitted from r 2.3(1) by S.I. 2022/783 r 3(3)(a), with effect
-from 1 Oct 2022; legislation.gov.uk shows it as omitted. The justice.gov.uk
-page still prints it ("'designated money claim' means any claim which – (a)
-is started in a county court under Part 7; …"). The declarations below model
-the former definition. No current rule of Part 2 uses them. -/
+claim" was omitted from r 2.3(1) by S.I. 2014/407 r 5(a)(ii), with effect
+from 22 Apr 2014; legislation.gov.uk shows it as omitted (annotation F21 on
+the Part 2 page). The justice.gov.uk page still prints it ("'designated
+money claim' means any claim which – (a) is started in a county court under
+Part 7; …"). The declarations below model the former definition. No rule of
+Part 2 in force uses the expression. -/
 
 /-- Remedies sought by a claim. -/
 inductive Remedy
@@ -568,7 +580,7 @@ structure MoneyClaimFacts where
   specialProcedure : Bool
   deriving DecidableEq, Repr
 
-/-- Former r 2.3(1): "designated money claim", omitted from 1 Oct 2022 but
+/-- Former r 2.3(1): "designated money claim", omitted from 22 Apr 2014 but
 still printed on justice.gov.uk [QA r2-3-1-designated-money-claim].
 
 Modelling choice: "only a claim for either or both a specified amount ...

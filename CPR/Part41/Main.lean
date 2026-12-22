@@ -13,7 +13,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/41>
 | **Section I** | **Provisional damages (s 32A SCA 1981 / s 51 CCA 1984)** | |
 | r 41.1 | Application and definitions ("award of provisional damages") | formalised |
 | r 41.2 | Order for an award of provisional damages; contents; extension | formalised |
-| r 41.3 | Application for further damages: time, one per disease, 28-day notice, 21 days for directions | formalised |
+| r 41.3 | Application for further damages: time, one per disease, 28-day notice, 21 days for directions | formalised ((6) omitted by S.I. 2004/3419 r 7) |
 | **Section IA** | **Apportionment in fatality cases** | |
 | r 41.3A | Apportionment between FAA 1976 / LR(MP)A 1934 claims and dependants | formalised |
 | **Section II** | **Periodical payments under the Damages Act 1996** | |
@@ -41,10 +41,13 @@ outstanding-changes box lists only S.I. 2026/97 r 7(3)(c), (4), inserting
 rr 77.1A(c) and 77.2A, which do not touch Part 41. The justice.gov.uk text
 differs from it in no point of substance. The last amendment to Part 41 is
 S.I. 2023/105 r 23 (Section IA heading, 6 April 2023), and justice.gov.uk
-prints it. The differences are cosmetic [QA b3-part41]: legislation.gov.uk prints "28 days
-written notice" (r 41.3(3), (4)) without the apostrophe that justice.gov.uk
-adds; justice.gov.uk uses single quotes and runs footnote numbers into the
-Act years.
+prints it. The differences are cosmetic [QA b3-part41]: legislation.gov.uk
+prints "28 days written notice" (r 41.3(3), (4)) without the apostrophe that
+justice.gov.uk adds; justice.gov.uk uses single quotation marks in Section I
+(and double ones in Section II); and justice.gov.uk prints two footnotes to
+r 41.4(2) (to the Damages Act 1996) that legislation.gov.uk does not print,
+the second reading "Section 21 is substituted by section 100 of the Courts
+Act 2003 (c. 39)" against a reference to section 2(1).
 
 ## Points in the official text
 
@@ -57,8 +60,9 @@ Act years.
   legislation.gov.uk has not applied it to this rule or heading;
   justice.gov.uk prints the same. This has no effect on the model, which
   refers to the Senior Courts Act 1981 (`StatutoryFacts`).
-* [QA r41-3a-3-a] r 41.3A(3)(a) still glosses r 21.11 as "control of money
-  received by a child or patient" (see
+* [QA r41-3a-3-a] r 41.3A(3)(a) glosses r 21.11 as "control of money
+  received by a child or patient". The heading of r 21.11 is "Control of
+  money recovered by or on behalf of a child or protected party" (see
   `ApportionmentOccasion.rule21_11Directions`).
 -/
 
@@ -336,12 +340,14 @@ def FatalityClaim.apportionBetweenDependants (c : FatalityClaim) : Bool :=
 /-- r 41.3A(3): when the court apportions. -/
 inductive ApportionmentOccasion
   /-- (3)(a) when giving directions under r 21.11. [QA r41-3a-3-a] The
-  rule's parenthesis still reads "(control of money received by a child or
-  patient)", the wording and heading in use when r 41.3A was made (6 April
-  2007). Part 21 was substituted from 1 October 2007 (S.I. 2007/2204), and
-  the heading of r 21.11 is now "Control of money recovered by or on behalf
-  of a child or protected party". The cross-reference itself is right, so
-  the occasion is modelled as directions under r 21.11 as it now stands. -/
+  rule's parenthesis reads "(control of money received by a child or
+  patient)". Rule 41.3A came into force on 6 April 2007 (S.I. 2006/3435
+  r 9), when Part 21 spoke of a "patient"; the heading of r 21.11 as made
+  was "Control of money recovered by or on behalf of child or patient".
+  Part 21 was substituted from 1 October 2007 (S.I. 2007/2204), and the
+  heading of r 21.11 is "Control of money recovered by or on behalf of a
+  child or protected party". The cross-reference itself is right, so the
+  occasion is modelled as directions under r 21.11 in its current form. -/
   | rule21_11Directions
   /-- (3)(b) otherwise, on application under Part 23. -/
   | part23Application

@@ -24,13 +24,14 @@ read from legislation.gov.uk (SI 1998/3132, up to date to 14 Dec 2026).
 | 7.1       | Certificate of service: no further copies                   | formalised |
 | 8.1       | Service by the court: normally first class post             | formalised |
 | 9.1–9.3   | Evidence for an order for alternative service               | formalised (linked to r 6.15) |
-| 10.1–10.7 | Worked examples of r 6.26                                   | formalised (each checked by `decide`) |
+| 10.1–10.7 | Worked examples of r 6.26                                   | formalised (each proved by `decide`)    |
 | Annex 1–3 | Scope of the Annex; definitions                             | structural |
 | Annex 4–10 | Enquiries to the Ministry of Defence about addresses        | formalised (letter contents; response) |
-| Annex 11–14 | Assistance with service; members abroad; former members   | formalised (para 14); 11–13 structural |
+| Annex 11–13 | Assistance with service; members outside the United Kingdom | structural |
+| Annex 14 | Members who have left the regular forces                     | formalised |
 | Annex 15–16 | Members of the United States Air Force                     | formalised (para 16 steps) |
 
-Counts: 10 formalised, 0 partial, 4 structural, 0 omitted.
+Counts: 11 formalised, 0 partial, 4 structural, 0 omitted.
 
 ## Source check
 
@@ -49,7 +50,12 @@ text:
   subject to special rules of service "explained in a practice direction
   issued by the Senior District Judge of the Principal Registry on 26 June
   1979". Service in family proceedings is governed by Part 6 of the Family
-  Procedure Rules 2010 (S.I. 2010/2955).
+  Procedure Rules 2010 (S.I. 2010/2955). The same sentence refers to "the
+  Family Courts"; there is one family court.
+* [QA pd06a-annex-para10] Annex para 10 letters its first addressee "(a)"
+  ("Royal Navy and Royal Marine Officers, Ratings and Other Ranks"). The
+  Army and Royal Air Force addressees that follow have no letter, and their
+  headings end with a dash that the first heading lacks.
 * [QA pd06a-annex-para16] Annex para 16 refers to judgment "in the High
   Court or a county court". Since 22 April 2014 there is a single County
   Court (County Courts Act 1984 s A1, inserted by the Crime and Courts Act
@@ -231,7 +237,11 @@ theorem email_needs_question (i : Indication) :
 /-- Para 4.1(3): where the party has said that a document must be sent to
 several e-mail addresses (`required` of them), the document is served by
 sending it to any 2 of them; `sentTo` counts the distinct addresses used
-from that list. -/
+from that list.
+
+Modelling choice: para 4.1(3) speaks of "multiple" addresses and does not
+deal with a party who names only one. The model then requires that one
+address. -/
 def enoughAddresses (required sentTo : Nat) : Bool :=
   decide (min required 2 ≤ sentTo)
 
@@ -256,7 +266,9 @@ inductive Branch
   | raf
   deriving DecidableEq, Repr
 
-/-- Annex para 10: to whom the letter of enquiry is addressed. -/
+/-- Annex para 10: to whom the letter of enquiry is addressed. Each string
+gives the office and town; the Annex prints the full postal address.
+[QA pd06a-annex-para10] Only the first addressee is lettered, as "(a)". -/
 def enquiryAddressee : Branch → String
   | .navy => "Director Naval Personnel, Fleet Headquarters, Portsmouth"
   | .army => "Army Personnel Centre, Disclosures 1, Glasgow"

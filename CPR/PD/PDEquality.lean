@@ -32,9 +32,11 @@ Sections 114, 114(7) and 117 of the Equality Act 2010 and s 28 of the
 Equality Act 2006 are as cited, and r 35.15 deals with assessors. Section
 117 allows rules of court to confer the powers in para 4.1 (s 117(2)–(4)),
 exercisable only where the court thinks it expedient in the interests of
-national security, and lets the Attorney General appoint a person to
-represent a claimant excluded with or without a representative (s 117(5)),
-as paras 4.2–4.3 provide. Points in the text:
+national security (s 117(1), read on legislation.gov.uk to 17 December
+2026), and lets the Attorney General appoint a person to represent the
+interests of a claimant in proceedings to which an exclusion of the claimant
+or of a representative relates (s 117(5)), as paras 4.2–4.3 provide. Points
+in the text:
 
 * [QA pdequality-para1-1] Para 1.1 applies the practice direction to
   "certain county court proceedings". Section 114(1) of the 2010 Act gives
@@ -44,6 +46,13 @@ as paras 4.2–4.3 provide. Points in the text:
   1 October 2010 to "the Practice Direction on Proceedings Under Enactments
   Relating to Discrimination". justice.gov.uk does not publish a practice
   direction of that name (`governingPD`).
+* [QA pdequality-para4-1] Under s 117(1) the powers of s 117(2)–(4) exist
+  only if "rules of court" confer them. Para 4.1 of the practice direction
+  confers them; no rule in the Civil Procedure Rules does, and none refers
+  to the Equality Act 2010 (`mayExercise`).
+* [QA pdequality-slips] Para 1.2(3), the last definition, ends with a
+  semicolon; para 3 prints "section 114 (7)"; para 5.3(b) reads "costs
+  payable by claimant to own solicitor".
 -/
 
 namespace CPR
@@ -117,7 +126,12 @@ inductive Power
   deriving DecidableEq, Repr
 
 /-- Para 4.1: the power exists only in a claim under s 114 and only on the
-national security ground. -/
+national security ground.
+
+[QA pdequality-para4-1] The definition takes para 4.1 as conferring the
+power. Section 117(1) of the 2010 Act provides for "rules of court" to
+confer it, and the only provision that does so is this paragraph of a
+practice direction. -/
 abbrev mayExercise (section114Claim nationalSecurity : Bool) (_ : Power) : Prop :=
   section114Claim = true ∧ nationalSecurity = true
 
@@ -145,7 +159,9 @@ theorem expensesNotice_iff (cal : Calendar) (d n : Date) :
   withinDaysAfter_long cal (by decide) d n
 
 /-- Para 5.3(a): once notice is given to the court, money paid into court for
-the claimant relating to costs and expenses is paid out only by order. -/
+the claimant relating to costs and expenses is paid out only by order.
+[QA pdequality-slips] Para 5.3(b), on assessment of the expenses, reads
+"as if they were costs payable by claimant to own solicitor". -/
 def paymentOutNeedsOrder (noticeGivenToCourt : Bool) : Bool := noticeGivenToCourt
 
 /-- Para 5.4: how the expenses are assessed. -/

@@ -35,6 +35,10 @@ The rules cited (rr 3.19–3.21, 44.5) are read from legislation.gov.uk, up to
 date to 14 December 2026. r 3.20(3)(a)(i) refers back to "paragraph 3 of
 Practice Direction 3E – Costs capping", which matches para 3 here.
 
+* [QA pd03e-para2] Para 2 requires the budget to be "in the form of
+  Precedent H annexed to this Practice Direction". The PD 3E page has no
+  annex. Precedent H is Annex A to Practice Direction 3D, and the note to
+  r 3.15(5) reads "Precedent H is annexed to Practice Direction 3D".
 * [QA pd03e-para4-1] Para 4.1 says the court takes into account "the factors
   detailed in rule 44.5". Since 1 April 2013 r 44.5 deals with the amount of
   costs payable under a contract; the factors to be taken into account in
@@ -91,7 +95,9 @@ structure CappingBudget where
   incurred : Bool
   /-- r 3.20(2)(b)(ii): costs and disbursements likely to be incurred. -/
   future : Bool
-  /-- Para 2: in the form of Precedent H. -/
+  /-- Para 2: in the form of Precedent H. [QA pd03e-para2] Para 2 calls
+  Precedent H "annexed to this Practice Direction"; it is annexed to
+  Practice Direction 3D. -/
   precedentH : Bool
   deriving DecidableEq, Repr
 
@@ -126,8 +132,12 @@ structure Schedule where
   statementOfTruth : Bool
   deriving DecidableEq, Repr
 
-/-- Para 3(a)(i): every budget sub-heading appears in column 1, in the
-budget's order; para 3(b): a statement of truth. -/
+/-- Para 3(a)(i): every budget sub-heading appears in column 1; para 3(b):
+a statement of truth.
+
+Modelling choice: para 3(a)(i) requires "each sub-heading as it appears in
+the applicant's budget". The model also requires the rows to follow the
+budget's order, which para 3 does not state. -/
 def Schedule.complete (s : Schedule) : Bool :=
   s.rows.map ScheduleRow.subHeading == s.budgetHeadings && s.statementOfTruth
 
@@ -149,7 +159,8 @@ def exSchedule : Schedule :=
 
 example : exSchedule.complete = true := by decide
 example : exSchedule.claimedTotal = 6500000 ∧ exSchedule.proposedTotal = 5000000 := by decide
-/-- Rows out of the budget's order do not comply with para 3(a)(i). -/
+/-- On the reading modelled, rows out of the budget's order do not comply
+with para 3(a)(i). -/
 example : ({ exSchedule with rows := exSchedule.rows.reverse } : Schedule).complete = false := by
   decide
 
@@ -237,8 +248,9 @@ def TrustCostsParty.complies (p : TrustCostsParty) : Bool :=
     (p.noticeFiledAndServed && p.budgetWithNotice &&
       p.servedWith == requiredOccasion p.claim p.filesEvidence)
 
-/-- A Part 7 claimant who serves the notice only later than the particulars
-of claim does not comply with para 5.5(a). -/
+/-- A party to a Part 7 claim who files and serves the notice on any
+occasion other than with its first statement of case does not comply with
+para 5.5(a). -/
 theorem part7_late_notice (p : TrustCostsParty) (h1 : p.applies = true) (h2 : p.claim = .part7)
     (h3 : p.servedWith ≠ .firstStatementOfCase) : p.complies = false := by
   simp [TrustCostsParty.complies, h1, h2, requiredOccasion, h3]

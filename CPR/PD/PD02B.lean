@@ -27,15 +27,16 @@ substituted by S.I. 2026/817 (1 October 2026).
 | 6.1–6.2   | Assignment of claims to Masters                               | structural |
 | 7         | Cross-examination on assets after a freezing order            | formalised |
 | 7A        | Human rights claims a deputy, Master or District Judge may not try | formalised |
-| 7B.1–7B.4 | Business and Property Division: consent requirements          | formalised (7B.2(a) money threshold computed) |
-| 8.1–8.4   | County Court injunctions, committal, freezing orders          | formalised |
+| 7B.1–7B.4 | Business and Property Division: consent requirements          | partial (para 7B.2(a)(i) threshold and para 7B.3 modelled; paras 7B.1, 7B.2(a)(ii)–(e) and 7B.4 not modelled) |
+| 8.1–8.4   | County Court injunctions, committal, freezing orders          | partial (paras 8.2 and 8.4(2) not modelled) |
 | 9–10      | Homelessness appeals; para 3.1(d)–(e) proceedings             | formalised |
-| 11.1–11.2 | Trials and assessments of damages by District Judges          | formalised |
+| 11.1–11.2 | Trials and assessments of damages by District Judges          | partial (para 11.1(b)–(d) not modelled) |
 | 12        | Other proceedings allocated by enactment                      | formalised |
-| 13–14.2   | Distribution and assignment of business                       | structural |
+| 13, 14.2  | Distribution of business; another District Judge may deal with an assigned case | structural |
+| 14.1      | Who arranges the assignment of proceedings to District Judges | formalised |
 | 15        | Discrimination claims against public authorities              | formalised |
 
-Counts: 13 formalised, 0 partial, 4 structural, 0 omitted.
+Counts: 11 formalised, 3 partial, 4 structural, 0 omitted.
 
 ## Source check
 
@@ -44,7 +45,7 @@ injunction, asset information, search order: `Part25.Remedy`), r 25.5(4)
 (`Part25.mayGrantSearchOrFreezing`), r 47.21 (appeal from an authorised
 court officer), r 8.9(c) (Part 8 claims treated as allocated to the
 multi-track). All are current on legislation.gov.uk to 14 December 2026.
-Enactments were read on legislation.gov.uk on 18 December 2026.
+Enactments are cited from legislation.gov.uk as it stood on 18 December 2026.
 
 * [QA pd02b-para1-1b] Para 1.1B refers to "Part 26, paragraphs 12.1-10".
   Practice Direction 26 (in force from 1 October 2023) has paragraphs 1 to
@@ -72,9 +73,20 @@ Enactments were read on legislation.gov.uk on 18 December 2026.
   40 of the Fair Trading Act 1973", repealed with the rest of ss 34–42 on
   20 June 2003 by the Enterprise Act 2002.
 * [QA pd02b-para12-3-a] Para 12(3)(a) reads "the County Court's Act 1984".
-* [QA pd02b-para15] Para 15 allocates claims of discrimination unlawful
-  "under section 19B of the Race Relations Act 1976". The 1976 Act was
-  repealed by the Equality Act 2010 (Sch 27 Pt 1), from 1 October 2010.
+* [QA pd02b-para12-3-d] Para 12(3)(d) cites "paragraphs 6 and 7 of the Local
+  Authorities and Transport for London Act 2003". The Act is the London Local
+  Authorities and Transport for London Act 2003 (2003 c. iii), which has
+  four Schedules; the county court provisions are paragraphs 6 and 7 of
+  Schedule 1, and para 12(3)(d) names no Schedule. Para 12(3)(e) cites the
+  "Tribunals Courts and Enforcement Act 2007", without the comma in the
+  short title.
+* [QA pd02b-para14-1] Para 14.1 reads "in cases proceeding in the BPD DRS".
+  Rule 57A.1(b) defines "BPD DR", and r 57A.1(c)(ii) writes the plural
+  "the BPD DRs". PD 2B does not define either term.
+* [QA pd02b-para15] Para 15 allocates claims of indirect discrimination
+  unlawful "under section 19B of the Race Relations Act 1976". The 1976 Act was
+  repealed by the Equality Act 2010 (s 211(2), Sch 27 Pt 1), from 1 October
+  2010.
 * [QA pd02b-contents] The contents table gives "Other pre-trial Orders and
   Interim Remedies" as para 10.1 and "Other Proceedings" as para 12.1, but
   the body numbers them 10 and 12. The heading before para 8.1 reads
@@ -340,15 +352,19 @@ structure Committal where
   inPara8_1Proceedings : Bool
   /-- (b) under s 23 Attachment of Earnings Act 1971. -/
   attachmentOfEarnings : Bool
-  /-- (c) under s 14 or s 118 County Courts Act 1984 (s 118 only in
-  proceedings before a District Judge). -/
+  /-- (c) under "section 14 and section 118 (but only in relation to
+  proceedings before a District Judge)" of the County Courts Act 1984. -/
   ccaSection14Or118 : Bool
   /-- A breach of an undertaking given in proceedings within (a)–(c). -/
   undertakingInSuch : Bool
   deriving DecidableEq, Repr
 
 /-- Para 8.3: such proceedings go to a Circuit Judge unless an exception
-applies. -/
+applies.
+
+Modelling choice: where an exception applies, para 8.3 does not name a
+level of judge. The function returns `districtJudge` for those cases, which
+means only that para 8.3 does not require a Circuit Judge. -/
 def Committal.level (c : Committal) : Level :=
   if c.inPara8_1Proceedings || c.attachmentOfEarnings || c.ccaSection14Or118 || c.undertakingInSuch
   then .districtJudge else .circuitJudge
@@ -356,7 +372,8 @@ def Committal.level (c : Committal) : Level :=
 /-- Para 8.4(1): a County Court freezing order goes to a Circuit Judge
 authorised by the Master of the Rolls or the Deputy Head of Civil Justice.
 This is consistent with r 25.5(4) (`Part25.mayGrantSearchOrFreezing`), which
-allows "any other judge duly authorised". -/
+allows "High Court Judges or any other judges duly authorised" to grant
+freezing injunctions. -/
 theorem para8_4_consistent : Part25.mayGrantSearchOrFreezing .authorisedJudge := Or.inr rfl
 
 /-! ### Paras 9–12: allocation in the County Court -/
@@ -424,7 +441,7 @@ for allocation. -/
 def para12_4Level (preAmendmentLevel : Level) (otherProvision : Option Level) : Level :=
   otherProvision.getD preAmendmentLevel
 
-/-- Paras 9, 10, 12(1) and 15: proceedings allocated to a Circuit Judge.
+/-- Paras 9, 10, 12(1)–(2) and 15: proceedings allocated to a Circuit Judge.
 [QA pd02b-contents] The contents table numbers paras 10 and 12 as "10.1"
 and "12.1". -/
 inductive CircuitJudgeMatter
@@ -437,16 +454,44 @@ inductive CircuitJudgeMatter
   /-- Para 12(2): appointment of a court officer to take affidavits under
   s 56(1)(c) County Courts Act 1984. -/
   | affidavitOfficer
-  /-- [QA pd02b-para15] Para 15: an allegation of discrimination by a public
-  authority unlawful under s 19B Race Relations Act 1976 (repealed). -/
+  /-- [QA pd02b-para15] Para 15: an allegation of indirect discrimination
+  against a public authority that would be unlawful under s 19B Race
+  Relations Act 1976 (repealed). -/
   | raceRelations19B
   deriving DecidableEq, Repr
 
 def CircuitJudgeMatter.level (_ : CircuitJudgeMatter) : Level := .circuitJudge
 
-/-- [QA pd02b-para12-3-a] Para 12(3): proceedings under the listed
-enactments are allocated to a District Judge. -/
+/-- [QA pd02b-para12-3-a] [QA pd02b-para12-3-d] Para 12(3): proceedings
+under the listed enactments are allocated to a District Judge. -/
 def para12_3Level : Level := .districtJudge
+
+/-! ### Para 14.1: assignment to individual District Judges -/
+
+/-- Para 14.1: who makes the arrangements for assigning proceedings to
+individual District Judges. -/
+inductive Arranger
+  /-- The Designated Civil Judge. -/
+  | designatedCivilJudge
+  /-- The Business and Property Division Supervising Judge or their
+  nominee. -/
+  | supervisingJudgeOrNominee
+  deriving DecidableEq, Repr
+
+/-- Para 14.1: in district registries of the High Court and in the County
+Court the Designated Civil Judge makes the arrangements, but in cases
+proceeding in the BPD district registries, or relating to Business and
+Property work in the County Court, the Business and Property Division
+Supervising Judge or their nominee makes them.
+
+[QA pd02b-para14-1] Para 14.1 prints the plural of "BPD DR" (r 57A.1(b)) as
+"BPD DRS". -/
+def para14_1Arranger (bpdDistrictRegistry countyCourtBusinessAndProperty : Bool) : Arranger :=
+  if bpdDistrictRegistry || countyCourtBusinessAndProperty then .supervisingJudgeOrNominee
+  else .designatedCivilJudge
+
+example : para14_1Arranger false false = .designatedCivilJudge := rfl
+example : para14_1Arranger false true = .supervisingJudgeOrNominee := rfl
 
 end PD02B
 end CPR

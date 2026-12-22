@@ -36,7 +36,7 @@ multiple parties are claimants.
 | 15.1–15.2 | The trial                                                     | structural |
 | 16.1–16.2 | Costs: apportionment of mixed costs (r 46.6(5))               | formalised (linked to `Part46.GroupLitigation.Apportionment`) |
 
-Counts: 13 formalised, 0 partial, 4 structural, 0 omitted (para 3.3 is
+Counts: 14 formalised, 0 partial, 3 structural, 0 omitted (para 3.3 is
 printed as "Omitted").
 
 ## Source check
@@ -61,6 +61,9 @@ Points in the text:
   r 5.4B, which para 6.6(1) has just named (`Inspection`).
 * [QA pd19b-para8-1] Para 8.1 reads "overall responsibility fo the
   management of the claims".
+* [QA pd19b-para6-4] Para 6.4 ends "although the case gives rise to one or
+  more of the Group issues". The defined term is "GLO issues" (r 19.21 and
+  para 3.2(4)), which paras 2.1, 2.2, 6.3, 8.1, 9.1 and 10 use.
 -/
 
 namespace CPR
@@ -214,7 +217,9 @@ structure EntryApplication where
   /-- 6.3: the number of GLO issues the case gives rise to. -/
   gloIssuesRaised : Nat
   /-- 6.4: the court is satisfied the case can be conveniently managed with
-  the others, and its entry would not harm their management. -/
+  the others, and its entry would not harm their management.
+  [QA pd19b-para6-4] Para 6.4 calls the issues "the Group issues"; they are
+  the GLO issues counted in `gloIssuesRaised`. -/
   manageable : Bool
   deriving DecidableEq, Repr
 
@@ -322,11 +327,21 @@ inductive RegisterRemoval
   | nonEntry
   deriving DecidableEq, Repr
 
-/-- Para 10: where the management court is in the County Court, a High Court
-claim raising a GLO issue may be transferred to it, with an entry on the
-register, only by order of the High Court. -/
-def transferOrderBy (managementInCountyCourt claimInHighCourt : Bool) : Option Venue :=
-  if managementInCountyCourt && claimInHighCourt then some .kingsBenchDivision else none
+/-- Para 10: where the management court is in the County Court and a claim
+raising a GLO issue is proceeding in the High Court, the order transferring
+it to the management court and directing its entry on the register "can
+only be made in the High Court". The High Court is either Division of
+`Venue`. Para 10 says nothing about any other case, so the function is
+`true` there. -/
+def transferOrderAllowed (managementInCountyCourt claimInHighCourt : Bool)
+    (orderMadeIn : Venue) : Bool :=
+  !(managementInCountyCourt && claimInHighCourt) || orderMadeIn != .countyCourt
+
+/-- Para 10: the County Court management court cannot make the order itself;
+either Division of the High Court can. -/
+theorem para10_high_court_only (v : Venue) :
+    transferOrderAllowed true true v = true ↔ v ≠ .countyCourt := by
+  cases v <;> decide
 
 /-! ## Para 11: publicising the GLO -/
 

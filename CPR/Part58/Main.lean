@@ -259,7 +259,7 @@ inductive Service
   | scotlandOrNI
   /-- Otherwise served out of the jurisdiction, or on the agent of an
   overseas defendant: the periods (in days) for an acknowledgment and a
-  defence under r 6.12(3), r 6.35(3)–(5) (PD 6B) or r 6.37(5). -/
+  defence under r 6.12(3), r 6.35(5) (PD 6B) or r 6.37(5). -/
   | outOther (aosDays defenceDays : Nat)
   deriving DecidableEq, Repr
 

@@ -22,7 +22,7 @@ date to 14 Dec 2026), and the Act from legislation.gov.uk.
 
 | Para    | Subject                                                     | Status |
 |---------|-------------------------------------------------------------|--------|
-| 1.1     | Definitions                                                 | formalised |
+| 1.1     | Definitions                                                 | structural (the defined terms are used in the field names and docstrings) |
 | 2.1–2.3 | Part 8 claim to a BPD judge at the Rolls Building, without notice; rules disapplied | formalised (linked to r 8.2A and r 8.1) |
 | 3.1–3.4 | Confidentiality of court documents; permission to inspect  | formalised (3.4 linked to r 23.7(1)) |
 | 4.1     | Contents of the claim form                                  | formalised |
@@ -30,14 +30,14 @@ date to 14 Dec 2026), and the Act from legislation.gov.uk.
 | 4.5–4.6 | Documents filed with the claim form                         | formalised |
 | 5       | Listing as "An application by [D]"                          | structural |
 | 6.1–6.2 | Hearing in private; no warrant without the undertaking      | formalised |
-| 7.1–7.3 | Contents of the warrant; r 40.2; documents provided         | formalised (7.2 linked to `Part40.FormOfOrder`) |
-| 8.1–8.5 | Execution of the warrant                                    | formalised |
+| 7.1–7.3 | Contents of the warrant; r 40.2; documents provided         | formalised (7.2 linked to `Part40.FormOfOrder`; 7.3, what the court provides to the CMA, has no declaration) |
+| 8.1–8.5 | Execution of the warrant                                    | formalised (8.3, compliance with any order for service, has no declaration) |
 | 9.1–9.4 | Application to vary or discharge                            | formalised |
 | 10      | Expiry one month after issue                                | formalised |
 | 11      | Section 59 of the Criminal Justice and Police Act 2001      | structural |
 | Annex   | Form of Notice of powers and rights                         | partial (the two-hour delay and its conditions; the rest is information for occupiers) |
 
-Counts: 11 formalised, 1 partial, 2 structural, 0 omitted.
+Counts: 10 formalised, 1 partial, 3 structural, 0 omitted.
 
 ## Source check
 
@@ -61,6 +61,11 @@ which a warrant remains in force; para 10 sets one month. The rules cited
   without a space. The first paragraph of the Notice reads "references to an
   officer or officers of the CMA’ shall be taken", with a closing quotation
   mark that has no opening one.
+* Para 9.4 says that an application to vary or discharge "should be made to
+  the judge who issued the warrant"; the annexed Notice tells the occupier
+  that the application "must be made to the judge who issued the Warrant".
+  `Challenge.rightJudge` follows para 9.4 and is not a condition of
+  `Challenge.proper`.
 
 Periods: the 3 days of r 23.7(1)(b), noted under para 3.4, are a period of 5
 days or less, so r 2.8(4) applies. The one month of para 10 is a calendar
@@ -391,8 +396,13 @@ def Challenge.proper (c : Challenge) : Bool :=
 
 Modelling choice: "one month after the date on which it is issued" is the
 corresponding date in the next month (r 2.10, `Date.addMonths`), and the
-warrant may be executed up to and including the day before that date. The
-Act sets no period of its own. -/
+warrant is taken to expire at the start of that date, so it may be executed
+up to and including the day before. That is the period para 14.4(6) of the
+Civil Recovery practice direction states for a search and seizure warrant
+("the period of one month beginning with the day on which it is issued").
+On the other reading the warrant expires at the end of the corresponding
+date and may be executed on that date too; the two readings differ by one
+day. The Act sets no period of its own. -/
 def expiry (issued : Date) : Date := issued.addMonths 1
 
 /-- The warrant is in force on day `d`. -/

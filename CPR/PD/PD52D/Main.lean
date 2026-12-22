@@ -60,7 +60,7 @@ own:
 | 31.1–31.3 | Registration appeals                                            | formalised | HighAndCounty |
 | 32.1      | UK Borders Act 2007: 28 days                                    | formalised | HighAndCounty |
 
-Counts (36 rows): 28 formalised, 0 partial, 7 structural, 1 omitted.
+Counts (36 rows): 30 formalised, 0 partial, 5 structural, 1 omitted.
 
 ## Source check
 
@@ -88,8 +88,16 @@ the page:
   1998 Act", which is not defined, and (2)(d)(ii) says "the 1988 Act".
   (2)(d) prints "“competition “authority”". (3)(b) opens a bracket before
   "addressed to the General Counsel" and does not close it. (5) says
-  "Chapter I or II of the 1998 Act", leaving out "Part I"
-  (`CompetitionAppealNotice`).
+  "Chapter I or II of the 1998 Act", leaving out "Part I". Para 7.1(1)
+  applies the paragraph only to appeals on Chapters I and II, although
+  paras 7.1(3) and (5A) provide for claims under s 101 of the 2024 Act; the
+  words "or to a claim under section 101 …" printed in (2)(a) fit the end of
+  (1) (`CompetitionAppealNotice`, `para7Applies`).
+* [QA pd52d-para14-1] Para 14.1(4) requires the respondent to serve on the
+  Comptroller "the petition" and "any statements of claim". A claim for the
+  revocation of a patent is started by a Part 7 claim form or in existing
+  proceedings under Part 20 (r 63.5), and the Rules use "statement of case"
+  (r 2.3(1)) (`RevocationDocument`).
 * [QA pd52d-para17-1] Para 17.1(1) reads "pursuant section 7(2)" and refers
   to "paragraph 27 of the SIAC (Procedure) Rules 2003"; the instrument is
   divided into rules, and rule 27 is "Application for leave to appeal"
@@ -100,10 +108,24 @@ the page:
   para 20.1; it prints "26.1" twice for the s 289 planning appeals and has
   no entry for para 27.1A (Bar Standards Board). The Table gives para 5.1
   for the Friendly Societies Acts 1974 and 1992, which para 5.1 does not
-  list (`tableRows`, `table_cites_omitted_paragraph`).
+  list. The Table has no row for the Investigatory Powers Tribunal (para
+  17.2) or for the Bar Standards Board and Disciplinary Tribunals (para
+  27.1A) (`tableRows`, `table_cites_omitted_paragraph`,
+  `table_lacks_ipt_and_bar`).
 * [QA pd52d-contents-link] In the contents table the entry for para 17.3 is
   a link to "http://app1", which is not a page, and its text runs words
   together ("thePlanning Act 2008", "ProjectAppeals").
+
+* [QA pd52d-para5-1-clergy] Para 5.1(1) and the Table list appeals under
+  "section 38(3) of the Clergy Pensions Measure 1961". legislation.gov.uk
+  shows ss 1 to 46 of that Measure as repealed on 1 March 2019 by the Church
+  of England Pensions Measure 2018, s 61(2) and Sch 5 (`BPDEnactment`).
+* [QA pd52d-slips] Para 3.1 refers to "Section 4"; the Sections are numbered
+  I to IV. Para 6.1(5) says "(see sub-paragraph 6)" where para 6.1(3) says
+  "(see sub-paragraph (6))". Para 14.1(6)(a) refers to "paragraph (5)", and
+  para 23.1(3) to "sub-paragraph 2(a)" and "paragraph 2(b)"; each means a
+  sub-paragraph of the same paragraph. Para 31.3(4)(c) speaks of "the
+  selected appeal"; para 31.3(1) defines "the test-case appeal".
 
 The points on paras 19.1, 22.1, 24.1, 25.1, 27.1 and 31.1 are in
 `HighAndCounty.lean`.
@@ -261,6 +283,9 @@ theorem late_letter_fails (l : ThirdPartyLetter) (h : l.rule.madePromptly = fals
 /-- Para 5.1: the enactments whose appeals are heard in an appeals list of the
 Business and Property Division. -/
 inductive BPDEnactment
+  /-- (1) "section 38(3) of the Clergy Pensions Measure 1961".
+
+  [QA pd52d-para5-1-clergy] Section 38 was repealed on 1 March 2019. -/
   | clergyPensionsMeasure1961s38
   | industrialProvidentSocieties1965
   | inheritanceTax1984s222
@@ -280,21 +305,22 @@ inductive AppealCourt
   deriving DecidableEq, Repr
 
 /-- A row of the Table: the statute or appeal, the court and the paragraphs
-cited (with paragraph 27A.1 as 2701). -/
+cited. A paragraph is given by its whole number (17 for paras 17.1 and 17.3,
+31 for "31.1–31.3"), and "27A.1 – 27A.7" is given as 2701. -/
 structure TableRow where
   subject : String
   court : AppealCourt
   paras : List Nat
   deriving DecidableEq, Repr
 
-/-- The Table under para 5.1, as printed. -/
+/-- The Table under para 5.1. The first column is as printed. -/
 def tableRows : List TableRow :=
   [ ⟨"Agricultural Land Tribunal", .highCourt, [18]⟩,
     ⟨"Architects Act 1997, s. 22", .highCourt, [19]⟩,
     ⟨"Chiropractors Act 1994, s. 31", .highCourt, [19]⟩,
-    ⟨"Civil Partnership – conditional order", .courtOfAppeal, [6]⟩,
+    ⟨"Civil Partnership – conditional order for dissolution or nullity", .courtOfAppeal, [6]⟩,
     ⟨"Clergy Pensions Measure 1961, s. 38(3)", .highCourt, [5]⟩,
-    ⟨"Competition Act 1998", .courtOfAppeal, [7]⟩,
+    ⟨"Competition: Chapters I and II of Part I of the Competition Act 1998", .courtOfAppeal, [7]⟩,
     ⟨"Competition Appeal Tribunal", .courtOfAppeal, [8]⟩,
     ⟨"Contempt of Court", .courtOfAppeal, [9]⟩,
     ⟨"Court of Protection", .courtOfAppeal, [10]⟩,
@@ -315,7 +341,8 @@ def tableRows : List TableRow :=
     ⟨"Medical Act 1983, s. 40", .highCourt, [19]⟩,
     ⟨"Medicines Act 1968, ss. 82(3) and 83", .highCourt, [19]⟩,
     ⟨"Merchant Shipping Act 1995", .highCourt, [25]⟩,
-    ⟨"Nationally Significant Infrastructure Project appeals", .courtOfAppeal, [17]⟩,
+    ⟨"Nationally Significant Infrastructure Project appeals – concerning claims brought within section 13 or 118 of the Planning Act 2008",
+      .courtOfAppeal, [17]⟩,
     ⟨"Nurses, Midwives and Health Visitors Act 1997, s.12", .highCourt, [19]⟩,
     ⟨"Nursing and Midwifery Order 2001 art. 38", .highCourt, [19]⟩,
     ⟨"Opticians Act 1989, s. 23", .highCourt, [19]⟩,
@@ -354,6 +381,14 @@ nine (the Friendly Societies Acts 1974 and 1992) are not listed in para
 5.1, while two enactments that para 5.1 lists (the Stamp Act 1891 and the
 Industrial and Provident Societies Act 1965) have no row. -/
 theorem table_para5_rows : (tableRows.filter (fun r => r.paras.contains 5)).length = 9 := by
+  decide
+
+/-- [QA pd52d-contents] No row of the Table has the subject "Investigatory
+Powers Tribunal" (para 17.2) or "Bar Standards Board" (para 27.1A). The
+subjects of all the rows are listed in `tableRows`. -/
+theorem table_lacks_ipt_and_bar :
+    tableRows.all (fun r => r.subject != "Investigatory Powers Tribunal"
+      && r.subject != "Bar Standards Board") = true := by
   decide
 
 /-- Every Court of Appeal row in the Table cites a paragraph between 6 and 17,
@@ -404,6 +439,23 @@ abbrev DecreeAppeal.complies (cal : Calendar) (d : DecreeAppeal) : Prop :=
 model no lower-court period is available. -/
 def decreeLowerCourtPeriod : Option Nat := none
 
+/-- Para 6.1(5): an appellant who intends to apply to the Court of Appeal for
+an extension of time for serving or filing the appellant's notice must give
+notice of that intention to the appropriate District Judge before the
+application is made. `noticeToDistrictJudge` is the date of that notice, if
+one was given.
+
+Modelling choice: the model records the day of the notice and the day of the
+application, and not the time of day. A notice given on the day of the
+application is taken to have been given "before the application is made",
+because a notice can be given earlier on that day than the application is
+made. On the other reading only a notice given on an earlier day counts, and
+the test would be `n.num < application.num`. -/
+def extensionNoticeGiven (noticeToDistrictJudge : Option Date) (application : Date) : Bool :=
+  match noticeToDistrictJudge with
+  | some n => decide (n.num ≤ application.num)
+  | none => false
+
 /-! ## Para 7.1: competition issues -/
 
 /-- Para 7.1(2)(d): a competition authority. -/
@@ -421,6 +473,7 @@ Markets, Competition and Consumers Act 2024.
 reads "the 1998 Act" as the Competition Act 1998 and "the 2024 Act" as the
 Digital Markets, Competition and Consumers Act 2024. -/
 structure CompetitionAppealNotice where
+  /-- The notice raises an issue on Chapter I or II or on a s 101 claim. -/
   raisesIssue : Bool
   /-- (3)(a) the notice states that fact. -/
   statesFact : Bool
@@ -431,6 +484,15 @@ structure CompetitionAppealNotice where
 def CompetitionAppealNotice.complies (n : CompetitionAppealNotice) : Bool :=
   !n.raisesIssue || (n.statesFact && n.servedOnCMA)
 
+/-- Para 7.1(1) as printed: the paragraph applies to an appeal to the Court of
+Appeal relating to the application of Chapter I or II of Part I of the
+Competition Act 1998. It does not name an appeal relating to a claim under
+s 101 of the 2024 Act.
+
+[QA pd52d-para7-1] Paras 7.1(3) and (5A) provide for s 101 claims. -/
+def para7Applies (relatesToChapterIOrII _relatesToSection101Claim : Bool) : Bool :=
+  relatesToChapterIOrII
+
 /-- Para 7.1(5)–(5A): who may make observations on which issue. A regulator
 under s 54 may speak to the 1998 Act issues only; only the CMA may speak to a
 s 101 claim under the 2024 Act. -/
@@ -439,6 +501,13 @@ def mayObserve : CompetitionAuthority → Bool → Bool
   | .section54Regulator, onSection101 => !onSection101
 
 theorem regulator_not_on_dmcc : mayObserve .section54Regulator true = false := rfl
+
+/-- On the words of para 7.1(1), an appeal that relates only to a s 101 claim
+is outside the paragraph, although para 7.1(5A) lets the Competition and
+Markets Authority make observations on such a claim. -/
+theorem section101_only_outside_para7 :
+    para7Applies false true = false ∧ mayObserve .cma true = true := by
+  decide
 
 /-- Paras 7.1(6)–(8): written observations require notice by letter and
 service on every party; oral representations need an application by
@@ -594,6 +663,19 @@ petition, statements of claim and written evidence, and the Comptroller
 replies within 14 days. -/
 abbrev comptrollerReplyInTime (cal : Calendar) (noticeReceived reply : Date) : Prop :=
   withinDaysAfter cal 14 noticeReceived reply
+
+/-- Para 14.1(4): the documents served on the Comptroller with the notice.
+
+[QA pd52d-para14-1] "The petition" and "statements of claim" are not terms
+that Part 63 or r 2.3(1) uses. -/
+inductive RevocationDocument
+  /-- (a) "the petition". -/
+  | petition
+  /-- (b) "any statements of claim". -/
+  | statementsOfClaim
+  /-- (c) any written evidence filed in the claim. -/
+  | writtenEvidence
+  deriving DecidableEq, Repr
 
 /-- Para 14.1(6): the Comptroller may attend and oppose where it gave notice
 of intention to attend, or the Court of Appeal directs or permits. -/

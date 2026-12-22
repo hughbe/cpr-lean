@@ -97,7 +97,10 @@ legislation.gov.uk):
   F15). The justice.gov.uk page still prints it, and r 36.20 is now
   "Deduction of benefits and lump sum payments". No effect on the model.
 * [QA b3-part36] Footnote numbers run into years on the justice.gov.uk page,
-  and Section and sub-heading capitals differ.
+  and Section and sub-heading capitals differ. The justice.gov.uk contents
+  entry for r 36.22 reads "Scope of this Section", without the words "and
+  definitions" that S.I. 2023/788 r 19(1) inserted in the contents table; the
+  heading over the rule has them on both sites.
 
 ## Points in the official text
 
@@ -105,6 +108,25 @@ legislation.gov.uk):
   from acceptance even where, under r 36.14(6)(b), the sum is payable 14 days
   after a r 41.2 or r 41.8 order. See `Settlement.mayEnterJudgment` and
   `Settlement.literal_judgment_before_payment_due` in `Acceptance.lean`.
+* [QA r36-24-2] r 36.24(2) (order under r 36.17(3) on a defendant's offer)
+  is "Subject to paragraphs (3), (4) and (5)", which deal with a claimant's
+  offer. The paragraphs that qualify (2) are (6) and (7). See
+  `FixedJudgment.outcome` in `FixedCosts.lean`.
+* [QA r36-31] r 36.30(1)(a) applies where the judgment is "less than or
+  equal to" the defendant's Protocol offer. r 36.31 treats the judgment as
+  "less than" the offer where it is less once deductible amounts are
+  deducted, and does not deal with a judgment that equals the offer once
+  they are deducted. See `r36_30_a`, `r36_30_a_literal` and
+  `r36_30_a_literal_differs` in `FixedCosts.lean`.
+* [QA part36-contents] The contents table reads "Section 1 – Part 36 Offers
+  to Settle", "PERSONAL INJURY CASES", "Deduction of benefits and Lump sum
+  payments" and "Restrictions on disclosure of a Protocol offer". The
+  headings in the body are "SECTION I", "PERSONAL INJURY CLAIMS", "Deduction
+  of benefits and lump sum payments" and "Restrictions on the disclosure of a
+  Protocol offer". The entries for rr 36.20 and 36.29 are as substituted by
+  S.I. 2023/572 r 12(1). The justice.gov.uk contents table has the same
+  wording for "Personal injury cases", r 36.20 and r 36.29. No effect on the
+  model.
 
 Modelling of r 36.23(4):
 

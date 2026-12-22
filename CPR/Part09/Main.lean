@@ -21,9 +21,10 @@ rr 15.4–15.5 (`CPR.Part15`); their consequences from Part 12
 On 14 December 2026 legislation.gov.uk (SI 1998/3132, Part 9) was "up to
 date with all changes known to be in force on or before 14 December 2026";
 the "outstanding changes" box listed only S.I. 2026/97 insertions in
-Part 77. The text of rr 9.1–9.2 is identical on both sites. The only amendment since 1999 is the omission of words at the
-end of r 9.2 (6.4.2010) by S.I. 2009/3390 r 8; no 2023–2026 instrument
-amends Part 9.
+Part 77. The text of rr 9.1–9.2 is identical on both sites. The
+legislation.gov.uk text carries one amendment annotation, for words omitted
+at the end of r 9.2 (6.4.2010) by S.I. 2009/3390 r 8; no 2023–2026
+instrument amends Part 9.
 -/
 
 namespace CPR
@@ -93,7 +94,7 @@ acknowledge service.
 
 Modelling choice: r 9.2 lists the defendant's first step. An acknowledgment
 of service does not prevent a later defence or admission (r 10.1(3),
-r 15.4(1)(b)), so we do not treat (c) as exclusive of (a) and (b); the only
+r 15.4(1)(b)), so (c) is not treated as exclusive of (a) and (b); the only
 combination ruled out is admitting the whole claim while defending it. -/
 abbrev Response.permitted (r : Response) : Prop :=
   (r.admission = true ∨ r.defence = true ∨ r.acknowledgment = true) ∧

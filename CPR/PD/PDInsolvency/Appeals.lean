@@ -76,9 +76,13 @@ def permissionLiesTo : Matter → Decider → Option Dest
   | _, .highCourtJudge => some .courtOfAppeal
   | _, .recorder => none
 
-/-- Paras 17.2(4)–(5) and 17.4(6)–(10): where an appeal lies. A decision of a
-High Court Judge goes to the Court of Appeal (r 12.59(2)(d); s 375(2) of
-the Act). -/
+/-- Paras 17.2(4)–(5) and 17.4(6)–(10): where an appeal lies. Para 17 gives
+no route from a High Court Judge. In corporate insolvency r 12.59(2)(d)
+sends a decision of a High Court Judge to the Court of Appeal. In personal
+insolvency s 375(2) of the Act sends to the Court of Appeal a decision of
+the single judge of the High Court made on appeal from the county court or
+an Insolvency and Companies Court Judge; the subsection does not deal with
+a first-instance decision of a High Court Judge. -/
 def appealLiesTo : Matter → Decider → Option Dest
   | .personal, .districtJudge => some (.highCourtJudge true)
   | .personal, .districtJudgeDR => some (.highCourtJudge false)
@@ -128,7 +132,10 @@ theorem corporate_court_of_appeal (d : Decider)
 
 /-- IR 2016 r 12.59(2): the routes of appeal in corporate insolvency, as the
 rule states them. `none` where the rule names no route (it does not mention
-Recorders). Masters (r 12.59(2)(b)(ii)) are not modelled. -/
+Recorders). Masters (r 12.59(2)(b)(ii)) are not modelled. Every destination
+allows a deputy, because r 12.59(4) ends "for the purposes of each
+definition a person appointed to act as a deputy for any person holding that
+office is included". -/
 def rule12_59 : Decider → Option Dest
   | .districtJudge => some (.bySchedule10 true)
   | .circuitJudge => some (.highCourtJudge true)
@@ -144,6 +151,22 @@ from a Recorder. -/
 theorem para17_4_follows_r12_59 (d : Decider) (h : d ≠ .recorder) :
     (appealLiesTo .corporate d).map Dest.court = (rule12_59 d).map Dest.court := by
   cases d <;> simp_all [appealLiesTo, rule12_59, Dest.court]
+
+/-- [QA pdinsolvency-para17-4-deputy] Paras 17.4(7), (8) and (9) send the
+appeal to a High Court Judge "but not to a Deputy", and paras 17.4(3) and
+(4) say the same of the application for permission to appeal. Rule 12.59(2)(b)
+sends the same appeals "to a High Court Judge", and r 12.59(4) includes a
+deputy in that term. For a decision of an ICC Judge at first instance the
+rule allows a deputy High Court Judge and the practice direction does
+not. -/
+theorem para17_4_excludes_deputies :
+    appealLiesTo .corporate .iccFirstInstance = some (.highCourtJudge false) ∧
+      rule12_59 .iccFirstInstance = some (.highCourtJudge true) ∧
+      appealLiesTo .corporate .circuitJudge = some (.highCourtJudge false) ∧
+      rule12_59 .circuitJudge = some (.highCourtJudge true) ∧
+      appealLiesTo .corporate .districtJudgeDR = some (.highCourtJudge false) ∧
+      rule12_59 .districtJudgeDR = some (.highCourtJudge true) :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- The Parts of the Act, for the scope of r 12.59. -/
 inductive ActPart
@@ -300,8 +323,9 @@ inductive FinalityOrder
   | investmentBankSpecialAdministration
   deriving DecidableEq, Repr
 
-/-- Regulation 22(1) of S.I. 1999/2979 itself names bankruptcy,
-sequestration, administration and winding up. The other orders listed in
+/-- Regulation 22(1) of S.I. 1999/2979 itself names "an order for
+bankruptcy, sequestration, administration or winding up in respect of a
+participant in a designated system". The other orders listed in
 para 20.1 come from the legislation that applies the Regulations to banks,
 building societies and investment banks, and are taken from the practice
 direction. -/
@@ -451,7 +475,11 @@ def RemunerationEvidence.allProvided (e : RemunerationEvidence) : Bool :=
     && e.interestedPersons && e.otherInformation
 
 /-- Para 21.6: the evidence may leave out para 21.4 matters if it explains
-why. -/
+why.
+
+[QA pdinsolvency-para12-7-1] The paragraph reads "an explanation as to why a
+decision to exclude such material should be included in the witness
+evidence"; the clause after "why" has no verb. -/
 def RemunerationEvidence.acceptable (e : RemunerationEvidence) : Bool :=
   e.allProvided || e.omissionsExplained
 

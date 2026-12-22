@@ -15,7 +15,9 @@ Points in the text recorded here:
 * [QA pd47-para5-1b] Para 5.1B refers to "Electronic Working (see Practice
   Direction 51O)". The justice.gov.uk rules index marks PD 51O "Omitted" and
   lists PD 5C, "CE-File electronic filing and case management system", in
-  force from 1 October 2025 (`ElectronicFiling`).
+  force from 1 October 2025. PD 5C applies to the Senior Courts Costs Office
+  (para 1.3(d)), calls the system "CE-File" and does not use the term
+  "Electronic Working" (`ElectronicFiling`).
 * [QA pd47-para5-9] Para 5.9 cites Precedents B and C for bills where costs
   are claimed against the LSC only. The schedule describes B as a bill for
   "detailed assessment of additional liability only" and D as having
@@ -38,7 +40,8 @@ inductive Precedent
   | A | B | C | D | E | F | G | H | J | K | L | M | P | Q | S | T
   deriving DecidableEq, Repr
 
-/-- The descriptions given in the schedule on the justice.gov.uk page.
+/-- The descriptions given in the schedule on the justice.gov.uk page. For
+Precedents Q, S and T the page gives only the names of the files to download.
 
 [QA pd47-justice-precedent-j] For Precedent J the page prints "Solicitors Act
 19 ,74"; the year of the Act is given here as 1974. -/
@@ -57,8 +60,8 @@ def Precedent.title : Precedent → String
   | .M => "Solicitors Act 1974: order for detailed assessment (solicitors)"
   | .P => "Solicitors Act 1974: breakdown of costs"
   | .Q => "Precedent Q"
-  | .S => "Precedent S"
-  | .T => "Precedent T"
+  | .S => "Precedent S v2.0.1"
+  | .T => "Precedent T v15.04.2020 (003)"
 
 /-- The precedents whose descriptions refer to costs payable by the LSC. -/
 def Precedent.involvesLSC : Precedent → Bool
@@ -77,9 +80,19 @@ theorem para5_9_cites_B :
     Precedent.B ∈ para5_9Cited ∧ Precedent.B.involvesLSC = false ∧
       Precedent.D ∉ para5_9Cited ∧ Precedent.D.involvesLSC = true := by decide
 
-/-- Para 5.1: the model forms of paper bill (A–D), and of electronic bill (S,
-para 5.A1). -/
+/-- Para 5.1: Precedents A, B, C and D are the model forms of paper bill. -/
 def paperBillModels : List Precedent := [.A, .B, .C, .D]
+
+/-- Para 5.A1: Precedent S is the model electronic bill. -/
+def electronicBillModel : Precedent := .S
+
+/-- Para 5.17: the precedents said to illustrate model forms of bills of costs
+set out on paper divided into columns. The paragraph names A, B and C, and
+not D, which para 5.1 also calls a model form of paper bill. -/
+def para5_17Cited : List Precedent := [.A, .B, .C]
+
+theorem para5_17_omits_D :
+    Precedent.D ∈ paperBillModels ∧ Precedent.D ∉ para5_17Cited := by decide
 
 /-! ## Para 5.1 and 5.A1–5.A4: electronic and paper bills -/
 
@@ -197,7 +210,7 @@ relevant person when commencing. -/
 structure CommencementDocuments where
   /-- (a) the notice of commencement in Form N252. -/
   noticeN252 : Bool
-  /-- (b) a copy of the bill (two where para 5.A4 applies). -/
+  /-- (b) a copy of the bill (copies, where para 5.A4 applies). -/
   bill : Bool
   /-- (c) counsel's and experts' fee notes for fees claimed. -/
   feeNotes : Bool
@@ -343,7 +356,9 @@ def sectionsPermitted (onlyDisbursements : Bool) (secs : List Section) : Bool :=
 
 /-- Para 5.8: the facts that require a bill to be divided into parts. -/
 structure DivisionFacts where
-  /-- (1) the receiving party acted in person for part of the proceedings. -/
+  /-- (1) the receiving party acted in person during the course of the
+  proceedings (whether or not that party also had a legal representative at
+  that time). -/
   actedInPerson : Bool
   /-- (2) pro bono representation for part, with a s 194(3) Legal Services
   Act 2007 order. -/
@@ -444,8 +459,9 @@ structure Background where
   /-- (1) a brief description of the proceedings up to the notice of
   commencement. -/
   description : Bool
-  /-- (2) the status of each fee earner, and the hourly rate where costs are
-  on hourly rates. -/
+  /-- (2) the status of the legal representatives' employee in respect of whom
+  costs are claimed, and the hourly rates claimed for each such person where
+  the costs are calculated on hourly rates. -/
   statusAndRates : Bool
   /-- (3) a brief explanation of any agreement or arrangement with the legal
   representatives that affects the costs claimed. -/
@@ -480,10 +496,29 @@ example : scheduleRequired .client 19 = false ∧ scheduleRequired .client 20 = 
 counsel. -/
 theorem head1_no_schedule (n : Nat) : scheduleRequired .attendancesAtCourt n = false := rfl
 
-/-- Para 5.15: the items are numbered consecutively, from 1. -/
+/-- Para 5.15: each item claimed in the bill is consecutively numbered.
+
+Modelling choice: the numbering is taken to start at 1. The paragraph does
+not give a starting number. -/
 def consecutivelyNumbered (items : List Nat) : Bool := items == List.range' 1 items.length
 
 example : consecutivelyNumbered [1, 2, 3] = true ∧ consecutivelyNumbered [1, 3] = false := by decide
+
+/-- Para 5.16: in each part of the bill that claims items under head (1), a
+note is made of all relevant events, including events that are not chargeable
+items, and of any orders for costs the court made, whether or not those costs
+are claimed in the bill. -/
+structure Head1Note where
+  /-- The part claims items under head (1). -/
+  claimsHead1 : Bool
+  /-- (1) all relevant events are noted. -/
+  eventsNoted : Bool
+  /-- (2) the orders for costs are noted. -/
+  costsOrdersNoted : Bool
+  deriving DecidableEq, Repr
+
+def Head1Note.complete (n : Head1Note) : Bool :=
+  !n.claimsHead1 || (n.eventsNoted && n.costsOrdersNoted)
 
 /-- Paras 5.13–5.14: a communication (a letter out, e-mail out or telephone
 call). -/
@@ -547,16 +582,25 @@ def travelExpensesAllowed (milesFromCourt : Nat) : Bool := decide (10 < milesFro
 
 example : travelExpensesAllowed 10 = false ∧ travelExpensesAllowed 11 = true := by decide
 
-/-- Para 5.22(3): travelling and waiting time is allowed at the rate agreed
-with the client, but not above the hourly rate on the assessment (pence per
-hour). -/
+/-- Para 5.22(3): travelling and waiting time "should be allowed at the rate
+agreed with the client unless this is more than the hourly rate on the
+assessment" (pence per hour).
+
+Modelling choice: the paragraph does not say what rate is allowed where the
+agreed rate is the higher. The model allows the hourly rate on the
+assessment. -/
 def travelTimeRate (agreedRate assessedRate : Nat) : Nat := min agreedRate assessedRate
 
-/-- Paras 5.22(4)–(5): postage, couriers, outgoing calls, fax and telex
-charges, and copying, are in general not allowed; the court may allow them
-exceptionally in unusual circumstances or where the cost is unusually heavy.
-For copying, the bill then sets out the number of copies, their purpose and
-the cost. -/
+/-- Paras 5.22(4)–(5): the cost of postage, couriers, outgoing telephone
+calls, fax and telex messages, and the cost of copying documents, are in
+general not allowed. The court may exceptionally allow them in unusual
+circumstances. The other ground is, for para (4), that the cost is unusually
+heavy and, for para (5), that the documents copied are unusually numerous in
+relation to the nature of the case. For copying, the bill then sets out the
+number of copies, their purpose and the cost claimed.
+
+The first argument stands for "unusual circumstances, or the other ground of
+the sub-paragraph concerned". -/
 def overheadAllowed (unusualCircumstancesOrHeavyCost courtAllows : Bool) : Bool :=
   unusualCircumstancesOrHeavyCost && courtAllows
 

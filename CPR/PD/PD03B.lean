@@ -24,7 +24,7 @@ Counts: 2 formalised, 0 partial, 0 structural, 0 omitted.
 The rules cited (rr 3.7, 3.7A1, 3.7AA, 23.4, 25.10) are current on
 legislation.gov.uk to 14 December 2026. Part 25 was substituted on
 6 April 2025 (S.I. 2025/106); the injunction provision that para 2 describes
-is now r 25.10(2)–(3). Points in the text:
+is r 25.10(2)–(3). Points in the text:
 
 * [QA pd03b-para2] Para 2 says that r 25.10 provides for an interim
   injunction to cease 14 days after "the claim is struck out under rule

@@ -114,6 +114,23 @@ cross-references keep the former numbers. Points in the text:
   Ministers or the Electoral Commission apply (para 17.1(1)(b), (c)), the
   applicant is not served with the order and the Secretary of State, who is
   not a party, is (`orderServedOn`, `electoralCommission_not_served`).
+* [QA pd49e-table-mha] The Section B table gives "Administrative Court" in
+  the Division column for applications under Part II of the Mental Health
+  Act 1983. Para 19.2 requires the claim form to be filed in a County Court
+  hearing centre, or for a s 30 application in the court or hearing centre
+  that made the s 29 order, and para 4.4 says the column is for applications
+  that may or must be brought in the High Court (`TableEntry.division`,
+  `mha_table_and_para19_2_differ`).
+* [QA pd49e-para22-5] Para 22.5 has no full stop.
+* [QA pd49e-para17-1] Para 17.1(1)(b) provides for an application by the
+  Welsh Ministers "under article 24 of the National Assembly for Wales
+  (Representation of the People) Order 2007". The Senedd Cymru
+  (Representation of the People) Order 2025 (S.I. 2025/864) revoked the 2007
+  Order on 18 July 2025 (art 1(3), Sch 12). Under art 1(4) and (5) the 2007
+  Order continues to have effect in relation to a general election whose
+  poll was held on or before 6 April 2026 and the Senedd returned at it. For
+  other elections the Welsh Ministers apply under art 24 of the 2025 Order,
+  which para 17.1 does not mention (`AccountApplicant.welshMinisters`).
 
 Time: under r 2.8(1)(b) the rules on computing time apply to the periods in
 this practice direction. The 3 days of para 13.3(3) and the 2 days of
@@ -420,9 +437,10 @@ structure SatisfactionApplication where
 
 [QA pd49e-para7-4] Paras 7.4 and 7.5 apply "where paragraph 11.3 applies";
 the consent case is para 7.3, and the model reads them as referring to it.
-Without consent,
-para 7.2 speaks of "the claim form", so only a Part 8 claim form is
-available. -/
+
+Modelling choice: without consent, para 7.2 speaks only of "the claim form",
+and para 7.3 offers a witness statement only where there is consent. The
+model therefore requires a Part 8 claim form where there is no consent. -/
 def SatisfactionApplication.complies (s : SatisfactionApplication) : Bool :=
   if s.consented then
     match s.mode with
@@ -549,7 +567,7 @@ def AircraftApplication.complies (a : AircraftApplication) : Bool :=
 
 /-! ## Para 16: s 42 Senior Courts Act 1981 -/
 
-/-- Para 16: a s 42 application (civil restraint by the High Court) is heard
+/-- Para 16: an application under s 42 of the Senior Courts Act 1981 is heard
 by a Divisional Court; the claim form is filed at the Administrative Court
 with a witness statement and served on the person against whom the order is
 sought. -/
@@ -622,6 +640,29 @@ def rpaTribunal (singleJudgeProvision masterProvision localMirrorsSingleJudge : 
   else .divisionalCourt
 
 /-! ## Para 19: Mental Health Act 1983 -/
+
+/-- Para 19.2: where the claim form is filed. -/
+inductive MHAFiling
+  /-- (1) the County Court hearing centre for the patient's place of
+  residence. -/
+  | patientsHearingCentre
+  /-- (2) for a s 30 application, the court or County Court hearing centre
+  that made the s 29 order. -/
+  | courtThatMadeS29Order
+  deriving DecidableEq, Repr
+
+def mhaFiling (s30Application : Bool) : MHAFiling :=
+  if s30Application then .courtThatMadeS29Order else .patientsHearingCentre
+
+/-- [QA pd49e-table-mha] The Section B table puts applications under Part II
+of the Mental Health Act 1983 in the Administrative Court, and not in the
+County Court as it does the two telecommunications restriction order
+entries. Para 19.2(1) requires an application other than one under s 30 to
+be filed in a County Court hearing centre. -/
+theorem mha_table_and_para19_2_differ :
+    TableEntry.division .mentalHealth = Division.administrativeCourt ∧
+      TableEntry.division .tro2015 = Division.countyCourt ∧
+      mhaFiling false = .patientsHearingCentre := by decide
 
 /-- Para 19.3(1): the nearest relative must be a respondent on a s 29
 application, unless the ground is that there is none or it is not
@@ -703,7 +744,9 @@ def fsmaByClaimForm (s367Petition : Bool) : Bool := !s367Petition
 
 /-- Para 22.5: the Financial Conduct Authority serves a voting rights
 suspension order under s 89NA on the issuing company within 7 days, or such
-period as the court directs. -/
+period as the court directs.
+
+[QA pd49e-para22-5] The paragraph has no full stop. -/
 abbrev suspensionOrderServedInTime (cal : Calendar) (directed : Option Nat) (made served : Date) :
     Prop :=
   withinDaysAfter cal (directed.getD 7) made served
@@ -798,7 +841,8 @@ def para25_3Disapplied : List String :=
    "para 7.2", "para 7.3", "para 7.4", "para 7.5"]
 
 /-- Para 25.4(3): the r 8.2 statements the court may order the claimant to
-provide, as printed ("rule 8.2(b) to (e)").
+provide. The paragraph prints "rule 8.2(b) to (e)"; the list gives the
+current numbers.
 
 [QA pd49e-para25-4] Since 1 October 2025 the statements are in r 8.2(1)(b) to
 (e); r 8.2(2) applies rr 7.5 and 7.6 to service. -/

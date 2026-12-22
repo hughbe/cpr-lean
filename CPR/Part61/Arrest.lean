@@ -326,7 +326,9 @@ abbrev CargoDischarge.marshalWillApply (c : CargoDischarge) : Prop :=
   c.within ∧ c.marshalConsidersReasonable = true ∧ c.undertakingGiven = true
 
 /-- r 61.8(10): without the undertaking the persons interested may be made
-parties and apply to the court themselves. -/
+parties and apply to the court themselves. legislation.gov.uk prints
+paragraph (10) after the "Textual Amendments" block of r 61.8
+[QA part61-annotation-f9-r61-8-10]. -/
 abbrev CargoDischarge.mayApplyAsParties (c : CargoDischarge) : Prop :=
   c.within ∧ c.undertakingGiven = false
 

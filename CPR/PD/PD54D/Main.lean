@@ -93,6 +93,17 @@ legislation.gov.uk to 14 December 2026. Points in the text:
   orders") is the provision under which such schemes and orders are
   challenged in the High Court (`QuashRecipient.highwaysScheme` in
   `QuashAndAppeals.lean`).
+* [QA pd54d-para5-3-lca1961] The same table has a row for "any decision or
+  order, or any action on the part of a Minister of the Crown to which
+  section 21 of the Land Compensation Act 1961 applies". Section 21 was
+  repealed on 6 April 2012 by the Localism Act 2011, ss 232(5) and 240(2)
+  and Sch 25 Pt 34 (`QuashRecipient.landCompensation` in
+  `QuashAndAppeals.lean`).
+* [QA pd54d-para5-6] Para 5.6 says "Evidence at the hearing of an
+  application under this paragraph is by witness statement". Para 5.6
+  provides for no application. Para 5.1(1) says "This section applies", and
+  para 5.10(b) applies "paragraphs 5.1(2), 5.2 and 5.6 to 5.9" as separate
+  paragraphs (`QuashTimetable` in `QuashAndAppeals.lean`).
 * [QA pd54d-para6-16] Para 6.16 applies "rules 45.41 to 45.44" (the Aarhus
   costs rules before 1 October 2023). Since S.I. 2023/572 those rules are
   rr 46.24–46.28, and rr 45.41–45.44 now deal with the RTA Small Claims
@@ -105,7 +116,10 @@ legislation.gov.uk to 14 December 2026. Points in the text:
   claim"), "Bundle of documents at permission" (body "at permission
   stage"), "Permission decision without any hearing" (body "without a
   hearing"), "Bundle of documents" for para 4.48 (body "at hearing stage")
-  and Section V "Application to quash" (body "Applications").
+  and Section V "Application to quash" (body "Applications"). The contents
+  table also spells "Acknowledgement of service" (para 4.12) and "Failure to
+  file the acknowledgement of service" (para 4.21), where the body headings
+  have "Acknowledgment" and "acknowledgment".
 
 r 2.8 applies to periods in a practice direction (r 2.8(1)(b)). The 3 days
 of para 3.7A and the 2 days of paras 4.28 and 6.7 are periods of 5 days or
@@ -244,9 +258,16 @@ theorem jr_target_from_permission (served : Date) :
 
 /-! ### Paras 3.7–3.9: nationally significant infrastructure project challenges -/
 
-/-- Para 3.7: in an NSIP challenge any disputed question of permission is
-considered at an oral hearing only. -/
-def permissionOnPapersAllowed (nsip : Bool) : Bool := !nsip
+/-- Para 3.7: in an NSIP challenge "any disputed question of permission" is
+considered "at an oral permission hearing only". The paragraph does not
+reach a question of permission that is not disputed, or a claim that is not
+an NSIP challenge; for those para 4.23 or r 54.12 allows a decision without
+a hearing. -/
+def permissionOnPapersAllowed (nsip disputed : Bool) : Bool := !(nsip && disputed)
+
+/-- Para 3.7: a disputed question of permission in an NSIP challenge is
+never decided without a hearing. -/
+theorem nsip_disputed_permission_oral : permissionOnPapersAllowed true true = false := rfl
 
 /-- Para 3.7A: the service steps in an NSIP challenge where permission is
 sought. -/
@@ -348,6 +369,20 @@ structure Filing where
 explained, and the bundle is filed. -/
 def Filing.complies (f : Filing) : Bool :=
   (allDocuments.all (f.filed.contains ·) || f.missingExplained) && f.bundle
+
+/-- Paras 4.2 and 4.11: the Part 8 claim form is filed at the Administrative
+Court, and served, "within the time limited by" the statutory provision in
+para 1.2 under which the claim is brought. The practice direction does not
+state the period, which is fixed by the statute; `lastDay` is the last day
+the statute allows. -/
+abbrev claimFormInTime (lastDay filed served : Date) : Prop :=
+  filed.num ≤ lastDay.num ∧ served.num ≤ lastDay.num
+
+/-- Para 4.11: a claim form served after the last day the statute allows is
+out of time, whenever it was filed. -/
+theorem served_after_statutory_time (lastDay filed served : Date)
+    (h : lastDay.num < served.num) : ¬ claimFormInTime lastDay filed served := by
+  rintro ⟨-, hs⟩; omega
 
 /-- The claim form complies with r 8.2(1) and para 4.3. -/
 abbrev claimFormComplete (r : Part08.ClaimFormContents) (x : ClaimFormExtras) : Prop :=

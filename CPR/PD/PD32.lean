@@ -44,13 +44,13 @@ s 58 of the County Courts Act 1984 from legislation.gov.uk (revised text).
 | Annex 1   | Certificates where a deponent cannot read or sign           | formalised (with para 7) |
 | Annex 2   | (omitted)                                                   | omitted |
 
-Counts: 25 formalised, 0 partial, 1 structural, 3 omitted (paras 21 and 28,
+Counts: 24 formalised, 0 partial, 1 structural, 3 omitted (paras 21 and 28,
 Annex 2).
 
 ## Source check
 
-The rules cited in the practice direction (rr 2.3(1), 22.1(9), 32.2, 32.4(3),
-32.6, 32.13, 32.14, 32.15, 33.2, 33.6, 39.5 and 81.4(1)) are current on
+The rules cited in the practice direction (rr 2.3(1), 22.1(9), 32.1(3), 32.2,
+32.4(3), 32.6, 32.13, 32.14, 32.15, 33.2, 33.6, 39.5 and 81.4(1)) are current on
 legislation.gov.uk to 14 December 2026. Points in the text:
 
 * [QA pd32-para9-1] Para 9.1(5) names "a circuit judge or district judge" and
@@ -414,8 +414,11 @@ def Exhibit.complies (e : Exhibit) : Bool :=
 example : (Exhibit.mk true true true 1 false false false true).complies = true := rfl
 example : (Exhibit.mk true true true 2 false true true true).complies = false := rfl
 
-/-- Para 15.2: a typed copy of an illegible page is paginated with an "a"
-number after the page it copies. -/
+/-- Para 15.2: typed copies of illegible documents are "paginated with ‘a’
+numbers".
+
+Modelling choice: the "a" number of a typed copy is the number of the page
+it copies followed by "a", so the copy of page 12 is page 12a. -/
 def typedCopyPage (page : Nat) : String := toString page ++ "a"
 
 example : typedCopyPage 12 = "12a" := by decide
@@ -654,8 +657,11 @@ def dividersNeeded (pages : Nat) : Bool := 100 < pages
 example : dividersNeeded 100 = false := rfl
 example : dividersNeeded 101 = true := rfl
 
-/-- Para 27.13: the number of identical bundles the filing party supplies: one
-for each other party and one for the witnesses, besides the one filed. -/
+/-- Para 27.13: the party filing the trial bundle supplies identical bundles
+"to all the parties to the proceedings and for the use of the witnesses".
+
+Modelling choice: this is counted as one bundle for each other party and one
+bundle for the witnesses, besides the bundle filed. -/
 def bundlesToSupply (otherParties : Nat) : Nat := otherParties + 1
 
 /-- Para 27.7: who prepares the bundle. -/

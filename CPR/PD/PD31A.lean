@@ -48,6 +48,19 @@ say what the practice direction says of them. Points in the text:
   likely to be allocated to the multi-track". r 31.5(9) applies PD 31B to
   every claim within r 31.5(2), which since 6 April 2024 includes
   intermediate-track claims (see `CPR/PD/PD31B.lean`).
+* [QA pd31a-para4-3] Paras 4.3 and 4.5 each use "his" and "they" for the
+  same person in one sentence: "must include his name and address and the
+  office or position they hold" (para 4.3) and "that they have a right or
+  duty to withhold a document, or part of a document, in his list of
+  documents" (para 4.5). Para 4.4 has "acting for him" and para 5.5(1)(a)
+  "his own case" (`StatementExtras`).
+* [QA pd28-para3-9] Para 1.3 says that the obligations imposed by an order
+  for standard disclosure may be dispensed with or limited "by written
+  agreement between the parties". The rule that said so was r 31.5(1)(c)
+  ("the parties may agree in writing to dispense with or to limit standard
+  disclosure", as substituted by S.I. 2013/262 r 11), and r 31.5(1) was
+  omitted on 6 April 2024 by S.I. 2024/106 r 8(a). No rule provides for
+  that agreement (`Dispensation`).
 
 Para 3.3 restates the continuing duty in r 31.11, and para 3.2 gives the
 usual way of meeting r 31.10(3). Neither sets a time limit. Para 4.2 adds to
@@ -87,7 +100,11 @@ theorem never_in_control_not_listed (d : Document) (h : d.everInControl = false)
   Document.not_in_control_not_disclosable d h
 
 /-- Para 1.3: how the obligations of an order for standard disclosure come to
-be dispensed with or limited. -/
+be dispensed with or limited.
+
+[QA pd28-para3-9] The written-agreement route was r 31.5(1)(c) until
+6 April 2024, when S.I. 2024/106 r 8(a) omitted r 31.5(1). Para 1.3 is
+the only provision that states it. -/
 structure Dispensation where
   /-- The court dispenses with or limits the obligations. -/
   byCourt : Bool
@@ -232,8 +249,11 @@ theorem no_supplemental_after_end (p : Proceedings) (d : Document) (t e : Date)
 
 /-! ## Paras 4.1–4.8: the disclosure statement -/
 
-/-- Paras 4.2, 4.3 and 4.6: what the disclosure statement must or should
-contain beyond r 31.10(6)–(7). -/
+/-- Paras 4.2 and 4.3: what the disclosure statement must or should contain
+beyond r 31.10(6)–(7).
+
+[QA pd31a-para4-3] Para 4.3 reads "his name and address and the office or
+position they hold". -/
 structure StatementExtras where
   /-- 4.2(1): an express statement that the party believes the extent of the
   search was reasonable in all the circumstances. -/

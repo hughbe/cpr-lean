@@ -37,12 +37,36 @@ legislation.gov.uk.
   "Contents of statements of case" [QA part57-contents-r57-7].
 * Presentation only on justice.gov.uk: Section headings in different case,
   rule numbers in Section V printed without the full stop ("57.17" for
-  "57.17."), the ")" closing the parenthesis in r 57.9(2) missing, and
+  "57.17."), r 57.9(2) numbered "(2" without its closing bracket, and
   footnote numbers run into the text ("Act 20131", "Rules 20107")
   [QA b3-part57].
 
 Both sources print r 57.4(4) as "Rule 15(4)"; it is read as r 15.4
 [QA r57-4-4] (`defenceDeadline`).
+
+Both sources also print the following, none of which affects the model:
+
+* r 57.9(4)(b) begins "if the County Court has jurisdiction, to a County
+  Court hearing centre", repeating the "to" of "transfer of the proceedings
+  to either—"; r 57.19(7) has "acknowledgement of service", where the Part
+  otherwise has "acknowledgment"; r 57.22(1) cites "section 11(1)" without
+  naming the 2013 Act [QA part57-wording-slips].
+* In Section VI, r 57.25(2)(e) refers to "an application for a
+  revocation/variation of a guardianship order", where the term defined in
+  r 57.25(2)(d) is "an application for a revocation/variation order";
+  r 57.27(2) has "the first hearing of the claim and which shall";
+  r 57.27(5) has "part 8 claims"; r 57.30(5) numbers its sub-paragraphs
+  "(i)" and "(ii)" and reads "in such manner the court may direct" in (i)
+  [QA part57-section-vi-slips].
+* The contents table lists r 57.32 as "Requirement to send a copy of all
+  orders made to the Public Guardian"; the rule is headed "Requirement to
+  send copy of all orders made to the Public Guardian"
+  [QA part57-contents-r57-32].
+
+S.I. 2026/817, r 13(6), as made, substitutes in rr 57.15(1)(a), 57.18(1)(a)
+and 57.26(1)(a) words that end with a full stop ("... Business and Property
+Division."), before the "; or" that follows in each rule. Both sources print
+the words without the full stop [QA r57-15-1-a-si-2026-817].
 
 This file covers r 57.1 and Section I (probate claims, rr 57.2–57.11).
 Sections II–VI (rr 57.12–57.33) are in `CPR/Part57/OtherSections.lean`.
@@ -327,7 +351,7 @@ inductive ServiceRoute
   the r 6.35(2) periods apply. -/
   | underR632
   /-- Out of the jurisdiction under r 6.33 (out of the United Kingdom): the
-  r 6.35(3)/PD 6B period, here an input in days. -/
+  r 6.35(5)/PD 6B period, here an input in days. -/
   | underR633 (pd6bAosDays : Nat)
   deriving DecidableEq, Repr
 
@@ -737,7 +761,7 @@ def ProbateCounterclaim.applicationInTime (c : ProbateCounterclaim) : Bool :=
 inductive TransferOrder
   /-- (4) the whole proceedings. -/
   | wholeProceedings
-  /-- (5) the probate counterclaim alone, now in separate proceedings. -/
+  /-- (5) the probate counterclaim alone, once it is in separate proceedings. -/
   | counterclaimOnly
   | noTransfer
   deriving DecidableEq, Repr
@@ -749,9 +773,14 @@ counterclaim is sent to separate proceedings, it alone is transferred; if it
 is struck out, nothing is.
 
 Modelling choice: r 57.9(4) speaks of the transfer of "the proceedings"
-after an unsuccessful or late application; we read a successful *strike-out*
+after an unsuccessful or late application; a successful *strike-out* is read
 as removing the need for any transfer, and a separate-proceedings order as
-triggering (5) only. -/
+triggering (5) only.
+
+[QA part57-wording-slips] r 57.9(4) reads "transfer of the proceedings to
+either— (a) a Property, Trusts and Probate List ...; or (b) if the County
+Court has jurisdiction, to a County Court hearing centre": sub-paragraph (b)
+repeats the "to" that stands before "either". -/
 def ProbateCounterclaim.transfer (c : ProbateCounterclaim) : TransferOrder :=
   if c.alreadyInPlace then .noTransfer
   else if c.applicationInTime then

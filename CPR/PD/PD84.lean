@@ -40,9 +40,12 @@ provides for the security that para 2.1(2)(b) refers to. Points in the text:
   Control of Goods (Fees) Regulations 2014, which is how r 84.2 defines
   "the Fees Regulations" (`Instrument`).
 
-The heading over para 2.1 uses "the 2007 Act" while para 1.1(1) defines
-"The Act"; the same difference between r 84.2(a) and the Section IV heading
-of Part 84 is [QA r84-2-a-r84-18].
+* [QA pd84-para1-1-1] Para 1.1(1) prints the Act's short title as
+  "Tribunals Courts and Enforcement Act 2007", without the comma after
+  "Tribunals", and defines it as "The Act". The heading over para 2.1 uses
+  "the 2007 Act", which the practice direction does not define. r 84.2(a)
+  and the Section IV heading of Part 84 have the same two slips
+  [QA r84-2-a-r84-18].
 -/
 
 namespace CPR
@@ -55,7 +58,9 @@ open Date Part02 Calendar Part84
 /-- Para 1.1: the legislation read with Part 84 and the practice direction.
 
 [QA pd84-para1-1] Para 1.1(3) gives the Fees Regulations the year 2013; they
-are the Taking Control of Goods (Fees) Regulations 2014. -/
+are the Taking Control of Goods (Fees) Regulations 2014.
+[QA pd84-para1-1-1] Para 1.1(1) prints the Act's title without the comma
+after "Tribunals". -/
 inductive Instrument
   /-- (1) Part 3 of and Schedule 12 to the Tribunals, Courts and Enforcement
   Act 2007. -/

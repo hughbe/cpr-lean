@@ -19,8 +19,10 @@ excepts "rules 26.2 and 26.2A" from the disapplication of Part 26 and PD 49D
 excepts "rules 26.2 and 26.3", and in the lettering of para 1.1 and some
 punctuation. Part 26 has had no r 26.2A since it was substituted on
 1 October 2023 (S.I. 2023/572); transfer of County Court money claims, which
-was r 26.2A, is now r 26.3. PD 49D is therefore the current text, and this
-page is the version from before Part 49 was substituted on 1 October 2022.
+was r 26.2A, is r 26.3, and r 26.3(7)(c) refers to a claim that "falls
+within Practice Direction 49D". PD 49D is therefore the current text, and
+this page is the version from before Part 49 was substituted on 1 October
+2022.
 
 | Para    | Subject                                                     | Status |
 |---------|-------------------------------------------------------------|--------|

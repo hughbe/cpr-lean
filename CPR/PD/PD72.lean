@@ -40,6 +40,14 @@ to them, except as follows.
 * [QA pd72-para4] Para 4(b) reads "the County Court hearing centre serving
   the address, where the judgment debtor resides carries on business"; "or"
   is missing between "resides" and "carries on business" (`TransferTarget`).
+* [QA pd72-para3a-1] Para 3A.1 reads "debts due or accruing due to a judgment
+  creditor from a partnership". A third party debt order attaches a debt
+  "due or accruing due to the judgment debtor from the third party"
+  (r 72.2(1)(a)), and paras 3A.2 and 3A.3 treat the partnership as the third
+  party, so "judgment debtor" is meant (`PartnershipServee`).
+* [QA pd72-page-link] Above the line "This Practice Direction supplements
+  Part 72" the page prints a link whose only text is
+  "pd_part72?a=17734#id4541707". It is not part of the practice direction.
 
 Para 5.4's "at least 2 days" is the r 72.7(5)(a) period, which is 5 days or
 less, so Saturdays, Sundays, bank holidays, Christmas Day and Good Friday do
@@ -82,7 +90,8 @@ structure Notice where
   otherClaimant : Bool
   /-- (8) that person's name, address if known, and the claim. -/
   otherClaimantDetails : Bool
-  /-- (9) other third party debt applications for the same judgment debt. -/
+  /-- (9) details of any other third party debt applications for the same
+  judgment debt (true where there are none). -/
   otherApplications : Bool
   /-- (10) the sources or grounds of the creditor's knowledge or belief of
   items (7) to (9). -/
@@ -161,7 +170,11 @@ example : accountCaught [10] [11] false = false := by decide
 /-! ## Para 3A: debts owed by a partnership -/
 
 /-- Para 3A.2: who may be served with an interim order relating to debts owed
-by a partnership (r 72.4(2)). -/
+by a partnership (r 72.4(2)).
+
+[QA pd72-para3a-1] Para 3A.1 describes these debts as due "to a judgment
+creditor from a partnership"; they are debts due to the judgment debtor from
+a partnership, which is the third party. -/
 inductive PartnershipServee
   /-- (1) a member of the partnership within the jurisdiction. -/
   | memberWithin
@@ -187,19 +200,26 @@ def partnershipAppears (partnersAppearing : Nat) : Bool := decide (1 ≤ partner
 wishes to oppose.
 
 [QA pd72-para4] Para 4(b) reads "where the judgment debtor resides carries on
-business", without "or"; it is read as "resides or carries on business". -/
+business", without "or"; it is read as "resides or carries on business".
+
+Modelling choice: the page prints the words "where the judgment debtor
+resides carries on business, or to another court" as the end of item (b).
+They are read as applying to items (a) and (b) alike, because "to another
+court" continues the opening words "transfer it to" and item (a) otherwise
+does not say which district is meant. -/
 inductive TransferTarget
-  /-- (a) in the High Court, the court for the district. -/
+  /-- (a) in the High Court, the court for the district where the debtor
+  resides or carries on business. -/
   | highCourtDistrict
   /-- (b) in the County Court, the hearing centre serving the address where the
   debtor resides or carries on business. -/
   | debtorLocalCentre
-  /-- (b) another court. -/
+  /-- Another court. -/
   | otherCourt
   deriving DecidableEq, Repr
 
 def transferTargets : Part72.Proceedings → List TransferTarget
-  | .highCourt => [.highCourtDistrict]
+  | .highCourt => [.highCourtDistrict, .otherCourt]
   | .countyCourt => [.debtorLocalCentre, .otherCourt]
 
 /-- Para 4: the transfer power arises only on an application by the debtor

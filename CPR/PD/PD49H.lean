@@ -50,6 +50,21 @@ takes them to say. Points in the text:
   2015 Act apply". An appeal is brought under one of those Acts, so no
   appeal is one to which both provisions apply; read literally, r 52.16
   applies to every appeal (`stayRuleApplies`, `stay_rule_never_disapplied`).
+* [QA pd49h-para4-5] Para 4.5 prints "the Kings Bench Division", with no
+  apostrophe; paras 2.1 and 4.1 print "King’s Bench Division".
+* [QA pd49h-para4-6-g] Para 4.6(g) prints "the disputed decision penalty or
+  direction" with no comma after "decision"; para 4.9(d) has a comma before
+  "was made"; para 4.9(e) reads "annexed to appellant’s notice", without
+  "the" (`AppellantsNotice`, `RespondentsNotice`).
+* [QA pd49h-para4-9-terms] Para 4.6(g) calls the appellant's notice "the
+  notice of appeal", and paras 4.9(c) and (d) call the respondent's notice
+  "the response". The rest of Section 4 and Part 52 say "appellant’s notice"
+  and "respondent’s notice".
+* [QA pd49h-para4-12-note] The note to para 4.12 says the appeal court's
+  powers are set out in s 202(4) of the 2024 Act. Section 202(4) gives power
+  to quash, confirm or vary the notice; s 202(5) adds a power to remit a
+  matter to the CMA, except on an appeal relating to a final false
+  information enforcement notice (`powerAvailable`).
 
 Time: under r 2.8(1)(b) the rules on computing time apply to the periods in
 this practice direction. The 21 days of para 4.8(a) and the 7 days of
@@ -177,7 +192,10 @@ def CMAEvidence.complete (e : CMAEvidence) : Bool := e.timetable && e.returnDate
 /-- Para 4.3: no permission to appeal is needed (r 52.3 does not apply). -/
 def permissionNeeded : Bool := false
 
-/-- Para 4.6: the documents filed with the appellant's notice (Form N161). -/
+/-- Para 4.6: the documents filed with the appellant's notice (Form N161).
+
+[QA pd49h-para4-6-g] [QA pd49h-para4-9-terms] Para 4.6(g) prints "annexed to
+the notice of appeal" and "the disputed decision penalty or direction". -/
 structure AppellantsNotice where
   facts : Bool
   /-- (b) details and a copy of the notice containing the decision, penalty or
@@ -228,7 +246,10 @@ it is filed. -/
 abbrev respondentsNoticeServedInTime (cal : Calendar) (filed served : Date) : Prop :=
   withinDaysAfter cal 7 filed served
 
-/-- Para 4.9: the documents filed with the respondent's notice. -/
+/-- Para 4.9: the documents filed with the respondent's notice.
+
+[QA pd49h-para4-9-terms] Paras 4.9(c) and (d) refer to documents "annexed to
+the response". -/
 structure RespondentsNotice where
   arguments : Bool
   objectionsToEvidence : Bool
@@ -241,10 +262,13 @@ structure RespondentsNotice where
 def RespondentsNotice.complete (r : RespondentsNotice) : Bool :=
   r.arguments && r.objectionsToEvidence && r.schedule && r.newEvidenceStatement && r.documents
 
-/-- Para 4.12: the powers in r 52.20(2)(a) to (d) do not apply; the appeal
-court's powers are in s 202(4) or para 16D(4). Of the listed Part 52
-powers, the costs power in r 52.20(2)(e) remains, and the jury powers in
-r 52.20(3) are not engaged. -/
+/-- Para 4.12: the powers in r 52.20(2)(a) to (d) do not apply; the note
+says the appeal court's powers are in s 202(4) or para 16D(4). Of the listed
+Part 52 powers, the costs power in r 52.20(2)(e) remains, and the jury powers
+in r 52.20(3) are not engaged.
+
+[QA pd49h-para4-12-note] Section 202(5) of the 2024 Act gives a further
+power, to remit a matter to the CMA, which the note does not mention. -/
 def powerAvailable : Part52.AppealPower → Bool
   | .costsOrder => true
   | _ => false

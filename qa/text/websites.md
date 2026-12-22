@@ -1,5 +1,5 @@
 - The justice.gov.uk footer dates do not show how current a page is. Many pages carry amendments made years after their "Updated" date, and some pages dated recently still show text revoked a decade ago ([Ministry of Justice entries](#moj)).
-- justice.gov.uk prints revoked text as if it were in force in places where a reader could be misled. Examples:
+- justice.gov.uk prints revoked or superseded text as if it were in force in places where a reader could be misled. Examples:
   - r 6.37(5)(b) (old permission limbs);
   - r 13.4(1)(c);
   - r 30.2(2);

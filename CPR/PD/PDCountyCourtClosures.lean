@@ -16,12 +16,12 @@ the County Courts Act 1984 from legislation.gov.uk.
 |-----------|-------------------------------------------------------------|--------|
 | 1.1–1.2   | Scope; "closing court" and "recipient court"                | formalised |
 | 2.1       | Recipient court identified in Lord Chancellor's directions under s 2 CCA 1984 | formalised (as at 21 April 2014) |
-| 2.2–2.3   | Transfer by the Schedules; other cases referred to a judge  | formalised |
+| 2.2–2.3   | Transfer by the Schedules; other cases referred to a judge  | formalised (2.2 as `applies`; 2.3 has no declaration) |
 | 2.4       | 7 days to apply to vary the recipient court                 | formalised |
-| 2.5       | Remaining work transferred on closure                       | formalised |
+| 2.5       | Remaining work transferred on closure                       | omitted (a step taken by the court on the closing date; no declaration) |
 | Schedules 1–3 | Timing and action for civil, family and insolvency work | formalised |
 
-Counts: 6 formalised, 0 partial, 0 structural, 0 omitted.
+Counts: 5 formalised, 0 partial, 0 structural, 1 omitted.
 
 **Status.** The practice direction provides for moving work from one county
 court to another when a county court closes. Since 22 April 2014 there has

@@ -63,7 +63,13 @@ punctuation, amendment markers and link artefacts) [QA b3-part65].
 * r 65.28(2) [QA r65-28-2]: the paragraph cites limbs "(a)(i) or (ii)" that
   it does not have, and its note refers to "the property" (`mustSendOn`,
   `sendOnTo`).
-* r 65.42(2)(a), contents entry for r 65.41: see `CPR/Part65/Injunctions.lean`.
+* Contents table [QA part65-contents-headings]: on legislation.gov.uk the
+  entries for rr 65.9, 65.22, 65.24, 65.27, 65.29 and 65.47 and the heading
+  of Section V differ from the headings in the body, and the table still
+  lists rr 65.2–65.7, omitted on 1 October 2018 (`Section.rules`,
+  `Section.revoked`).
+* r 65.42(2)(a), r 65.43(2A), contents entry for r 65.41: see
+  `CPR/Part65/Injunctions.lean`.
 
 **Remand.** Neither source contains any remand limit. The former r 65.6
 and r 65.47(5) were omitted on 1 October 2018 (S.I. 2018/975). The "8 clear
@@ -107,14 +113,18 @@ open Date Part02
 
 /-! ## Notice periods used throughout the Part
 
-Several rules of this Part require service "not less than 2 days before the
-hearing" (rr 65.9(3), 65.18(4), 65.30(2)(b), 65.43(6)(a), 65.47(3)(b),
-65.49(3), 65.52(2)(a)). Under r 2.8(2)–(3) these are clear days, and because the
+Several rules of this Part set a period of 2 days before a hearing.
+Rules 65.9(3), 65.43(6)(a), 65.49(3) and 65.52(2)(a) require service "not
+less than 2 days before the hearing". Rule 65.18(4) requires witness
+statements to be filed and served "at least two days before the hearing".
+Rules 65.30(2)(b) and 65.47(3)(b) require "not less than 2 days' notice of
+the hearing". Under r 2.8(2)–(3) these are clear days, and because the
 period is 5 days or less, r 2.8(4) excludes weekends, bank holidays,
 Christmas Day and Good Friday. -/
 
-/-- "Not less than 2 days before the hearing": doing the act on `served` is
-in time for a hearing on `hearing`. -/
+/-- "Not less than 2 days before the hearing", "at least two days before the
+hearing" and "not less than 2 days' notice of the hearing": doing the act on
+`served` is in time for a hearing on `hearing`. -/
 abbrev twoDaysBefore (cal : Calendar) (hearing served : Date) : Prop :=
   atLeastDaysBefore cal 2 hearing served
 
@@ -167,7 +177,9 @@ def all : List Section :=
    drinkingBanning, parenting, injunctions2009And2014, respectOrders]
 
 /-- The rule numbers (65.n, by `n`) in each Section, from the Part's table
-of contents. -/
+of contents. The table lists the Section VII evidence rule as "Rule 56.41"
+[QA part65-contents-r65-41] and still lists rr 65.2–65.7
+[QA part65-contents-headings]. -/
 def rules : Section → List Nat
   | housingAct1996 => [2, 3, 4, 5, 6, 7]
   | localAuthorityPowerOfArrest => [8, 9, 10]
@@ -503,7 +515,8 @@ structure Hearing where
   /-- r 65.18(3)(b): the court has directed otherwise. -/
   courtDirectsOralEvidence : Bool
   /-- r 65.18(4): the day by which all witness statements were filed and
-  served (the later of the two). -/
+  served (the later of the two); `none` if there are no witness
+  statements. -/
   witnessStatementsServed : Option Date
   /-- r 65.18(5): the claimant (not the court) served the claim form and
   particulars. -/
@@ -530,11 +543,20 @@ abbrev directionsOk (h : Hearing) (includeAllocation : Bool) : Prop :=
 
 /-- r 65.18(1), (4), (5): the procedural requirements of the hearing. r
 6.17(2)(a) is displaced by the requirement to produce a certificate at the
-hearing. -/
+hearing. r 65.18(4) applies to "all witness statements" and does not require
+that there be any, so the condition holds when there are none. -/
 abbrev procedurallyOk (h : Hearing) : Prop :=
   h.legalRepresentationStepsTaken = true
-    ∧ (∃ d, h.witnessStatementsServed = some d ∧ twoDaysBefore h.cal h.date d)
+    ∧ (∀ d, h.witnessStatementsServed = some d → twoDaysBefore h.cal h.date d)
     ∧ (h.claimantServed = true → h.certificateOfServiceProduced = true)
+
+/-- r 65.18(4): witness statements served on the day before the hearing are
+served too late. -/
+theorem late_witness_statements_not_ok (h : Hearing) (d : Date)
+    (hs : h.witnessStatementsServed = some d) (hd : d.num + 1 = h.date.num) :
+    ¬ h.procedurallyOk := by
+  rintro ⟨-, h', -⟩
+  exact day_before_never_enough h.cal h.date d hd (h' d hs)
 
 /-- r 65.18(3): before allocation, and absent a contrary direction, the claim
 may be proved by evidence in writing. -/
@@ -685,7 +707,7 @@ theorem interim_without_notice_needs_reasons (a : Part25.InterimApplication)
 
 /-! ## Section V (rr 65.27–65.30): Protection from Harassment Act 1997 -/
 
-/-- r 65.28(1)(b): where a s 3 claim is started. -/
+/-- r 65.28(1)(a)(i)–(ii): where a s 3 claim is started. -/
 inductive Court
   /-- (i) the High Court: must be the King's Bench Division. -/
   | highCourt (kingsBench : Bool)

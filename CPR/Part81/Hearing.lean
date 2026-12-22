@@ -145,8 +145,8 @@ beyond reasonable doubt both of the facts and that they constitute contempt,
 whether or not the defendant attends.
 
 Modelling choice: Part 81 states the standard only in the statement that
-r 81.4(2)(o) requires the application to contain; we take that statement as
-an accurate description of the law the court applies. -/
+r 81.4(2)(o) requires the application to contain; the model takes that
+statement as an accurate description of the law the court applies. -/
 abbrev Finding.mayFindContempt (fd : Finding) : Prop :=
   fd.facts = .beyondReasonableDoubt ∧ fd.constitutesContempt = .beyondReasonableDoubt
 
@@ -246,10 +246,11 @@ namespace CommittalOrder
 /-- r 81.9(5): the last day on which the order or warrant may be enforced
 without a direction: two years after the date it was made.
 
-Modelling choice: two years is 24 calendar months under the corresponding
-date rule of r 2.10 / `Date.addMonths` (so an order made on 29 February may
+Modelling choice: two years is 24 calendar months, counted to the
+corresponding date by `Date.addMonths` (so an order made on 29 February may
 be enforced until 28 February two years later), and enforcement on the
-anniversary itself is "not more than two years after". -/
+anniversary itself is not "more than two years after" the date the order was
+made. -/
 def lastEnforcementDay (o : CommittalOrder) : Date := o.madeOn.addMonths 24
 
 /-- **r 81.9(2), (3), (5)**: the order may be enforced on day `t`: a warrant
@@ -301,8 +302,7 @@ def mayAttachPowerOfArrest (substantiveLawPermits : Bool) : Bool := substantiveL
 
 /-! ## r 81.10: applications to discharge -/
 
-/-- An application to discharge a committal order (to "purge" the
-contempt). -/
+/-- An application to discharge a committal order (r 81.10(1)). -/
 structure DischargeApplication where
   /-- The applicant is a defendant against whom a committal order was made. -/
   byCommittedDefendant : Bool

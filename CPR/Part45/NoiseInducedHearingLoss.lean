@@ -32,6 +32,12 @@ Section VIII or Table 15.
   "2 Defendants" and "3 Defendants" only, and r 45.53(1) allows only "the
   fixed costs in Table 15". For four or more active defendants the table
   gives no figure (`table15_no_figure_four_defendants`).
+* [QA r45-52-2] r 45.52(2) begins "Subject to rule 45.6(3)". Rule 45.6(3)
+  defines "the value of the claim" "For the purposes of paragraph (2)(a)",
+  and r 45.6(2) concerns "the fixed costs in Table 12 and Table 14" only.
+  Table 15 has no figure that depends on damages or on the value of the
+  claim, so the words have nothing to qualify in Section VIII
+  (`sectionVIIIApplies`).
 -/
 
 namespace CPR
@@ -50,7 +56,13 @@ that has been or should have been started under Annex E of the Pre-Action
 Protocol for Disease and Illness Claims and would normally be or is
 allocated to the fast track. (2): subject to r 45.6(3), or unless a rule
 in Section VIII provides otherwise, the costs apply to claimants and
-defendants alike. -/
+defendants alike.
+
+[QA r45-52-2] r 45.6(3) defines "the value of the claim" for r 45.6(2)(a),
+which applies to Tables 12 and 14. The Table 15 functions (`table15Pre`,
+`table15Add`, `table15`) take the stage and the number of defendants and no
+damages figure, so the model gives the same sums to claimants and
+defendants. -/
 abbrev sectionVIIIApplies (annexE fastTrack : Bool) : Prop := annexE = true ∧ fastTrack = true
 
 /-- Table 15 pre-litigation stages. -/

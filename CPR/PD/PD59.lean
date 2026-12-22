@@ -63,6 +63,9 @@ reading of the references it makes. Points in the text:
   Commercial Court at the Rolls Building, and for the Commercial Court
   r 58.16 and PD 58 para 1.2(2) give that enforcement to "a Master of the
   King's Bench Division or a District Judge" (`enforcementJudges`).
+* [QA pd59-para8-heading] The heading above para 8, and the contents
+  table, read "Pre-trial review and questionnaire". Paras 8.2 and 8.3 and
+  Annex C call the document a "pre-trial check list" (`para8Heading`).
 * [QA pd58-pd59-pd12-pd14] Para 5 is in the same words as PD 58 para 6. It
   modifies PD 12 para 4.1(1) and PD 14 paras 2.1, 3.1 and 3.2, and the civil
   rules index on justice.gov.uk lists PD 12 and PD 14 as omitted.
@@ -70,8 +73,9 @@ reading of the references it makes. Points in the text:
 r 2.8 applies to periods in practice directions (r 2.8(1)(b)), so the "3
 clear days" of para 11.2 is a period of 5 days or less: Saturdays, Sundays,
 bank holidays, Christmas Day and Good Friday do not count (r 2.8(4)). The
-other periods (7 and 14 days, 6 weeks) are longer than 5 days, so every day
-counts.
+other periods expressed in days (7, 14 and 28 days) are longer than 5 days,
+so every day counts. The "6 weeks" of para 8.2(2) is not expressed as a
+number of days and is counted as 42 calendar days (`checkListInTime`).
 -/
 
 namespace CPR
@@ -442,17 +446,40 @@ abbrev mayFixFurtherHearing (afterMonitoringDate insufficientInfo appropriate : 
 
 /-! ## Para 8: pre-trial review and check list -/
 
+/-- The heading above para 8 and the contents table.
+
+[QA pd59-para8-heading] Both read "Pre-trial review and questionnaire".
+Paras 8.2 and 8.3 and Annex C call the document a "pre-trial check list";
+the word "questionnaire" appears nowhere else in the practice direction. -/
+def para8Heading : String := "Pre-trial review and questionnaire"
+
 /-- Para 8.2: the pre-trial check list is in time if filed and served not
 less than 7 days before the review or, if no review has been ordered, not
-less than 6 weeks before the trial date. -/
+less than 6 weeks before the trial date.
+
+Modelling choice: r 2.8 computes periods "expressed as a number of days"
+(r 2.8(2)), so the 7 days before a review are clear days. The words "not
+less than 6 weeks before the trial date" are not expressed in days and are
+read as a filing date at least 42 calendar days before the trial date, as
+`PD29.checklistDateOk` reads the 8 weeks of PD 29 para 8.1(3). If the
+6 weeks were counted as 42 clear days, the last day would be one day
+earlier (`checkListInTime_of_clear`). -/
 abbrev checkListInTime (cal : Calendar) (review : Option Date) (trial filed : Date) : Prop :=
   match review with
   | some r => atLeastDaysBefore cal 7 r filed
-  | none => atLeastDaysBefore cal 42 trial filed
+  | none => filed.num + 42 ≤ trial.num
 
 theorem checkListInTime_none_iff (cal : Calendar) (trial d : Date) :
-    checkListInTime cal none trial d ↔ d.num + 43 ≤ trial.num :=
-  atLeastDaysBefore_long cal (by decide) trial d
+    checkListInTime cal none trial d ↔ d.num + 42 ≤ trial.num :=
+  Iff.rfl
+
+/-- A check list filed 42 clear days before the trial date is in time on the
+reading modelled. -/
+theorem checkListInTime_of_clear (cal : Calendar) (trial d : Date)
+    (h : atLeastDaysBefore cal 42 trial d) : checkListInTime cal none trial d := by
+  have h' := (atLeastDaysBefore_long cal (by decide) trial d).mp h
+  show d.num + 42 ≤ trial.num
+  omega
 
 /-- Para 8.3: on check lists filed without a review, the judge decides
 whether to order a review, and if not may give directions of the judge's
@@ -476,6 +503,14 @@ abbrev replyInTime (cal : Calendar) (longHearing : Bool) (answerServed d : Date)
 theorem answerInTime_iff (cal : Calendar) (b : Bool) (s d : Date) :
     answerInTime cal b s d ↔ s.num ≤ d.num ∧ d.num ≤ s.num + answerDays b := by
   cases b <;> exact withinDaysAfter_long cal (by decide) s d
+
+/-- Para 9.3: if the date fixed for the hearing means that the periods of
+paras 9.1(2) and (3) cannot both be achieved, the evidence must be filed and
+served as soon as possible and in sufficient time for the application to
+proceed fairly on the date fixed. Whether each condition is met is an
+input. -/
+abbrev shortTimetableMet (periodsAchievable asSoonAsPossible inSufficientTime : Bool) : Prop :=
+  periodsAchievable = false → asSoonAsPossible = true ∧ inSufficientTime = true
 
 /-- Para 9.4: the parties may agree different periods under r 2.11, provided
 the agreement does not affect the ability to proceed on the hearing date. -/
@@ -548,10 +583,10 @@ example : draftOrderInTime ew (ymd 2027 12 23) (ymd 2027 12 30) ∧
     ¬ draftOrderInTime ew (ymd 2027 12 23) (ymd 2027 12 31) := by decide
 
 /-- A trial on Monday 7 June 2027 with no pre-trial review: the check list
-is due by Sunday 25 April 2027, leaving the 42 clear days from Monday
-26 April to Sunday 6 June. -/
-example : checkListInTime ew none (ymd 2027 6 7) (ymd 2027 4 25) ∧
-    ¬ checkListInTime ew none (ymd 2027 6 7) (ymd 2027 4 26) := by decide
+is due by Monday 26 April 2027, six weeks before the trial date. A check
+list filed on Tuesday 27 April is late. -/
+example : checkListInTime ew none (ymd 2027 6 7) (ymd 2027 4 26) ∧
+    ¬ checkListInTime ew none (ymd 2027 6 7) (ymd 2027 4 27) := by decide
 
 /-- Acknowledgment of a transfer received on Monday 1 February 2027: the
 claimant applies for a case management conference by Monday 15 February. -/

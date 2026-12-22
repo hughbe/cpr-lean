@@ -211,7 +211,12 @@ structure AgreedOrder where
 
 /-- **Paras 4.2–4.3**: the draft agreed order complies. Four copies are filed
 by 12 noon on the working day before handing down, and the order bears the
-case reference, the date of handing down and the judge's name. -/
+case reference, the date of handing down and the judge's name.
+
+Modelling choice: on the page the words "by 12 noon on the working day
+before handing down" are part of sub-paragraph (b), so the model applies the
+time to the filing of the four copies and sets no time for the copy sent to
+the clerk under sub-paragraph (a). -/
 abbrev AgreedOrder.complies (isOpen : Date → Bool) (handDown : Date) (o : AgreedOrder) : Prop :=
   o.sentToClerk = true ∧ 4 ≤ o.copiesFiled ∧
     byTimeOn (workingDayBeforeHandDown isOpen handDown) noon o.filedAt ∧

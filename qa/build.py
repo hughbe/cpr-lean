@@ -154,7 +154,8 @@ def md(src):
             continue
         if re.match(r'^\s*(- |\d+\. )', l):
             block = []
-            while i < len(lines) and (re.match(r'^\s*(- |\d+\. )', lines[i]) or (lines[i].startswith('  ') and lines[i].strip())):
+            while i < len(lines) and (re.match(r'^\s*(- |\d+\. )', lines[i]) or (lines[i].startswith('  ') and lines[i].strip())
+                                      or (not lines[i].strip() and i + 1 < len(lines) and lines[i + 1].startswith('  ') and lines[i + 1].strip())):
                 block.append(lines[i]); i += 1
             out.append(listhtml(block)); continue
         para = []
@@ -181,7 +182,9 @@ def listhtml(block):
             cut = min(len(x) - len(x.lstrip()) for x in sub if x.strip())
             inner = md('\n'.join(x[cut:] for x in sub))
         res.append(f'<li>{inline(text)}{inner}</li>')
-    return f'<{tag}>' + ''.join(res) + f'</{tag}>'
+    start = items[0][0].rstrip('.')
+    open_tag = f'<ol start="{start}">' if tag == 'ol' and start != '1' else f'<{tag}>'
+    return open_tag + ''.join(res) + f'</{tag}>'
 
 # --------------------------------------------------------------------- data
 AUD = [
@@ -211,13 +214,26 @@ def partkey(p):
     m = re.search(r'(\d+)([A-Z]?)', p or '')
     return (int(m.group(1)), m.group(2)) if m else (999, '')
 
+def refkey(r):
+    """Rules in number order; anything else (practice directions, contents
+    entries) keeps the order of entries.json after the rules of its Part."""
+    m = re.match(r'^rr? (\d+)[A-Z]?\.(\d+)([A-Z]*)', r)
+    return (0, int(m.group(2)), m.group(3)) if m else (1, 0, '')
+
 def partnum(p):
     m = re.search(r'(\d+[A-Z]?)', p or '')
     return m.group(1) if m else None
 
+def partlist(p):
+    """Every Part number in an entry's `part`, or the name of a practice
+    direction that supplements no Part."""
+    head = (p or '').split(':')[0]
+    return re.findall(r'\d+[A-Z]?', head) or ([head] if head else [])
+
 # ------------------------------------------------------------------ render
 def entry(e):
     pn = partnum(e['part'])
+    pl = '|'.join(partlist(e['part']))
     ptitle = PARTS.get(pn, '') if pn and e['part'].startswith('Part ') and ' and ' not in e['part'] else ''
     cat = CATNAME[e['cat']] + f" ({e['cat']}" + (f", {e['cat2']}" if e.get('cat2') else '') + ')'
     side = [f'<a class="ref" href="#{esc(e["id"])}">{esc(e["ref"])}</a>',
@@ -242,10 +258,12 @@ def entry(e):
     det += [tuple(x) for x in e.get('extra', [])]
     if det:
         main.append('<details><summary>Details</summary><dl>' + ''.join(f'<dt>{inline(k)}</dt><dd>{model_inline(v) if k == "Model" else inline(v)}</dd>' for k, v in det) + '</dl></details>')
-    words = ' '.join([e['ref'], e['part'], ptitle, e['title'], e['cat'], *e.get('why', []),
-                      *[' '.join(t['lines']) for t in e.get('texts', [])]])
+    words = ' '.join([e['id'], e['ref'], e['part'], ptitle, e['title'], e['cat'], e.get('cat2', ''), *e.get('why', []),
+                      *[' '.join(t['lines']) for t in e.get('texts', [])], *e.get('steps', []), *e.get('after', []),
+                      *[a + ' ' + b for a, b in e.get('two', [])], e.get('fix', ''), e.get('history', ''),
+                      e.get('justice', ''), e.get('model', ''), *[a + ' ' + b for a, b in e.get('extra', [])]])
     words = re.sub(r'\[-|-\]|\{\+|\+\}|`|\*', '', words).lower()
-    return (f'<article id="{esc(e["id"])}" data-p="{esc(pn or "")}" data-s="{esc(words)}">'
+    return (f'<article id="{esc(e["id"])}" data-p="{esc(pl)}" data-s="{esc(words)}">'
             f'<div class="side">{"".join(side)}</div><div class="main">{"".join(main)}</div></article>')
 
 def build():
@@ -258,14 +276,17 @@ def build():
         segs = ''.join(f'<span style="flex:{counts[c]}" title="{esc(n)}: {counts[c]}">{counts[c]}</span>' for c, n in SUMCATS[a] if counts[c])
         rows.append(f'<div class="row"><a href="#{a}">{esc(short)}</a><div class="bar" style="width:{by_aud[a] / mx * 100:.1f}%">{segs}</div>'
                     f'<small>{by_aud[a]} entries: {", ".join(f"{n} {counts[c]}" for c, n in SUMCATS[a])}</small></div>')
-    parts_used = sorted({partnum(e['part']) for e in E if partnum(e['part'])}, key=lambda p: partkey(p))
+    used = {p for e in E for p in partlist(e['part'])}
+    parts_used = sorted((p for p in used if p[0].isdigit()), key=partkey)
+    named = sorted(p for p in used if not p[0].isdigit())
     opts = ''.join(f'<option value="{esc(p)}">Part {esc(p)}{": " + esc(PARTS[p]) if p in PARTS else ""}</option>' for p in parts_used)
+    opts += ''.join(f'<option value="{esc(p)}">{esc(p)}</option>' for p in named)
 
     secs = []
     for a, name, _, blurb in AUD:
         sub = []
         for g, gname, gblurb in GROUPS[a]:
-            es = sorted((e for e in E if e['aud'] == a and e['group'] == g), key=lambda e: partkey(e['part']))
+            es = sorted((e for e in E if e['aud'] == a and e['group'] == g), key=lambda e: (partkey(e['part']), e['part'] if partkey(e['part'])[0] == 999 else '', refkey(e['ref'])))
             if not es: continue
             intro = md(TEXT[f'{g}-intro']) if f'{g}-intro' in TEXT else (f'<p>{esc(gblurb)}</p>' if gblurb else '')
             sub.append(f'<section class="grp" id="{g}"><h3 class="gh">{esc(gname)}</h3><div class="intro">{intro}</div>{"".join(entry(e) for e in es)}</section>')

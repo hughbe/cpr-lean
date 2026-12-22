@@ -33,7 +33,8 @@ r 30.3(2)(h) quoted in the note match the rule. Points in the text:
   r 30.2(1) provides for transfer between County Court hearing centres
   (`criteriaOrders`).
 * [QA pd66-annex-heading] The note's heading "Factors be taken into account
-  generally" omits "to" (`NoteFactor`).
+  generally" omits "to"; the title of Annex 1 has "Factors to be taken into
+  Consideration" (`NoteFactor`).
 * [QA pd66-page-link] Above the line "This Practice Direction supplements
   CPR Part 66" the page shows a link whose only text is "part66", pointing
   to the Part 66 page.
@@ -94,8 +95,8 @@ theorem attorney_general_treasury_solicitor :
 /-! ## Annex 1: the Attorney General's note -/
 
 /-- The note's factors, under its headings "Location", "Precedent value" and
-"Special Considerations in relation to HM Revenue and Customs" (the second
-heading reads "Factors be taken into account generally";
+"Special Considerations in relation to HM Revenue and Customs" (the heading
+above "Location" reads "Factors be taken into account generally";
 [QA pd66-annex-heading]). They are matters for the court's discretion. -/
 inductive NoteFactor
   /-- Central government bodies, witnesses, lawyers and officials are based

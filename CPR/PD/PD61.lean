@@ -17,10 +17,10 @@ The practice direction numbers its sections after the rules they supplement
 
 | Para          | Subject                                                   | Status |
 |---------------|-----------------------------------------------------------|--------|
-| 1.1–1.2       | PD 58 and PD 57AC apply                                   | formalised |
+| 1.1–1.2       | PD 58 and PD 57AC apply                                   | formalised (1.1 structural) |
 | 2.1–2.5       | The Registrar's directions; appeals from the Registrar    | formalised (2.2 structural) |
-| 2.6–2.9       | Personal injury and fatal accident claims                 | formalised (linked to `Part61.ClaimFeatures.venue`) |
-| 3.1–3.12      | Claims in rem: forms, naming, service, 75 days, inspection | formalised (linked to `Part61.aosLastDay`, `Part61.particularsLastDay`) |
+| 2.6–2.9       | Personal injury and fatal accident claims                 | formalised (linked to `Part61.ClaimFeatures.venue`; 2.9 structural) |
+| 3.1–3.12      | Claims in rem: forms, naming, service, 75 days, inspection | formalised (linked to `Part61.aosLastDay`, `Part61.particularsLastDay`; 3.11 structural) |
 | 3A.1–3A.6     | Claims in personam                                        | formalised |
 | 4.1–4.5       | Collision statements of case                              | formalised (4.5 structural) |
 | 4.5A–4.5D     | Collision defences and replies                            | formalised |
@@ -36,7 +36,7 @@ The practice direction numbers its sections after the rules they supplement
 | 10.10–10.13   | Payment into court: sterling equivalent of SDRs, deficiency, notice | formalised |
 | 10.13A–10.13J | Funds constituted by court-approved security              | formalised |
 | 10.14–10.18   | Claims against the fund; CMC                              | formalised (10.18 structural) |
-| 11.1–11.5     | The International Oil Pollution Compensation Funds        | formalised |
+| 11.1–11.5     | The International Oil Pollution Compensation Funds        | formalised (11.1, 11.5 structural) |
 | 13.1–13.3     | References to the Registrar                               | formalised |
 | 14.1–14.2     | Undertakings to the Marshal                               | formalised |
 
@@ -68,11 +68,22 @@ current on legislation.gov.uk to 14 December 2026. Points in the text:
 * [QA pd61-para10-8] Para 10.8(2) has sub-paragraphs (a) and (c) and no (b).
 * [QA pd61-para10-13j] Para 10.13J ends with a closing quotation mark and a
   second full stop (".”.") that have no opening quotation.
+* [QA pd61-slips] Square brackets stand in the text of para 10.10(1) ("[the
+  claimant]"), para 10.17 ("[or declarations]") and para 14.1 ("[Part 61]").
+  Para 10.13H(1) prints "all Interested Parties" where para 10.13G(1) has
+  "all interested parties", and para 10.13D prints "payment in to court"
+  where paras 10.9A to 10.13 have "payment into court".
+* [QA pd61-pd-titles] Para 1.2 cites "Practice Direction 57AC (Witness
+  Evidence at Trial)" and para 4.8 "Practice Direction 57AB (Shorter and
+  Flexible Trial Schemes)". The titles of those practice directions are
+  "Trial Witness Statements in the Business and Property Division" and
+  "Shorter and Flexible Trials Schemes".
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). Every
-period in the practice direction (7, 14, 21, 35 and 75 days, 6 weeks) is
+period of days in the practice direction (7, 14, 21, 35 and 75 days) is
 more than 5 days, so every day counts and the `_long` lemmas of `Part02`
-reduce each to arithmetic. Money is in pence.
+reduce each to arithmetic. The "6 weeks" of para 4.6(3) is counted as 42
+calendar days (`earliestNormalCMC`). Money is in pence.
 -/
 
 namespace CPR

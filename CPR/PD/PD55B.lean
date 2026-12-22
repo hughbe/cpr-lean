@@ -51,6 +51,18 @@ The rules cited (rr 22.1(6), 30.2(1), 32.14, 55.8(4), 55.10A, 55.36(4),
   proceedings to be transferred from one County Court to another". Since
   22 April 2014 there has been a single County Court; r 30.2(1) provides
   for transfer between County Court hearing centres.
+* [QA pd55b-para6-3c] Para 6.3C(2)(a) and (b) require the claimant to
+  confirm compliance "with sub-paragraph (1) or (2) of paragraph 6.3A as
+  appropriate". Para 6.3A(1) (the schedule of payments) and para 6.3A(2)
+  (the running total) are joined by "and", so both must be met; the
+  alternatives are heads (a) and (b) of para 6.3A(1). The note that follows
+  reads "Rules 55.8(4) and 55.36(4) requires" (`ArrearsConfirmation`).
+* [QA pd55b-para11-5] Para 11.2 lets "a party" make an online application.
+  Para 11.5 has the court serve a copy of the application "on the claimant"
+  and send "the defendant" notice of service and confirmation of the hearing
+  date, in the words of para 13.5, where the applicant is always the
+  defendant. Where the claimant applies, para 11.5 does not provide for the
+  defendant to receive a copy (`receivesCopyOfApplication`).
 * [QA pd55b-page] The page shows, under its heading, a link with the text
   "pd_part55a" to the PD 55A page.
 
@@ -197,6 +209,23 @@ more than 7 days after issue. -/
 abbrev fullHistoryInTime (cal : Calendar) (issued served : Date) : Prop :=
   withinDaysAfter cal 7 issued served
 
+/-- Para 6.3C(2): how the claimant confirms that the schedule and running
+total of para 6.3A were given before proceedings, and proves the full
+arrears history.
+
+[QA pd55b-para6-3c] Both heads speak of compliance "with sub-paragraph (1) or
+(2) of paragraph 6.3A as appropriate". Sub-paragraphs (1) and (2) of
+para 6.3A are both required; the model reads the confirmation as covering
+both. -/
+inductive ArrearsConfirmation
+  /-- (a) a witness statement including or exhibiting the full arrears
+  history. -/
+  | witnessStatement
+  /-- (b) oral evidence at the hearing, producing and verifying the full
+  arrears history. -/
+  | oralEvidence
+  deriving DecidableEq, Repr
+
 /-- Para 6.6: an online claim is "brought" (for the Limitation Act 1980 and
 other enactments) on the day the court's system receives the online claim
 form, not the day of issue. -/
@@ -266,6 +295,18 @@ abbrev onlineApplicationAllowed (cal : Calendar) (formPublished : Bool) (hearing
 claimant at least two clear days before the hearing. -/
 abbrev courtServiceInTime (cal : Calendar) (hearing served : Date) : Prop :=
   atLeastDaysBefore cal 2 hearing served
+
+/-- Paras 11.5(1)–(2) and 13.5(1)–(2): whether the court serves a party with
+a copy of the online application. The claimant is served with a copy; the
+defendant is sent notice of service and confirmation of the hearing date.
+
+[QA pd55b-para11-5] Para 11.5 uses these words for every online application,
+although para 11.2 lets either party apply. -/
+def receivesCopyOfApplication (isClaimant : Bool) : Bool := isClaimant
+
+/-- Under para 11.5 as printed, the defendant is not served with a copy of an
+online application, whoever made it. -/
+theorem defendant_not_served_with_copy : receivesCopyOfApplication false = false := rfl
 
 /-- Paras 11.4 and 13.4: an online application is made when the court's
 system receives it. -/

@@ -297,8 +297,11 @@ of making. -/
 def OldOffer.lateMade (o : OldOffer) : Bool :=
   decide (o.made < commencement2007) && decide (commencement2007.num < o.made.num + 21)
 
-/-- r 7(6) and page para 4.3: the 21 days "from the date that offer or payment
-was made" end on day `made + 21`. -/
+/-- r 7(6) and page para 4.3: the last of the 21 days "from the date that
+offer or payment was made".
+
+Modelling choice: the day on which the offer or payment was made is not
+counted, so the 21 days end on day `made + 21`. -/
 def OldOffer.windowEnd (o : OldOffer) : Date := o.made + 21
 
 /-- r 7(6) and page para 4.5: the trial started within the 21 days. -/

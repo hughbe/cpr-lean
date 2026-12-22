@@ -62,7 +62,7 @@ open Date Part02 Calendar Part06
 
 /-! ## Para 2.1: contents of an application notice -/
 
-/-- Para 2.5 (with r 23.6): what the applicant asks for about a hearing. -/
+/-- Para 2.1(5): what the applicant asks for about a hearing. -/
 inductive HearingRequest
   /-- A request for a hearing. -/
   | hearing
@@ -275,6 +275,21 @@ structure ApplicantEvidence where
 /-- Paras 7.1 and 7.4 are met. -/
 def ApplicantEvidence.complies (e : ApplicantEvidence) : Bool :=
   !e.reliesOnOther || ((e.alreadyServed || e.servedWithApplication) && e.filed)
+
+/-- Paras 7.2–7.3: a respondent's evidence that has not yet been served, and
+any evidence in reply that the applicant needs to serve. -/
+structure LaterEvidence where
+  /-- Served as soon as possible. -/
+  servedAsSoonAsPossible : Bool
+  /-- Served in accordance with any directions of the court. -/
+  directionsFollowed : Bool
+  /-- 7.4: filed with the court. -/
+  filed : Bool
+  deriving DecidableEq, Repr
+
+/-- Paras 7.2–7.4 are met. -/
+def LaterEvidence.complies (e : LaterEvidence) : Bool :=
+  e.servedAsSoonAsPossible && e.directionsFollowed && e.filed
 
 /-- Para 7.4: exhibits to witness statements are filed only if the court
 directs. -/

@@ -24,13 +24,13 @@ read from legislation.gov.uk (SI 1998/3132, up to date to 14 Dec 2026).
 | 3.1–3.2   | Service at a solicitor's address; certificate within 7 days  | formalised (3.1 structural) |
 | 4.1–4.3   | Arbitrator or ACAS: applying to be a defendant, representations | formalised |
 | 5.1       | Inspection of the claim form only with permission            | formalised |
-| 6.1–6.7   | Automatic directions: evidence, bundles, estimates, chronology, skeletons | formalised |
+| 6.1–6.7   | Automatic directions: evidence, bundles, estimates, chronology, skeletons | formalised (6.4 structural) |
 | 7.1–7.3   | Witness summonses under s 43 of the 1996 Act                 | formalised |
 | 8.1       | Interim remedies under s 44 in an arbitration claim form     | formalised |
 | 9.1       | Omitted                                                      | omitted (no text) |
-| 10.1–10.2 | Decisions without a hearing; evidence after an extension under s 70(3) | formalised (linked to `Part62.effectiveServiceDate`) |
+| 10.1–10.2 | Decisions without a hearing; evidence after an extension under s 70(3) | formalised (10.1 structural; linked to `Part62.effectiveServiceDate`) |
 | 11.1      | Form of an application under r 62.9(1)                       | formalised (linked to `Part62.Challenge`) |
-| 12.1–12.15 | Applications for permission to appeal under s 69            | formalised (12.12–12.14 structural) |
+| 12.1–12.15 | Applications for permission to appeal under s 69            | formalised (12.11–12.14 structural) |
 | 13.1–14.1 | Section II: claims started in the Commercial Court           | formalised (linked to `Part62.OldLawClaim.commercialJudge`) |
 | 15.1–16.1 | Section III: register of awards under the 1966 Act           | structural |
 
@@ -50,6 +50,11 @@ The rules cited in the practice direction (rr 6.15, 6.17, 62.4(1), 62.6(2),
 * [QA pd62-para4-2] Para 4.2 refers to "an application under paragraph
   4.1(2)(a)". Para 4.1(2) is ACAS; the application to be made a defendant is
   in para 4.1(a), and is open to an arbitrator (4.1(1)) as well as ACAS.
+* [QA pd62-para4-1-acas] Para 4.1(2) refers to the 1996 Act "as applied
+  with modifications by the ACAS Arbitration Scheme (England and Wales)
+  Order 2001", as r 62.1(2)(e) does. Article 3 of the ACAS Arbitration
+  Scheme (Great Britain) Order 2004 (S.I. 2004/753) revoked the 2001 Order
+  with effect from 6 April 2004 (`Recipient`).
 * [QA pd62-para10-2] Para 10.2 gives a defendant 21 days from service of an
   order extending the s 70(3) time limit to file evidence. Under r 62.9(3)(c)
   the defendant's time for serving evidence runs as if the claim form had
@@ -186,7 +191,8 @@ inductive Recipient
   /-- (1) an arbitrator. -/
   | arbitrator
   /-- (2) ACAS, in a claim under the 1996 Act as applied by the ACAS
-  Arbitration Scheme (England and Wales) Order 2001. -/
+  Arbitration Scheme (England and Wales) Order 2001
+  ([QA pd62-para4-1-acas]). -/
   | acas
   deriving DecidableEq, Repr
 

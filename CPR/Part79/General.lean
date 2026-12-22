@@ -13,8 +13,8 @@ same terms as in Parts 76, 80, 82 or 88 are modelled in `CPR.ClosedMaterial`
 79.26(1)–(2), r 79.22(1), r 79.23(3), r 79.25(2), (4), r 79.26(6), r 79.27,
 r 79.28(1)–(2), r 79.29(3), (6), r 79.30). It follows the Part 76 / Part 80
 pattern with several differences, each proved or noted below:
-* the court acts for "the appropriate Minister" (Secretary of State or
-  Treasury);
+* the public authority party is "the appropriate Minister" (the Secretary of
+  State or the Treasury, r 79.1(2)(ac));
 * a hearing from which a party is excluded must be attended by a special
   advocate (r 79.17(2)), and the Minister may not rely on closed material
   unless a special advocate "attends the hearing" (r 79.25(1)(b));
@@ -130,7 +130,7 @@ inductive AGTrigger
 General. Paragraph (2) has the structure of r 76.23(2), save that (2)(a)(i)
 reads "oppose the claim, application or appeal", (2)(a)(ii) reads "apply for
 permission to withhold closed material from a party and
-that party's legal representative" and (2)(b) speaks of "a party other than
+that party’s legal representative" and (2)(b) speaks of "a party other than
 the appropriate Minister"; the duty is
 `ClosedMaterial.AGNoticeFacts.mustNotifyAG`, with
 `ClosedMaterial.mustNotifyAG_of`. -/

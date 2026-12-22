@@ -38,7 +38,9 @@ The rules cited (rr 3.13–3.18, 44.13) are current on legislation.gov.uk to
 * [QA pd51zg2-para3-c] Para 3(c) defines "“simplified budget discussion”
   report". The closing quotation mark comes before "report", so the defined
   term is "simplified budget discussion"; para 5 and PD 51ZG1 para 3(c) use
-  "simplified budget discussion report" (`Precedent.RZ`).
+  "simplified budget discussion report" (`Precedent.RZ`). Para 3(a) reads
+  "Part 7 multi track-claim", with the hyphen between "track" and "claim";
+  PD 51ZG1 para 3(a) has "Part 7 multi-track claim".
 * [QA pd51zg2-para3-a-iv] Para 3(a)(iv) covers a claim "proceeding in the
   County Court at Central London or at the Leeds or Bristol District
   Registries". District registries are offices of the High Court (Senior
@@ -169,7 +171,8 @@ def pilot (made : Date) : Part51.TemporaryPD Venue Provision where
   courts := Venue.inPilot
   provides := provides
 
-/-- After 5 April 2028 the pilot no longer touches r 3.13. -/
+/-- For a claim issued on 6 April 2028, the day after the issue period ends,
+the pilot leaves r 3.13 unchanged. -/
 example : (pilot (ymd 2025 3 1)).effectOn (ymd 2028 4 6) .leedsDistrictRegistry .r3_13 =
     .unchanged := by decide
 
@@ -187,19 +190,26 @@ def updatedBudgetIntended (cal : Calendar) (trial window ptr : Option Date) : Op
   earliest ([trial.bind (lastDayBefore cal 28), window.bind (lastDayBefore cal 28),
     ptr.bind (lastDayBefore cal 7)].filterMap id)
 
-/-- Para 8(b), literal reading [QA pd51zg2-para8-b]. -/
+/-- Para 8(b), literal reading [QA pd51zg2-para8-b]: limb (iii) read with the
+opening words gives 28 days before the day 7 days before the pre-trial
+review.
+
+Modelling choice: "7 days before any pre-trial review" names a day, the
+seventh day before the review, and the period of 28 days is counted back
+from that day in clear days. -/
 def updatedBudgetLiteral (cal : Calendar) (trial window ptr : Option Date) : Option Date :=
   earliest ([trial.bind (lastDayBefore cal 28), window.bind (lastDayBefore cal 28),
-    (ptr.bind (lastDayBefore cal 7)).bind (lastDayBefore cal 28)].filterMap id)
+    (ptr.map (· - 7)).bind (lastDayBefore cal 28)].filterMap id)
 
 /-- [QA pd51zg2-para8-b] Trial window opening Monday 6 March 2028, pre-trial
 review Monday 7 February 2028: the intended reading gives Sunday 30 January
-2028; the literal reading gives Saturday 1 January 2028. -/
+2028; the literal reading gives Sunday 2 January 2028 (at least 28 days
+before Monday 31 January). -/
 theorem para8b_readings_differ :
     updatedBudgetIntended ew none (some (ymd 2028 3 6)) (some (ymd 2028 2 7)) =
         some (ymd 2028 1 30) ∧
       updatedBudgetLiteral ew none (some (ymd 2028 3 6)) (some (ymd 2028 2 7)) =
-        some (ymd 2028 1 1) := by decide
+        some (ymd 2028 1 2) := by decide
 
 /-! ## Para 9: sanctions -/
 
@@ -211,7 +221,7 @@ def limitedToCourtFees (costsToBeIncurred courtFees : Nat) : Nat := min costsToB
 example : (ymd 2027 11 2).weekday = .tuesday ∧ (ymd 2027 10 11).weekday = .monday ∧
     (ymd 2027 10 25).weekday = .monday ∧ (ymd 2028 3 6).weekday = .monday ∧
     (ymd 2028 2 7).weekday = .monday ∧ (ymd 2028 1 30).weekday = .sunday ∧
-    (ymd 2028 1 1).weekday = .saturday := by decide
+    (ymd 2028 1 2).weekday = .sunday ∧ (ymd 2028 1 31).weekday = .monday := by decide
 
 end PD51ZG2
 end CPR

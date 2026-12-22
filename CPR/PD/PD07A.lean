@@ -41,22 +41,33 @@ Counts: 16 formalised, 0 partial, 5 structural, 1 omitted.
 
 ## Source check
 
-The rules and enactments cited (rr 6.34, 7.2, 7.4, 7.6, 10.5(5), 32.14;
-Parts 30, 49, 54, 58–62; Sch 1 para 2(a)–(b) to the Senior Courts Act 1981;
-s 4 Human Rights Act 1998) are current to 14 December 2026, and the
-references to them are correct except as follows. Points in the text:
+The rules and enactments cited (rr 6.34, 7.2, 7.6, 10.5(5), 32.14;
+Parts 6, 8, 23, 30, 32, 49, 54, 58–62; Sch 1 para 2(a)–(b) to the Senior
+Courts Act 1981; s 4 Human Rights Act 1998) are current to 14 December 2026,
+and the references to them are correct except as follows. Points in the
+text:
 
 * [QA pd07a-para5-2] Para 5.2 applies "In proceedings referred to in
   paragraph 4A.1". PD 7A has no paragraph 4A.1. The proceedings sent to the
   Civil National Business Centre on form N1 are those in para 5.1
   (`preferredCentreRequired`).
-* [QA pd07a-para3-3] Para 3.3 applies where the court may deal with the
-  claim under the Civil Jurisdiction and Judgments Act 1982 "and" the
-  Judgments Regulation (Regulation (EU) No 1215/2012). Since 31 December
-  2020 the Judgments Regulation is not part of the law applied by the courts
-  of England and Wales on jurisdiction (r 6.33(1) was omitted by S.I.
-  2019/521), so para 3.3 no longer has any case to apply to
-  (`para3_3_inert`). r 6.34 requires the notice in any case.
+* [QA pd07a-para2-2] Para 2.2 cites "paragraph 9 of the High Court and
+  County Courts Jurisdiction Order 1991 (S.I. 1991/724 as amended)" for how
+  the value of a claim is determined. The provisions of the Order are
+  articles. Article 9 (legislation.gov.uk, no outstanding effects) reads
+  "For the purposes of Articles 4A and 5, the value of the claim shall be
+  calculated in accordance with rule 16.3(6) of the Civil Procedure Rules
+  1998." (`valueAllowsHighCourt`).
+* [QA pd07a-para3-3] Para 3.3 applies where the court has power to deal
+  with the claim under "(a) the Civil Jurisdiction and Judgments Act 1982;
+  and (b) the Judgments Regulation" (Regulation (EU) No 1215/2012). Since
+  31 December 2020 the Judgments Regulation is not part of the law applied
+  by the courts of England and Wales on jurisdiction (S.I. 2019/521
+  reg 4(16) omitted r 6.33(1) and substituted in r 6.33(2) a reference to
+  sections 15A to 15E of the 1982 Act), so limb (b) can never be met. If
+  (a) and (b) are two conditions, para 3.3 has no case to apply to
+  (`para3_3_inert`); if they are two kinds of claim, limb (b) is spent
+  (`para3_3_readings_differ`). Rule 6.34 requires the notice in any case.
 * [QA pd07a-para3-5] Para 3.5 requires a County Court personal injury claim
   form to state whether the claimant expects more than £1,000 for pain,
   suffering and loss of amenity. r 16.3(3)–(3AA) requires the statement to be
@@ -93,8 +104,9 @@ structure Claim where
   /-- Para 2.7: a matter within Sch 1 para 2(a) or (b) to the Senior Courts
   Act 1981 (habeas corpus; judicial review). -/
   kbdMatter : Bool
-  /-- Para 2.9: defamation, or a claim in which title to a toll, fair,
-  market or franchise is in question. -/
+  /-- Para 2.9: a claim for damages or another remedy for libel or slander,
+  or a claim in which the title to any toll, fair, market or franchise is in
+  question. -/
   para2_9 : Bool
   /-- Para 2.9: the parties have agreed in writing to the County Court. -/
   writtenAgreement : Bool
@@ -107,7 +119,11 @@ structure Claim where
 
 /-- Paras 2.1–2.2: the value test for starting a money claim in the High
 Court: more than £100,000, or £50,000 or more where the claim includes
-personal injuries. -/
+personal injuries.
+
+[QA pd07a-para2-2] Para 2.2 says that "paragraph 9" of the High Court and
+County Courts Jurisdiction Order 1991 describes how the value is
+determined. The provision is article 9, which applies r 16.3(6). -/
 def valueAllowsHighCourt (pi : Bool) (v : Nat) : Bool :=
   if pi then decide (pounds 50000 ≤ v) else decide (pounds 100000 < v)
 
@@ -118,12 +134,16 @@ abbrev Court := Part07.Court
 
 Modelling choice: para 2.4 (factors pointing to the High Court) and para 2.5
 (County Court hearing centres) are guidance and add no condition. Paras 2.1
-and 2.2 apply only to money claims, and para 2.10(1) disapplies para 2.1 for
-media and communications claims. -/
+and 2.2 apply only to money claims. Para 2.2 is read as the whole value test
+for a claim that includes damages for personal injuries, and para 2.1 as the
+test for any other money claim. Para 2.10(1) disapplies para 2.1 for media
+and communications claims; it does not mention para 2.2, so a media claim
+that includes damages for personal injuries still has to meet para 2.2. -/
 def mayStartIn (c : Claim) : Court → Bool
   | .highCourt =>
       c.enactment != .countyCourt &&
-        (c.enactment == .highCourt || c.kbdMatter || c.judicialAct || c.media
+        (c.enactment == .highCourt || c.kbdMatter || c.judicialAct
+          || (c.media && !c.personalInjury)
           || !c.moneyClaim || valueAllowsHighCourt c.personalInjury c.value)
   | .countyCourt =>
       c.enactment != .highCourt && !c.kbdMatter && !c.judicialAct
@@ -151,6 +171,16 @@ example :
     mayStartIn libel .countyCourt = false ∧
       mayStartIn { libel with writtenAgreement := true } .countyCourt = true ∧
       mayStartIn libel .highCourt = true := by
+  decide
+
+/-- Paras 2.2 and 2.10(1): a media and communications claim that includes
+damages for personal injuries, valued at £20,000, may not be started in the
+High Court, because para 2.10(1) disapplies only para 2.1. At £50,000 it
+may. -/
+example :
+    let c : Claim := ⟨true, true, pounds 20000, .nothing, false, false, false, true, false⟩
+    mayStartIn c .highCourt = false ∧
+      mayStartIn { c with value := pounds 50000 } .highCourt = true := by
   decide
 
 /-- Para 2.11(2) and r 7.11(1): a Human Rights Act damages claim for a
@@ -202,16 +232,35 @@ practice direction requires another form. -/
 def claimFormRequired (otherPDForm : Option String) : String := otherPDForm.getD "N1"
 
 /-- Para 3.3: the claim form must be filed and served with the r 6.34 notice
-where the court has power under the 1982 Act and the Judgments Regulation.
+where the court has power under "(a) the Civil Jurisdiction and Judgments
+Act 1982; and (b) the Judgments Regulation".
+
+Modelling choice: (a) and (b) are joined by "and", and this definition
+takes them as two conditions that must both be met. The other reading, in
+which they are two kinds of claim, is `para3_3AppliesEither`.
 
 [QA pd07a-para3-3] The Judgments Regulation no longer applies in England and
 Wales on jurisdiction, so `underJudgmentsRegulation` is always `false`. -/
 def para3_3Applies (underCJJA underJudgmentsRegulation : Bool) : Bool :=
   underCJJA && underJudgmentsRegulation
 
-/-- Para 3.3 can no longer apply. -/
+/-- Para 3.3 on the other reading: it applies to a claim within (a) and to a
+claim within (b). -/
+def para3_3AppliesEither (underCJJA underJudgmentsRegulation : Bool) : Bool :=
+  underCJJA || underJudgmentsRegulation
+
+/-- On the reading that (a) and (b) must both be met, para 3.3 can no longer
+apply. -/
 theorem para3_3_inert (a : Bool) : para3_3Applies a false = false := by
   cases a <;> rfl
+
+/-- The two readings differ for a claim within the 1982 Act: on the first
+para 3.3 does not apply to it, on the second it does. On the second reading
+limb (b) adds nothing. -/
+theorem para3_3_readings_differ :
+    para3_3Applies true false = false ∧ para3_3AppliesEither true false = true ∧
+      ∀ a, para3_3AppliesEither a false = a := by
+  refine ⟨rfl, rfl, fun a => by cases a <;> rfl⟩
 
 /-- Para 3.4: the statements a High Court claim form for damages or an
 unspecified sum must contain. -/

@@ -32,6 +32,22 @@ date to 13 December 2026), compared with
   requires the reply and any defence to counterclaim to form one document
   (see `patentsReplyInTime`, `PatentsReply`).
 
+## Points in the official text
+
+* r 63.1(2)(e) [QA r63-1-2-e]: both texts define "patent" to include a
+  supplementary protection certificate granted "under Article 10(1) of
+  Council Regulation (EEC) No. 1768/92 or of Regulation (EC) No. 1610/96".
+  Article 22 of Regulation (EC) No 469/2009 repealed Regulation (EEC)
+  No 1768/92 and provides that references to it are to be construed as
+  references to Regulation (EC) No 469/2009. The definition is recorded in
+  the r 63.1 section note and `Right.patent` covers such a certificate.
+* r 63.17A [QA part63-contents-r63-17a]: the rule has no heading and no
+  entry in the contents table, on both sites. It is printed under the
+  heading of r 63.17, "Scope of this Section". S.I. 2013/1974 r 26(j)
+  inserted the rule without a heading, and r 26(a), which amended the
+  contents table, added no entry for it (`DamagesClaim.withinLimit` in
+  `CPR/Part63/IPEC.lean`).
+
 Money is in **pence** (`Part16.pounds n = n * 100`), as in Part 26.
 
 | Rule | Subject | Status |
@@ -39,7 +55,7 @@ Money is in **pence** (`Part16.pounds n = n * 100`), as in Part 26.
 | r 63.1 | Scope; the rights; definitions; (3) multi-track and Part 26 disapplied | formalised (definitions in (2) as docstrings) |
 | r 63.2 | Section I scope; start in the Patents Court or the IPEC | formalised |
 | r 63.3 | Patents Court a specialist list for r 30.5 | structural |
-| r 63.4 | (Patents judge) | omitted (revoked 1 October 2010) |
+| r 63.4 | (Patents judge) | omitted (1 October 2010, S.I. 2010/1953 r 8(b)) |
 | r 63.5 | Start by Part 7 claim form or under Part 20 | formalised |
 | r 63.6 | Particulars in infringement / validity claims (PD 63) | structural (contents are in PD 63, which is modelled in `CPR/PD/PD63.lean`) |
 | r 63.7 | Defence 42 days; r 15.4(2) longer period; reply 21 days | formalised |
@@ -114,7 +130,9 @@ r 63.1(2) definitions, recorded for reference: "the 1977 Act" is the Patents
 Act 1977; "the 1988 Act" the Copyright, Designs and Patents Act 1988; "the
 1994 Act" the Trade Marks Act 1994; "the Comptroller" the Comptroller General
 of Patents, Designs and Trade Marks; "patent" includes a supplementary
-protection certificate and an application for either; the Patents Court is
+protection certificate and an application for either (the certificate is
+described by reference to Council Regulation (EEC) No. 1768/92, which
+Regulation (EC) No 469/2009 replaced [QA r63-1-2-e]); the Patents Court is
 part of the Business and Property Division (Senior Courts Act 1981 s 6(1));
 the Intellectual Property Enterprise Court (IPEC) is a specialist list within
 that Division; an "enterprise judge" is a judge authorised by the President of

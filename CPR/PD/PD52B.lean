@@ -48,7 +48,9 @@ legislation.gov.uk to 14 December 2026. Points in the text:
 * [QA pd52b-table-a] Table A has seven rows that give an appeal centre
   (Northampton; Manchester CJC, three times; Carlisle; Wrexham; Woolwich)
   with the "Court" column empty, so the table does not say which courts'
-  appeals those rows cover. See `tableA`, `rows_without_court`.
+  appeals those rows cover. The row for Yeovil gives the appeal centre as
+  "Bristol"; the six other rows for that centre give "Bristol CJC". See
+  `tableA`, `rows_without_court`, `yeovil_row`.
 * [QA pd52b-table-b] In Table B the row for the Wrexham appeal centre has
   an empty "Circuit" cell and comes straight after the Northern Circuit
   row (Manchester), so as printed Wrexham is a Northern Circuit centre. In
@@ -74,7 +76,11 @@ inductive Route
   /-- (c) within the High Court, from a Master, a District Judge sitting in
   a District Registry, a Registrar in Bankruptcy, a Registrar of the
   Companies Court, a Costs Judge or an officer of the High Court, to a judge
-  of the High Court. -/
+  of the High Court.
+
+  [QA pd52a-registrar-in-bankruptcy] The office of Registrar in Bankruptcy of
+  the High Court has been that of Insolvency and Companies Court Judge since
+  26 February 2018 (S.I. 2018/130, art 2(1)). -/
   | withinHigh
   deriving DecidableEq, Repr
 
@@ -278,6 +284,12 @@ theorem rows_without_court :
     rowsWithoutCourt = ["Northampton", "Manchester CJC", "Manchester CJC", "Carlisle",
       "Manchester CJC", "Wrexham", "Woolwich"] := by decide
 
+/-- [QA pd52b-table-a] The Yeovil row is the only row of Table A that gives
+"Bristol" as the appeal centre. Six rows give "Bristol CJC". -/
+theorem yeovil_row :
+    (tableA.filter (fun r => r.2.2 == "Bristol")).map (fun r => r.2.1) = ["Yeovil"] ∧
+      (tableA.filter (fun r => r.2.2 == "Bristol CJC")).length = 6 := by decide
+
 /-- **Table B** (para 2.2), row by row as printed: circuit and appeal centre
 for appeals from the County Court or within the High Court. The circuit
 cell of the Wrexham row is empty and the row follows the Northern Circuit
@@ -361,12 +373,24 @@ def NoticeDocuments.complete (respondents : Nat) (n : NoticeDocuments) : Bool :=
 /-- With two respondents, five copies of the notice are needed. -/
 example : copiesRequired 2 = 5 := rfl
 
+/-- **Para 4.3**: an application to be made in the appeal (for example for a
+stay of the order of the lower court, or for an extension of time) should be
+included in the appellant's notice, and so should an application for a
+transcript at public expense. -/
+def applicationPlacedAsPara4_3 (inAppellantsNotice : Bool) : Bool := inAppellantsNotice
+
 /-- **Para 4.2(d)**: the grounds state why the order below was wrong or
 unjust because of a serious procedural or other irregularity, which are the
 two grounds on which r 52.21(3) allows an appeal. -/
 abbrev groundsMatchRule52_21_3 (a : LowerDecisionAssessment) : Prop := a.groundMade
 
 /-! ## Section VI: conduct of the appeal -/
+
+/-- **Para 6.1**: the appellant must file a certificate of service of the
+appellant's notice as soon as practicable after service. No certificate
+falls to be filed before the notice is served. -/
+def certificateOfServiceDutyMet (noticeServed certificateFiled : Bool) : Bool :=
+  !noticeServed || certificateFiled
 
 /-- **Para 6.2**: the transcript or record of reasons required. -/
 inductive Record

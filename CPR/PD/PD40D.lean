@@ -108,7 +108,10 @@ theorem same_trigger_as_delivery_up (s : SaleDirection) (d : Part40.DeliveryUp) 
 
 /-- Paras 3.1–3.2: a party's application for permission to bid ("bid"
 includes a tender or other offer, para 3.4) is in time only if made before
-the sale takes place. -/
+the sale takes place.
+
+Modelling choice: dates are whole days, so an application made on the day of
+the sale is treated as not made before the sale takes place. -/
 abbrev bidApplicationInTime (appliedOn saleOn : Date) : Prop := appliedOn.num < saleOn.num
 
 /-- Para 3.3: the court may appoint an independent person to conduct the sale

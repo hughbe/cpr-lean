@@ -25,7 +25,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/32>
 | r 32.13 | Availability of witness statements for inspection | formalised (default; grounds for a direction; (4) structural) |
 | r 32.14 | False statements (contempt) | formalised (when proceedings may be brought; Part 81 procedure out of scope) |
 | r 32.15 | Affidavit evidence | formalised (when an affidavit is required; costs of a voluntary affidavit) |
-| r 32.16 | Form of affidavit | structural (requirements are in PD 32, which is modelled in `CPR/PD/PD32.lean`) |
+| r 32.16 | Form of affidavits | structural (requirements are in PD 32, which is modelled in `CPR/PD/PD32.lean`) |
 | r 32.17 | Affidavit made outside the jurisdiction | formalised |
 | r 32.18 | Notice to admit facts | formalised (21-day limit; limits on use of admissions); (4) structural |
 | r 32.19 | Notice to admit or produce documents | formalised (deemed admission of authenticity; "whichever is later" deadline) |
@@ -49,11 +49,11 @@ The legislation.gov.uk text,
 <https://www.legislation.gov.uk/uksi/1998/3132/part/32>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 32).
-There are no differences of substance; the closing words of r 32.7, omitted
-by S.I. 2019/521, are also absent from the page. The Part 22 and Part 31 facts above are
-consistent with the current text of those Parts. The
-r 81.3(5)(b) permission requirement for a r 32.14 contempt application is
-Part 81 procedure and stays out of scope.
+The two sites do not differ in substance. The closing words of r 32.7,
+omitted by S.I. 2019/521, are absent from justice.gov.uk as well. The
+Part 22 and Part 31 facts above are consistent with the current text of
+those Parts. The r 81.3(5)(b) permission requirement for a r 32.14 contempt
+application is Part 81 procedure and is not modelled here.
 
 ## Points in the official text
 
@@ -61,7 +61,8 @@ Part 81 procedure and stays out of scope.
   for r 32.20, "Notarial acts and instruments" (inserted by S.I. 2005/2292
   r 36, 1 October 2005); no amendment to the table is recorded. The r 32.16
   entry reads "Form of affidavit" where the body heading reads "Form of
-  affidavits". justice.gov.uk lists r 32.20.
+  affidavits". justice.gov.uk lists r 32.20, and has "Form of affidavit" in
+  both the table and the heading.
 -/
 
 namespace CPR
@@ -168,7 +169,8 @@ structure WitnessDirections where
   issues : Option (List String)
   /-- (b) witnesses who may be called or whose evidence may be read. -/
   witnesses : Option (List String)
-  /-- (c) a limit on the length of witness statements (pages). -/
+  /-- (c) a limit on the length of witness statements (pages). r 32.2(3)(c)
+  also covers their format, which is not modelled. -/
   maxPages : Option Nat
   deriving Repr
 
@@ -422,8 +424,8 @@ structure IntendedWitness where
 abbrev IntendedWitness.mayBeCalled (w : IntendedWitness) : Prop :=
   doneBy w.servedOn w.deadline = true ∨ w.permission = true
 
-/-- r 32.10: a statement served one day late bars the witness without
-permission. -/
+/-- r 32.10: where the statement is served after the time specified by the
+court, the witness may not be called without permission. -/
 theorem late_service_bars (w : IntendedWitness) (d : Date) (hs : w.servedOn = some d)
     (hlate : w.deadline.num < d.num) (hp : w.permission = false) : ¬ w.mayBeCalled := by
   rintro (h | h)

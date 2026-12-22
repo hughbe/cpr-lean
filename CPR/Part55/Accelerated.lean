@@ -342,8 +342,8 @@ theorem late_defence_referred_and_stayed :
 
 Modelling choice: r 55.7(4) excludes Part 12 "in a claim to which this Part
 applies". Though r 55.7 sits in Section I (which r 55.2(2)(b) disapplies when
-Section II is used), its words refer to the whole Part, so we treat accelerated
-claims as within r 12.2(c): the r 55.15(2) request replaces default judgment. -/
+Section II is used), its words refer to the whole Part, so accelerated
+claims are treated as within r 12.2(c): the r 55.15(2) request replaces default judgment. -/
 
 theorem no_default_judgment (c : Part12.Claim) (h : c.exclusions.excludedByRuleOrPD = true) :
     ∀ t, ¬ c.mayObtainDefaultJudgment t := by
@@ -811,7 +811,7 @@ def Findings.para2 (f : Findings) : Bool := !(f.satisfiedServed && f.satisfiedEn
 
 Modelling choice: r 55.45(1) says the judge "may" take each course, but
 r 55.46 makes a paper possession order mandatory "except where" (1)(b) or (c)
-applies. We read (1)(a) ("an order for possession under rule 55.46") as
+applies. (1)(a) ("an order for possession under rule 55.46") is read as
 available only where neither (b) nor (c) applies, i.e. paragraphs (2) and (3)
 are not engaged and the claim is not liable to be struck out. -/
 abbrev Findings.permitted (g : Ground) (f : Findings) : Outcome → Prop

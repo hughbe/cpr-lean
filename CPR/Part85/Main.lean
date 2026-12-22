@@ -9,12 +9,26 @@ Sources: <https://www.legislation.gov.uk/uksi/1998/3132/part/85> (up to date to
 S.I. 2014/407) and
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-85-claims-on-controlled-goods-and-executed-goods>
 (page "Updated: Monday, 30 January 2017"). The legislation.gov.uk text is modelled. The rule text is
-word-for-word the same on both sites; the only differences are footnote
-markers that justice.gov.uk runs into the text ("Act 20071",
-"Schedule 122", "Regulations4", "Schedule 128", "Schedule 129",
-"Regulations10", "Regulations 201411", "Regulations 200412")
+word-for-word the same on both sites. justice.gov.uk prints defined terms in
+single quotation marks, prints the Section headings in capitals, and runs
+seven footnote markers into the text ("Act 20071" in r 85.2(1)(a),
+"Schedule 122" in (f), "Regulations4" in (k)(i), "Schedule 125" in (n),
+"Act6" in (o), "Schedule 127" in (u) and "Schedule 128" in r 85.5(6))
 [QA b3-part85].
 Both sites share the following slips in the official text:
+* [QA part85-contents] Three entries in the contents table differ from the
+  headings in the body: "SECTION II MODE OF APPLICATIONS FOR CLAIMS UNDER
+  THIS PART" (heading "Mode of Application for Claims under this Part"),
+  "SECTION VI POWERS OF THE COURT HEARING AN APPLICATION UNDER THIS PART"
+  (heading "Powers of the Court hearing any application under this Part")
+  and "85.10 Directions and determinations of claims" (heading "Directions
+  and determination of claims").
+* [QA r85-8-1-a] r 85.8(1)(a) requires the debtor's notice to include "their
+  full name and address and that address is their address for service".
+  rr 85.4(1)(a) and 85.6(1)(a) read "their full name and address, and
+  confirmation that such address is their address for service" (see
+  `NoticeOfClaim`). r 85.4(2)(b) ends with a semi-colon; rr 85.6(2)(b) and
+  85.8(2)(b) end with a full stop.
 * [QA r85-2-1-u] r 85.2(1)(u) numbers two items "(vi)": "(vi) “money”;
   (vi) “premises”; (vii) “securities”" (modelled as written: the list is
   structural).
@@ -27,8 +41,10 @@ Both sites share the following slips in the official text:
   `creditorLiableForFee`).
 r 85.9(4)(b)–(c) speak of "any other claimant to controlled goods" and "the
 enforcement agent", not executed goods or the enforcement officer. That is
-not a slip: paragraph (4) applies only in the County Court, where there are
-no executed goods.
+not a slip, because paragraph (4) applies only in the County Court, and
+Part 85 gives no County Court procedure for executed goods: r 85.7 has no
+County Court limb and refers the application to "a Master or District Judge
+of a District Registry".
 
 | Rule | Subject | Status |
 |---|---|---|
@@ -160,7 +176,11 @@ inductive PowerSource
 
 /-- The contents a notice of claim must include. -/
 structure NoticeOfClaim where
-  /-- (a) full name and address, confirmed as the address for service. -/
+  /-- (a) full name and address, confirmed as the address for service.
+  [QA r85-8-1-a] r 85.8(1)(a) reads "their full name and address and that
+  address is their address for service", without the words "confirmation
+  that such" of rr 85.4(1)(a) and 85.6(1)(a). Modelling choice: r 85.8(1)(a)
+  is read as requiring the same confirmation. -/
   nameAndAddressForService : Bool
   /-- (b) list of all the goods claimed. -/
   goodsListed : Bool
@@ -172,9 +192,10 @@ structure NoticeOfClaim where
   givenOn : Date
   deriving Repr
 
-/-- "as soon as practicable but in any event within 7 days of the goods
-being removed". Modelling choice: "as soon as practicable" is not modelled
-separately; the 7-day outer limit is. -/
+/-- rr 85.4(1) and 85.6(1): "as soon as practicable but in any event within
+7 days of the goods being removed"; r 85.8(1): "as soon as practicable and in
+any event within 7 days of the removal of the goods". Modelling choice: "as
+soon as practicable" is not modelled separately; the 7-day outer limit is. -/
 abbrev NoticeOfClaim.inTime (cal : Calendar) (n : NoticeOfClaim) : Prop :=
   withinDaysAfter cal 7 n.removedOn n.givenOn
 

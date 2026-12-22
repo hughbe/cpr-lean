@@ -73,10 +73,18 @@ cited in para 5.1, are as described. Points in the text:
   orders, and para 7 about evidence. The range cited therefore takes in
   provisions on documents and evidence, and leaves out para 6.1, which
   begins PD 23A's provisions on remote hearings.
+* [QA pd63-para32-2] Para 32.2(1) applies paras "21.1 to 21.5" to a claim
+  allocated to the small claims track in the IPEC. The page prints "21.1 to
+  21.5 Omitted", and the contents table lists para 21.1 as "Omitted", so
+  the reference has nothing to apply (`smallClaimParas`).
+* [QA pd63-para4-4] Para 4.4(1) excepts the case where the date and means
+  of publication are "clear from the fact of the matter". The exception
+  concerns matter made available "by written description"; "face" appears to
+  be meant (`PriorArt`).
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). The 7,
-14, 21 and 28 days of paras 5.3, 5.4, 5.12, 7.1, 7.2, 9.1, 11.2, 14.1, 18.2
-and 25.2 are periods of more than 5 days, so every day counts. The "4 days"
+14, 21 and 28 days of paras 5.3, 5.4, 5.12, 6.1(1)(a), 7.1, 7.2, 9.1, 11.2,
+14.1, 18.2 and 25.2 are periods of more than 5 days, so every day counts. The "4 days"
 of paras 5.8, 5.9 and 9.2 and the "two days" of para 10.2 are periods of
 5 days or less, so Saturdays, Sundays, bank holidays, Christmas Day and Good
 Friday do not count (r 2.8(4)), and the days are clear days (r 2.8(3)).
@@ -155,10 +163,13 @@ inductive InvalidityAllegation
   deriving DecidableEq, Repr
 
 /-- Para 4.4: the way prior matter or a prior design was made available to
-the public. -/
+the public.
+
+[QA pd63-para4-4] Para 4.4(1) reads "unless this is clear from the fact of
+the matter"; it is read as "the face of the matter". -/
 inductive PriorArt
   /-- (1) by written description: the date and means, unless clear from the
-  matter itself. -/
+  matter. -/
   | written (dateAndMeansGiven clearFromMatter : Bool)
   /-- (2) by use: date(s), names of users, place, written material, apparatus,
   and all facts relied on. -/
@@ -462,7 +473,11 @@ abbrev mayAuthoriseCommunication (affectedPartiesHeard : Bool) : Prop :=
 /-- Paras 14.1–14.2 (and 20.1 for trade marks): the party in whose favour an
 order affecting the validity of a register entry is made serves it on the
 Comptroller within 14 days; where several parties benefit, the court
-directs which of them does so. -/
+directs which of them does so.
+
+Modelling choice: para 14.1 says "within 14 days" without naming the event
+from which the days run. The period is taken to run from the day the order
+is made. -/
 abbrev orderServedInTime (cal : Calendar) (made served : Date) : Prop :=
   withinDaysAfter cal 14 made served
 
@@ -556,8 +571,10 @@ abbrev mayOrderPublication (infringed requested : Bool) : Prop :=
 /-! ## Section V: the Intellectual Property Enterprise Court -/
 
 /-- Para 27.2: paragraphs of this practice direction that do not apply in
-the IPEC: 5.2, 5.10 to 9.1, and 9.2(3). Paragraphs are given as
-(number × 100 + sub-number), so 5.10 is 510 and 9.1 is 901. -/
+the IPEC: 5.2 and 5.10 to 9.1. Paragraphs are given as
+(number × 100 + sub-number), so 5.10 is 510 and 9.1 is 901. Para 27.2 also
+disapplies para 9.2(3), a sub-paragraph, which `TrialFilings.complete`
+models. -/
 def disappliedInIPEC (p : Nat) : Bool :=
   p == 502 || (510 ≤ p && p ≤ 901)
 
@@ -606,13 +623,16 @@ theorem no_hearing_by_default (b : Bool) : ipecApplicationHearing false b = none
 def trialTargetDays : Nat := 2
 
 /-- Para 32.2: the paragraphs that apply to an IPEC small claim, as
-(number × 100 + sub-number). Para 32.3: no others. -/
+(number × 100 + sub-number). Para 32.3: no others.
+
+[QA pd63-para32-2] Para 32.2(1) lists paras 21.1 to 21.5, which the page
+prints as omitted. -/
 def smallClaimParas : List Nat :=
   [1601, 1701, 1702, 1901, 2001, 2101, 2102, 2103, 2104, 2105, 2201, 2301, 2401,
    2601, 2602, 3001, 3101]
 
-/-- No provision of Section I (paras 1–15) or Section III (para 25), and none
-of paras 27–29, applies to an IPEC small claim. -/
+/-- No provision of para 1.1, Section I (paras 2–15) or Section III
+(para 25), and none of paras 27–29, applies to an IPEC small claim. -/
 theorem small_claims_sections :
     smallClaimParas.all (fun p => 1600 ≤ p && !(2500 ≤ p && p < 2600) && !(2700 ≤ p && p < 3000))
       = true := by decide

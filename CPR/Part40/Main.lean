@@ -12,7 +12,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/40>
 |---|---|---|
 | **Section I** | **Judgments and orders** | |
 | r 40.1 | Scope of Section I | structural |
-| r 40.2 | Standard requirements (judge's name, date, seal; appeal statements) | formalised ((4)(a) revoked by S.I. 2016/788 r 7(a)) |
+| r 40.2 | Standard requirements (judge's name, date, seal; appeal statements) | formalised ((4)(a) omitted by S.I. 2016/788 r 7(a)) |
 | r 40.3 | Drawing up and filing; 7 days for a party to file | formalised |
 | r 40.4 | Service of judgments and orders | formalised |
 | r 40.5 | Service on a party as well as the solicitor | formalised |
@@ -70,7 +70,12 @@ words omitted from r 40.11), all already on the justice.gov.uk page.
   hearing)". legislation.gov.uk shows it omitted ("F18. . . .", S.I.
   2012/2208 r 7, 1 October 2012), and PD 52 itself has been replaced. Notes
   are not modelled.
-* [QA b3-part40] The page prints r 40.2(4)(a) as "(a) omitted;".
+* [QA b3-part40] The other differences are cosmetic. The justice.gov.uk
+  page prints r 40.2(4)(a) as "(a) omitted;"; it prints "stay" and "sealed"
+  without the "(GL)" marker in r 40.6(3)(b)(iii) and r 40.6(4); it prints a
+  heading "Declaratory Judgments" above r 40.20, which on legislation.gov.uk
+  has no heading of its own; and it carries footnotes to rr 40.13A, 40.14A
+  and 40.15 that legislation.gov.uk does not print.
 
 ## Points in the official text
 
@@ -85,6 +90,10 @@ words omitted from r 40.11), all already on the justice.gov.uk page.
   inserted by S.I. 2014/407 r 16(a)(i) as "tay of execution and other relief
   | Rule 40.8A", without the initial "S"; the body heading reads "Stay of
   execution and other relief". This is a display point on legislation.gov.uk only.
+* [QA r40-15-1-note] The note to r 40.15(1) reads "(Section 131 of the
+  Supreme Court Act 1981 provides for the appointment of the conveyancing
+  counsel of the Supreme Court)" on both sites. The Act has been the Senior
+  Courts Act 1981 since 1 October 2009. See `Dealing` below.
 -/
 
 namespace CPR
@@ -464,8 +473,11 @@ abbrev nonPartyMayApply (isParty directlyAffected : Bool) : Prop :=
 /-- A judgment or order for the payment of money (including costs). -/
 structure MoneyJudgment where
   date : Date
-  /-- r 40.11(a): the judgment or order specifies a different date (for an
-  instalment order, the date of the first instalment). -/
+  /-- r 40.11(a): the judgment or order specifies a different date for
+  compliance "(including specifying payment by instalments)".
+
+  Modelling choice: an order for payment by instalments is represented by
+  one date, the date of its first instalment. -/
   specifiedDate : Option Date
   /-- r 40.11(b): any of these Rules specifies a different date. -/
   ruleDate : Option Date
@@ -475,7 +487,11 @@ structure MoneyJudgment where
 
 /-- **r 40.11**: the last day for compliance, if any: within 14 days of the
 date of the judgment unless a different date is specified or the matter is
-stayed. -/
+stayed.
+
+Modelling choice: r 40.11 does not say which date governs where the judgment
+specifies one date (r 40.11(a)) and a rule another (r 40.11(b)); the model
+takes the date in the judgment. -/
 def MoneyJudgment.lastDay (j : MoneyJudgment) : Option Date :=
   if j.stayed then none
   else match j.specifiedDate, j.ruleDate with
@@ -614,7 +630,12 @@ Practice Direction 40D supplements this Section and is modelled in
 `CPR/PD/PD40D.lean`. -/
 
 /-- r 40.15(1)(a), 40.16: the dealings the court may order. r 40.15(2):
-"land" includes any interest in, or right over, land. -/
+"land" includes any interest in, or right over, land.
+
+[QA r40-15-1-note] The note to r 40.15(1) cites "Section 131 of the Supreme
+Court Act 1981" and "the conveyancing counsel of the Supreme Court". The Act
+has been the Senior Courts Act 1981 since 1 October 2009 (Constitutional
+Reform Act 2005 Sch 11 para 1). Notes are not modelled. -/
 inductive Dealing
   | sale
   | mortgage
@@ -647,8 +668,9 @@ theorem delivery_up_needs_sale_order (d : DeliveryUp) : ¬ mayOrderDeliveryUp fa
   simp [mayOrderDeliveryUp]
 
 /-- r 40.18: the court may direct conveyancing counsel to investigate and
-prepare a report on title or to draft any document, and may act on the
-report. Structural. -/
+prepare a report on the title of any land or to draft any document
+(r 40.18(1)), and may take the report on title into account when it decides
+the issue in question (r 40.18(2)). Structural. -/
 inductive ConveyancingReference
   | reportOnTitle
   | draftDocument

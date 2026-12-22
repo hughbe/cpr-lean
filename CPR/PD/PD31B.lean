@@ -33,7 +33,7 @@ read from legislation.gov.uk (SI 1998/3132, up to date to 14 Dec 2026).
 | 36      | Specialised technology                                         | formalised (when the duty arises) |
 | Schedule | Electronic Documents Questionnaire, statement of truth, warning, guidance notes | formalised (parts and statement of truth); guidance notes structural |
 
-Counts: 14 formalised, 0 partial, 3 structural, 0 omitted.
+Counts: 15 formalised, 0 partial, 2 structural, 0 omitted.
 
 ## Source check
 
@@ -55,10 +55,16 @@ document, which is the provision para 13 refers to. Points in the text:
 * [QA pd31b-schedule-web] The page shows "(a)>" before the table in
   question 3 of the Schedule, and the text "#fn6" after the footnote mark in
   the table in question 4. Both are markup left on the page.
+* [QA pd31b-schedule-q3] The table in question 3 of the Schedule has five
+  columns lettered A to E and four column headings. Column E has no heading.
+  In the table in question 4 column E is headed "(a) Are back-ups or
+  archives of these documents available, and (b) if so, are you searching
+  the back-ups or archives?" (`QuestionnaireAnswers`).
 
 Para 4 keeps paras 2A.2 to 2A.5 of PD 31A, as they stood before 1 October
-2010, for proceedings started before that date. Those paragraphs are not
-published, so that part of para 4 is not modelled beyond the date test.
+2010, for proceedings started before that date. The PD 31A page prints
+paras 2A.1 and 2A.2 only, in their present form, so that part of para 4 is
+not modelled beyond the date test.
 -/
 
 namespace CPR
@@ -102,8 +108,8 @@ theorem intermediate_track_conflict (c : Claim) (d : Date)
     appliesToClaim c ∧ (⟨.intermediate, d, none⟩ : Scope).applies = false :=
   ⟨⟨.inl ht, hp, ho⟩, by simp [Scope.applies]⟩
 
-/-- On the multi-track the two provisions agree for a claim started after
-1 October 2010. -/
+/-- On the multi-track the two provisions agree for a claim started on or
+after 1 October 2010. -/
 theorem multi_track_agree (c : Claim) (d : Date) (hd : commencement.num ≤ d.num)
     (ht : c.track = .multi) (hp : c.includesPersonalInjury = false)
     (ho : c.courtOrderedOtherwise = false) :
@@ -176,6 +182,8 @@ structure Discussion where
   /-- 8(1)–(3): use of technology for lists, electronic disclosure and
   presenting documents at trial. -/
   technology : Bool
+  /-- 9, first sentence: the disclosure of Electronic Documents. -/
+  disclosure : Bool
   /-- 9(1): categories of documents, systems, devices, storage and retention
   policies. -/
   categoriesAndSystems : Bool
@@ -201,10 +209,17 @@ structure Discussion where
 
 /-- Para 8 and the first sentence of para 9: technology and the disclosure
 of Electronic Documents must be discussed before the first case management
-conference. The list in para 9 is what the discussion "should include
+conference. The list in para 9(1)–(8) is what the discussion "should include
 (where appropriate)", so only the two mandatory subjects are required here. -/
 abbrev Discussion.complies (x : Discussion) (firstCMC : Date) : Prop :=
-  x.technology = true ∧ x.scopeOfSearch = true ∧ x.heldOn.num < firstCMC.num
+  x.technology = true ∧ x.disclosure = true ∧ x.heldOn.num < firstCMC.num
+
+/-- A discussion of technology and of the disclosure of Electronic Documents
+held before the first case management conference complies, although it
+covered none of the matters in para 9(1)–(8). -/
+example : Discussion.complies
+    ⟨true, true, false, false, false, false, false, false, false, false, Date.ofYMD 2027 3 1⟩
+    (Date.ofYMD 2027 3 15) := by decide
 
 /-- r 31.5(5) fixes a time for the disclosure discussion in a claim within
 r 31.5(2): at least 7 days before the first case management conference. A
@@ -476,7 +491,10 @@ def facilitiesDutyArises (technologyUnavailable reasonablyRequired : Bool) : Boo
 
 /-- The Schedule: Part 1 (the answering party's own disclosure, questions
 1–17), Part 2 (other parties' disclosure, questions 18–23) and the statement
-of truth. -/
+of truth.
+
+[QA pd31b-schedule-q3] In question 3 the table has columns A to E, and
+column E has no heading. -/
 structure QuestionnaireAnswers where
   /-- Questions 1–17 answered. -/
   part1 : Bool

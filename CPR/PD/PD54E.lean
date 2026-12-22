@@ -36,9 +36,15 @@ Counts: 12 formalised, 0 partial, 1 structural, 0 omitted.
 ## Source check
 
 The rules cited (rr 8.3(2), 8.5(1), 8.5(7), 8.6(2), 10.5, 17.1, 17.2, 54.17,
-54.25(2), 54.32(1)(a), 54.34, 54.35, Parts 6 and 23) exist and say what the
-practice direction attributes to them, on legislation.gov.uk to 14 December
-2026. Point in the text:
+54.25(2), 54.32(1)(a), 54.34, 54.35, Parts 6 and 23) exist on
+legislation.gov.uk to 14 December 2026 and, except r 54.25(2), say what the
+practice direction attributes to them. Points in the text:
+
+* [QA pd54e-para1-2] Para 1.2 says "the term ‘environmental review’ has the
+  same meaning as in rule 54.25(2)". r 54.25(2) defines "claim for
+  environmental review", "the environmental review procedure", "interested
+  party" and "court"; it has no definition of "environmental review"
+  (`applies`).
 
 * [QA pd54e-para10-1-11-1] Paras 10.1 and 11.1 apply paragraphs of Practice
   Direction 54A by number: "Paragraphs 14.1 to 15.5" (skeleton arguments
@@ -62,7 +68,11 @@ open Date Part02 Calendar
 
 /-- Para 1.1–1.2 with r 54.25(2)(a): the practice direction applies to a
 claim for environmental review, a claim by the Office for Environmental
-Protection under s 38 Environment Act 2021. -/
+Protection under s 38 Environment Act 2021.
+
+[QA pd54e-para1-2] Para 1.2 gives "environmental review" the meaning it has
+"in rule 54.25(2)", which defines "claim for environmental review" and not
+"environmental review". The model uses the r 54.25(2)(a) definition. -/
 abbrev applies (claimantIsOEP underSection38 : Bool) : Prop :=
   Part54.Environmental.isClaimForEnvironmentalReview claimantIsOEP underSection38
 
@@ -334,7 +344,8 @@ def subjects (a b : Nat × Nat) : List PD54ASubject := (range a b).map (·.2)
 
 /-- [QA pd54e-para10-1-11-1] Para 10.1, as printed ("Paragraphs 14.1 to
 15.5"), applies the PD 54A paragraph on transfer and omits paras 15.6–15.7
-(skeleton timing and agreed lists) and the bundle paragraphs 16.1–16.5. -/
+(the time for the defendant's skeleton argument, and the agreed lists) and
+the bundle paragraphs 16.1–16.5. -/
 theorem para10_1_as_printed :
     PD54ASubject.transfer ∈ subjects (14, 1) (15, 5) ∧
       PD54ASubject.bundles ∉ subjects (14, 1) (15, 5) ∧
@@ -365,9 +376,10 @@ days, by Friday 5 November 2027. -/
 example : withinDaysAfter ew 35 (ymd 2027 10 1) (ymd 2027 11 5) := by decide
 example : ¬ withinDaysAfter ew 35 (ymd 2027 10 1) (ymd 2027 11 6) := by decide
 
-/-- Para 2.2 with r 54.28: where the OEP's response was due on 31 March
-2027, the 6 months end on 30 September 2027; an application to extend made
-in the claim form is the claimant's application. -/
+/-- Para 2.2 with r 54.28(1): where the response to the OEP's decision notice
+was required by 31 March 2027 (s 36(3) Environment Act 2021), the 6 months
+end on 30 September 2027; an application to extend made in the claim form is
+the claimant's application. -/
 example : Part54.Environmental.lastDay (ymd 2027 3 31) = ymd 2027 9 30 := by decide
 
 end PD54E

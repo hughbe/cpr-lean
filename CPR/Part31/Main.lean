@@ -29,7 +29,7 @@ no rule-level "Part 57AD".
 | r 31.2 | Meaning of disclosure | formalised |
 | r 31.3 | Right of inspection and its exceptions | formalised: (1)(a)–(c), (2) |
 | r 31.4 | Meaning of "document" and "copy" | formalised |
-| r 31.5 | Disclosure in intermediate and multi-track claims | formalised: (2) when it applies, (3) report contents and 14-day timing, (4) EDQ, (5) 7-day discussion, (7) the menu of orders (with scope of (a), (b), (d), (e)); (6), (8), (9) structural; (1) omitted on the page |
+| r 31.5 | Disclosure in intermediate and multi-track claims | formalised: (2) when it applies, (3) report contents and 14-day timing, (4) EDQ, (5) 7-day discussion, (7) the menu of orders (with scope of (a), (b), (d), (e)); (6), (8), (9) structural; (1) omitted (S.I. 2024/106 r 8(a)) |
 | r 31.6 | Standard disclosure: the three categories | formalised |
 | r 31.7 | Duty of search | formalised: when the duty attaches (1), statement of categories not searched (3); (2) factors structural |
 | r 31.8 | Control | formalised |
@@ -91,6 +91,9 @@ page and legislation.gov.uk:
   modelled.
 * r 31.3(1): (a)–(c) joined by "or", with (d) omitted (S.I. 2019/521); same
   substance as the page.
+* [QA b3-part31] The page places the note "(Rule 35.10(4) ...)" after
+  r 31.14(2), where legislation.gov.uk has it after r 31.14(1), and shows
+  the omitted r 31.14(1)(e) as "(e) Revoked."
 * Docstrings that paraphrase with "he"/"his" are paraphrase only; the
   S.I. 2026/817 changes are not changes of substance.
 
@@ -121,7 +124,14 @@ The same on both sites unless stated:
   heading were omitted by S.I. 2013/1974 r 13 (1 October 2013). The table
   ends at r 31.22 and has no entry for r 31.23 (inserted by S.I. 2000/221
   r 16). The table lists r 31.8 as "...in a party’s control" where the body
-  heading reads "...in party’s control". justice.gov.uk lists r 31.23.
+  heading reads "...in party’s control". justice.gov.uk lists r 31.5 as
+  "Disclosure", lists r 31.23, and has "in a party’s control" in both the
+  table and the heading.
+* [QA r31-19-1] r 31.19(1) reads "an order permitting him to withhold
+  disclosure of a document". S.I. 2026/817 r 10 replaced "he", "his" and
+  "him" elsewhere in Part 31 from 1 October 2026, including "he has" and "he
+  claims" in r 31.19(3) (r 10(12)), but did not amend r 31.19(1). See
+  `PublicInterestApplication` in `CPR/Part31/Applications.lean`.
 * [QA r31-23-heading] The heading of r 31.23 on legislation.gov.uk reads
   "False, disclosure statements", as in its transcription of S.I. 2000/221
   r 16; justice.gov.uk reads "False disclosure statements".
@@ -541,12 +551,18 @@ theorem report_precedes_discussion_deadline (c : Claim) (f : Date)
     f.num + 7 ≤ c.firstCMC.num - 8 := by
   have := (report_filed_in_time_iff c f h).mp hc; omega
 
-/-- r 31.5(2): r 31.5(3)–(8) never apply to a claim including personal
-injuries, nor to small claims or fast track claims. -/
+/-- r 31.5(2): r 31.5(3)–(8) do not apply to a claim which includes a claim
+for personal injuries. -/
 theorem r31_5_not_PI (c : Claim) (h : c.includesPersonalInjury = true) : ¬ c.r31_5Applies := by
   rintro ⟨-, h', -⟩; simp_all
 
+/-- r 31.5(2): r 31.5(3)–(8) do not apply to a fast track claim. -/
 theorem r31_5_not_fast (c : Claim) (h : c.track = .fast) : ¬ c.r31_5Applies := by
+  rintro ⟨h' | h', -, -⟩ <;> simp_all
+
+/-- r 31.5(2): r 31.5(3)–(8) do not apply to a small claims track claim
+(Part 31 as a whole does not apply to one, r 31.1(2)). -/
+theorem r31_5_not_small (c : Claim) (h : c.track = .smallClaims) : ¬ c.r31_5Applies := by
   rintro ⟨h' | h', -, -⟩ <;> simp_all
 
 end Claim
@@ -663,9 +679,9 @@ structure SearchFactors where
   /-- (d) the significance of any document likely to be located. -/
   significance : String
 
-/-- r 31.7(1): the duty of reasonable search extends to documents within
-r 31.6(b) or (c); documents a party relies on (r 31.6(a)) it already knows
-of. -/
+/-- r 31.7(1): the duty to make a reasonable search extends to documents
+falling within r 31.6(b) or (c). The rule does not mention r 31.6(a) (the
+documents on which the party relies). -/
 abbrev searchDutyExtendsTo (d : Document) : Prop :=
   d.inB = true ∨ d.requiredByPD = true
 

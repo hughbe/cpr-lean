@@ -50,18 +50,28 @@ and models the other paragraphs.
 | 10.1–10.2 | Judicial review costs capping orders: financial summary; timing | formalised |
 | 11.1      | IPEC scale costs, Tables A and B                            | formalised in `Part46/Review.lean` (linked here) |
 
-Counts: 19 formalised, 0 partial, 3 structural, 1 omitted.
+Counts: 21 formalised, 0 partial, 2 structural, 1 omitted.
 
 ## Source check
 
+* [QA pd46-para1-fund-estate] Para 1.1 speaks of "the relevant trust fund
+  or estate" and para 1.1(b) of "the interests of the fund or estate", but
+  para 1.1(b) continues "a benefit other than that of the estate" and
+  para 1.2 says "a benefit other than that of the fund". Each omits the
+  other word (`TrusteeFactors`).
 * [QA pd46-para3-1-c] Para 3.1(c) names a "Fellow of the Institute of Legal
-  Executives". The Institute became the Chartered Institute of Legal
-  Executives (CILEx) on the grant of its Royal Charter in 2012
-  (`ExpertKind.cilexFellow`).
-* [QA pd46-para3-3] Para 3.3 refers to a litigant in person who "commences
-  detailed assessment proceedings under rule 47.5". r 47.5 says to which
-  costs Section II of Part 47 applies; detailed assessment proceedings are
-  commenced under r 47.6 (`lossEvidenceWithNotice`).
+  Executives". The Rules name the body the Chartered Institute of Legal
+  Executives: r 52.24(1)(c) reads "a Fellow of the Chartered Institute of
+  Legal Executives or a CILEX lawyer" (`ExpertKind.cilexFellow`).
+* [QA pd46-para3-self-represented] Paras 3.2, 3.3 and 3.4 speak of "a self
+  represented litigant". r 46.5 and the heading of para 3 use "litigant in
+  person", which r 46.5(6) extends to companies acting without a legal
+  representative and to lawyers acting in person. "Self represented
+  litigant" is not defined (`lossEvidenceInTime`).
+* [QA pd46-para3-3] Para 3.3 refers to a self represented litigant who
+  "commences detailed assessment proceedings under rule 47.5". r 47.5 says
+  to which costs Section II of Part 47 applies; detailed assessment
+  proceedings are commenced under r 47.6 (`lossEvidenceWithNotice`).
 * [QA pd46-para6-19-c] Para 6.19(c) says the court awards the costs of the
   detailed assessment hearing "in accordance with Section 70(8) of the
   Solicitors Act 1974". s 70(8) lets the costs officer proceed in a party's
@@ -76,12 +86,21 @@ Counts: 19 formalised, 0 partial, 3 structural, 1 omitted.
   paragraph (b)(ii))". Since 1 October 2025 (S.I. 2025/893 r 5) r 8.2 is
   divided into paragraphs (1) and (2); the provision meant is r 8.2(1)(b)(ii)
   (`costsOnlyFormComplete`).
+* [QA pd46-para9-3-r46-14] Para 9.3 also draws attention "to rule
+  46.14(3)" before listing what the claim form must contain. r 46.14(3)
+  says that proceedings are commenced by issuing a claim form in accordance
+  with Part 8. The rule on what the claim form must contain is r 46.14(4)
+  ("The claim form must contain or be accompanied by the agreement or
+  confirmation") (`costsOnlyFormComplete`).
 * [QA pd46-para9-6] Para 9.6 says the court may make "an order dismissing a
   claim under paragraph 9.10 below". Para 9.10 provides for a witness
   statement, directions and continuation as a Part 7 claim; it says nothing
   about dismissal (`para9_10_no_dismissal`).
+* [QA pd46-this-rule] Paras 9.6, 9.9 and 9.11 refer to a claim issued, or an
+  order made, "under this rule", although they are paragraphs of a practice
+  direction. The rule meant is r 46.14 (`rule8_9Applies`).
 * [QA pd46-para11-1] Table B in para 11.1 ends "£3,000”." with a closing
-  quotation mark that has no opening mark (`IPEC.StageB.max`).
+  quotation mark that has no opening mark (`tableB_last_cell`).
 
 The [QA pd46-para3-4] point on the £24 rate is recorded in
 `CPR/Part46/Main.lean`.
@@ -101,7 +120,11 @@ def minutesOf (i : Part06.Instant) : Nat := i.date.num * 1440 + i.minute
 /-! ## Paras 1.1–1.2: trustees and personal representatives -/
 
 /-- Para 1.1: the matters bearing on whether a trustee's costs were properly
-incurred. The test is all the circumstances, so these are factors. -/
+incurred. The test is all the circumstances, so these are factors.
+
+[QA pd46-para1-fund-estate] Para 1.1(b) ends "a benefit other than that of
+the estate" and para 1.2 says "a benefit other than that of the fund"; the
+fields below read both as the fund or estate. -/
 structure TrusteeFactors where
   /-- (a) directions obtained from the court before bringing or defending. -/
   obtainedDirections : Bool
@@ -202,12 +225,15 @@ def expertAssistanceAllowed (k : ExpertKind) (cost : Nat) : Nat :=
   if k.qualifies then cost else 0
 
 /-- Para 3.2: written evidence of financial loss served on a party at `served`
-for a hearing at `hearing` is in time if served at least 24 hours before. -/
+for a hearing at `hearing` is in time if served at least 24 hours before.
+
+[QA pd46-para3-self-represented] Para 3.2 says "a self represented
+litigant"; r 46.5 says "litigant in person". -/
 abbrev lossEvidenceInTime (served hearing : Part06.Instant) : Prop :=
   minutesOf served + 1440 ≤ minutesOf hearing
 
-/-- Para 3.3: a litigant in person who commences detailed assessment should
-serve the evidence with the notice of commencement.
+/-- Para 3.3: a self represented litigant who commences detailed assessment
+should serve the evidence with the notice of commencement.
 
 [QA pd46-para3-3] Para 3.3 says "under rule 47.5"; commencement is under
 r 47.6. -/
@@ -507,11 +533,21 @@ structure CostsOnlyContents where
   amount : Bool
   deriving DecidableEq, Repr
 
-/-- Para 9.3 with r 8.2(1) and r 46.14(3).
+/-- Para 9.3 with r 8.2(1) and r 46.14(3)–(4). `agreementWithForm` records
+that the claim form contains or is accompanied by the agreement or
+confirmation (r 46.14(4)).
+
+Modelling choice: para 9.3 draws attention "in particular" to r 8.2(1)(b)(ii),
+and para 9.3(c) requires a draft of the order sought. The claim form is
+therefore required to state the remedy sought and its legal basis, and a
+statement of a question under r 8.2(1)(b)(i) does not take its place.
 
 [QA pd46-para9-3] Para 9.3 points to "rule 8.2 (in particular to paragraph
 (b)(ii))", now r 8.2(1)(b)(ii): the remedy sought and its legal basis
-(`Part08.ClaimFormContents.statesRemedyAndLegalBasis`). -/
+(`Part08.ClaimFormContents.statesRemedyAndLegalBasis`).
+
+[QA pd46-para9-3-r46-14] Para 9.3 cites r 46.14(3), which provides for a
+Part 8 claim form; the contents requirement is r 46.14(4). -/
 abbrev costsOnlyFormComplete (r : Part08.ClaimFormContents) (c : CostsOnlyContents)
     (agreementWithForm : Bool) : Prop :=
   r.complete ∧ r.statesRemedyAndLegalBasis = true ∧ agreementWithForm = true ∧
@@ -576,7 +612,10 @@ where the order follows a hearing and the court can assess. -/
 def generalAssessment (afterHearing canAssess : Bool) : Assessment :=
   if afterHearing && canAssess then .summary else .detailed
 
-/-- Para 9.11: no allocation is needed and r 8.9 does not apply. -/
+/-- Para 9.11: no allocation is needed and r 8.9 does not apply.
+
+[QA pd46-this-rule] Para 9.11 says "A claim issued under this rule" and
+"claims issued under this rule"; the rule meant is r 46.14. -/
 def rule8_9Applies : Bool := false
 
 /-- Para 9.12: the r 46.14 procedure must be used where the sole issue is the
@@ -627,7 +666,7 @@ theorem tableA_trial_largest (s : IPEC.StageA) :
   cases s <;> decide
 
 /-- [QA pd46-para11-1] The last cell of Table B, printed "£3,000”.". -/
-example : IPEC.StageB.max .paperDetermination = 3000 := rfl
+theorem tableB_last_cell : IPEC.StageB.max .paperDetermination = 3000 := rfl
 
 /-! ## Weekdays named above -/
 

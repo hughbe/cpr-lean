@@ -60,7 +60,7 @@ structure Amendment where
 /-- r 17.1: may the amendment be made?
 
 Modelling choice: r 17.1(3) requires an application under r 19.4 to change
-parties after service; we read that (with r 19.4) as making the court's
+parties after service; that is read (with r 19.4) as making the court's
 permission necessary, so the written consent of the other parties does not
 suffice for a change of parties after service.
 

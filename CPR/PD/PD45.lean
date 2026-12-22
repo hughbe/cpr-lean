@@ -33,7 +33,7 @@ the points below.
 | Table 7 | r 45.23: enforcement | formalised in `Part45/Commencement.lean` (`Commencement.table7Award` and the other `table7` functions) |
 | Tables 8–9 | rr 45.25–45.26: HMRC claims | formalised in `Part45/Commencement.lean` (`Commencement.table8`, `table9`) |
 | Tables 10–11 | r 45.29: RTA and EL/PL Protocol costs | formalised in `Part45/Protocols.lean` (`Protocols.table`) |
-| Table 12 | r 45.45: fast track, including the late-settlement advocacy fees and their worked examples | formalised in `Part45/Tracks.lean` (`Tracks.table12`, `table12D`, `table12LateFee`, `lateness`) |
+| Table 12 | rr 45.44–45.45: fast track, including the late-settlement advocacy fees and their worked examples | formalised in `Part45/Tracks.lean` (`Tracks.table12`, `table12D`, `table12LateFee`, `lateness`) |
 | Table 13 | r 45.46: specialist legal advice | formalised in `Part45/Tracks.lean` (`Tracks.table13`) |
 | Table 14 | r 45.50: intermediate track, S1–S16 and the worked examples | formalised in `Part45/Tracks.lean` (`Tracks.table14` and the `table14S` functions) |
 | Table 15 | r 45.53: noise induced hearing loss | formalised in `Part45/NoiseInducedHearingLoss.lean` (`NIHL.table15`) |
@@ -62,6 +62,15 @@ assume. Points already recorded against the tables in the Part 45 files are
   whole or part of a claim for a specified sum and court decides the date or
   time of payment". The bracket is never closed; the row above closes it
   after "specified sum" (`table3AdmissionRows`).
+* [QA pd45-footnotes] Table 3 prints a footnote marker "1" after "Consumer
+  Credit Act 1974" and Table 7 a marker "2" after "Civil Jurisdiction and
+  Judgments Act 1982". The page has no footnotes. The markers link to
+  anchors on the Part 45 page ("#f0001", "#footnote2") that the Part 45
+  page does not have (`footnoteMarkers`).
+* [QA pd45-table7-notice] In Table 7, row (b) under permission to enforce a
+  possession order reads "where notice of the proceedings is to be to more
+  than one person"; a word such as "given" is missing after "to be"
+  (`table7PossessionRow`).
 * [QA pd45-table12-6] Table 12 row D(6) ends "75% of the applicable trial
   advocacy fee”.", with a closing quotation mark that has no opening mark
   (`table12Row6Percent`).
@@ -157,6 +166,29 @@ theorem admission_rows_differ_by_15 (j : Nat) :
       Part45.Commencement.table3 .admissionProposalAccepted j + Part45.Commencement.pounds 15 := by
   simp only [Part45.Commencement.table3, Part45.Commencement.pounds]
   split <;> simp_all
+
+/-- [QA pd45-footnotes] The footnote markers printed in the tables, with the
+table and the words each follows. The page gives no footnote for either
+marker, and the anchors they link to are not on the Part 45 page. -/
+def footnoteMarkers : List (Nat × String × String) :=
+  [(1, "Table 3", "Consumer Credit Act 1974"),
+   (2, "Table 7", "Civil Jurisdiction and Judgments Act 1982")]
+
+/-! ## Table 7 -/
+
+/-- Table 7, where permission is given under r 83.13 to enforce a judgment
+or order for possession of land: (a) £42.50 basic costs and (b) £2.75 for
+each additional person to whom notice of the proceedings is given.
+
+[QA pd45-table7-notice] Row (b) reads "where notice of the proceedings is to
+be to more than one person"; a word such as "given" is missing after "to
+be". -/
+def table7PossessionRow (additionalPersons : Nat) : Nat :=
+  Part45.Commencement.table7PossessionPermission additionalPersons
+
+/-- With notice to three persons (two additional), the amount is
+£42.50 + 2 × £2.75 = £48.00. -/
+example : table7PossessionRow 2 = Part45.Commencement.pence 48 0 := by decide
 
 /-! ## Table 12 rows D(5)–(6) and Table 14 S16 -/
 

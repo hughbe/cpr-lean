@@ -18,7 +18,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/38>
 | r 38.4 | Application to set aside a notice: not more than 28 days after service | formalised |
 | r 38.5 | When discontinuance takes effect (no permission needed) | formalised |
 | r 38.6 | Liability for costs | formalised (computable liability in pence); in a claim within Section II of Part 44 the liability is a costs order against the claimant (deemed by r 44.9(1)(c)) subject to qualified one-way costs shifting (`Part44.QOCS.Case`) |
-| r 38.7 | Permission for a subsequent claim | formalised: when permission is needed, (2) claim proceeds only with permission, (4)–(5) route, (6) no acknowledgment until permission; (3) structural |
+| r 38.7 | Permission for a subsequent claim | formalised: when permission is needed, (2) claim proceeds only with permission, (4)–(5) route, (6) no acknowledgment until permission; (3), the defendant's duty to inform the court whether permission is said to be needed, is not modelled |
 | r 38.8 | Stay of the remainder where costs unpaid within 14 days | formalised (when the power exists) |
 
 Counts: 8 formalised, 0 partial, 0 structural, 0 omitted.
@@ -43,6 +43,18 @@ defendants", r 38.2(1); Form N279, r 38.3(5)). No amendment to Part 38 after
 1 October 2023 is recorded. r 38.6 itself says nothing about QOCS; the
 link is through Part 44 (r 44.9(1)(c) deems a costs order on a r 38.6
 liability, and r 44.14(2) brings deemed orders within the r 44.14(1) cap).
+
+* [QA b3-part38] justice.gov.uk prints r 38.5(2) without "the" ("claim is
+  brought") and prints the label of r 38.7(1)(a) as "(a )they".
+
+## Points in the official text
+
+The same on both sites:
+
+* [QA r38-7-2] r 38.7(2) ends "shall be included in the claim form and claim
+  will proceed only if permission is granted", with no "the" before "claim
+  will proceed" (r 38.7 as substituted by S.I. 2023/105 r 21(7), 6 April
+  2023). See `SubsequentClaim.mayProceed`.
 -/
 
 namespace CPR
@@ -65,7 +77,12 @@ structure Abandonment where
 /-- r 38.1(2): a claimant who claims more than one remedy, abandons some and
 continues with the others is not discontinuing (Part 17 amendment applies
 instead). Otherwise, dropping a cause of action or part of one is a
-discontinuance (r 38.1(1)). -/
+discontinuance (r 38.1(1)).
+
+Modelling choice: an `Abandonment` describes one step by the claimant. A
+step in which some of several remedies are abandoned and the others are
+continued is treated as within r 38.1(2) whatever the value of
+`causeOfActionDropped`. -/
 abbrev Abandonment.isDiscontinuance (a : Abandonment) : Prop :=
   a.causeOfActionDropped = true ∧
     ¬ (2 ≤ a.remediesClaimed ∧ 1 ≤ a.remediesAbandoned ∧ a.remediesAbandoned < a.remediesClaimed)
@@ -101,7 +118,7 @@ abbrev Restrictions.needsCourtPermission (r : Restrictions) : Prop :=
   r.interimInjunction = true ∨ r.undertakingToCourt = true
 
 /-- r 38.2: the claimant may discontinue (all or part of the claim, against
-one or more defendants). The right exists "at any time" (r 38.2(1)), so no
+one or more defendants). The right exists "At any time" (r 38.2(1)), so no
 date enters into it. -/
 abbrev Restrictions.mayDiscontinue (r : Restrictions) : Prop :=
   (r.needsCourtPermission → r.courtPermission = true) ∧
@@ -292,8 +309,8 @@ structure CostsCase where
   /-- r 38.6(3): the track to which the claim is allocated (`none` if not
   allocated). -/
   allocatedTrack : Option Track
-  /-- r 38.6(1): "unless the court orders otherwise": the sum the court has
-  ordered instead (pence), if it has. -/
+  /-- r 38.6(1) applies "Unless the court orders otherwise". This is the
+  sum the court has ordered instead (pence), if it has. -/
   courtOrderedSum : Option Nat
   items : List CostItem
   deriving DecidableEq, Repr
@@ -551,7 +568,13 @@ def SubsequentClaim.discontinuedAfterDefence (s : SubsequentClaim) : Bool :=
 abbrev SubsequentClaim.permissionNeeded (s : SubsequentClaim) : Prop :=
   s.sameDefendant = true ∧ s.discontinuedAfterDefence = true ∧ s.sameFacts = true
 
-/-- r 38.7(2): the new claim may proceed. -/
+/-- r 38.7(2): the new claim may proceed. Where permission is needed, it
+"will proceed only if permission is granted".
+
+[QA r38-7-2] r 38.7(2) reads "the application for permission shall be
+included in the claim form and claim will proceed only if permission is
+granted", on both sites. The word "the" is missing before "claim will
+proceed". No effect on the model. -/
 abbrev SubsequentClaim.mayProceed (s : SubsequentClaim) : Prop :=
   s.permissionNeeded → s.permissionGranted = true
 
@@ -600,6 +623,8 @@ inductive PermissionRoute
   | hearingOrWrittenRepresentations
   deriving DecidableEq, Repr
 
+/-- r 38.7(4)–(5): the route depends on whether the parties agree that
+permission should be granted. -/
 def permissionRoute (partiesAgree : Bool) : PermissionRoute :=
   if partiesAgree then .orderOnPapers else .hearingOrWrittenRepresentations
 

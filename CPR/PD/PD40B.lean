@@ -2,6 +2,7 @@ import CPR.Part40.Main
 import CPR.Part25.PaymentsAndSecurity
 import CPR.Part52.Main
 import CPR.Part06.Service
+import CPR.Part44.Orders
 
 /-!
 # Practice Direction 40B: Judgments and Orders
@@ -46,8 +47,9 @@ Money is in pence. The 7-day periods are over 5 days, so every day counts
 ## Source check
 
 The rules cited (rr 3.2, 25.20(6), (8), 36.20(1)(e), 40.2, 40.3(2)(b),
-(3)(a), (b), 40.6(2), (3)(b)(ii), (7), 44.10(1), 47.20, 81.4(2)(e)) are read
-from legislation.gov.uk, up to date to 14 December 2026. Footnotes 1 to 7
+(3)(a), (b), 40.6(2), (3)(b)(ii), (7), 44.10(1), 47.20, 81.4(2)(e)) and
+r 52.3(1)(a) are read from legislation.gov.uk, up to date to 14 December
+2026. Footnotes 1 to 7
 are correct. Points in the text:
 
 * [QA pd40b-fn8] Footnote 8, against para 4.1 (correction of an accidental
@@ -65,6 +67,20 @@ are correct. Points in the text:
   6 April 2024 (S.I. 2024/106 r 11(2)) r 81.4(2)(e) requires a statement of
   "whether a penal notice had been added to the front of" the order. See
   `penalNoticeStatement`.
+* [QA pd40b-para11-2] Para 11.2 says r 44.10(1) "provides that if an order
+  makes no mention of costs, none are payable in respect of the proceedings
+  to which it relates". r 44.10(1)(a) is a general rule "subject to
+  paragraphs (2) and (3)", applies "in relation to that order", and
+  r 44.10(2) deems three kinds of order to include an order for the
+  applicant's costs in the case. See `para11_2Description`.
+* [QA pd40b-para6-3] The opening words of para 6.3 end "in a preamble;" and
+  those of para 14.1 end "may be used;", where a colon is meant.
+* [QA pd40b-para14-4] Para 14.4(iii) reads "a secure accommodation order
+  made under section 25 of the Children Act 1989". r 52.3(1)(a)(iii), which
+  lists the same three subjects, has since 1 October 2017 (S.I. 2017/889
+  r 6(a)) read "section 25 of the Children Act 1989 or section 119 of the
+  Social Services and Well-being (Wales) Act 2014". See
+  `para14_4CoversBasis`.
 
 The example in para 8.2(1), "4.00 p.m. on Friday, January 22, 1999", names
 a day that was a Friday (see the `decide` example below).
@@ -298,7 +314,12 @@ inductive InterimOutcome
   /-- Paras 6.3–6.4: an order for repayment of the overpayment under
   r 25.20(6), with interest under r 25.20(8). -/
   | repayment (amount : Nat)
-  /-- Interim payments equal to the award: nothing further to pay. -/
+  /-- Interim payments equal to the award: nothing further to pay.
+
+  Modelling choice: para 6.1 deals with interim payments "less than the
+  total amount awarded" and para 6.3 with payments "more than" it. Neither
+  mentions payments equal to the award; the model then gives neither a
+  balance nor a repayment. -/
   | nothing
   deriving DecidableEq, Repr
 
@@ -332,7 +353,11 @@ theorem balance_adds_up (awarded : Nat) (interims : List Nat) (n : Nat)
   · cases h; omega
   · split at h <;> cases h
 
-/-- Para 6.1 and 6.3: what the preamble states. -/
+/-- Para 6.1 and 6.3: what the preamble states.
+
+[QA pd40b-para6-3] The opening words of para 6.3 end "in a preamble;" and
+those of para 14.1 end "may be used;". Para 6.1, in the same words as
+para 6.3, ends with a colon. -/
 structure InterimPreamble where
   /-- (1) the total amount awarded by the judge. -/
   statesTotal : Bool
@@ -412,6 +437,31 @@ def para9Description : PenalNoticeStatement → Bool
 penal notice was added to the order. -/
 theorem para9_differs :
     penalNoticeStatement .notAdded = true ∧ para9Description .notAdded = false := ⟨rfl, rfl⟩
+
+/-! ## Para 11.2: orders that do not mention costs -/
+
+/-- Para 11.2 on its words: r 44.10(1) "provides that if an order makes no
+mention of costs, none are payable in respect of the proceedings to which
+it relates".
+
+[QA pd40b-para11-2] r 44.10(1)(a) states a general rule "subject to
+paragraphs (2) and (3)", and r 44.10(2) deems an order granting permission
+to appeal, an order granting permission to apply for judicial review, and
+any other order sought on an application without notice to include an
+order for the applicant's costs in the case
+(`Part44.SilentOrderKind.effect`). -/
+def para11_2Description (_ : Part44.SilentOrderKind) : Part44.SilentEffect := .noEntitlement
+
+/-- [QA pd40b-para11-2] For an order granting permission to appeal that does
+not mention costs, para 11.2 and r 44.10(2) give different results. -/
+theorem para11_2_omits_deemed_orders :
+    para11_2Description .permissionToAppeal ≠
+      Part44.SilentOrderKind.permissionToAppeal.effect := by decide
+
+/-- For an order outside r 44.10(2), para 11.2 states the effect of
+r 44.10(1)(a). -/
+theorem para11_2_matches_general_rule :
+    para11_2Description .other = Part44.SilentOrderKind.other.effect := rfl
 
 /-! ## Para 10: foreign currency -/
 
@@ -516,11 +566,40 @@ def TrialPreamble.complete (p : TrialPreamble) : Bool :=
 
 /-- **Para 14.4**: the subjects of an application or appeal on which a
 court ordering release states that Convention rights were infringed. They
-are the subjects excepted from the permission requirement by
-r 52.3(1)(a)(i)–(iii). -/
+are the three subjects that r 52.3(1)(a)(i)–(iii) excepts from the
+permission requirement, in the words those sub-paragraphs had before
+1 October 2017. -/
 def para14_4Subject : Part52.Subject → Bool
   | .other => false
   | _ => true
+
+/-- The enactment under which a secure accommodation order is made. -/
+inductive SecureAccommodationBasis
+  /-- Section 25 of the Children Act 1989. -/
+  | childrenAct1989
+  /-- Section 119 of the Social Services and Well-being (Wales) Act 2014. -/
+  | walesAct2014
+  deriving DecidableEq, Repr
+
+/-- r 52.3(1)(a)(iii): an order under either enactment is within the
+exception. -/
+def rule52_3CoversBasis (_ : SecureAccommodationBasis) : Bool := true
+
+/-- Para 14.4(iii) on its words: "a secure accommodation order made under
+section 25 of the Children Act 1989".
+
+[QA pd40b-para14-4] Para 14.4(iii) does not mention section 119 of the
+Social Services and Well-being (Wales) Act 2014, which r 52.3(1)(a)(iii)
+has included since 1 October 2017 (S.I. 2017/889 r 6(a)). -/
+def para14_4CoversBasis : SecureAccommodationBasis → Bool
+  | .childrenAct1989 => true
+  | .walesAct2014 => false
+
+/-- [QA pd40b-para14-4] An order under section 119 of the 2014 Act is within
+r 52.3(1)(a)(iii) and outside the words of para 14.4(iii). -/
+theorem para14_4_omits_wales_orders :
+    rule52_3CoversBasis .walesAct2014 = true ∧ para14_4CoversBasis .walesAct2014 = false :=
+  ⟨rfl, rfl⟩
 
 /-- Para 14.4: the judgment or order should state that the person's
 Convention rights were infringed where the court orders release on that

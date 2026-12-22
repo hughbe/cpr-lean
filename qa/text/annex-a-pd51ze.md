@@ -1,5 +1,5 @@
 Practice Direction 51ZE (justice.gov.uk, "Updated: Thursday, 1 October 2026") is made under r 51.2. It runs a small claims automatic-referral-to-mediation pilot "from 22 May 2024 to 6 April 2027" for claims issued on or after 22 May 2024 (para 2). For pilot claims it modifies rr 26.6, 27.8 (new (7)), 27.14 (new (2A)) and 45.13 (new (2A)), and sets out the modified rules in an annex (paras 4–10).
 - The rule text of r 26.6 is unamended on legislation.gov.uk, which does not show practice directions. Neither the legislation.gov.uk Part 26/27 pages nor the justice.gov.uk Part 26/27 pages mention PD 51ZE.
 - A reader of either rules page would therefore not learn that, for most small claims issued since 22 May 2024, referral to mediation is automatic.
-- **Lean:** modelled alongside the rule text in `CPR/Part26/Procedure.lean` (`pilotApplies`, `referredUnderPilot` …) and `CPR/Part27/Main.lean` (`compliesUnderPilot`, `withPilotMediation`).
+- **Model:** modelled alongside the rule text in `CPR/Part26/Procedure.lean` (`pilotApplies`, `referredUnderPilot` …) and `CPR/Part27/Main.lean` (`compliesUnderPilot`, `withPilotMediation`).
 - Two defects in the PD's annex, its text of r 27.14 and its r 26.6(2) set against para 6(a), are entries for the Rule Committee under Part 51: [para 6(a) and r 26.6(2)](#pd51ze-para6a-annex-r26-6-2) and [r 27.14](#pd51ze-annex-r27-14).
