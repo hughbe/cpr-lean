@@ -21,23 +21,18 @@ CI runs both on pushes to `main` and on pull requests.
 - Every Part, 1–89, including 57A and 63A. Part 43 does not exist (revoked in 2013).
   Part 78 is revoked; only its saving provision is modelled.
 - The practice directions listed in the civil rules index on justice.gov.uk
-  on 18 December 2026, in 134 files and folders under `CPR/PD/`. The two
+  on 18 December 2026, in 137 files and folders under `CPR/PD/`. The two
   Part 36 practice-direction pages share one file. Not modelled:
   - the practice directions the index lists as omitted, revoked or expired
     (PD 8C, 10, 12, 14, 21, 23B, 24, 25A, 25B, 51A, 51M, 51O, 51P, 51S, 51U,
     51V, 51W, 51X, 51Z, 68, 74B, 78 and 81);
   - three that the index lists by title but whose provisions have expired
     (PD 51Y, 51ZA and 55C), and PD 51I, which the Part 51 page links and the
-    index does not list;
-  - three unnumbered practice directions that the index lists and that have
-    no file under `CPR/PD/`: Directors Disqualification Proceedings;
-    Devolution Issues and Crown Office Applications in Wales; and Application
-    for a Warrant under the Competition Act 1998 or Part 1 of the Digital
-    Markets, Competition and Consumers Act 2024.
-- 298 Lean files under `CPR/`, about 146,000 lines: 144 files (80,000 lines)
-  for the rules and 154 files (66,000 lines) for the practice directions.
-- 3,536 theorems and 2,589 worked examples, all checked by the Lean kernel.
-- No `sorry`, no `native_decide`, no new axioms. All 96,685 declarations
+    index does not list.
+- 304 Lean files under `CPR/`, about 150,000 lines: 144 files (80,000 lines)
+  for the rules and 160 files (70,000 lines) for the practice directions.
+- 3,634 theorems and 2,697 worked examples, all checked by the Lean kernel.
+- No `sorry`, no `native_decide`, no new axioms. All 99,493 declarations
   were checked: they use only Lean's three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`).
 - Each Part's main file opens with a table listing every rule in the Part and
@@ -59,7 +54,8 @@ current a page is.
 
 Practice directions are not published on legislation.gov.uk, so each file
 under `CPR/PD/` follows the justice.gov.uk page as served on 18 December
-2026. The file's header records the page's "Updated" date and the rules and
+2026, or on 22 December 2026 for the Directors Disqualification, Devolution
+Issues and Competition Act warrant practice directions. The file's header records the page's "Updated" date and the rules and
 statutes the practice direction relies on, as read on legislation.gov.uk.
 
 ## Findings
@@ -154,7 +150,7 @@ Parts are linked by import, not by copying. For example:
 ## Modelling choices and points to review
 
 Every reading the text does not settle is marked `Modelling choice:` in the
-source; there are about 810 (`grep -rn "Modelling choice" CPR`). The main ones:
+source; there are about 830 (`grep -rn "Modelling choice" CPR`). The main ones:
 
 **Readings and conventions**
 - **Months:** when the later month has no matching day, the period ends on the last day of that month (*Dodds v Walker*).
