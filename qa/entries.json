@@ -21480,7 +21480,7 @@
   "fix": "In para 2.3, for “8.1(3)” substitute “8.1(4)”. Make the same substitution in para 2.3 of the practice direction on warrants under the Competition Act 1998.",
   "model": "`CPR/PD/PDEnterpriseActWarrant.lean`: `Part8Rule.disapplied`, `continuation_power_not_disapplied`.",
   "after": [
-   "Para 2.3 of the Practice Direction – Application for a Warrant under the Competition Act 1998 or Part 1 of the Digital Markets, Competition and Consumers Act 2024 has the same list: “Rules 8.1(3), 8.3, 8.4, 8.5(2)–(6), 8.6(1), 8.7 and 8.8 do not apply” (justice.gov.uk, footer “Updated: Thursday, 8 June 2023”). Rules 79.5(2)(a) and 88.7(2)(a) and the note to PD 77 para 1.1 also refer to r 8.1(3) for the power that is r 8.1(4); see the entries for [r 79.5(2)(a)](#r79-5-2-a), [r 88.7(2)(a)](#r88-7-2-a) and [PD 77 para 1.1](#pd77-para1-1-note)."
+   "Para 2.3 of the Practice Direction – Application for a Warrant under the Competition Act 1998 or Part 1 of the Digital Markets, Competition and Consumers Act 2024 has the same list: “Rules 8.1(3), 8.3, 8.4, 8.5(2)–(6), 8.6(1), 8.7 and 8.8 do not apply” (justice.gov.uk, footer “Updated: Thursday, 8 June 2023”); see the entry for [Competition Act Warrant PD para 2.3](#pdcompetitionactwarrant-para2-3). Rules 79.5(2)(a) and 88.7(2)(a) and the note to PD 77 para 1.1 also refer to r 8.1(3) for the power that is r 8.1(4), and para 4.2 of the Directors Disqualification practice direction disapplies r 8.1(3); see the entries for [r 79.5(2)(a)](#r79-5-2-a), [r 88.7(2)(a)](#r88-7-2-a), [PD 77 para 1.1](#pd77-para1-1-note) and [Directors Disqualification PD para 4.2](#pddisqualification-para4-2)."
   ]
  },
  {
@@ -30649,5 +30649,1946 @@
   "history": "legislation.gov.uk records two amendments to r 88.15, both to paragraph (2), by S.I. 2016/788 r 15 (3 October 2016). Paragraph (3) has no annotation.",
   "justice": "The same (footer “Updated: Monday, 30 January 2017”).",
   "model": "`CPR/Part88/Main.lean`: module docstring, `pd52CParagraphsDisapplied` (modelled as written)."
+ },
+ {
+  "id": "pddisqualification-para1-1-7",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 1.1(7), 4.3, 9.1, 10.2 and 24.1(1)",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD para 1.1(7) defines “Registrar” as a Registrar in Bankruptcy; the office has been ICC Judge since 2018",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "(7) References to a ‘Registrar’ are to [-a Registrar in Bankruptcy of the High Court-]{+an Insolvency and Companies Court Judge+} and (save in cases where it is clear from the context that a particular provision applies only to the High Court in London) include a District Judge in a District Registry of the High Court and in County Court having insolvency jurisdiction;"
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2018/130, art 2(1), as made (legislation.gov.uk)",
+    "lines": [
+     "2.—(1) The name of the office of “Registrar in Bankruptcy of the High Court” is changed to “Insolvency and Companies Court Judge”."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "CPR r 2.3(1) (legislation.gov.uk, up to date to 21 December 2026)",
+    "lines": [
+     "“judge” includes, unless the context otherwise requires, a Master, Admiralty Registrar, Insolvency and Companies Court Judge (“ICC Judge”) or District Judge or a person authorised to act as such;"
+    ]
+   }
+  ],
+  "why": [
+   "The Alteration of Judicial Titles (Registrar in Bankruptcy of the High Court) Order 2018 (S.I. 2018/130) changed the name of the office to Insolvency and Companies Court Judge from 26 February 2018, and r 2.3(1) refers to an “ICC Judge”. Para 1.1(7) still defines “Registrar” by the former title. The defined term is used in paras 4.3 (“The first hearing will be before a registrar”), 9.1, 10.2 and 24.1(1)."
+  ],
+  "fix": "In para 1.1(7), for “a Registrar in Bankruptcy of the High Court” substitute “an Insolvency and Companies Court Judge”, and consider replacing “registrar” in paras 4.3, 9.1, 10.2 and 24.1(1) with “ICC Judge”, the term r 2.3(1) uses.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `isRegistrar`, `Venue.firstHearingBefore`.",
+  "after": [
+   "Rule 1(2)(e) of the Disqualification Rules, as substituted by S.I. 2017/369, Sch 2 para 3(2), gives “registrar” the same meaning as in r 1.2(2) of the Insolvency (England and Wales) Rules 2016. Rule 1.2(2) of the 2016 Rules on legislation.gov.uk contains no definition of “registrar”. PD 52A and PD 52B use the same former title; see the entry for [PD 52A paras 3.4, 4.A1 and 4.4](#pd52a-registrar-in-bankruptcy)."
+  ]
+ },
+ {
+  "id": "pddisqualification-para4-2-rules",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD para 4.2",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD para 4.2 applies the Disqualification Rules to ss 7, 8 and 9A; since 2015 they also cover ss 5A, 8ZB and 8ZD",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "4.2 The procedure set out in CPR Part 8, as modified by this practice direction and (where the application is made under sections [-7, 8 or 9A-]{+5A, 7, 8, 8ZB, 8ZD or 9A+} of the Act) the Disqualification Rules shall apply to all disqualification applications. …"
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2015/1651, reg 2(1)–(2), as made (legislation.gov.uk)",
+    "lines": [
+     "2.—(1) The Insolvent Companies (Disqualification of Unfit Directors) Proceedings Rules 1987 are amended as follows.",
+     "(2) For rule 1(3)(c)(ii) substitute: “by the Secretary of State under section 5A (disqualification for certain convictions abroad), 8 (disqualification of director on finding of unfitness), 8ZB (Application for order under section 8ZA) or 8ZD (order disqualifying person instructing unfit director: other cases) of that Act;”."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2007/1906, r 4, as made (legislation.gov.uk): r 2A of the Disqualification Rules as inserted",
+    "lines": [
+     "2A.  Rules 3 to 8 only apply to the types of application referred to in Rule 1(3)(c)."
+    ]
+   }
+  ],
+  "why": [
+   "legislation.gov.uk holds the Insolvent Companies (Disqualification of Unfit Directors) Proceedings Rules 1987 (S.I. 1987/2023, “the Disqualification Rules”) only as made, so their present text is taken from the amending instruments as made. Rule 1(3)(c), as substituted by S.I. 2007/1906 and amended by S.I. 2014/549 and S.I. 2015/1651, lists applications for a disqualification order made (i) by the Secretary of State or the official receiver under s 7(1), (ii) by the Secretary of State under s 5A, 8, 8ZB or 8ZD, and (iii) by the Competition and Markets Authority or a specified regulator under s 9A. Rule 2A applies rr 3 to 8 (evidence, service, the first hearing and orders made in the absence of the defendant) to those applications.",
+   "Para 4.2 says that the Disqualification Rules modify the Part 8 procedure “where the application is made under sections 7, 8 or 9A of the Act”, which is the list in r 1(3)(c) before S.I. 2015/1651. Sections 5A and 8ZA to 8ZE were inserted in the Act on 1 October 2015. The paragraph does not mention applications under ss 5A, 8ZB and 8ZD, to which rr 3 to 8 of the Rules apply."
+  ],
+  "fix": "In para 4.2, for “sections 7, 8 or 9A” substitute “sections 5A, 7, 8, 8ZB, 8ZD or 9A”, or refer to the applications listed in r 1(3)(c) of the Disqualification Rules.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `rulesApplyAsPrinted`, `rulesApply`, `printed_scope_omits`.",
+  "after": [
+   "Sections 8ZF and 8ZG of the Act (applications by an officer of Revenue and Customs, inserted on 22 February 2024) are not in r 1(3)(c). The list of changes to S.I. 1987/2023 on legislation.gov.uk shows no amendment of the Rules after S.I. 2017/369. Para 4.2 applies the Part 8 procedure as modified by the practice direction to “all disqualification applications”, so the practice direction governs those applications without the Rules."
+  ]
+ },
+ {
+  "id": "pddisqualification-para4-2",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 4.2 and 27.3",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD paras 4.2 and 27.3 disapply r 8.1(3), which since October 2022 concerns County Court hearing centres",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "4.2 … CPR rule [-8.2-]{+8.2(1)+} (contents of the claim form) shall not apply. CPR rule [-8.1(3)-]{+8.1(4)+} (power of the Court to order the application to continue as if the claimant had not used the Part 8 Procedure) shall not apply.",
+     "27.3 … CPR rule [-8.2-]{+8.2(1)+} (contents of the claim form) shall not apply. CPR rule [-8.1 (3)-]{+8.1(4)+} (power of the Court to order the application to continue as if the claimant had not used the Part 8 procedure) shall not apply."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "CPR rr 8.1(3)–(4) and 8.2(2) (legislation.gov.uk, up to date to 18 December 2026); r 8.1 substituted (1.10.2022) by S.I. 2022/783; r 8.2(2) inserted (1.10.2025) by S.I. 2025/893",
+    "lines": [
+     "(3) In the County Court, a claim under the Part 8 procedure may be made at any County Court hearing centre unless an enactment, rule or practice direction states otherwise.",
+     "(4) The court may at any stage order the claim to continue as if the claimant had not used the Part 8 procedure and, if it does so, the court may give any directions it considers appropriate.",
+     "…",
+     "(2) Except where another rule or practice direction applies, rule 7.5 and rule 7.6 shall apply with regard to the service of the claim form."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 1999/1023, Sch para 3, as made (legislation.gov.uk): r 2(3) of the Disqualification Rules as substituted",
+    "lines": [
+     "(3) CPR rule 8.1(3) (power of the court to order the claim to continue as if the claimant had not used the Part 8 procedure), CPR rule 8.2 (contents of the claim form) and CPR rule 8.7 (Part 20 claims) do not apply."
+    ]
+   }
+  ],
+  "why": [
+   "Rule 8.1 was substituted from 1 October 2022 by S.I. 2022/783. The power to order a claim to continue as if the Part 8 procedure had not been used, which the words in brackets in paras 4.2 and 27.3 describe, is r 8.1(4). Rule 8.1(3) says that in the County Court a Part 8 claim may be made at any hearing centre. As printed, the two paragraphs disapply the hearing-centre provision and do not disapply the r 8.1(4) power.",
+   "The same paragraphs disapply “CPR rule 8.2 (contents of the claim form)”. Since 1 October 2025 the contents of the claim form are in r 8.2(1), and r 8.2(2) applies rr 7.5 and 7.6 to service of the claim form “except where another rule or practice direction applies”. Paras 6 and 27.5 make their own provision for service, so the wider reference has little effect, but the words in brackets describe r 8.2(1) only."
+  ],
+  "fix": "In paras 4.2 and 27.3, for “8.1(3)” (printed “8.1 (3)” in para 27.3) substitute “8.1(4)”, and for “rule 8.2” substitute “rule 8.2(1)”.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Procedure.lean`: `Part8Rule.disapplied`, `continuation_power_not_disapplied`.",
+  "after": [
+   "Rule 2(3) of the Disqualification Rules, as substituted by S.I. 1999/1023, has the same reference to r 8.1(3). Those Rules are made under s 411 of the Insolvency Act 1986 and s 21 of the Act. Other provisions that refer to r 8.1(3) for the power that is r 8.1(4) are in the entries for [r 79.5(2)(a)](#r79-5-2-a), [r 88.7(2)(a)](#r88-7-2-a), [PD 77 para 1.1](#pd77-para1-1-note) and [the Enterprise Act warrant practice direction para 2.3](#pdenterpriseactwarrant-para2-3)."
+  ]
+ },
+ {
+  "id": "pddisqualification-para5-1",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 5.1 and 27.2",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD paras 5.1 and 27.2 name the Chancery Division and Companies Court; the Division has been the BPD since 2026",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "5.1 Every court document in disqualification applications shall be headed:",
+     "IN THE HIGH COURT OF JUSTICE",
+     "[-CHANCERY DIVISION-]{+BUSINESS AND PROPERTY DIVISION+}",
+     "[ DISTRICT REGISTRY] or [COMPANIES COURT] if in the Royal Courts of Justice",
+     "…",
+     "27.2 A section 8A application shall be commenced by a claim form in the form annexed hereto issued:",
+     "(1) in the case of a disqualification undertaking given under section 9B of the Act, in the High Court out of the office of the companies court at the Royal Courts of Justice;",
+     "(2) in any other case,",
+     "(a) in the High Court out of the office of the companies court or a chancery district registry which has jurisdiction under the Act; and",
+     "(b) in the County Court which has jurisdiction under the Act, out of the appropriate county court office."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Senior Courts Act 1981, s 5(1)(a) (legislation.gov.uk, up to date to 16 December 2026); words substituted (1.10.2026) by S.I. 2026/723, arts 1(2), 2(2)",
+    "lines": [
+     "(1) There shall be three divisions of the High Court namely—",
+     "(a) the Business and Property Division, consisting of the President of the Business and Property Division and such of the puisne judges as are for the time being attached thereto in accordance with this section;"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "PD 57AA (justice.gov.uk PD 57AA page, footer “Updated: Tuesday, 7 February 2023”, as served 22 December 2026); not on legislation.gov.uk, para 1.1 (table cells separated by “|”)",
+    "lines": [
+     "1.1 The locations of the Business and Property Division and the courts, lists and sub-lists in which proceedings may be started in each of those locations are as follows—",
+     "Royal Courts of Justice, Rolls Building, London (in this Practice Direction, “Rolls Building, London”) | Admiralty Court Appeals List Business List (including a Financial Services and Regulatory List and a Pensions List) Commercial Court (including the London Circuit Commercial Court) Competition List Financial List Insolvency and Companies List Intellectual Property List (comprising the Intellectual Property Enterprise Court, a General IP List and the Patents Court) Property, Trusts and Probate List Revenue List Technology and Construction Court"
+    ]
+   }
+  ],
+  "why": [
+   "Since 1 October 2026, s 5(1)(a) of the Senior Courts Act 1981 names the Business and Property Division as a division of the High Court in place of the Chancery Division, and r 2.3(1) defines “Business and Property Division” by reference to r 57A.1. PD 57AA para 1.1 lists an “Insolvency and Companies List” among the lists in which proceedings may be started at the Rolls Building and in the district registries, and names no Companies Court.",
+   "Para 5.1 requires every court document in a disqualification application in the High Court to be headed “CHANCERY DIVISION”, with “COMPANIES COURT” at the Royal Courts of Justice. Para 27.2 requires a claim form under s 8A to be issued “out of the office of the companies court” or “a chancery district registry”. These are the names of a division and a court that the current provisions do not use."
+  ],
+  "fix": "In para 5.1, for “CHANCERY DIVISION” substitute “BUSINESS AND PROPERTY DIVISION” and for “COMPANIES COURT” the name of the list in PD 57AA para 1.1; in para 27.2, replace “the office of the companies court” and “a chancery district registry” with the corresponding offices of the Business and Property Division.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `heading`, `high_court_heading_names_chancery`, `Venue`.",
+  "after": [
+   "The Insolvency Proceedings practice direction does not use these names. It defines “Royal Courts of Justice” as “the Business and Property Courts of England and Wales at the Rolls Building”; see the entry for [the Insolvency Proceedings practice direction](#pdinsolvency-bpd)."
+  ]
+ },
+ {
+  "id": "pddisqualification-para6-2",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 6.2 and 27.5",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD cites “CPR 16.17” and “CPR r 6.14(2)” for the certificate of service; the provision is r 6.17(2)",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "6.2 … Otherwise, Sections I and II of CPR Part 6 apply. Attention is drawn to CPR [-16.17-]{+6.17(2)+} regarding a certificate of service of the claim form.",
+     "27.5 … Otherwise, Sections I and II of CPR Part 6 apply. Attention is drawn to CPR r [-6.14(2)-]{+6.17(2)+} regarding a certificate of service of the claim form."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "CPR r 6.17(2) (legislation.gov.uk, up to date to 22 December 2026)",
+    "lines": [
+     "(2) Where the claimant serves the claim form, the claimant—",
+     "(a) must file a certificate of service within 21 days of service of the particulars of claim, unless all the defendants to the proceedings have filed acknowledgments of service within that time; and",
+     "(b) may not obtain judgment in default under Part 12 unless a certificate of service has been filed."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "CPR r 6.14 (legislation.gov.uk, up to date to 22 December 2026); Part 6 substituted (1.10.2008) by S.I. 2008/2178",
+    "lines": [
+     "6.14. A claim form served within the United Kingdom in accordance with this Part is deemed to be served on the second business day after completion of the relevant step under rule 7.5(1)."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "CPR r 6.14(2) as made (legislation.gov.uk, S.I. 1998/3132 as made), under the heading “Certificate of service relating to the claim form”",
+    "lines": [
+     "(2) Where the claim form is served by the claimant—",
+     "(a) he must file a certificate of service within 7 days of service of the claim form; and",
+     "(b) he may not obtain judgment in default under Part 12 unless he has filed the certificate of service."
+    ]
+   }
+  ],
+  "why": [
+   "Para 27.5 draws attention to “CPR r 6.14(2)” for the certificate of service of the claim form. Rule 6.14(2) of the Civil Procedure Rules as made required a claimant who served the claim form to file a certificate of service. Part 6 was substituted on 1 October 2008 by S.I. 2008/2178. Since that date r 6.14 has been a single paragraph on the day of deemed service of a claim form, and the provision about the claimant’s certificate of service has been r 6.17(2). The practice direction came into effect on 9 December 2014 and cites the provision by the number it had before 1 October 2008.",
+   "Para 6.2 is in the same terms and draws attention to “CPR 16.17”. Part 16 on legislation.gov.uk (up to date to 22 December 2026) consists of rr 16.1 to 16.8 and deals with statements of case. There is no r 16.17."
+  ],
+  "fix": "In para 6.2, for “CPR 16.17”, and in para 27.5, for “CPR r 6.14(2)”, substitute “CPR rule 6.17(2)”.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Procedure.lean`: `certificateCited`, `CertificateRule.inPart6Before2008`, `certificate_citations_fail`.",
+  "cat2": "A1",
+  "history": "Rule 6.14 as made dealt with the certificate of service: paragraph (1) where the court served the claim form and paragraph (2) where the claimant did. Part 6 was substituted (1.10.2008) by S.I. 2008/2178. Rule 6.17(2)(a) of the substituted Part gives the claimant 21 days from service of the particulars of claim, where r 6.14(2)(a) as made gave 7 days from service of the claim form."
+ },
+ {
+  "id": "pddisqualification-para11-1",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD para 11.1",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Disqualification PD para 11.1 refers to “the time set out in paragraph 9.4”; para 9 ends at 9.2 and the time is in para 8.4",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "8.4 The defendant shall, within 28 days from the date of service of the claim form :",
+     "(1) file in court any affidavit evidence in opposition to the disqualification application that he or she wishes the court to take into consideration; and",
+     "…",
+     "9.1 The registrar shall either determine the case at the first hearing or give directions and adjourn it.",
+     "9.2 All directions should insofar as possible be sought at the first hearing of the disqualification application so that the disqualification application can be determined at the earliest possible date. …",
+     "…",
+     "11.1 If the defendant fails to file evidence within the time set out in paragraph [-9.4-]{+8.4+} above and/or within any extension of time granted by the court, the court may make an order that unless the defendant files evidence by a specified date he shall be debarred from filing evidence without the permission of the court. …"
+    ]
+   }
+  ],
+  "why": [
+   "Para 11.1 allows the court to make a debarring order where the defendant has not filed evidence “within the time set out in paragraph 9.4 above”. Para 9 has two paragraphs, 9.1 and 9.2, and concerns the first hearing. The time for the defendant’s evidence, 28 days from service of the claim form, is set by para 8.4."
+  ],
+  "fix": "In para 11.1, for “paragraph 9.4” substitute “paragraph 8.4”.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Procedure.lean`: `paraExists`, `para9_4_does_not_exist`, `Default`, `defendantEvidenceDeadline`."
+ },
+ {
+  "id": "pddisqualification-para15",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD para 15 (heading) and contents",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD para 15 heading says “the 2 year period”; s 7(2) gives 3 years, and 2 only for insolvencies before 1.10.2015",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "15. Provisions applicable to applications under section 7(2) of the Act to make a disqualification application after the end of the [-2 year-] period specified{+ in that subsection+}."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Company Directors Disqualification Act 1986, s 7(2) (legislation.gov.uk, up to date to 17 December 2026); “3 years” substituted (1.10.2015) by the Small Business, Enterprise and Employment Act 2015, s 108(1), with s 108(2)",
+    "lines": [
+     "(2) Except with the leave of the court, an application for the making under that section of a disqualification order against any person shall not be made after the end of the period of 3 years beginning with—",
+     "(a) in a case where the person is or has been a director of a company which has become insolvent, the day on which the company became insolvent, or",
+     "(b) in a case where the person has been a director of a company which has been dissolved without becoming insolvent, the day on which the company was dissolved."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Small Business, Enterprise and Employment Act 2015, s 108(1)–(2) (legislation.gov.uk, revised text with no known outstanding effects)",
+    "lines": [
+     "(1) In section 7(2) of the Company Directors Disqualification Act 1986 (period within which application may be made for disqualification order against unfit director of insolvent company), for “2 years” substitute “3 years”.",
+     "(2) Subsection (1) applies only to an application relating to a company which has become insolvent after the commencement of that subsection."
+    ]
+   }
+  ],
+  "why": [
+   "The practice direction came into effect on 9 December 2014. The words “3 years” were substituted for “2 years” in s 7(2) on 1 October 2015 by s 108(1) of the Small Business, Enterprise and Employment Act 2015. Section 108(2) applies the substitution only to an application relating to a company which has become insolvent after s 108(1) came into force.",
+   "The heading of para 15, and the entry for para 15 in the contents, describe the period in s 7(2) as “the 2 year period specified”. That is the period only for a company that became insolvent before 1 October 2015. For any other company an application made between two and three years after it became insolvent needs no leave under s 7(2). Replacing “2 year” with “3 year” would misdescribe the period for the earlier insolvencies, so the fix removes the number."
+  ],
+  "fix": "In the heading of para 15 and in its entry in the contents, for “the 2 year period specified” substitute “the period specified in that subsection”.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `headingPeriodYears`, `periodYears`, `lastDayWithoutLeave`, `heading_period_right_iff`, `heading_period_short`.",
+  "history": "Section 108 of the 2015 Act came into force on 26 May 2015 for the purposes of enabling the exercise of any power to make regulations, rules or orders by statutory instrument or to prepare and issue guidance (S.I. 2015/1329, reg 3(c)), and on 1 October 2015 for all other purposes (S.I. 2015/1689, reg 2(e)). Section 108(3) applies s 6(2) of the 1986 Act (meaning of “becoming insolvent”) for the purposes of s 108(2).",
+  "after": [
+   "Section 8ZB(2) of the Act sets a period of 3 years, extendable with the leave of the court, for an application for an order under s 8ZA, and s 8ZF(3) sets one for an application under s 8ZF, extendable with the permission of the court. Part Three of the practice direction provides only for applications under s 7(2)."
+  ]
+ },
+ {
+  "id": "pddisqualification-para16-1",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD para 16.1",
+  "cat": "A2",
+  "conf": "medium: how far r 2(5) displaces the claim form and application notice routes is a question of construction",
+  "title": "Disqualification PD para 16.1(3) limits s 7(4) applications under the Insolvency Rules to office-holders; r 2(5) has no such limit",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "16.1 Such applications may be made:",
+     "(1) by Practice Form N208 under CPR Part 8;",
+     "(2) by application notice in existing disqualification proceedings; or",
+     "(3) by application under the Insolvency Rules in the relevant insolvency[-, if the insolvency practitioner against whom the application is made remains the officeholder-]."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2007/1906, r 3(2)–(3), as made (legislation.gov.uk): rr 2(2) and 2(5) of the Disqualification Rules as substituted and inserted",
+    "lines": [
+     "“(2) Subject to paragraph (5), an application shall be made either—",
+     "(a) by claim form as provided by the relevant practice direction and the claimant must use the CPR Part 8 (alternative procedure for claims) procedure, or",
+     "(b) by application notice as provided for by the relevant practice direction.”.",
+     "“(5) The Insolvency Rules 1986 shall apply to an application to enforce any duty arising under section 7(4) of the Company Directors Disqualification Act made against a person who at the date of the application is acting as liquidator, administrator or administrative receiver.”."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2015/1641, Sch 3 para 4, as made (legislation.gov.uk)",
+    "lines": [
+     "4. In the Insolvent Companies (Disqualification of Unfit Directors) Proceedings Rules 1987, in rule 2(5) omit “made against a person who at the date of the application is acting as liquidator, administrator or administrative receiver”."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Company Directors Disqualification Act 1986, s 7(4) (legislation.gov.uk, up to date to 17 December 2026); “any person” substituted (1.10.2015) by the Deregulation Act 2015, Sch 6 para 11",
+    "lines": [
+     "(4) The Secretary of State or the official receiver may require any person—",
+     "(a) to furnish him with such information with respect to that person’s or another person’s conduct as a director of a company which has at any time become insolvent or been dissolved without becoming insolvent (whether while the person was a director or subsequently), and"
+    ]
+   }
+  ],
+  "why": [
+   "legislation.gov.uk holds the Insolvent Companies (Disqualification of Unfit Directors) Proceedings Rules 1987 (S.I. 1987/2023, “the Disqualification Rules”) only as made, so their present text is taken from the amending instruments as made. Rule 2(5), as inserted by S.I. 2007/1906, applied the Insolvency Rules to an application to enforce a duty under s 7(4) only where the respondent was acting as liquidator, administrator or administrative receiver at the date of the application. Para 16.1(3) follows that rule and allows an application under the Insolvency Rules “if the insolvency practitioner against whom the application is made remains the officeholder”.",
+   "S.I. 2015/1641 omitted the limiting words from r 2(5), and S.I. 2017/369 substituted the Insolvency (England and Wales) Rules 2016 for the Insolvency Rules 1986 there. Rule 2(5) as amended applies the 2016 Rules to every application to enforce a duty under s 7(4), and since 1 October 2015 that duty can fall on “any person”. Para 16.1(3) still confines the Insolvency Rules route to a respondent who remains the office-holder, and still assumes that the respondent is an insolvency practitioner.",
+   "Rule 2(2) makes the claim form and application notice routes “subject to paragraph (5)”. If r 2(5) is read as requiring the Insolvency Rules procedure for every application under s 7(4), para 16.1(1) and (2) offer routes that the Rules do not allow."
+  ],
+  "fix": "Bring para 16.1 into line with r 2(5) of the Disqualification Rules as amended, at least by omitting the condition in para 16.1(3).",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `informationRoutes`, `rule2_5Applies`, `para16_1_follows_rule_as_inserted`.",
+  "history": "S.I. 2015/1641 came into force on 1 October 2015 (art 3). Article 6 gives effect to Schedule 3 “subject to the savings provisions in article 10”, and art 10 saves only the law amended by para 1 of that Schedule, for deeds of arrangement registered before 1 October 2015. No saving applies to Sch 3 para 4."
+ },
+ {
+  "id": "pddisqualification-para20-1",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 20.1 and 27.4",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD paras 20.1 and 27.4 name the Office of Fair Trading; the Act has named the CMA since 1 April 2014",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "20.1 Where a disqualification application has been made under section 9A of the Act or a disqualification undertaking has been accepted under section 9B of the Act, the claim form or application notice for permission to act (as appropriate), together with the evidence in support thereof, must be served on the [-Office of Fair Trading-]{+Competition and Markets Authority+} or specified regulator which made the relevant disqualification application or accepted the disqualification undertaking (as the case may be).",
+     "27.4 In the case of a disqualification undertaking given under section 9B of the Act, the defendant to the section 8A application shall be the [-Office of Fair Trading-]{+Competition and Markets Authority+} or specified regulator which accepted the undertaking. …"
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Company Directors Disqualification Act 1986, s 8A(2A) (legislation.gov.uk, up to date to 17 December 2026); “Competition and Markets Authority” substituted (1.4.2014) by S.I. 2014/892, Sch 1 para 53(a)",
+    "lines": [
+     "(2A) Subsection (2) does not apply to an application in the case of an undertaking given under section 9B, and in such a case on the hearing of the application whichever of the Competition and Markets Authority or a specified regulator (within the meaning of section 9E) accepted the undertaking—",
+     "(a) must appear and call the attention of the court to any matters which appear to it or him (as the case may be) to be relevant;",
+     "(b) may give evidence or call witnesses."
+    ]
+   }
+  ],
+  "why": [
+   "Sections 8A(2A), 9A(10), 9B and 17(7) of the Act have named the Competition and Markets Authority in place of the Office of Fair Trading since 1 April 2014 (S.I. 2014/892), and r 1(3)(c)(iii) of the Disqualification Rules names it too (S.I. 2014/549, Sch 1 para 24). The practice direction came into effect on 9 December 2014. Paras 20.1 and 27.4 require an application for permission to act to be served on, and an application under s 8A to be brought against, “the Office of Fair Trading or specified regulator”."
+  ],
+  "fix": "In paras 20.1 and 27.4, for “Office of Fair Trading” substitute “Competition and Markets Authority”.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `pdRespondent`, `actAppears`, `cma_never_named`."
+ },
+ {
+  "id": "pddisqualification-para27-4",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 20.2, 27.4 and 28.2",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD names the Secretary of State “in all other cases”; under ss 8ZF and 8ZG the Act names an officer of HMRC",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "20.2 In all other cases, the claim form or application notice (as appropriate), together with the evidence in support thereof, must be served on the Secretary of State.",
+     "27.4 … In all other cases, the Secretary of State shall be made the defendant to the section 8A application.",
+     "28.2 Where the defendant has failed to file an acknowledgment of service and the time period for doing so has expired, the defendant may nevertheless attend the hearing of the application and take part in the hearing as provided for by section 8A(2){+, (2ZA)+} or (2A) of the Act. …"
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Company Directors Disqualification Act 1986, ss 8A(2ZA) and 17(5A)–(5B) (legislation.gov.uk, up to date to 17 December 2026); inserted (22.2.2024) by the Finance Act 2024, Sch 13",
+    "lines": [
+     "(2ZA) Subsection (2) does not apply to an application in the case of an undertaking given under section 8ZF or 8ZG, and in such a case on the hearing of the application an officer of Revenue and Customs—",
+     "(a) must appear and call the attention of the court to any matters which appear to the officer to be relevant;",
+     "(b) may give evidence or call witnesses.",
+     "…",
+     "(5A) Subsection (5) does not apply to an application for leave—",
+     "(a) for the purposes of section 1(1)(a) if the application for the disqualification order was made by an officer of Revenue and Customs, or",
+     "(b) for the purposes of section 1A(1)(a) if the disqualification undertaking was accepted by an officer of Revenue and Customs.",
+     "(5B) In such a case, on the hearing of the application an officer of Revenue and Customs—",
+     "(a) must appear and call the attention of the court to any matters which appear to the officer to be relevant;",
+     "(b) may give evidence or call witnesses."
+    ]
+   }
+  ],
+  "why": [
+   "Sections 8ZF and 8ZG of the Act, inserted on 22 February 2024, provide for disqualification orders on the application of an officer of Revenue and Customs and for undertakings accepted by such an officer. On an application under s 8A to vary such an undertaking, and on an application for leave to act under such an order or undertaking, ss 8A(2ZA) and 17(5A)–(5B) disapply the provisions under which the Secretary of State appears and require an officer of Revenue and Customs to appear.",
+   "Paras 20.2 and 27.4 deal separately only with competition cases and name the Secretary of State “in all other cases”. In a case under s 8ZF or 8ZG they require the application for permission to be served on the Secretary of State, and the Secretary of State to be made the defendant to the s 8A application, although under the Act the Secretary of State has no part in the hearing. Para 28.2 refers to the defendant taking part “as provided for by section 8A(2) or (2A)” and does not mention s 8A(2ZA)."
+  ],
+  "fix": "In paras 20 and 27.4, provide that in a case under s 8ZF or 8ZG the application is served on, or brought against, the Commissioners for His Majesty’s Revenue and Customs or the officer concerned, and in para 28.2 add a reference to s 8A(2ZA).",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `actAppears`, `pdRespondent`, `hmrc_cases_name_secretary_of_state`."
+ },
+ {
+  "id": "pddisqualification-para29-2",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 29.2(4), 29.3 and 29.4",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Disqualification PD para 29 cites “28.2(2)”, “28.3(2)” and “28.4(2)” for lodging exhibits; the paragraphs are 29.2(2) to 29.4(2)",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "29.2 When the claim form is issued:",
+     "(2) except where the court requires otherwise, exhibits must be lodged with the court where they shall be retained until the conclusion of the proceedings; and",
+     "(4) If, as a result of the court’s requirement, exhibits are not lodged in accordance with [-28.2(2)-]{+29.2(2)+}, the exhibits should be available at the trial and any other hearing at which reference to them may be made.",
+     "…",
+     "29.3 The defendant shall, within 28 days from the date of service of the claim form:",
+     "(2) except where the court requires otherwise, lodge the exhibits with the court where they shall be retained until the conclusion of the proceedings; and",
+     "If, as a result of the court’s requirement, exhibits are not lodged in accordance with [-28.3(2)-]{+29.3(2)+}, the exhibits should be available at the trial and any other hearing at which reference to them may be made.",
+     "…",
+     "29.4 The claimant shall, within 14 days from receiving the copy of the defendant’s evidence:",
+     "(2) except where the court requires otherwise, lodge the exhibits with the court where they shall be retained until the conclusion of the proceedings; and",
+     "If, as a result of the court’s requirement, exhibits are not lodged in accordance with [-28.4(2)-]{+29.4(2)+}, the exhibits should be available at the trial and any other hearing at which reference to them may be made."
+    ]
+   }
+  ],
+  "why": [
+   "Each of paras 29.2, 29.3 and 29.4 requires exhibits to be lodged with the court in its item (2), and then says what happens if exhibits are not lodged “in accordance with” para 28.2(2), 28.3(2) or 28.4(2). Para 28 has two paragraphs, 28.1 and 28.2, and concerns the acknowledgment of service; para 28.2 has no item (2), and there is no para 28.3 or 28.4. The matching passages in Part Two (paras 8.3(4), 8.4 and 8.6) each refer to their own paragraph."
+  ],
+  "fix": "In paras 29.2(4), 29.3 and 29.4, for “28.2(2)”, “28.3(2)” and “28.4(2)” substitute “29.2(2)”, “29.3(2)” and “29.4(2)”.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Procedure.lean`: `exhibitsCrossReference`, `part_eight_exhibit_references`, `paraExists`."
+ },
+ {
+  "id": "pddisqualification-para32-1",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD para 32.1",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD para 32.1 applies “Rules 7.47 and 7.49A of the Insolvency Rules”; the 2016 Rules have appeals in Part 12",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "32.1 Rules [-7.47 and 7.49A-]{+12.59 and 12.61+} of the Insolvency Rules, as supplemented by Part Four of the Insolvency Proceedings Practice Direction, apply to an appeal from, or review of, a decision made by the court in the course of:"
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2017/369, Sch 2 para 3(3)(a), as made (legislation.gov.uk): r 2(4) of the Disqualification Rules as substituted",
+    "lines": [
+     "“(4) Rule 12.59 (appeals and reviews of court orders in corporate insolvency) and rule 12.62 (procedure on appeal) of the Insolvency (England and Wales) Rules 2016 apply.”"
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "Insolvency (England and Wales) Rules 2016 (S.I. 2016/1024) (legislation.gov.uk, revised text with no known outstanding effects): rule headings",
+    "lines": [
+     "7.47 Further disclosure",
+     "12.59 Appeals and reviews of court orders in corporate insolvency",
+     "12.61 Procedure on appeal",
+     "12.62 Appeals against decisions of the Secretary of State or official receiver"
+    ]
+   }
+  ],
+  "why": [
+   "Para 1.1(3) defines “the Insolvency Rules” as the rules for the time being in force under ss 411 and 412 of the Insolvency Act 1986. The Insolvency Rules 1986 were revoked by the Insolvency (England and Wales) Rules 2016 (S.I. 2016/1024), Sch 1. In the 2016 Rules r 7.47 is headed “Further disclosure” and concerns the statement of affairs in a winding up by the court, and there is no r 7.49A. Appeals are in Chapter 10 of Part 12 (rr 12.58 to 12.62).",
+   "Rule 2(4) of the Disqualification Rules, as substituted by S.I. 2017/369, applies r 12.59 and “rule 12.62 (procedure on appeal)” of the 2016 Rules. The rule headed “Procedure on appeal” is r 12.61, and r 12.62 concerns appeals against decisions of the Secretary of State or the official receiver. Part Four of the Insolvency Proceedings practice direction (paras 17 to 19), to which para 32.1 also refers, is headed “Appeals”."
+  ],
+  "fix": "In para 32.1, for “Rules 7.47 and 7.49A of the Insolvency Rules” substitute a reference to rr 12.59 and 12.61 of the Insolvency (England and Wales) Rules 2016.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `para32_1Cites`, `IRRule.heading2016`, `para32_1_cites_no_appeal_rule`, `rule2_4_cites_r12_62`.",
+  "history": "Rule 7.47 of the Insolvency Rules 1986 as made was headed “Appeals and reviews of court orders (winding up)”. Rule 7.49A, “Procedure on appeal”, was substituted for r 7.49 by the Insolvency (Amendment) Rules 2010 (S.I. 2010/686), Sch 1 para 468. Rules 12.59 and 12.61 of the 2016 Rules have the corresponding headings, and r 12.61(1) and (2) are to the same effect as r 7.49A(1) and (2): an appeal needs permission, and the appellant’s notice is filed within 21 days after the decision."
+ },
+ {
+  "id": "pddisqualification-para32-2",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD para 32.2",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Disqualification PD para 32.2 refers to “Practice Direction 52”; Part 52 is supplemented by Practice Directions 52A to 52E",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "32.2 An appeal from a decision made by the court in the course of disqualification proceedings under any of sections 2(2)(a), 3 or 4 of the Act or on an application for permission to act notwithstanding a disqualification order made under any of those sections is governed by CPR Part 52 and Practice [-Direction 52-]{+Directions 52A to 52E+}."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "CPR r 52.2 (legislation.gov.uk, up to date to 22 December 2026); Part 52 substituted (3.10.2016) by S.I. 2016/788",
+    "lines": [
+     "52.2. All parties to an appeal must comply with Practice Directions 52A to 52E."
+    ]
+   }
+  ],
+  "why": [
+   "Rule 52.2 requires the parties to an appeal to comply with Practice Directions 52A to 52E. The list of rules and practice directions on justice.gov.uk (footer “Updated: Thursday, 14 December 2023”) has Practice Directions 52A, 52B, 52C, 52D and 52E after Part 52 and no practice direction numbered 52."
+  ],
+  "fix": "In para 32.2, for “Practice Direction 52” substitute “Practice Directions 52A to 52E”.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `AppealCode`, `appealCode`."
+ },
+ {
+  "id": "pddisqualification-para32-s5a",
+  "aud": "committee",
+  "group": "anomalies",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 32.1 and 32.2",
+  "cat": "A3",
+  "conf": "medium: para 32 may be read as leaving proceedings under s 5A to r 2(4) of the Disqualification Rules, which applies without the practice direction",
+  "title": "Disqualification PD para 32 states no appeal route for proceedings under s 5A, to which the Disqualification Rules apply",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "32.1 Rules 7.47 and 7.49A of the Insolvency Rules, as supplemented by Part Four of the Insolvency Proceedings Practice Direction, apply to an appeal from, or review of, a decision made by the court in the course of:",
+     "(1) disqualification proceedings under any of sections {+5A, +}6 to 8A or 9A of the Act;",
+     "(2) an application made under section 17 of the Act for the purposes of any of sections 1(1)(a), 1A(1)(a) or 9B(4), for permission to act notwithstanding a disqualification order made, or a disqualification undertaking accepted, under any of sections {+5A or +}6 to 10.",
+     "…",
+     "32.2 An appeal from a decision made by the court in the course of disqualification proceedings under any of sections 2(2)(a), 3 or 4 of the Act or on an application for permission to act notwithstanding a disqualification order made under any of those sections is governed by CPR Part 52 and Practice Direction 52."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2015/1651, reg 2(2)–(3), as made (legislation.gov.uk)",
+    "lines": [
+     "(2) For rule 1(3)(c)(ii) substitute: “by the Secretary of State under section 5A (disqualification for certain convictions abroad), 8 (disqualification of director on finding of unfitness), 8ZB (Application for order under section 8ZA) or 8ZD (order disqualifying person instructing unfit director: other cases) of that Act;”.",
+     "(3) In rule 1(3)(e)(ii)—",
+     "(a) after “section” insert “5A,”;",
+     "(b) after “8,” insert “8ZA, 8ZC, 8ZD, 8ZE,”."
+    ]
+   }
+  ],
+  "why": [
+   "Section 5A of the Act (disqualification for certain convictions abroad) was inserted on 1 October 2015. The Secretary of State applies to the High Court (s 5A(5)) or accepts an undertaking. The Disqualification Rules apply to an application under s 5A (r 1(3)(c)(ii)) and to an application for leave to act under a s 5A order or undertaking (r 1(3)(e)), and r 2(4) applies r 12.59 of the Insolvency (England and Wales) Rules 2016 to every application to which the Rules apply.",
+   "Para 32.1 applies the Insolvency Rules on appeals to proceedings “under any of sections 6 to 8A or 9A” and to permission applications after an order or undertaking “under any of sections 6 to 10”. Para 32.2 applies Part 52 to proceedings “under any of sections 2(2)(a), 3 or 4” and to permission applications after orders under those sections. Section 5A is in neither list, so para 32 does not say which rules govern an appeal in proceedings under s 5A. Sections 8ZA to 8ZG stand between ss 8 and 8A in the Act. If “sections 6 to 8A” is read by position they fall within para 32.1; if it is read as the sections in that range when the practice direction came into effect, they are in the same position as s 5A."
+  ],
+  "fix": "In para 32.1(1) and (2), add s 5A to the sections listed.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `appealCode`, `s5A_has_no_stated_route`, `rules_cases_use_insolvency_route`, `sixToEightA_readings_differ`.",
+  "after": [
+   "Section 17(2) of the Act provides for an application for leave by a person subject to an order made under s 2 by a court other than a court having jurisdiction to wind up companies, or to an order made under s 5. Para 32.2 covers a permission application only where the order was made under s 2(2)(a), 3 or 4, and para 32.1(2) only where it was made under ss 6 to 10. The entry for [para 32.2](#pddisqualification-para32-2-aa) deals with an order made under s 2(2)(aa)."
+  ]
+ },
+ {
+  "id": "pddisqualification-forms",
+  "aud": "moj",
+  "group": "justice",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 1.1(8), 4.1, 7.1, 27.2 and 27.7",
+  "cat": "B2",
+  "conf": "medium: the forms may be published on another site, which the page does not name",
+  "title": "Disqualification PD page has no annex, so the claim forms and acknowledgments of service “annexed” to it are not on the page",
+  "texts": [
+   {
+    "src": "justice",
+    "cap": "justice.gov.uk Directors Disqualification Proceedings practice direction page (disqualification_proceedings), footer “Updated: Monday, 30 January 2017”, as served 22 December 2026",
+    "lines": [
+     "and, in appropriate cases, the forms annexed to this practice direction shall be varied accordingly.",
+     "…",
+     "4.1 A disqualification application must be commenced by a claim form in the form annexed hereto.",
+     "…",
+     "7.1 The form of acknowledgment of service annexed to this Practice Direction shall be used in disqualification proceedings. …",
+     "…",
+     "27.2 A section 8A application shall be commenced by a claim form in the form annexed hereto issued:",
+     "…",
+     "27.7 The claim form served on the defendant shall be accompanied by an acknowledgment of service in the form annexed hereto.",
+     "…",
+     "32.2 An appeal from a decision made by the court in the course of disqualification proceedings under any of sections 2(2)(a), 3 or 4 of the Act or on an application for permission to act notwithstanding a disqualification order made under any of those sections is governed by CPR Part 52 and Practice Direction 52.",
+     "To the top",
+     "Updated: Monday, 30 January 2017"
+    ]
+   }
+  ],
+  "why": [
+   "Paras 4.1 and 27.2 require a disqualification application and an application under s 8A to be commenced by a claim form “in the form annexed hereto”, and paras 7.1 and 27.7 require the form of acknowledgment of service “annexed” to the practice direction. Para 1.1(8) provides for “the forms annexed to this practice direction” to be varied for partnerships and limited liability partnerships.",
+   "The page ends with para 32.2 and the footer. It has no annex, and the only links in its text are to places in the same page (the contents list and “To the top”). The civil forms page of justice.gov.uk (https://www.justice.gov.uk/courts/procedure-rules/civil/forms, footer “Updated: Friday, 8 September 2023”, as served 22 December 2026) lists Civil Procedure Rules court forms, enforcement forms, model orders, precedent costs forms and model warrants, and links to GOV.UK for court and tribunal forms. None of its headings concerns disqualification proceedings."
+  ],
+  "fix": "Publish the two claim forms and two acknowledgments of service on the page as an annex, or link to them from paras 4.1, 7.1, 27.2 and 27.7.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: module docstring; `Originating`."
+ },
+ {
+  "id": "pddisqualification-slips",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 1.1(2), 1.1(7), 2.1, 6.4, 8.4, 10.4 and 24.1(2)",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Disqualification PD: slips in paras 1.1(2), 1.1(7), 2.1, 6.4, 8.4, 10.4 and 24.1(2)",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "(2) ‘the Disqualification Rules’ means the rules for the time being in force made under section 411 of the Insolvency Act 1986 in relation to disqualification proceedings{+;+}",
+     "(7) … include a District Judge in a District Registry of the High Court and in {+the +}County Court having insolvency jurisdiction;",
+     "2.1 All disqualification proceedings are allocated to the multi-track. The CPR relating to [-direction-]{+directions+} questionnaires and track allocation shall not apply.",
+     "6.4 … In any disqualification proceedings where a claim form or order of the court or other document is required to be served on any person who is not in England and Wales, the court may order service on him to be effected within such time and in such manner as it thinks fit[- -], may require such proof of service as it thinks fit …",
+     "8.4 The defendant shall, within 28 days from the date of service of the claim form[- -]:",
+     "10.4 The documents mentioned in [-paragraph 10.1–10.3-]{+paragraphs 10.1 to 10.3+} above must be delivered to the appropriate court office.",
+     "24.1 …",
+     "(2) If the district judge (either at the first hearing or at any adjourned hearing before him) directs that the disqualification [-claim-]{+application+} or section 8A application is to be heard by a High Court judge or by an authorised circuit judge …"
+    ]
+   }
+  ],
+  "why": [
+   "Para 1.1(2) ends without the semicolon that ends items (1) and (3) to (7). Para 1.1(7) reads “in County Court” without an article. Para 2.1 refers to “direction questionnaires”; r 26.4 is headed “Directions questionnaire”. Paras 6.4 and 8.4 have a space before a comma and before a colon. Para 10.4 reads “paragraph 10.1–10.3”, where paras 10.6 and 11.4 read “paragraphs 10.1 to 10.5” and “paragraphs 11.1 to 11.3”. Para 24.1(2) refers to “the disqualification claim”; para 1.1(6) defines “disqualification application”, the term used in para 24.1 itself and in every other paragraph."
+  ],
+  "fix": "Correct each slip as marked.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: module docstring."
+ },
+ {
+  "id": "pddisqualification-para32-2-aa",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD para 32.2",
+  "cat": "A2",
+  "conf": "medium: the fix assumes that an order made under s 2(2)(aa) is meant to be treated as an order made under s 2(2)(a) is",
+  "title": "Disqualification PD para 32.2 names s 2(2)(a) only; s 2(2)(aa), added in 2015, gives the High Court power over overseas companies",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "32.2 An appeal from a decision made by the court in the course of disqualification proceedings under any of sections 2(2)(a){+ or (aa)+}, 3 or 4 of the Act or on an application for permission to act notwithstanding a disqualification order made under any of those sections is governed by CPR Part 52 and Practice Direction 52."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Company Directors Disqualification Act 1986, s 2(2) (legislation.gov.uk, up to date to 17 December 2026); s 2(2)(aa) inserted (1.10.2015) by the Small Business, Enterprise and Employment Act 2015, Sch 7 para 4(3)",
+    "lines": [
+     "(2) “The court” for this purpose means—",
+     "(a) any court having jurisdiction to wind up the company in relation to which the offence was committed, or",
+     "(aa) in relation to an overseas company not falling within paragraph (a), the High Court or, in Scotland, the Court of Session, or",
+     "(b) the court by or before which the person is convicted of the offence, or",
+     "(c) in the case of a summary conviction in England and Wales, any other magistrates’ court acting in the same local justice area;"
+    ]
+   }
+  ],
+  "why": [
+   "Section 2(2) of the Act says which court may make a disqualification order on a conviction for an indictable offence. Paragraph (a) names a court having jurisdiction to wind up the company, and paragraphs (b) and (c) name the court of conviction or another magistrates’ court. Paragraph (aa), inserted on 1 October 2015, names the High Court “in relation to an overseas company not falling within paragraph (a)”.",
+   "The practice direction came into effect on 9 December 2014. Para 32.2 applies Part 52 to an appeal in proceedings “under any of sections 2(2)(a), 3 or 4” and on an application for permission to act after an order “made under any of those sections”. Proceedings in the High Court under s 2(2)(aa) are in neither para 32.1 nor para 32.2, so para 32 names no rules for an appeal in them."
+  ],
+  "fix": "In para 32.2, for “2(2)(a)” substitute “2(2)(a) or (aa)”.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Main.lean`: `S2Court`, `S2Court.inPara32_2`, `para32_2_omits_overseas_companies`."
+ },
+ {
+  "id": "pddisqualification-para1-3-compensation",
+  "aud": "committee",
+  "group": "anomalies",
+  "part": "Directors Disqualification PD",
+  "ref": "Directors Disqualification PD paras 1.1(6), 1.3 and 32",
+  "cat": "A3",
+  "conf": "medium: the practice direction may be meant to leave applications about compensation to S.I. 2016/890",
+  "title": "Disqualification PD applies to all proceedings under the Act but has no provision for compensation orders under ss 15A to 15C",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction: Directors Disqualification Proceedings (justice.gov.uk page disqualification_proceedings, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "(6) a ‘disqualification application’ is an application under the Act for the making of a disqualification order;",
+     "…",
+     "1.3 This practice direction applies to all proceedings brought under the Act and/or the Disqualification Rules (“disqualification proceedings”)."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Company Directors Disqualification Act 1986, ss 15A(1) and 15C(1) (legislation.gov.uk, up to date to 17 December 2026); ss 15A to 15C inserted (1.10.2015) by the Small Business, Enterprise and Employment Act 2015, s 110",
+    "lines": [
+     "15A (1) The court may make a compensation order against a person on the application of the Secretary of State if it is satisfied that the conditions mentioned in subsection (3) are met.",
+     "…",
+     "15C (1) The court may, on the application of a person who is subject to a compensation undertaking—",
+     "(a) reduce the amount payable under the undertaking, or",
+     "(b) provide for the undertaking not to have effect."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "Compensation Orders (Disqualified Directors) Proceedings (England and Wales) Rules 2016 (S.I. 2016/890), rr 2(1) and 3(1)–(2) (legislation.gov.uk, revised text with no known outstanding effects)",
+    "lines": [
+     "2.—(1) Subject to paragraph (2), these Rules apply to an application under the Act made on or after 1st October 2016—",
+     "(a) by the Secretary of State for a compensation order against a person under section 15A(1); and",
+     "(b) by a person who is subject to a compensation undertaking under section 15A(2) for variation or revocation of that undertaking under section 15C(1).",
+     "…",
+     "3.—(1) The Civil Procedure Rules 1998, and any relevant practice direction, apply in respect of applications under these Rules, except where these Rules make different provision.",
+     "(2) An application must be made by claim form and the claimant must use the CPR Part 8 (alternative procedure for claims) procedure."
+    ]
+   }
+  ],
+  "why": [
+   "Sections 15A to 15C of the Act were inserted on 1 October 2015. Under s 15A(1) the court may make a compensation order, on the application of the Secretary of State, against a person who is subject to a disqualification order or undertaking. Under s 15C(1) a person subject to a compensation undertaking may apply to the court to reduce the amount payable or to provide for the undertaking not to have effect. The Compensation Orders (Disqualified Directors) Proceedings (England and Wales) Rules 2016 are made under s 411 of the Insolvency Act 1986 read with s 21(2) of the Act. They apply to both applications, require a claim form under the Part 8 procedure, and apply the CPR “and any relevant practice direction”.",
+   "Para 1.3 applies the practice direction to “all proceedings brought under the Act and/or the Disqualification Rules”, and an application under s 15A(1) or 15C(1) is a proceeding brought under the Act. Parts One and Five (multi-track, rights of audience, applications in the course of proceedings) apply to it. Part Two is about a “disqualification application”, which para 1.1(6) defines as an application for a disqualification order. Parts Three, Four and Eight are about applications under ss 7(2) and (4), 12, 17 and 8A, and para 32 lists the sections to which it applies and names none of ss 15A to 15C. The practice direction makes no provision for the claim form, the heading, the evidence or an appeal on an application about compensation, and does not say that such applications are outside it.",
+   "Paras 6.4, 7.1 and 27.6 are worded for “disqualification proceedings” generally. Read with para 1.3, para 7.1 requires “the form of acknowledgment of service annexed to this Practice Direction” on a compensation application, where r 6(2) of S.I. 2016/890 says what the acknowledgment of service must state on an application under s 15A(1)."
+  ],
+  "fix": "Either add a Part for applications under ss 15A(1) and 15C(1), or state in para 1.3 that the practice direction does not apply to them.",
+  "model": "`CPR/PD/PDDirectorsDisqualification/Applications.lean`: `CompensationApplication`, `PDPart.addressesCompensation`, `compensation_parts`, `inScope`.",
+  "after": [
+   "The Rules of 2016 set the same periods as paras 4.3, 8.4 and 8.6: a first hearing not less than 8 weeks from the date of issue (r 8(1)), 28 days from service of the claim form for the evidence of the party served (r 7(1)) and 14 days for evidence in reply (r 7(3)). Rule 3(5), as substituted by S.I. 2017/369, applies “Rule 12.49 (appeals and reviews of court orders in corporate insolvency)” of the Insolvency (England and Wales) Rules 2016. The rule of the 2016 Rules with that heading is r 12.59; see the entry for [para 32.1](#pddisqualification-para32-1)."
+  ]
+ },
+ {
+  "id": "pddevolution-gwa1998",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD paras 1, 3.1, 3.3 to 3.5, 6.2, 7.1, 10.3(1)(d), 16.1, 19.3, 20, Annex 1 and footnote 3",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Devolution Issues PD relies on Schedule 8 to the Government of Wales Act 1998, repealed in 2007, not Schedule 9 to the 2006 Act",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "‘the GWA’ means the Government of Wales Act [-1998-]{+2006+}",
+     "‘devolution issue’ has the same meaning as in paragraph 1, schedule [-8-]{+9+} to the GWA; paragraph 1, schedule 10 to the NIA; and paragraph 1, schedule 6 of the SA",
+     "3.3 (1) … (paragraph 5, schedule [-8-]{+9+} to the GWA.) If they do take part, they may require the court to refer the devolution issue to the Judicial Committee (paragraph [-30-]{+29+}, schedule [-8-]{+9+} to the GWA)³.",
+     "3.5 A court may take into account additional expense which the court considers that a party has incurred as a result of the participation of the Attorney General or the Assembly in deciding any question as to costs (paragraph [-35-]{+31+}, schedule [-8-]{+9+} to the GWA)."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Government of Wales Act 2006, Sch 9 paras 29(1) and 30(1) (legislation.gov.uk, up to date to 16 December 2026)",
+    "lines": [
+     "29 (1) The relevant officer may require any court or tribunal to refer to the Supreme Court any devolution issue which has arisen in any proceedings before it to which that person is a party.",
+     "30 (1) The Attorney General or the Counsel General may refer to the Supreme Court any devolution issue which is not the subject of proceedings."
+    ]
+   }
+  ],
+  "why": [
+   "On legislation.gov.uk, Schedule 8 to the Government of Wales Act 1998 is shown as repealed by the Government of Wales Act 2006, ss 161 and 163 and Sch 12, with effect immediately after the election held on 3 May 2007. Devolution issues about Wales are defined and governed by Schedule 9 to the 2006 Act, in force from the same time.",
+   "Paragraphs 1, 2 and 5 to 11 of Schedule 9 deal with the same matters as the paragraphs of Schedule 8 that the practice direction cites under those numbers. The general provisions have other numbers. The power to require a reference is para 29 of Schedule 9 (para 30 of Schedule 8). The power to refer an issue that is not the subject of proceedings is para 30 (para 31 of Schedule 8, cited in footnote 3). The costs provision is para 31 (para 35 of Schedule 8). Schedule 9 ends at para 33, so the “paragraph 35” of para 3.5 does not exist in it. The “paragraph 30” printed in para 3.3(1) and in forms DI 2 and DI 3 is, in Schedule 9, the power to refer an issue that is not the subject of proceedings.",
+   "Paras 10.3(1)(d), 16.1, 19.3(1) and 20(1) require the reference or the party to give “the relevant provisions of the GWA”, and forms DI 1 to DI 4 and the skeleton reference in Annex 1 name “the Government of Wales Act 1998”. A party or court that follows the text cites a repealed Act. PD 54A para 4.8(1) (page footer “Updated: Saturday, 6 April 2024”) defines “devolution issue” by “paragraph 1, Schedule 9 to the Government of Wales Act 2006”."
+  ],
+  "fix": "Define “the GWA” as the Government of Wales Act 2006 and, for each reference to schedule 8, substitute schedule 9. For “paragraph 30” (para 3.3(1) and forms DI 2 and DI 3) substitute “paragraph 29”; for “Paragraph 31” (footnote 3) substitute “Paragraph 30”; for “paragraph 35” (para 3.5) substitute “paragraph 31”. In Annex 1, for “Government of Wales Act 1998” substitute “Government of Wales Act 2006” in each place.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: `cited`, `inForce`, `wales_part2_numbers_unchanged`, `wales_general_numbers_changed`, `numbers_point_to_other_provisions`."
+ },
+ {
+  "id": "pddevolution-assembly",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD paras 1, 3.3(1), 3.5, 7.1 to 7.10, 8.1 to 8.3, 10.1, 10.3(5) and Annexes 1 and 2",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Devolution Issues PD gives notice and the right to require a reference to “the Assembly”; the 2006 Act names the Counsel General",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "‘the Assembly’ means the National Assembly for Wales or Cynulliad Cenedlaethol Cymru",
+     "7.1 If a court determines that a devolution issue arises in the proceedings, it must order a devolution issue notice substantially in the form numbered ‘DI 1’ in Annex 1 to be given to the Attorney General and the [-Assembly-]{+Counsel General+} unless they are already a party to the proceedings (paragraph 5(1), schedule 8 to the GWA)."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Government of Wales Act 2006, Sch 9 para 5(1) (legislation.gov.uk, up to date to 16 December 2026)",
+    "lines": [
+     "5 (1) A court or tribunal must order notice of any devolution issue which arises in any proceedings before it to be given to the Attorney General and the Counsel General (unless a party to the proceedings)."
+    ]
+   }
+  ],
+  "why": [
+   "Under para 5(1) of Schedule 9 to the Government of Wales Act 2006 notice goes to the Attorney General and the Counsel General, and under para 29 the Attorney General or the Counsel General may require a reference. Neither paragraph gives a right to the Assembly. Para 5(1) of Schedule 8 to the 1998 Act, as enacted, required notice to “the Attorney General and the Assembly”.",
+   "The body that para 1 defines as “the Assembly” has been Senedd Cymru, or the Welsh Parliament, since 6 May 2020 (s 1 of the 2006 Act, as amended by the Senedd and Elections (Wales) Act 2020). The Counsel General is the Counsel General to the Welsh Government (s 45(1)(c)). Annex 2 item (1) calls the office “the Counsel General to the National Assembly for Wales”.",
+   "Para 7.7 already sends the notice by fax and post to “the Counsel General for the Assembly”. Forms DI 1 to DI 3 are addressed to, or signed on behalf of, the “National Assembly for Wales”, and paras 7.5, 7.10, 8.1 to 8.3, 10.1 and 10.3(5)(c) give the Assembly the steps that the Act gives to the Counsel General."
+  ],
+  "fix": "Where “the Assembly” is the person notified, the person who may take part or the person who may require a reference, substitute “the Counsel General”, and amend forms DI 1 to DI 3 and Annex 2 item (1) to match. In para 7.7, for “the Counsel General for the Assembly” substitute “the Counsel General”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: `notifiedAsPrinted`, `notifiedUnderAct`, `assembly_not_notified_under_2006_act`."
+ },
+ {
+  "id": "pddevolution-judicial-committee",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD paras 1, 3.3(1), 3.4(5) and (6), 8.3, 10.1, 10.2 and forms DI 2 to DI 4",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Devolution Issues PD sends references and appeals to the Judicial Committee; under the Acts they go to the Supreme Court",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "(5) The Court of Appeal may refer a devolution issue to the [-Judicial Committee-]{+Supreme Court+}, unless the devolution issue was referred to it by another court (paragraph 10, schedule 8 to the GWA; paragraph 19, schedule 10 to the NIA; paragraph 22, schedule 6 to the SA).",
+     "(6) An appeal against the determination of a devolution issue by the High Court or the Court of Appeal on a reference lies to the [-Judicial Committee-]{+Supreme Court+} with the [-leave-]{+permission+} of the court concerned, or, failing such [-leave-]{+permission+}, with [-special leave of the Judicial Committee-]{+permission of the Supreme Court+} (paragraph 11, schedule 8 to the GWA; paragraph 20, schedule 10 to the NIA; paragraph 23, schedule 6 to the SA).",
+     "10.2 If the Court of Appeal decides to refer the devolution issue to the Judicial Committee:",
+     "(1) it will follow the procedure in the Judicial Committee (Devolution Issues) Rules Order 1999; and"
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Government of Wales Act 2006, Sch 9 paras 10 and 11 (legislation.gov.uk, up to date to 16 December 2026)",
+    "lines": [
+     "10 The Court of Appeal may refer any devolution issue which arises in proceedings before it (otherwise than on a reference under paragraph 7, 8 or 9) to the Supreme Court.",
+     "11 An appeal against a determination of a devolution issue by the High Court or the Court of Appeal on a reference under paragraph 6, 7, 8 or 9 lies to the Supreme Court but only— (a) with permission of the court from which the appeal lies, or (b) failing such permission, with permission of the Supreme Court."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "Supreme Court Rules 2024 (S.I. 2024/949), r 44(1)(c) (legislation.gov.uk, as made)",
+    "lines": [
+     "(c) any direct references under paragraph 33 or 34 of Schedule 6 to the Scotland Act 1998, paragraph 33 or 34 of Schedule 10 to the Northern Ireland Act 1998 or paragraph 29 or 30 of Schedule 9 to the Government of Wales Act 2006."
+    ]
+   }
+  ],
+  "why": [
+   "In Schedule 10 to the Northern Ireland Act 1998 (paras 16, 19, 20 and 33) and Schedule 6 to the Scotland Act 1998 (paras 19, 22, 23 and 33), “Supreme Court” was substituted on 1 October 2009 by the Constitutional Reform Act 2005, s 40 and Sch 9 (S.I. 2009/1604). Schedule 9 to the Government of Wales Act 2006 names the Supreme Court in paras 10, 11 and 29. Under each Act the appeal from a court in England and Wales lies with “permission” (Sch 9 para 11, Sch 10 para 20, Sch 6 para 23); none of those paragraphs uses “leave” or “special leave”. Paras 39 and 40 of Schedule 10 to the Northern Ireland Act, on bail pending a reference or appeal from the Court of Appeal in Northern Ireland, still refer to an application for “leave” and for “special leave”.",
+   "The Judicial Committee (Devolution Issues) Rules Order 1999 (S.I. 1999/665) was made under para 34(1)(c) of Schedule 8 to the 1998 Act, s 103(3)(c) of the Scotland Act 1998 and s 82(3)(c) of the Northern Ireland Act 1998. legislation.gov.uk carries it only as made and does not show whether it has been revoked. References to the Supreme Court are within r 44 of the Supreme Court Rules 2024, which is headed “Devolution jurisdiction and compatibility issues and questions”.",
+   "A court that follows para 10.1(1) or 10.2(1) applies the rules of a tribunal that does not hear the reference. Form DI 4 offers “Judicial Committee of the Privy Council” as a court to which the issue is referred, and forms DI 2 and DI 3 require a reference to it."
+  ],
+  "fix": "For “the Judicial Committee” substitute “the Supreme Court” throughout, including forms DI 2 to DI 4, and omit the definition of “the Judicial Committee” in para 1. In para 3.4(6), for “leave” and “special leave” substitute “permission”. In paras 10.1(1) and 10.2(1), for the Judicial Committee (Devolution Issues) Rules Order 1999 substitute the Supreme Court Rules 2024.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: `referTo`, `Destination.underActs`, `appealLies`, `requiredReference`."
+ },
+ {
+  "id": "pddevolution-para3-2",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD para 3.2 and footnotes 1 and 2",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Devolution Issues PD para 3.2: “Community law” no longer limits devolved powers; footnote 1 cites the Sixth Protocol",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "3.2 Broadly a devolution issue will involve a question whether a devolved body has acted or proposes to act within its powers (which includes not acting incompatibly with Convention rights¹[- and Community law²-]) or has failed to comply with a duty imposed on it. Reference should be made to the Acts where ‘devolution issue’ is defined."
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk, footnote 1",
+    "lines": [
+     "The rights and fundamental freedoms set out in – (a) Articles 2 to 12 and 14 of the European Convention on Human Rights (‘ECHR’), (b) Articles 1 to 3 of the First Protocol (agreed at Paris on 20th March 1952), and (c) [-Articles 1 and 2 of the Sixth Protocol (agreed at Strasbourg on 11th May 1994)-]{+Article 1 of the Thirteenth Protocol+}, as read with Articles 16 [-and-]{+to+} 18 of the ECHR (Section 1 Human Rights Act 1998; [-s. 107(1) and (5) GWA-]{+ss. 81(1) and 108A(2)(e) of the Government of Wales Act 2006+}; sections 6(2); 24(1) and 98(1) NIA; sections 29(2); 57(2) and 126 (1) SA)."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Human Rights Act 1998, s 1(1) (legislation.gov.uk)",
+    "lines": [
+     "(1) In this Act “the Convention rights” means the rights and fundamental freedoms set out in—",
+     "(a) Articles 2 to 12 and 14 of the Convention,",
+     "(b) Articles 1 to 3 of the First Protocol, and",
+     "(c) Article 1 of the Thirteenth Protocol,",
+     "as read with Articles 16 to 18 of the Convention."
+    ]
+   }
+  ],
+  "why": [
+   "Section 1(1)(c) of the Human Rights Act 1998 has referred to Article 1 of the Thirteenth Protocol since 22 June 2004 (S.I. 2004/1574, art 2(1)), and the rights are read with Articles 16 to 18. Footnote 1 gives the Sixth Protocol and “Articles 16 and 18”. Section 1(1) as enacted had “Articles 1 and 2 of the Sixth Protocol, as read with Articles 16 to 18 of the Convention”, so “Articles 16 and 18” matched the Act at no time. The date the footnote gives for the Sixth Protocol, 11th May 1994, is the date that s 21(1) as enacted gives for the Eleventh Protocol; s 21(1) as enacted gives 28th April 1983 for the Sixth Protocol.",
+   "The limit by reference to Community law is no longer in the three Acts. In the Government of Wales Act 2006, s 80(8) was omitted, and words after “Convention rights” in s 108A(2)(e) were omitted, on 31 March 2022 by S.I. 2022/357. In the Scotland Act 1998, words after “Convention rights” in s 29(2)(d) were omitted on the same date by the same Regulations, s 57(2) is limited to the Convention rights, and s 126(9), which footnote 2 cites, was omitted on 31 December 2020 by the European Union (Withdrawal) Act 2018, Sch 3. In the Northern Ireland Act 1998, s 6(2)(d) was omitted on 31 March 2022 by S.I. 2022/357, s 24(1)(b) is omitted, ss 6(2)(ca) and 24(1)(aa) refer to Article 2(1) of the Windsor Framework, and words were omitted from s 98(1) on 31 December 2020 by the European Union (Withdrawal) Act 2018, Sch 3 para 59(a). Sections 6(2)(c) and 98(1) still provide for the Convention rights, so footnote 1’s citations of them hold and footnote 2’s do not. Words have been omitted from the definition of “devolution issue” in para 1 of Schedule 10 to the Northern Ireland Act and para 1 of Schedule 6 to the Scotland Act by the same enactments.",
+   "The provisions of the 1998 Act cited in the footnotes are repealed. legislation.gov.uk shows ss 106 to 124 as repealed by the Government of Wales Act 2006, and the definition of “Community law” in s 155(1) as repealed by Sch 12 to that Act. The Convention rights limit is in s 81(1) of the 2006 Act for the Welsh Ministers and in s 108A(2)(e) for Acts of the Senedd."
+  ],
+  "fix": "In para 3.2 omit “and Community law” and footnote 2. In footnote 1, for “Articles 1 and 2 of the Sixth Protocol (agreed at Strasbourg on 11th May 1994)” substitute “Article 1 of the Thirteenth Protocol”, for “Articles 16 and 18” substitute “Articles 16 to 18”, and for “s. 107(1) and (5) GWA” substitute a reference to ss 81(1) and 108A(2)(e) of the Government of Wales Act 2006.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: module docstring."
+ },
+ {
+  "id": "pddevolution-para10-3-6",
+  "aud": "committee",
+  "group": "anomalies",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD para 10.3(5) and (6)",
+  "cat": "A3",
+  "conf": "medium: the words “on whom a copy of the reference is served” point to the day of service, and the readings differ by a few days",
+  "title": "Devolution Issues PD para 10.3(6): “within 21 days” to say whether a person wishes to be heard, with no event from which time runs",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "(5) at the same time as the reference is transmitted to the court receiving the reference a copy of the reference will be sent by first class post to:",
+     "(6) each person on whom a copy of the reference is served must within 21 days{+ after the copy is served on that person+} notify the court to which the reference is transmitted and the other persons on whom the reference is served whether they wish to be heard on the reference;"
+    ]
+   }
+  ],
+  "why": [
+   "Para 10.3(6) gives a period of 21 days and does not say whether it runs from the making of the reference, the sending of the copy or its service. Para 10.3(5) says that the copy “will be sent by first class post”; para 10.3(6) speaks of a person on whom it “is served”.",
+   "The readings give different last days. Where the copies are posted on Thursday 7 January 2027 and the period runs from deemed service under r 6.26 (the second day after posting if that is a business day, and otherwise the next business day), the copy is served on Monday 11 January and the period ends on Monday 1 February 2027. If the period runs from posting, it ends on Thursday 28 January 2027. For a copy sent by first class post the first reading always gives a last day at least two days later than the second. Rule 6.26 is a rule of the CPR. The practice direction also covers references in criminal proceedings and by tribunals, and gives no rule of its own for the day of service."
+  ],
+  "fix": "In para 10.3(6), after “within 21 days” insert the event from which the period runs, for example “after the copy is served on that person” or “after the date on which the copy was sent”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: `wishToBeHeardInTime`, `lastDayToNotify`, `copyDeemedServed`, `lastDayToNotifyFromSending`, `service_reading_is_later` and the dated example."
+ },
+ {
+  "id": "pddevolution-para13",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD para 13",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Devolution Issues PD para 13 promises the Attorney General’s consent under Crown Proceedings Act 1947 s 19, repealed in 2005",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "[-Crown Proceedings Act 1947 (Section 19)-]",
+     "[-13 Where the court has determined that a devolution issue arises, the Attorney General will give any necessary consent to:-]",
+     "[-(1) the proceedings being transferred to The Law Courts, Cathays Park, Cardiff, CF 10 3PG, or to such other district registry as shall (exceptionally) be directed by the court; and-]",
+     "[-(2) to the trial taking place at Cardiff or at such other trial location as shall (exceptionally) be directed by the court.-]"
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Crown Proceedings Act 1947, s 19 (legislation.gov.uk)",
+    "lines": [
+     "19 Venue and related matters.",
+     ". . . ."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "Civil Procedure (Modification of Crown Proceedings Act 1947) Order 2005 (S.I. 2005/2712), Sch 1 para 3 (legislation.gov.uk, as made)",
+    "lines": [
+     "3. Section 19 is repealed."
+    ]
+   }
+  ],
+  "why": [
+   "Section 19 of the Crown Proceedings Act 1947 was repealed on 1 October 2005 by S.I. 2005/2712, art 2 and Sch 1 para 3. legislation.gov.uk shows the heading “Venue and related matters” with the text omitted. No consent of the Attorney General under that section can be “necessary” for a transfer to Cardiff or for a trial there, so para 13 has had nothing to act on since that date."
+  ],
+  "fix": "Omit para 13, its heading and the corresponding line of the contents table, and in para 4 for “Paragraphs 5 to 13” substitute “Paragraphs 5 to 12”.",
+  "history": "On the s 19 page of legislation.gov.uk the annotation to the omitted text begins “S. 16 repealed (1.10.2005)” and cites S.I. 2005/2712, Sch 1 para 3, which repeals s 19.",
+  "model": "`CPR/PD/PDDevolutionIssues/Proceedings.lean`: `section19Repealed`, `section19InForce`, `section19_not_in_force`, `consentWillBeGiven`, `no_consent_after_repeal`."
+ },
+ {
+  "id": "pddevolution-para14-1",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD para 14.1",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Devolution Issues PD para 14.1 cites Practice Direction 54D for where judicial review claims are started; that is PD 54C",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "14.1 Practice Direction [-54D-]{+54C+} contains provisions about where judicial review proceedings may be started in the Administrative Court."
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "PD 54C paras 2.1 and 2.5(h) (justice.gov.uk page part54/pd_part54d, footer “Updated: Thursday, 27 May 2021”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "2.1 Save where the proceedings are within any of the excepted classes of claim set out in paragraph 3.1 below, proceedings should be commenced at the Administrative Court office for the region with which the claim is most closely connected, having regard to the subject matter of the claim, the location of the claimant, or the defendant, or otherwise: see further below, at paragraph 2.5.",
+     "(h) whether the claim raises devolution issues and for that reason whether it should more appropriately be determined in London or Cardiff; and"
+    ]
+   }
+  ],
+  "why": [
+   "The practice direction on where claims in the Administrative Court are started is Practice Direction 54C, headed “PRACTICE DIRECTION 54C – ADMINISTRATIVE COURT (VENUE)”. Practice Direction 54D is headed “PRACTICE DIRECTION 54D – PLANNING COURT CLAIMS AND APPEALS TO THE PLANNING COURT” and has no general provision about where judicial review proceedings are started. PD 54A para 2.1(3) (page footer “Updated: Saturday, 6 April 2024”) says: “Practice Direction 54C contains provisions about where a claim for judicial review may be started, administered and heard.” The note to [r 30.6](#r30-6-pd54d) has the same reference."
+  ],
+  "fix": "In para 14.1, for “Practice Direction 54D” substitute “Practice Direction 54C”.",
+  "justice": "The justice.gov.uk page that serves PD 54C has an address ending “pd_part54d”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Proceedings.lean`: `para14_1Cites`, `whereStartedIsIn`, `para14_1_names_another_pd` and the example for a claim most closely connected with Wales."
+ },
+ {
+  "id": "pddevolution-para15",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD paras 1, 4 and 15.1 to 15.8 and footnotes 12 to 14",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Devolution Issues PD paras 1 and 15 apply the Family Proceedings Rules 1991, replaced in 2011, and do not mention the family court",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "‘the FPR’ means the Family Proceedings Rules 1991",
+     "‘the FPC’ means the Family Proceedings Courts (Children Act 1989) Rules 1991",
+     "Family proceedings in the magistrates’ courts and the High Court",
+     "15.2 If the FPR apply, the court will comply with rule 10.21.¹²",
+     "15.3 If Part IV of the FPR applies, the court will comply with rule 4.23.¹³",
+     "15.4 If the FPC apply, the court will comply with Rules 23 and 33A¹⁴."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "Family Procedure Rules 2010 (S.I. 2010/2955), Explanatory Note (legislation.gov.uk, as made)",
+    "lines": [
+     "These rules provide a new code of procedure for family proceedings in the High Court, county courts and magistrates’ courts, and replace existing rules of court for family proceedings. The principal rules being replaced are the Family Proceedings Rules 1991, the Family Procedure (Adoption) Rules 2005 and, in so far as they relate to family proceedings, the Family Proceedings Courts (Children Act 1989) Rules 1991, …"
+    ]
+   }
+  ],
+  "why": [
+   "The Family Procedure Rules 2010 (S.I. 2010/2955) came into force on 6 April 2011 and replaced the Family Proceedings Rules 1991 and, for family proceedings, the Family Proceedings Courts (Children Act 1989) Rules 1991. Paras 15.2 to 15.5 direct the court to comply with provisions of the 1991 instruments (rr 10.21 and 4.23 and Appendix 3 of the first; rr 23 and 33A and Schedule 2 of the second). Footnotes 12 to 14 set out rr 10.21, 4.23 and 23, with their references to the guardian ad litem and the Legal Aid Board.",
+   "In the 2010 Rules, r 29.1 deals with a party’s home address and contact details, the subject of the former r 10.21, and r 12.73 deals with the communication of information relating to proceedings held in private, the subject of the former r 4.23.",
+   "The family court was established on 22 April 2014 (s 31A of the Matrimonial and Family Proceedings Act 1984, inserted by the Crime and Courts Act 2013, s 17(3)). The heading above para 15 names “the magistrates’ courts and the High Court”, and the list of courts in para 4, which fixes the proceedings to which paras 5 to 13 apply, does not include the family court."
+  ],
+  "fix": "Define “the FPR” as the Family Procedure Rules 2010 and omit the definition of “the FPC”. In paras 15.2 to 15.5 and footnotes 12 to 14, substitute the corresponding provisions of the 2010 Rules. Add the family court to para 4 and to the heading above para 15.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: `Court.partIIApplies`."
+ },
+ {
+  "id": "pddevolution-para16-2",
+  "aud": "committee",
+  "group": "anomalies",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD para 16.2",
+  "cat": "A3",
+  "conf": "medium: a court is likely to treat the claim form or the claimant’s written evidence as the place for a Part 8 claimant’s facts",
+  "title": "Devolution Issues PD para 16.2 puts a claimant’s facts in “the particulars of claim”, which a Part 8 claimant does not have",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "16.1 A party wishing to raise a devolution issue must specify in the claim form, or if he is a defendant, in the defence (or written evidence filed with the acknowledgement of service in a Part 8 claim) that the claim raises a devolution issue and the relevant provisions of the GWA.",
+     "16.2 The particulars of claim{+ (or, in a Part 8 claim, the claim form or the written evidence filed with it)+} or defence if the devolution issue is raised by the defendant (or written evidence filed with the acknowledgement of service in a Part 8 claim) must contain the facts and circumstances and points of law on the basis of which it is alleged that a devolution issue arises in sufficient detail to enable the court to determine whether a devolution issue arises in the proceedings."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "CPR r 16.1 (legislation.gov.uk, up to date to 22 December 2026)",
+    "lines": [
+     "16.1 This Part does not apply where the claimant uses the procedure set out in Part 8 (alternative procedure for claims)."
+    ]
+   }
+  ],
+  "why": [
+   "Para 16.2 requires the facts, circumstances and points of law to be in “the particulars of claim”, or in the defence where the defendant raises the issue. The words in brackets give a Part 8 defendant the written evidence filed with the acknowledgment of service. Part 16, which provides for particulars of claim, does not apply to a Part 8 claim (r 16.1). A Part 8 claimant files written evidence with the claim form (r 8.5(1)) and may rely on the matters set out in the claim form as evidence where a statement of truth verifies it (r 8.5(7)). Para 16.2 names no document for that claimant.",
+   "Para 16.1 does cover both parties: the claimant specifies the issue “in the claim form”. The gap is in para 16.2 only, and it matters for para 16.4, under which a party who “fails to specify in the appropriate document” needs the court’s permission to raise the issue later."
+  ],
+  "fix": "In para 16.2, after “The particulars of claim” insert “(or, in a Part 8 claim, the claim form or the written evidence filed with it)”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Proceedings.lean`: `specifyingDocument`, `factsDocument`, `part8_claimant_has_no_document`."
+ },
+ {
+  "id": "pddevolution-para19-3",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD paras 19.3 to 19.5",
+  "cat": "A2",
+  "conf": "medium: para 19 covers both Divisions of the Court of Appeal, and the documents used in criminal appeals are outside the CPR",
+  "title": "Devolution Issues PD paras 19.3–19.5: “application notice”, “notice of motion” and “leave”; Part 52 has the appellant’s notice",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "19.3 Where an application for permission to appeal is made, or an appeal is brought where permission is not needed, the appellant must specify in the application notice (or the notice of appeal or notice of motion as the case may be):",
+     "19.4 An appellant may not seek to raise a devolution issue without the permission of the court after he has filed an application notice; or a notice of appeal or notice of motion (if no application notice).",
+     "19.5 Where permission to appeal is sought and a party to the appeal wishes to raise a devolution issue which was not raised in the lower court, the court will determine if a devolution issue arises before deciding whether to grant [-leave-]{+permission+} to appeal."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "CPR r 52.12(1) (legislation.gov.uk, up to date to 22 December 2026)",
+    "lines": [
+     "52.12.—(1) Where the appellant seeks permission from the appeal court, it must be requested in the appellant’s notice."
+    ]
+   }
+  ],
+  "why": [
+   "In a civil appeal, permission from the appeal court is requested in the appellant’s notice (r 52.12(1)). Paras 19.3 and 19.4 name an “application notice”, a “notice of appeal” and a “notice of motion”, and do not name the appellant’s notice. Para 19.5 uses “leave to appeal” in a sentence that begins “Where permission to appeal is sought”.",
+   "Para 19 also applies to appeals to the Criminal Division (para 19.1), which Part 52 does not govern, and the three documents may have been listed to cover both Divisions. For an appeal to the Civil Division the document is the appellant’s notice."
+  ],
+  "fix": "In paras 19.3 and 19.4, name the appellant’s notice as the document for an appeal to the Civil Division. In para 19.5, for “leave to appeal” substitute “permission to appeal”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Proceedings.lean`: `AppealNotice`, `AppealNotice.compliesPara19`, `issueDecidedBeforePermission`."
+ },
+ {
+  "id": "pddevolution-annex2",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD Annex 2 and footnote 10",
+  "cat": "A2",
+  "conf": "high for the numbering and for footnote 10; medium for the Attorney General’s address, which GOV.UK gives as a correspondence address",
+  "title": "Devolution Issues PD Annex 2 has no item (3) and lacks the addresses footnote 10 says it shows; item (2) differs from GOV.UK",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk, Annex 2",
+    "lines": [
+     "(1) Notices to the National Assembly for Wales (Cynulliad Cenedlaethol Cymru) must be sent to the Counsel General to the National Assembly for Wales, Crown Buildings, Cathays Park, Cardiff CF99 1NA. Fax number: (01222) 826798.",
+     "(2) Notices to the Attorney General must be sent to the Attorney General’s Offices at 5-8 The Sanctuary, London SW1P 3JS. Fax number 020 7271 2432.",
+     "EXPLANATORY NOTE",
+     "(4) The addresses and fax numbers above are the best information available. However it is possible that these (particularly the fax numbers and address for Notices to the Assembly) may change. It would therefore be advisable to confirm the numbers before sending information."
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk, footnote 10 (to para 10.3(4)(c))",
+    "lines": [
+     "See Annex 2 for the relevant addresses. It shows The Law Courts, Cathays Park, Cardiff, CF10 3PG and the Royal Courts of Justice, Strand, London WC2A 2LL as alternative addresses for transmitting documents to the Administrative Court Office. If the order is transmitted to Cardiff, the additional copy will be forwarded by the Cardiff Office to the Administrative Court Office in London."
+    ]
+   }
+  ],
+  "why": [
+   "Annex 2 numbers its items (1), (2) and (4). Footnote 10 says that Annex 2 shows the Cardiff and London addresses for sending documents to the Administrative Court Office. Annex 2 gives neither address, so a court sending a reference to the High Court under para 10.3(4)(c) is not told where to send it. The Welsh text has an item (3) with the two addresses (see [the Welsh text](#pddevolution-welsh-text)).",
+   "Item (2) gives the Attorney General’s Office as “5-8 The Sanctuary, London SW1P 3JS”. The Attorney General’s Office page on GOV.UK, as served on 22 December 2026, gives the correspondence address “Attorney General’s Office 102 Petty France London SW1H 9EA”. Para 7.7(1) requires the devolution issue notice to be faxed to the Attorney General’s Office and to the Counsel General on the date of the notice, and footnote 7 sends the court to Annex 2 for the numbers."
+  ],
+  "fix": "Insert an item (3) with the London and Cardiff addresses of the Administrative Court Office, or renumber item (4) and amend footnote 10. Replace the Attorney General’s address in item (2) with the current address.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: module docstring."
+ },
+ {
+  "id": "pddevolution-contents",
+  "aud": "committee",
+  "group": "contents",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD contents table and heading above para 16",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Devolution Issues PD contents table has “Civil proceedings in the County Courts and the High Court”; the body has “County Court”",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk, contents table",
+    "lines": [
+     "Civil proceedings in the County [-Courts-]{+Court+} and the High Court"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk, heading above para 16",
+    "lines": [
+     "Civil proceedings in the County Court and the High Court"
+    ]
+   }
+  ],
+  "why": [
+   "The heading above para 16 reads “Civil proceedings in the County Court and the High Court”, and paras 3.4(3), 4, 10.3(4)(a) and 16.3 use the singular. The contents table has the plural."
+  ],
+  "fix": "In the contents table, for “County Courts” substitute “County Court”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: module docstring."
+ },
+ {
+  "id": "pddevolution-slips",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD paras 1, 3.3(1), 7.5, 13, 16.1 and 16.2, forms DI 3 and DI 4 and footnotes 3 and 14",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Devolution Issues PD: “blocktextgraph 30” in form DI 3; “a devolution issues” in para 7.5; unmatched bracket in form DI 4",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "The [ Attorney General ] [ National Assembly for Wales ] gives notice that the devolution issue, which has been raised in the above case and to which [ he ] [ it ] is a party, must be referred to the Judicial Committee of the Privy Council under [-blocktextgraph-]{+paragraph+} 30 of Schedule 8 to the Government of Wales Act 1998.",
+     "7.5 The devolution issue notice will specify a date as the date by which the Attorney General or the Assembly must notify the court of any intention to take part as a party to the proceedings, so far as they relate to a devolution [-issues-]{+issue+}. …",
+     "It is further ordered that the proceedings be stayed until the [ High Court ] [ Court of Appeal ] {+[ +}Judicial Committee of the Privy Council ] determine the devolution issue[s] or until further order.",
+     "(1) the proceedings being transferred to The Law Courts, Cathays Park, Cardiff, [-CF 10-]{+CF10+} 3PG, or to such other district registry as shall (exceptionally) be directed by the court; and",
+     "(2) [-to -]the trial taking place at Cardiff or at such other trial location as shall (exceptionally) be directed by the court.",
+     "‘devolution issue’ has the same meaning as in paragraph 1, schedule 8 to the GWA; paragraph 1, schedule 10 to the NIA; and paragraph 1, schedule 6 [-of-]{+to+} the SA",
+     "16.1 … in the defence (or written evidence filed with the [-acknowledgement-]{+acknowledgment+} of service in a Part 8 claim) …",
+     "… where the defendant has been acquitted in a trial on [-indictment.Paragraph-]{+indictment. Paragraph+} 31, schedule 8 to the GWA, allows the Attorney General and Assembly to refer to the Judicial Committee any devolution issue which is not the subject of proceedings. …",
+     "… who is appointed under any enactment to perform his [-functions.Rule-]{+functions. Rule+} 33A states: (1) Nothing in these Rules shall be construed as requiring any party to reveal …",
+     "… if they are not already a party (paragraph 5, schedule 8 to the [-GWA.)-]{+GWA).+} If they do take part, …"
+    ]
+   }
+  ],
+  "why": [
+   "Form DI 3 prints “blocktextgraph 30”; form DI 2 has “paragraph 30” in the same phrase. Para 7.5 has the plural “issues” after “a”. In the last sentence of form DI 4 the third alternative has a closing bracket and no opening one; the same three alternatives are bracketed in the sentence before it.",
+   "In para 13 the introductory words end “consent to:” and item (2) begins “to the trial”, so “to” is read twice; item (1) prints the Cardiff postcode as “CF 10 3PG”, and footnote 10 prints it as “CF10 3PG”. Para 1 has “schedule 6 of the SA” after “schedule 8 to the GWA” and “schedule 10 to the NIA”. Paras 16.1 and 16.2 spell “acknowledgement of service”; the rules spell it “acknowledgment” (r 8.5(3)). In footnote 3, and again in footnote 14 before “Rule 33A states”, two sentences run together without a space. In para 3.3(1) the full stop that ends the sentence is inside the closing bracket."
+  ],
+  "fix": "In form DI 3, for “blocktextgraph” substitute “paragraph”. In para 7.5, for “issues” substitute “issue”. In form DI 4, insert “[” before “Judicial Committee of the Privy Council ] determine”. In para 13(1), for “CF 10” substitute “CF10”; in para 13(2), omit the first “to”. In para 1, for “schedule 6 of” substitute “schedule 6 to”. In paras 16.1 and 16.2, for “acknowledgement” substitute “acknowledgment”. In footnote 3, insert a space after “indictment.”; in footnote 14, insert a space after “functions.”. In para 3.3(1), for “GWA.)” substitute “GWA).”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: module docstring."
+ },
+ {
+  "id": "pddevolution-welsh-text",
+  "aud": "committee",
+  "group": "anomalies",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD Welsh text, para 14.1, headings above paras 15 and 16, Annex 2, footnote 10 and forms DI 2 and DI 3",
+  "cat": "A3",
+  "conf": "medium-high: each difference is in a number, a name or an address that reads the same in both languages",
+  "title": "Devolution Issues PD: the Welsh text differs from the English text in para 14.1, Annex 2, footnote 10 and forms DI 2 and DI 3",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Welsh text of the Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues_welsh, headed “CYFARWYDDYD YMARFER”, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "14.1 Mae’r Cyfarwyddyd Ymarfer sy’n ategu Rhan 5 (adolygiad barnwrol) yn cynnwys darpariaethau ynglyn â pha bryd y gellir dwyn achos adolygiad barnwrol yn y Llys Gweinyddol yng Nghymru.",
+     "(2) Rhaid anfon hysbysiadau at y Twrnai Cyffredinol i Siambrau’r Twrnai Cyffredinol, 9 Buckingham Gate, Llundain, SW1E 6JP. Rhif ffacs 0171 271 2433.",
+     "(3) Gellir anfon cyfeirio i Swyddfa’r Goron o dan baragraff 14.2 y Cyfarwyddyd Ymarfer i Swyddfa’r Goron, Llysoedd Barn Brenhinol, Strand, Llundain WC2A 2LL; neu i’r Llysoedd Barn, Parc Cathays, Caerdydd, CF10 3PG (2 gopi).",
+     "10. Gweler Atodiad 2 am y cyfeiriadau perthnasol. Dengys y Llysoedd Barn, Parc Cathays, Caerdydd CF10 3PG a’r Llysoedd Barn Brenhinol, Strand, Llundain WC2A 2LL fel cyfeiriadau eraill ar gyfer trosglwyddo dogfennau i Swyddfa’r Goron. …"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "14.1 Practice Direction 54D contains provisions about where judicial review proceedings may be started in the Administrative Court.",
+     "(2) Notices to the Attorney General must be sent to the Attorney General’s Offices at 5-8 The Sanctuary, London SW1P 3JS. Fax number 020 7271 2432.",
+     "See Annex 2 for the relevant addresses. It shows The Law Courts, Cathays Park, Cardiff, CF10 3PG and the Royal Courts of Justice, Strand, London WC2A 2LL as alternative addresses for transmitting documents to the Administrative Court Office. …"
+    ]
+   }
+  ],
+  "why": [
+   "The two texts have the same 64 numbered paragraphs and the same 14 footnotes, and the statute and paragraph numbers in the body agree except in para 14.1. They differ in the following places.",
+   "Para 14.1. The English text refers to “Practice Direction 54D” and to proceedings started “in the Administrative Court”. The Welsh text refers to the practice direction supplementing “Rhan 5 (adolygiad barnwrol)”, that is Part 5, and to “y Llys Gweinyddol yng Nghymru”, the Administrative Court in Wales. Judicial review is in Part 54.",
+   "Annex 2. The Welsh text has an item (3), which the English text lacks. It says that a reference “o dan baragraff 14.2” may be sent to “Swyddfa’r Goron” at the Royal Courts of Justice, Strand, London WC2A 2LL or at the Law Courts, Cathays Park, Cardiff CF10 3PG. Neither text has a para 14.2. Item (2) gives the Attorney General’s address as “9 Buckingham Gate, Llundain, SW1E 6JP” with the fax number “0171 271 2433”; the English text gives “5-8 The Sanctuary, London SW1P 3JS” and “020 7271 2432”. Item (1) has no postcode in the Welsh text and “CF99 1NA” in the English text.",
+   "Footnote 10. The English text names “the Administrative Court Office” twice. The Welsh text has “Swyddfa’r Goron” (the Crown Office) in both places, although para 10.3(4)(c) of the Welsh text has “Swyddfa’r Llys Gweinyddol”.",
+   "Headings. Above para 15 the Welsh heading names three courts, “llysoedd ynadon, y llysoedd sirol a’r Uchel Lys”; the English heading names the magistrates’ courts and the High Court. Above para 16 the Welsh heading has the plural “y llysoedd sirol” where the English heading has “the County Court”.",
+   "Forms DI 2 and DI 3. In the English text each form ends with the addressees “The clerk of the court at [ ]”, “The parties to the case” and “[ Attorney General] [ National Assembly for Wales ]”. In the Welsh text each ends with the addressees of form DI 1, “Y Twrnai Cyffredinol Cynulliad Cenedlaethol Cymru” and “Partïon eraill (lle y bo’n addas)”, and does not name the court.",
+   "Slips. The Welsh text has “baragraff 30” in form DI 3 and “CF10 3PG” in para 13(1), where the English text has “blocktextgraph 30” and “CF 10 3PG”.",
+   "The English text has the later names (the Administrative Court Office, the County Court) and the Welsh text the earlier ones. A reader of the Welsh text is sent to a different practice direction, to a different address for the Attorney General and to an office called the Crown Office."
+  ],
+  "fix": "Bring the Welsh text into line with the English text in each of these places, once the English text has been amended as the other entries for this practice direction propose.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: module docstring."
+ },
+ {
+  "id": "pddevolution-welsh-page",
+  "aud": "moj",
+  "group": "justice",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD Welsh page, heading above para 11, para 10.3(1)(c)(ii) and footnotes 3 and 4",
+  "cat": "B2",
+  "conf": "high",
+  "title": "Welsh Devolution Issues PD page prints “P?er”, “b?er” and “p?er” with a question mark for a letter, and “yngln” for “ynglŷn”",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Welsh text of the Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues_welsh, headed “CYFARWYDDYD YMARFER”, footer “Updated: Monday, 30 January 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "P[-?-]{+ŵ+}er llys i ddelio ag achos yn yr arfaeth os gwneir cyfeirio (naill ai gan y Twrnai Cyffredinol, y Cynulliad neu’r llys)",
+     "(ii) y prif bynciau yn yr achos a haeriadau’r partïon yngl[-n-]{+ŷn+} â hwy;",
+     "4. Os yw apêl mewn ffurf achos datganedig mewn achos troseddol yn mynd i Lys Adrannol ymddengys nad oes p[-?-]{+ŵ+}er gan y Llys Adrannol i gyfeirio mater datganoli i’r Llys Apêl."
+    ]
+   }
+  ],
+  "why": [
+   "The heading above para 11 is printed “P?er llys …” in the contents table and in the body, footnote 3 has “b?er” and “p?er”, and footnote 4 has “p?er”. In each a question mark stands in the HTML where the Welsh word has the letter ŵ. In para 10.3(1)(c)(ii) the word is printed “yngln”, with one letter missing; para 14.1 prints the same word as “ynglyn”.",
+   "The page title and main heading are “CYFARWYDDYD YMARFER” (“Practice Direction”) with no subject. The English page is titled “PRACTICE DIRECTION – DEVOLUTION ISSUES”."
+  ],
+  "fix": "Replace “P?er”, “b?er” and “p?er” with “Pŵer”, “bŵer” and “pŵer”, and “yngln” with “ynglŷn”. Give the page a title that names the practice direction.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: module docstring."
+ },
+ {
+  "id": "pddevolution-index-title",
+  "aud": "moj",
+  "group": "justice",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD rules index entry",
+  "cat": "B2",
+  "conf": "medium: the index title may have been kept from an earlier text of the practice direction",
+  "title": "Rules index title “Devolution Issues and Crown Office Applications in Wales”: the page has no Crown Office provisions",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Rules and Practice Directions index (justice.gov.uk page civil/rules, as served 22 December 2026)",
+    "lines": [
+     "Devolution Issues[- and Crown Office Applications in Wales-] (English)",
+     "Devolution Issues[- and Crown Office Applications in Wales-] (Welsh)"
+    ]
+   }
+  ],
+  "why": [
+   "The page that the index entry opens is titled “PRACTICE DIRECTION – DEVOLUTION ISSUES”, and its Parts I to IV deal with devolution issues only. Its one paragraph on judicial review, para 14.1, refers the reader to another practice direction. Nothing on the page concerns Crown Office applications in Wales, and para 10.3(4)(c) calls the office the Administrative Court Office. A reader who looks in the index for the title the practice direction gives itself does not find it."
+  ],
+  "fix": "List the two pages as “Practice Direction – Devolution Issues (English)” and “Practice Direction – Devolution Issues (Welsh)”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Main.lean`: module docstring."
+ },
+ {
+  "id": "pddevolution-para12-1",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD para 12.1",
+  "cat": "A2",
+  "conf": "medium: the paragraph may have been meant to stay limited to subordinate legislation",
+  "title": "Devolution Issues PD para 12.1 covers only “Assembly subordinate legislation”; Acts of the Senedd also have two equal texts",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "12.1 If any party wishes to put forward a contention in relation to a devolution issue that involves comparison of the Welsh and English texts of any [-Assembly subordinate legislation-]{+Assembly Measure, Act of the Senedd or Welsh subordinate legislation+}, that party must give notice to the court as soon as possible."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Government of Wales Act 2006, s 156(1) (legislation.gov.uk, up to date to 16 December 2026)",
+    "lines": [
+     "(1) The English and Welsh texts of—",
+     "(a) any Assembly Measure or Act of the Senedd which is in both English and Welsh when it is enacted, or",
+     "(b) any subordinate legislation which is in both English and Welsh when it is made,",
+     "are to be treated for all purposes as being of equal standing."
+    ]
+   }
+  ],
+  "why": [
+   "Section 156(1) of the Government of Wales Act 2006 gives equal standing to the English and Welsh texts of an Assembly Measure or an Act of the Senedd as well as of subordinate legislation. Section 156(1A), inserted on 11 September 2019, refers to s 5 of the Legislation (Wales) Act 2019 for legislation to which Part 2 of that Act applies.",
+   "Para 12.1 requires notice to the court, and para 12.2 then requires the court to consider the means of determining the issue, including a Welsh speaking judicial assessor, only where the texts compared are those of “Assembly subordinate legislation”. A devolution issue under para 1(1)(a) of Schedule 9 is a question whether an Assembly Measure or Act of the Senedd is within competence. A contention that compares the two texts of such a Measure or Act is outside the words of para 12.1."
+  ],
+  "fix": "In para 12.1, for “Assembly subordinate legislation” substitute “Assembly Measure, Act of the Senedd or Welsh subordinate legislation”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Proceedings.lean`: `BilingualLegislation`, `para12_1Covers`, `languageNoticeRequired`, `no_notice_for_act_of_the_senedd`."
+ },
+ {
+  "id": "pddevolution-para12-3",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD para 12.3",
+  "cat": "A2",
+  "conf": "medium: the civil practice direction on the rules index does not say whether it replaces the practice direction of 26 April 1999",
+  "title": "Devolution Issues PD para 12.3 identifies two Welsh-language practice directions only by dates in 1998 and 1999",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "12.3 Parties to any proceedings in which the Welsh language may be used must also comply with the Practice Direction of 16 October 1998 (relating to proceedings in the Crown Court) and the Practice Direction of 26 April 1999 (relating to civil proceedings). These Practice Directions apply, as appropriate, to proceedings involving a devolution issue in which the Welsh language may be used."
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "Practice Direction relating to the use of the Welsh language in cases in the civil courts in or having a connection with Wales (justice.gov.uk page welshpd, footer “Updated: Thursday, 4 October 2018”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "The purpose of this Practice Direction is to reflect the principles of the Welsh Language Act 1993 and the Welsh Language (Wales) Measure 2011 that in the administration of justice in Wales, the English and Welsh languages should be treated on the basis of equality."
+    ]
+   }
+  ],
+  "why": [
+   "Para 12.3 requires parties to comply with two practice directions and identifies each by a date and a short description. It gives neither a title nor a place of publication.",
+   "The rules index lists one practice direction on the Welsh language, for the civil courts. That page refers to the Welsh Language (Wales) Measure 2011, so its text is later than 26 April 1999. It carries no date of 1998 or 1999 and no statement of what it replaces. A reader of para 12.3 cannot tell from the index which practice directions are meant, or whether the civil one is the page the index lists."
+  ],
+  "fix": "In para 12.3, identify the two practice directions by their current titles.",
+  "model": "`CPR/PD/PDDevolutionIssues/Proceedings.lean`: `languageNoticeRequired`."
+ },
+ {
+  "id": "pddevolution-para17",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD para 17",
+  "cat": "A2",
+  "conf": "medium: the name of the hearing is taken from r 3.21 of the Criminal Procedure Rules 2025 alone",
+  "title": "Devolution Issues PD para 17 names the “Plea and Directions Hearing”; the Crown Court holds a plea and trial preparation hearing",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "17 If the defendant wishes to raise a devolution issue he should do so at the [-Plea and Directions Hearing-]{+plea and trial preparation hearing+}."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "Criminal Procedure Rules 2025 (S.I. 2025/909), r 3.21(1) (legislation.gov.uk, up to date to 22 December 2026)",
+    "lines": [
+     "3.21.—(1) The Crown Court―",
+     "(a) may, and in some cases must, conduct a preparatory hearing where rule 3.22 (Preparatory hearing) applies;",
+     "(b) must conduct a plea and trial preparation hearing; and"
+    ]
+   }
+  ],
+  "why": [
+   "Rule 3.21 of the Criminal Procedure Rules 2025 is headed “Pre-trial hearings in the Crown Court: general rules”. Under r 3.21(1)(b) the Crown Court must conduct a plea and trial preparation hearing, and r 3.21(2) sets out what the court must do at that hearing, including taking the defendant’s plea and giving directions for an effective trial. The rule has no “Plea and Directions Hearing”, so para 17 names a hearing that the rules do not provide."
+  ],
+  "fix": "In para 17, for “Plea and Directions Hearing” substitute “plea and trial preparation hearing”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Proceedings.lean`: `para17Names`, `rule3_21Requires`, `para17_names_another_hearing`."
+ },
+ {
+  "id": "pddevolution-para18-2",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Devolution Issues PD",
+  "ref": "Devolution Issues PD para 18.2",
+  "cat": "A2",
+  "conf": "medium: the repeal removed committal for trial; the paragraph may still fit a committal for sentence or a transfer",
+  "title": "Devolution Issues PD para 18.2 has proceedings “committed or transferred” to the Crown Court; cases for trial are sent under s 51",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Devolution Issues (justice.gov.uk page devolution_issues, footer “Updated: Thursday, 21 December 2017”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "18.2 Where proceedings are to be {+sent, +}committed or transferred to the Crown Court by the magistrates, the question as to whether a devolution issue arises shall be a matter for the Crown Court."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Magistrates’ Courts Act 1980, s 6 (legislation.gov.uk, up to date to 17 December 2026)",
+    "lines": [
+     "6 Discharge or committal for trial.",
+     ". . . ."
+    ]
+   },
+   {
+    "src": "statute",
+    "cap": "Crime and Disorder Act 1998, s 51(1) (legislation.gov.uk, up to date to 18 December 2026)",
+    "lines": [
+     "(1) Where an adult appears or is brought before a magistrates' court (“the court”) charged with an offence and any of the conditions mentioned in subsection (2) below is satisfied, the court shall send him forthwith to the Crown Court for trial for the offence."
+    ]
+   }
+  ],
+  "why": [
+   "Sections 4 to 8 of the Magistrates’ Courts Act 1980 are shown on legislation.gov.uk as repealed by the Criminal Justice Act 2003, Sch 3 para 51(3) and Sch 37 Pt 4, in stages from 18 June 2012 to 28 May 2013. Section 6 was headed “Discharge or committal for trial”. Under s 51(1) of the Crime and Disorder Act 1998 a magistrates’ court sends an adult to the Crown Court for trial.",
+   "Para 18.2 speaks of proceedings “committed or transferred” and does not use the word “sent”. On its words it does not reach the case in which a magistrates’ court sends a defendant for trial, which is the case where the question of who decides whether a devolution issue arises is most likely to come up."
+  ],
+  "fix": "In para 18.2, before “committed or transferred” insert “sent,”.",
+  "model": "`CPR/PD/PDDevolutionIssues/Proceedings.lean`: `decidesWhetherIssueArises`."
+ },
+ {
+  "id": "pdcompetitionactwarrant-para2-3",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD para 2.3",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Competition Act warrant PD para 2.3 disapplies r 8.1(3), which since October 2022 concerns County Court hearing centres",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Application for a Warrant under the Competition Act 1998 or Part 1 of the Digital Markets, Competition and Consumers Act 2024 (justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "2.3 The application is made without notice and the claim form may be issued without naming a defendant. Rules [-8.1(3)-]{+8.1(4)+}, 8.3, 8.4, 8.5(2)–(6), 8.6(1), 8.7 and 8.8 do not apply."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "CPR r 8.1(3)–(4) (legislation.gov.uk, up to date to 22 December 2026); r 8.1 substituted (1.10.2022) by S.I. 2022/783, rules 1(1), 9(1)",
+    "lines": [
+     "(3) In the County Court, a claim under the Part 8 procedure may be made at any County Court hearing centre unless an enactment, rule or practice direction states otherwise.",
+     "(4) The court may at any stage order the claim to continue as if the claimant had not used the Part 8 procedure and, if it does so, the court may give any directions it considers appropriate."
+    ]
+   }
+  ],
+  "why": [
+   "Rule 8.1 was substituted from 1 October 2022 by S.I. 2022/783. The power to order a claim to continue as if the Part 8 procedure had not been used is r 8.1(4). Rule 8.1(3) concerns the County Court hearing centre at which a Part 8 claim may be made, and para 2.1 requires the application to be made to a High Court judge, so r 8.1(3) cannot apply to it. As printed, para 2.3 disapplies a provision that cannot apply and leaves the r 8.1(4) power available on a without-notice application that has no defendant."
+  ],
+  "fix": "In para 2.3, for “8.1(3)” substitute “8.1(4)”.",
+  "history": "The 171st and 196th PD Updates amended other paragraphs of this practice direction after 1 October 2022 and did not amend para 2.3.",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: `continuation_power_not_disapplied`.",
+  "after": [
+   "Para 2.3 of the Practice Direction – Application for a Warrant under the Enterprise Act 2002 has the same list; see the entry for [Enterprise Act Warrant PD para 2.3](#pdenterpriseactwarrant-para2-3)."
+  ]
+ },
+ {
+  "id": "pdcompetitionactwarrant-para4-3-1",
+  "aud": "moj",
+  "group": "justice",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD para 4.3(1)",
+  "cat": "B1",
+  "conf": "high",
+  "title": "Competition Act warrant PD page: para 4.3(1) still reads “the Act”, without the 171st Update’s words about the 2024 Act",
+  "texts": [
+   {
+    "src": "justice",
+    "cap": "justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026: para 4.3(1), marked with the words the 171st PD Update substitutes",
+    "lines": [
+     "(1) the subject matter (i.e. the nature of the suspected infringement of the Chapter I or II prohibitions in [-the Act-]{+the 1998 Act or suspected breach of a requirement imposed under Part 1 of the 2024 Act+}) and purpose of the investigation to which the application relates;"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "171st PD Update, amendments to the Practice Direction – Application for a Warrant under the Competition Act 1998, para 5",
+    "lines": [
+     "5) In paragraph 4.3—",
+     "a) in sub-paragraph (1) for “the Act” substitute “the 1998 Act or suspected breach of a requirement imposed under Part 1 of the 2024 Act)”",
+     "b) in sub-paragraph (2), after “infringement” insert “or breach”",
+     "c) in sub-paragraph (5), after “infringement” insert “or breach”",
+     "d) in sub-paragraph (7), for “the Act” substitute “the 1998 Act or the 2024 Act”."
+    ]
+   }
+  ],
+  "why": [
+   "The page shows the amendments made by para 5(b), (c) and (d) of the Update. Sub-paragraphs (2) and (5) read “the infringement or breach” and sub-paragraph (7) reads “the 1998 Act or the 2024 Act”. It does not show the amendment made by para 5(a). Sub-paragraph (1) therefore still refers to “the Act”, an expression that para 1.1 no longer defines (para 1.1(1) defines “the 1998 Act” and para 1.1(1A) “the 2024 Act”), and it describes the subject matter only as a suspected infringement of the Chapter I or II prohibitions. For an application under s 75 of the 2024 Act, which is made for the purposes of a breach investigation, the page’s sub-paragraph (1) names no subject matter, while sub-paragraphs (2) and (5) refer to “the infringement or breach”.",
+   "The words substituted by para 5(a) of the Update end with a closing bracket, and the words “the Act” that they replace are followed by a closing bracket in the paragraph. Applied letter for letter, the amendment gives “of the 2024 Act))”. One closing bracket is plainly meant.",
+   "On the page the words “Chapter I” and “II” in sub-paragraph (1) are links to documents on uk.westlaw.com."
+  ],
+  "fix": "In para 4.3(1), replace “the Act” with “the 1998 Act or suspected breach of a requirement imposed under Part 1 of the 2024 Act”, keeping a single closing bracket, and remove the two links to uk.westlaw.com.",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: `subjectMatterOnPage`, `subjectMatterRequired`, `page_gives_no_subject_matter_for_s75`."
+ },
+ {
+  "id": "pdcompetitionactwarrant-state-aid",
+  "aud": "moj",
+  "group": "justice",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD page: Explanatory Note under the State Aid (EU Exit) Regulations 2019, and footnote 5",
+  "cat": "B1",
+  "conf": "high",
+  "title": "Competition Act warrant PD page prints a State Aid Explanatory Note that the 126th PD Update kept out of the text",
+  "texts": [
+   {
+    "src": "justice",
+    "cap": "justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026: the third Explanatory Note and footnote 5",
+    "lines": [
+     "[-Explanatory Note to Warrant under paragraph 6 of Schedule 4 to the State Aid (EU Exit) Regulations 2019 (‘the Regulations’)-]",
+     "[-This Explanatory Note is provided for information only. It is not a detailed note of the powers under the Regulations which are subject to interpretation by the courts. …-]",
+     "…",
+     "[-5. The named officer is the principal officer of the CMA who, together with the other officers [and other persons], is authorised by the Warrant to exercise powers under paragraph 8 of Schedule 4 to the Regulations. The officer’s name and the names of the other officers [and other persons] are set out in [Schedule B to the Warrant].-]"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "107th PD Update (dated 29 March 2019), amendments to the Practice Direction – Application for a Warrant under the Competition Act 1998, para 13",
+    "lines": [
+     "13) After the Explanatory Note to Warrant under Sections 28 and 29 of the Competition Act 1998, insert—",
+     "“Explanatory Note to Warrant under paragraph 6 of Schedule 4 to the State Aid (EU Exit) Regulations 2019 (‘the Regulations’) …"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "126th PD Update (dated 19 December 2020), amendments in relation to the Practice Direction – Application for a Warrant under the Competition Act 1998, para 9",
+    "lines": [
+     "9) Omit paragraph 13 of the amendments to the Warrants PD."
+    ]
+   },
+   {
+    "src": "leg",
+    "cap": "The State Aid (EU Exit) Regulations 2019, Schedule 4 (legislation.gov.uk, UK Draft Statutory Instruments, ukdsi/2019/9780111178768): notice at the head of the page",
+    "lines": [
+     "This is a draft item of legislation and has not yet been made as a UK Statutory Instrument."
+    ]
+   }
+  ],
+  "why": [
+   "The 107th PD Update provided for this practice direction to cover warrants under the State Aid (EU Exit) Regulations 2019. Para 13 of its amendments inserted the Explanatory Note, and other paragraphs added the Regulations to the title and to paras 1.1, 4.1, 4.3, 4.5, 7.1 and 10.1 and inserted a para 4.3A about evidence in an application under the Regulations. Those amendments were to come into force at the same time as S.I. 2019/521, which was IP completion day, 31 December 2020.",
+   "The 126th PD Update, dated 19 December 2020, amended the 107th Update from the day after its approval. It omitted every one of those provisions about the Regulations, including para 13. The Explanatory Note was therefore never inserted in the practice direction. The page shows none of the other provisions about the Regulations, and it shows the Note and its footnote.",
+   "legislation.gov.uk holds the State Aid (EU Exit) Regulations 2019 as a draft statutory instrument, and a search of made legislation for that title returns no instrument. Para 1.1(7) defines “warrant” as a warrant under s 28 or s 28A of the 1998 Act or s 75 of the 2024 Act, and the page links no form of warrant under the Regulations."
+  ],
+  "fix": "Remove the Explanatory Note to Warrant under paragraph 6 of Schedule 4 to the State Aid (EU Exit) Regulations 2019, and footnote 5, from the page.",
+  "history": "The marker “[footnote]” in the Note and the text of footnote 5 are the words of para 13 of the 107th PD Update’s amendments, which reads “named officer [footnote]” and ends with “[Footnote: The named officer is the principal officer of the CMA …”. None of the 127th to 170th PD Updates mentions the Regulations. The 140th, which substitutes “in an electronic version” for “on disk” in para 4.6, is the only one of them that amends this practice direction.",
+  "after": [
+   "Para 3(c) of the amendments to this practice direction in the 196th PD Update (in force 1 October 2026) substitutes words in this Note; see the entry for [the 196th PD Update, para 3(c)](#pdcompetitionactwarrant-update196)."
+  ],
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: `AnnexPower`, `noteAnnexed`, `state_aid_note_has_no_power`."
+ },
+ {
+  "id": "pdcompetitionactwarrant-update196",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD annex (196th PD Update, para 3(c))",
+  "cat": "A2",
+  "conf": "high",
+  "title": "196th PD Update para 3(c) amends a State Aid Explanatory Note that the Competition Act warrant PD does not have",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "196th PD Update (in force 1 October 2026), amendments to this practice direction, para 3(c)",
+    "lines": [
+     "[-c) in the Explanatory Note to Warrant under paragraph 6 of Schedule 4 to the State Aid (EU Exit) Regulations 2019 (‘the Regulations’), after the heading “Application under section 59 Criminal Justice and Police Act 2001”, after “An application under section 59—”, in paragraph 2, for “Chancery Division at the Royal Courts of Justice,” substitute “Business and Property Division at the Rolls Building”.-]"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "107th PD Update (dated 29 March 2019), amendments to the Practice Direction – Application for a Warrant under the Competition Act 1998, para 13",
+    "lines": [
+     "13) After the Explanatory Note to Warrant under Sections 28 and 29 of the Competition Act 1998, insert—",
+     "“Explanatory Note to Warrant under paragraph 6 of Schedule 4 to the State Aid (EU Exit) Regulations 2019 (‘the Regulations’) …"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "126th PD Update (dated 19 December 2020), amendments in relation to the Practice Direction – Application for a Warrant under the Competition Act 1998, para 9",
+    "lines": [
+     "9) Omit paragraph 13 of the amendments to the Warrants PD."
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "171st PD Update, amendments to this practice direction, paras 10 and 11 (opening words)",
+    "lines": [
+     "10) In the Explanatory Note which follows paragraph 10.2—",
+     "11) After the Explanatory Note—"
+    ]
+   }
+  ],
+  "why": [
+   "Para 13 of the 107th PD Update’s amendments to this practice direction inserted an Explanatory Note for a warrant under the State Aid (EU Exit) Regulations 2019. The 107th Update came into force on IP completion day, 31 December 2020. The 126th PD Update, dated 19 December 2020 and in force the day after its approval, omitted para 13 from the 107th Update, with every other provision of that Update about the Regulations. The Note was therefore never inserted, and the 171st PD Update refers to “the Explanatory Note which follows paragraph 10.2” in the singular.",
+   "Para 3(c) of the 196th PD Update’s amendments substitutes words in that Note. The practice direction has no such Note for the paragraph to amend. legislation.gov.uk holds the State Aid (EU Exit) Regulations 2019 as a draft statutory instrument only, and para 1.1(7) does not define a warrant under them as a “warrant”.",
+   "The justice.gov.uk page prints the Note, with the words that para 3(c) substitutes; see the entry for [the page](#pdcompetitionactwarrant-state-aid)."
+  ],
+  "fix": "Confirm that the practice direction has no Explanatory Note under the State Aid (EU Exit) Regulations 2019, and treat para 3(c) of the 196th PD Update’s amendments to this practice direction as having no effect.",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: module docstring.",
+  "history": "None of the 127th to 170th PD Updates mentions the Regulations. The 140th, which substitutes “in an electronic version” for “on disk” in para 4.6, is the only one of them that amends this practice direction."
+ },
+ {
+  "id": "pdcompetitionactwarrant-forms",
+  "aud": "moj",
+  "group": "justice",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD annex (linked forms of warrant)",
+  "cat": "B2",
+  "conf": "high",
+  "title": "Competition Act warrant PD page: the form linked for s 75 is an Office of Fair Trading warrant under ss 62 and 64 of the 1998 Act",
+  "texts": [
+   {
+    "src": "justice",
+    "cap": "justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026: the annex, in the order shown, with the file each link serves",
+    "lines": [
+     "Warrant (PDF – opens in new window) (PDF, 230 KB), linked to documents/new-example-form-warrant-under-ca98-ch71.pdf",
+     "Explanatory Note to Warrant under sections 28 and 29 of the Competition Act 1998 (‘the 1998 Act’)",
+     "[-Warrant (PDF – opens in new window) (PDF, 196 KB), linked to opd_warrant62.pdf-]{+Warrant (DOCX, 54 KB), linked to documents/form-of-warrant-under-part-1-dmcca-ch70.docx+}",
+     "Explanatory Note to Warrant under section 75 of the Digital Markets Competition and Consumers Act 2024 (“the 2024 Act”)",
+     "[-Warrant (DOCX, 54 KB), linked to documents/form-of-warrant-under-part-1-dmcca-ch70.docx-]",
+     "Explanatory Note to Warrant under paragraph 6 of Schedule 4 to the State Aid (EU Exit) Regulations 2019 (‘the Regulations’)"
+    ]
+   },
+   {
+    "src": "justice",
+    "cap": "The file opd_warrant62.pdf as served on 22 December 2026 (68,056 bytes): heading",
+    "lines": [
+     "IN THE HIGH COURT OF JUSTICE",
+     "CHANCERY DIVISION",
+     "OFFICE OF FAIR TRADING",
+     "WARRANT TO ENTER PREMISES AND EXERCISE POWERS UNDER SECTIONS 62 AND 64 COMPETITION ACT 1998"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "171st PD Update, amendments to the Practice Direction – Application for a Warrant under the Competition Act 1998, para 11",
+    "lines": [
+     "11) After the Explanatory Note—",
+     "a) insert the new warrant to enter premises and exercise powers under section 75 of the Digital Markets Competition and Consumers Act 2024;",
+     "b) immediately after the new warrant, insert— “Explanatory Note to Warrant under section 75 of the Digital Markets Competition and Consumers Act 2024 (“the 2024 Act”) …"
+    ]
+   }
+  ],
+  "why": [
+   "The Update places the form of warrant under s 75 of the 2024 Act after the Explanatory Note for s 28 and immediately before the Explanatory Note for s 75. In that position the page links a form of warrant under ss 62 and 64 of the 1998 Act for an inspection ordered by the European Commission, with the Office of Fair Trading as claimant and references to a “Commission official”. Part II of the 1998 Act (ss 61 to 65B) was omitted on 31 December 2020 by S.I. 2019/93, regs 1(1) and 24 (legislation.gov.uk, up to date to 17 December 2026), subject to Sch 4 para 8C, which keeps Part 2 in effect for an inspection that the European Commission orders in a case of continued competence under Article 92 of the EU withdrawal agreement. Paras 1.1(2)–(3) and 4.4(2) of the practice direction, which dealt with that kind of warrant, read “[Omitted]”. The link text gives the size as 196 KB; the file served is 68,056 bytes.",
+   "The form of warrant under s 75 is linked after the Explanatory Note for s 75, where it appears to belong to the State Aid Note that follows it.",
+   "The forms for s 28 (footer “CH71 Competition Act Warrant (10.25)”) and s 75 are headed “CHANCERY DIVISION”. Para 2.2 has said since 1 October 2026 that the application should be made to a judge of the Business and Property Division at the Rolls Building (196th PD Update)."
+  ],
+  "fix": "Remove the link to opd_warrant62.pdf, move the link to the s 75 form so that it stands before the Explanatory Note for s 75, and replace the two forms with versions headed for the Business and Property Division.",
+  "history": "Para 14 of the 107th PD Update’s amendments to this practice direction, in force 31 December 2020, reads “Omit the Explanatory Note to Warrant under sections 62 and 64 of the Competition Act (“the Act”), and the warrant itself.” The page has no such Note and keeps the link to the warrant.",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: `AnnexPower`, `formLinked`, `s62_form_has_no_power`."
+ },
+ {
+  "id": "pdcompetitionactwarrant-footnotes",
+  "aud": "moj",
+  "group": "justice",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD annex (footnotes 1 to 5)",
+  "cat": "B2",
+  "conf": "high",
+  "title": "Competition Act warrant PD page: markers “2a”, “[1]” and “[footnote]” do not match the footnotes; footnotes 3 and 4 are unused",
+  "texts": [
+   {
+    "src": "justice",
+    "cap": "justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026: the three places where an Explanatory Note refers to a footnote about the named officer",
+    "lines": [
+     "Paragraph 4 of the Warrant sets out the powers of the named officer[-2a-]{+1+} and other officers [and other persons] under section 28 of the 1998 Act for the purposes of the present investigation.",
+     "Paragraph 4 of the Warrant sets out the powers of the named officer[1] and other officers [and other persons] under section 75 of the 2024 Act for the purposes of the present investigation.",
+     "Paragraph 4 of the Warrant sets out the powers of the named officer [footnote] and other officers [and other persons] under paragraph 8 of Schedule 4 to the Regulations for the purposes of the present examination."
+    ]
+   },
+   {
+    "src": "justice",
+    "cap": "The same page: “Footnotes”",
+    "lines": [
+     "1. The named officer is the principal officer of the CMA who, together with the other officers [and other persons], is authorised by the Warrant to exercise the powers under section 28 of the Act. …",
+     "2. SI 2000/293, The Competition Act 1998 (Director’s rules) Order 2000, rule 30(1)(c).",
+     "2a. The named officer is the principal officer of the CMA who, together with the other officers [and other persons], is authorised by the Warrant to exercise the powers under section 75 of the 2024 Act. …",
+     "[-3. Council Regulation (EC) No. 1/2003 of 16 December 2002 on the implementation of the rules on competition laid down in Articles 81 and 82 of the Treaty, OJ L 1, 4.1.2003, p.1.-]",
+     "[-4. The named officer is the principal officer of the CMA who, together with the other officers [, other persons] and Commission officials, is authorised by the Warrant to exercise the powers under section 62 of the Act. …-]",
+     "5. The named officer is the principal officer of the CMA who, together with the other officers [and other persons], is authorised by the Warrant to exercise powers under paragraph 8 of Schedule 4 to the Regulations. …"
+    ]
+   }
+  ],
+  "why": [
+   "In the Explanatory Note for s 28 the marker after “named officer” reads “2a” and its link leads to footnote 1, which is the footnote about the named officer under s 28. Footnote 2a is the footnote about the named officer under s 75; the Note for s 75 refers to it with the plain characters “[1]”, which is its number in the 171st PD Update and is not a link. The State Aid Note has the plain word “[footnote]” where footnote 5 belongs.",
+   "Footnotes 3 and 4 have no marker anywhere on the page. They concern Council Regulation (EC) No 1/2003 and a warrant under s 62 of the 1998 Act executed with Commission officials. Part II of the 1998 Act, which contained s 62, was omitted on 31 December 2020 by S.I. 2019/93, regs 1(1) and 24, subject to Sch 4 para 8C, which keeps Part 2 in effect for an inspection that the European Commission orders in a case of continued competence under Article 92 of the EU withdrawal agreement. The page has no Explanatory Note for such a warrant."
+  ],
+  "fix": "Label the marker in the Note for s 28 “1”, make the marker in the Note for s 75 a link to footnote 2a, remove the State Aid Note with its marker and footnote 5, and remove footnotes 3 and 4.",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: module docstring."
+ },
+ {
+  "id": "pdcompetitionactwarrant-confidentiality",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD annex, Explanatory Note for s 28 (“Confidentiality”) and footnote 2",
+  "cat": "A2",
+  "conf": "high",
+  "title": "Competition Act warrant PD: the Explanatory Note states the confidentiality test of the Director’s rules, revoked in 2004",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Application for a Warrant under the Competition Act 1998 or Part 1 of the Digital Markets, Competition and Consumers Act 2024 (justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026); not on legislation.gov.uk: Explanatory Note to Warrant under sections 28 and 29, “Confidentiality”, and footnote 2",
+    "lines": [
+     "… For these purposes information is confidential if it is:",
+     "commercial information the disclosure of which [-would, or might,-]{+the CMA or a regulator thinks might+} significantly harm the legitimate business interests of the undertaking to which it relates; [-or-]",
+     "information relating to the private affairs of an individual the disclosure of which [-would, or might,-]{+the CMA or a regulator thinks might+} significantly harm [-his-]{+the individual's+} interests{+; or+}",
+     "{+information whose disclosure the CMA or a regulator thinks is contrary to the public interest+}.",
+     "…",
+     "2. [-SI 2000/293, The Competition Act 1998 (Director’s rules) Order 2000, rule 30(1)(c)-]{+SI 2014/458, Schedule, rule 1(1)+}."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2004/2751, art 3 (legislation.gov.uk; in force 17 November 2004)",
+    "lines": [
+     "The Competition Act 1998 (Director’s rules) Order 2000 is hereby revoked."
+    ]
+   },
+   {
+    "src": "si",
+    "cap": "S.I. 2014/458, Schedule, rule 1(1) (legislation.gov.uk, revised text)",
+    "lines": [
+     "“confidential information” means—",
+     "(a) commercial information whose disclosure the CMA or a regulator thinks might significantly harm the legitimate business interests of the undertaking to which it relates, or",
+     "(b) information relating to the private affairs of an individual whose disclosure the CMA or a regulator thinks might significantly harm the individual's interests, or",
+     "(c) information whose disclosure the CMA or a regulator thinks is contrary to the public interest;"
+    ]
+   }
+  ],
+  "why": [
+   "The Note tells the occupier which information may be claimed as confidential, in the words of rule 30(1)(c) of the Director’s rules, and footnote 2 cites that rule. The Order that approved those rules (S.I. 2000/293) was revoked on 17 November 2004 by S.I. 2004/2751, art 3. The Competition Act 1998 (Office of Fair Trading’s Rules) Order 2004 was revoked on 1 April 2014 by S.I. 2014/458, art 3, and the rules in force are those in the Schedule to S.I. 2014/458.",
+   "Rule 1(1) of those rules defines “confidential information” differently. Its test is what the CMA or a regulator thinks might cause significant harm, where the Note’s test is what “would, or might” cause it, and it has a third limb, information whose disclosure is thought contrary to the public interest, which the Note omits. The State Aid Note on the same page states the three limbs in the later wording.",
+   "The Explanatory Note for s 75 of the 2024 Act repeats the two limbs of the revoked rule, without a footnote."
+  ],
+  "fix": "In the Explanatory Note for s 28, state the definition in rule 1(1) of the rules in the Schedule to S.I. 2014/458 and cite that rule in footnote 2. Consider what the Explanatory Note for s 75 should say about confidential information in a breach investigation under the 2024 Act.",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: `confidentialUnderNote`, `confidentialUnderRules`, `public_interest_limb_missing`."
+ },
+ {
+  "id": "pdcompetitionactwarrant-para10-2",
+  "aud": "committee",
+  "group": "anomalies",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD para 10.2(2) and the Explanatory Notes",
+  "cat": "A3",
+  "conf": "medium: a judge of the Competition List is a judge of the Business and Property Division, so the Notes are less specific than para 10.2(2) and do not contradict it",
+  "title": "Competition Act warrant PD: para 10.2(2) names the Competition List for a s 59 application; the Explanatory Notes do not",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Application for a Warrant under the Competition Act 1998 or Part 1 of the Digital Markets, Competition and Consumers Act 2024 (justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026); not on legislation.gov.uk: para 10.2",
+    "lines": [
+     "10.2 An application under section 59—",
+     "(1) must be made by application notice in accordance with CPR Part 23; and",
+     "(2) should be made to a judge of the Competition List, Business and Property Division at the Rolls Building (if available)"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "The same practice direction: Explanatory Note for s 75, “Application under section 59 Criminal Justice and Police Act 2001”; the Note for s 28 has the same words without the numbers",
+    "lines": [
+     "An application under section 59—",
+     "1. must be made by application notice in accordance with Part 23 of the Civil Procedure Rules; and",
+     "2. should be made to a judge of the {+Competition List, +}Business and Property Division at the Rolls Building (if available)."
+    ]
+   }
+  ],
+  "why": [
+   "The Explanatory Note is served on the occupier with the warrant (para 8.1(2)). Any person with a relevant interest in the seized property may apply under s 59(2) of the Criminal Justice and Police Act 2001 for its return, and the occupier will usually be such a person. The Note repeats para 10.2 for the occupier. Before 1 October 2026 para 10.2(2) and the Notes named the same court, “Chancery Division at the Royal Courts of Justice”. For those words the 196th PD Update substituted “Competition List, Business and Property Division at the Rolls Building” in para 10.2(2) and “Business and Property Division at the Rolls Building” in the Notes.",
+   "Worked example: an occupier served with a warrant under s 28 reads the Note and issues an application notice under s 59 for hearing by a judge of the Business and Property Division who does not sit in the Competition List. The occupier has done what the Note says and has not done what para 10.2(2) says, if a judge of the Competition List is available.",
+   "Para 2.2, which governs the CMA’s application for the warrant, also names “a judge of the Business and Property Division at the Rolls Building” without the Competition List, so the difference may be intended for para 10.2(2) alone."
+  ],
+  "fix": "In the Explanatory Notes for s 28 and s 75, for “a judge of the Business and Property Division” substitute “a judge of the Competition List, Business and Property Division”, or omit “Competition List,” from para 10.2(2).",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: `s59JudgeUnderPara10_2`, `s59JudgeUnderNotes`, `note_and_para_10_2_differ`."
+ },
+ {
+  "id": "pdcompetitionactwarrant-slips",
+  "aud": "committee",
+  "group": "rules",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD paras 3.2, 4.3A, 7.1(1), 7.1(6), 10.2(2), Explanatory Note for s 75 and footnote 1",
+  "cat": "A1",
+  "conf": "high",
+  "title": "Competition Act warrant PD: “its place”, punctuation of para 4.3A, “or 76(1)”, “on which it issued”, and brackets in the s 75 Note",
+  "texts": [
+   {
+    "src": "pd",
+    "cap": "Practice Direction – Application for a Warrant under the Competition Act 1998 or Part 1 of the Digital Markets, Competition and Consumers Act 2024 (justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026); not on legislation.gov.uk",
+    "lines": [
+     "3.2 CPR rules 5.4, 5.4B and 5.4C do not apply, and paragraphs 3.3 and 3.4 have effect in [-its-]{+their+} place.",
+     "…",
+     "4.3A Where the application is in connection with the provision by the CMA of assistance to an overseas regulator (see Chapter 2 of Part 5 of the 2024 Act)—",
+     "(1) the requirement in paragraph 4.3(1) … Part 1 of the 1998 Act or Part 1 of the 2024 Act[-, and-]{+;+}",
+     "(2) references in paragraph 4.3(2) and (5) to “the infringement or breach” are to be construed accordingly[-.-]{+; and+}",
+     "(3) the evidence must also—",
+     "…",
+     "7.1 The warrant must—",
+     "(1) contain the information required by section 29(1) of the 1998 Act or {+section +}76(1) of the 2024 Act;",
+     "…",
+     "(6) include a statement that the warrant continues in force until the end of the period of one month beginning with the day on which it {+is +}issued; and",
+     "…",
+     "10.2 An application under section 59— …",
+     "(2) should be made to a judge of the Competition List, Business and Property Division at the Rolls Building (if available){+.+}"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "The same practice direction: Explanatory Note for s 75 (heading, first paragraph and “Self-incrimination”) and footnote 1",
+    "lines": [
+     "Explanatory Note to Warrant under section 75 of the Digital Markets{+,+} Competition and Consumers Act 2024 (“the 2024 Act”)",
+     "Officers of the Competition and Markets Authority (‘the CMA’) [[if the Judge so orders pursuant to section 75(4) of the 2024 Act, [insert the following here and elsewhere as indicated] and other persons] have been authorised under Warrant to enter and search the premises identified in the Warrant [delete as appropriate]: [for the purposes of a breach investigation under the 2024 Act][in connection with a request for assistance from an overseas regulator under Chapter 2 of Part 5 of the 2024 Act (provision of investigative assistance to overseas regulators)]]. …",
+     "The named officer and other officers [and other persons] have powers, among other matters, to search and take copies of, or extracts [-of-]{+from,+} documents covered by the Warrant, …",
+     "1. The named officer is the principal officer of the CMA who, together with the other officers [and other persons], is authorised by the Warrant to exercise the powers under section 28 of the {+1998 +}Act. …"
+    ]
+   }
+  ],
+  "why": [
+   "Para 3.2 disapplies three rules and then refers to “its place”. Para 3.2 of the Enterprise Act practice direction, which is otherwise in the same form, reads “their place”.",
+   "Para 4.3A is one sentence with three numbered limbs. Limb (1) ends “, and”, limb (2) ends with a full stop, and limb (3) follows in lower case as a continuation of the opening words.",
+   "Para 7.1(1) reads “section 29(1) of the 1998 Act or 76(1) of the 2024 Act”, without “section” before “76(1)”. Para 7.1(6) reads “the day on which it issued”; ss 28(6) and 28A(7) of the 1998 Act and s 75(5) of the 2024 Act read “the day on which it is issued”.",
+   "In the first paragraph of the Explanatory Note for s 75, an opening bracket stands before “insert the following”, so that three brackets open and two close before “have been authorised”, and the instruction “[delete as appropriate]:” closes its bracket before the colon and the two alternatives. The corresponding paragraph of the Note for s 28 reads “[[if the Judge so orders pursuant to section 28(3A) of the 1998 Act, insert the following here and elsewhere as indicated] and other persons]” and “[delete as appropriate: [an investigation under the 1998 Act][a request …]]”. The heading of the Note omits the comma in the short title of the 2024 Act. Under “Self-incrimination” the Note reads “take copies of, or extracts of documents”, where the Note for s 28 reads “take copies of, or extracts from, documents”.",
+   "Para 10.2(2) ends without a full stop. Para 2.2 and the corresponding sentence of each Explanatory Note end with one.",
+   "Footnote 1 refers to “section 28 of the Act”. Para 1.1(1) defines “the 1998 Act”, and the practice direction has not defined “the Act” since the 171st PD Update."
+  ],
+  "fix": "Make the changes marked. In the Explanatory Note for s 75, read “[[if the Judge so orders pursuant to section 75(4) of the 2024 Act, insert the following here and elsewhere as indicated] and other persons]” and “[delete as appropriate: [for the purposes of a breach investigation under the 2024 Act][in connection with a request …]]”.",
+  "history": "The punctuation of para 4.3A, the words “or 76(1) of the 2024 Act” in para 7.1(1), and the heading, brackets and “extracts of” of the Explanatory Note for s 75 are in the 171st PD Update as made. Para 5(a) of that Update’s amendments substitutes words that end with a closing bracket for words that are followed by one. That Update amended the Explanatory Note for s 28 and did not amend footnote 1.",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: module docstring."
+ },
+ {
+  "id": "pdcompetitionactwarrant-page-slips",
+  "aud": "moj",
+  "group": "justice",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD paras 4.1(1), 4.3A(3), 4.5 and the Explanatory Note for s 28",
+  "cat": "B2",
+  "conf": "high",
+  "title": "Competition Act warrant PD page: “the1998 Act”, “an [delete as appropriate: [an investigation”, unclosed bracket, lost numbering",
+  "texts": [
+   {
+    "src": "justice",
+    "cap": "justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026",
+    "lines": [
+     "4.1 The claim form must state—",
+     "(1) the section of [-the1998-]{+the 1998+} Act or the 2024 Act under which the CMA is applying for a warrant;",
+     "…",
+     "4.3A … (3) the evidence must also—",
+     "(a) set out",
+     "{+(i) +}the name of O; and",
+     "{+(ii) +}a description of the functions that O carries out that correspond to or are similar to the functions of the CMA under Part 1 of the 1998 Act or Part 1 of the 2024 Act (as the case may be);",
+     "(b) set out the basis upon which the CMA considers it would be appropriate to assist O; and (c) identify the qualifying cooperation arrangement (as defined in section 319 of the 2024 Act) under which the request for assistance has been made, or confirm that the provision of the assistance has been authorised by the Secretary of State.",
+     "…",
+     "4.5 … (Examples of forms of warrant under section 28 of the 1998 Act or section 75 of the 2024 Act, and explanatory notes to be produced and served with them, are annexed to this practice direction. These forms and notes should be used with appropriate modifications in applications for warrants under other sections of the 1998 Act or in applications in connection with the provision of assistance to an overseas regulator by virtue of Chapter 2 of Part 5 of the 2024 Act (as indicated in the annexed forms and notes){+.)+}"
+    ]
+   },
+   {
+    "src": "justice",
+    "cap": "The same page: Explanatory Note for s 28, first paragraph under “Subject matter and powers”",
+    "lines": [
+     "… have been authorised under Warrant to enter and search the premises identified in the Warrant in connection with [-an -][delete as appropriate: [an investigation under the 1998 Act][a request for assistance from an overseas regulator under Chapter 2 of Part 5 of the Digital Markets, Competition and Consumers Act 2024 (“the 2024 Act”) (provision of investigative assistance to overseas regulators)]]. …"
+    ]
+   },
+   {
+    "src": "pd",
+    "cap": "171st PD Update, amendments to the Practice Direction – Application for a Warrant under the Competition Act 1998, paras 4 and 10(c)(i)(bb)",
+    "lines": [
+     "4) In paragraph 4.1(1) for “the Act” substitute “the 1998 Act or the 2024 Act”.",
+     "(bb) For “an investigation under the Act” substitute “[delete as appropriate: [an investigation under the 1998 Act][a request for assistance from an overseas regulator under Chapter 2 of Part 5 of the Digital Markets, Competition and Consumers Act 2024 (“the 2024 Act”) (provision of investigative assistance to overseas regulators)]]”;and"
+    ]
+   }
+  ],
+  "why": [
+   "Para 4.1(1) on the page runs “the” and “1998” together; the words substituted by the Update have a space.",
+   "In the Explanatory Note for s 28 the Update replaces the words “an investigation under the Act”, including “an”. The page keeps that “an” before the inserted bracket, so the sentence reads “in connection with an [delete as appropriate: [an investigation …”, and with the second alternative it reads “in connection with an a request for assistance”.",
+   "The bracket that opens before “Examples” after para 4.5 is not closed. The note ends “(as indicated in the annexed forms and notes)” with no full stop and no second closing bracket.",
+   "In para 4.3A(3)(a) the Update numbers the two items “(i)” and “(ii)”; the page shows them as an unnumbered bullet list. Sub-paragraph (c) follows “(b) … assist O; and” on the same line, where the Update sets it out as a separate sub-paragraph."
+  ],
+  "fix": "Make the changes marked, restore “(i)” and “(ii)” in para 4.3A(3)(a), and set para 4.3A(3)(c) on its own line.",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: module docstring."
+ },
+ {
+  "id": "pdcompetitionactwarrant-title-justice",
+  "aud": "moj",
+  "group": "justice",
+  "part": "Competition Act Warrant PD",
+  "ref": "Competition Act Warrant PD (page title)",
+  "cat": "B1",
+  "conf": "high",
+  "title": "Competition Act warrant PD page: the HTML title stops at “Competition Act 1998” and omits the 2024 Act, which the heading names",
+  "texts": [
+   {
+    "src": "justice",
+    "cap": "justice.gov.uk page appforwarrant, footer “Updated: Thursday, 8 June 2023”, as served 22 December 2026: the HTML <title> element",
+    "lines": [
+     "PRACTICE DIRECTION – APPLICATION FOR A WARRANT UNDER THE COMPETITION ACT 1998{+ OR PART 1 OF THE DIGITAL MARKETS, COMPETITION AND CONSUMERS ACT 2024+} – Civil Procedure Rules – Justice UK"
+    ]
+   },
+   {
+    "src": "justice",
+    "cap": "The same page: heading",
+    "lines": [
+     "PRACTICE DIRECTION – APPLICATION FOR A WARRANT UNDER THE COMPETITION ACT 1998 OR PART 1 OF THE DIGITAL MARKETS, COMPETITION AND CONSUMERS ACT 2024"
+    ]
+   }
+  ],
+  "why": [
+   "The title shown in the browser tab and in search results is the page’s HTML title. It gives the name that the practice direction had before the 171st PD Update added the words about Part 1 of the Digital Markets, Competition and Consumers Act 2024 to the heading. The heading on the page gives the current name."
+  ],
+  "fix": "Make the page’s HTML title match its heading.",
+  "model": "`CPR/PD/PDCompetitionActWarrant.lean`: module docstring."
  }
 ]

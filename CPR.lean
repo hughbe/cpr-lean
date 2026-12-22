@@ -296,3 +296,9 @@ import CPR.PD.PDCompetitionLaw
 import CPR.PD.PDEnterpriseActWarrant
 import CPR.PD.PDCivilRecovery.Main
 import CPR.PD.PDCivilRecovery.Investigations
+import CPR.PD.PDDirectorsDisqualification.Main
+import CPR.PD.PDDirectorsDisqualification.Procedure
+import CPR.PD.PDDevolutionIssues.Main
+import CPR.PD.PDDevolutionIssues.Proceedings
+import CPR.PD.PDCompetitionActWarrant
+import CPR.PD.PDDirectorsDisqualification.Applications
