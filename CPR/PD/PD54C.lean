@@ -49,6 +49,16 @@ still names a class the rules provide for. Points in the text and the page:
   and above the line "This Practice Direction supplements Part 54" it shows
   a link whose text is "pd_part54c", which points to the page carrying
   Practice Direction 54B.
+* [QA r30-6-pd54d] The note to r 30.6 reads, on legislation.gov.uk and on
+  justice.gov.uk, "(Practice Direction 54D contains provisions about where
+  hearings may be held in proceedings in the Administrative Court.)". Those
+  provisions are in this practice direction, PD 54C (`officeFor`,
+  `hearingRegion`). PD 54D is about Planning Court claims.
+* [QA pd54a-westlaw-links] Eight references on the page ("rule 54.10" in
+  para 2.6, and "Part 76", "Part 79", "RSC Order 115", the "Proceeds of
+  Crime Act 2002" and the "Extradition Act 2003" in para 3.1) are links to
+  addresses at uk.westlaw.com, and not to the rule on justice.gov.uk or the
+  Act on legislation.gov.uk.
 
 The contents table lists the three headings ("Scope and purpose", "Venue –
 general provisions", "Excepted classes of claim") without paragraph numbers.

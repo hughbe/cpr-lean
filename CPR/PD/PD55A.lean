@@ -222,7 +222,9 @@ structure MortgageParticulars where
   /-- 2.5(3)(a)–(b): schedule and other payments. -/
   arrearsDetails : Bool
   /-- 2.5(4): whether a regulated consumer credit agreement, and the date of
-  any s 76 or s 87 Consumer Credit Act 1974 notice. -/
+  any s 76 or s 87 Consumer Credit Act 1974 notice. 2.5(5): "if
+  appropriate", details showing that the property is not one to which s 141
+  of that Act applies. -/
   consumerCredit : Bool
   /-- 2.5(6): the defendant's circumstances. -/
   defendantCircumstances : Bool
@@ -426,10 +428,15 @@ PD 23A as published, para 2.5 is the duty to apply promptly, not a provision
 on applications without a hearing. -/
 def pd23AParasDisapplied : List String := ["2.3", "2.4", "2.5"]
 
-/-- Para 10.9(1): the District Judge normally fixes the date for possession
-as the next working day after the application is referred. -/
-def fixedPossessionDate (cal : Calendar) (referred : Date) : Option Date :=
-  cal.nextBusinessDayAfter referred
+/-- Para 10.9(1): the District Judge "will normally determine the application
+without a hearing by fixing the date for possession as the next working
+day".
+
+Modelling choice: the paragraph does not say which day "the next working
+day" follows. It is read as the next business day (r 6.2(b)) after the day
+on which the District Judge determines the application. -/
+def fixedPossessionDate (cal : Calendar) (determined : Date) : Option Date :=
+  cal.nextBusinessDayAfter determined
 
 /-- Para 10.7(3): the period of the rent account statement: from the first
 failure to pay under the order, or two years before the application if that
@@ -491,7 +498,7 @@ example : ¬ noticeTimingOk ew (ymd 2027 2 1) (ymd 2027 2 15) := by decide
 example : noticeTimingOk ew (ymd 2027 2 1) (ymd 2027 5 1) := by decide
 example : ¬ noticeTimingOk ew (ymd 2027 2 1) (ymd 2027 5 2) := by decide
 
-/-- Para 10.9(1): for an application referred on Thursday 25 March 2027,
+/-- Para 10.9(1): for an application determined on Thursday 25 March 2027,
 the date for possession is normally fixed as Tuesday 30 March 2027, after
 Good Friday, the weekend and Easter Monday. -/
 example : fixedPossessionDate ew (ymd 2027 3 25) = some (ymd 2027 3 30) := by decide

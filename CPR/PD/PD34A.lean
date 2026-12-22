@@ -58,8 +58,23 @@ legislation.gov.uk to 14 December 2026. Points in the text:
   Regulations 1986.
 * [QA pd34a-footnotes] Footnotes 7, 9, 10 and 11 have no reference mark in
   the text of the page.
-* [QA pd34a-page-link] The page begins with a bare link whose text is
-  "pd_part34b", above the heading.
+* [QA pd34a-page-link] Above the heading "This Practice Direction
+  supplements CPR Part 34" the page shows a link whose text is "pd_part34b",
+  pointing to the PD 34B page.
+* [QA pd34a-para5-3-timing] Para 5.3 says that the documents a party "must
+  file with their application notice are set out in rule 34.13(6)".
+  r 34.13(6) requires those documents to be filed "If the High Court makes
+  an order for the issue of a letter of request", by "the party who sought
+  the order" (`LetterApplication`).
+* [QA pd34a-fn18] Footnote 18, against the statement in para 5.1 that "the
+  High Court may order the issue of a letter of request", cites "Rule
+  34.13(1)". Since 1 January 2004 (S.I. 2003/2113 r 7) that power is in
+  r 34.13(1A); r 34.13(1) says when the rule applies (`only_high_court`).
+* [QA pd34a-model-form] r 34.17(2)(b)(i) refers to the Model Form published
+  by the Permanent Bureau of the Hague Conference on Private International
+  Law, "which is annexed to Practice Direction 34A". The page has one annex,
+  Annex A, the draft letter of request for evidence to be taken abroad
+  (`ForeignApplication`).
 
 r 2.8 applies to the period in para 2.4: 2 days is a period of 5 days or
 less, so Saturdays, Sundays, bank holidays, Christmas Day and Good Friday do
@@ -118,10 +133,15 @@ def hearer : Court → (atRCJ : Bool) → Hearer
   | .highCourt, false => .districtJudgeDistrictRegistry
   | .countyCourt, _ => .districtJudge
 
-/-- Para 2.4: notice of an application to set aside, given to the party who
-issued the summons on day `n`, for a hearing on day `h`, is in time unless the
-court directs otherwise: at least 2 clear days, not counting weekends and
-bank holidays (r 2.8(4)). -/
+/-- Para 2.4: unless the court otherwise directs, the applicant gives the
+party who issued the summons at least 2 days' notice of the application to
+set aside. Notice given on day `notice` is in time for a hearing on day
+`hearing` if 2 clear days lie between them, not counting weekends and bank
+holidays (r 2.8(4)).
+
+Modelling choice: para 2.4 does not say from which event the 2 days are
+counted back. The model counts them back from the hearing of the
+application. -/
 abbrev setAsideNoticeInTime (cal : Calendar) (hearing notice : Date) : Prop :=
   atLeastDaysBefore cal 2 hearing notice
 
@@ -240,6 +260,26 @@ inductive Decider
 
 def objectionDecidedBy : Decider := .court
 
+/-- Para 4.6: what is done with a document or exhibit. -/
+structure Exhibit where
+  /-- (1) the examiner has marked it with an identifying number or letter. -/
+  marked : Bool
+  /-- (2) it is preserved by the party who obtained the order or that party's
+  legal representative, or as the court or the examiner directs. -/
+  preserved : Bool
+  deriving DecidableEq, Repr
+
+def Exhibit.complies (e : Exhibit) : Bool := e.marked && e.preserved
+
+/-- Para 4.7: the matters on which the examiner may put a question to the
+deponent. -/
+inductive ExaminerQuestion
+  /-- (1) the meaning of any of the deponent's answers. -/
+  | meaningOfAnswer
+  /-- (2) any matter arising in the course of the examination. -/
+  | matterArising
+  deriving DecidableEq, Repr
+
 /-- Para 4.8 (r 34.10(1)): the defaults the examiner certifies. -/
 def certifiable : Default → Bool := fun _ => true
 
@@ -291,7 +331,11 @@ theorem unpaid_not_sent : depositionSent ⟨false, false, false⟩ = false := rf
 /-! ## Paras 5.1–5.9: depositions abroad for use in England and Wales -/
 
 /-- Para 5.3: the documents filed with the application notice, which are the
-r 34.13(6) package and a draft order. -/
+r 34.13(6) package and a draft order.
+
+[QA pd34a-para5-3-timing] r 34.13(6) requires its documents to be filed once
+the High Court has made the order; para 5.3 requires them with the
+application notice. -/
 structure LetterApplication where
   package : FilingPackage
   draftOrder : Bool
@@ -312,7 +356,9 @@ theorem para5_3_4 (p : Bool) : translationNeeded true p = false := rfl
 
 /-- Para 5.5: the application is dealt with by the Senior Master of the King's
 Bench Division, who signs the letter of request. The order can only come from
-the High Court (r 34.13). -/
+the High Court (r 34.13(1A)).
+
+[QA pd34a-fn18] Footnote 18 to para 5.1 cites r 34.13(1) for this power. -/
 theorem only_high_court (b : Bool) (p : Part34.Court) :
     ¬ mayOrderLetterOfRequest .countyCourt b p := county_court_cannot b p
 
@@ -341,7 +387,11 @@ theorem para4_1_only_abroad : "4.1" ∉ section4ParasApplied false := by decide
 
 /-! ## Paras 6.1–6.8: depositions for foreign courts -/
 
-/-- Para 6.3: what an application under r 34.17 must include or exhibit. -/
+/-- Para 6.3: what an application under r 34.17 must include or exhibit.
+
+[QA pd34a-model-form] r 34.17(2)(b)(i) allows the application to be made by
+a Letter of Request using the Hague Conference Model Form, "which is annexed
+to Practice Direction 34A". The page has no such annex. -/
 structure ForeignApplication where
   /-- (1) a statement of the issues. -/
   issues : Bool
@@ -379,6 +429,23 @@ inductive TreasurySolicitorRequest
 Act only with the consent of the Treasury. -/
 def treasurySolicitorMayApply (_r : TreasurySolicitorRequest) (treasuryConsent : Bool) : Bool :=
   treasuryConsent
+
+/-- Para 6.5: what must be served on the deponent. -/
+structure DeponentService where
+  /-- The order for the deponent to attend and be examined. -/
+  order : Bool
+  /-- The evidence on which the order was made. -/
+  evidence : Bool
+  deriving DecidableEq, Repr
+
+def DeponentService.complete (s : DeponentService) : Bool := s.order && s.evidence
+
+/-- Para 6.7: the applicant for the order makes the arrangements for the
+examination (a specified time and place, before an examiner of the court or
+such other person as the court may appoint), and the Senior Master approves
+them. -/
+def arrangementsSettled (madeByApplicant approvedBySeniorMaster : Bool) : Bool :=
+  madeByApplicant && approvedBySeniorMaster
 
 /-- Para 6.8 with r 34.19(1): the examiner sends the deposition to the Senior
 Master, who sends it on under r 34.19(2) (`Part34.depositionRecipient`). -/

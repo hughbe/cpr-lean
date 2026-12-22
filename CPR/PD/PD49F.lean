@@ -52,13 +52,23 @@ text:
   rule before the 2015 substitution of Part 36.
 * [QA pd49f-para8-2-note] The notes after paras 8.2 and 11.4 say that
   "certificate" is defined in r 36.15(1)(e)(i) and "deductible amount" in
-  r 36.15(1)(d). r 36.15 is now "Offers made by some but not all of a number
-  of defendants"; the definitions are in r 36.20(1)(e)(i) and (d), and r 36.31
-  itself cites r 36.20(1)(d).
+  r 36.15(1)(d). r 36.15 is "Acceptance of a Part 36 offer made by one or
+  more, but not all, defendants"; the definitions are in r 36.20(1)(e)(i) and
+  (d), and the note to r 36.31 cites r 36.20(1)(d).
 * [QA pd49f-para1-2] Para 1.2 says a claim "must be started in a county
   court". Since 22 April 2014 there is a single County Court.
 * [QA pd49f-para3-5] Para 3.5 opens with "Accredited medical expert’" with
   no opening quotation mark.
+* [QA pd49f-para3-5-term] Para 3.5 defines "fixed costs medical report".
+  Para 6.2(1) uses "fixed cost medical report" three times (`Report`).
+* [QA pd49f-para16-4] In a claim started under para 16.1, para 16.4 keeps
+  only paras 1.2, 2.1, 2.2 and 16.1 to 16.6. Para 16.7, which requires an
+  application to lift the stay where the claim has left the Protocol, applies
+  only to such a claim and is not among them (`para16_7_disapplied`).
+* [QA pd49f-para7-1] Para 7.1(2) reads "in accordance with paragraph 8.2 and
+  11.3: or", with "paragraph" in the singular and a colon where paras 7.1(1)
+  and 1.1 use a semicolon. Para 11.2 prints "21 days notice" with no
+  apostrophe (`mayRelyOn`, `determinationNoticeInTime`).
 
 Time: under r 2.8(1)(b) the rules on computing time apply to the periods in
 this practice direction. The 14 days of para 8.1 and the 21 days of
@@ -137,6 +147,11 @@ settlement for a child claimant. -/
 def isSettlementHearing (childClaimant settlementAgreed : Bool) : Bool :=
   childClaimant && settlementAgreed
 
+/-- Para 3.4: a Stage 3 hearing is a final hearing to determine the amount of
+damages that remain in dispute between the parties. -/
+def isStage3Hearing (finalHearing damagesInDispute : Bool) : Bool :=
+  finalHearing && damagesInDispute
+
 /-! ## Para 5: the claim form -/
 
 /-- Para 5.2: the statements in the claim form. -/
@@ -182,14 +197,18 @@ structure Filing where
   specialDamages : Bool
   /-- (5) evidence of disbursements under r 45.58. -/
   disbursements : Bool
-  /-- Para 6.4: every document filed was sent to the defendant under the
-  Protocol. -/
+  /-- Para 6.4: every para 6.1 document filed was sent to the defendant under
+  the Protocol. -/
   allSentUnderProtocol : Bool
   deriving DecidableEq, Repr
 
+/-- Paras 6.1 and 6.4: the documents are filed, and each was already sent to
+the defendant under the relevant Protocol. Para 6.4 is "subject to paragraph
+6.6", which adds documents for a child claimant that need not have been sent
+(`ChildDocuments`). -/
 def Filing.complete (f : Filing) : Bool :=
   f.cppA && (f.childSettlementApplication || f.cppBSealed) && f.medicalReports
-    && f.specialDamages && f.disbursements && (f.childSettlementApplication || f.allSentUnderProtocol)
+    && f.specialDamages && f.disbursements && f.allSentUnderProtocol
 
 /-- Para 6.2(1): the specialisms whose further reports in a soft tissue claim
 must also be fixed cost medical reports. -/
@@ -205,7 +224,10 @@ def Expert.listed : Expert → Bool
   | .other => false
   | _ => true
 
-/-- A medical report in a soft tissue injury claim. -/
+/-- A medical report in a soft tissue injury claim.
+
+[QA pd49f-para3-5-term] Para 6.2(1) says "fixed cost medical report"; the
+term defined in para 3.5 is "fixed costs medical report". -/
 structure Report where
   expert : Expert
   /-- A fixed costs medical report. -/
@@ -214,19 +236,30 @@ structure Report where
   viaMedCo : Bool
   deriving DecidableEq, Repr
 
-/-- Para 6.2(1): the claimant may proceed in a soft tissue injury claim only
-if the first report is a fixed cost report from an accredited expert selected
-through MedCo, and every further report from a listed specialism is a fixed
-cost report. -/
+/-- Para 6.2(1): in a soft tissue injury claim "the claimant may not proceed
+unless the medical report is a fixed cost medical report". The second
+sentence applies "Where the claimant includes more than one medical report":
+the first report obtained must then be a fixed cost medical report from an
+accredited medical expert selected via the MedCo Portal, and every further
+report from a listed specialism must also be a fixed cost report. The list is
+in the order in which the reports were obtained.
+
+Modelling choice: para 6.2(1) states the MedCo selection only in the sentence
+that begins "Where the claimant includes more than one medical report", so a
+single report is tested for `fixedCost` alone. On the other reading the only
+report is also "the first report obtained" and must come from an expert
+selected via the MedCo Portal. `CPR.PD16.softTissueOk` reads the same words
+of PD 16 para 4.3A(1) in the same way. -/
 def softTissueReportsOk : List Report → Bool
   | [] => false
+  | [r] => r.fixedCost
   | first :: rest =>
       first.fixedCost && first.viaMedCo && rest.all (fun r => !r.expert.listed || r.fixedCost)
 
-/-- A first report not obtained through MedCo stops the claim, whatever
-follows. -/
-theorem first_not_medco (r : Report) (rest : List Report) (h : r.viaMedCo = false) :
-    softTissueReportsOk (r :: rest) = false := by
+/-- Where more than one report is included, a first report not obtained
+through MedCo stops the claim. -/
+theorem first_not_medco (r s : Report) (rest : List Report) (h : r.viaMedCo = false) :
+    softTissueReportsOk (r :: s :: rest) = false := by
   simp [softTissueReportsOk, h]
 
 /-- Para 6.2(2): a further report from an unlisted specialism is outside the
@@ -251,7 +284,9 @@ def mibSecondDefendant (uninsured mibConsented : Bool) : Bool := uninsured && mi
 
 /-! ## Para 7: evidence -/
 
-/-- Para 7.1: the evidence a party may rely on. -/
+/-- Para 7.1: the evidence a party may rely on.
+
+[QA pd49f-para7-1] Para 7.1(2) reads "paragraph 8.2 and 11.3: or". -/
 def mayRelyOn (servedUnder6_5 filedUnder8_2or11_3 courtOrders : Bool) : Bool :=
   servedUnder6_5 || filedUnder8_2or11_3 || courtOrders
 
@@ -267,6 +302,15 @@ def continuesUnderPart7 (furtherEvidenceNeeded unsuitable : Bool) : Bool :=
 not more than 14 days after service of the claim form on `served`. -/
 abbrev aosInTime (cal : Calendar) (served filed : Date) : Prop :=
   withinDaysAfter cal 14 served filed
+
+/-- Para 8.2: the defendant files and serves a certificate that is in force
+with the acknowledgment of service, or as soon as possible afterwards. -/
+def certificateRequirementMet (withAcknowledgment asSoonAsPossibleAfter inForce : Bool) : Bool :=
+  (withAcknowledgment || asSoonAsPossibleAfter) && inForce
+
+/-- Para 8.5: the defendant's insurer may sign and file the acknowledgment of
+service and give its own address as the address for service. -/
+def insurerMaySignAcknowledgment : Bool := true
 
 /-- Para 8.3: the matters the acknowledgment states. -/
 inductive DefendantPosition
@@ -317,7 +361,10 @@ def mode (claimantAsks defendantAsks courtOrders : Bool) : Mode :=
 determination or hearing on `date`.
 
 Modelling choice: "at least 21 days notice" is read as 21 clear days
-(r 2.8(3)). -/
+(r 2.8(3)).
+
+[QA pd49f-para7-1] The paragraph prints "21 days notice" with no
+apostrophe. -/
 abbrev determinationNoticeInTime (cal : Calendar) (date notified : Date) : Prop :=
   atLeastDaysBefore cal 21 date notified
 
@@ -391,6 +438,22 @@ def provisionsInForce (stayLifted : Bool) (para : String) : Bool :=
 
 example : provisionsInForce false "8.1" = false := by decide
 example : provisionsInForce true "8.1" = true := by decide
+
+/-- Paras 16.5 and 16.7: the two cases in which the claimant must apply to
+lift the stay and ask for directions. Under para 16.5 the parties have
+complied with the Protocol and the claimant wishes to start the Stage 3
+Procedure. Under para 16.7 the claim has left the Protocol during Stage 1 or
+Stage 2 and the claimant wishes to start proceedings under Part 7. -/
+def mustApplyToLiftStay (stayGranted compliedAndWantsStage3 leftProtocolAndWantsPart7 : Bool) :
+    Bool :=
+  stayGranted && (compliedAndWantsStage3 || leftProtocolAndWantsPart7)
+
+/-- [QA pd49f-para16-4] Para 16.4 does not keep para 16.7 in force for a
+claim started under para 16.1, although para 16.7 speaks of lifting the stay
+in such a claim. Para 16.5, the other paragraph on lifting the stay, is
+kept. -/
+theorem para16_7_disapplied :
+    provisionsInForce false "16.7" = false ∧ provisionsInForce false "16.5" = true := by decide
 
 /-- Para 17.1: the claim is not allocated to a track. -/
 def allocatedToTrack : Bool := false

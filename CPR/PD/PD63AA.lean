@@ -39,6 +39,14 @@ those of the rules as amended from 1 October 2026 by S.I. 2026/817
   (CCFL)" for a Part 7 claim. The Part 7 claim form is numbered N1, with the
   figure one; the companion reference to "practice form N208(CCFL)" for
   Part 8 claims uses the number of the Part 8 form N208.
+* [QA pd63aa-para2-1] Para 2.1 requires claims to be issued "in either the
+  Chancery Registry or the Admiralty and Commercial Registry". On
+  legislation.gov.uk r 63A.2(1) requires them to be commenced in the
+  "Business and Property Division at the Rolls Building", words substituted
+  on 1 October 2026 for "Commercial Court or the Chancery Division in London"
+  (S.I. 2026/817, r 21(1)(a)(ii)). Paras 1.2 and 2.2 use the name of the
+  Business and Property Division; para 2.1 keeps a registry named after the
+  Chancery Division (`Registry`).
 -/
 
 namespace CPR
@@ -86,10 +94,15 @@ structure HearingFacts where
 
 /-- Para 1.2: the judge may hear or determine the matter.
 
-Modelling choice: under (b), where the court orders otherwise, any
-Financial List judge may deal with enforcement; the order itself decides
-who deals with it, and that is not modelled. -/
+Under (b) an application to enforce a money judgment goes to the allocated
+judge, or to a Master or District Judge if that judge so directs, unless the
+court orders otherwise.
+
+Modelling choice: where the court orders otherwise, the order itself decides
+who deals with the application. That is not modelled, and any Financial List
+judge is then treated as able to deal with it. -/
 def mayHear (f : HearingFacts) : Matter → Judge → Bool
+  | .moneyEnforcement, .financialList => f.courtOrdersOtherwise
   | _, .financialList => true
   | _, .allocated => true
   | .urgentOrVacation, .otherKBDOrBPD => !f.flJudgeAvailable
@@ -116,7 +129,11 @@ def readReference (inFinancialList : Bool) (j : Judge) : Judge :=
 /-! ## Para 2: starting proceedings -/
 
 /-- Para 2.1: the registries in which a claim may be issued. Both are at the
-Rolls Building (para 1.4; r 63A.2(1)). -/
+Rolls Building (para 1.4; r 63A.2(1)).
+
+[QA pd63aa-para2-1] Para 2.1 names "the Chancery Registry"; since 1 October
+2026 r 63A.2(1) names the Business and Property Division in place of the
+Commercial Court and the Chancery Division (S.I. 2026/817, r 21(1)(a)(ii)). -/
 inductive Registry
   | chancery
   | admiraltyAndCommercial
@@ -318,6 +335,13 @@ example : TestCase.qualifying
 
 example : mayHear ⟨false, false, false⟩ .urgentOrVacation .otherKBDOrBPD = true := rfl
 example : mayHear ⟨true, false, false⟩ .urgentOrVacation .otherKBDOrBPD = false := rfl
+
+/-- Para 1.2(b): without an order of the court or a direction of the
+allocated judge, an application to enforce a money judgment goes to the
+allocated judge and to no other judge. -/
+example : mayHear ⟨true, false, false⟩ .moneyEnforcement .allocated = true ∧
+    mayHear ⟨true, false, false⟩ .moneyEnforcement .financialList = false ∧
+    mayHear ⟨true, false, false⟩ .moneyEnforcement .masterOrDJ = false := ⟨rfl, rfl, rfl⟩
 
 end PD63AA
 end CPR

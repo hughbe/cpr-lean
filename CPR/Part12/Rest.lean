@@ -10,7 +10,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/12>
 (the definitive text, up to date to 14 Dec 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part12>
 (page "Updated: Friday, 17 November 2023"). The page has rules 12.1–12.12
-only: there is no r 12.5A or r 12.13, r 12.6 is "County Court money claims"
+only: there is no r 12.5A or r 12.13, r 12.6 is "County Court Money Claims"
 and interest is r 12.7.
 
 | Rule | Subject | Status |
@@ -75,14 +75,22 @@ S.I. 2022/101 Sch 2 as made.
   months by section 12(2) of the Act"; under s 12(2) of the State Immunity
   Act 1978 the time begins to run two months after receipt [QA r12-12-9-d].
   See `stateAosLastDay`.
-* r 12.12(10)(e)–(g): "and" follows (e), not (f), and "(g) 'the 2005 Hague
-  Convention' means …" runs on in the same paragraph as (f) (as made)
+* r 12.12(10)(e)–(g): "and" follows (e), not (f), and "(g) ‘the 2005 Hague
+  Convention’ means …" runs on in the same paragraph as (f) (as made)
   [QA r12-12-10-e-g]. This has no effect.
 * r 12.12(8)(c): service of a judgment or application notice on a State
   follows the procedure "for serving a claim form under Section III of
   Part 6". Since 1 October 2008 service out of the jurisdiction, including
   r 6.44 on service on a State, has been in Section IV; Section III deals
   with documents other than the claim form [QA r12-12-8-c]. This has no effect.
+* r 12.12(7)(ii), (7)(iii) and (9)(d) refer to "the Act", which Part 12
+  does not define. In (7) it is the Civil Jurisdiction and Judgments Act
+  1982 and in (9)(d) the State Immunity Act 1978. r 12.12(7)(iii) also
+  cites "Schedule 1 to the Civil Jurisdiction and Judgments Act" without
+  the year [QA r12-12-7-the-act]. See `ServiceBasis127`.
+* r 12.3(2): nothing joins sub-paragraphs (a) and (b), although the words
+  after (b) are "and, in either case" [QA r12-3-2]. See
+  `Claim.defaultOfDefence` in `DefaultJudgment.lean`.
 -/
 
 namespace CPR
@@ -317,8 +325,8 @@ def judgmentsActRateBp : Nat := 800
 
 /-- Simple interest in pence on `principal` pence at `rateBp` for `days`.
 
-Modelling choice: the rules do not prescribe the arithmetic; we use simple
-interest on a 365-day year, rounded down. -/
+Modelling choice: the rules do not prescribe the arithmetic; the model uses
+simple interest on a 365-day year, rounded down. -/
 def simpleInterest (principal rateBp days : Nat) : Nat :=
   principal * rateBp * days / (10000 * 365)
 
@@ -492,7 +500,20 @@ under "paragraphs 9 to 12 of Schedule 1 to the Civil Jurisdiction and
 Judgments Order 2001", r 12.12(10)(a)(ii)) ceased to apply on 31 December
 2020, apart from transitional cases, and that Schedule was omitted on that
 date. S.I. 2019/521 had omitted the same wording from the former r 12.11;
-S.I. 2022/101 Sch 2 put it in r 12.12(7) and (10). -/
+S.I. 2022/101 Sch 2 put it in r 12.12(7) and (10).
+
+[QA r12-12-7-the-act] r 12.12(7)(ii) reads "no other court has exclusive
+jurisdiction under the Act, the 2005 Hague Convention, the Lugano Convention
+or Judgments Regulation", and r 12.12(7)(iii) reads "properly served in
+accordance with Article 20 of Schedule 1 to the Civil Jurisdiction and
+Judgments Act, Article 9(c) of the 2005 Hague Convention, Article 26 of the
+Lugano Convention, paragraph 15 of Schedule 4 to the Act, or Article 26 of
+the Judgments Regulation". Part 12 does not define "the Act", and
+(7)(iii) names the 1982 Act without its year. r 12.12(9)(d) uses "the Act"
+again ("section 12(2) of the Act") for the State Immunity Act 1978.
+Schedule 1 to the 1982 Act was omitted on 31 December 2020 by S.I. 2019/479
+reg 53. The model reads "the Act" in (7) as the Civil Jurisdiction and
+Judgments Act 1982 (`outWithoutLeave1982Act`). -/
 inductive ServiceBasis127
   | outWithoutLeave1982Act
   | outWithoutLeaveHague2005

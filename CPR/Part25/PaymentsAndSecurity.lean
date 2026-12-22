@@ -18,7 +18,7 @@ Two points about the current text, which differs from older versions:
 * r 25.23 lists conditions (a), (b), (c), (e) and (f); there is no (d)
   [QA r25-23]. All five are modelled, under their printed letters
   (`Conditions`).
-* r 25.27(b)(i) reads simply "the claimant is resident out of the
+* r 25.27(b)(i) reads "the claimant is resident out of the
   jurisdiction". The earlier carve-out for claimants resident in a State
   bound by the 2005 Hague Convention (formerly r 25.13(2)(a)(ii)) does not
   appear in the current text and is not modelled.
@@ -211,9 +211,10 @@ inductive DefendantStatus
 /-- The court's findings relevant to r 25.23.
 
 [QA r25-23] r 25.23, made by S.I. 2025/106, letters its conditions (a), (b),
-(c), (e), (f), with no (d): the lettering follows the former r 25.7(1),
-whose sub-paragraph (d) had been revoked. The fields keep the printed
-letters. -/
+(c), (e), (f), with no (d). The former r 25.7(1), in force until 5 April
+2025, lettered the same five conditions (a) to (e). The possession of land
+condition was (d) and the condition for two or more defendants was (e). The
+fields keep the printed letters of r 25.23. -/
 structure Conditions where
   /-- (a) the defendant has admitted liability to pay damages or another
   sum. -/
@@ -401,9 +402,11 @@ State (and r 25.24(2): file it at the hearing). -/
 def CRUFacts.certificateRequired (f : CRUFacts) : Bool :=
   f.personalInjury && f.contested && f.recoverableHeads && f.liableForRecoverableAmount
 
-/-- r 25.24(4): the payment actually made to the claimant is the net
-amount, i.e. the gross interim payment less the deductible amount
-(r 25.24(3)). -/
+/-- r 25.24(4): "The payment made to the claimant must be the net amount".
+
+Modelling choice: r 25.24 does not define "the net amount". It is read as
+the gross interim payment less the deductible amount that the order must set
+out under r 25.24(3). -/
 def netInterimPayment (gross deductible : Nat) : Nat := gross - deductible
 
 /-- r 25.24(4): for calculating the payment after final judgment, the gross

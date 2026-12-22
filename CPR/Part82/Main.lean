@@ -11,7 +11,7 @@ up to date to 14 December 2026) and
 (footer "Updated: Monday, 30 January 2017", although its text already
 includes the amendments of 6 April 2026, S.I. 2026/97).
 
-Differences between the two texts (we model legislation.gov.uk):
+Differences between the two texts (the model follows legislation.gov.uk):
 * [QA r82-1-2-da] r 82.1(2)(da) ("“Secretary of State” is to be construed in
   accordance with section 14(1) of the Act", inserted 3 May 2023 by S.I.
   2023/424) is missing from justice.gov.uk, which goes from (d) to (e).
@@ -35,6 +35,23 @@ Points in the official text (both sources):
   relevant person"), and `Consideration` reads it as the relevant person.
 * [QA r82-23-1a-b] r 82.23(1A) ends with a semicolon ("(“a draft closed
   defence”);") although (1B) is a new paragraph (see `Declarations.lean`).
+* [QA r82-8-c] r 82.8(c) reads "a review of the court’s own motion under
+  section 7 of a declaration made under section 6 of the Act", without "of
+  the Act" after "section 7"; r 82.8(d) and (e) read "under section 7(3) of
+  the Act" and "under section 7 of the Act". See `Matter.mustBeHeard`.
+* [QA r82-31-6-a-i] r 82.31(6)(a)(i) provides for "a hearing to determine
+  whether the certificate should be revoked"; the application under
+  r 82.31(1) is "to have a certificate issued under section 17(3)(e) of the
+  Act set aside", and r 82.31(4) and (5) speak of "the setting aside of the
+  certificate". See `AfterResponses` in `Declarations.lean`.
+* [QA r82-32-2-b] r 82.32(2)(b) makes the appeal subject to "Section 2 of
+  this Part"; the Sections of Part 82 are numbered I to VI. See
+  `AppealModification` in `Declarations.lean`.
+* [QA part82-contents-r82-23-r82-30] The contents entries for rr 82.23 and
+  82.30 read "Directions for hearing of application" and "Formal review of
+  declaration". The headings over the rules read "Directions for hearing of
+  an application" and "Review of declaration: formal review".
+  justice.gov.uk has the same four wordings.
 
 "The Act" is the Justice and Security Act 2013.
 
@@ -53,10 +70,10 @@ Points in the official text (both sources):
 | r 82.11 | Special advocate's communications | formalised (`CommState.mayCommunicate`, `mayReply`, `ClosedMaterial.PartyToSA`) |
 | r 82.12 | Evidence; who may adduce evidence and cross-examine when | formalised (`ClosedMaterial.EvidenceForm`, `ClosedMaterial.advocateMayAdduce`) |
 | r 82.13 | Sensitive material: application to withhold; reliance; amendment | formalised (`SensitiveMaterial`, `ClosedMaterial.mayAmendClosed`) |
-| r 82.14 | Consideration of closed material application or objection | formalised (`Consideration`, `ClosedMaterial.nonChallengeNoticeInTime`, `mustPermitWithholding`, `consequence`) |
+| r 82.14 | Consideration of closed material application or objection | formalised (`Consideration`, `ClosedMaterial.nonChallengeNoticeInTime`, `excludedFromConsiderationHearing`, `mayPermitWithoutHearing`, `SummaryDirection`, `mayDirectNoRelianceWithoutSummary`, `mustPermitWithholding`, `consequence`); (4) not modelled |
 | r 82.15 | Failure to comply with directions | formalised (`ClosedMaterial.NonCompliance`) |
 | r 82.16 | Judgments: withheld reasons, separate written judgment | formalised (`mayWithholdReasons`, `separateJudgmentTo`) |
-| r 82.17 | Reconsideration by Secretary of State / relevant person (5 days) | formalised (`ClosedMaterial.reconsiderationInTime`, `ClosedMaterial.courtMayServeParty`, `ClosedMaterial.ReconsiderationService`) |
+| r 82.17 | Reconsideration by Secretary of State / relevant person (5 days) | formalised (`ClosedMaterial.reconsiderationInTime`, `ClosedMaterial.courtMayServeParty`, `ClosedMaterial.ReconsiderationService`, `considerationParagraphApplies`) |
 | r 82.18 | rr 5.4, 5.4B, 5.4C disapplied | formalised (`ClosedMaterial.part5RuleApplies`) |
 | r 82.19 | Scope of Section III | structural |
 | r 82.20 | Notification to Secretary of State; 14-day response; stay | formalised (`SoSResponse`, `responseInTime`, `stay`) |
@@ -256,7 +273,12 @@ example : mustNotify false ⟨false, true⟩ .secretaryOfState = true ∧
     mustNotify false ⟨false, false⟩ .secretaryOfState = false := by decide
 
 /-- r 82.8: matters (a)–(g) must be determined at a hearing unless the court
-directs otherwise. -/
+directs otherwise.
+
+[QA r82-8-c] r 82.8(c) reads "a review of the court’s own motion under
+section 7 of a declaration made under section 6 of the Act": the words "of
+the Act" are missing after "section 7". Section 7 of the Justice and
+Security Act 2013 is meant, as in r 82.8(d) and (e). -/
 def Matter.mustBeHeard (m : Matter) (directedOtherwise : Bool) : Bool :=
   !directedOtherwise && m != .otherStep
 
@@ -458,6 +480,53 @@ given no later than the end of 14 days after service of the material or
 objection (or another period the court directs):
 `ClosedMaterial.nonChallengeNoticeInTime`. -/
 
+/-- r 82.14(5): a hearing under r 82.14 takes place "in the absence of the
+specially represented party and the specially represented party’s legal
+representative". -/
+def excludedFromConsiderationHearing : Recipient → Bool
+  | .speciallyRepresentedParty | .specialRepPartyLawyer => true
+  | _ => false
+
+/-- r 82.14(6): where, in determining the s 6(2) application, the court found
+the first condition in s 6 met in relation to any material, it may give
+permission to withhold that material without a hearing in relation to it,
+whether or not a hearing is required in relation to other material. -/
+def mayPermitWithoutHearing (firstConditionFoundForMaterial : Bool) : Bool :=
+  firstConditionFoundForMaterial
+
+/-- r 82.14(7): where the court gives permission to withhold sensitive
+material it must consider whether to direct the relevant person to serve a
+summary on the specially represented party and its legal representative, and
+must ensure that any summary does not contain material the disclosure of
+which would be damaging to the interests of national security. -/
+structure SummaryDirection where
+  /-- (7)(a): the court considered whether to direct a summary. -/
+  considered : Bool
+  directed : Bool
+  /-- (7)(b): the summary contains material whose disclosure would be
+  damaging to the interests of national security. -/
+  containsDamaging : Bool
+  deriving DecidableEq, Repr
+
+abbrev SummaryDirection.lawful (s : SummaryDirection) : Prop :=
+  s.considered = true ∧ (s.directed = true → s.containsDamaging = false)
+
+/-- A summary containing material damaging to national security is never
+lawfully directed (r 82.14(7)(b)). -/
+theorem no_damaging_summary (s : SummaryDirection) (hd : s.directed = true)
+    (hc : s.containsDamaging = true) : ¬ s.lawful := by
+  rintro ⟨-, h⟩
+  rw [h hd] at hc
+  cases hc
+
+/-- r 82.14(8): if the court is satisfied that (a) the relevant person does
+not intend to rely on sensitive material and (b) the material does not
+adversely affect the relevant person's case or support the case of another
+party, it may direct that the relevant person must not rely on the material,
+without first requiring a summary to be served. -/
+def mayDirectNoRelianceWithoutSummary (intendsToRely adverseOrSupportive : Bool) : Bool :=
+  !intendsToRely && !adverseOrSupportive
+
 /-- **r 82.14(10)** with r 82.2(2): the court must give permission to
 withhold material whose disclosure would damage national security. -/
 def mustPermitWithholding (d : Disclosure) : Bool := d.damagingToNationalSecurity
@@ -517,9 +586,21 @@ represented party only once the time for applying has expired
 (`ClosedMaterial.courtMayServeParty`). r 82.17(3):
 `ClosedMaterial.ReconsiderationService`. -/
 
-/-- Notice served on Friday 18 December 2026: Christmas Day, the weekend and
-the substitute Boxing Day holiday (Monday 28 December) do not count, so the
-last day to apply is Tuesday 29 December 2026... -/
+/-- r 82.17(4): r 82.14 applies, with any necessary modifications, to the
+consideration of an application under r 82.17(2), "except for paragraphs (6)
+to (8) of that rule". The argument is the paragraph number of r 82.14. -/
+def considerationParagraphApplies (paragraph : Nat) : Bool :=
+  1 ≤ paragraph && paragraph ≤ 10 && !(6 ≤ paragraph && paragraph ≤ 8)
+
+/-- On a reconsideration application the duty to permit withholding
+(r 82.14(10)) and the consequences of not serving (r 82.14(9)) apply; the
+summary provisions of r 82.14(7) do not. -/
+example : considerationParagraphApplies 10 = true ∧ considerationParagraphApplies 9 = true ∧
+    considerationParagraphApplies 7 = false := by decide
+
+/-- Notice served on Friday 18 December 2026: the two weekends, Christmas Day
+and the substitute Boxing Day holiday (Monday 28 December) do not count, so
+the last day to apply is Tuesday 29 December 2026... -/
 example : lastDayWithin Calendar.englandWales 5 (ofYMD 2026 12 18) = some (ofYMD 2026 12 29) := by
   decide
 

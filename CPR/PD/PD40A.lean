@@ -208,7 +208,9 @@ inductive DebtRate
 
 /-- Para 14(1): the rate allowed, given the judgment-debt rate at the date of
 judgment, or `none` where no interest is allowed (insolvent estate, or the
-court orders otherwise). -/
+court orders otherwise). For expenses incurred after the judgment,
+para 14(3)(b) puts the date they became payable in place of the date of the
+judgment, so `judgmentRate` is then the judgment-debt rate at that date. -/
 def debtInterestRate (insolventOrOrdered : Bool) (r : DebtRate) (judgmentRate : Nat) :
     Option Nat :=
   if insolventOrOrdered then none
@@ -227,13 +229,14 @@ def debtInterestStart (judgment : Date) (expensePayable : Option Date) : Date :=
   | none => judgment
 
 /-- Para 14(2): interest allowed under para 14(1)(b) is paid only out of
-what remains after the costs payable from the estate, the established debts,
-and contractual interest. -/
+what remains after (a) the costs of the proceedings directed to be paid out
+of the estate, (b) the established debts, and (c) the interest on those of
+the debts that by law carry interest (`contractualInterest`). -/
 def fundForJudgmentRateInterest (assets costs debts contractualInterest : Nat) : Nat :=
   assets - costs - debts - contractualInterest
 
-/-- If the estate does not cover costs, debts and contractual interest, no
-para 14(1)(b) interest is paid. -/
+/-- If the estate does not cover the costs, the debts and the interest on the
+debts that carry interest, no para 14(1)(b) interest is paid. -/
 theorem no_surplus_no_interest (a c d i : Nat) (h : a ≤ c + d + i) :
     fundForJudgmentRateInterest a c d i = 0 := by
   simp only [fundForJudgmentRateInterest]; omega
@@ -261,8 +264,9 @@ example : legacyInterestStart (ymd 2024 2 29) = ymd 2025 2 28 := by decide
 2026, carry interest from 1 June 2026 (para 14(3)(b)). -/
 example : debtInterestStart (ymd 2026 3 10) (some (ymd 2026 6 1)) = ymd 2026 6 1 := by decide
 
-/-- An estate of £100,000 with £20,000 costs, £70,000 debts and £4,000
-contractual interest leaves £6,000 for para 14(1)(b) interest. -/
+/-- An estate of £100,000 with £20,000 costs, £70,000 debts and £4,000 of
+interest on the debts that carry interest leaves £6,000 for para 14(1)(b)
+interest. -/
 example : fundForJudgmentRateInterest 10000000 2000000 7000000 400000 = 600000 := by decide
 
 end PD40A

@@ -15,7 +15,7 @@ through `CPR.Part36.Acceptance`.
 
 | Rule | Status here |
 |---|---|
-| r 44.9 | formalised: the list of rights, (2) pre-action Part 36 exclusion, standard basis / Part 27–45 proviso, (3) pro bono, (4) interest start; links to `Part03.FeeRule`, `Part36.Case.acceptanceCosts` (r 36.13) and `Part38.CostsCase` |
+| r 44.9 | formalised: the list of rights, (2) pre-action Part 36 exclusion, standard basis, the Part 27 or Part 45 proviso, (3) pro bono, (4) interest start; links to `Part03.FeeRule`, `Part36.Case.acceptanceCosts` (r 36.13) and `Part38.CostsCase` |
 | r 44.10 | formalised: (1)–(2) effect of a silent order, (4) appeal, (5) transfer; (3) structural |
 | r 44.11 | formalised: when the power arises, the orders available, (3) 7-day notice |
 | r 44.12 | formalised: set-off balance preserves the net position; (1)(b) alternative |
@@ -37,7 +37,16 @@ The model follows the legislation.gov.uk text of rr 44.9–44.12 and 44.18
 14 December 2026). The r 44.9(1) proviso ("save that where the claim is
 one to which the provisions of Part 27 or Part 45 would otherwise apply ...")
 was inserted by S.I. 2024/839 r 10(2), in force 1 October 2024, and is
-modelled.
+modelled. justice.gov.uk prints the same text of these rules, except that
+its r 44.12(1)(b) has no closing full stop [QA b3-part44].
+
+## Points in the official text
+
+* [QA r44-9-2] r 44.9(2) reads "Paragraph 1(b) does not apply where a
+  Part 36 offer is accepted before the commencement of proceedings." The
+  provision meant is paragraph (1)(b) of r 44.9 (see `RightToCosts.deemed`).
+* [QA r44-12-1] r 44.12 consists of one paragraph, numbered "(1)"; there is
+  no paragraph (2) (see `setOff`).
 -/
 
 namespace CPR
@@ -100,7 +109,11 @@ structure DeemedOrder where
   mayApplyS194 : Bool
   deriving DecidableEq, Repr
 
-/-- r 44.9: the deemed costs order, if any. -/
+/-- r 44.9: the deemed costs order, if any.
+
+[QA r44-9-2] r 44.9(2) refers to "Paragraph 1(b)"; the model reads it as
+r 44.9(1)(b), the Part 36 head, which is the only "(b)" the paragraph can
+mean. -/
 def RightToCosts.deemed (r : RightToCosts) : Option DeemedOrder :=
   if r.source.isPart36 && r.beforeProceedings then none
   else some ⟨if r.part27or45 then .perPart27or45 else .standardBasis, r.eventOn, r.proBono⟩
@@ -375,7 +388,10 @@ def Balance.net : Balance → Int
   | .pays n => -(n : Int)
 
 /-- r 44.12(1)(a): set off the amount a party is liable to pay against the
-amount it is entitled to; it pays (or receives) the balance. -/
+amount it is entitled to; it pays (or receives) the balance.
+
+[QA r44-12-1] The rule is printed "44.12.—(1) Where a party entitled to
+costs ..." and has no paragraph (2). -/
 def setOff (entitled liable : Nat) : Balance :=
   if liable ≤ entitled then .receives (entitled - liable) else .pays (liable - entitled)
 

@@ -127,9 +127,13 @@ def PaperApprovalPapers.complete (p : PaperApprovalPapers) : Bool :=
     && p.draftOrder && p.costsStatement
 
 /-- s 71(3)(b) and (5) of the Courts and Legal Services Act 1990: a person
-has a 10-year High Court qualification if they have had a right of audience
-in all proceedings in the High Court for at least 10 years (which need not be
-continuous). Years are whole years of qualification. -/
+has a 10-year High Court qualification if they have a right of audience in
+relation to all proceedings in the High Court (s 71(3)(b)), have it for the
+time being (s 71(5)(a)) and have had it for a period, which need not be
+continuous, of at least 10 years (s 71(5)(b)). The argument is the number of
+whole years for which a person who has the qualification for the time being
+has had it. A period in which the person was prevented from exercising the
+right as a result of disciplinary proceedings does not count (s 71(6)). -/
 def tenYearQualification (yearsWithHighCourtAudience : Nat) : Bool :=
   decide (10 ≤ yearsWithHighCourtAudience)
 

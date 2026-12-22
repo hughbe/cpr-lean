@@ -119,8 +119,11 @@ def serviceMethod (allRepresented : Bool) : ServiceMethod :=
   if allRepresented then .website else .paperByPost
 
 /-- Para 4.3(6)(b): service through the OCMC website is service of the claim
-form under r 7.5(1). The court serves at issue, so the r 7.5(1) step is
-taken on the day of issue, well within the four months the rule allows. -/
+form under r 7.5(1).
+
+Modelling choice: para 4.3(6) does not say when the court serves. The court
+is taken to serve on the day of issue, so the r 7.5(1) step is taken on that
+day, within the four months the rule allows. -/
 def websiteServiceDay (issued : Date) : Date := issued
 
 /-- For a claim issued on Friday 18 December 2026 the r 7.5(1) step, taken by

@@ -26,8 +26,10 @@ Counts: 5 formalised, 0 partial, 3 structural, 0 omitted.
 
 ## Source check
 
-The practice direction cites no rule. Directions questionnaires are dealt
-with in r 26.4 and the pre-trial check list in r 29.6. Points in the text:
+The only provision of the rules that the practice direction cites is
+Part 31 (para 2.1, documents to be disclosed). Directions questionnaires are
+dealt with in r 26.4 and the pre-trial check list in r 29.6. Points in the
+text:
 
 * [QA pdwelshlanguage-section2] The English heading of section 2, and its
   contents entry, read "THE ALLOCATION QUESTIONNAIRE", and para 3.2 refers
@@ -35,6 +37,11 @@ with in r 26.4 and the pre-trial check list in r 29.6. Points in the text:
   2.2 speak of the directions questionnaire, which replaced the allocation
   questionnaire on 1 April 2013; the Welsh heading reads "YR HOLIADUR
   CYFARWYDDIADAU" (the directions questionnaire) (`QuestionnaireDetails`).
+* [QA pdwelshlanguage-para1-3] Para 1.3 prints the words "[or in any
+  document which may be placed before the court]" in square brackets, in
+  the English and in the Welsh text; para 1.4 has its own duty to inform the
+  court about documents in Welsh. In the English text "1.2The" has no space
+  (`Notification`).
 * [QA pdwelshlanguage-welsh-para7-1] The Welsh text of para 7.1 ends with a
   closing quotation mark that has no opening mark.
 -/
@@ -59,7 +66,11 @@ theorem one_objector (cs : List Bool) : ¬ adHocWelshHearing (false :: cs) := by
   simp [adHocWelshHearing]
 
 /-- Paras 1.3–1.4: the parties' duty to inform the court of possible use of
-Welsh by a party or witness, or in a document. -/
+Welsh by a party or witness, or in a document.
+
+[QA pdwelshlanguage-para1-3] Para 1.3 prints its words about documents in
+square brackets. The duty about documents modelled here is that of
+para 1.4, which does not depend on those words. -/
 structure Notification where
   /-- Welsh may be used by a party or witness. -/
   oralWelshPossible : Bool

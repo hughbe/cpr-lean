@@ -18,7 +18,7 @@ High Court district registries.
 | Rule | Subject | Status |
 |---|---|---|
 | r 30.1 | Scope | formalised (the three kinds of transfer; tribunals left to PD 30) |
-| r 30.2 | Transfer within the County Court and within the High Court | formalised: (1) County Court power on r 30.3 criteria or for assessment / enforcement; (3), (6) where to apply; (4) RCJ and district registries; (5) costs assessment between registries; (7) enactment bar; (8) probate; (2) omitted (S.I. 2014/407) |
+| r 30.2 | Transfer within the County Court and the High Court | formalised: (1) County Court power on r 30.3 criteria or for assessment / enforcement; (3), (6) where to apply; (4) RCJ and district registries; (5) costs assessment between registries; (7) enactment bar; (8) probate; (2) omitted (S.I. 2014/407) |
 | r 30.3 | Criteria for a transfer order | formalised: (1) orders covered, (2)(a)–(h) matters to be considered (as a checklist; the weighing is a discretion), (3) mandatory transfer on national security |
 | r 30.4 | Procedure | formalised: (1) notice, (2) previous orders unaffected, (3) possession enforcement to the district registry |
 | r 30.5 | Transfer between Divisions and to and from a specialist list | formalised: (1) Divisions, (2)–(3) specialist list judge, (4) consent for transfers between Business and Property Division lists |
@@ -39,11 +39,11 @@ affect Part 30). Differences from the justice.gov.uk page; the model follows the
 legislation.gov.uk text:
 
 * [QA r30-1-r30-3-1-a] r 30.1(1) reads "between the High Court and the County
-  Court" (S.I. 2014/407 r 15(b)); the page has "between the High Court and
-  the county courts". The note "(Rule 26.2 provides for automatic transfer
-  in certain cases)", omitted on 19.3.2012 by S.I. 2011/3103 r 10, is still
-  on the page, and r 26.2 no longer provides for automatic transfer. In
-  r 30.3(1)(a) the page has "(transfer between the High Court and a county
+  Court" (S.I. 2014/407 r 4(a)(iii)); the page has "between the High Court
+  and the county courts". The note "(Rule 26.2 provides for automatic
+  transfer in certain cases)", omitted on 19.3.2012 by S.I. 2011/3103 r 10,
+  is still on the page. (r 26.2, as substituted by S.I. 2023/572, is headed
+  "Automatic transfer in the High Court".) In r 30.3(1)(a) the page has "(transfer between the High Court and a county
   court)" for "(transfer between the High Court and the County Court)".
   Docstrings follow legislation.gov.uk.
 * [QA r30-2-2-3] r 30.2(2) (orders where proceedings were started in the
@@ -63,12 +63,24 @@ legislation.gov.uk text:
 
 ## Points in the official text
 
+The same on both sites unless stated:
+
+* [QA r30-2-1] r 30.2(1) reads "a court may order that proceedings, or any
+  part of them ..., may be transferred to another County Court hearing
+  centre". S.I. 2014/407 r 15(c)(ii)(bb) substituted "may be" for the words
+  that stood before "transferred". Rule 30.2(4) has "order proceedings ...
+  to be transferred". See `CCTransfer.mayOrder`.
 * [QA part30-contents] The contents table still lists r 30.8 as
   "Certiorari or prohibition", the rule revoked by S.I. 2000/2092 r 14; the
   heading in the body is "Transfer of competition law claims" (r 30.8 as
   substituted by S.I. 2004/1306 r 5, 1 June 2004). Neither instrument, as
   made, amends the table; legislation.gov.uk reproduces the text accurately.
   justice.gov.uk's table has the body heading.
+* [QA r30-6-pd54d] The note to r 30.6 reads "(Practice Direction 54D
+  contains provisions about where hearings may be held in proceedings in the
+  Administrative Court.)". Those provisions are in Practice Direction 54C,
+  "Administrative Court (Venue)"; Practice Direction 54D is about Planning
+  Court claims (`HearingPlaceOrder`).
 -/
 
 namespace CPR
@@ -160,6 +172,10 @@ structure CCTransfer (C : Type) where
   enactmentRequires : Option C
 
 /-- r 30.2(1) with (7): when the County Court has power to transfer.
+
+[QA r30-2-1] The rule says that the court "may order that proceedings ...
+may be transferred". The model reads it as a power to order the transfer,
+as r 30.2(4) is worded for the High Court.
 
 Modelling choice: r 30.2(7) is read as removing the r 30.2(1) power to send
 the proceedings to any centre other than the one the enactment requires. -/
@@ -392,9 +408,14 @@ registry for the land. -/
 theorem possession_default {C R : Type} (r : R) :
     possessionEnforcementVenue (C := C) (some r) none = some (.districtRegistry r) := rfl
 
-/-- r 30.4(3): applications in the transferred proceedings (including for a
-stay or suspension of any writ of possession) are made to the venue the
-proceedings went to. -/
+/-- r 30.4(3): all applications made in the High Court in relation to the
+transferred proceedings ("including for any stay or suspension of any writ")
+are made in the District Registry for the land, unless the court orders
+otherwise.
+
+Modelling choice: where the court orders otherwise, the rule does not say
+where the applications go. The model sends them to the venue that the order
+names for the transfer. -/
 def stayApplicationVenue {C R : Type} (landRegistry : Option R)
     (orderedOtherwise : Option (Venue C R)) : Option (Venue C R) :=
   possessionEnforcementVenue landRegistry orderedOtherwise
@@ -416,7 +437,7 @@ structure ListTransfer where
   /-- (4): both lists are lists of the Business and Property Division. -/
   betweenBPDLists : Bool
   /-- (4): consent of the President of the Business and Property Division
-  or their nominee (as the page words it). -/
+  or their nominee. -/
   presidentOrNomineeConsent : Bool
 
 abbrev ListTransfer.valid (t : ListTransfer) : Prop :=
@@ -457,11 +478,12 @@ inductive CompetitionVenue
   deriving DecidableEq, Repr
 
 structure CompetitionCase where
-  /-- r 30.8(1): a statement of case raises an issue under Chapter I or II of
-  Part I of the Competition Act 1998. -/
+  /-- r 30.8(1): a party's statement of case raises an issue relating to the
+  application of Chapter I or II of Part I of the Competition Act 1998. -/
   raisesCA98Issue : Bool
-  /-- r 30.8(1): a claim under s 101 of the Digital Markets, Competition and
-  Consumers Act 2024. -/
+  /-- r 30.8(1): a party's statement of case raises an issue relating to a
+  claim under s 101 of the Digital Markets, Competition and Consumers Act
+  2024. -/
   dmccS101Claim : Bool
   /-- Already in the Competition List, or in the Admiralty or Commercial Court
   at the Rolls Building (outside r 30.8). r 30.8(1) refers to "a Competition

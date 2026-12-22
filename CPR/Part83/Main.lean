@@ -11,7 +11,8 @@ up to date to 14 December 2026) and
 includes later amendments, down to the substitution in r 83.9(1)(ca) made
 with effect from 1 October 2026 by S.I. 2026/817).
 
-The two texts agree in substance. Differences (we model legislation.gov.uk):
+The two texts agree in substance. Differences (the model follows
+legislation.gov.uk):
 * [QA r83-8a-3-4] r 83.8A(3) and (4): justice.gov.uk reads "must each must"
   (a duplicated "must"); legislation.gov.uk "must each".
 * [QA r83-9-1-ca] r 83.9(1)(ca): justice.gov.uk reads "where the proceedings
@@ -20,7 +21,11 @@ The two texts agree in substance. Differences (we model legislation.gov.uk):
 * [QA b3-part83] r 83.9(1)(b) lacks its closing semicolon on justice.gov.uk;
   r 83.14(2)(c) ends with "." on justice.gov.uk and ";" on
   legislation.gov.uk; justice.gov.uk carries footnote markers after Act
-  names, and in r 83.9(5A) prints "Immigration Act 2014(4)".
+  names, and in r 83.9(5A) prints "Immigration Act 2014(4)". It also prints
+  "(a)identify" in r 83.2(4)(a), "The court may(at the request of any
+  person)" in r 83.8A(5) and "(a)wrongful" in r 83.26(9)(a), and its first
+  footnote gives the Tribunals, Courts and Enforcement Act 2007 as
+  "2001 c.15".
 
 Points in the official text:
 * [QA r83-14-2-c] r 83.14(2)(c) ends with a semicolon and nothing follows: a
@@ -36,6 +41,20 @@ Points in the official text:
   entries lack the space after "Writs" ("83.2Writsand warrants of control",
   "83.11Writsrelating to ecclesiastical property" and others); the body
   headings are correct.
+* [QA part83-contents-r83-6] The contents entry for r 83.6 reads "Writs and
+  warrants other than those conferring a power to use the TCG procedure –
+  levying execution on certain days" on both sites; the heading over
+  r 83.6, substituted on 1 October 2014 by S.I. 2014/2044 r 13(a), is
+  "Writs and warrants – levying execution on certain days".
+* [QA r83-7-2] r 83.7(2) lets a court officer stay execution of a warrant of
+  control "where paragraph (10) applies"; paragraph (9) also has the court
+  officer suspend the warrant (see `officerNamedInParagraph2`).
+* [QA r83-10-1-b-r83-23-2] r 83.10(1)(b) reads "writ of delivery" where
+  r 83.10(1)(a) and r 83.18(1)(a)–(b) have the article ("a writ of control",
+  "a warrant of delivery"); r 83.23(2) reads "Except where an act or rule
+  provides otherwise" (see `describeParty` in `Writs.lean`).
+* [QA r83-20-3] r 83.20(3) joins sub-paragraphs (a), (b) and (c) with a
+  single "or" (see `InsolvencyEvent` in `Writs.lean`).
 
 "The Act" is the Tribunals, Courts and Enforcement Act 2007; "TCG" means
 taking control of goods under Schedule 12 to that Act.
@@ -49,7 +68,7 @@ taking control of goods under Schedule 12 to that Act.
 | r 83.4 | Duration and priority: writs and warrants with TCG power | formalised (`tcgExpiry`, priority shared with r 83.3) |
 | r 83.5 | Separate enforcement of costs | formalised (`separateCostsWritAvailable`) |
 | r 83.6 | No execution on Sunday, Good Friday or Christmas Day | formalised (`mayExecuteOn`) |
-| r 83.7 | Stay of execution; County Court procedure | formalised (`StayApplication`, `StayApplication.courtMayStay`, `creditorObjectionInTime`, `hearingNoticeOk`) |
+| r 83.7 | Stay of execution; County Court procedure | formalised (`StayApplication`, `StayApplication.courtMayStay`, `creditorObjectionInTime`, `hearingNoticeOk`, `officerMaySuspend`, `officerNamedInParagraph2`) |
 | r 83.8 | Information about execution within 7 days | formalised (`informationInTime`) |
 | r 83.8A | Notice of eviction (14 days; further notice 7 days); delivery; trespassers | formalised (`evictionNoticeApplies`, `evictionNoticeOk`, `DeliveryMethod`) |
 | r 83.9 | Issue of writs: appropriate office; sealing conditions | formalised in `Writs.lean` (`appropriateOffice`, `SealingRequest.maySeal`) |
@@ -71,7 +90,7 @@ taking control of goods under Schedule 12 to that Act.
 | r 83.24 | Warrants of delivery without TCG power: 7 days' notice, inventory | formalised in `Writs.lean` (`levyInTime`, `inventoryInTime`) |
 | r 83.25 | Warrants of delivery with TCG power: 7 clear days excluding Sundays and holidays | formalised in `Writs.lean` (`clearDays83_25`, `warningInTime`) |
 | r 83.26 | Warrants of possession; trespassers; restitution | formalised in `Writs.lean` (`PossessionWarrant`) |
-| r 83.27 | Saving for contempt proceedings | structural in `Writs.lean` |
+| r 83.27 | Saving for contempt proceedings | structural in `Writs.lean` (`contemptRemainsAvailable`) |
 | r 83.28 | Suspension of part warrant | formalised in `Writs.lean` (`wholeJudgmentSuspended`) |
 | r 83.29 | Concurrent warrants | formalised in `Writs.lean` (`concurrentLevyOk`, `allowedCosts`) |
 
@@ -471,7 +490,11 @@ beginning with the date of the notice of enforcement (reg 9(1)), extended by
 12 months if the court so orders (reg 9(3)).
 
 Modelling choice: an extended period is 24 months beginning with the date
-of the notice of enforcement; reg 9(2) and (5) variations are not modelled. -/
+of the notice of enforcement. r 84.5(2) lets the court start the extension
+on a day later than the day after the first 12 months expire; that case is
+modelled in `CPR/Part84/Main.lean` (`Part84.extensionStart`), not here.
+reg 9(2) (repayment arrangement breached) and reg 9(5)–(6) (coronavirus
+emergency period) are not modelled here. -/
 def tcgExpiry (noticeOfEnforcement : Date) (extended : Bool) : Date :=
   noticeOfEnforcement.lastDayOfMonthsBeginning (if extended then 24 else 12)
 
@@ -623,8 +646,8 @@ of service of the notification whether it objects. -/
 abbrev creditorObjectionInTime (cal : Calendar) (served objected : Date) : Prop :=
   withinDaysAfter cal 14 served objected
 
-/-- r 83.7(11): a party affected by a court officer's order may apply within
-14 days of service for reconsideration. -/
+/-- r 83.7(11): a party affected by an order made under paragraph (10) may
+apply within 14 days of service of the order for it to be reconsidered. -/
 abbrev reconsiderationInTime (cal : Calendar) (served applied : Date) : Prop :=
   withinDaysAfter cal 14 served applied
 
@@ -667,6 +690,25 @@ inductive CreditorStance
 def officerMaySuspend : CreditorStance → Bool
   | .wantsExecution => false
   | _ => true
+
+/-- [QA r83-7-2] r 83.7(2): the power to stay execution of a warrant of
+control "may be exercised by a District Judge, or a court officer where
+paragraph (10) applies". Paragraph (10) covers the creditor who agrees or
+objects only to the terms offered. Paragraph (9), where the creditor does
+not object in time, is not mentioned, although it too provides that "the
+court officer may make an order suspending the warrant on terms of
+payment". This function gives the cases in which r 83.7(2), read alone,
+names the court officer. -/
+def officerNamedInParagraph2 : CreditorStance → Bool
+  | .agrees | .objectsToTermsOnly => true
+  | _ => false
+
+/-- [QA r83-7-2] Where the creditor does not object in time, paragraph (9)
+gives the court officer the power to suspend the warrant, but r 83.7(2)
+does not name the court officer for that case. -/
+theorem paragraph9_not_named_in_paragraph2 :
+    officerMaySuspend .noObjectionInTime = true ∧
+      officerNamedInParagraph2 .noObjectionInTime = false := ⟨rfl, rfl⟩
 
 /-! ## r 83.8: information about execution -/
 

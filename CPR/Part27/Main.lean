@@ -60,9 +60,9 @@ from the justice.gov.uk page:
 * **Note after r 27.14** [QA r27-14-note]: legislation.gov.uk prints "(Rule
   26.7(3) allows the parties to consent to a claim being allocated to a track
   where the financial value of the claim exceeds the limit for that track)".
-  The cross-reference is stale: since S.I. 2023/572 (1 October 2023) r 26.7(3)
-  concerns allocation after mediation, and Part 26 has no consent rule; the
-  parties' views are only a factor (r 26.13(1)(h)). justice.gov.uk does not
+  The cross-reference is out of date. Since S.I. 2023/572 (1 October 2023)
+  r 26.7(3) concerns allocation after mediation, and Part 26 has no consent
+  rule; the parties' views are only a factor (r 26.13(1)(h)). justice.gov.uk does not
   print the note. The note is not modelled as law (see
   `Part26.Claim.mayAllocate`).
 * **Note to r 27.1(2)** [QA r27-1-2-note]: the third bullet reads "the
@@ -75,8 +75,10 @@ from the justice.gov.uk page:
   correctly earlier in the same note; the slip is in the S.I. as made), and
   the third bullet keeps its closing ")" although the fourth now closes the
   parenthesis. justice.gov.uk reads "the financial value of any other claim
-  for damages is not more than £1,000);" in the third bullet, which was never
-  the text of the note.
+  for damages is not more than £1,000);" in the third bullet. The note as
+  made in 1998 and the note in force both read "any claim for damages in
+  respect of those repairs or other work", and legislation.gov.uk records no
+  amendment of those words.
 * **Note to r 27.5** [QA r27-5]: justice.gov.uk prints "( Rule 27.14(3)(d)
   provides for the payment of an expert’s fees)". legislation.gov.uk shows the
   words omitted by S.I. 2012/2208 r 4(a) (1 October 2012; annotation F15). In
@@ -141,7 +143,9 @@ Part 25 provision is being used for an interim injunction.
 * Part 35 only rr 35.1, 35.3, 35.7, 35.8;
 * Part 18 not at all (but see r 27.2(3));
 * Part 39 only rr 39.2, 39.8, 39.9;
-* every other Part applies (r 27.2(2)), subject to (2A). -/
+* every other Part applies (r 27.2(2)), "except to the extent that a rule or
+  a practice direction under this Part limits such application" and subject
+  to (2A). Those limits are not modelled. -/
 def appliesToSmallClaims (part rule : Nat) (interimInjunction : Bool := false) : Bool :=
   match part with
   | 25 => interimInjunction
@@ -158,7 +162,7 @@ def appliesToSmallClaims (part rule : Nat) (interimInjunction : Bool := false) :
 claim, so Part 36 costs consequences can never arise. -/
 theorem part36_never_applies (r : Nat) (b : Bool) : appliesToSmallClaims 36 r b = false := rfl
 
-/-- r 27.2(1)(b): standard disclosure (Part 31) never applies. -/
+/-- r 27.2(1)(b): Part 31 (disclosure and inspection) does not apply. -/
 theorem part31_never_applies (r : Nat) (b : Bool) : appliesToSmallClaims 31 r b = false := rfl
 
 /-- r 27.2(1)(e): of Part 35 the duty to restrict expert evidence, the
@@ -274,7 +278,8 @@ abbrev prelimNoticeOk (cal : Calendar) (noticeGiven hearing : Date) : Prop :=
 
 /-- r 27.6(4): the preliminary hearing may be treated as the final hearing
 only if all parties agree. -/
-abbrev mayTreatAsFinal (agreements : List Bool) : Prop := agreements.all id = true
+abbrev mayTreatAsFinal (agreements : List Bool) : Prop :=
+  agreements ≠ [] ∧ agreements.all id = true
 
 /-- r 27.6(5)(a): at or after the preliminary hearing, at least 21 days' notice
 of the final hearing unless the parties accept less (as r 27.4(2)). -/
@@ -364,7 +369,13 @@ abbrev mayStrikeOutClaim (c : AtHearing) : Prop :=
 
 /-- r 27.9(3): the court may decide the claim on the claimant's evidence alone
 if the defendant neither attends nor gives notice, and the claimant attends or
-gives notice. -/
+gives notice.
+
+Modelling choice: r 27.9(3)(a) begins "a defendant does not" and has two
+limbs, "(i) attend the hearing; or (ii) give the notice referred to in
+paragraph (1)". It is read as a defendant who does neither. On the other reading, a defendant who does not
+do one of the two, the paragraph would cover every defendant who attends,
+since a party who attends gives no notice. -/
 abbrev mayDecideOnClaimantsEvidence (c d : AtHearing) : Prop :=
   (d.attended = false ∧ d.validNotice = false) ∧ (c.attended = true ∨ c.validNotice = true)
 
@@ -431,7 +442,9 @@ theorem SetAside.inTime_iff (cal : Calendar) (a : SetAside) :
   withinDaysAfter_long cal (by decide) _ _
 
 /-- **r 27.11(2)–(3)**: an application made more than 14 days after service of
-notice of the judgment can never succeed, however good the reason. -/
+notice of the judgment does not satisfy `mayGrant`, however good the reason.
+The model does not include an extension of the 14 days by the court under
+r 3.1(2)(a). -/
 theorem late_never_granted (cal : Calendar) (a : SetAside)
     (h : a.judgmentNoticeServed.num + 14 < a.applied.num) : ¬ a.mayGrant cal := by
   intro ⟨_, ht, _⟩
@@ -728,15 +741,16 @@ theorem unreasonable_only_adds (lim : PD27ALimits) (k : CostsClaim) (c c' : Cond
   simp only [maxRecoverable, Bool.false_and, Bool.false_eq_true, ite_false]
   omega
 
-/-- PD 51ZE r 27.14(2A) creates no new head of costs: the pilot adjustment
-works only through the existing r 27.14(2)(g) head, and outside the pilot
-the recoverable maximum is unchanged. -/
+/-- Outside the pilot, a failure to attend mediation leaves the recoverable
+maximum unchanged, because PD 51ZE para 8 inserts r 27.14(2A) for pilot
+claims only. -/
 theorem pilot_no_new_head (lim : PD27ALimits) (k : CostsClaim) (c : Conduct) (b : Bool) :
     maxRecoverable lim k (c.withPilotMediation false b) = maxRecoverable lim k c := by
   rw [withPilotMediation_non_pilot]
 
 /-- For a pilot claim, a failure to attend mediation can raise the maximum
-only by the costs summarily assessed under r 27.14(2)(g). -/
+only by the costs summarily assessed under r 27.14(2)(g). Paragraph (2A)
+therefore adds no head of costs to those in r 27.14(2). -/
 theorem pilot_adds_at_most_unreasonable_costs (lim : PD27ALimits) (k : CostsClaim)
     (c : Conduct) (b : Bool) :
     maxRecoverable lim k (c.withPilotMediation true b) ≤
@@ -769,6 +783,10 @@ silent).
   and after reallocation, unless an order, rule or practice direction provides
   otherwise.
 
+r 27.15 does not mention reallocation from the fast track or the intermediate
+track to the small claims track. r 45.14(1) provides for the reallocation of
+a claim to which Section VI, VII or VIII of Part 45 applies.
+
 [QA r27-15-1-r45-14] r 27.15(1) ends "as if the claim been allocated to that
 track at the outset": "had" is missing before "been". The sense is plain, and
 the model reads the words as "as if the claim had been allocated". -/
@@ -782,7 +800,8 @@ track costs for the whole case. -/
 example : costsTrack .smallClaims .fast false = some .fast := by decide
 
 /-- **r 27.15(2)**: a multi-track claim reallocated to the small claims track
-is under the small claims costs regime throughout. -/
+is under the small claims costs regime throughout, unless a court order, a
+rule or a practice direction provides otherwise. -/
 theorem multi_to_small (b : Bool) (h : b = false) : costsTrack .multi .smallClaims b = some .smallClaims := by
   subst h; decide
 

@@ -158,9 +158,17 @@ theorem authority_last_resort (e : AuthorityEvidence) (h1 : e.againstAuthority =
     (h2 : e.noOtherSourceShown = false) : e.supported = false := by
   simp [AuthorityEvidence.supported, h1, h2]
 
-/-- Para 2.5(b)(ii): where it emerges after the application that authority
-evidence is involved, the authority is served with the application within
-7 days after the date of the application to the court (to join it). -/
+/-- Para 2.5(b): where the applicant or respondent becomes aware, after the
+application for disclosure has been made, that it relates to competition
+authority evidence, and the authority is not already a respondent, that
+party must (i) apply for the authority to be joined and (ii) serve the
+authority with a copy of the application for disclosure "within 7 days after
+the date of the application to the court".
+
+Modelling choice: "the application to the court" is read as the application
+under para 2.5(b)(i) to join the authority. The application for disclosure
+was made before the party knew that authority evidence was involved, so
+7 days from its date could have passed already. -/
 abbrev authorityServedInTime (cal : Calendar) (applied served : Date) : Prop :=
   withinDaysAfter cal 7 applied served
 
@@ -213,6 +221,13 @@ inductive Person
   | otherParty
   deriving DecidableEq, Repr
 
+/-- Para 2.11: on an application under para 2.10 the competition authority and
+the author of the alleged statement or submission, if not otherwise parties,
+must be named as respondents and served with the application notice. -/
+def mustBeRespondent : Person → Bool
+  | .competitionAuthority | .author => true
+  | _ => false
+
 /-- Para 2.13: a hearing of an application under para 2.10 is in private and
 may be attended only by the authority and the author. -/
 def LeniencyHearing.mayAttend : Person → Bool
@@ -236,8 +251,9 @@ def rules5_4B_5_4C_apply (_ : Protected) : Bool := false
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- An application to join the CMA made on Monday 1 March 2027 must be served
-on it by Monday 8 March 2027. -/
+/-- Where the application to join the CMA is made on Monday 1 March 2027, the
+application for disclosure must be served on the CMA by Monday 8 March
+2027. -/
 example : authorityServedInTime ew (ymd 2027 3 1) (ymd 2027 3 8) := by decide
 example : ¬ authorityServedInTime ew (ymd 2027 3 1) (ymd 2027 3 9) := by decide
 

@@ -227,13 +227,29 @@ structure FixedJudgment where
 /-- The claimant's Section II position under r 36.24(3)–(5) where
 r 36.17(4) applies: fixed costs at judgment, plus 35% additional costs
 instead of indemnity costs, plus the r 36.17(4)(d) additional amount
-(r 36.24(1) applies r 36.17 with only these modifications). -/
+(r 36.24(1) applies r 36.17 with only these modifications).
+
+Modelling choice: r 36.24(4) gives the additional costs "instead of costs
+awarded on the indemnity basis under rule 36.17(4)(b)". Where the court
+considers the r 36.17(4)(b) order unjust, the model adds no additional
+costs. -/
 def FixedJudgment.claimantEnhancedTotal (t : FixedTable) (j : FixedJudgment) : Nat :=
   t.at_ j.judgmentDay j.amount
     + (if j.facts.unjust.indemnityCosts then 0 else additionalCosts t j.facts.expiry j.judgmentDay j.amount)
     + j.facts.additional
 
-/-- r 36.24: the Section II outcome of a judgment. -/
+/-- r 36.24: the Section II outcome of a judgment.
+
+[QA r36-24-2] r 36.24(2), which deals with an order under r 36.17(3) on a
+defendant's offer, begins "Subject to paragraphs (3), (4) and (5)". Those
+paragraphs deal with a claimant's offer (r 36.17(1)(b) and (4)). The
+paragraphs that qualify (2) are (6) (the defendant's Protocol offer, itself
+"subject to paragraph (7)") and (7) (soft tissue injury claims: "paragraphs
+(2) and (6) shall only have effect" for costs incurred more than 21 days
+after the defendant received the report). r 36.23(3), the corresponding
+paragraph on acceptance, is "Subject to paragraphs (4) and (5)", that rule's
+Protocol offer and soft tissue paragraphs. The model tests (6) before (2);
+(7) is not modelled. -/
 def FixedJudgment.outcome (t : FixedTable) (j : FixedJudgment) : FixedOutcome :=
   if j.protocolOfferNotBeaten then
     ⟨j.stage12Costs, t.at_ j.judgmentDay j.amount - j.stage12Costs⟩          -- (6), (9)
@@ -321,15 +337,58 @@ inductive ProtocolCase
   | atLeastClaimants
   deriving DecidableEq, Repr
 
-/-- r 36.30(1)(a): with r 36.31, compare the judgment less deductible
-amounts identified in it. -/
+/-- r 36.30(1)(a) with r 36.31: the judgment, less the deductible amounts
+identified in it, is less than or equal to the defendant's Protocol offer.
+
+[QA r36-31] r 36.30(1)(a) applies where the judgment is "less than or equal
+to the amount of the defendant’s Protocol offer". r 36.31 provides that for
+r 36.30(1)(a) "the amount of the judgment is less than the Protocol offer
+where the judgment is less than that offer once deductible amounts
+identified in the judgment are deducted". It does not deal with a judgment
+that equals the offer once the deductible amounts are deducted. Read
+literally (`r36_30_a_literal`), such a judgment is outside (1)(a) whenever
+any deductible amount is identified in it (`r36_30_a_literal_differs`).
+
+Modelling choice: the comparison after deduction is "less than or equal
+to", as in r 36.30(1)(a) itself and as in r 36.20(8) for Section I
+offers. -/
 def r36_30_a (p : ProtocolOffer) (judgment deductibles : Nat) : Bool :=
   decide (judgment - deductibles ≤ p.defendantOffer)
 
+/-- r 36.30(1)(b): the judgment is more than the defendant's Protocol offer
+but less than the claimant's. -/
 def r36_30_b (p : ProtocolOffer) (judgment : Nat) : Bool :=
   decide (p.defendantOffer < judgment ∧ judgment < p.claimantOffer)
 
+/-- r 36.30(1)(c): the judgment is equal to or more than the claimant's
+Protocol offer. -/
 def r36_30_c (p : ProtocolOffer) (judgment : Nat) : Bool := decide (p.claimantOffer ≤ judgment)
+
+/-- [QA r36-31] r 36.30(1)(a) and r 36.31 read literally: the judgment is
+less than or equal to the defendant's Protocol offer, or it is less than
+that offer once the deductible amounts identified in it are deducted. -/
+def r36_30_a_literal (p : ProtocolOffer) (judgment deductibles : Nat) : Bool :=
+  decide (judgment ≤ p.defendantOffer ∨ judgment - deductibles < p.defendantOffer)
+
+/-- Whenever the literal reading puts a judgment within r 36.30(1)(a), the
+reading adopted does too. -/
+theorem r36_30_a_of_literal (p : ProtocolOffer) (j d : Nat) (h : r36_30_a_literal p j d = true) :
+    r36_30_a p j d = true := by
+  simp only [r36_30_a_literal, r36_30_a, decide_eq_true_eq] at *
+  omega
+
+/-- [QA r36-31] The defendant's Protocol offer is £3,000 and the claimant's
+£5,000. Judgment is for £3,500, with £500 of deductible amounts identified
+in it, so £3,000 once they are deducted. On the reading adopted
+r 36.30(1)(a) applies and the claimant pays the r 45.37 fixed costs. Read
+literally, (1)(a) does not apply and (1)(b) does (£3,500 is more than the
+defendant's offer and less than the claimant's), so the defendant pays the
+r 45.30 fixed costs. -/
+theorem r36_30_a_literal_differs :
+    let p : ProtocolOffer := ⟨true, true, Date.ofYMD 2024 3 21, 300000, 500000⟩
+    r36_30_a p 350000 50000 = true ∧ r36_30_a_literal p 350000 50000 = false ∧
+      r36_30_b p 350000 = true := by
+  decide
 
 /-- **r 36.30(1)**: where the defendant's offer is below the claimant's (and
 there are no deductible amounts), exactly one of the three cases applies. -/

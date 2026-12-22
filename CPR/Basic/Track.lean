@@ -12,7 +12,7 @@ intermediate track and fast track) and r 8.9(c) (a Part 8 claim is treated
 as allocated to the multi-track) to Parts 27–29 (the procedure on each
 track), Part 35 (experts), Part 45 (fixed costs) and the specialist Parts.
 `Track` is the one track type of the library; it is defined here, below every
-Part, because Parts 3 and 8 need it and are themselves imported by Part 26.
+Part, because Parts 3 and 8 need it and Part 8 is itself imported by Part 26.
 
 **Complexity bands.** r 26.14(1): a claim allocated to the fast track or the
 intermediate track is also assigned to a complexity band (unless Section VIII

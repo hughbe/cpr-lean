@@ -96,7 +96,9 @@ inductive OpenCourtClaim
   | libel
   | slander
   | maliciousFalsehood
+  /-- (4) "misuse of private or confidential information". -/
   | misuseOfPrivateInformation
+  /-- A claim of a kind para 3.1 does not list. -/
   | other
   deriving DecidableEq, Repr
 
@@ -121,8 +123,12 @@ def OpenCourtApplication.complies (a : OpenCourtApplication) : Bool :=
 theorem data_protection_not_listed (b : Bool) :
     OpenCourtClaim.para3Applies .other b = false := by cases b <;> rfl
 
-/-- Para 3.4: the court may postpone the statement only if other claims about
-its subject matter are still proceeding. -/
+/-- Para 3.4: the court may postpone the time for making the statement if
+other claims relating to its subject matter are still proceeding.
+
+Modelling choice: the function records when the power that para 3.4 confers
+exists. Para 3.4 does not say that the court has no other power to postpone
+a statement. -/
 def mayPostpone (otherClaimsProceeding : Bool) : Bool := otherClaimsProceeding
 
 /-! ## Paras 4.1–4.2: defamation claims -/
@@ -340,7 +346,11 @@ theorem meaning_needs_particulars (a : MeaningApplication) (h : a.particularsSer
 
 /-! ## Para 7: summary disposal -/
 
-/-- Para 7.1: the contents of an application notice for summary disposal. -/
+/-- Para 7.1: the contents of an application notice for summary disposal.
+
+[QA pd53b-para7-1-pd24] Para 7.1(2) cites "paragraph 2(3) of Practice
+Direction 24". The civil rules index on justice.gov.uk lists Practice
+Direction 24 as revoked. -/
 structure SummaryDisposalNotice where
   /-- (1) states it is an application under s 8 Defamation Act 1996. -/
   statesSection8 : Bool

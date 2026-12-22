@@ -45,7 +45,7 @@ Money is in **pence** throughout.
 | 6.1–6.2 | Varying the commencement period; no permission to commence late | formalised |
 | 7 | Application under r 47.8: 7 days' notice | formalised |
 | 8.1–8.3 | Points of dispute: varying time, form, open letter | formalised |
-| 9.1–9.4 | Agreed costs; consent orders; discontinuance and withdrawal | formalised |
+| 9.1–9.4 | Agreed costs; consent orders; discontinuance and withdrawal | formalised (9.3 as `consentOrderMayIncludeCosts`) |
 | 10.1–10.8 | Default costs certificates: request, form, legal aid, stay, enforcement, fixed costs | formalised (10.7 linked to `Part47.dccFixedCosts`) |
 | 11.1–11.3 | Setting aside a default costs certificate | formalised (linked to `Part47.DefaultCostsCertificate`) |
 | 12.1–12.2 | Optional reply | formalised |
@@ -58,7 +58,7 @@ Money is in **pence** throughout.
 | 18.1–18.9 | Assessment of costs payable out of another fund | formalised (`Hearing.lean`; 18.6 linked to `Part47.hearingAskedInTime`) |
 | 19 | Offers in assessment proceedings: what they include | formalised (`Hearing.lean`) |
 | 20.1–20.6 | Appeals from authorised court officers | formalised (`Hearing.lean`; linked to `Part47.acoAppealJudges`, `Part47.acoAppealMode`) |
-| Schedule 1 | Schedule of costs precedents (A–T) | structural (`Bills.lean`, `Precedent`) |
+| Schedule of Costs Precedents | Precedents A to T (the page gives this schedule no number) | structural (`Bills.lean`, `Precedent`) |
 | Schedule 2 | Phases, tasks, activities and expenses | formalised (`Schedule.lean`) |
 
 Counts: 23 formalised, 0 partial, 2 structural, 0 omitted (counting the
@@ -108,6 +108,16 @@ Points in the text:
   online version.
 * [QA pd47-justice-precedent-j] The schedule of precedents on the page names
   Precedent J "Solicitors Act 19 ,74" (`Bills.lean`).
+* [QA pd47-para14-2-r47-21] Para 14.2(1) applies r 47.21, the right to appeal
+  from an authorised court officer, to provisional assessments, without
+  r 47.3 or rr 47.22 to 47.24 (`Hearing.lean`, `para14_2_keeps_r47_21_alone`).
+* [QA pd47-para17-4] Para 17.4 reads "the provisions of Part 23 applies"
+  (`Hearing.lean`).
+* [QA pd47-para13-2-l] Para 13.2(l) reads "under arrangement made", where
+  paras 5.8(4) and 17.6 read "arrangements" (`Hearing.lean`).
+* [QA pd47-punctuation] Paras 5.8(1), 5.11(2), 5.12(7), 5.13(1) and (3),
+  13.2(b), 13.12(iv) and (v) and 18.7 have slips of punctuation
+  (`Hearing.lean`).
 
 r 2.8 applies to periods in a practice direction (r 2.8(1)(b)). The periods
 in this practice direction are all more than 5 days, so every day counts and
@@ -332,6 +342,12 @@ inductive LondonAppeal
   | highCourt
   deriving DecidableEq, Repr
 
+/-- Para 4.2(2)(c): an appeal from a costs judge lies to the Designated Civil
+Judge, or a judge that judge nominates, unless an order under r 47.4(2) makes
+the Costs Office as part of the High Court the appropriate office.
+
+Modelling choice: the paragraph does not say where the appeal lies when such
+an order has been made. The model sends it by the High Court route. -/
 def londonAppealTo (r47_4_2Order : Bool) : LondonAppeal :=
   if r47_4_2Order then .highCourt else .designatedCivilJudge
 
@@ -372,10 +388,15 @@ documents referred to" and names no paragraph. The documents are those in
 para 5.2 and r 47.6(1) (`Part47.NoticeOfCommencement.commences`). -/
 def commencementNeedsNoPermission : Bool := true
 
-/-- Under r 47.6(1) commencement turns on service alone, not on the date, so
-a late notice still commences the proceedings (para 6.2). -/
-theorem late_notice_commences (n : Part47.NoticeOfCommencement) (h : n.commences) :
-    n.commences := h
+/-- Under r 47.6(1) commencement turns on service of the documents, and the
+date of service is not one of its conditions. After a judgment on 15 January
+2024 the r 47.7 period ends on 15 April 2024. A notice of commencement served
+with the bill on 1 August 2024 is out of time and still commences the
+proceedings (para 6.2). -/
+example :
+    ¬ (Part47.Timetable.mk (.judgment (Date.ofYMD 2024 1 15) none) none).commencedInTime
+        (Date.ofYMD 2024 8 1)
+    ∧ (Part47.NoticeOfCommencement.mk true true false false true).commences := by decide
 
 /-! ## Para 7: application for a sanction for delay (r 47.8) -/
 
@@ -437,6 +458,11 @@ inductive AgreedRoute
 def agreedRoute (payingPartyJoins : Bool) : AgreedRoute :=
   if payingPartyJoins then .consentApplication else .part23Application
 
+/-- Para 9.3: r 47.10 does not prevent parties who seek a judgment or order by
+consent from including in the draft a term that one party pays another a
+specified sum in respect of costs. -/
+def consentOrderMayIncludeCosts : Bool := true
+
 /-- Para 9.4(1)–(3): the receiving party may discontinue under Part 38;
 after a hearing has been requested only with the court's permission. -/
 def mayDiscontinue (hearingRequested permission : Bool) : Bool :=
@@ -478,6 +504,9 @@ theorem complete_in_practice_form (r : DCCRequest) (h : r.complete = true) :
     r.inPracticeForm = true := by
   simp only [DCCRequest.complete, Bool.and_eq_true] at h
   exact h.1.1.1
+
+/-- Para 10.2: the form of a default costs certificate. -/
+def dccForm : String := "N255"
 
 /-- Para 10.4: a default costs certificate does not affect any detailed
 assessment of the same costs payable out of the Community Legal Service Fund
@@ -560,7 +589,11 @@ structure SetAsideApplication where
   draftPoints : Bool
   deriving DecidableEq, Repr
 
-/-- Para 11.2(3): the general rule for setting aside under r 47.12 is met. -/
+/-- Para 11.2(1) and (3): the application is supported by evidence, shows a
+good reason for the court to set the certificate aside, and is filed with a
+copy of the bill, a copy of the default costs certificate and a draft of the
+points of dispute. Promptness (para 11.2(2)) is a matter to which the court
+has regard and is not part of this test. -/
 def SetAsideApplication.generalRuleMet (a : SetAsideApplication) : Bool :=
   a.evidence && a.goodReason && a.billCopy && a.certificateCopy && a.draftPoints
 

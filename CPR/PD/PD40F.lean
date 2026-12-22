@@ -31,9 +31,10 @@ Counts: 7 formalised, 0 partial, 1 structural, 0 omitted.
 
 The rules cited (rr 5.4C, 25.11, 39.2 and Part 21) say what the practice
 direction says of them. r 25.11(2), in the Part 25 substituted from
-1 October 2023, requires an applicant to give a non-party served with an
-injunction the material and a note of the hearing "unless the court orders
-otherwise"; para 5(d) refers to such an order (`derogation_d_displaces_r25_11`).
+6 April 2025 by S.I. 2025/106, requires an applicant to give a non-party
+served with an injunction the material and a note of the hearing "unless
+the court orders otherwise"; para 5(d) refers to such an order
+(`derogation_d_displaces_r25_11`).
 Points in the text and on the page:
 
 * [QA pd40f-para2] Para 2 reads "private or confidential information., the
@@ -130,8 +131,10 @@ structure Form where
   derogationsStated : Bool
   deriving DecidableEq, Repr
 
-/-- Para 4: every item is recorded. Para 4(f) may be an empty list (no third
-party notified); para 4(e) needs at least one defendant category. -/
+/-- Para 4: every item is recorded.
+
+Modelling choice: para 4(f) may be an empty list (no third party notified);
+para 4(e) needs at least one defendant category. -/
 def Form.complete (f : Form) : Bool :=
   f.identifiers && f.hearing.isSome && f.noticeStated && f.consentStated
     && !f.defendantKinds.isEmpty && f.derogationsStated

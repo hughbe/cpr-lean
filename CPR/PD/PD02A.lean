@@ -183,9 +183,11 @@ theorem open_only_on_business_days (cal : Calendar) (dir : Directed) (d : Date)
     rcases h5 with h | h | h | h | h <;> simp [Date.weekday, h]
   simp [Calendar.isBusinessDay, hsat.1, hsat.2, hb, hg, hc]
 
-/-- Para 2.1(3): a District Registry is open on the days and hours the Lord
-Chancellor directs; absent directions, on the same days and hours as the
-county court office of which it forms part. -/
+/-- Para 2.1(3): a District Registry is open on the days and during the
+hours the Lord Chancellor directs; absent directions, on the same days and
+during the same hours as the county court offices of which it forms part.
+The function models the days; para 2.1(3) applies the same rule to the
+hours. -/
 def districtRegistryOpen (lcDirection : Option (Date → Bool)) (countyOfficeOpen : Date → Bool)
     (d : Date) : Bool :=
   match lcDirection with

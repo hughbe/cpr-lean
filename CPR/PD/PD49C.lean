@@ -64,6 +64,11 @@ The rules the practice direction cites are read from the Part files
 * [QA pd49c-para8-1-footnote] On the justice.gov.uk page the footnote marker
   "1" after "section 90(1)" in para 8.1 links to the former PD 7B page; the
   page has no footnotes.
+* [QA pd49c-para7-2-j] Para 7.2(j) asks whether "a default notice or a notice
+  under section 76(1) or section 88(1) of the Act" has been served. Section
+  88(1) of the Consumer Credit Act 1974 prescribes the contents of a default
+  notice, which is served under s 87(1). The notice of termination in
+  non-default cases is given under s 98(1) (`GoodsParticulars`).
 
 Time: under r 2.8(1)(b) the rules on computing time apply to the periods in
 this practice direction. The 14 days of paras 5.5 and 10.2 and the 28 days of
@@ -181,8 +186,19 @@ example : fixedCostsNoteApplies (.goodsFixedDate 50000) = true := rfl
 
 /-! ## Para 5: the procedure -/
 
+/-- Para 5.1: in a claim to which para 3 applies the court fixes a hearing
+date when the claim form is issued. Para 5.2 says which hearing centre fixes
+it for a goods claim made at another centre (`goodsClaimRoute`). -/
+def hearingDateFixedOnIssue (c : Claim) : Bool := mustUseProcedure c
+
+/-- Para 5.3: the particulars of claim are served with the claim form. -/
+def particularsServedWithClaimForm : Bool := true
+
 /-- Para 5.5: a defence filed on day `filed` is within 14 days of service of
-the particulars of claim on `served`. -/
+the particulars of claim on `served`.
+
+Modelling choice: "within 14 days of service" is read as within 14 days
+after service. -/
 abbrev defenceInTime (cal : Calendar) (served filed : Date) : Prop :=
   withinDaysAfter cal 14 served filed
 
@@ -191,8 +207,10 @@ theorem defenceInTime_iff (cal : Calendar) (served filed : Date) :
   withinDaysAfter_long cal (by decide) served filed
 
 /-- Para 5.4: the defendant need not file an acknowledgment of service or a
-defence. Para 5.5: a late defence that is later relied on is a factor on
-costs only; it is not a bar. -/
+defence. Para 5.5: where a defence is filed late and the defendant later
+relies on it, the court may take the failure into account on costs; lateness
+does not bar the defence. The function reports only whether the defence is
+out of time. Whether the defendant later relies on it is not an input. -/
 def lateDefenceIsCostsFactor (cal : Calendar) (served filed : Date) : Bool :=
   !decide (defenceInTime cal served filed)
 
@@ -275,7 +293,9 @@ structure GoodsParticulars where
   /-- (i) unpaid balance. -/
   unpaidBalance : Bool
   /-- (j) whether a default notice or s 76(1) or 88(1) notice was served, and
-  when and how. -/
+  when and how. [QA pd49c-para7-2-j] Section 88(1) sets out what a default
+  notice must contain; the non-default notice of termination is under
+  s 98(1). -/
   noticeDetails : Bool
   /-- (k) date the right to demand delivery accrued. -/
   rightAccrued : Bool
@@ -423,7 +443,10 @@ inductive S140BRoute
   deriving DecidableEq, Repr
 
 /-- Para 10.2: notice served on day `notified` is within 14 days of service of
-the claim form on `served`. -/
+the claim form on `served`.
+
+Modelling choice: "within 14 days of service" is read as within 14 days
+after service. -/
 abbrev unfairRelationshipNoticeInTime (cal : Calendar) (served notified : Date) : Prop :=
   withinDaysAfter cal 14 served notified
 

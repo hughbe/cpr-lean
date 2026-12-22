@@ -112,6 +112,16 @@ the registration order itself and is a parameter here.
 * r 74.50(1), (3), (4) [QA r74-50-1-3-4]: "Article 14 certificate" is used
   but no longer defined (`VIApplication.article14`,
   `Article14Application.valid`, `article14Certificate_undefined`).
+* Contents entry for r 74.8 [QA part74-contents-r74-8]: both sites still
+  list "Appeals | Rule 74.8". S.I. 2024/595 r 4(8) omitted r 74.8, and r 4(1)
+  of that instrument amended only the contents entry for r 74.7
+  (`omittedRules`).
+* r 74.11 heading [QA r74-11-heading]: the heading and the contents entry
+  read "Authentic instruments and court settlements"; the rule applies only
+  to court settlements under the two Hague Conventions (`settlementArticle`).
+* r 74.47(2) [QA r74-47-2]: "a country outside the European Union" now
+  includes the United Kingdom, so paragraph (2), read literally, leaves
+  paragraph (1) with nothing to apply to (`article11Method`).
 -/
 
 namespace CPR
@@ -360,7 +370,7 @@ judgment creditor (treated as a claimant under Part 25 Section VI).
 registration; [and]" and (1)(b) "any proceedings brought to set aside the
 registration[, ]", with annotation F38 "comma substituted for word". S.I.
 2024/595, r 4(5)(b), as made, says "at the end of sub-paragraph (b),
-substitute '; and' for a comma", but before that amendment (b) ended "; and",
+substitute “; and” for a comma", but before that amendment (b) ended "; and",
 not with a comma. legislation.gov.uk has applied the evident intention; the
 consolidated text needs no change.
 
@@ -498,6 +508,24 @@ theorem no_enforcement_while_pending (r : Registration) (d : Date) (h : r.setAsi
     ¬ mayEnforce r d := by
   rintro ⟨-, h2, -⟩; rw [h] at h2; cases h2
 
+/-- The rule numbers of Section I that are shown as omitted: r 74.8
+(appeals), omitted by S.I. 2024/595 r 4(8).
+
+[QA part74-contents-r74-8] The contents table of the Part still has the
+entry "Appeals | Rule 74.8". S.I. 2024/595 r 4(1) amended the contents entry
+for r 74.7 and made no change to the entry for r 74.8. -/
+def omittedRules : List String := ["74.8"]
+
+/-- The contents entries of Section I, by rule number, as both sites print
+them. -/
+def contentsEntriesSectionI : List String :=
+  ["74.2", "74.3", "74.4", "74.5", "74.6", "74.7", "74.8", "74.9", "74.10", "74.11"]
+
+/-- [QA part74-contents-r74-8] The contents table lists a rule that is no
+longer in the Part. -/
+theorem contents_lists_omitted_rule : ∃ r ∈ contentsEntriesSectionI, r ∈ omittedRules := by
+  decide
+
 /-! ## r 74.10–74.11: recognition and court settlements -/
 
 /-- r 74.10(1): registration under s 4B or s 4C is a decision that the
@@ -506,7 +534,13 @@ def registrationIsRecognition (r : Regime) : Bool := r.under1982
 
 /-- r 74.11: the 1982 Act registration rules apply, with modifications, to
 court settlements under Art 12 (2005) or Art 11 (2019) of the Hague
-Conventions. -/
+Conventions.
+
+[QA r74-11-heading] The heading of the rule is "Authentic instruments and
+court settlements". The rule itself provides only "for the enforcement of
+court settlements which are subject to article 12 of the 2005 Hague
+Convention or article 11 of the 2019 Hague Convention"; it gives no
+procedure for authentic instruments. -/
 def settlementArticle : Regime → Option Nat
   | .hague2005 => some 12
   | .hague2019 => some 11
@@ -618,7 +652,11 @@ inductive Provision
   deriving DecidableEq, Repr
 
 /-- r 74.15(2): a Schedule 6 certificate must be filed in the Central Office
-within six months of the date of its issue. -/
+"within six months of the date of its issue".
+
+Modelling choice: six months is six calendar months (r 2.10) ending on the
+corresponding date (`Date.addMonths`), or on the last day of the month where
+there is no corresponding date; filing on the day of issue is in time. -/
 abbrev moneyCertificateInTime (issued filed : Date) : Prop :=
   issued ≤ filed ∧ filed ≤ issued.addMonths 6
 
@@ -745,16 +783,25 @@ inductive NoticeMethod
 The argument here is that person's place of residence (not the State where
 the measure was ordered): r 74.47(2) applies where that person "resides in
 a Member State of the European Union other than the United Kingdom or in a
-country outside the European Union", and r 74.47(1) otherwise. -/
+country outside the European Union", and r 74.47(1) otherwise.
+
+[QA r74-47-2] The United Kingdom is no longer a Member State and is itself
+"a country outside the European Union". Read literally, r 74.47(2) therefore
+covers a person residing in the United Kingdom as well, and r 74.47(1) has
+no case left to apply to. Modelling choice: the paragraphs are read as they
+operated when the rule was made, so that a person residing in the United
+Kingdom is served under r 74.47(1) and anyone residing elsewhere is sent a
+registered letter under r 74.47(2). -/
 def article11Method : Origin → NoticeMethod
   | .unitedKingdom => .part6SectionIII
   | _ => .registeredLetter
 
 /-- r 74.50(3)–(4): an Article 14 application must include a copy of the
 certificate; the court must then give effect to the certificate. r 74.50(1),
-like r 74.34(e) and r 74.47(2), still says "other than the United Kingdom",
-words that S.I. 2019/521 reg 15(3)(b)(ii) removed from r 74.1(4B)(b) and that
-are now surplus [QA r74-50-1-3-4]. -/
+like r 74.34(e), still says "other than the United Kingdom". S.I. 2019/521
+reg 15(3)(b)(ii) removed "the United Kingdom or" from r 74.1(4B)(b); in
+rr 74.34(e) and 74.50(1) the words are surplus [QA r74-50-1-3-4]. The same
+words in r 74.47(2) have a different effect [QA r74-47-2]. -/
 abbrev Article14Application.valid (copyIncluded : Bool) (o : Origin) : Prop :=
   copyIncluded = true ∧ o.incoming = true
 

@@ -63,15 +63,34 @@ PD 46, from its justice.gov.uk page. Points in the text:
   by children, cases with fixed or scale costs, and cases where the court
   otherwise orders (`twelve_million_claim_no_budget`,
   `part8_claim_no_budget`).
+* [QA pd26-para3-3] Para 3(3)(e) reads "about any particular facts that may
+  affect the timetable the court will set". The other items of the list are
+  nouns ("a party's intention", "the steps", "the directions", "any
+  facts"), so "about" does not fit the opening words of para 3(3).
+* [QA pd26-para5] Para 5 joins (a) and (b) with "and". Under (a) the court
+  dispenses with directions questionnaires and allocates at the hearing;
+  under (b) it fixes a date for them to be filed. The court cannot do both
+  (`PreAllocationOutcome`).
 * [QA pd26-para7-7] Para 7(7)(b) speaks of "a person under a disability";
   Part 21 now speaks of a child or protected party. Para 7(7)(c) speaks of
   "giving notice of acceptance of money paid into court in satisfaction of
   the claim", the procedure for Part 36 payments, which ended on 6 April
   2007 (the words "and payments into court" were then omitted from
   r 27.2(1)(g)).
+* [QA pd26-para10-2] Para 10(2)(b) describes the Part 24 power as "giving
+  summary judgment where a claimant or a defendant has no reasonable
+  prospect of success". Rule 24.3(a) (legislation.gov.uk, up to date to
+  21 December 2026) requires that the party "has no real prospect of
+  succeeding on the claim, defence or issue", and r 24.3(b) that there is
+  "no other compelling reason why the case or issue should be disposed of
+  at a trial" (`SummaryPower`).
 * [QA pd26-para13-1] Para 13(1) reads "an allocation hearing or, where
   applicable, an assignment hearing and on its own initiative": the "and"
   is stray.
+* [QA pd26-para15-5] Para 15(5) refers to a claim "the value of which is
+  above the limits mentioned in rule 26.9(1)". Rule 26.9(1) gives the
+  limits for personal injury and housing repair claims. The limit of
+  £10,000 for any other claim is in r 26.9(4) (`SmallTrackFacts`).
 * [QA pd26-para15-7] Para 15(7) refers to "Practice Direction 27" for the
   standard directions. There are two Part 27 practice directions, 27A and
   27B; the standard directions are in PD 27A Appendix B, and r 27.4(3)(a)(ii)
@@ -142,7 +161,10 @@ theorem part8_claim_no_budget :
 /-! ## Para 3: extra information -/
 
 /-- Para 3(1)–(2): further information given with the directions
-questionnaire. -/
+questionnaire. Para 3(3) lists examples of information likely to help the
+court.
+
+[QA pd26-para3-3] Item (e) of that list begins with a stray "about". -/
 structure ExtraInformation where
   /-- 3(1): given when the party files the directions questionnaire. -/
   withQuestionnaire : Bool
@@ -164,6 +186,30 @@ def ExtraInformation.generallyConsidered (x : ExtraInformation) : Bool :=
 rule, not considered. -/
 theorem unconfirmed_not_considered (b : Bool) :
     (ExtraInformation.mk b false false).generallyConsidered = false := rfl
+
+/-! ## Para 5: hearings before allocation -/
+
+/-- Para 5: what the court may do at a hearing held before the claim is
+allocated to a track.
+
+[QA pd26-para5] Para 5 joins the two with "and". They are alternatives: a
+court that dispenses with directions questionnaires under (a) has no date to
+fix for filing them under (b). -/
+inductive PreAllocationOutcome
+  /-- (a) dispense with directions questionnaires, treat the hearing as an
+  allocation hearing (or assignment hearing), allocate, assign and give case
+  management directions. -/
+  | allocateNow
+  /-- (b) fix a date for directions questionnaires to be filed and give other
+  directions. -/
+  | fixDateForQuestionnaires
+  deriving DecidableEq, Repr
+
+/-- Para 5: directions questionnaires are still to be filed only under
+(b). -/
+def PreAllocationOutcome.questionnairesToBeFiled : PreAllocationOutcome → Bool
+  | .allocateNow => false
+  | .fixDateForQuestionnaires => true
 
 /-! ## Para 6: failure to file a directions questionnaire -/
 
@@ -312,13 +358,37 @@ def allocationNoticeForms : Track → List String
 
 /-- Para 9(5): brief reasons for allocation (and assignment) are given in the
 notice of allocation unless every questionnaire filed asked for the track
-(and band) the court chose. -/
+(and band) the court chose.
+
+Modelling choice: para 9(5)(b) speaks of "all the directions questionnaires
+which have been filed". Where none has been filed the condition is met with
+nothing to test, and the function returns `false`. On the other reading the
+exception needs at least one questionnaire, and reasons are given where
+none has been filed. -/
 def reasonsGiven (questionnaires : List Bool) : Bool :=
   !(questionnaires.all id)
 
 theorem no_reasons_when_all_asked : reasonsGiven [true, true] = false := rfl
 
-/-! ## Paras 11–12: summary disposal -/
+/-- The case on which the two readings of para 9(5)(b) differ: no
+questionnaire filed. -/
+example : reasonsGiven [] = false := rfl
+
+/-! ## Paras 10–12: summary disposal -/
+
+/-- Para 10(2): the two powers the paragraph names for disposing of issues
+summarily.
+
+[QA pd26-para10-2] Para 10(2)(b) describes Part 24 as "giving summary
+judgment where a claimant or a defendant has no reasonable prospect of
+success". The test in r 24.3(a) is that the party "has no real prospect of
+succeeding on the claim, defence or issue". -/
+inductive SummaryPower
+  /-- (a) r 3.4: striking out a statement of case, or part of one. -/
+  | strikeOut
+  /-- (b) Part 24: summary judgment. -/
+  | summaryJudgment
+  deriving DecidableEq, Repr
 
 /-- Para 11(2)–(3): where a summary disposal application is pending, or a
 questionnaire states an intention to apply that has not been carried out,
@@ -453,7 +523,10 @@ beyond the normal track. -/
 structure SmallTrackFacts where
   /-- 15(4): a disputed allegation of dishonesty. -/
   disputedDishonesty : Bool
-  /-- 15(5): the value is above the r 26.9 limits. -/
+  /-- 15(5): the value is above the r 26.9 limits.
+
+  [QA pd26-para15-5] Para 15(5) says "the limits mentioned in rule
+  26.9(1)"; the general limit of £10,000 is in r 26.9(4). -/
   aboveLimit : Bool
   /-- 15(5): the hearing time allowed, in days. -/
   hearingDays : Nat
@@ -674,7 +747,10 @@ def DisposalHearing.normal (d : DisposalHearing) : Bool :=
 
 /-- Para 23(5): unless the claim is on the small claims track, the court
 gives judgment for the amount at a disposal hearing only if the claimant's
-written evidence was served at least 3 days before the hearing. -/
+written evidence was served at least 3 days before the hearing.
+`evidenceServed` is `none` where the claimant relies on no written evidence;
+para 23(5) speaks of "any written evidence on which the claimant relies",
+so the condition is then met. -/
 abbrev mayGiveJudgmentAtDisposal (cal : Calendar) (smallClaims : Bool) (hearing : Date)
     (evidenceServed : Option Date) : Prop :=
   smallClaims = true ∨ ∀ d, evidenceServed = some d → atLeastDaysBefore cal 3 hearing d

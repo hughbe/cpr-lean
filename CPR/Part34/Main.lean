@@ -43,11 +43,11 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/34>
 
 ## Section III
 
-Section III (taking evidence between EU Member States, rr 34.22–34.24) is
-not on the page; the page's footnote records S.I. 2019/521 (the EU-exit
-amendments) amending r 34.16. Status: revoked. On legislation.gov.uk,
-Section III (rr 34.22–34.24) was omitted on 31.12.2020 by S.I. 2019/521,
-reg 12(6) (as amended by S.I. 2020/1493).
+Section III ("Taking of evidence—Member States of the European Union",
+rr 34.22–34.24) was omitted on 31.12.2020 by S.I. 2019/521, reg 12(6) (as
+amended by S.I. 2020/1493). legislation.gov.uk shows the Section heading and
+the three rule headings with dotted lines. justice.gov.uk does not show the
+Section. Status: revoked.
 
 Counts: formalised 20 (34.2–34.15 incl. 34.7A and 34.13A, 34.17–34.21),
 partial 0, structural 2 (34.1, 34.16), omitted 0; Section III revoked.
@@ -63,9 +63,9 @@ The legislation.gov.uk text,
 <https://www.legislation.gov.uk/uksi/1998/3132/part/34>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 34).
-There are no differences of substance. rr 34.1–34.21, including r 34.7A and
-r 34.13A, match the page, and r 34.13(1)(b) and the EU words in r 34.16(1),
-omitted by S.I. 2019/521, are absent from it.
+rr 34.1–34.21, including r 34.7A and r 34.13A, are on both sites, and
+r 34.13(1)(b) and the EU words in r 34.16(1), omitted by S.I. 2019/521, are
+absent from both. Differences on justice.gov.uk:
 
 * [QA r34-16-2] The page prints the r 34.16(2) definition of "the Hague
   Evidence Convention" without its letter "(b)", without the "and" at the
@@ -74,6 +74,10 @@ omitted by S.I. 2019/521, are absent from it.
   sub-paragraph. legislation.gov.uk shows it in force as r 34.16(2)(b), with
   "; and" and (b) inserted by S.I. 2020/747 r 9(3) (31.12.2020, immediately
   after the S.I. 2019/521 amendments). No effect on the model.
+* [QA b3-part34] justice.gov.uk runs footnote numbers into the text
+  ("20023", "Section5"), has "or to produce a document" in r 34.1(1)(a)
+  where legislation.gov.uk has "or produce a document", and does not show
+  the headings of the omitted Section III.
 
 ## Points in the official text
 
@@ -84,11 +88,21 @@ The same on both sites unless stated:
   by S.I. 2020/747 r 9(4) from 31 December 2020). The department had become
   the Foreign, Commonwealth and Development Office in September 2020. See
   `ApplicationRoute`.
-* [QA part34-contents] The contents table lists r 34.1 as "Scope of this
-  Part" and r 34.16 as "Interpretation"; the body headings are "Scope of
-  this Section" and "Scope and interpretation". The table has no entry for
-  r 34.13A, "Letter of request – Proceeds of Crime Act 2002" (inserted by
-  S.I. 2003/3361 r 6, 1 February 2004).
+* [QA part34-contents] On legislation.gov.uk the contents table lists
+  r 34.1 as "Scope of this Part", r 34.14 as "Fees and expenses of examiner"
+  and r 34.16 as "Interpretation"; the body headings are "Scope of this
+  Section", "Fees and expenses of examiner of the court" and "Scope and
+  interpretation". The table has no entry for r 34.13A, "Letter of request –
+  Proceeds of Crime Act 2002" (inserted by S.I. 2003/3361 r 6, 1 February
+  2004), and no heading for Section I, although it has one for Section II.
+  The contents table on justice.gov.uk has the Section I heading, the
+  r 34.13A entry and the three body headings.
+* [QA r34-19-2-b-ii] r 34.19(2)(b)(ii) refers to a request "sent to the
+  Senior Master by another person in accordance with a Civil Procedure
+  Convention". Part 34 does not define "Civil Procedure Convention".
+  r 6.31(c) defines it "For the purposes of this Section" (Section IV of
+  Part 6) as a Convention "regarding service out of the jurisdiction". See
+  `Recipient`.
 -/
 
 namespace CPR
@@ -242,8 +256,11 @@ abbrev mayIssueInAid (hasOwnSummonsPower : Bool) : Prop := isInferior hasOwnSumm
 witnesses. -/
 theorem no_aid_if_own_power : ¬ mayIssueInAid true := by decide
 
-/-- r 34.4(2): only the court that issued it may set it aside under this
-rule. -/
+/-- r 34.4(2): "The court which issued the witness summons under this rule
+may set it aside."
+
+Modelling choice: the rule gives the power to the issuing court and to no
+other, so the function is false for any other court. -/
 def maySetAsideInAid (isIssuingCourt : Bool) : Bool := isIssuingCourt
 
 /-! ## r 34.5: time for serving a witness summons -/
@@ -276,7 +293,10 @@ theorem short_service_not_binding (cal : Calendar) (s : Service)
   · simp_all
 
 /-- r 34.5(3): a binding summons to give evidence binds on every day from the
-attendance date until the conclusion of the hearing. -/
+attendance date until the conclusion of the hearing.
+
+Modelling choice: r 34.5(3) does not cover a summons to produce documents.
+The model treats one as binding on the date for production only. -/
 abbrev Service.bindsOn (cal : Calendar) (s : Service) (r : Requirement) (hearingEnds day : Date) :
     Prop :=
   s.binding cal ∧
@@ -676,7 +696,13 @@ def section1RulesApply (courtOrdersOtherwise : Bool) : List String :=
 documents. -/
 inductive Recipient where
   | secretaryOfState
-  /-- The person who sent the request under a Civil Procedure Convention. -/
+  /-- The person who sent the request to the Senior Master "in accordance
+  with a Civil Procedure Convention".
+
+  [QA r34-19-2-b-ii] Part 34 does not define "Civil Procedure Convention".
+  The definition in r 6.31(c) is for Section IV of Part 6 and covers
+  conventions on service out of the jurisdiction. This affects the wording
+  only. -/
   | conventionSender
   deriving DecidableEq, Repr
 

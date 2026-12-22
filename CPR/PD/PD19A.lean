@@ -32,16 +32,17 @@ hearing to reconsider it is requested under r 19.15(10). Points in the text:
   court". Since 22 April 2014 there is a single County Court (`Court`).
 * [QA pd19c-duplicate] justice.gov.uk also serves "Practice Direction 19C –
   Derivative Claims" (`CPR/PD/PD19C.lean`). Paras 1 to 4 of this practice
-  direction repeat paras 1, 5, 6 and 7 of PD 19C with the rule numbers that
-  have applied since 6 April 2023 (S.I. 2023/105 r 12) and with the
-  Business and Property Division in place of the Chancery Division. The
+  direction correspond to paras 1, 5, 6 and 7 of PD 19C, with the rule
+  numbers that have applied since 6 April 2023 (S.I. 2023/105 r 12) and with
+  the Business and Property Division in place of the Chancery Division. The
   other paragraphs of PD 19C (2, 3, 4 and 8) are now in rr 19.14(2),
   19.19(2), 19.15(8) and 19.15(4)(a), or are spent. PD 19A is the current
   text.
 
-The Insolvency and Companies List of the Business and Property Division
-(para 3(1)) is the list named in the same words by PD 49A;
-the Business and Property Division has existed since 1 October 2026
+Para 3(1) assigns a High Court application to "an insolvency and Companies
+List of the Business and Property Division". PD 49A names the same list as
+"an Insolvency and Companies List of the Business and Property Division".
+The Business and Property Division has existed since 1 October 2026
 (S.I. 2026/817).
 -/
 

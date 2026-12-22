@@ -1,6 +1,6 @@
 import CPR.Part15.Defence
 
-/-
+/-!
 # CPR Part 12: default judgment
 
 * r 12.1: default judgment is judgment without trial where a defendant has
@@ -112,7 +112,16 @@ abbrev defaultOfAcknowledgment (c : Claim) (t : Date) : Prop :=
   c.aosBy t = false ∧ c.defenceBy t = false ∧ c.aosDeadline.num < t.num
 
 /-- r 12.3(2)(a): conditions for judgment in default of defence, judged on
-day `t`. -/
+day `t`.
+
+[QA r12-3-2] r 12.3(2) reads "(a) where an acknowledgement of service has
+been filed but, at the date on which judgment is entered, a defence has not
+been filed; (b) in a counterclaim made under rule 20.4, where at the date on
+which judgment is entered a defence has not been filed, and, in either case,
+the relevant time limit for doing so has expired." Nothing joins (a) and
+(b); "in either case" shows that they are alternatives. The paragraph and
+the note after it spell "acknowledgement", where r 12.3(1) and the rest of
+Part 12 have "acknowledgment". justice.gov.uk has the same words. -/
 abbrev defaultOfDefence (c : Claim) (t : Date) : Prop :=
   c.aosBy t = true ∧ c.defenceBy t = false ∧ c.defenceDeadline.num < t.num
 

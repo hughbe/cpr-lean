@@ -189,11 +189,18 @@ inductive HearingOutcome
 
 /-- Paras 3.3–3.4: the outcome for an enforcement hearing fixed for `hearing`,
 where the court was notified on `notified` of a moratorium running to
-`moratoriumEnd` (inclusive). -/
+`moratoriumEnd` (inclusive).
+
+Modelling choice: para 3.3 covers a hearing "scheduled to take place during
+the moratorium period" and applies where "the court is notified". A hearing
+before the day of notification is unaffected, and the moratorium is taken to
+have started by that day, so a hearing from the day of notification to
+`moratoriumEnd` is adjourned. -/
 def hearingOutcome (m : Moratorium) (notified moratoriumEnd hearing : Date) : HearingOutcome :=
   match m with
   | .breathingSpace =>
-    if hearing ≤ moratoriumEnd then .adjournedToAfter moratoriumEnd else .proceeds
+    if notified ≤ hearing ∧ hearing ≤ moratoriumEnd then .adjournedToAfter moratoriumEnd
+    else .proceeds
   | .mentalHealthCrisis =>
     if notified < hearing then .adjournedGenerally else .proceeds
 
@@ -203,9 +210,9 @@ abbrev refixedDateOk (moratoriumEnd newDate : Date) : Prop := moratoriumEnd < ne
 
 /-- Para 3.3: no enforcement hearing during a breathing space moratorium goes
 ahead once the court has been notified. -/
-theorem breathing_space_no_hearing (n e h : Date) (hle : h ≤ e) :
+theorem breathing_space_no_hearing (n e h : Date) (hn : n ≤ h) (hle : h ≤ e) :
     hearingOutcome .breathingSpace n e h = .adjournedToAfter e := by
-  simp [hearingOutcome, hle]
+  simp [hearingOutcome, hn, hle]
 
 /-- Para 3.4: in a mental health crisis moratorium, every later enforcement
 hearing is adjourned generally, whatever the moratorium end date. -/

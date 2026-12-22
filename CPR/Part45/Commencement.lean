@@ -27,6 +27,15 @@ page) show no difference of substance in Sections II–III or Tables 2–9.
 
 **Money is in pence.** Several Table 3–7 cells are in pounds and pence
 (e.g. £57.25), so `pence p q` is £`p`.`q`.
+
+## Points in the official text
+
+* [QA r45-24-3-a] r 45.24(3)(a) defines "‘His Majesty’s Revenue and Customs
+  charges’" as "the fixed costs set out in Table 8 and Table 9". Rules
+  45.24(2), 45.24(4) and 45.26 use "HMRC charges", which is not defined, and
+  the defined term is used nowhere else in Section III. The model reads
+  "HMRC charges" as the defined term (`sectionIIIApplies`, `table8`,
+  `table9`).
 -/
 
 namespace CPR
@@ -426,7 +435,12 @@ theorem table7Questioning_mono (m m' : Nat) (h : m ≤ m') :
 an HMRC Officer in the County Court for recovery of a debt and the
 Commissioners obtain judgment. (2): only these costs are allowed unless
 the court orders otherwise; (4) they are claimed as legal representative's
-costs; (5) court fees are allowed in addition. -/
+costs; (5) court fees are allowed in addition.
+
+[QA r45-24-3-a] Paragraphs (2) and (4) and r 45.26 say "HMRC charges"; the
+term defined in paragraph (3)(a) is "His Majesty’s Revenue and Customs
+charges" (the fixed costs in Tables 8 and 9). The model treats the two as
+the same. -/
 abbrev sectionIIIApplies (hmrcOfficerCountyCourtDebtOnly judgmentObtained : Bool) : Prop :=
   hmrcOfficerCountyCourtDebtOnly = true ∧ judgmentObtained = true
 

@@ -21,20 +21,20 @@ Wales) Rules 2016, SI 2016/1024).
 | 1.3     | The courts using CE-File                                       | formalised |
 | 1.4     | CE-File and r 1.46 IR 2016                                     | structural |
 | 1.5     | When a fee has been paid                                       | formalised |
-| 1.6     | Relation to other rules; excluded Parts; precedence over PD 5B and PD 52C | formalised |
+| 1.6     | Relation to other rules; excluded Parts; precedence over PD 5B and PD 52C | partial (para 1.6(2) modelled; para 1.6(1), (3) and (4) not modelled) |
 | 2.1–2.2 | Who must or may use CE-File                                    | formalised |
 | 2.3–2.5 | Notices of appointment when the court is closed; how to submit; downtime | structural |
-| 3.1–3.3 | Requirements for documents submitted                           | formalised |
+| 3.1–3.3 | Requirements for documents submitted                           | partial (para 3.1 modelled; paras 3.2 and 3.3 not modelled) |
 | 3.4     | Acceptance and rejection                                       | formalised |
 | 3.5     | The date and time of filing                                    | formalised |
 | 4       | Urgent applications                                            | structural |
-| 5.1–5.2 | Proceedings started without CE-File; hard copies              | formalised |
-| 6.1–6.2 | Original documents; testamentary documents within 5 days      | formalised (linked to r 57.5(2)) |
-| 7.1–7.2 | Notification of issue; service by the parties                  | formalised |
-| 8.1–8.4 | Transfer and file transmission                                 | formalised |
+| 5.1–5.2 | Proceedings started without CE-File; hard copies              | partial (paras 5.1 and 5.2(4) modelled; para 5.2(1)–(3) and (5)–(7) not modelled) |
+| 6.1–6.2 | Original documents; testamentary documents within 5 days      | partial (para 6.1 modelled, linked to r 57.5(2); para 6.2 not modelled) |
+| 7.1–7.2 | Notification of issue; service by the parties                  | partial (para 7.2 modelled; para 7.1 not modelled) |
+| 8.1–8.4 | Transfer and file transmission                                 | partial (paras 8.1, 8.3 and 8.4 modelled; para 8.2 not modelled) |
 | 9.1–9.2 | Public access by non-parties                                   | formalised |
 
-Counts: 12 formalised, 0 partial, 4 structural, 0 omitted.
+Counts: 6 formalised, 6 partial, 4 structural, 0 omitted.
 
 ## Source check
 
@@ -48,6 +48,12 @@ that power in para 6.1(2), which gives 5 days for lodging testamentary
 documents where r 57.5(2) requires lodging when the claim form is issued or
 service is acknowledged (`para6_1_2_extends`).
 
+* [QA pd05c-bpd-drs] Paras 1.3(c) and 5.1 read "BPD DRS"; para 9.1(c) reads
+  "BPD DRs". PD 5C does not define the term, although para 1.3(e) defines
+  "KB DRs". Rule 57A.1(b) defines "BPD DR".
+* [QA pd05c-slips] Para 1.2(l), the last definition, ends with a semicolon.
+  Para 1.2(d) defines "Public access CE-File"; para 9.1 writes "Public Access
+  CE-File".
 * [QA pd05c-para3-4-4-b] Para 3.4(4)(b) reads "the date and time of filing
   with be the date and time of filing of the new submission"; "with" should
   be "will".
@@ -74,7 +80,7 @@ inductive Court
   /-- (b) the Central Office of the King's Bench Division. -/
   | kbCentralOffice
   /-- (c) the BPD DRs (district registries of the Business and Property
-  Division, r 57A.1(b)). -/
+  Division, r 57A.1(b)). [QA pd05c-bpd-drs] Para 1.3(c) prints "BPD DRS". -/
   | bpdDR
   /-- (d) the Senior Courts Costs Office. -/
   | scco
@@ -310,7 +316,8 @@ def continuesOnCEFile (c : Court) (started : Date) (courtOrdersOtherwise : Bool)
 
 /-- [QA pd05c-para9-1] Para 9.1: where non-parties may request copies
 through Public Access CE-File; elsewhere they apply to the court
-(para 9.2). -/
+(para 9.2). [QA pd05c-slips] Para 1.2(d) defines the term as "Public access
+CE-File". -/
 def publicAccess (c : Court) (started : Date) : Bool :=
   match c with
   | .rollsBuilding | .kbCentralOffice => true
@@ -388,7 +395,12 @@ def appliesAfterTransfer (to : Court) : Bool := to.relevant
 
 /-- Para 8.4: after a transfer between relevant courts, documents (other
 than an application to set aside the transfer) go to the receiving court
-under its claim number. -/
+under its claim number.
+
+Modelling choice: para 8.4 does not say where an application to set aside
+the transfer is submitted. The model sends it to the transferring court,
+following PD 30 para 6.1 ("the application should be made to the court
+which made the order"). -/
 def submitTo (fromCourt toCourt : Court) (setAsideApplication : Bool) : Court :=
   if setAsideApplication then fromCourt else toCourt
 

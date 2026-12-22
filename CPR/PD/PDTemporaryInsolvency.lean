@@ -31,7 +31,7 @@ measures at the end of September 2021 (`inForce`).
 | Para    | Subject                                                       | Status |
 |---------|---------------------------------------------------------------|--------|
 | Intro   | Purpose                                                       | structural |
-| 1       | Definitions (table): Business Day, CE-File, Filing Submission Email, Rules | formalised (`businessDay`) |
+| Definitions | Table of definitions, which has no paragraph number (the numbered paragraphs start at 2): Business Day, CE-File, Filing Submission Email, Rules | formalised (`businessDay`) |
 | 2       | Scope and coming into force; no end date                      | formalised (`inForce`) |
 | 3–4     | CE-filed notices treated as delivered at the time in the Filing Submission Email | formalised (`deemedDelivery`) |
 | 5–6     | Para 27 and para 29 notices filed outside 10:00–16:00 on a court day | formalised (`deemedDelivery`, `lastAppointmentDay`) |
@@ -44,9 +44,20 @@ Counts: 8 formalised, 0 partial, 1 structural, 0 omitted.
 
 ## Source check
 
-Rules 1.46(2), 3.20–3.22 and 12.64 of the Rules and paras 14, 18, 27, 28(2)
-and 29 of Schedule B1 to the Act exist and say what the practice direction
-relies on. Points in the text:
+Rule 1.46(2) of the Rules treats a document delivered by electronic means as
+delivered to the court "at the time it is recorded by the court as having
+been received or otherwise as the CPR, a Practice Direction or these Rules
+provide". Rule 3.20(1) lets the holder of a qualifying floating charge file
+a notice of appointment by email "When (but only when) the court is
+closed". Rule 12.64 is the rule on formal defects that para 9 restates
+(`invalidated`). In Schedule B1 to the Act, para 14 is the power of the
+holder of a qualifying floating charge to appoint, para 18 requires a
+person appointing under para 14 to file a notice of appointment, para 27
+requires a copy of a notice of intention to appoint to be filed, para 28(2)
+sets the ten business days and para 29 requires a person appointing under
+para 22 to file a notice of appointment. Section A3 of the Act lets
+directors obtain a moratorium by filing the relevant documents with the
+court (para 11). Points in the text:
 
 * [QA pdtemporaryinsolvency-pd51o] The definitions and paras 3, 7 and 11 rest
   on Practice Direction 51O ("Electronic Working", "Filing Submission
@@ -65,10 +76,16 @@ relies on. Points in the text:
   "throughout the Business and Property Courts". Since 1 October 2026 the
   High Court has a Business and Property Division (Part 57A, S.I. 2026/817)
   (`inForce`).
+* [QA pdtemporaryinsolvency-slips] The table of definitions defines
+  "Business Day", a term no paragraph uses. Para 11 and its heading say "the
+  1986 Act", where the defined term is "Act". Para 5 says "Insolvency
+  r 1.46(2)", where paras 3 and 6 say "r 1.46(2)". The table of definitions
+  has no paragraph number, and the numbered paragraphs start at 2.
 
 Modelling choice: "any day that the courts are open for business" is read as
-a business day as defined in para 1 (any day other than a Saturday, Sunday,
-Christmas Day, Good Friday or bank holiday in England and Wales).
+a business day as the table of definitions defines it (any day other than a
+Saturday, Sunday, Christmas Day, Good Friday or bank holiday in England and
+Wales).
 -/
 
 namespace CPR
@@ -76,20 +93,24 @@ namespace PDTemporaryInsolvency
 
 open Date Calendar Part02 Part06
 
-/-! ## Para 1: definitions -/
+/-! ## The table of definitions -/
 
-/-- Para 1: "Business Day" is any day other than a Saturday, a Sunday,
-Christmas Day, Good Friday or a bank holiday in any part of England and
-Wales. -/
+/-- Table of definitions: "Business Day" is any day other than a Saturday, a
+Sunday, Christmas Day, Good Friday or a bank holiday in any part of England
+and Wales.
+
+[QA pdtemporaryinsolvency-slips] No paragraph of the practice direction uses
+the defined term. Paras 5 and 6 speak of "any day that the courts are open
+for business", and para 5 of "ten days". -/
 def businessDay (cal : Calendar) (d : Date) : Bool := cal.isBusinessDay d
 
-/-- The para 1 business days are the days that count towards a CPR period of
-5 days or less (r 2.8(4)). -/
+/-- The business days of the table of definitions are the days that count
+towards a CPR period of 5 days or less (r 2.8(4)). -/
 theorem businessDay_eq_r2_8 (cal : Calendar) (d : Date) :
     businessDay cal d = !excludedFromShortPeriod cal d := by
   simp [businessDay, excludedFromShortPeriod_iff]
 
-/-- Para 1: a CE-filing and its "Filing Submission Email".
+/-- Table of definitions: a CE-filing and its "Filing Submission Email".
 
 [QA pdtemporaryinsolvency-pd51o] The email is defined as "the email referred
 to at paragraph 5.3(1) of PD51O"; PD 51O is omitted, and PD 5C para 1.2(g)
@@ -201,7 +222,14 @@ of the ten business days beginning with that day.
 [QA pdtemporaryinsolvency-para5] Para 5 speaks of "the time period of ten
 days in para 28(2)"; Sch B1 para 28(2) sets "the period of ten business days
 beginning with the date on which the notice of intention to appoint is
-filed". -/
+filed".
+
+"Business day" in Sch B1 para 28(2) has the meaning in s 251 of the Act,
+which leaves out a bank holiday in any part of Great Britain. The table of
+definitions of the practice direction leaves out bank holidays in England
+and Wales only. `cal` supplies the days counted; `Calendar.englandWales`,
+used in the examples, has the England and Wales bank holidays, and the
+example periods contain no day that is a bank holiday in Scotland alone. -/
 def lastAppointmentDay (cal : Calendar) (delivered : Date) : Option Date :=
   findAfter (businessDay cal) delivered.pred 9 defaultFuel
 
@@ -283,19 +311,26 @@ namespace TemporaryExamples
 local notation "ew" => Calendar.englandWales
 local notation "ymd" => Date.ofYMD
 
-/-- A notice of intention filed at 15:00 on Friday 24 December 2027 is
-delivered then; ten business days beginning that day end on Tuesday
-11 January 2028. -/
-example : deemedDelivery ew .intentionPara27 ⟨Instant.at (ymd 2027 12 24) 15 0⟩
-    = some (Instant.at (ymd 2027 12 24) 15 0) := by decide
-example : lastAppointmentDay ew (ymd 2027 12 24) = some (ymd 2028 1 11) := by decide
+/-- A notice of intention filed at 15:00 on Thursday 25 March 2027 is
+delivered then. The ten business days beginning that day are 25, 30 and
+31 March and 1, 2, 5, 6, 7, 8 and 9 April (26 March is Good Friday and
+29 March Easter Monday), so they end on Friday 9 April 2027. -/
+example : deemedDelivery ew .intentionPara27 ⟨Instant.at (ymd 2027 3 25) 15 0⟩
+    = some (Instant.at (ymd 2027 3 25) 15 0) := by decide
+example : lastAppointmentDay ew (ymd 2027 3 25) = some (ymd 2027 4 9) := by decide
 
-/-- Filed at 17:00 the same day, it is delivered at 10:00 on Wednesday
-29 December 2027 (25 to 28 December are not business days), and the ten
-business days end on Wednesday 12 January 2028. -/
+/-- Filed at 17:00 the same day, it is delivered at 10:00 on Tuesday
+30 March 2027, and the ten business days end on Monday 12 April 2027. -/
+example : deemedDelivery ew .intentionPara27 ⟨Instant.at (ymd 2027 3 25) 17 0⟩
+    = some (Instant.at (ymd 2027 3 30) 10 0) := by decide
+example : lastAppointmentDay ew (ymd 2027 3 30) = some (ymd 2027 4 12) := by decide
+example : (ymd 2027 4 9).weekday = .friday ∧ (ymd 2027 4 12).weekday = .monday := by decide
+
+/-- A notice of intention filed at 17:00 on Friday 24 December 2027 is
+delivered at 10:00 on Wednesday 29 December 2027: 25 to 28 December are not
+days on which the courts are open. -/
 example : deemedDelivery ew .intentionPara27 ⟨Instant.at (ymd 2027 12 24) 17 0⟩
     = some (Instant.at (ymd 2027 12 29) 10 0) := by decide
-example : lastAppointmentDay ew (ymd 2027 12 29) = some (ymd 2028 1 12) := by decide
 
 /-- A para 29 notice of appointment filed at 17:00 on Thursday 25 March 2027
 is delivered at 10:00 on Tuesday 30 March 2027, after Good Friday, the

@@ -3,13 +3,13 @@ import CPR.Basic.Date
 /-!
 # CPR Part 51: Transitional Arrangements and Pilot Schemes
 
-Source: <https://www.legislation.gov.uk/uksi/1998/3132/rule/51.1>, compared with
+Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/51>
+(the definitive text, up to date to 12 Dec 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part51>
-(page "Updated: Tuesday, 6 April 2021"), `.../rule/51.2`
-and `.../rule/51.3`. The Part 51 practice directions are those listed under
-Part 51 on the rules index
-<https://www.justice.gov.uk/courts/procedure-rules/civil/rules> (fetched
-14 December 2026), plus PD 51I, which the Part 51 page links but the index
+(page "Updated: Tuesday, 6 April 2021"). The Part 51 practice directions are
+those listed under Part 51 on the rules index
+<https://www.justice.gov.uk/courts/procedure-rules/civil/rules> (as it stood
+on 14 December 2026), plus PD 51I, which the Part 51 page links but the index
 does not list.
 
 | Rule | Subject | Status |
@@ -32,8 +32,9 @@ As at 14 December 2026,
 2026"; its "outstanding changes" box lists only rr 77.1A(c) and 77.2A,
 S.I. 2026/97, which are not in Part 51. There are **no differences of
 substance**. r 51.1 is omitted (S.I. 2021/117) and rr 51.2–51.3 are worded
-as on the justice.gov.uk page. Part 51 has not been amended since 6 April
-2021. The Part 51 practice
+as on the justice.gov.uk page, except that r 51.2 there reads "any provision
+of these rules" where legislation.gov.uk reads "these Rules". Part 51 has not
+been amended since 6 April 2021. The Part 51 practice
 direction list (`Part51PD`) matches the rules index as at
 14 December 2026: 12 listed as live (51R, 51Y, 51ZA–51ZH,
 with 51ZG1–51ZG3), 51ZF "for use on extension to England and Wales from
@@ -52,6 +53,12 @@ with 51ZG1–51ZG3), 51ZF "for use on extension to England and Wales from
   (15.10.2001)") and "51.1. . . ." (annotation F3, "Rule 51.1 omitted
   (6.4.2021)"). Both describe one provision, renumbered and later omitted;
   see `rule51_1Omitted`.
+* r 51.3 [QA r51-3]: r 51.2 reads "Practice directions may modify or
+  disapply any provision of these Rules—" and r 51.3 reads "Practice
+  directions may modify or disapply any provision of these rules—". The lower
+  case "rules" is in S.I. 2021/117, r 12(2), as made. The Rules refer to
+  themselves as "these Rules", for example in r 50(1); both rules give the
+  power over every provision of the CPR (`TemporaryPD`).
 * PD 51ZE (made under r 51.2; see `PD51ZE`), justice.gov.uk PD 51ZE page
   footed "Updated: Thursday, 1 October 2026" (PD 51ZE is not on
   legislation.gov.uk). Paragraph 4 says the modified rules "as so modified

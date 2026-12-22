@@ -47,6 +47,13 @@ substance from the justice.gov.uk text:
   are those of the old Part 24 (current headings: 24.4 "Timing of
   applications and hearing", 24.5 "Application notice and evidence",
   24.6 "Disposal of applications") [QA r53-5-2]; see `appliedPart24Rules`.
+* r 53.2(3)–(4): both sites define "A Media and Communications List Judge"
+  in r 53.2(3) and then say "a Media and Communications Judge" in r 53.2(4)
+  and "no Media and Communications Judge" in r 53.2(4)(a), a term the Part
+  does not define [QA r53-2-4]; see `Judge.mcListJudge`.
+* Layout only [QA b3-part53]: justice.gov.uk prints a stray "." on a line
+  of its own after r 53.1(3)(c), and no space after "(b)" in r 53.1(3)(b),
+  r 53.1(4)(a)–(b) and r 53.5(3)(b).
 -/
 
 namespace CPR
@@ -157,7 +164,18 @@ may hear proceedings in the list. -/
 
 /-- The judges named in r 53.2(4). -/
 inductive Judge
-  /-- A Media and Communications List Judge (r 53.2(3)). -/
+  /-- A Media and Communications List Judge (r 53.2(3)).
+
+  [QA r53-2-4] r 53.2(3) defines "A Media and Communications List Judge" as
+  "a judge authorised by the President of the King's Bench Division, in
+  consultation with the President of the Business and Property Division, to
+  hear claims in the Media and Communications List". r 53.2(4) then provides
+  that proceedings "will be heard by a Media and Communications Judge", and
+  r 53.2(4)(a) applies "if no Media and Communications Judge is available".
+  Part 53 does not define "Media and Communications Judge".
+
+  Modelling choice: the "Media and Communications Judge" of r 53.2(4) is read
+  as the "Media and Communications List Judge" of r 53.2(3). -/
   | mcListJudge
   /-- A Master of the King's Bench Division. -/
   | kbMaster
@@ -174,7 +192,9 @@ inductive Judge
 structure Matter where
   /-- r 53.2(4)(a): an urgent application. -/
   urgentApplication : Bool
-  /-- r 53.2(4)(a): no Media and Communications Judge is available. -/
+  /-- A Media and Communications Judge is available. The exception in
+  r 53.2(4)(a) applies only "if no Media and Communications Judge is
+  available", that is, where this field is `false`. -/
   mcJudgeAvailable : Bool
   /-- r 53.2(4)(b): an application relating to enforcement of a list order or
   judgment for the payment of money. -/
@@ -396,8 +416,13 @@ the identity of the defendant's sources unless the court orders otherwise. -/
 abbrev sourcesProtected (aboutIdentityOfSources courtOrdersOtherwise : Bool) : Prop :=
   aboutIdentityOfSources = true ∧ courtOrdersOtherwise = false
 
-/-- The Part 18 view of a request: r 53.6 operates as a "rule of law to the
-contrary" within r 18.1(2) (as the note to Part 18 says). -/
+/-- The Part 18 view of a request. r 18.1(2) makes the power to order
+further information "subject to any rule of law to the contrary", and the
+note under r 18.1 says that Part 53 "restricts requirements for providing
+further information about sources of information".
+
+Modelling choice: r 53.6 is treated as a "rule of law to the contrary" within
+r 18.1(2); the note does not use those words. -/
 def toPart18Matter (inDispute otherRuleOfLaw aboutIdentityOfSources courtOrdersOtherwise : Bool) :
     Part18.Matter where
   inDispute := inDispute

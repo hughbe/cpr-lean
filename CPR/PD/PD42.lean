@@ -41,13 +41,19 @@ to the party. Points in the text:
   stood before 1 April 2013: "the certificate of a LSC funded client or
   assisted person is revoked or discharged", and the solicitor's retainer
   determined "under regulation 83 of those Regulations", where no
-  Regulations have been named. Since S.I. 2013/534 and S.I. 2025/106,
-  r 42.2(6) applies where the determination that a person qualifies for
-  civil legal services under Part 1 of the Legal Aid, Sentencing and
-  Punishment of Offenders Act 2012 is withdrawn, and the retainer is
-  determined under regulation 41 of the Civil Legal Aid (Procedure)
-  Regulations 2012. The Legal Services Commission was abolished on 1 April
-  2013 (s 38 of the 2012 Act). See `LegalAidNotice`.
+  Regulations have been named. From 1 April 2013 (S.I. 2013/534) r 42.2(6)
+  referred to "the certificate of a person to whom legal aid is provided".
+  As amended from 6 April 2025 by S.I. 2025/106 r 8(a), it applies where
+  the determination that a person qualifies for civil legal services under
+  Part 1 of the Legal Aid, Sentencing and Punishment of Offenders Act 2012
+  is withdrawn, and the retainer is determined under regulation 41 of the
+  Civil Legal Aid (Procedure) Regulations 2012. legislation.gov.uk prints
+  the lead-in as "is provided is revoked or withdrawn", keeping words that
+  r 8(a)(i) replaced. The Legal Services Commission was abolished on
+  1 April 2013 (s 38 of the 2012 Act). See `LegalAidNotice`.
+* [QA pd42-para1-2-until] The opening words of para 1.2 end "unless or
+  until;", with a semicolon before the list. r 42.2(5), which the paragraph
+  restates, reads "unless and until—".
 * [QA pd42-para5-1-eea] The note to para 5.1 says that r 6.23(2)(a) allows
   a party for whom a solicitor acts to give an address for service "either
   in the United Kingdom or any other EEA state". The words allowing an EEA
@@ -72,7 +78,11 @@ abbrev treatedAsActing (h : History) (t : Date) : Bool := h.treatedAsActing t
 /-- **Para 1.2**: the former solicitor is treated as the party's solicitor
 on day `t` unless, by then, (1) notice of the change has been filed and
 served on every other party, or (2) an order under r 42.3 has been made and
-served on every other party. -/
+served on every other party.
+
+[QA pd42-para1-2-until] The opening words of para 1.2 end "unless or
+until;". r 42.2(5), which the paragraph restates, reads "unless and
+until—". -/
 def para1_2OnRecord (h : History) (t : Date) : Bool :=
   !(by_ h.noticeFiledOn t && by_ h.noticeServedOn t) && !by_ h.rule42_3OrderServedOn t
 
@@ -115,8 +125,9 @@ structure LegalAidNotice where
   [QA pd42-para1-2-legal-aid] Para 2.2(1) reads "the certificate of a LSC
   funded client or assisted person is revoked or discharged"; r 42.2(6) has
   referred to a determination under Part 1 of the Legal Aid, Sentencing and
-  Punishment of Offenders Act 2012 since 1 April 2013. The model follows
-  the rule. -/
+  Punishment of Offenders Act 2012 since 6 April 2025 (S.I. 2025/106
+  r 8(a)), and has not used the words of para 2.2(1) since 1 April 2013
+  (S.I. 2013/534). The model follows the rule. -/
   determinationEnded : Bool
   /-- (2) the solicitor ceased to act on determination of the retainer
   (reg 41 of the Civil Legal Aid (Procedure) Regulations 2012; para 2.2(2)

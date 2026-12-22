@@ -1,10 +1,15 @@
 import CPR.Part12.DefaultJudgment
 
-/-
+/-!
 # Worked examples
 
-Each `example` is checked by Lean's kernel (`decide`), so the model is tested
-against the examples printed in the rules themselves.
+Each `example` is checked by Lean's kernel (`decide`). The first four
+sections are the examples printed in r 2.8(3) and (4), on legislation.gov.uk
+<https://www.legislation.gov.uk/uksi/1998/3132/part/2>; the rules give the
+day and month only, and the years (2017 and 2014) are chosen so that
+20 October falls on the weekday the rule names. The Easter 2025 example and
+the remaining sections use dates that the rules do not print, under
+rr 2.8(4), 2.10, 6.14, 6.26, 7.5(1), 10.3, 12.3 and 15.4.
 -/
 
 namespace CPR.Examples

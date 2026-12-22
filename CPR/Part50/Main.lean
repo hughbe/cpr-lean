@@ -10,7 +10,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/50>, compared with
 What remains in the Schedules is taken from the revised text of
 <https://www.legislation.gov.uk/uksi/1998/3132/schedule/1> and
 `.../schedule/2` (stated to be up to date with all changes in force on or
-before 14 December 2026), cross-checked against the justice.gov.uk Schedule
+before 14 December 2026), compared with the justice.gov.uk Schedule
 pages <https://www.justice.gov.uk/courts/procedure-rules/civil/sched_rsc>
 and `.../sched_ccr` (both "Updated: Monday, 30 January 2017").
 
@@ -71,6 +71,13 @@ r 50(7)(a) [QA r50-7-a] (see `Origin.theAct`). Further points:
 * The Orders with rules in force are RSC Orders 79, 109 and
   115 and CCR Orders 1, 28, 39, 44 and 49. No Order was revoked or added
   between 2023 and 2026.
+* Schedule 2 on legislation.gov.uk: the annotation to the rules of CCR Order
+  34 (F77) reads "Sch. 2 CCR Order 29 omitted (1.10.2012) by virtue of The
+  Civil Procedure (Amendment No.2) Rules 2012 (S.I. 2012/2208), rules 1,
+  19(b) (with rule 20)". Rule 19(b) of that instrument reads "omit CCR Order
+  34 (penal and disciplinary provisions)"; rule 19(a) omits CCR Order 29, and
+  annotation F73 records that omission [QA sch2-ccr-o34-annotation]. Neither
+  Order has a rule in force (`isInForce`).
 * 2023–2026 amendments to the remaining Orders are to their content, which
   is not modelled: "King's Bench Division" in RSC Order 79 r 8, Order 109
   r 2(1) and Order 115 rr 2, 12, 25(1)–(2), 38(1) (6.4.2023, S.I. 2023/105,

@@ -32,8 +32,11 @@ Counts: 8 formalised, 0 partial, 1 structural, 0 omitted.
 The rules cited in the practice direction (rr 23.10, 30.1, 30.3(2)(g), 30.4,
 30.5, 58.1(2), 58.2, 58.4(2), 63.18 and Part 52) and the statutory provisions
 (Enterprise Act 2002 s 16(1), (4)–(6); Competition Act 1998 s 47A; Digital
-Markets, Competition and Consumers Act 2024 s 101(2), (5)) are read from
-legislation.gov.uk. Points in the text:
+Markets, Competition and Consumers Act 2024 s 101(2), (5), (6)) are read from
+legislation.gov.uk. s 101(5) of the 2024 Act allows rules of court to
+provide for transfers "from the Tribunal to the appropriate court or from
+the appropriate court to the Tribunal", and by s 101(6)(a) the appropriate
+court in England and Wales is the High Court. Points in the text:
 
 * [QA pd30-para8-9] Para 8.9 allows transfer to the Commercial Court of a
   claim that "falls within the scope of rule 58.2(2)". r 58.2 makes the
@@ -142,7 +145,7 @@ inductive CATTransfer
   /-- Paras 10.2–10.3: CAT to High Court, a claim under s 101 of the 2024 Act
   (s 101(5)). -/
   | fromCATDMCC
-  /-- Para 10.4: court to CAT, a claim under s 101 of the 2024 Act
+  /-- Para 10.4: High Court to CAT, a claim under s 101 of the 2024 Act
   (s 101(5)). -/
   | toCATDMCC
   deriving DecidableEq, Repr
@@ -155,12 +158,17 @@ def toTribunal : CATTransfer → Bool
   | _ => false
 
 /-- Paras 8.3, 8.10 and 10.4: which courts may order a transfer to the
-Tribunal. Para 8.3 names the High Court and the County Court; para 8.10 the
-High Court; para 10.4 "the court". -/
+Tribunal. Para 8.3 names the High Court and the County Court, and para 8.10
+the High Court.
+
+Modelling choice: para 10.4 says "The court". It is read as the High Court,
+which is the court named in the heading above para 10.4 ("Transfer from the
+High Court to the Competition Appeal Tribunal") and the only "appropriate
+court" in England and Wales under s 101(5)–(6) of the 2024 Act. -/
 def courtMayOrder : CATTransfer → Court → Bool
   | .toCATs47A, _ => true
   | .toCATInfringement, c => c == .highCourt
-  | .toCATDMCC, _ => true
+  | .toCATDMCC, c => c == .highCourt
   | _, _ => false
 
 /-- Paras 8.3, 8.10 and 10.4: a transfer to the Tribunal may be ordered on
@@ -250,10 +258,11 @@ theorem from_cat_competition_list (k : CATTransfer) (h : k.toTribunal = false) :
     k.destination = some .competitionList := by
   cases k <;> simp_all [CATTransfer.toTribunal, CATTransfer.destination]
 
-/-- Only the County Court's power under para 8.3 extends to a s 47A transfer;
-it has none under para 8.10. -/
+/-- The County Court may order a transfer to the Tribunal under para 8.3 (a
+s 47A claim). It has no power under para 8.10 or para 10.4. -/
 example : CATTransfer.courtMayOrder .toCATs47A .countyCourt = true ∧
-    CATTransfer.courtMayOrder .toCATInfringement .countyCourt = false := by decide
+    CATTransfer.courtMayOrder .toCATInfringement .countyCourt = false ∧
+    CATTransfer.courtMayOrder .toCATDMCC .countyCourt = false := by decide
 
 /-! ## Para 9: the Intellectual Property Enterprise Court -/
 

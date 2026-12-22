@@ -78,7 +78,7 @@ Business and Property Division; every PR is joined. By (5) the joinder rule
 applies equally to an application in existing proceedings.
 
 Modelling choice: r 57.13(5) reads "references to claims" as references to
-applications; we do not carry the venue requirement of (2) over to an
+applications; the venue requirement of (2) is not carried over to an
 application, which is made in whatever court the existing proceedings are. -/
 def PRSubstitution.compliant (s : PRSubstitution) : Bool :=
   (s.mode != .claim || s.venue.inPTPList) && allPRsJoined s.personalRepresentatives s.parties
@@ -148,7 +148,14 @@ theorem r57_15_2_cites_revoked (t : Date) (h : (Date.ofYMD 2011 4 6).num ≤ t.n
 
 /-- **r 57.15(1), r 57.18(1), r 57.26(1)**: proceedings under the 1975, 2013
 and 2017 Acts in the High Court must be issued in a PTP List of the Business
-and Property Division or in the Family Division. -/
+and Property Division or in the Family Division.
+
+[QA r57-15-1-a-si-2026-817] S.I. 2026/817, r 13(6), as made, substitutes for
+"the Chancery Division" in each of the three rules the words "a Property,
+Trusts and Probate List of the Business and Property Division.", with a
+full stop before the "; or" that follows. legislation.gov.uk and
+justice.gov.uk print the words without the full stop, and the model follows
+them. -/
 def Venue.statutoryHighCourtOk : Venue → Bool
   | .familyDivision _ => true
   | v => v.inPTPList
@@ -258,7 +265,10 @@ inductive DeathClaim
 /-- **r 57.19(5)(c), (7)**: the period, after service of the claim form, for
 filing and serving a notice of intention to intervene or an application for
 permission to intervene: 21 days instead of the 14 of r 8.3; out of the
-jurisdiction 7 days longer than the r 6.35 / PD 6B acknowledgment period. -/
+jurisdiction 7 days longer than the r 6.35 / PD 6B acknowledgment period.
+
+[QA part57-wording-slips] r 57.19(7) has "acknowledgement of service"; the
+rest of Part 57, r 57.19(5) included, has "acknowledgment". -/
 def interventionPeriod : ServiceRoute → Nat
   | .within => 21
   | .underR632 => Part06.period635 false .acknowledgment + 7
@@ -382,7 +392,11 @@ example : lastDayBefore Calendar.englandWales 5 (Date.ofYMD 2026 6 15) = some (D
     ¬ atLeastDaysBefore Calendar.englandWales 5 (Date.ofYMD 2026 6 15) (Date.ofYMD 2026 6 8) := by
   decide
 
-/-- r 57.22: who may intervene under the 2013 Act. -/
+/-- r 57.22: who may intervene under the 2013 Act.
+
+[QA part57-wording-slips] r 57.22(1) refers to "a person who is entitled to
+intervene in proceedings under section 11(1)" without naming the Act;
+r 57.23(1) has "section 12(1) of the 2013 Act". -/
 inductive IntervenerKind
   | attorneyGeneral
   /-- A person entitled to intervene under s 11(1) of the 2013 Act. -/
@@ -454,7 +468,12 @@ def mustSendDeclarationToPublicGuardian (satisfiesS3_3a_or_b : Bool) : Bool := s
 
 /-! ## rr 57.25–57.33: Guardianship (Missing Persons) Act 2017 -/
 
-/-- **r 57.25(2)(c)–(e)**: the kinds of proceedings in Section VI. -/
+/-- **r 57.25(2)(c)–(e)**: the kinds of proceedings in Section VI.
+
+[QA part57-section-vi-slips] r 57.25(2)(e) excludes "an application for a
+revocation/variation of a guardianship order"; the term defined in
+r 57.25(2)(d), and used in rr 57.28(1), 57.29(1) and 57.31(1), is "an
+application for a revocation/variation order". -/
 inductive GuardianshipProceeding
   /-- (c) a claim for a guardianship order (s 2). -/
   | claimForGuardianshipOrder
@@ -473,7 +492,10 @@ def GuardianshipProceeding.procedure : GuardianshipProceeding → String
 
 /-- **r 57.27(4)(c), (5)**: the rules that do not apply to a claim for a
 guardianship order (service of the claim form; Part 8 acknowledgment and
-evidence). -/
+evidence).
+
+[QA part57-section-vi-slips] r 57.27(5) reads "(rules relating to part 8
+claims)", with a lower-case "part". -/
 def disappliedFor57_27 : List String := ["6.9", "6.15", "6.16", "7.5", "8.3", "8.4", "8.5"]
 
 /-- The four-month limit of r 7.5 does not govern a guardianship claim. -/
@@ -485,7 +507,12 @@ r 2.8(3)); any person may apply for an earlier date.
 
 Modelling choice: "not less than 56 days from the date of issue" is counted
 in clear days under r 2.8(3) (the day of issue and the hearing day both
-excluded), as for "at least n days after". -/
+excluded), as for "at least n days after".
+
+[QA part57-section-vi-slips] r 57.27(2) reads "the court shall fix a date
+for the first hearing of the claim and which shall, unless the court
+otherwise orders, be not less than 56 days from the date of issue";
+r 57.28(3) has the same sentence without "and". -/
 abbrev firstHearingOk (cal : Calendar) (issued hearing : Date) (courtOrderedOtherwise : Bool) :
     Prop :=
   courtOrderedOtherwise = true ∨ atLeastDaysAfter cal 56 issued hearing
@@ -568,7 +595,13 @@ abbrev NoticeTimetable.compliant57_29 (t : NoticeTimetable) : Prop :=
 
 /-- **r 57.30(1), (3)**: unless the court dispenses with notice, notice
 sent within 14 days after notification of the hearing date and the witness
-statement filed no later than 7 days before the first hearing. -/
+statement filed no later than 7 days before the first hearing.
+
+[QA part57-section-vi-slips] r 57.30(5) (the court considering a power
+without an application, structural) numbers its sub-paragraphs "(i)" and
+"(ii)", where r 57.30(1) and (4) letter theirs "(a)", "(b)", and
+(5)(i) reads "in such manner the court may direct" where (5)(ii) reads "in
+such manner as the court may direct". -/
 abbrev NoticeTimetable.compliant57_30 (t : NoticeTimetable) (dispensed : Bool) : Prop :=
   dispensed = true ∨
     (withinDaysAfter t.cal 14 t.hearingNotified t.noticeSentOn ∧
@@ -649,7 +682,11 @@ inductive GuardianshipOrderKind
   deriving DecidableEq, Repr
 
 /-- **r 57.32**: the court sends a copy of the order to the Public
-Guardian. Refusals of permission to intervene are included. -/
+Guardian. Refusals of permission to intervene are included.
+
+[QA part57-contents-r57-32] The rule is headed "Requirement to send copy of
+all orders made to the Public Guardian"; the contents table has "send a
+copy". -/
 def mustSendToPublicGuardian : GuardianshipOrderKind → Bool
   | .other => false
   | _ => true

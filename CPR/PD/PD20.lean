@@ -104,6 +104,24 @@ inductive HearingOrder
 claim. -/
 def orderAvailable (_o : HearingOrder) (_judgmentEntered : Bool) : Bool := true
 
+/-! ## Para 4: form of counterclaim -/
+
+/-- Paras 4.1–4.2: the statements of case that "should normally form one
+document". -/
+inductive CombinedDocument
+  /-- 4.1: a defendant's defence and counterclaim. -/
+  | defenceAndCounterclaim
+  /-- 4.2: a claimant's reply and defence to counterclaim. -/
+  | replyAndDefenceToCounterclaim
+  deriving DecidableEq, Repr
+
+/-- Paras 4.1–4.2: the order of the two parts in the one document. The
+counterclaim follows the defence, and the defence to counterclaim follows
+the reply. -/
+def CombinedDocument.parts : CombinedDocument → String × String
+  | .defenceAndCounterclaim => ("Defence", "Counterclaim")
+  | .replyAndDefenceToCounterclaim => ("Reply", "Defence to Counterclaim")
+
 /-! ## Para 5: titles of proceedings -/
 
 /-- English ordinal words for the nominal status of additional parties. -/

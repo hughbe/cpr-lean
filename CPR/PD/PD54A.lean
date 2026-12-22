@@ -73,6 +73,21 @@ The rules cited (rr 6.10, 7.1A, 8.3(2), 8.5, 8.6(2), 10.5, 17.1, 17.2,
   Crown Proceedings Act 1947 is annexed to Practice Direction 66, as
   para 5.2(b) of this practice direction says.
 
+* [QA pd54a-slips] Paras 1.1 and 4.1(2) end without a full stop. Para 2.1(2)
+  names the "Tribunals Courts and Enforcement Act 2007", without the comma
+  in the Act's short title. Para 4.4(1)(a) ends with a full stop, where
+  items (b) to (f) end with semicolons. Para 6.2(3) reads "the legal basis
+  of defendant's response" (`Candour`, `ClaimDocuments`, `SummaryGrounds`).
+* [QA pd54a-westlaw-links] On the page, 29 references to rules and Acts
+  (from "Part 54" in para 1.1 to "Rule 54.7A" in para 19.1) are links to
+  addresses at uk.westlaw.com, and not to the rule on justice.gov.uk or the
+  Act on legislation.gov.uk. The page for Practice Direction 54C has eight
+  such links.
+* [QA pd54a-contents] The contents table also prints the heading "Rule
+  54.10—Permission Given" and its sub-heading "Directions" as one title,
+  and gives Sections II and III titles that differ from the headings in the
+  body.
+
 r 2.8 applies to periods in a practice direction (r 2.8(1)(b)). The periods
 in paras 8.7, 15.5–15.7, 16.3 and 16.5 are all of 7 days or more, so every
 day counts and "not less than n days before" leaves n clear days
@@ -180,6 +195,20 @@ structure FactsAndGrounds where
 def FactsAndGrounds.complies (s : FactsAndGrounds) : Bool :=
   s.factsNumbered && s.groundsSeparate && s.provisionIdentified && s.sufficientDetail
     && s.reliefStated && withinPageLimit .factsAndGrounds s.pages s.permissionToExceed
+
+/-- Para 4.3: an application to extend the time limit for filing the claim
+form, or for directions in the claim, should be included in the claim form or
+contained in a document that accompanies it.
+
+Modelling choice: para 4.3 reads "should be included in or contained in a
+document that accompanies the Claim Form". It is read as allowing the
+application to be in the Claim Form itself or in a document that accompanies
+it; para 4.4(1)(b) refers to "any other application contained in the Claim
+Form". On the other reading both "included in" and "contained in" govern "a
+document that accompanies the Claim Form", and an application in the Claim
+Form itself would not comply. -/
+def applicationPlacedAsPara4_3 (inClaimForm inAccompanyingDocument : Bool) : Bool :=
+  inClaimForm || inAccompanyingDocument
 
 /-- Para 4.4(1): the documents accompanying the claim form. -/
 structure ClaimDocuments where
@@ -392,9 +421,11 @@ Practice Direction 19A". The provision is r 19.5, modelled in Part 19 as
 `Part19.crownJoinedOnConsent`. -/
 def crownNoticeRule : String := "19.5"
 
-/-- With r 19.5(1) the court may make a declaration of incompatibility only
-after at least 21 days' notice to the Crown, so a direction under para 8.2
-for notice must come at least 22 days before any declaration. -/
+/-- r 19.5(1) allows a declaration of incompatibility only after 21 days'
+notice to the Crown, or such other period of notice as the court directs.
+Where the period is 21 days, notice given to the Crown on day `n` under a
+para 8.2 direction allows a declaration on day `d` exactly when `d` is at
+least 22 days after `n`. -/
 theorem crown_notice_before_declaration (cal : Calendar) (n d : Date) :
     Part19.mayDeclareIncompatibility cal 21 (some n) d ↔ n.num + 22 ≤ d.num :=
   Part19.declaration_21_days cal n d
@@ -474,6 +505,19 @@ def DetailedGrounds.complies (d : DetailedGrounds) : Bool :=
 
 /-! ## Paras 11–13: evidence, additional grounds and interveners -/
 
+/-- Para 11.1: in accordance with the duty of candour, the defendant should
+identify, in its Detailed Grounds or evidence, any relevant facts and the
+reasoning underlying the measure for which permission has been granted. -/
+structure DefendantCandour where
+  /-- The relevant facts are identified. -/
+  factsIdentified : Bool
+  /-- The reasoning underlying the measure is identified. -/
+  reasoningIdentified : Bool
+  deriving DecidableEq, Repr
+
+def DefendantCandour.met (c : DefendantCandour) : Bool :=
+  c.factsIdentified && c.reasoningIdentified
+
 /-- Para 11.3: an application to adduce oral evidence or cross-examine. -/
 structure OralEvidenceApplication where
   prompt : Bool
@@ -506,11 +550,16 @@ def AdditionalGroundsApplication.complies (a : AdditionalGroundsApplication) : B
 
 /-- Para 12.1 with r 54.15: a claimant may rely on a ground without the
 court's permission only if permission to proceed was given on it. -/
-theorem new_ground_needs_permission (p : Bool) (h : ¬ Part54.mayRelyOnGround false p) :
-    p = false := by
-  cases p
-  · rfl
-  · exact absurd (Or.inr rfl) h
+theorem new_ground_needs_permission (permittedGround : Bool)
+    (h : Part54.mayRelyOnGround permittedGround false) : permittedGround = true := by
+  rcases h with h | h
+  · exact h
+  · cases h
+
+/-- A ground on which permission to proceed was not given, and for which the
+court has not given permission under r 54.15, may not be relied on. -/
+theorem additional_ground_without_permission : ¬ Part54.mayRelyOnGround false false := by
+  decide
 
 /-- Para 13: an application to intervene under r 54.17. -/
 structure InterventionApplication where
@@ -694,6 +743,17 @@ def RemovalClaimForm.complies (f : RemovalClaimForm) : Bool :=
 to a judge as soon as practicable, and the parties are told. -/
 def referredToJudge (f : RemovalClaimForm) (issued : Bool) : Bool :=
   issued && !(f.removalDocuments && f.grounds && f.homeOfficeReference) && f.reasonsForGaps
+
+/-- Para 18.2(2): immediately upon issue the claimant must send copies of the
+issued claim form and accompanying documents to the address specified by
+UKVI. No copies fall to be sent before the claim is issued. -/
+def copiesDutyMet (issued copiesSentToUKVI : Bool) : Bool := !issued || copiesSentToUKVI
+
+/-- Para 18.4: where the court refuses permission and decides that the
+application is clearly without merit, the order refusing permission includes
+that decision. -/
+def orderIncludesClearlyWithoutMerit (permissionRefused clearlyWithoutMerit : Bool) : Bool :=
+  permissionRefused && clearlyWithoutMerit
 
 /-! ## Section III: Upper Tribunal refusals (para 19) -/
 

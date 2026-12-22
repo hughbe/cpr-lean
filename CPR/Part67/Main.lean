@@ -31,6 +31,11 @@ Differences (justice.gov.uk → legislation.gov.uk):
   the Act" (r 67.3(1)(a)(ii)); the footnotes printed are "1981 c. 54.",
   "1894 c. 39." and "1983 c. 20.". justice.gov.uk prints footnotes on the
   1974 Act and on the s 69(3) limit.
+* Second note to r 67.1 [QA r67-1-note-pd52]: "[Practice Direction 52]
+  contains provisions about appeals to the High Court from the Solicitors
+  Disciplinary Tribunal under section 49 of the Act". Part 52 is supplemented
+  by Practice Directions 52A to 52E; the provisions about those appeals are
+  in Practice Direction 52D para 27.1. See `Kind`.
 * Note to r 67.3(1) [QA r67-3-1-note]: "Rule 30.2 makes provision for [the
   County Court] to transfer the proceedings to another [County Court] for
   detailed assessment of costs". Since 2014 there is a single County Court;
@@ -60,7 +65,11 @@ open Date Part02
 
 /-! ## r 67.1: scope -/
 
-/-- r 67.1(1): the three kinds of proceedings relating to solicitors. -/
+/-- r 67.1(1): the three kinds of proceedings relating to solicitors.
+Appeals from the Solicitors Disciplinary Tribunal under s 49 of the Act are
+outside the Part; the second note to r 67.1 sends the reader to "Practice
+Direction 52", and the provisions are in Practice Direction 52D para 27.1
+[QA r67-1-note-pd52]. -/
 inductive Kind
   /-- (a) delivery of a bill or cash account; money or papers. -/
   | deliveryOfBill
@@ -303,8 +312,9 @@ def defendant (p : Para) (h : Holder) : Defendant :=
   | .p9_10 => .personFromWhomDocumentsTaken
   | .p11 => .trusteeAndCoTrustees
 
-/-- Under paras 6(4) and 9(8) (the solicitor's challenges) the Law Society
-is the defendant, whoever the solicitor is. -/
+/-- Under paras 6(4) and 9(8) (applications to the High Court by a person
+served with a notice by the Society) the Law Society is the defendant,
+whoever the solicitor is. -/
 theorem society_defends_challenges (h : Holder) :
     defendant .p6_4 h = .lawSociety ∧ defendant .p9_8 h = .lawSociety := ⟨rfl, rfl⟩
 

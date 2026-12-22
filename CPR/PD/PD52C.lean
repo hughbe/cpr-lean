@@ -42,9 +42,9 @@ day counts. A period "before the appeal hearing" is counted in clear days
 
 ## Source check
 
-The rules cited (rr 6.28, 52.5(2)–(3), 52.6(2), 52.13, 52.17, 52.21(3),
-52.24) are current on legislation.gov.uk to 14 December 2026. Points in the
-text:
+The rules cited (rr 6.28, 52.5(2), 52.6(2), 52.13, 52.17, 52.21(3) and
+52.24) are current on legislation.gov.uk to 14 December 2026. Para 15(2)
+restates r 52.5(3) without citing it. Points in the text:
 
 * [QA pd52c-para28-1-c] Para 28(1)(c) refers to "the documents specified in
   paragraph 3(3)(a) to (e) and (g)". Para 3(3) has no lettered items; the
@@ -58,7 +58,12 @@ text:
   services funded by the Legal Aid Agency applying for permission to
   appeal") as if they had text; in the body both read "Omitted". The heading
   of para 19 in the body reads "Respondents actions", without the
-  apostrophe used in the contents table.
+  apostrophe used in the contents table. The contents table gives para 18
+  the title "Limited permission: rule 52.6" (body: "rule 52.6(2)") and
+  para 26B the title "Nautical Assessors Assisting the Court of Appeal from
+  decisions of the Admiralty Court" (body: "Assisting in the Court of
+  Appeal"). The list of sections gives Sections II, III and VII titles that
+  differ from their headings in the body.
 * [QA pd52c-replacement-skeleton] Para 1 defines a "replacement skeleton
   argument" as one lodged and served "in accordance with the timetable at
   Section 5 Part 2". Part 2 of the Timetable has no entry for replacement
@@ -67,6 +72,17 @@ text:
   serve on the appellant their replacement skeleton arguments"). Para
   27(8)(d)(ii) requires the appellant's replacement skeleton argument in the
   core bundle, but no entry gives a time for it. See `timetable1`.
+* [QA pd52c-timetable-review] In Timetable Part 1 the row "49 days after
+  date of listing window notification", by which the parties are "to have
+  reviewed case", gives "Paragraph 27(6)" as its cross-reference. The
+  review under para 27(6) takes place "before the appeal skeleton arguments
+  are due to be filed under the Timetable", which is 14 days after the
+  notification. The review "After the appeal skeleton arguments are filed
+  and served, and in accordance with the Timetable" is para 27(10). See
+  `Step1.review`.
+* [QA pd52c-para3-3] Para 3(3) says that an appellant who is not legally
+  represented must file "using the HMCTS e-filing service by e-mail, or by
+  post". See `filingMethodAllowed`.
 * [QA pd52c-cross-references] Para 27(5) refers to "the time limits in CPR
   Part 52.13" (r 52.13 is a rule, not a Part), and para 31(2)(a) to
   "paragraph 31.1(a), (b) and (c)"; the paragraph is numbered 31(1).
@@ -110,6 +126,16 @@ inductive FilingMethod
   | post
   deriving DecidableEq, Repr
 
+/-- **Para 3(2)–(3)**: a legally represented appellant must use the HMCTS
+e-filing service.
+
+[QA pd52c-para3-3] Para 3(3) reads "using the HMCTS e-filing service by
+e-mail, or by post".
+
+Modelling choice: para 3(3) is read as giving an appellant who is not legally
+represented three methods: the e-filing service, e-mail, or post. On the
+other reading ("the HMCTS e-filing service by e-mail" as one method) there
+are two. -/
 def filingMethodAllowed (legallyRepresented : Bool) : FilingMethod → Bool
   | .eFiling => true
   | .email | .post => !legallyRepresented
@@ -264,7 +290,10 @@ inductive Step1
   /-- Respondent with no respondent's notice lodges and serves its
   skeleton (para 13). -/
   | respondentSkeletonNoNotice
-  /-- Parties have reviewed the case (para 27(6)). -/
+  /-- Parties have reviewed the case. The review that follows the appeal
+  skeleton arguments is para 27(10).
+
+  [QA pd52c-timetable-review] The Timetable row cites para 27(6). -/
   | review
   /-- Parties agree the bundle (para 27(8)–(9)). -/
   | agreeBundle
@@ -407,11 +436,17 @@ def uppertribunalDocs (d : FilingDocuments) : Bool :=
   d.sealedOrder && d.permissionOrder && d.evidence && d.firstAppealDocuments
     && d.originalDecision && d.skeleton
 
-/-- On that reading the transcript (para 3(4)(h)) is not required. -/
-theorem ut_no_transcript (d : FilingDocuments) (h : d.complete = true) :
+/-- A filing that is complete under para 3 contains every document that
+para 28(1)(c) lists. -/
+theorem ut_docs_of_complete (d : FilingDocuments) (h : d.complete = true) :
     uppertribunalDocs d = true := by
   simp [FilingDocuments.complete, uppertribunalDocs] at h ⊢
   simp [h]
+
+/-- On that reading the transcript (para 3(4)(h)) is not required: whether
+the para 28(1)(c) documents are filed does not depend on it. -/
+theorem ut_no_transcript (d : FilingDocuments) :
+    uppertribunalDocs { d with transcript := false } = uppertribunalDocs d := rfl
 
 /-- **Para 29(4)–(5)**: the bundle of authorities. -/
 structure AuthoritiesBundle where

@@ -146,7 +146,7 @@ directions in the current numbering of the rules index. Points in the text:
   heading as para 11.1A (`Judgments.defaultBarred`).
 * [QA pd51r-para7-46-4] Para 7.46(4) applies "paragraph 7.2 of Civil
   Procedure Rule Practice Direction 14". The rules index marks PD 14
-  "OMITTED"; the circumstances the court considers are now in r 14.5
+  "OMITTED"; the circumstances the court considers are in r 14.5
   (`Judgments.withdrawalFactors`).
 * [QA pd51r-para6a-4-5-c] Para 6A.4(5)(c) says "an order will be made under
   CPR 26.4(9)". Rule 26.4(9) provides for a further notice and a strike-out
@@ -199,6 +199,27 @@ directions in the current numbering of the rules index. Points in the text:
   opening bracket.
 * [QA pd51r-para7-9-za] In paras 7.9(1), 7.41C(1) and 7.41D(1) the
   condition lettered (za) stands after (a); in para 7.8(1) it stands first.
+* [QA pd51r-para7-4-note] The notes to paras 7.4(6) and 7.7(3) say that a
+  claimant must apply for "any costs other than court fees". Sub-paragraph
+  (c) of each paragraph includes "any fixed costs that the claimant is
+  entitled to in accordance with Section 2B", and the notes to paras 7.40(8)
+  and 7.41B(3) say "court fees or fixed costs"
+  (`Judgments.JudgmentPara.includesFixedCosts`).
+* [QA pd51r-para7-15-8] Under paras 7.15(5)–(6) and 7.42F(5)–(6) the
+  judgment states that the plan is to be determined and a judge orders it
+  afterwards. Paras 7.15(8) and 7.42F(8) make a request to redetermine that
+  plan on time if received "within 19 days after the date of the judgment".
+  r 14.6(5) counts 14 days from the court officer's determination
+  (`Judgments.no_time_after_late_plan`).
+* [QA pd51r-para6-3-n180] The notes after paras 6.3(8) and 6A.6(4), for
+  claims over £10,000, say that a party's online directions questionnaire
+  "is treated as their completed directions questionnaire form N180 – see
+  paragraph 19.1(5)". Para 19.1(5) says "form N180 or N181 as appropriate"
+  (`Defended.no_allocation_notice_after_send_out`).
+* [QA pd51r-section6-slips] Para 6.1(3) reads "Sub-section C applies –"
+  without "if"; para 6.2(8) has the court send "the claim form" out of the
+  pilot; para 6A.6(A2) has "£25,000 or less" in limb (a) and "£25,000 or
+  more" in limb (b) (`Defended.para6A6A2`).
 * [QA pd51r-para11-1-5-b] Para 11.1(5)(b) moves the first instalment to one
   month after judgment but, unlike every parallel provision in Section 7,
   says nothing about the later instalments (`Judgments.termsFor`).
@@ -216,9 +237,11 @@ directions in the current numbering of the rules index. Points in the text:
 * [QA pd51r-contents] The contents table gives Sub-section B of Section 6 as
   "claim not exceeding £10,000 excluding interest an, and defendant defending
   the claim", heads Section 12 "SECTION 12 – – Parties acting in person",
-  and names Section 8 differently from the body. In the body, the heading of
-  para 4.3 reads "Issue and service of the claim to the claim form", and the
-  heading for the omitted paragraphs reads "Sections 7.18 to 7.36".
+  and names Sections 4, 8 and 13 differently from the body ("Starting an
+  online claim" for "STARTING A CLAIM"; "(statements of truth)" for
+  "(STATEMENT OF TRUTH)"). In the body, the heading of para 4.3 reads "Issue
+  and service of the claim to the claim form", and the heading for the
+  omitted paragraphs reads "Sections 7.18 to 7.36".
 
 The pilot runs to 6 April 2027 (para 2.1(1)). The practice direction says
 nothing about claims still in the pilot on that date; under r 51.2, as
@@ -477,8 +500,9 @@ inductive Signature
   | typedOnPaper
   deriving DecidableEq, Repr
 
-/-- Para 1.2(2): every method listed signs the form, whatever the medium,
-except that a name entered online signs only an online form. -/
+/-- Para 1.2(2): a name entered in the required field signs an online form.
+A manual signature or a name typed at the appropriate place signs a paper
+form. -/
 def Signature.signs (online : Bool) : Signature → Bool
   | .nameEnteredOnline => online
   | .manual | .typedOnPaper => !online

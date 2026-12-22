@@ -346,7 +346,7 @@ abbrev mayOrderProduction (reasonableAndProportionate blockedBy35_10_4 : Bool) :
 /-- The costs budget form.
 
 [QA pd57ad-para22-2] Para 22.2 calls it "Form H"; the budget form is
-Precedent H, annexed to PD 3E (PD 3E para 4(a)). -/
+Precedent H, annexed to PD 3D (PD 3D para 4(a)). -/
 inductive BudgetForm
   | precedentH
   deriving DecidableEq, Repr

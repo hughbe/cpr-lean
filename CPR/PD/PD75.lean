@@ -34,9 +34,24 @@ Counts: 12 formalised, 0 partial, 0 structural, 0 omitted.
 
 The rules cited (rr 75.3, 75.3(4)–(5), 75.5A, 75.8(b), 75.9(1), (3) and
 (5)) exist on legislation.gov.uk and say what the practice direction
-attributes to them. Rule 75.8(b) now speaks of "any warrant of control"
-issued under the order where the note to para 8.1 says "any execution".
-Points in the text:
+attributes to them, except that the note to para 8.1 paraphrases r 75.8(b)
+in words the rule does not use. Points in the text:
+
+* [QA pd75-para8-1-note] The note to para 8.1 says that under r 75.8(b) "any
+  execution issued on the order will cease to have effect". Rule 75.8(b)
+  reads "any warrant of control issued pursuant to the order will cease to
+  have effect" (`revoked_after_suspension`).
+* [QA pd75-para1-1-2003-act] Para 1.1(6) defines "the 2003 Act" (the London
+  Local Authorities and Transport for London Act 2003). No other provision of
+  the practice direction uses the expression (`Enactment.llatfl2003`).
+* [QA pd75-paras1-2-5-1] Para 1.2(4) and (7) each read "increased fixed
+  penalties to which regulation 17(6) of the … Regulations refer", with a
+  plural verb for the singular "regulation 17(6)". Para 5.1(2)(d) ends with
+  "and", although the items of para 5.1(2) are alternatives and para 5.1(1)
+  joins its items with "or" (`LateDocument`).
+* [QA pd75-para7-3] Para 7.3 twice refers to "the CNBC". The practice
+  direction does not define that abbreviation, and Part 75 uses "the Civil
+  National Business Centre" (r 75.9(5)(a)) (`papersReturnedTo`).
 
 * [QA pd75-para4-1] Para 4.1(1) letters its items (a), (b), (c), (d), (f) and
   (h): there are no items (e) and (g). Item (d) ends with "; and" although
@@ -54,9 +69,9 @@ Points in the text:
   follows opens "(Forms TE14 , PE3 and TE13 can be obtained" and is never
   closed (`ExtensionApplication`).
 * [QA pd75-para2-1] Para 2.1 gives the Centre's address as "21/27 St.
-  Katherine's Street, Northampton. NN1 2LH". The note to para 5.2 spells
-  the street "St. Katharine's Street", and para 1.4 of Practice Direction 73
-  "St Katharine's Street". Para 2.1 also has a full stop between the town
+  Katherine’s Street, Northampton. NN1 2LH". The note to para 5.2 spells
+  the street "St. Katharine’s Street", and para 1.4 of Practice Direction 73
+  "St Katharine’s Street". Para 2.1 also has a full stop between the town
   and the postcode (`centreAddress`).
 * [QA pd75-para9-1] Para 9.1(1) refers to "Form TEIO", spelt with the
   letters I and O. Form numbers in Practice Direction 75 are letters followed
@@ -64,10 +79,12 @@ Points in the text:
 * [QA pd75-para5-6-para6-2] Para 5.6 reads "Omiited"; para 6.2(2) reads
   "a longer perjod for filing".
 * [QA pd75-para1-2-schedule-6] Paras 1.2(1), 1.3(2)(a), 1.3(3)(a),
-  4.1(1)(a) and 5.1(1)(a) refer to Schedule 6 to the Road Traffic Act 1991.
-  legislation.gov.uk shows Schedule 6 repealed for England and Wales from
-  31 March 2008 (Traffic Management Act 2004, Sch 12 Pt 1; S.I. 2007/2053,
-  with transitional provisions in arts 4–8) (`Enactment.rta1991Sch6`).
+  4.1(1)(a) and 5.1(1)(a) refer to Schedule 6 to the Road Traffic Act 1991,
+  and paras 1.2(2), 1.3(3)(c) and 3.1(a) to s 73 of that Act.
+  legislation.gov.uk shows Schedule 6 and ss 69 to 74A repealed for England
+  and Wales from 31 March 2008 (Traffic Management Act 2004, Sch 12 Pt 1;
+  S.I. 2007/2053, with transitional provisions in arts 4–8)
+  (`Enactment.rta1991Sch6`, `Enactment.rta1991s73`).
 * [QA pd75-para1-2-conjunctions] The lists in para 1.2, para 1.3(2) and
   para 1.3(3) join their items inconsistently: para 1.2 has "and" after
   item (10) and again after (14); para 1.3(2) has "or" after (f), (h) and (i)
@@ -92,8 +109,12 @@ direction.
 quotation mark, and (8) and (10) close with a double mark.
 
 [QA pd75-para1-2-schedule-6] Schedule 6 to the 1991 Act (used in paras 1.2(1),
-1.3(2)(a), 1.3(3)(a), 4.1(1)(a), 5.1(1)(a)) has been repealed for England and
-Wales since 31 March 2008, subject to transitional provisions. -/
+1.3(2)(a), 1.3(3)(a), 4.1(1)(a), 5.1(1)(a)) and s 73 of that Act (paras
+1.2(2), 1.3(3)(c), 3.1(a)) have been repealed for England and Wales since
+31 March 2008, subject to transitional provisions.
+
+[QA pd75-para1-1-2003-act] Para 1.1(6) defines "the 2003 Act", which the
+practice direction does not use again. -/
 inductive Enactment
   /-- Road Traffic Act 1991, Schedule 6 (parking penalties). -/
   | rta1991Sch6
@@ -181,12 +202,12 @@ def respondentFor : AmountKind → Respondent
 
 /-! ## Para 2.1: the Traffic Enforcement Centre -/
 
-/-- Para 2.1: the address of the Centre as the paragraph prints it.
+/-- Para 2.1: the address of the Centre, as the note to para 5.2 prints it.
 
-[QA pd75-para2-1] Para 2.1 prints "St. Katherine's Street, Northampton. NN1
+[QA pd75-para2-1] Para 2.1 prints "St. Katherine’s Street, Northampton. NN1
 2LH"; the note to para 5.2 and Practice Direction 73 para 1.4 spell the name
 "Katharine". -/
-def centreAddress : String := "21/27 St Katharine's Street, Northampton NN1 2LH"
+def centreAddress : String := "21/27 St. Katharine’s Street, Northampton NN1 2LH"
 
 /-- Para 2.1 is r 75.2(1): every claim is filed at the Centre. -/
 theorem filed_at_centre : properlyStarted .trafficEnforcementCentre := rfl
@@ -265,7 +286,10 @@ theorem ten_functions : OfficerFunction.all.length = 10 := rfl
 
 /-! ## Para 5: application for a longer period -/
 
-/-- Para 5.1: the document the respondent wishes to serve late. -/
+/-- Para 5.1: the document the respondent wishes to serve late.
+
+[QA pd75-paras1-2-5-1] Para 5.1(2)(d) ends with "and"; the provisions listed
+in para 5.1(2) are alternatives, as those in para 5.1(1) are. -/
 inductive LateDocument
   /-- (1) a statutory declaration (1991 Act, 1996 Act, Vehicle Emissions and
   Road User Charging Regulations). -/
@@ -351,7 +375,10 @@ def addressForService (notices : List String) : Option String := notices.getLast
 /-- Para 7.1: the hearing is at the County Court hearing centre serving that
 address; para 7.3: that centre serves the orders and then returns the papers
 to the Centre, or to the Civil National Business Centre or hearing centre to
-which they were sent under r 75.9(5). -/
+which they were sent under r 75.9(5).
+
+[QA pd75-para7-3] Para 7.3 calls the Civil National Business Centre "the
+CNBC", an abbreviation the practice direction does not define. -/
 def papersReturnedTo (sentUnder75_9 : Option Office) : Office :=
   sentUnder75_9.getD .trafficEnforcementCentre
 
@@ -371,7 +398,10 @@ determined, the authority must suspend enforcement of the warrant until it
 is determined. -/
 def mustSuspend (para5Pending warrantIssued : Bool) : Bool := para5Pending && warrantIssued
 
-/-- If the order is then deemed revoked, r 75.8(b) ends the warrant. -/
+/-- If the order is then deemed revoked, r 75.8(b) ends the warrant.
+[QA pd75-para8-1-note] The note to para 8.1 says "any execution issued on
+the order"; r 75.8(b) says "any warrant of control issued pursuant to the
+order". -/
 theorem revoked_after_suspension (p : RelevantPeriod) (s : Statement)
     [Decidable (deemedRevoked p s)] (h : deemedRevoked p s) :
     (revocationSteps (decide (deemedRevoked p s))).warrantCeases = true :=

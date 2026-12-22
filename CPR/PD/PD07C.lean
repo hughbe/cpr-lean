@@ -8,7 +8,7 @@ Supplements CPR Part 7 (r 7.12, electronic issue of claims).
 
 Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part07/pd_part07e>,
 page "Updated: Sunday, 1 October 2023", as served on 18 December 2026. The
-page's heading is "Practice Direction 7C – Money Claim Online", and the
+page's heading is "PRACTICE DIRECTION 7C – MONEY CLAIM ONLINE", and the
 number in the heading is used here; the URL ends "pd_part07e", and the URL
 ending "pd_part07c" serves Practice Direction 7B. Practice directions are not
 published on legislation.gov.uk, so the justice.gov.uk page is the only
@@ -38,11 +38,12 @@ Counts: 10 formalised, 0 partial, 5 structural, 0 omitted.
 ## Source check
 
 The rules cited (rr 6.2(b), 7.4(1)(b), 13.4, 14.2, 21.1(2), 26.3(3)–(7),
-32.14; Parts 10, 12, 15, 22, 71–73; PD 16 para 7.3; PD 22 paras 2.1 and 3;
-PD 70 paras 9.1 and 11.1) are current on legislation.gov.uk to
-14 December 2026, except as below. r 6.23(2) refers to "paragraph 4(3A) and
-(6) of Practice Direction 7C", which are the address conditions in para 4
-(`Eligibility`). Points in the text:
+32.14; Parts 10, 12, 15, 22, 71–73) are current on legislation.gov.uk to
+14 December 2026, except as below. The practice directions cited (PD 16
+para 7.3; PD 22 paras 2.1 and 3; PD 70A paras 9.1 and 11.1) are read from
+their justice.gov.uk pages. The note in r 6.23(2) refers to
+"paragraph 4(3A) and (6) of Practice Direction 7C", which are the address
+conditions in para 4 (`Eligibility`). Points in the text:
 
 * [QA pd07c-para3-3] Para 3.3 requires a claimant seeking fee remission to
   file the claim form "at the County Court Money Claims Centre". Para 1.4
@@ -57,11 +58,20 @@ PD 70 paras 9.1 and 11.1) are current on legislation.gov.uk to
 * [QA pd07c-para12a-1] Para 12A.1 reads "(b) a third party debt order under
   Par (c) a charging order under Part 73;". Words are missing after "Par"
   ("Part 72;"), and (c) is run into (b).
+* [QA pd07c-para12a-1-pd70] Para 12A.1 requires the three applications to
+  be issued "in accordance with paragraphs 9.1 and 11.1 of section 2 of
+  Practice Direction 70". The practice direction is headed "PRACTICE
+  DIRECTION 70A – ENFORCEMENT OF JUDGMENTS AND ORDERS" and its second part
+  is "SECTION II". Para 9.1 of PD 70A applies to an application "to which
+  rule 71.2(2)(b)(ii) or 72.3(1)(b)(ii) applies" and stands under the
+  heading "Applications under Parts 71 and 72"; it does not mention the
+  charging order applications of para 12A.1(c).
 * [QA pd07c-para7-1] Paras 7.1, 11.1 and 11.2 give the address
   "www.hmcourts-service.gov.uk/onlineservices/mcol", on the website of HM
   Courts Service. That body was replaced by HM Courts and Tribunals Service
-  on 1 April 2011; paras 1.2, 3.1 and 5.1 refer to the "HM Courts and
-  Tribunals Service website".
+  on 1 April 2011; paras 1.2, 3.2, 5.1 and 5.6 refer to the "HM Courts and
+  Tribunals Service website". PD 7B para 5.2A gives
+  "www.moneyclaim.gov.uk/web/mcol/welcome" for the same online forms.
 * [QA pd07c-url] The practice direction is served at a URL ending
   "pd_part07e"; the URL ending "pd_part07c" serves Practice Direction 7B.
 -/

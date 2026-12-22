@@ -220,12 +220,24 @@ refused at the first hearing) and r 45.31(5) (Stage 3 A + C for the first
 hearing and B for one hearing where approval is later given) are read as
 cumulative where approval comes later; r 45.31(7) (Type A where a Stage 3
 case is not approved at the Stage 3 hearing) is likewise added to the
-r 45.31(3) sum. -/
-def r45_31 (p : Protocol) (o : Bool) (_ : ChildSettlement) : ApprovalOutcome → Nat
-  | .approvedFirstHearing => stages12 p o + sumItems p o [.typeA, .typeB, .typeC]
-  | .notApproved => stages12 p o
-  | .approvedLater => stages12 p o + sumItems p o [.typeA, .typeC, .typeB]
-  | .notApprovedAtStage3Hearing => stages12 p o + sumItems p o [.typeA]
+r 45.31(3) sum.
+
+r 45.31(7) begins "Where paragraph (1)(b)(ii) applies", so it gives nothing
+for a settlement at Stage 2, which has no Stage 3 hearing. For that
+combination the function returns the r 45.31(3) sum alone. -/
+def r45_31 (p : Protocol) (o : Bool) : ChildSettlement → ApprovalOutcome → Nat
+  | _, .approvedFirstHearing => stages12 p o + sumItems p o [.typeA, .typeB, .typeC]
+  | _, .notApproved => stages12 p o
+  | _, .approvedLater => stages12 p o + sumItems p o [.typeA, .typeC, .typeB]
+  | .afterStage3Issue, .notApprovedAtStage3Hearing => stages12 p o + sumItems p o [.typeA]
+  | .atStage2, .notApprovedAtStage3Hearing => stages12 p o
+
+/-- r 45.31(7): for an RTA claim of no more than £10,000 settled after
+Stage 3 proceedings start and not approved at the Stage 3 hearing, the
+defendant pays Stage 1 £200, Stage 2 £300 and Type A £250, a total of £750.
+The Type A sum is not added for a settlement at Stage 2. -/
+example : r45_31 .rta false .afterStage3Issue .notApprovedAtStage3Hearing = 75000 ∧
+    r45_31 .rta false .atStage2 .notApprovedAtStage3Hearing = 50000 := by decide
 
 /-- r 45.31(6): the court's further discretion where approval comes later. -/
 inductive R45_31_6Order

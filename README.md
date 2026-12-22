@@ -20,16 +20,24 @@ CI runs both on pushes to `main` and on pull requests.
 
 - Every Part, 1–89, including 57A and 63A. Part 43 does not exist (revoked in 2013).
   Part 78 is revoked; only its saving provision is modelled.
-- Every practice direction listed in the civil rules index on justice.gov.uk
+- The practice directions listed in the civil rules index on justice.gov.uk
   on 18 December 2026, in 134 files and folders under `CPR/PD/`. The two
-  Part 36 practice-direction pages share one file. Not modelled: the
-  practice directions the index lists as omitted or revoked (PD 10, 12, 14,
-  21, 24, 25A, 25B, 51O, 74B and 81) and those whose provisions have expired
-  (PD 51A, 51I, 51Y, 51ZA and 55C).
-- 298 Lean files under `CPR/`, about 141,000 lines: 144 files (77,000 lines)
-  for the rules and 154 files (63,000 lines) for the practice directions.
-- 3,460 theorems and 2,537 worked examples, all checked by the Lean kernel.
-- No `sorry`, no `native_decide`, no new axioms. All 95,792 declarations
+  Part 36 practice-direction pages share one file. Not modelled:
+  - the practice directions the index lists as omitted, revoked or expired
+    (PD 8C, 10, 12, 14, 21, 23B, 24, 25A, 25B, 51A, 51M, 51O, 51P, 51S, 51U,
+    51V, 51W, 51X, 51Z, 68, 74B, 78 and 81);
+  - three that the index lists by title but whose provisions have expired
+    (PD 51Y, 51ZA and 55C), and PD 51I, which the Part 51 page links and the
+    index does not list;
+  - three unnumbered practice directions that the index lists and that have
+    no file under `CPR/PD/`: Directors Disqualification Proceedings;
+    Devolution Issues and Crown Office Applications in Wales; and Application
+    for a Warrant under the Competition Act 1998 or Part 1 of the Digital
+    Markets, Competition and Consumers Act 2024.
+- 298 Lean files under `CPR/`, about 146,000 lines: 144 files (80,000 lines)
+  for the rules and 154 files (66,000 lines) for the practice directions.
+- 3,536 theorems and 2,589 worked examples, all checked by the Lean kernel.
+- No `sorry`, no `native_decide`, no new axioms. All 96,685 declarations
   were checked: they use only Lean's three standard axioms (`propext`,
   `Classical.choice`, `Quot.sound`).
 - Each Part's main file opens with a table listing every rule in the Part and
@@ -50,7 +58,7 @@ print rules revoked years ago, and the "Updated" footer dates do not show how
 current a page is.
 
 Practice directions are not published on legislation.gov.uk, so each file
-under `CPR/PD/` follows the justice.gov.uk page as served on 17 or 18 December
+under `CPR/PD/` follows the justice.gov.uk page as served on 18 December
 2026. The file's header records the page's "Updated" date and the rules and
 statutes the practice direction relies on, as read on legislation.gov.uk.
 
@@ -78,8 +86,11 @@ cited as `[QA b3-part26]`. `qa/check.py` fails unless every entry is tagged
 in at least one Lean file, every tag names an entry or a Part with cosmetic
 differences listed, and every Lean file an entry names carries its tag.
 
-The page is generated. Its source is `qa/entries.json` (one record per
-entry) and `qa/text/` (the introduction and annexes). After changing either:
+The page is generated from `qa/entries.json` (one record per entry),
+`qa/text/` (the introduction and annexes), `qa/parts.json` (the Part titles)
+and `qa/template.html`. Each entry also links to the line of the Lean
+declaration it names, so the page changes when a cited Lean file changes.
+After changing any of them:
 
 ```bash
 python3 qa/check.py   # fields, markup, Lean pointers and [QA …] tags
@@ -97,25 +108,26 @@ changes `qa/` or `site/` republishes the page to GitHub Pages
 | `CPR/Basic/` | Dates, calendar-month arithmetic (*Dodds v Walker*), Easter, England & Wales bank holidays, business days; the four tracks (r 26.1(2)) and the complexity bands (r 26.14) |
 | `CPR/ClosedMaterial.lean` | The closed material procedure rules stated in the same terms in Parts 76, 79, 80, 82 and 88 |
 | `CPR/PD/` | One file per practice direction, named by number (`PD23A.lean`) or, for the unnumbered ones, by subject (`PDPreActionConduct.lean`). Long ones are folders (`PD27B/`, `PD47/`, `PD51R/`, `PDInsolvency/` and others) |
-| `CPR/PartNN/` | One folder per Part. Usually `Main.lean`; long Parts are split by Section (e.g. `Part36/{Main,Acceptance,Consequences,FixedCosts}`, `Part45/{Main,Commencement,Protocols,Tracks,NoiseInducedHearingLoss,Disbursements}`) |
-| `CPR/Examples.lean` | The worked examples printed in r 2.8, plus timelines that cross Christmas, Easter and leap years |
+| `CPR/PartNN/` | One folder per Part. Usually `Main.lean` (Parts 2, 6, 7, 10, 12 and 15 have named files and no `Main.lean`); long Parts are split by Section (e.g. `Part36/{Main,Acceptance,Consequences,FixedCosts}`, `Part45/{Main,Commencement,Protocols,Tracks,NoiseInducedHearingLoss,Disbursements}`) |
+| `CPR/Examples.lean` | The worked examples printed in r 2.8, plus timelines that cross Christmas, Easter and the end of February |
 | `CPR.lean` | Imports everything |
 | `CONVENTIONS.md` | House rules followed by every Part |
-| `qa/` | Source of the QA note: entries, text, template and build script |
+| `scripts/CheckAxioms.lean` | The axiom check run by CI |
+| `qa/` | Source of the QA note: entries, text, Part titles, template, and the check and build scripts |
 | `site/index.html` | The QA note (generated) |
 
 Parts are linked by import, not by copying. For example:
 
 - Part 55 possession claims get "no default judgment" from Part 12's exclusions.
 - Part 54's time limits are tied to r 2.11 variation by agreement.
-- Part 87 habeas corpus appeals use Part 52's permission rules.
+- Part 87 habeas corpus appeals use Part 52's permission rules (r 52.3(1)(a)(ii)).
 - Part 82 closed-material notices bar default judgment through Part 12.
 
 ## Examples of what is proved
 
 **Time and service**
 - For periods over 5 days, the r 2.8 counting phrases reduce to plain date arithmetic.
-- Deemed service never comes before the act of service.
+- Deemed service never comes before the act of service; a claim form is deemed served at least two days after the r 7.5(1) step.
 
 **Defence and default judgment**
 - A defendant who acknowledges and defends in time can never suffer default judgment.
@@ -133,16 +145,16 @@ Parts are linked by import, not by copying. For example:
 
 **Fixed costs, Part 45**
 - In Table 12, after issue, a lower complexity band can pay more than a higher one when damages are below £3,615. At £1,000, B(1) is £2,168 in band 1 against £1,645 in band 2. The threshold is exact.
-- A fast-track claim can recover slightly more than an intermediate-track claim on the same facts (band 4, £100k, 3 extra defendants).
+- A fast-track claim can recover slightly more than an intermediate-track claim on the same facts (band 4, £100,000 of damages: £17,684 against £17,601 before issue, and £50,510 against £50,493 at trial with 3 extra defendants).
 
 **Specialist proceedings**
-- In every closed-material Part (76, 79, 80, 82, 88), closed material goes only to the special advocate, and nothing can be relied on without one.
+- In Parts 76, 79, 80 and 88, closed material is served on nobody but the special advocate. In all five closed-material Parts (76, 79, 80, 82, 88), it cannot be relied on at a hearing unless a special advocate has been appointed.
 - In contempt, a committal application missing any of the 13 always-mandatory r 81.4(2) statements is defective.
 
 ## Modelling choices and points to review
 
 Every reading the text does not settle is marked `Modelling choice:` in the
-source; there are about 690 (`grep -rn "Modelling choice" CPR`). The main ones:
+source; there are about 810 (`grep -rn "Modelling choice" CPR`). The main ones:
 
 **Readings and conventions**
 - **Months:** when the later month has no matching day, the period ends on the last day of that month (*Dodds v Walker*).
@@ -155,8 +167,9 @@ source; there are about 690 (`grep -rn "Modelling choice" CPR`). The main ones:
 - **Arbitration time limits (Part 62):** s 70(3) Arbitration Act 1996 is modelled in both texts. The text depends on when the arbitral proceedings commenced (Arbitration Act 2025 s 17(4)): before 1 August 2025, time runs only from the award or from notification of the result of an arbitral appeal or review; from that date, from any of the s 70(3A) dates.
 - **Bank holidays:** only England and Wales holidays are modelled, for
   1999–2029. The dates for 2021–2029 agree with the gov.uk bank holiday list
-  as read on 15 December 2026. Earlier years are listed by hand and were not
-  compared with a published list.
+  as read on 15 December 2026 (Good Friday, which that list includes, is
+  excluded separately under r 6.2(b)). The special days for 1999–2020 are
+  listed by hand and were not compared with a published list.
 
 ## Out of scope
 

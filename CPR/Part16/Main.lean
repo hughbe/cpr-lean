@@ -14,12 +14,12 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/16>
 | r 16.2 | Contents of the claim form (incl. Crown claims, "to be assessed", particulars to follow, representative capacity) | formalised (r 16.2(1)(e) PD matters as one input; r 16.2(5) structural) |
 | r 16.3 | Statement of value: value bands, PSLA thresholds, housing disrepair, High Court issue, matters disregarded | formalised |
 | r 16.4 | Contents of the particulars of claim, incl. interest details | formalised (r 16.4(1)(e) PD matters as one input) |
-| r 16.5 | Content of defence; effect of failing to deal with an allegation | formalised |
+| r 16.5 | Contents of defence; effect of failing to deal with an allegation | formalised |
 | r 16.6 | Defence of set-off | structural |
 | r 16.7 | Reply: matters in the defence the defendant must prove | formalised |
 | r 16.8 | Court's power to dispense with statements of case | formalised (r 7.2 issue as an input; r 7.5 via `Part07.stepInTime`) |
 
-Counts: 6 formalised, 0 partial, 1 structural (r 16.6), 0 omitted
+Counts: 7 formalised, 0 partial, 1 structural (r 16.6), 0 omitted
 (r 16.2 and r 16.4 have a "matters in a practice direction" limb taken as a
 single `Bool`). Money is in pence.
 
@@ -40,7 +40,11 @@ Points in the official text and on the two sites:
   "paragraphs" (the model applies both, `PIClaim.pslaThreshold`); r 16.3(3A)
   reads "the claimant expects" where legislation.gov.uk reads "they expect";
   r 16.2(1A1) is printed after r 16.2(1A), where legislation.gov.uk prints
-  it before.
+  it before; the r 16.5 heading and contents entry read "Content of defence"
+  where legislation.gov.uk reads "Contents of defence".
+* [QA r16-3-4-a] r 16.3(4)(a) on both sites reads "whether the estimated
+  costs of those repairs or other work is—": the subject is plural and the
+  verb singular. Wording only (`repairStatements`).
 * [QA r16-3-6-d] r 16.3(6)(d) on both sites reads "(under section 6 of the
   Social Security (Recovery of Benefits Act 1997)": the bracket after
   "Benefits" is missing. See `Estimate.recoveryOfBenefits`. Separately,
@@ -164,7 +168,11 @@ theorem rule26_10_threshold (c : PIClaim) (h1 : c.roadTrafficAccident = true)
 
 /-- r 16.3(4): a residential tenant's (or Welsh contract-holder's) repair
 claim must state whether the estimated cost of the work, and the value of any
-other damages claim, are each not more than £1,000. -/
+other damages claim, are each not more than £1,000.
+
+[QA r16-3-4-a] r 16.3(4)(a) on both sites reads "whether the estimated costs
+of those repairs or other work is—", a plural subject with a singular verb.
+Wording only. -/
 def repairStatements (repairCost otherDamages : Nat) : Bool × Bool :=
   (repairCost ≤ pounds 1000, otherDamages ≤ pounds 1000)
 
@@ -183,7 +191,13 @@ structure HighCourtStatement where
 
 /-- r 16.3(5): one of the four statements must be made. Statements (a) and (c)
 must be true of the claimant's expectation `expected` (pence); (c) is only
-available in a personal injury claim. -/
+available in a personal injury claim.
+
+Modelling choice: r 16.3(5) requires only that the claim form "state" one of
+the four matters. The model also requires statements (a) and (c) to agree
+with what the claimant expects to recover. On the other reading the claim
+form may be issued in the High Court whenever one of the four statements
+appears on it, whether or not the statement is accurate. -/
 abbrev HighCourtStatement.permitsIssue (s : HighCourtStatement) (isPI : Bool)
     (expected : Nat) : Prop :=
   (s.expectsOver100k = true ∧ pounds 100000 < expected)

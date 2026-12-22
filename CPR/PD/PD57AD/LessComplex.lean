@@ -16,6 +16,8 @@ notes and timetable for the Less Complex Claims Disclosure Review Document,
   (`lccdrdRequired`).
 * [QA pd57ad-app7-step3] Step 3 of the Appendix 7 timetable runs two
   phrases together without a joining word (`Step3Response`).
+* [QA pd57ad-app7-step1] Step 1 of the timetable asks about Models A, B
+  and/or D; Step 2 depends on a request for Model D (`Step`).
 -/
 
 namespace CPR
@@ -194,7 +196,12 @@ def issuesWithinGuidance (n : Nat) : Bool := n ≤ 5
 
 /-! ## Appendix 7: the LCCDRD timetable -/
 
-/-- Appendix 7: the steps of the timetable. -/
+/-- Appendix 7: the steps of the timetable.
+
+[QA pd57ad-app7-step1] Step 1 asks about "Extended Disclosure Models A, B
+and/or D". Para 7.1 of the practice direction, Appendix 5 para 10.3 and
+Step 2 depend on a request for search-based Extended Disclosure, which in a
+Less Complex Claim is Model D. -/
 inductive Step
   /-- Step 1: state whether Models A, B and/or D are likely to be
   requested. -/

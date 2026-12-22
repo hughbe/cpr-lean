@@ -28,8 +28,9 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/7>, compared with
 | 7.11 | Human Rights Act claims: which court | formalised |
 | 7.12 | Electronic issue (practice direction) | structural |
 
-The two "(Omitted)" entries after r 7.2 on the source page carry no text:
-they are words omitted (1.10.2013) by S.I. 2013/1974 r 5.
+After the two notes that follow r 7.2(2), legislation.gov.uk shows two
+omissions with no text (words omitted (1.10.2013) by S.I. 2013/1974 r 5);
+justice.gov.uk shows them as two "(Omitted)" entries.
 
 ## Source check
 
@@ -56,6 +57,11 @@ r 8(2)), as `CPR/Part06/Service.lean` assumes. `CPR/Part07/ClaimForm.lean`
   Rights") or r 7.12 ("Electronic issue of claims"), all in force.
   justice.gov.uk lists rr 7.11 and 7.12 but not r 7.2A [QA part7-contents].
   The omission has no effect.
+* The contents entry for r 7.7 reads "Application by defendant for service
+  of a claim form"; the heading over the rule reads "Application by
+  defendant for service of claim form". On justice.gov.uk the contents
+  entry and the heading both read "service of claim form"
+  [QA part7-contents-r7-7]. The difference has no effect.
 -/
 
 namespace CPR
@@ -127,9 +133,9 @@ structure ClaimFormRecord where
 /-- r 7.2(1): proceedings have started by day `t` iff the court has issued the
 claim form, the date of issue (r 7.2(2)) being no later than `t`.
 
-Modelling choice: we identify "the court issues a claim form" with the date
-the court enters on the form (r 7.2(2)); the rule does not separately date
-the act of issue. -/
+Modelling choice: "the court issues a claim form" is identified with the
+date the court enters on the form (r 7.2(2)); the rule does not separately
+date the act of issue. -/
 abbrev ClaimFormRecord.startedBy (c : ClaimFormRecord) (t : Date) : Prop :=
   ∃ d, c.issueDateEntered = some d ∧ d.num ≤ t.num
 
@@ -226,7 +232,7 @@ theorem centre_claim_no_copy (cal : Calendar) (p : ParticularsFiling)
 /-- A notice under r 7.7(1).
 
 Modelling choice: r 7.7(2) says the specified period "must be at least 14
-days after service of the notice". We read the notice as requiring the
+days after service of the notice". The notice is read as requiring the
 claimant to act within a stated number of days after service of the notice
 (r 2.8 clear days), and r 7.7(2) as requiring that number to be at least 14.
 On this reading the last day for compliance is never earlier than the 14th
@@ -384,7 +390,7 @@ theorem ResponsePack.complete_has_aos (b : Bool) (p : ResponsePack) (h : p.compl
 /-! ## r 7.9: fixed date and other claims -/
 
 /-- r 7.9: what a practice direction may do. Structural: the practice
-directions (e.g. PD 7A) supply the content. `PD07D.underR7_9` in
+directions (e.g. PD 7D) supply the content. `PD07D.underR7_9` in
 `CPR/PD/PD07D.lean` gives the value for PD 7D. -/
 structure FixedDatePD where
   /-- (a) circumstances in which the court may give a fixed hearing date on

@@ -39,8 +39,12 @@ Part 77. The 2023–2026 amendments to Part 8 are:
   (time for evidence where jurisdiction is to be contested); r 8.5(4) words
   substituted (1.10.2025, S.I. 2025/893 r 5), which are modelled
   (`serviceStepDeadline`, `defendantEvidenceDeadline`);
-* r 8.8(2) cross-reference note now "Rule 8.1(4)" (1.10.2026, S.I. 2026/817
-  r 6), which is a note only and is modelled as one.
+* the note after r 8.8(2): "Rule 8.1(4)" substituted (1.10.2026, S.I.
+  2026/817 r 6), which is a note only and is modelled as one.
+
+The justice.gov.uk page has all of these amendments, including those of
+1 October 2025 and 1 October 2026, under the footer "Updated: Saturday,
+6 April 2024".
 
 The one difference between the two sources is r 8.9(b)(i): justice.gov.uk
 prints "rule 14.2 does apply"; legislation.gov.uk reads "rule 14.2 does not
@@ -66,6 +70,15 @@ of substance.
   claim in which the Part 8 procedure is used" (substituted with r 8.1 by
   S.I. 2022/783 r 9(1)) and "Procedure where defendant objects to use of the
   Part 8 procedure" [QA part8-contents-r8-1-r8-8]. The difference has no effect.
+* r 8.5(3), as amended by S.I. 2025/893 r 5(2)(a), ends "in which case the
+  evidence must be filed within fourteen days of filing the acknowledgment
+  of service if no such application is made". No application is mentioned
+  earlier in the paragraph; the words before are "an intention to contest
+  jurisdiction" [QA r8-5-3]. See `Jurisdiction`.
+* r 8.9(b)(i) disapplies the whole of r 14.2, which also contains the power
+  to admit by notice in writing (r 14.2(1)) and the requirement of
+  permission to amend or withdraw an admission (r 14.2(11))
+  [QA r8-9-b-i-r14-2]. See `Provision.judgmentByRequestOnAdmission`.
 -/
 
 namespace CPR
@@ -368,7 +381,22 @@ structure Agreement (max : Nat) where
 
 def Agreement.none (max : Nat) : Agreement max := ⟨0, Nat.zero_le _, false⟩
 
-/-- r 8.5(3): the defendant's position on jurisdiction. -/
+/-- r 8.5(3): the defendant's position on jurisdiction.
+
+[QA r8-5-3] r 8.5(3) reads "unless the defendant has indicated on their
+acknowledgement of service an intention to contest jurisdiction, in which
+case the evidence must be filed within fourteen days of filing the
+acknowledgment of service if no such application is made". The paragraph
+mentions no application before "such application". The application meant
+is the one under r 11(1), which r 11(4)(a) requires to be made "within 14
+days after filing an acknowledgment of service". The inserted words also
+spell "acknowledgement" where the rest of the paragraph has
+"acknowledgment", and write "fourteen" where r 8.5(5) and (9) have "14".
+justice.gov.uk has the same words.
+
+Modelling choice: "such application" is read as an application under r 11,
+and "within fourteen days of filing" as ending on the 14th day after the
+day of filing. -/
 inductive Jurisdiction
   /-- No intention to contest jurisdiction indicated on the acknowledgment. -/
   | notContested
@@ -385,7 +413,7 @@ after it where jurisdiction is contested but no application is made; plus any
 agreed extension. `none` where a jurisdiction application has been made.
 
 Modelling choice: r 8.5(3) says the evidence must be filed "when" the
-acknowledgment is filed; we read that as "on the same day". -/
+acknowledgment is filed; the model reads that as "on the same day". -/
 def defendantEvidenceDeadline (aosFiled : Date) (j : Jurisdiction) (ext : Agreement 14) :
     Option Date :=
   match j with
@@ -630,7 +658,22 @@ inductive Provision
   | r7_8AdmissionForm
   /-- Judgment by request on an admission (r 8.9(b)): r 14.2, which contains
   the request-for-judgment procedure (r 14.2(4)–(5)), "does not apply"
-  (r 8.9(b)(i)). -/
+  (r 8.9(b)(i)).
+
+  [QA r8-9-b-i-r14-2] r 8.9(b)(i) names the whole of r 14.2. Besides the
+  request-for-judgment procedure (r 14.2(4)–(9)), r 14.2 contains the power
+  to admit "by notice in writing" (r 14.2(1)), the reference to r 21.10
+  (r 14.2(10)) and "The court’s permission is required to amend or withdraw
+  an admission" (r 14.2(11)). Before Part 14 was substituted on 1 October
+  2023, r 8.9(b)(i) named rr 14.4 to 14.7, which were then the four
+  request-for-judgment rules, and the permission requirement was in
+  r 14.1(5), which r 8.9 did not disapply.
+
+  Modelling choice: this constructor stands for the request-for-judgment
+  procedure only, which is what the opening words of r 8.9(b) ("the claimant
+  may not obtain judgment by request on an admission and therefore—")
+  explain. Whether r 14.2(1), (10) and (11) apply in a Part 8 claim is not
+  modelled. -/
   | judgmentByRequestOnAdmission
   /-- Part 26 allocation (r 8.9(c)). -/
   | part26Allocation

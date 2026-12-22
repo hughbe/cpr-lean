@@ -58,6 +58,18 @@ from PD 57AD, so the references to Part 31 apply. Points in the text:
   form (para 2.20), the r 15.4(1)(b) date comes first whenever the
   acknowledgment is filed after the day of service
   (`filing_due_before_service`).
+* [QA pd57ab-para2-11] Para 2.5(c) lets a Master or a District Judge in a
+  BPD DR case manage and try, with the parties' consent, a case in "a
+  Business List, Property, Trusts and Probate List, Revenue List or
+  Intellectual Property List". Para 2.11 lets a Master or District Judge
+  hear an application to transfer a case into the scheme only "in a Business
+  List, Property, Trusts and Probate List or Intellectual Property List",
+  and its second sentence gives the power to give directions to "a judge or
+  Master" (`revenue_transfer_to_judge`).
+* [QA pd57ab-slips] Para 1.3 says "other practice Directions"; para 2.42(c)
+  says "the document agreed or ordered to be disclosed", where para
+  2.42(b)(ii) speaks of "the documents"; and the contents table gives the
+  number of the third section as "Para .3".
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). The
 "2 business days" of para 2.48(c) is a period of 5 days or less, so
@@ -186,9 +198,9 @@ def masterMayHearTransferIn : MasterList → Bool
   | .business | .propertyTrustsProbate | .intellectualProperty => true
   | _ => false
 
-/-- A Revenue List case may be tried by a Master with consent (para 2.5(c)),
-but the application to transfer it into the scheme goes to a judge
-(para 2.11). -/
+/-- [QA pd57ab-para2-11] A Revenue List case may be tried by a Master with
+consent (para 2.5(c)), but the application to transfer it into the scheme
+goes to a judge (para 2.11). -/
 theorem revenue_transfer_to_judge :
     masterMayTry .revenue true = true ∧ masterMayHearTransferIn .revenue = false := by decide
 
@@ -550,11 +562,11 @@ example : lastDayWithin ew 7 (ymd 2027 12 20) = some (ymd 2027 12 27) := by deci
 example : stsLastDayWithin ew 7 (ymd 2027 12 20) = some (ymd 2028 1 6) := by decide
 
 /-- [QA pd57ab-para2-29] Where the claim form and particulars are served on
-Monday 1 March 2027 and the acknowledgment is filed on Monday 15 March 2027,
-the defence must be filed by Monday 29 March 2027 (r 15.4(1)(b)) but need
-not be served until Monday 12 April 2027 (para 2.29). -/
-example : defenceFilingDeadline (ymd 2027 3 1) 0 = ymd 2027 3 29 ∧
-    defenceServiceDeadline (ymd 2027 3 15) 0 = ymd 2027 4 12 := by decide
+Monday 7 June 2027 and the acknowledgment is filed on Monday 21 June 2027,
+the defence must be filed by Monday 5 July 2027 (r 15.4(1)(b)) but need not
+be served until Monday 19 July 2027 (para 2.29). -/
+example : defenceFilingDeadline (ymd 2027 6 7) 0 = ymd 2027 7 5 ∧
+    defenceServiceDeadline (ymd 2027 6 21) 0 = ymd 2027 7 19 := by decide
 
 /-- Para 2.48(c): a response served on Friday 23 April 2027 must be answered
 by Tuesday 27 April 2027 (the weekend does not count). -/
@@ -577,9 +589,9 @@ example : judgmentTarget (ymd 2027 7 9) (some (ymd 2027 7 23)) = ymd 2027 9 3 :=
 
 /-- The weekdays named above. -/
 example : (ymd 2027 12 20).weekday = .monday ∧ (ymd 2027 12 27).weekday = .monday ∧
-    (ymd 2028 1 6).weekday = .thursday ∧ (ymd 2027 3 1).weekday = .monday ∧
-    (ymd 2027 3 15).weekday = .monday ∧ (ymd 2027 3 29).weekday = .monday ∧
-    (ymd 2027 4 12).weekday = .monday ∧ (ymd 2027 4 23).weekday = .friday ∧
+    (ymd 2028 1 6).weekday = .thursday ∧ (ymd 2027 6 21).weekday = .monday ∧
+    (ymd 2027 3 15).weekday = .monday ∧ (ymd 2027 7 5).weekday = .monday ∧
+    (ymd 2027 7 19).weekday = .monday ∧ (ymd 2027 4 23).weekday = .friday ∧
     (ymd 2027 4 27).weekday = .tuesday ∧ (ymd 2027 6 7).weekday = .monday ∧
     (ymd 2027 5 23).weekday = .sunday ∧ (ymd 2028 2 7).weekday = .monday ∧
     (ymd 2027 7 9).weekday = .friday ∧ (ymd 2027 7 23).weekday = .friday ∧

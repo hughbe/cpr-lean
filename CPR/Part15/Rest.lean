@@ -20,13 +20,13 @@ the Part and reuses `Part15.deadline` and `Part12.Claim`.
 | r 15.4 | Period for filing a defence | formalised in `Defence.lean` |
 | r 15.5 | Agreed extension | formalised in `Defence.lean` |
 | r 15.6 | Copy of defence served on every other party | formalised |
-| r 15.7 | Counterclaim: Part 20; one document with the defence unless good reason | formalised (Part 20 itself not modelled) |
+| r 15.7 | Counterclaim: Part 20; one document with the defence unless good reason | formalised (Part 20 is modelled in `CPR/Part20/Main.lean`) |
 | r 15.8 | Reply: filed with the directions questionnaire, served when filed; one document with defence to counterclaim | formalised |
 | r 15.9 | No statement of case after a reply without permission | formalised |
 | r 15.10 | Defence that the money has been paid: court notice, 28-day response, stay, lifting | formalised (Part 23 / Part 26 procedure not modelled) |
 | r 15.11 | Automatic stay 6 months after the defence period | formalised |
 
-Counts: 9 formalised (+2 in `Defence.lean`), 0 partial, 1 structural (r 15.2), 0 omitted.
+Counts: 8 formalised (+2 in `Defence.lean`), 0 partial, 1 structural (r 15.2), 0 omitted.
 
 ## Source check
 
@@ -206,9 +206,9 @@ theorem no_stay_within_28_days (cal : Calendar) (p : PaidDefence) (t : Date)
 /-- r 15.10(2), (5): the response must be served on the defendant when filed;
 a wish to continue engages the Part 26 procedure.
 
-Modelling choice: r 15.10(5) applies "If the claimant files notice under this
-rule that they wish the proceedings to continue" and sets no time condition
-of its own. A notice filed after the 28 days of r 15.10(3), when the claim
+Modelling choice: r 15.10(5) applies "If the claimant files a notice stating
+a wish that the proceedings should continue" and sets no time condition of
+its own. A notice filed after the 28 days of r 15.10(3), when the claim
 is already stayed, is treated here as not engaging Part 26 until the stay is
 lifted under r 15.10(4). -/
 abbrev PaidDefence.part26Engaged (cal : Calendar) (p : PaidDefence) : Prop :=

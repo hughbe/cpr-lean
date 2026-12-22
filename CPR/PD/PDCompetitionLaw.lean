@@ -46,9 +46,10 @@ as "Omitted").
 
 The rules cited (rr 23.8, 30.3, 30.5(3), 30.8, 58.1(2), 58.4(2)) are current
 on legislation.gov.uk to 14 December 2026. r 30.8(1) was amended from
-31 December 2020 by S.I. 2019/521 to remove the reference to Articles 81 and
-82 of the EC Treaty, and the text of the practice direction has no reference
-to EU law. Sections 101 and 102 of the Digital Markets, Competition and
+31 December 2020 by S.I. 2019/521, reg 9(2), which replaced its sub-paragraphs
+(a) (the Treaty articles) and (b) with the words "of Chapter I or II of
+Part I of the Competition Act 1998", and the text of the practice direction
+has no reference to EU law. Sections 101 and 102 of the Digital Markets, Competition and
 Consumers Act 2024 have been in force since 1 January 2025 (S.I. 2024/1226);
 s 102(5) defines "CMA breach decision" as para 1.2(d) says. Section 54(1) of
 the Competition Act 1998 defines "regulator". PD 57AD para 5 deals with
@@ -60,6 +61,10 @@ Initial Disclosure, as para 3.1(b) says. Points in the text:
   to be issued there (`commencedCorrectly`, `dr_competition_list_not_allowed`).
 * [QA pdcompetitionlaw-para4-3] Para 4.3 reads "must be made by letter to at
   the earliest reasonable opportunity". The addressee is missing.
+* [QA pdcompetitionlaw-slips] Para 2.3 prints "rule 58.1 (2)" with a space;
+  para 2.4(a) has a comma before "has been resolved" and para 2.4(c) has no
+  full stop; para 4.1A speaks of "oral observations" and para 4.3 of "oral
+  representations".
 * [QA pdcompetitionlaw-contents] The contents table names para 3A "Stays of
   claims made under section 101 of the 2024 Act"; the body heading reads
   "Stay of claims made under section 101 of the 2024 Act".
@@ -211,7 +216,9 @@ theorem para2_3_eq_r30_8 (c : Part30.CompetitionCase) :
   | some b => cases b <;> rfl
 
 /-- Para 2.4: the grounds on which the court may transfer proceedings, or a
-part, out of the Business and Property Division at the Rolls Building. -/
+part, out of the Business and Property Division at the Rolls Building.
+[QA pdcompetitionlaw-slips] Sub-paragraph (a) is printed with a stray comma
+and (c) without a full stop. -/
 structure TransferOut where
   /-- (a) the Chapter I or II issue has been resolved. -/
   ca98IssueResolved : Bool
@@ -401,7 +408,9 @@ abbrev breachDecisionNoticeInTime (cal : Calendar) (binding d : Date) : Prop :=
 
 /-! ## Para 4: observations by a competition authority -/
 
-/-- Para 4.1A: the observations a competition authority may make. -/
+/-- Para 4.1A: the observations a competition authority may make.
+[QA pdcompetitionlaw-slips] Para 4.1A calls the oral kind "oral
+observations" and para 4.3 "oral representations". -/
 inductive Observations
   /-- Written observations: no permission is needed (para 4.1A); notice by
   letter (para 4.2). -/

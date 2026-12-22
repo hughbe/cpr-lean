@@ -41,6 +41,12 @@ text.
   S.I. 2023/105 r 13(8)(b)(ii) substituted "they" for "he" and left the
   verb. justice.gov.uk reads "they wish" without comment. Wording only
   (`r20_11PermissionNeeded`).
+* [QA r20-9-1-note] The note after r 20.9(1) on both sites cites
+  "Rule 3.1(2)(e) and (j)" for the powers to order that part of proceedings
+  be dealt with as separate proceedings and to decide the order in which
+  issues are to be tried. S.I. 2024/839, r 5(1)(a), relettered r 3.1(2) from
+  1 October 2024, and those powers are now r 3.1(2)(f) and (k). See
+  `R20_9Decision`.
 -/
 
 namespace CPR
@@ -196,7 +202,8 @@ theorem counterclaim_without_defence (c : Date) (aos : Option Date) :
 /-- r 20.5(1)–(2): to counterclaim against a person other than the claimant,
 the defendant must apply for an order adding that person as an additional
 party; the application may be without notice unless the court directs
-otherwise. -/
+otherwise. r 20.5(1) is "Subject to rule 20.7", which governs how and when
+the counterclaim itself is made (`Kind.underR20_7`). -/
 abbrev r20_5Satisfied (additionOrderMade : Bool) : Prop := additionOrderMade = true
 
 def r20_5WithoutNoticeAllowed (courtDirectsNotice : Bool) : Bool := !courtDirectsNotice
@@ -357,7 +364,15 @@ theorem servedInTime_iff (cal : Calendar) (issued served : Date) :
 
 /-! ## r 20.9: matters relevant to separate treatment -/
 
-/-- r 20.9(1): the decisions to which r 20.9 applies. -/
+/-- r 20.9(1): the decisions to which r 20.9 applies.
+
+[QA r20-9-1-note] The note after r 20.9(1) reads "(Rule 3.1(2)(e) and (j)
+deal respectively with the court's power to order that part of proceedings be
+dealt with as separate proceedings and to decide the order in which issues
+are to be tried)". Since r 3.1(2) was relettered on 1 October 2024 those
+powers are r 3.1(2)(f) and (k); r 3.1(2)(e) is the power to hold a hearing by
+telephone and r 3.1(2)(j) the power to direct a separate trial of any issue.
+The note is a cross-reference and has no effect on the model. -/
 inductive R20_9Decision where
   | permit
   | dismiss
@@ -396,9 +411,34 @@ counterclaim or a r 20.6 claim, where the defendant to it has filed neither
 an acknowledgment of service nor a defence.
 
 Modelling choice: r 20.11(1)(a)(ii) speaks of a r 20.6 claim "against another
-defendant"; all `contributionNotice` claims are treated as excluded. -/
+defendant"; all `contributionNotice` claims are treated as excluded.
+
+Modelling choice: r 20.11(1)(b) applies where the party "fails to file an
+acknowledgment of service or defence". The words are read as a failure to
+file either document, so the rule does not apply once service has been
+acknowledged. On the other reading the rule applies whenever no defence is
+filed, including where service was acknowledged. The readings differ where
+an acknowledgment of service is filed and no defence follows
+(`r20_11_readings_differ`). -/
 abbrev r20_11Applies (k : Kind) (aosFiled defenceFiled : Bool) : Prop :=
   k.isCounterclaim = false ∧ k ≠ .contributionNotice ∧ aosFiled = false ∧ defenceFiled = false
+
+/-- r 20.11(1)(b) read as applying whenever no defence is filed, whether or
+not service was acknowledged. -/
+abbrev r20_11AppliesNoDefence (k : Kind) (defenceFiled : Bool) : Prop :=
+  k.isCounterclaim = false ∧ k ≠ .contributionNotice ∧ defenceFiled = false
+
+/-- An additional claim against a non-party who acknowledges service and
+files no defence: r 20.11 does not apply on the reading adopted, and applies
+on the other reading. -/
+theorem r20_11_readings_differ :
+    ¬ r20_11Applies .other true false ∧ r20_11AppliesNoDefence .other false := by
+  decide
+
+/-- The reading adopted is the narrower one. -/
+theorem r20_11Applies_imp_noDefence (k : Kind) (a d : Bool) (h : r20_11Applies k a d) :
+    r20_11AppliesNoDefence k d :=
+  ⟨h.1, h.2.1, h.2.2.2⟩
 
 /-- r 20.11(2)(b)–(3): the additional claimant, having had default judgment
 under Part 12 entered against them, may enter judgment on the additional

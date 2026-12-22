@@ -20,8 +20,8 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/33>
 | r 33.8 | Evidence of consent of trustee to act | formalised |
 | r 33.9 | Human Rights (Article 5 judicial-act claims) | formalised (scope; the court is not bound by the earlier finding) |
 
-Counts: formalised 9, partial 0, structural 0, omitted 0. The page has no
-rule on convictions or other matters beyond r 33.9.
+Counts: formalised 9, partial 0, structural 0, omitted 0. Part 33 ends at
+r 33.9.
 
 Section 2 of the Civil Evidence Act 1995 is not itself formalised. By
 s 2(4) of that Act, failure to comply with the notice requirement does not
@@ -40,8 +40,17 @@ The legislation.gov.uk text,
 <https://www.legislation.gov.uk/uksi/1998/3132/part/33>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 33).
-There are no differences of substance; rr 33.1–33.9, including r 33.3(aa)
-and r 33.9, are as on the page.
+rr 33.1–33.9, including r 33.3(aa) and r 33.9, are on both sites.
+Differences on justice.gov.uk:
+
+* [QA r33-2-1-justice] r 33.2(1) ends "that party complies with section
+  2(1)(a) of the Civil Evidence Act 1995 by serving a witness statement on
+  the other parties in accordance with the court's order". justice.gov.uk
+  omits "by" ("... Civil Evidence Act 1995 serving a witness statement
+  ..."). r 33.2(3) has "by serving a notice" on both sites. The model
+  follows legislation.gov.uk (`complies`).
+* [QA b3-part33] justice.gov.uk prints its footnote numbers against the
+  years of the Acts ("19951", "19723").
 
 ## Points in the official text
 
@@ -64,8 +73,7 @@ def doneBy (o : Option Date) (t : Date) : Bool := o.any (·.num ≤ t.num)
 
 /-- A statement tendered in evidence. -/
 structure Statement where
-  /-- It was made by a person while giving oral evidence in the present
-  proceedings. -/
+  /-- It was made by a person while giving oral evidence in proceedings. -/
   madeWhileGivingOralEvidence : Bool
   /-- It is tendered as evidence of the matters stated. -/
   tenderedForTruth : Bool
@@ -73,8 +81,9 @@ structure Statement where
   degree : Nat
   deriving DecidableEq, Repr
 
-/-- r 33.1(a): hearsay is a statement not made while giving oral evidence in
-the proceedings, tendered as evidence of the matters stated. -/
+/-- r 33.1(a): hearsay is "a statement, made otherwise than by a person
+while giving oral evidence in proceedings, which is tendered as evidence of
+the matters stated". -/
 abbrev Statement.isHearsay (s : Statement) : Prop :=
   s.madeWhileGivingOralEvidence = false ∧ s.tenderedForTruth = true
 
@@ -155,9 +164,13 @@ structure HearsayCompliance where
 /-- r 33.2: the duty under s 2(1)(a) CEA 1995 is complied with.
 `wsDeadline` is the latest date for serving witness statements.
 
+[QA r33-2-1-justice] justice.gov.uk prints r 33.2(1) without the word "by"
+before "serving a witness statement". The model follows legislation.gov.uk.
+
 Modelling choice: r 33.2(4)(a) speaks of "the notice", so it is read as
 applying only to the r 33.2(3) notice; under r 33.2(1) the timing is that of
-the court's order for witness statements. Where there are no witness
+the court's order for witness statements. r 33.2(4)(b) (a copy of a
+document on request) is applied in the same cases. Where there are no witness
 statements (`wsDeadline = none`), r 33.2(4)(a) cannot be met by date and the
 model treats the time requirement as not satisfied: the court must fix one. -/
 abbrev complies (r : Route) (c : HearsayCompliance) (wsDeadline : Option Date) : Prop :=

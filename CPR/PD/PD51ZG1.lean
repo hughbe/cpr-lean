@@ -45,8 +45,13 @@ legislation.gov.uk to 14 December 2026. Points in the text:
   7 days before any pre-trial review" (`updatedBudgetLiteral`). The intended
   reading appears to be 7 days before any pre-trial review
   (`updatedBudgetIntended`). For a trial on Monday 1 November 2027 with a
-  pre-trial review on Monday 4 October 2027 the two readings give 28 August
+  pre-trial review on Monday 4 October 2027 the two readings give 29 August
   and 26 September 2027 (`para9b_readings_differ`).
+
+r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). The
+periods of 21, 7 and 28 days before an event are counted in clear days
+(r 2.8(2)–(3)). The last day for a step that must be taken no later than 28
+days before an event is therefore the 29th day before the event.
 -/
 
 namespace CPR
@@ -104,6 +109,9 @@ structure Claim where
   /-- Para 5: the parties cannot agree whether the value is £1 million or
   more. -/
   valueDisputed : Bool
+  /-- Para 5: the court has ordered that the claim is not to be treated as
+  having a value of £1 million or more. -/
+  courtOrderedOtherwiseOnValue : Bool
 
 /-- Para 3(a): a relevant claim: a Part 7 multi-track claim to which
 Section II of Part 3 and PD 3D apply, proceeding in a pilot venue, issued in
@@ -141,17 +149,45 @@ inductive Precedent
 /-- £1 million, in pounds. -/
 def oneMillion : Nat := 1000000
 
-/-- Para 5: whether the claim is treated as having a value of £1 million or
-more.
+/-- Para 5: the claim contains no statement of value, seeks only
+non-monetary relief, or the parties cannot agree whether its value is
+£1 million or more.
 
 Modelling choice: a claim "contains ... no statement of value" when the
 claim form states no sum and no value (`unquantified none`). -/
-def Claim.millionPlus (c : Claim) : Bool :=
+def Claim.para5Applies (c : Claim) : Bool :=
   c.nonMonetaryOnly || c.valueDisputed ||
     match c.cm.value with
-    | .quantified p => decide (oneMillion ≤ p)
     | .unquantified none => true
-    | .unquantified (some p) => decide (oneMillion ≤ p)
+    | _ => false
+
+/-- The value stated in the claim is £1 million or more. -/
+def Claim.statedMillionPlus (c : Claim) : Bool :=
+  match c.cm.value with
+  | .quantified p => decide (oneMillion ≤ p)
+  | .unquantified none => false
+  | .unquantified (some p) => decide (oneMillion ≤ p)
+
+/-- Para 5: whether the claim is treated as having a value of £1 million or
+more. A claim within para 5 is so treated "unless the court orders
+otherwise".
+
+Modelling choice: where the court orders otherwise, the claim is treated by
+its stated value, and as under £1 million if it states none. -/
+def Claim.millionPlus (c : Claim) : Bool :=
+  (c.para5Applies && !c.courtOrderedOtherwiseOnValue) || c.statedMillionPlus
+
+/-- Para 5: a claim for non-monetary relief only is treated as worth
+£1 million or more unless the court orders otherwise. -/
+theorem non_monetary_million_plus (c : Claim) (h : c.nonMonetaryOnly = true)
+    (ho : c.courtOrderedOtherwiseOnValue = false) : c.millionPlus = true := by
+  simp [Claim.millionPlus, Claim.para5Applies, h, ho]
+
+/-- Where the court orders otherwise under para 5 and the stated value is
+under £1 million, the claim is in the lower band of para 7. -/
+theorem ordered_otherwise_lower_band (c : Claim) (ho : c.courtOrderedOtherwiseOnValue = true)
+    (hs : c.statedMillionPlus = false) : c.millionPlus = false := by
+  simp [Claim.millionPlus, ho, hs]
 
 /-! ## Para 4: simplified costs budgets -/
 
@@ -257,9 +293,9 @@ def pilot (made : Date) : Part51.TemporaryPD Venue Provision where
   courts := Venue.inPilot
   provides := provides
 
-/-- r 3.14 (budget treated as court fees only) does not apply to a relevant
-claim in a pilot venue during the period; para 10 replaces it with a
-discretion. -/
+/-- r 3.14 (budget treated as court fees only) does not apply to a claim in a
+pilot venue issued on 5 January 2026, a day in the issue period; para 10
+replaces it with a discretion. -/
 example : (pilot (ymd 2025 3 1)).effectOn (ymd 2026 1 5) .businessAndPropertyCourts .r3_14 =
     .disapplied := by decide
 /-- Outside the pilot venues the Part 3 rules apply unchanged. -/
@@ -285,20 +321,24 @@ def updatedBudgetIntended (cal : Calendar) (trial window ptr : Option Date) : Op
 
 /-- Para 9(b), literal reading [QA pd51zg1-para9-b]: limb (iii) read with the
 opening words gives 28 days before the day 7 days before the pre-trial
-review. -/
+review.
+
+Modelling choice: "7 days before any pre-trial review" names a day, the
+seventh day before the review, and the period of 28 days is counted back
+from that day in clear days. -/
 def updatedBudgetLiteral (cal : Calendar) (trial window ptr : Option Date) : Option Date :=
   earliest ([trial.bind (lastDayBefore cal 28), window.bind (lastDayBefore cal 28),
-    (ptr.bind (lastDayBefore cal 7)).bind (lastDayBefore cal 28)].filterMap id)
+    (ptr.map (· - 7)).bind (lastDayBefore cal 28)].filterMap id)
 
 /-- [QA pd51zg1-para9-b] Trial on Monday 1 November 2027 and pre-trial review
 on Monday 4 October 2027: the intended reading gives Sunday 26 September
-2027 (at least 7 days before the review); the literal reading gives Saturday
-28 August 2027. -/
+2027 (at least 7 days before the review); the literal reading gives Sunday
+29 August 2027 (at least 28 days before Monday 27 September). -/
 theorem para9b_readings_differ :
     updatedBudgetIntended ew (some (ymd 2027 11 1)) none (some (ymd 2027 10 4)) =
         some (ymd 2027 9 26) ∧
       updatedBudgetLiteral ew (some (ymd 2027 11 1)) none (some (ymd 2027 10 4)) =
-        some (ymd 2027 8 28) := by decide
+        some (ymd 2027 8 29) := by decide
 
 /-- Without a pre-trial review the readings agree: 28 days before trial. -/
 example : updatedBudgetIntended ew (some (ymd 2027 11 1)) none none = some (ymd 2027 10 3) := by
@@ -321,7 +361,8 @@ theorem r3_14_disapplied (made : Date) :
 /-! ## Weekdays named above -/
 
 example : (ymd 2027 11 1).weekday = .monday ∧ (ymd 2027 10 4).weekday = .monday ∧
-    (ymd 2027 9 26).weekday = .sunday ∧ (ymd 2027 8 28).weekday = .saturday ∧
+    (ymd 2027 9 26).weekday = .sunday ∧ (ymd 2027 8 29).weekday = .sunday ∧
+    (ymd 2027 9 27).weekday = .monday ∧
     (ymd 2027 6 7).weekday = .monday ∧ (ymd 2027 7 12).weekday = .monday := by decide
 
 end PD51ZG1

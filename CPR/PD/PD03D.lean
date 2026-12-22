@@ -37,6 +37,20 @@ Rules cited: Section II of Part 3, rr 3.13(2), 3.15(5), 3.15A and
 truth for a costs budget). All are current on legislation.gov.uk and on
 the PD 22 page.
 
+* [QA pd03d-table-amendments] In the table after para 10, the row for the
+  "Issue/statements of case" phase lists "Amendments to statements of case"
+  as the last item of the "Includes" column, and its "Does NOT include"
+  column is empty. Para 9 gives "applications to amend" as an example of a
+  contingent cost, which is outside the main phases (`Item.phase`,
+  `amendment_and_application_part_company`).
+* [QA pd03d-slips] Para 1 reads "disapply cost management"; rr 3.12 to 3.18
+  and the heading of the practice direction say "costs management". Para
+  3(a) reads "Both are annexed, to this practice direction", with a comma
+  after "annexed". Para 10(a) reads "in exceptional circumstance".
+* [QA pd03d-contents] The contents table gives the first heading as
+  "Production of costs budget"; the body heading is "A. Production of Costs
+  Budgets". The body headings carry the letters A to G, which the contents
+  table does not show.
 * [QA pd03d-justice-url] The page's address reads
   `.../part03/practice-direction-3e-costs-management`, while the practice
   direction is numbered 3D in its heading. The costs capping practice
@@ -54,8 +68,8 @@ open Part03.CostsManagement
 
 /-- Para 1: where the claimant's remaining life expectancy is 5 years or
 less, the court will ordinarily disapply costs management under Section II
-of Part 3. `years` is the remaining life expectancy in whole years, if
-limited. -/
+of Part 3. `lifeExpectancyYears` is the remaining life expectancy in whole
+years, if limited. [QA pd03d-slips] Para 1 prints "cost management". -/
 def ordinarilyDisapply (lifeExpectancyYears : Option Nat) : Bool :=
   match lifeExpectancyYears with
   | some y => decide (y ≤ 5)
@@ -179,25 +193,28 @@ def Phase.all : List Phase :=
 
 theorem Phase.mem_all (p : Phase) : p ∈ Phase.all := by cases p <;> decide
 
-/-- Items of work whose phase the para 6 table settles through its "Does NOT
-include" column or a note. -/
+/-- Items of work whose phase is settled by the para 6 table (its "Includes"
+or "Does NOT include" column, or a note) or by para 9. -/
 inductive Item
   /-- Preparation of the costs budget for the first CMC (para 8). -/
   | budgetPreparation
-  /-- Amendments to statements of case (excluded from the issue and
-  statements of case phase; para 9 gives applications to amend as an
-  example of a contingent cost). -/
+  /-- Amendments to statements of case. The table lists them in the
+  "Includes" column of the "Issue/statements of case" row
+  ([QA pd03d-table-amendments]). -/
   | amendments
   /-- Arranging for witnesses or experts to attend trial. -/
   | arrangingAttendance
-  /-- Obtaining permission to adduce expert evidence. -/
+  /-- Obtaining permission to adduce expert evidence. The table says
+  "include in CMC or a separate application"; `Item.phase` gives the CMC
+  phase. -/
   | expertPermission
   /-- Counsel's brief fee for trial. -/
   | briefFee
   /-- Assembling or copying bundles (not fee earners' work). -/
   | copyingBundles
-  /-- Preliminary issues, amendment applications, third-party disclosure,
-  meaning applications in libel cases (para 9 examples). -/
+  /-- The trial of preliminary issues, applications to amend, applications
+  for disclosure against third parties, applications about meaning in libel
+  cases (the para 9 examples). -/
   | contingentApplication
   deriving DecidableEq, Repr
 
@@ -205,7 +222,7 @@ inductive Item
 is not claimed in any phase. -/
 def Item.phase : Item → Option Phase
   | .budgetPreparation => none
-  | .amendments => some .contingent
+  | .amendments => some .issueStatementsOfCase
   | .arrangingAttendance => some .trialPreparation
   | .expertPermission => some .cmc
   | .briefFee => some .trialPreparation
@@ -221,12 +238,25 @@ def para8Figures (totalPence : Nat) : Nat × Nat :=
 
 theorem budget_not_in_any_phase : Item.budgetPreparation.phase = none := rfl
 
+/-- [QA pd03d-table-amendments] The table puts amendments to statements of
+case in the "Issue/statements of case" phase, while para 9 puts an
+application to amend in the contingent cost sections. The two items fall in
+different parts of the budget. -/
+theorem amendment_and_application_part_company :
+    Item.amendments.phase = some .issueStatementsOfCase ∧
+      Item.contingentApplication.phase = some .contingent ∧
+      Item.amendments.phase ≠ Item.contingentApplication.phase := by decide
+
 /-- For incurred and budgeted costs of £400,000, the para 8 figures are
 £4,000 and £8,000. -/
 example : para8Figures 40000000 = (400000, 800000) := by decide
 
 /-- Para 9: a cost goes in the budget only if it is more likely than not to
-be incurred; a disputed cost goes in its phase, marked as disputed. -/
+be incurred; a disputed cost goes in its phase, "if necessary marked as
+disputed".
+
+Modelling choice: "if necessary" is read as requiring the mark whenever
+the cost is disputed. -/
 structure Cost where
   moreLikelyThanNot : Bool
   disputed : Bool

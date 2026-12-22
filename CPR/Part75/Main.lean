@@ -42,8 +42,8 @@ General Provisions) (England) Regulations 2022 (S.I. 2022/71). As at
   a county court order if the charge certificate is unpaid "within the
   period of 14 days beginning with" its service;
 * reg 23(1)(c): a witness statement served "before the end of" 21 days
-  "beginning with the date on which notice of the county court's order is
-  served", or such longer period as is allowed under reg 23(4);
+  "beginning with the date on which notice of the county court’s order is
+  served on P", or such longer period as is allowed under reg 23(4);
 * reg 23(3)–(4): a district judge may allow a longer period where it would be
   unreasonable to insist on the 21 days (the "out of time" application);
 * reg 23(5)(a): the order is then deemed revoked.
@@ -69,6 +69,9 @@ The period length is a parameter (default 21) because other specified debts
   return of the warrant of control", not the defined expression "no relevant
   return to the warrant" (r 75.1(2)(b)) (`WarrantOutcome.noRelevantReturn`,
   `PerOrderCertification`, `EnforcementApplication`).
+* r 75.1(2)(b) [QA r75-1-2-b]: limb (i) names "the defendant" where the
+  rest of the Part says "the respondent", and limb (ii) still says "goods
+  seized" (`WarrantOutcome`).
 * r 75.9(3)(d) [QA r75-9-3-d]: "certify that the period required before
   making the application has expired", a period that neither Part 75 nor
   Practice Direction 75 prescribes (`PerOrderCertification`,
@@ -83,7 +86,13 @@ open Date Calendar Part02
 /-! ## r 75.1: scope and interpretation -/
 
 /-- r 75.1(2)(b): the three ways there can be "no relevant return to the
-warrant". -/
+warrant".
+
+[QA r75-1-2-b] Limb (i) speaks of "premises occupied by the defendant",
+where the rest of the Part calls that person "the respondent" (r 75.1(2)(f)),
+and limb (ii) of "goods seized", although S.I. 2026/817 r 25(2)(a)(i)
+replaced "seize" with "take control of" in limb (i). Modelling choice: "the
+defendant" is read as the respondent and "seized" as taken into control. -/
 structure WarrantOutcome where
   /-- (i) the enforcement agent could not take control of goods because
   access was denied, or the goods had been removed. -/
@@ -221,8 +230,11 @@ structure OrderForRecovery where
 abbrev OrderForRecovery.wellFormed (o : OrderForRecovery) : Prop :=
   o.complianceDate.isSome = true ∧ o.formAttached = true
 
-/-- r 75.3(5): the order (with the form) must be served under Part 6 within
-15 days of registration. -/
+/-- r 75.3(5): the order (with the form) must be served under Part 6 "within
+15 days of the date on which the request is registered by the court".
+
+Modelling choice: "within 15 days of" is read as "within 15 days after", so
+the last day is the 15th day after the day of registration. -/
 abbrev orderServedInTime (cal : Calendar) (registered served : Date) : Prop :=
   withinDaysAfter cal 15 registered served
 
@@ -240,6 +252,15 @@ def electronicDeliverySuffices (isRequest : Bool) : Bool := !isRequest
 
 /-- r 75.4(2): information about several cases may be combined. -/
 def mayCombineCases : Bool := true
+
+/-- r 75.4(3): a requirement to produce a document is satisfied by the
+original or by "a copy of the document … produced from computer records". -/
+def productionSatisfied (originalProduced copyFromComputerRecords : Bool) : Bool :=
+  originalProduced || copyFromComputerRecords
+
+/-- r 75.4(3): a copy produced from computer records is enough. -/
+theorem computer_copy_suffices (o : Bool) : productionSatisfied o true = true := by
+  cases o <;> rfl
 
 /-! ## r 75.5 and r 75.5A: court officers and review -/
 

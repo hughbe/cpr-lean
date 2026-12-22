@@ -23,8 +23,14 @@ Counts: 5 formalised, 0 partial, 0 structural, 0 omitted.
 
 ## Source check
 
-The practice direction cites no rule of the CPR. No point in the text needs
-to go to the Committee.
+The practice direction cites no rule of the CPR. Points in the text:
+
+* [QA pd49g-para1-1-3] Para 1.1(3)(b)(ii) ends with a full stop, although the
+  list of definitions continues with sub-paragraphs (4) and (5); the other
+  definitions end with a semicolon (`ResponsibleAdult`).
+* [QA pd49g-justice-banner] The justice.gov.uk page still carries the line
+  "PLEASE NOTE THIS PRACTICE DIRECTION COMES INTO FORCE ON 1 OCTOBER 2023"
+  under its heading.
 -/
 
 namespace CPR

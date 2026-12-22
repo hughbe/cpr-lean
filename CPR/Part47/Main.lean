@@ -1,14 +1,16 @@
 import CPR.Part02.Time
 
 /-!
-# CPR Part 47: Procedure for assessment of costs and default provisions
+# CPR Part 47: Procedure for detailed assessment of costs and default provisions
 
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/47>
 (the definitive text, up to date to 11 Dec 2026), compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-47-procedure-for-detailed-assessment>
-(page "Updated: Wednesday, 6 April 2022"). The page's own title is "Procedure
-for Assessment of Costs and Default Provisions"; the contents list and
-Practice Direction 47 say "Detailed Assessment".
+(page "Updated: Wednesday, 6 April 2022"). legislation.gov.uk heads the Part
+"PROCEDURE FOR DETAILED ASSESSMENT OF COSTS AND DEFAULT PROVISIONS", and
+Practice Direction 47 has the same title. The justice.gov.uk page is headed
+"PART 47 – PROCEDURE FOR ASSESSMENT OF COSTS AND DEFAULT PROVISIONS", without
+"DETAILED" [QA part47-heading].
 
 The Part is in three files, each of which type-checks on its own:
 * `CPR/Part47/Main.lean` (this file): rr 47.1–47.14 — the timetable for
@@ -86,8 +88,19 @@ amendment to Part 47 shown is S.I. 2022/101 r 14 (r 47.3(1)(b)(ii),
 6 April 2022), already reflected on the justice.gov.uk page. Differences
 from justice.gov.uk:
 
+* Part heading: legislation.gov.uk reads "PROCEDURE FOR DETAILED ASSESSMENT
+  OF COSTS AND DEFAULT PROVISIONS" (Part substituted by S.I. 2013/262, in
+  force 1 April 2013); the justice.gov.uk page heading and browser title omit
+  "DETAILED" [QA part47-heading].
 * r 47.6(1)(c): truncated on justice.gov.uk; full text on legislation.gov.uk
   (see above), which the model follows [QA r47-6-1-c].
+* r 47.8(3)(b): both sites read "later than the period specified in rule
+  47.7". r 47.8(1) covers a period specified "(a) in rule 47.7; or (b) by any
+  direction of the court", and r 47.14(4)(b) reads "later than the period
+  specified in paragraph (1)" [QA r47-8-3-b]; see
+  `Timetable.commencementDelay`.
+* r 47.15(2): both sites read "as modified by paragraph 14 Practice
+  Direction 47", without "of" [QA r47-15-2]; see `Provisional.lean`.
 * r 47.18(5): both sites read "Where paragraph (3) does not apply", which
   leaves without a procedure the case where notice of the client's interest
   has been given but there is no paragraph (4) certificate [QA r47-18-5]; see
@@ -464,8 +477,8 @@ for a step (commencing, r 47.8; requesting a hearing, r 47.14), *either*
 the paying party applies for an order requiring the step within a time the
 court fixes, and the court may direct that unless it is taken all or part of
 the costs will be disallowed (r 47.8(1)–(2), r 47.14(2)–(3)); *or*, if no
-application is made and the step is taken late, the court may disallow all or
-part of the interest on the costs (Judgments Act 1838 s 17 or County Courts
+such application is made and the step is taken late, the court may disallow
+all or part of the interest on the costs (Judgments Act 1838 s 17 or County Courts
 Act 1984 s 74), but impose no other sanction except under r 44.11
 (r 47.8(3), r 47.14(4)).
 -/
@@ -514,11 +527,15 @@ def DelayCase.applicationMade (c : DelayCase) : Bool :=
 * Costs: on a proper application the court made an unless direction and the
   receiving party did not take the step within the time it fixed
   (r 47.8(2), r 47.14(3)).
-* Interest: no application was made and the step was taken late
-  (r 47.8(3), r 47.14(4)). -/
+* Interest: the paying party "has not made an application in accordance
+  with" r 47.8(1) / r 47.14(2) and the step was taken late (r 47.8(3),
+  r 47.14(4)). An application recorded in `application` that was made
+  before the period ended, or after the step had been taken, is not one under
+  those paragraphs (`applicationMade` is false) and does not remove the
+  interest sanction. -/
 def DelayCase.mayImpose (c : DelayCase) : Sanction → Bool
   | .disallowCosts => c.applicationMade && c.unlessDeadline.any (fun u => c.notTakenBy u)
-  | .disallowInterest => c.application.isNone && c.takenLate
+  | .disallowInterest => !c.applicationMade && c.takenLate
 
 /-- **r 47.8 / r 47.14**: a receiving party who takes the step in time
 faces neither delay sanction. -/
@@ -549,13 +566,26 @@ theorem DelayCase.no_application_no_costs_sanction (c : DelayCase) (h : c.applic
     c.mayImpose .disallowCosts = false := by
   simp [mayImpose, applicationMade, h]
 
-/-- **r 47.8(3)(a) / r 47.14(4)(a)**: a paying party who applies for an
-unless order gives up the interest sanction. -/
-theorem DelayCase.application_excludes_interest_sanction (c : DelayCase) (h : c.application ≠ none) :
-    c.mayImpose .disallowInterest = false := by
-  cases happ : c.application with
-  | none => exact absurd happ h
-  | some _ => simp [mayImpose, happ]
+/-- **r 47.8(3)(a) / r 47.14(4)(a)**: a paying party who makes an
+application in accordance with r 47.8(1) / r 47.14(2) gives up the interest
+sanction. -/
+theorem DelayCase.application_excludes_interest_sanction (c : DelayCase)
+    (h : c.applicationMade = true) : c.mayImpose .disallowInterest = false := by
+  simp [mayImpose, h]
+
+/-- **r 47.8(3) / r 47.14(4)**: the interest sanction is available exactly
+when the step was taken late and no application was made in accordance with
+r 47.8(1) / r 47.14(2). -/
+theorem DelayCase.interest_sanction_iff (c : DelayCase) :
+    c.mayImpose .disallowInterest = true ↔ c.applicationMade = false ∧ c.takenLate = true := by
+  simp [mayImpose]
+
+/-- **r 47.8 / r 47.14**: the two sanctions are alternatives. A case in which
+the costs may be disallowed is never one in which the interest may be. -/
+theorem DelayCase.costs_excludes_interest (c : DelayCase)
+    (h : c.mayImpose .disallowCosts = true) : c.mayImpose .disallowInterest = false := by
+  simp only [mayImpose, Bool.and_eq_true] at h
+  exact c.application_excludes_interest_sanction h.1
 
 /-- **r 47.8(2) / r 47.14(3)**: if the receiving party takes the step within
 the time fixed by the unless direction, the costs cannot be disallowed. -/
@@ -566,10 +596,35 @@ theorem DelayCase.complied_no_disallowance (c : DelayCase) (t u : Date)
     Bool.and_eq_false_iff, decide_eq_false_iff_not]
   right; omega
 
-/-- The r 47.8 delay case for commencement, from a timetable. -/
+/-- The r 47.8 delay case for commencement, from a timetable.
+
+Modelling choice: r 47.8(1) lets the paying party apply where the receiving
+party fails to commence within the period specified "(a) in rule 47.7; or (b)
+by any direction of the court". r 47.8(3)(b) allows the interest sanction
+where the receiving party commences "later than the period specified in rule
+47.7" and does not mention a direction [QA r47-8-3-b]. r 47.14(4)(b), the
+matching provision for hearing requests, reads "later than the period
+specified in paragraph (1)", and r 47.14(1) covers both periods. The model
+measures lateness for both sanctions against `commencementDeadline`, which is
+the directed period where there is one.
+`Timetable.commencedLaterThanRule47_7` gives r 47.8(3)(b) as written. -/
 def Timetable.commencementDelay (t : Timetable) (commenced application unlessBy : Option Date) :
     DelayCase :=
   ⟨t.commencementDeadline, commenced, application, unlessBy⟩
+
+/-- r 47.8(3)(b) as written: the receiving party commenced "later than the
+period specified in rule 47.7", whatever period the court directed. -/
+def Timetable.commencedLaterThanRule47_7 (t : Timetable) (commenced : Date) : Bool :=
+  decide (t.source.periodEnd.num < commenced.num)
+
+/-- **r 47.8(3)(b)**: where the court has given no direction about the
+period, the model's test of lateness is the test in the rule as written. -/
+theorem Timetable.takenLate_eq_of_no_direction (t : Timetable) (h : t.directedEnd = none)
+    (commenced : Date) (application unlessBy : Option Date) :
+    (t.commencementDelay (some commenced) application unlessBy).takenLate
+      = t.commencedLaterThanRule47_7 commenced := by
+  simp [commencementDelay, DelayCase.takenLate, commencementDeadline, h,
+    commencedLaterThanRule47_7]
 
 /-- The timetable after a judgment on Monday 15 January 2024. -/
 def jan2024 : Timetable := ⟨.judgment (Date.ofYMD 2024 1 15) none, none⟩
@@ -587,6 +642,61 @@ example : (jan2024.commencementDelay
 disallowance, and the receiving party has still not commenced. -/
 example : (jan2024.commencementDelay
       none (some (Date.ofYMD 2024 6 3)) (some (Date.ofYMD 2024 7 1))).mayImpose .disallowCosts = true := by decide
+
+/-- Dated example (r 47.8(3)(a)). Same judgment; the receiving party commences
+late, on 1 August 2024, and the paying party issues an application on
+5 August 2024. The receiving party had by then commenced, so the application
+is not one "in accordance with paragraph (1)" and the interest sanction
+remains available. The costs sanction is not available. -/
+example : (jan2024.commencementDelay
+      (some (Date.ofYMD 2024 8 1)) (some (Date.ofYMD 2024 8 5)) none).applicationMade = false := by
+  decide
+example : (jan2024.commencementDelay
+      (some (Date.ofYMD 2024 8 1)) (some (Date.ofYMD 2024 8 5)) none).mayImpose .disallowInterest
+    = true := by decide
+example : (jan2024.commencementDelay
+      (some (Date.ofYMD 2024 8 1)) (some (Date.ofYMD 2024 8 5)) none).mayImpose .disallowCosts
+    = false := by decide
+
+/-- Dated example (r 47.8(1)–(3)). Same judgment; the paying party applies on
+3 June 2024, the court orders commencement by 1 July 2024, and the receiving
+party commences on 24 June 2024. The application was made in accordance with
+paragraph (1), so the interest sanction is not available, and the costs
+sanction is not available because the order was complied with. -/
+example : (jan2024.commencementDelay (some (Date.ofYMD 2024 6 24)) (some (Date.ofYMD 2024 6 3))
+      (some (Date.ofYMD 2024 7 1))).mayImpose .disallowInterest = false := by decide
+example : (jan2024.commencementDelay (some (Date.ofYMD 2024 6 24)) (some (Date.ofYMD 2024 6 3))
+      (some (Date.ofYMD 2024 7 1))).mayImpose .disallowCosts = false := by decide
+
+/-- The timetable after a judgment on Monday 15 January 2024 where the court
+directed commencement by Friday 15 March 2024. The r 47.7 period ends on
+15 April 2024. -/
+def jan2024Shortened : Timetable :=
+  ⟨.judgment (Date.ofYMD 2024 1 15) none, some (Date.ofYMD 2024 3 15)⟩
+
+/-- Dated example (r 47.8(3)(b), [QA r47-8-3-b]). The receiving party
+commences on 2 April 2024, after the directed period and within the r 47.7
+period; the paying party has not applied. The model, which measures lateness
+against the directed period, allows the interest sanction. Under r 47.8(3)(b)
+as written the receiving party did not commence "later than the period
+specified in rule 47.7", so the interest sanction is not available. -/
+example : (jan2024Shortened.commencementDelay
+      (some (Date.ofYMD 2024 4 2)) none none).mayImpose .disallowInterest = true := by decide
+example : jan2024Shortened.commencedLaterThanRule47_7 (Date.ofYMD 2024 4 2) = false := by decide
+
+/-- The same judgment where the court directed commencement by Monday
+15 July 2024. -/
+def jan2024Extended : Timetable :=
+  ⟨.judgment (Date.ofYMD 2024 1 15) none, some (Date.ofYMD 2024 7 15)⟩
+
+/-- Dated example (r 47.8(3)(b), [QA r47-8-3-b]). The receiving party
+commences on 1 July 2024, within the directed period. In the model no
+sanction is available. Under r 47.8(3)(b) as written the receiving party
+commenced "later than the period specified in rule 47.7", which ended on
+15 April 2024. -/
+example : (jan2024Extended.commencementDelay
+      (some (Date.ofYMD 2024 7 1)) none none).mayImpose .disallowInterest = false := by decide
+example : jan2024Extended.commencedLaterThanRule47_7 (Date.ofYMD 2024 7 1) = true := by decide
 
 /-- r 47.8(4)–(5): where the costs are payable out of the Community Legal
 Service Fund or by the Lord Chancellor under LASPO Part 1, r 47.8 applies with

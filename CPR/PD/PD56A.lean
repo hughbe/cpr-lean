@@ -26,13 +26,15 @@ Counts: 5 formalised, 0 partial, 0 structural, 0 omitted.
 
 The rules cited (r 56.5, Section III of Part 56, Part 7) exist and say what
 the practice direction attributes to them, on legislation.gov.uk to
-14 December 2026. Point in the text:
+14 December 2026. Points in the text:
 
 * [QA pd56a-para3-1-4-13] Para 3.1(a) is printed "(a )the dwelling", and
   para 4.13(a) "(a)t he amount": a space is out of place in each.
+* [QA pd56a-para2] Para 2.2 says "the county court" where para 2.3 says
+  "the County Court", and para 2.1(3) says "as part of substantive claim",
+  without "the".
 
-Para 2.2 says "the county court" where para 2.3 says "the County Court";
-para 2.6 refers to a Property, Trusts and Probate List of the Business and
+Para 2.6 refers to a Property, Trusts and Probate List of the Business and
 Property Division, the Division created on 1 October 2026 (Part 57A).
 -/
 
@@ -215,7 +217,8 @@ def meetsPara4 (a : Application) (supplied : List Requirement) : Bool :=
 
 /-- Paras 4.7, 4.9 and 4.13: the claims that should normally be started
 under Part 7 (a claim under s 208 only where it is not made in the original
-proceedings). The rest follow r 56.6 and Part 8 as Part 56 provides. -/
+proceedings). Paras 4.1–4.15 name no procedure for the other
+applications. -/
 def normallyPart7 (a : Application) (s208InOriginalProceedings : Bool) : Bool :=
   match a with
   | .s87 => true

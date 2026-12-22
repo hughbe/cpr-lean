@@ -18,7 +18,11 @@ word-for-word the same on both sites; the only differences are cosmetic:
   (e.g. "Act 20071", "Schedule 125for" in r 84.13(1)); legislation.gov.uk
   has none, and has "Schedule 12 for". The r 84.18 heading reads "section 64
   of the 2007Act" (no space) on legislation.gov.uk, as in S.I. 2014/482 as
-  made; justice.gov.uk "2007 Act".
+  made; justice.gov.uk "2007 Act". justice.gov.uk also prints "(a)there"
+  and "(b)a party" in r 84.16(1), and its footnote to r 84.13(1) cites
+  "Schedule 19, paragraph 52(1)(b) and (2)" of the Crime and Courts Act
+  2013 where its footnote to r 84.2(b) cites "Schedule 9, Part 3,
+  paragraph 52(1)(b) and (2)".
 * [QA part84-contents-section-iv] legislation.gov.uk's contents table ends
   at the r 84.16 entry: Section IV (rr 84.17–84.20, inserted by S.I.
   2014/482 r 4) is in the body but not the table; justice.gov.uk's table

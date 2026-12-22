@@ -111,10 +111,27 @@ justice.gov.uk page (updated 1 October 2023, but carrying the
 * r 52.12(2) "Except where rule 62.10A(3) applies" (words substituted
   1.10.2026 by S.I. 2026/817, r 11(3)) and r 52.12(3) as amended by
   S.I. 2025/893 (1.10.2025): same on both sites; no effect on the model.
+* Contents table [QA part52-contents]: on both sites the table has no entry
+  for r 52.19A, its entry for r 52.19 reads "Orders to limit recoverable
+  costs of an appeal" (the heading is "Orders to limit the recoverable costs
+  of an appeal – general"), and its entries for rr 52.4 and 52.5 read
+  "Determination of application for …" (the headings read "Determination of
+  applications for …"). S.I. 2017/95, r 9, which amended the heading of
+  r 52.19 and inserted r 52.19A, made no amendment to the table.
+* Contents table on justice.gov.uk [QA part52-contents-section-iii]: the
+  Section III heading is placed above the entry for r 52.7A and has
+  "Rule 52.7" in its number column. r 52.7A is in Section II in the body of
+  both pages and in the legislation.gov.uk contents table; see
+  `Test.contemptSupremeCourt`.
+* r 52.15A (in `Appeal.lean`): both sites refer to "the time set out at rule
+  52.3A(1)(a) and (b)"; only r 52.3A(1)(b) sets a time [QA r52-15a].
 * Punctuation and typography only [QA b3-part52]: justice.gov.uk drops the
   "; or" in r 52.22(1)(a) and prints "a barrister; or" in r 52.24(1)(a),
-  where the "or" was omitted on legislation.gov.uk (F51); no effect on the
-  model.
+  where the "or" was omitted on legislation.gov.uk (F51). justice.gov.uk
+  also prints "Rule 52.7A" with a capital in r 52.6(1), "(g )reference" in
+  r 52.1(3)(g) and "an appeal;" for "an appeal," in r 52.22(1)(b), and has
+  no full stop at the end of r 52.1(1)(e), r 52.1(4), r 52.7A(2)(b) and
+  r 52.15A. None of these affects the model.
 
 ## Reading "within n days of"
 

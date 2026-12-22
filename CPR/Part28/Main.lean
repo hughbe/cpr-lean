@@ -37,7 +37,7 @@ r 26.9(6) fast track limits that the note to r 28.7(1) cross-refers to are
 
 Counts (15 rules): formalised 12, partial 0, structural 3 (rr 28.6, 28.9,
 28.12), omitted/revoked 0. Within formalised rules, r 28.7(2) is structural
-and r 28.14(3)(a) is marked "Omitted" on the page.
+and r 28.14(3)(a) was omitted by S.I. 2024/839.
 
 ## Source check
 
@@ -45,7 +45,7 @@ The legislation.gov.uk text,
 <https://www.legislation.gov.uk/uksi/1998/3132/part/28>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 28).
-No differences of substance. The Part as substituted from 1.10.2023 by
+The two sites do not differ in substance. The Part as substituted from 1.10.2023 by
 S.I. 2023/572 (fast track and intermediate track), with the S.I. 2024/106
 changes (r 28.2(2)–(4) renumbering, "may" in r 28.12, r 28.14(3)(c)) and the
 S.I. 2024/839 changes (ADR in rr 28.7(1)(d) and 28.14(1)(f); r 28.14(3)(a)
@@ -54,6 +54,10 @@ omitted) is on both pages and is modelled. The note to r 28.7(1)
 likely length of trial in fast track cases") is unchanged; r 26.9(6) itself
 (one-day trial; one expert per party per field; two fields) is modelled in
 Part 26.
+
+* [QA b3-part28] justice.gov.uk prints the number of r 28.2(2) as "2)" and
+  r 28.14(3)(a) as "(a)Omitted"; legislation.gov.uk prints "(2)" and shows
+  r 28.14(3)(a) as a dotted line.
 -/
 
 namespace CPR
@@ -175,8 +179,8 @@ abbrev Directions.compliant (d : Directions) : Prop :=
 /-! ## r 28.3: variation of the case management timetable
 
 r 28.3(1): a party must apply to the court to vary any date the court has
-fixed for (a) a CMC, (b) a pre-trial review, (c) the return of a pre-trial
-check list, (d) the trial or (e) the trial period. r 28.3(2): any date set by
+fixed for (a) a CMC, (b) a pre-trial review, (c) filing the pre-trial check
+list, (d) the trial or (e) the trial period. r 28.3(2): any date set by
 the court or the Rules for doing any act may not be varied by the parties if
 the variation would make it necessary to vary any of those dates. The note
 to r 28.3 points to r 2.11, which otherwise allows variation by written

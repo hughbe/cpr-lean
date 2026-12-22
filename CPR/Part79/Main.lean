@@ -23,7 +23,7 @@ Sources:
 * Rules stated in the same terms in Parts 76, 80, 82 or 88 are modelled in
   `CPR.ClosedMaterial`; the table names the shared definition for each.
 
-## Differences between the sources (we follow legislation.gov.uk)
+## Differences between the sources (the legislation.gov.uk text is modelled)
 
 * [QA r79-11-4] r 79.11(4): justice.gov.uk reads "Where a special advocate
   has been appointed the appropriate Minister, the appropriate Minister must
@@ -47,9 +47,28 @@ Sources:
   Minister" (legislation.gov.uk) / "by the appropriate Minister"
   (justice.gov.uk); rr 79.12(4) and 79.29(3) begin with a lower-case "the
   appropriate Minister" on legislation.gov.uk; r 79.22(4A) ends without a
-  full stop on justice.gov.uk. No other wording differences.
+  full stop on justice.gov.uk.
+* [QA b3-part79] Further differences of form: justice.gov.uk numbers the
+  Sections I–V (legislation.gov.uk 1–5), lists "Omitted | Rule 79.4" in the
+  contents, omits the opening quotation mark before "appropriate Minister" in
+  r 79.1(2)(ac), has no semicolon at the end of r 79.1(2)(c)(ii) and omits
+  the ")" after "Practice Directions 52A to 52E" in r 79.14B(2);
+  legislation.gov.uk ends the Section 2 heading with a full stop. No other
+  wording differences.
 
 ## Points in the official text (both sources)
+
+* [QA r76-12-3-r79-14b-2] r 79.14B(2) reads "Rule 52.2 (parties to comply
+  with Practice Directions 52A to 52E) apply": the subject is one rule and
+  the verb is plural. rr 76.12(3) and 76.16(3) have the same words.
+* [QA r79-14c-note] The note after r 79.14C(2) reads "(Practice Direction 52
+  contains details about the filing and service of the appellant’s notice for
+  statutory appeals.)". No practice direction is numbered 52; statutory
+  appeals are the subject of Practice Direction 52D. See `DesignationNotice`.
+* [QA r79-5-2-a] r 79.5(2)(a) disapplies "rule 8.1(3)". Since 1 October 2022
+  the power that paragraph used to contain is r 8.1(4), and r 8.1(3) concerns
+  County Court hearing centres. See `disappliedPart8`,
+  `continuation_power_not_disapplied`.
 
 * [QA r79-11-7] r 79.11(7) reads "the information sought is— (a) necessary
   …; and (b) may be provided …": the "is" does not fit (b). r 88.13(7) has
@@ -221,10 +240,25 @@ theorem part8_read_under_79_2 :
 
 /-! ## Section 2: applications to set aside (rr 79.3–79.14) -/
 
-/-- r 79.5(2): the Part 8 rules that do not apply. -/
+/-- r 79.5(2): the Part 8 rules that do not apply.
+
+[QA r79-5-2-a] Sub-paragraph (a) reads "rule 8.1(3);". Until 30 September
+2022, r 8.1(3) was the power to "order the claim to continue as if the
+claimant had not used the Part 8 procedure". Rule 8.1 was substituted on
+1 October 2022 by S.I. 2022/783 r 9(1): that power is r 8.1(4), and r 8.1(3)
+says at which County Court hearing centre a Part 8 claim may be made. Rule
+79.5(2)(a) was not amended. Modelling choice: the list is modelled as
+written, so r 8.1(4) is not in it (`continuation_power_not_disapplied`). -/
 def disappliedPart8 : List String := ["8.1(3)", "8.2A", "8.4", "8.5", "8.6", "8.8"]
 
 def part8RuleApplies (rule : String) : Bool := !(disappliedPart8.contains rule)
+
+/-- [QA r79-5-2-a] As r 79.5(2) is written, r 8.1(3) (County Court hearing
+centres) is disapplied and r 8.1(4) (the power to order the claim to continue
+as if the Part 8 procedure had not been used) is not. -/
+theorem continuation_power_not_disapplied :
+    part8RuleApplies "8.1(3)" = false ∧ part8RuleApplies "8.1(4)" = true := by
+  decide
 
 /-- r 79.5(2)(c): r 8.4 does not apply, so failing to acknowledge service
 does not by itself restrict the Minister's participation. -/
@@ -304,7 +338,10 @@ inductive DirectionTopic
   | timetable
   deriving DecidableEq, Repr
 
-/-- r 79.11(1)–(4), (8): the Minister's response when opposing. -/
+/-- r 79.11(1)–(4): the Minister's response when opposing. r 79.11(8)
+imposes the same duty to apply under r 79.25 where the Minister objects to
+serving the further information sought under paragraph (5); it has no
+separate field. -/
 structure Response where
   intendsToOppose : Bool
   /-- (1)(a)–(b): grounds and relevant evidence filed. -/
@@ -392,7 +429,13 @@ abbrev AppealService.compliant (a : AppealService) : Prop :=
 /-! ## Section 3: designation appeals (rr 79.14A–79.14D) -/
 
 /-- r 79.14C: the appellant's notice on an appeal under s 26 of the 2010
-Act. -/
+Act.
+
+[QA r79-14c-note] The note after r 79.14C(2) refers to "Practice Direction
+52" for the filing and service of the appellant's notice "for statutory
+appeals". Part 52 is supplemented by Practice Directions 52A to 52E, which
+r 79.14B(2) itself names; statutory appeals are in Practice Direction 52D.
+The note does not affect what the notice must contain. -/
 structure DesignationNotice where
   /-- (1)(a) details of the interim or final designation. -/
   designationDetails : Bool

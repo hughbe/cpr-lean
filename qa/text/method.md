@@ -3,4 +3,4 @@
 - Each A item is supported by a quotation and rated for confidence. A rating of medium means the point depends on a reading of the rule that the Committee may not share, or on a source that was not checked.
 - Practice directions are not on legislation.gov.uk. Each was downloaded from justice.gov.uk on 17 or 18 December 2026, and the entries quote those pages. The rules and statutes a practice direction cites were read on legislation.gov.uk. Entries on practice directions are grouped under the Part they supplement; those that supplement no Part are listed by subject.
 - The B3 lists come from automated word diffs and may not be complete.
-- The Lean model is in the same project. Each "Lean:" pointer names a file under `CPR/` and, where there is one, a definition or theorem that a reviewer can inspect. Run `lake build` to recheck every proof.
+- The Lean model is in the same project. Each entry's "Model" line, under Details, names a file under `CPR/` and, where there is one, a definition or theorem in it, linked to the source. Run `lake build` to recheck every proof.

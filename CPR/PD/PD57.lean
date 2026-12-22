@@ -58,10 +58,10 @@ where the net estate does not exceed £30,000. Points in the text:
   limitation period and r 19.7 with claims for wrongful interference with
   goods, and there is no r 19.8A (`Para4Citation`).
 
-Para 3.2 refers to the written evidence "required by this Part"; it is read
-as the evidence required by r 57.5(3). Para 7.2 cites "Rule 50(2) of the
-Non-Contentious Probate Rules" without the year; the rules are those of
-1987 named in para 1.2.
+Para 3.2 refers to the written evidence "required by this Part", which is
+the evidence required by r 57.5(3). The note to para 7.2 cites "Rule 50(2)
+of the Non-Contentious Probate Rules"; those are the Non-Contentious Probate
+Rules 1987 named in para 1.2.
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)); the
 14 days of para 10.2 are more than 5 days, so every day counts.

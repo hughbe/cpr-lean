@@ -37,7 +37,7 @@ reaches the other two files through `CPR.Part36.Acceptance` and `CPR.Part38.Main
 | r 44.17 | QOCS transitional provision | in `QOCS.lean` |
 | r 44.18 | Costs where a damages-based agreement | (`Orders.lean`) formalised: (1) DBA irrelevant to the order; (2) indemnity-principle cap |
 
-Counts over the whole Part (both files, 18 rules): 16 formalised
+Counts over the whole Part (all three files, 18 rules): 16 formalised
 (rr 44.2, 44.3, 44.5–44.18; rr 44.13–44.17 in `QOCS.lean`), 0 partial,
 2 structural (rr 44.1, 44.4), 0 omitted. Discretionary factor lists inside
 formalised rules (r 44.2(4)–(6), r 44.3(5)–(6), r 44.10(3)) are structural,
@@ -76,9 +76,11 @@ substance between the two. The recent amendments, all modelled, are:
   `QOCS.lean` models this transitional provision.
 
 Cosmetic justice.gov.uk differences [QA b3-part44]: the footer date is
-older than the content; the page uses single quotes and runs footnote
-numbers into Act years ("Senior Courts Act 19819or"); and r 44.3(5)(d) ends
-with "," where legislation.gov.uk has ";".
+older than the content; the page uses single quotation marks and runs
+footnote numbers into Act years ("County Courts Act 198410", "Solicitors Act
+19744"); r 44.3(5)(d) ends with "," where legislation.gov.uk has ";";
+r 44.2(5)(e) is printed "(e)whether" without a space; and r 44.12(1)(b)
+has no closing full stop.
 
 ## Points in the official text
 
@@ -93,6 +95,11 @@ with "," where legislation.gov.uk has ";".
   justice.gov.uk prints "(iii) the Family Court;".
 
 Neither point affects the model (`CostsOfficer`).
+
+* [QA r44-3-7] r 44.3(7) ends "rule 44.4.(2)(a) as it was in force
+  immediately before 1st April 2013 will apply instead", with a full stop
+  after "44.4". S.I. 2013/515 r 5 as made has the same full stop, and
+  justice.gov.uk prints it too (see `proportionalityApplies`).
 -/
 
 namespace CPR
@@ -388,6 +395,10 @@ structure Bill where
 
 /-- r 44.3(7): the proportionality test of r 44.3(2)(a) and (5) applies only
 if the case was commenced, and the work done, on or after 1 April 2013.
+
+[QA r44-3-7] The rule cites the earlier provision as "rule 44.4.(2)(a)",
+with a surplus full stop; the reference is to r 44.4(2)(a) as in force
+immediately before 1 April 2013.
 
 Modelling choice: for earlier cases or work, the old r 44.4(2)(a) (as in
 force before 1 April 2013) applies. That rule is not modelled, so for such
@@ -690,7 +701,10 @@ def CostsOrder.start (o : CostsOrder) : Option Date :=
   | some d => some d
   | none => if o.statesAmount then some o.madeOn else o.certificateOn
 
-/-- r 44.7(1): payment on day `d` complies. -/
+/-- r 44.7(1): payment on day `d` complies.
+
+Modelling choice: "within 14 days of" the date is read as within 14 days
+after it under r 2.8, as for r 40.11 (`Part40.MoneyJudgment.paidInTime`). -/
 def CostsOrder.compliesOn (cal : Calendar) (o : CostsOrder) (d : Date) : Bool :=
   match o.start with
   | some s => decide (withinDaysAfter cal 14 s d)

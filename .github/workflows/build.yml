@@ -28,6 +28,12 @@ jobs:
             echo "::error::sorry or native_decide found"; exit 1
           fi
 
+      - name: Check source for unsafe, axiom, opaque, implemented_by or extern
+        run: |
+          if grep -rnE '^\s*(private |protected )?(unsafe|axiom|opaque)\b|@\[(implemented_by|extern)' --include='*.lean' CPR CPR.lean; then
+            echo "::error::unsafe, axiom, opaque, implemented_by or extern found"; exit 1
+          fi
+
       - name: Check axioms
         run: lake env lean scripts/CheckAxioms.lean
 

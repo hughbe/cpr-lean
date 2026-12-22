@@ -8,7 +8,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/1>
 
 Part 1 states the purpose of the whole code rather than any procedure, so
 most of it is *structural*: it names duties and lists the matters that make
-up the objective. We model the lists as finite types (proved complete), the
+up the objective. The model has the lists as finite types (proved complete), the
 proportionality limb of r 1.1(2)(c) as a conjunction over its four factors,
 and r 1.2(b) as a function saying which version of the objective governs the
 interpretation of a rule in a given Part.
@@ -148,8 +148,8 @@ def Proportionality.holds (p : Proportionality) : ProportionalityFactor → Bool
 /-- r 1.1(2)(c) is met only if the handling is proportionate to *all four*
 factors (the factors are joined by "and").
 
-Modelling choice: we read the four factors conjunctively; the rule does not
-say how they are weighed against each other, and we do not model weighing. -/
+Modelling choice: the four factors are read conjunctively; the rule does not
+say how they are weighed against each other, and weighing is not modelled. -/
 abbrev Proportionality.proportionate (p : Proportionality) : Prop :=
   p.toAmount = true ∧ p.toImportance = true ∧ p.toComplexity = true ∧
     p.toFinancialPositions = true
@@ -183,8 +183,8 @@ structure Assessment where
 secured.
 
 Modelling choice: r 1.1(2) says dealing justly "includes" these elements,
-so the list is not exhaustive. We treat meeting every practicable listed
-element as a *necessary* condition of dealing with a case justly and at
+so the list is not exhaustive. Meeting every practicable listed element is
+treated as a *necessary* condition of dealing with a case justly and at
 proportionate cost (`Objective.met` below), never as sufficient. -/
 abbrev Assessment.listedElementsMet (a : Assessment) : Prop :=
   ∀ e ∈ Element.all, a.practicable e = true → a.secured e = true
@@ -250,8 +250,8 @@ inductive GoverningObjective
 /-- r 1.2: the objective that governs a court function.
 
 Modelling choice: r 1.2 attaches "subject to rules 76.2, …" to
-paragraph (b) only. We read it as qualifying the objective when the court
-interprets a rule *in* Part 76, 79, 80, 82 or 88, and leave the exercise of
+paragraph (b) only. It is read as qualifying the objective when the court
+interprets a rule *in* Part 76, 79, 80, 82 or 88, leaving the exercise of
 powers under r 1.2(a) governed by the unqualified objective, since the
 qualification is not attached to (a). Those Parts' own rules may say more;
 they are outside this file. -/

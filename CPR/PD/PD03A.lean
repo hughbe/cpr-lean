@@ -30,7 +30,7 @@ Counts: 7 formalised, 0 partial, 4 structural, 0 omitted.
 ## Source check
 
 Rules cited: r 3.2 (consulting a judge), r 3.4(2)(a)–(b), r 18.1, Part 23,
-Part 24. All are current on legislation.gov.uk. r 3.4(2) now also has
+Part 24. All are current on legislation.gov.uk. r 3.4(2) also has
 grounds (c) (non-compliance) and (d) (SLAPP claims), which PD 3A does not
 address; the examples here are linked to grounds (a) and (b) of
 `Part03.StatementOfCase.mayStrikeOut`.
@@ -186,8 +186,12 @@ inductive DefenceOrder
 
 /-- [QA pd03a-para2-1] Paras 2.1 and 3.2: the judge's power on a referral
 arises on the judge's own initiative. Para 3.2: a defence may be struck out
-only if the judge decides it falls within r 3.4(2)(a) or (b); para 3.4 lets
-the judge order clarification instead, whatever the decision. -/
+only if the judge decides it falls within r 3.4(2)(a) or (b).
+
+Modelling choice: para 3.4 begins "Alternatively the judge may make an
+order under rule 18.1". It is read as a power that does not depend on the
+para 3.2 decision, so an order for clarification is available whatever the
+judge decides about r 3.4(2)(a) or (b). -/
 def mayMakeDefenceOrder (withinGround : Bool) : DefenceOrder → Bool
   | .strikeOut _ => withinGround
   | .r18Order _ => true

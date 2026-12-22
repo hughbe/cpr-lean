@@ -26,6 +26,20 @@ Both sites share these points in the official text:
 * [QA r89-5-5] r 89.5(5) joins its three conditions "(a) …; or (b) …; and
   (c) …", which can be read as "((a) or (b)) and (c)" or as "(a), or ((b)
   and (c))" (see `mayProsecuteForReply`).
+* [QA r89-7-10-12] r 89.7(10) begins "Following receipt of a notice in
+  accordance with paragraph (9)", and r 89.7(12) "On hearing an application
+  under paragraph (10)". Paragraph (9) provides for an application ("apply on
+  notice"), and paragraph (10) for the transfer of that application. The
+  matching paragraphs (4) and (6) say "an application in accordance with
+  paragraph (3)" and "an application under paragraph (3)" (see
+  `HearingKind`).
+* [QA r89-act-of-1971] rr 89.12(1) and 89.17(1)(a) say "the Act of 1971".
+  The term defined in r 89.1(2)(a), and used everywhere else in the Part, is
+  "the 1971 Act" (see `showCauseOffences`).
+* [QA part89-contents-r89-18] The contents entry for r 89.18 reads "Cases in
+  which consolidated attachments orders may be made"; the heading over the
+  rule reads "Cases in which consolidated attachment order may be made" (see
+  `caoPowerExists`).
 
 "The 1971 Act" is the Attachment of Earnings Act 1971. Money is in pence.
 The normal deduction rate and protected earnings rate (which the order
@@ -230,9 +244,9 @@ inductive Decider
 form was received and the information suffices; otherwise the application
 must be referred to the District Judge.
 
-Modelling choice: r 89.7(1) is a power ("may"); we treat a court officer who
-has both conditions met as making the order, since r 89.7(7) speaks only of
-the case where "an order is not made under paragraph (1)". -/
+Modelling choice: r 89.7(1) is a power ("may"). A court officer who has both
+conditions met is treated as making the order, since r 89.7(7) speaks only
+of the case where "an order is not made under paragraph (1)". -/
 def decider (replyReceived sufficientInformation : Bool) : Decider :=
   if replyReceived && sufficientInformation then .courtOfficer else .districtJudge
 
@@ -248,7 +262,13 @@ after service" (r 2.8). -/
 abbrev reconsiderationInTime (cal : Calendar) (orderServed applied : Date) : Prop :=
   withinDaysAfter cal 14 orderServed applied
 
-/-- The hearings fixed under r 89.7. -/
+/-- The hearings fixed under r 89.7.
+
+[QA r89-7-10-12] r 89.7(10) speaks of "receipt of a notice in accordance
+with paragraph (9)" and r 89.7(12) of "an application under paragraph (10)".
+Both are read as referring to the application for reconsideration made under
+paragraph (9), as paragraphs (4) and (6) refer to the application under
+paragraph (3). -/
 inductive HearingKind
   /-- r 89.7(4)–(5): reconsideration of a court officer's order. -/
   | reconsiderOfficerOrder
@@ -516,7 +536,12 @@ theorem offenceNoticeInTime_iff (cal : Calendar) (h s : Date) :
   simp only [offenceNoticeInTime, atLeastDaysBefore_long cal (by decide : 5 < 14)]
 
 /-- r 89.17(1)(a): the offences under s 23(2) to which r 89.17(2) applies
-(not (c)). -/
+(not (c)).
+
+[QA r89-act-of-1971] r 89.17(1)(a) cites "section 23(2)(a), (b), (d), (e) or
+(f) of the Act of 1971", and r 89.12(1) "section 16 of the Act of 1971". The
+defined term is "the 1971 Act" (r 89.1(2)(a)); both are read as referring to
+the Attachment of Earnings Act 1971. -/
 def showCauseOffences : List Char := ['a', 'b', 'd', 'e', 'f']
 
 /-- r 89.17(6): default in any instalment of a fine may be treated as
@@ -540,7 +565,11 @@ structure CAOFacts where
   pendingApplication : Bool
   deriving DecidableEq, Repr
 
-/-- r 89.18(a)–(b): when the court may make a consolidated attachment order. -/
+/-- r 89.18(a)–(b): when the court may make a consolidated attachment order.
+
+[QA part89-contents-r89-18] The heading over r 89.18 is "Cases in which
+consolidated attachment order may be made"; the contents table has "Cases in
+which consolidated attachments orders may be made". -/
 abbrev caoPowerExists (f : CAOFacts) : Prop :=
   2 ≤ f.ordersInForce ∨ (f.pendingApplication = true ∧ 1 ≤ f.ordersInForce)
 

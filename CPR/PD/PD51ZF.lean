@@ -70,12 +70,23 @@ Points in the text:
 * [QA pd51zf-para2-1] The definitions of "piloted commencement" and
   "relevant occupant" in para 2.1 each end with a closing quotation mark
   that has no opening one.
+* [QA pd51zf-contents] The contents table lists para 10 as "Service of
+  application for a DAPO in existing relevant proceeding". The heading of
+  para 10 ends "proceedings".
+* [QA pd51zf-para6-3] Para 6.3 reads "it must be— (a) made using Form
+  N244; (b) contain the information required by paragraph 3.4; and (c)
+  supported by a witness statement", so that (b) reads "it must be contain".
+  Para 22.5 reads "must confirm to the court whether they wish to be heard
+  and if so, to provide their evidence". The definition of "piloted
+  commencement" in para 2.1 reads "means during any period when"
+  (`ApplicationForm.proper`).
 * [QA pd51zf-para8-1] Para 8.1 reads "the DAPO application and supporting
   statement, if made in writing, together with on P, personally, unless the
   application is made without notice to P". Words are missing after
   "together with", and a paragraph that opens "Where a DAPO application is
-  made … on notice" then excepts applications "made without notice"
-  (`ServiceOfApplication`).
+  made … on notice" then excepts applications "made without notice". Para
+  9.1 requires service of an application made without notice to be
+  "effected in accordance with paragraph 8" (`ServiceOfApplication`).
 * [QA pd51zf-para15-2] Para 15.2 letters its last limb "c)" and joins the
   three limbs with "and". Read conjunctively, the court is barred only if P
   is absent, the consent is missing and no arrangements are available
@@ -116,11 +127,18 @@ abbrev ew := Calendar.englandWales
 /-! ## Para 1: scope -/
 
 /-- Para 1.1 note: piloted commencement began in specified areas on
-27 November 2024. -/
+27 November 2024 (S.I. 2024/1191).
+
+Modelling choice: the areas added on 5 March, 11 March and 28 April 2025
+(S.I. 2025/261, S.I. 2025/319 and S.I. 2025/515) are not distinguished from
+the areas of 27 November 2024. -/
 def areaPilotStart : Date := ymd 2024 11 27
 
 /-- Para 1.1 note: from 25 November 2026 piloted commencement extends to all
-of England and Wales. -/
+of England and Wales. S.I. 2026/1212 reg 2(1) brings Part 3 into force on
+that day so far as not already in force, and reg 2(2) commences s 35 for
+county court proceedings only for requirements that do not require an
+assessment or participation in a programme. -/
 def nationalStart : Date := ymd 2026 11 25
 
 /-- The county court proceedings to which the practice direction can apply:
@@ -150,10 +168,11 @@ inductive Provision
 
 /-- Para 1.1: the practice direction as a pilot under r 51.2.
 
-Modelling choice: the practice direction gives no end date; piloted
-commencement lasts for the period that regulations under s 90(8) of the
-2021 Act specify. The end is a parameter `finish`, and the two start dates
-are modelled by `inScope`. -/
+Modelling choice: the practice direction gives no end date. Para 2.1 defines
+piloted commencement as any period when a provision of Part 3 is in force
+only for a specified purpose, in relation to a specified area or for a
+specified period, and S.I. 2026/1212 specifies no period. The end is a
+parameter `finish`, and the two start dates are modelled by `inScope`. -/
 def pilot (made finish : Date) : Part51.TemporaryPD Court Provision where
   ground := .pilot
   purpose := ⟨true, false⟩
@@ -270,7 +289,10 @@ structure ApplicationForm where
   explainsNoNotice : Bool
   deriving DecidableEq, Repr
 
-/-- Paras 6.3–6.5: the application is in proper form. -/
+/-- Paras 6.3–6.5: the application is in proper form.
+
+[QA pd51zf-para6-3] Para 6.3(b), "it must be— … contain the information
+required by paragraph 3.4", is read as "it must contain". -/
 def ApplicationForm.proper (a : ApplicationForm) : Bool :=
   a.info.complete && (!a.withoutNotice || a.explainsNoNotice) &&
     match a.mode with
@@ -313,26 +335,29 @@ def server (represented : Bool) : Server := if represented then .representative 
 structure ServiceOfApplication where
   /-- The application is made without notice to P (paras 4, 6.2(b), 9). -/
   withoutNotice : Bool
-  /-- The day P was served personally, if served. -/
+  /-- The day P was served, if served: personally (8.1), or by the
+  alternative method or at the alternative place that the court directed
+  (8.2(a)). -/
   servedOn : Option Date
   /-- The day of the hearing. -/
   hearing : Date
-  /-- 8.2: the court directed an alternative method or place, or dispensed
-  with service. -/
-  courtDirectedOtherwise : Bool
+  /-- 8.2(b): the court directed that service be dispensed with. -/
+  serviceDispensed : Bool
   /-- 8.4: the court abridged the period. -/
   abridged : Bool
   deriving DecidableEq, Repr
 
 /-- Para 8.1: on an application on notice, P is served personally at least 2
 clear days before the hearing (r 2.8(4) excludes weekends and holidays),
-unless the court directs otherwise (8.2) or abridges the period (8.4).
+unless the court dispenses with service (8.2(b)) or abridges the period
+(8.4). A direction under para 8.2(a) changes the method or place of service
+and leaves the period of 2 days in place.
 
 [QA pd51zf-para8-1] Para 8.1 is read as imposing no duty where the
 application is made without notice, and the missing words after "together
 with" are read as adding nothing. -/
 abbrev ServiceOfApplication.complies (cal : Calendar) (s : ServiceOfApplication) : Prop :=
-  s.withoutNotice = true ∨ s.courtDirectedOtherwise = true ∨
+  s.withoutNotice = true ∨ s.serviceDispensed = true ∨
     ∃ d, s.servedOn = some d ∧ (s.abridged = true ∨ atLeastDaysBefore cal 2 s.hearing d)
 
 /-- Para 8.8: on an application about a property naming a mortgagee or
@@ -439,6 +464,20 @@ def emOutcome (f : EMFacts) : EMOutcome :=
 /-- s 38(5) of the 2021 Act: an electronic monitoring requirement may not
 have effect for more than 12 months. -/
 def emDurationOk (months : Nat) : Bool := decide (months ≤ 12)
+
+/-- Para 15.4: what the court must tell P when it makes a DAPO that imposes
+an electronic monitoring requirement. -/
+structure EMToldToP where
+  /-- (a) the obligations P must comply with under s 37(8) of the 2021
+  Act. -/
+  section37Obligations : Bool
+  /-- (b) P must apply to vary the DAPO if P intends to change or changes
+  home address. -/
+  mustApplyOnChangeOfAddress : Bool
+  deriving DecidableEq, Repr
+
+def EMToldToP.complete (t : EMToldToP) : Bool :=
+  t.section37Obligations && t.mustApplyOnChangeOfAddress
 
 /-- Para 15.5: what the court officer must tell the responsible person and
 P. -/
@@ -702,6 +741,11 @@ example : (ServiceOfApplication.complies ew
 example : ¬ (ServiceOfApplication.complies ew
     ⟨false, some (ymd 2027 1 11), ymd 2027 1 13, false, false⟩) := by decide
 example : lastDayBefore ew 2 (ymd 2027 1 13) = some (ymd 2027 1 10) := by decide
+
+/-- Where the court dispenses with service under para 8.2(b), para 8.1
+requires nothing further. -/
+example : (ServiceOfApplication.complies ew
+    ⟨false, none, ymd 2027 1 13, true, false⟩) := by decide
 example : (ymd 2027 1 13).weekday = .wednesday ∧ (ymd 2027 1 10).weekday = .sunday := by decide
 
 /-- A DAPO sealed on Thursday 24 December 2026: Christmas Day, Boxing Day

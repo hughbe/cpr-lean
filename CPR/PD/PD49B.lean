@@ -301,8 +301,13 @@ abbrev mayApplyForDeposition (goodReason : Bool) : Prop := goodReason = true
 
 /-! ## Para 9: pre-action protocols -/
 
-/-- Para 9: the court may relax strict adherence to the Practice Direction
-(Pre-Action Conduct) and any relevant protocol only in a living claim. -/
+/-- Para 9: in a living mesothelioma claim the court may decide not to
+require strict adherence to the Practice Direction (Pre-Action Conduct) and
+any relevant pre-action protocol.
+
+Modelling choice: para 9 says nothing about fatal claims. The function
+returns `false` for a fatal claim, which records only that para 9 does not
+apply to it. -/
 def mayRelaxProtocols : ClaimKind → Bool
   | .living => true
   | .fatal => false

@@ -43,6 +43,16 @@ Court, and transfer of money claims within the County Court; see
   duties were replaced by alcohol duty under Part 2 of the Finance (No. 2)
   Act 2023. Alcohol duty is not in the list, so a claim for it is outside
   the practice direction (`alcohol_duty_outside`).
+* [QA pd49d-para1-1-f] Para 1.1(f) refers to repayments recoverable from an
+  employer "under Part IV of the Education (Student Loans) (Repayment)
+  Regulations 2000 (S.I. 2000/944)". Regulation 2(1) of the Education
+  (Student Loans) (Repayment) Regulations 2009 (S.I. 2009/470) revoked the
+  2000 Regulations on 6 April 2009. Deduction by employers is in Part 4 of
+  the 2009 Regulations, and recovery from the employer in reg 57
+  (`Tax.studentLoanRepayments`).
+* [QA pd49d-para1-2] Para 1.2 prints "the Welsh revenue Authority", with a
+  lower-case "r". The note after para 3.1 prints "Welsh Revenue Authority"
+  (`Claimant.welshRevenueAuthority`).
 -/
 
 namespace CPR

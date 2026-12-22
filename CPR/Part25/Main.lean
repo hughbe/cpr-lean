@@ -2,7 +2,7 @@ import CPR.Part06.Service
 import CPR.Part03.Main
 
 /-!
-# CPR Part 25: Interim Remedies and Security for Costs
+# CPR Part 25: Interim Remedies
 
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/25>
 (the definitive text, up to date to 12 Dec 2026), compared with
@@ -24,7 +24,7 @@ table below covers the whole Part.
 | r 25.3 | Applications and evidence | formalised (evidence unless dispensed; without notice only for good reasons, reasons stated) | Main |
 | r 25.4 | Applications in specific situations | formalised (Part 23 route; evidence about the property; who must be served) | Main |
 | r 25.5 | Court's powers (who may grant injunctions) | formalised | Main |
-| r 25.6 | Applications for interim injunctions | formalised (3-day service unless good reason; contents and drafts) | Main |
+| r 25.6 | Applications for interim injunctions | formalised (3-day service unless good reason; contents and drafts); the "as soon as possible after filing" limb of (2) and the copies required by (3) for a paper application are not modelled | Main |
 | r 25.7 | Evidence | formalised (permitted forms; affidavit where required) | Main |
 | r 25.8 | Applications without notice | formalised (duties by mode of hearing, secrecy, pre-issue; two hours) | Main |
 | r 25.9 | Form of order | formalised (required contents, until-trial orders, "prohibitively expensive" in Aarhus claims); (4)–(5) structural | Main |
@@ -84,8 +84,18 @@ Points in the official text (both sites):
   model orders, unless indicated otherwise."; approval of forms by the Civil
   Procedure Rule Committee is in r 4(2). See `Rule4Para`.
 * [QA r25-23] r 25.23 letters its conditions (a), (b), (c), (e), (f), with
-  no (d), following the former r 25.7(1), whose sub-paragraph (d) had been
-  revoked. See `Conditions` in `CPR/Part25/PaymentsAndSecurity.lean`.
+  no (d). The former r 25.7(1), in force until 5 April 2025, lettered the
+  same five conditions (a) to (e). See `Conditions` in
+  `CPR/Part25/PaymentsAndSecurity.lean`.
+
+Point on justice.gov.uk only:
+
+* [QA part25-heading] legislation.gov.uk heads the Part "PART 25 INTERIM
+  REMEDIES", the heading in the Schedule to S.I. 2025/106. justice.gov.uk
+  heads its page "PART 25 – INTERIM REMEDIES AND SECURITY FOR COSTS", the
+  heading the Part had until 5 April 2025 (substituted by S.I. 2000/221
+  r 13(1), 2 May 2000). The Part as substituted contains the rules on
+  security for costs, as Section VI (rr 25.26–25.29; `Remedy.Section`).
 -/
 
 namespace CPR
@@ -402,9 +412,10 @@ structure InjunctionApplication where
   statesOrderSought : Bool
 
 /-- r 25.6(1)–(2): the application notice states the order sought, and,
-unless there is good reason not to give notice, everything is served at least
-3 days before the hearing (a short period: weekends and bank holidays do not
-count, r 2.8(4)). -/
+unless there is good reason not to give notice, everything is served "not
+less than 3 days before the hearing date" (a period of 5 days or less, so
+weekends and bank holidays do not count, r 2.8(4)). The other limb of
+r 25.6(2), service "as soon as possible after filing", is not modelled. -/
 abbrev InjunctionApplication.serviceOk (a : InjunctionApplication) : Prop :=
   a.statesOrderSought = true
     ∧ (a.goodReasonForNoNotice = true ∨ atLeastDaysBefore a.cal 3 a.hearing a.served)
@@ -503,7 +514,14 @@ structure WithoutNoticeFacts where
 
 Modelling choice: r 25.8(1)–(2) apply to applications "dealt with at a court
 hearing" and r 25.8(3) to those "dealt with remotely"; these are treated as
-mutually exclusive modes. -/
+mutually exclusive modes.
+
+Modelling choice: r 25.8(1)(a) requires the application notice, evidence and
+draft order to be filed two hours before the hearing "wherever possible", and
+r 25.8(1)(b) provides for an application "made before the application notice
+has been issued". The two sub-paragraphs are treated as alternatives. Where
+the notice has been issued, (a) applies. Where it has not, (b) applies and
+(a) does not. -/
 def WithoutNoticeFacts.duties (f : WithoutNoticeFacts) : List WithoutNoticeDuty :=
   match f.mode with
   | .remote => [.electronicDraftOrder, .fileSameOrNextWorkingDay]
@@ -548,6 +566,11 @@ structure OrderCircumstances where
   beforeClaimForm : Bool
   /-- r 25.9(3): the court orders otherwise. -/
   courtOrdersOtherwise : Bool
+  /-- r 25.9(6): an Aarhus Convention claim to which rr 46.24 to 46.28 apply,
+  in which the court is satisfied that an interim injunction is necessary to
+  prevent significant environmental damage and to preserve the factual basis
+  of the proceedings. -/
+  aarhusPara6 : Bool
   deriving DecidableEq, Repr
 
 /-- r 25.9(3)(a)–(e): the contents an interim injunction order must have. -/
@@ -564,10 +587,21 @@ structure RequiredContents where
   issueUndertakingOrDirections : Bool
   deriving DecidableEq, Repr
 
-/-- r 25.9(3): the contents required "unless the court orders otherwise". -/
+/-- r 25.9(3): the contents required "unless the court orders otherwise".
+
+Modelling choice: the undertaking in damages in (3)(a) is "subject to
+paragraph (6)". In a case within r 25.9(6) the court considers "whether to
+require an undertaking by the applicant, and the terms of any such
+undertaking". The words are read as taking the undertaking out of the
+required contents in such a case, so that the order contains one only if the
+court decides to require it. On the other reading (3)(a) still requires the
+undertaking unless the court orders otherwise, and paragraph (6) governs
+only how the court decides whether to order otherwise. The readings differ
+where the court makes no order about the undertaking in a case within
+r 25.9(6) (`aarhus_no_required_cross_undertaking`). -/
 def OrderCircumstances.required (c : OrderCircumstances) : RequiredContents :=
   let on := !c.courtOrdersOtherwise
-  { crossUndertaking := on,
+  { crossUndertaking := on && !c.aarhusPara6,
     serviceUndertaking := on && c.withoutNotice,
     returnDate := on && c.withoutNotice,
     fileAndPayUndertaking := on && c.beforeApplicationNoticeFiled,
@@ -579,6 +613,19 @@ theorem without_notice_needs_return_date (c : OrderCircumstances)
     (hw : c.withoutNotice = true) (ho : c.courtOrdersOtherwise = false) :
     c.required.returnDate = true := by
   simp [OrderCircumstances.required, hw, ho]
+
+/-- r 25.9(3)(a), (6): in a case within r 25.9(6) the order is not required
+to contain the applicant's undertaking in damages. -/
+theorem aarhus_no_required_cross_undertaking (c : OrderCircumstances)
+    (h : c.aarhusPara6 = true) : c.required.crossUndertaking = false := by
+  simp [OrderCircumstances.required, h]
+
+/-- r 25.9(3)(a): outside r 25.9(6), the undertaking in damages is required
+unless the court orders otherwise. -/
+theorem cross_undertaking_required (c : OrderCircumstances)
+    (ho : c.courtOrdersOtherwise = false) (ha : c.aarhusPara6 = false) :
+    c.required.crossUndertaking = true := by
+  simp [OrderCircumstances.required, ho, ha]
 
 /-- r 25.9(2): an order may be stated to be effective until trial or further
 order if made in the presence of all parties to be bound or at a hearing of
@@ -615,7 +662,12 @@ def AarhusCosts.likelyCosts (a : AarhusCosts) : Nat :=
     | none => a.otherCosts
     | some cap => min a.otherCosts cap)
 
-/-- r 25.9(8)–(9): proceedings are "prohibitively expensive". -/
+/-- r 25.9(8)–(9): proceedings are "prohibitively expensive".
+
+Modelling choice: r 25.9(9) requires the court, when it considers the
+applicant's financial resources, to "have regard to" financial support that
+any person has provided or is likely to provide. The model adds that support
+to the applicant's own resources. -/
 abbrev AarhusCosts.prohibitivelyExpensive (a : AarhusCosts) : Prop :=
   a.resources + a.support < a.likelyCosts ∨ a.objectivelyUnreasonable = true
 

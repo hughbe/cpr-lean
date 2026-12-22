@@ -87,7 +87,7 @@ namespace EnteredJudgment
 or (2)(a), together with r 12.3(3).
 
 Modelling choice: r 12.3(3) speaks of "the time the court is considering the
-issue"; we take that to be the date judgment was entered. -/
+issue"; that time is taken to be the date judgment was entered. -/
 abbrev rule12_3Satisfied (j : EnteredJudgment) : Prop :=
   (match j.kind with
     | .inDefaultOfAcknowledgment => j.claim.defaultOfAcknowledgment j.enteredOn
@@ -163,8 +163,11 @@ theorem premature_judgment_set_aside (j : EnteredJudgment)
   · omega
   · simp only [Claim.defenceDeadline, Claim.aosDeadline] at *; omega
 
-/-- r 13.2(b), (c): a judgment for a claim the defendant had paid in full
-must be set aside. -/
+/-- r 13.2(a)–(c): a judgment for a claim the defendant had paid in full must
+be set aside. If the whole claim, including costs, was satisfied when judgment
+was entered, the r 12.3(3)(b) condition was not met (r 13.2(a) or (b),
+according to the kind of judgment). If the whole of the claim was satisfied
+before judgment was entered, r 13.2(c) applies. -/
 theorem satisfied_claim_set_aside (j : EnteredJudgment)
     (h : j.claim.bars.claimSatisfied = true ∨ j.satisfiedBeforeJudgment = true) :
     j.mustSetAside := by

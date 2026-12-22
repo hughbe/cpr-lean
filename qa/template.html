@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CPR QA note</title>
-<meta name="description" content="{{TOTAL}} places where the text of the Civil Procedure Rules 1998 on legislation.gov.uk is wrong, out of date or unclear, or where justice.gov.uk prints something other than the law, with the suggested change marked in each rule.">
+<meta name="description" content="{{TOTAL}} places where the Civil Procedure Rules 1998 on legislation.gov.uk or the practice directions on justice.gov.uk are wrong, out of date or unclear, or where justice.gov.uk prints something other than the rules, with the suggested change marked in each provision.">
 <link rel="canonical" href="https://hughbellamy.com/cpr-lean/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hughbellamy.com/cpr-lean/">
 <meta property="og:title" content="Civil Procedure Rules 1998: QA note">
-<meta property="og:description" content="{{TOTAL}} places where the text of the Civil Procedure Rules 1998 on legislation.gov.uk is wrong, out of date or unclear, or where justice.gov.uk prints something other than the law, with the suggested change marked in each rule.">
+<meta property="og:description" content="{{TOTAL}} places where the Civil Procedure Rules 1998 on legislation.gov.uk or the practice directions on justice.gov.uk are wrong, out of date or unclear, or where justice.gov.uk prints something other than the rules, with the suggested change marked in each provision.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110f'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='%23ffffff'%3E%C2%A7%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="A quality-assurance note on the Civil Procedure Rules 1998 for England and Wales, set as a legal document. Each entry shows the rule's official text with the suggested amendment marked up, deletions struck through and insertions underlined, with a one-line statement of the defect and reasoning beneath. Entries are grouped by who can act on them, filtered by Part or searched; supporting history folds away under each entry.">
@@ -147,7 +147,7 @@ footer p{margin:0 0 6px;max-width:48em}
 <div class="wrap">
 <header>
   <h1>Civil Procedure Rules 1998: QA note</h1>
-  <p class="lead">{{TOTAL}} places where the text of the Civil Procedure Rules on legislation.gov.uk is wrong, out of date or unclear, or where justice.gov.uk prints something other than the law. Each entry shows the rule with the suggested change marked in it.</p>
+  <p class="lead">{{TOTAL}} places where the Civil Procedure Rules 1998 on legislation.gov.uk or the practice directions on justice.gov.uk are wrong, out of date or unclear, or where justice.gov.uk prints something other than the rules. Each entry shows the provision with the suggested change marked in it.</p>
   <div class="src">{{HEAD}}</div>
 </header>
 
@@ -187,7 +187,7 @@ const q=document.getElementById('q'),part=document.getElementById('part'),count=
 const arts=[...document.querySelectorAll('article')];
 const filt=()=>{
   const t=q.value.trim().toLowerCase(),p=part.value;let shown=0;
-  for(const a of arts){const on=(!t||a.dataset.s.includes(t))&&(!p||a.dataset.p===p);a.hidden=!on;if(on)shown++}
+  for(const a of arts){const on=(!t||a.dataset.s.includes(t))&&(!p||a.dataset.p.split('|').includes(p));a.hidden=!on;if(on)shown++}
   for(const s of document.querySelectorAll('section.grp')){const as=s.querySelectorAll('article');if(as.length)s.hidden=![...as].some(a=>!a.hidden)}
   for(const s of document.querySelectorAll('#b3')){s.hidden=!!(t||p)}
   for(const s of document.querySelectorAll('section.aud:not(.annex)')){s.hidden=![...s.querySelectorAll('section.grp')].some(g=>!g.hidden)}

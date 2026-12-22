@@ -49,6 +49,10 @@ structure RequestDoc where
   servedOn : Date
   /-- 1.1: the time allowed is reasonable (a matter of judgment). -/
   reasonableTime : Bool
+  /-- 1.2: concise, and strictly confined to matters reasonably necessary and
+  proportionate to enable the first party to prepare its own case or to
+  understand the case it has to meet (a matter of judgment). -/
+  conciseAndConfined : Bool
   /-- 1.3: made in a single comprehensive document, not piecemeal. -/
   single : Bool
   /-- 1.4: made by letter. -/
@@ -71,10 +75,11 @@ structure RequestDoc where
   documentsIdentified : Bool
   deriving DecidableEq, Repr
 
-/-- Paras 1.1 and 1.3–1.6: the Request is in proper form. Para 1.6(1)(e)
-(the date for a response) is `responseDate`. -/
+/-- Paras 1.1–1.6: the Request is in proper form. Para 1.6(1)(e) (the date
+for a response) is `responseDate`. -/
 def RequestDoc.proper (r : RequestDoc) : Bool :=
-  r.reasonableTime && r.single && decide (r.servedOn.num < r.responseDate.num)
+  r.reasonableTime && r.conciseAndConfined && r.single
+    && decide (r.servedOn.num < r.responseDate.num)
     && (!r.byLetter || (r.brief && r.letterStatesPart18 && r.letterOnlyRequest))
     && r.heading && r.headingDetails && r.numberedParagraphs && r.documentsIdentified
 
@@ -102,6 +107,12 @@ structure ResponseDoc where
   /-- 2.1: in writing, dated and signed by the second party or its legal
   representative. -/
   writtenDatedSigned : Bool
+  /-- 2.2(1): the Request was made in a letter and the response is given in a
+  letter. -/
+  byLetter : Bool
+  /-- 2.2(2): the letter identifies itself as a response to the Request and
+  deals with no other matters. -/
+  letterOnlyResponse : Bool
   /-- 2.3(1): the Request used the para 1.6(2) format and the response is
   given on that document. -/
   onRequestDocument : Bool
@@ -119,8 +130,11 @@ structure ResponseDoc where
   verified : Bool
   deriving DecidableEq, Repr
 
+/-- Paras 2.1–2.4 and 3. Para 2.2(2) applies to a response given in a
+letter. Para 2.3(1) applies to every response except one given on the
+document supplied under para 1.6(2). -/
 def ResponseDoc.proper (r : ResponseDoc) : Bool :=
-  r.writtenDatedSigned
+  r.writtenDatedSigned && (!r.byLetter || r.letterOnlyResponse)
     && (r.onRequestDocument || (r.heading && r.repeatsRequest && r.documentsAttached))
     && r.servedOnAllAndFiled && r.verified
 
@@ -177,7 +191,14 @@ def OrderApplication.complete (a : OrderApplication) : Bool :=
 /-- Para 5.5: the first party need not serve the application notice on the
 second party, and the court may deal with it without a hearing, where no
 response has been made, at least 14 days have passed since the Request was
-served, and the time stated in it has expired. -/
+served, and the time stated in it has expired.
+
+Modelling choice: "at least 14 days have passed since the Request was
+served" is computed as 14 clear days under r 2.8(2)–(3), which applies to a
+period specified by a practice direction (r 2.8(1)(b)). The day of service
+and the day of the application are both left out, so the first day for the
+application is the 15th day after service. On the other reading the
+application could be made on the 14th day after service. -/
 def mayApplyWithoutService (cal : Calendar) (requestServed responseDate applied : Date)
     (responseMade : Bool) : Bool :=
   !responseMade && decide (atLeastDaysAfter cal 14 requestServed applied)
@@ -193,7 +214,8 @@ theorem without_service_iff (cal : Calendar) (s r a : Date) :
 
 /-- A Request served on Monday 1 March 2027 asking for a response by
 Wednesday 10 March: an application on Tuesday 16 March may be made without
-service, one on Monday 15 March may not. -/
+service, one on Monday 15 March may not. Monday 15 March is the 14th day
+after service, the day on which the two readings of para 5.5(2) differ. -/
 example : mayApplyWithoutService Calendar.englandWales (ofYMD 2027 3 1) (ofYMD 2027 3 10)
     (ofYMD 2027 3 16) false = true ∧
     mayApplyWithoutService Calendar.englandWales (ofYMD 2027 3 1) (ofYMD 2027 3 10)

@@ -162,9 +162,14 @@ are aware, asserts a claim"; "asserts" is read as "assert", agreeing with
 def servedEveryone (knownClaimants served : List Nat) : Bool :=
   knownClaimants.all (fun c => served.contains c)
 
-/-- r 86.2(6): a respondent must, within 14 days of service, file at court
-and serve on the stakeholder a witness statement specifying any money,
-describing any goods and chattels, and setting out the grounds of claim. -/
+/-- r 86.2(6): a respondent "who is served with a claim form or application
+notice under this rule must within 14 days" file at court and serve on the
+stakeholder a witness statement specifying any money, describing any goods
+and chattels, and setting out the grounds of claim.
+
+Modelling choice: the rule does not say from what the 14 days run; they are
+taken to run from service of the claim form or application notice on the
+respondent. -/
 structure RespondentStatement where
   servedWithApplication : Date
   filedOn : Date

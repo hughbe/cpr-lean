@@ -109,27 +109,25 @@ Differences between the justice.gov.uk page and legislation.gov.uk:
   out of the jurisdiction". This mixes old and new text and was never the
   law [QA r6-37-5-b-justice]. `PermissionOrder` in `OutOfJurisdiction.lean`
   follows legislation.gov.uk.
-* rr 6.43(4)(b), 6.44, 6.46, 6.50(a)(ii): "Foreign and Commonwealth Office"
-  is "Foreign, Commonwealth and Development Office" (S.I. 2020/942, 30 Sep
-  2020); justice.gov.uk still has the old name, and in r 6.50(a)(ii)
-  "Secretary of State for Foreign and Commonwealth Affairs"
-  [QA r6-43-r6-50-fcdo-justice]. The model uses the current name.
+* r 6.50(a)(ii): legislation.gov.uk reads "from the Secretary of State for
+  Foreign, Commonwealth and Development Affairs" (words substituted
+  (30.9.2020) by S.I. 2020/942 Sch para 13(3)); justice.gov.uk prints "from
+  the Secretary of State for Foreign and Commonwealth Affairs"
+  [QA r6-43-r6-50-fcdo-justice]. In rr 6.43(4)(b), 6.44(3)(a), (4), (5),
+  (7)(b) and 6.46 both sites read "the Foreign, Commonwealth and Development
+  Office" (S.I. 2020/942 Sch para 13(2)). `Requester` uses the name on
+  legislation.gov.uk.
 * r 6.37(4)(b)(ii): "county courts" in Northern Ireland reads "County Court"
   (S.I. 2014/407); justice.gov.uk shows the pre-2014 text
   [QA r6-37-4-b-ii-justice].
   The docstrings follow legislation.gov.uk.
-* r 6.31(c): justice.gov.uk garbles the definition of "Civil Procedure
-  Convention" ("any and any other Convention"); legislation.gov.uk reads "any
-  Convention (including the Hague Convention) entered into by the United
-  Kingdom regarding service out of the jurisdiction". The justice.gov.uk
-  text was never the law [QA r6-31-c-justice]. The definition is not
-  modelled.
-* Paragraphs shown as "Omitted" (rr 6.2(e), 6.7(2)(b)–(c), 6.7(3),
-  6.23(2)(b), 6.23(2)(c)(ii), 6.31(d)–(e), (g)–(j), 6.33(1), (2)(b)(i), (iv),
-  (v), (2A), 6.35(3)–(4), 6.40(3)(a)(i), 6.41, 6.48(b)) were all omitted on
-  31 December 2020 by S.I. 2019/521 (EU Exit). justice.gov.uk does not print
-  r 6.31(i) or r 6.33(2)(b)(iv)–(v) at all [QA b3-part6]; docstrings here
-  follow legislation.gov.uk.
+* Paragraphs shown as omitted on legislation.gov.uk (rr 6.2(e),
+  6.7(2)(b)–(c), 6.7(3), 6.23(2)(b), 6.23(2)(c)(ii), 6.31(d)–(e), (g)–(j),
+  6.33(1), (2)(b)(i), (iv), (v), (2A), 6.35(3)–(4), 6.40(3)(a)(i), 6.41,
+  6.48(b)) were all omitted on 31 December 2020 by S.I. 2019/521 (EU Exit).
+  justice.gov.uk labels most of them "Omitted" and does not print rr 6.2(e),
+  6.7(3), 6.23(2)(c)(ii), 6.31(i), 6.33(2)(b)(iv)–(v), 6.35(3)–(4) or
+  6.48(b) at all [QA b3-part6]; docstrings here follow legislation.gov.uk.
 * r 6.26: S.I. 2011/88 r 4(p) inserted "within the United Kingdom" after
   "claim form, served". justice.gov.uk has this right; legislation.gov.uk
   puts the words after "claim form", so that they qualify the excluded claim
@@ -141,6 +139,11 @@ Differences between the justice.gov.uk page and legislation.gov.uk:
   Convention or Treaty") [QA r6-43-5-c-iii]; justice.gov.uk prints "under
   the a Civil Procedure Convention or Treaty" [QA r6-43-5-c-iii-justice].
   `OfficialCertificate643` does not turn on the words.
+
+r 6.31(c) is the same on both sites: "‘Civil Procedure Convention’ means any
+Convention (including the Hague Convention) entered into by the United
+Kingdom regarding service out of the jurisdiction". The definition is not
+modelled.
 
 In Sections I–III (this file, `Service.lean`, `OtherDocuments.lean`) there
 are no differences of substance apart from the r 6.26 placement point above.
@@ -161,10 +164,10 @@ method" became "Electronic method" by S.I. 2022/783 r 8(2).
   Treaties which the United Kingdom has entered into may be found on the
   Foreign and Commonwealth Office website at
   http://www.fco.gov.uk/en/publications-and-documents/treaties/lists-treaties/bilateral-civil-procedure.)"
-  The department is now the Foreign, Commonwealth and Development Office
-  (S.I. 2020/942 changed the name in rr 6.43, 6.44, 6.46 and 6.50 but not
-  here), and the fco.gov.uk site has closed [QA r6-40-note]. The note is not
-  modelled.
+  The department has been the Foreign, Commonwealth and Development Office
+  since 2020 (S.I. 2020/942 changed the name in rr 6.43, 6.44, 6.46 and 6.50
+  but not here), and the fco.gov.uk site has closed [QA r6-40-note]. The
+  note is the same on justice.gov.uk. It is not modelled.
 -/
 
 namespace CPR
@@ -219,7 +222,13 @@ inductive DefendantKind
   | otherCompanyOrCorporation
   deriving DecidableEq, Repr
 
-/-- Is the defendant a company (for r 6.3(2))? -/
+/-- Is the defendant a company (for r 6.3(2))?
+
+Modelling choice: r 6.3(2) says "A company may be served" by a Companies Act
+2006 method and does not define "company". Row 7 of the r 6.9(2) table,
+"Any other company or corporation", is treated as a company here, although
+it also covers corporations that are not companies; row 5 (a corporation
+incorporated in England and Wales other than a company) is not. -/
 def DefendantKind.isCompany : DefendantKind → Bool
   | .companyEW | .otherCompanyOrCorporation => true
   | _ => false
@@ -755,7 +764,13 @@ theorem child_not_served_directly (f : IncapacityFacts) (hc : f.capacity = .chil
 
 /-! ## r 6.15: alternative method or place -/
 
-/-- r 6.15(1)–(3): an application for alternative service. -/
+/-- r 6.15(1)–(3): an application for alternative service.
+
+[QA r6-15-2] r 6.15(2) reads "the court may order that steps already taken
+to bring the claim form to the attention of the defendant by an alternative
+method or at an alternative place is good service". The subject "steps" is
+plural and the verb "is" singular. justice.gov.uk has the same words. The
+meaning is not affected. -/
 structure AlternativeServiceApplication where
   /-- (1) there is a good reason to authorise service by a method or at a
   place not otherwise permitted. -/

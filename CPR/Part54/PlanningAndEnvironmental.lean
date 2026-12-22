@@ -19,6 +19,22 @@ does not import the other Part 54 files) and uses the sub-namespaces
   promptness requirement** but extendable on the claimant's application,
   35 days to acknowledge service, and detailed grounds with the
   acknowledgment.
+
+## Points in the official text
+
+* Section III heading [QA part54-section-iii-heading]: both sites head the
+  Section "SECTION III" and list it as "III" in the contents table.
+  S.I. 2022/783, r 21 as made tells the reader to "omit the entries for
+  Section IV" in the contents table, to insert the new entries "after the
+  entries for Section VI", and by r 21(2) "After Section VI insert—
+  “SECTION VII – ENVIRONMENTAL REVIEW UNDER THE ENVIRONMENT ACT 2021".
+  Part 54 then had Sections I and II only. The contents entry that r 21(1)(b)
+  inserts is numbered "III". legislation.gov.uk records the insertion "by
+  virtue of" r 21(2). The namespace `Environmental` follows the websites and
+  calls it Section III.
+* r 54.33(1) [QA r54-33-1] [QA r54-33-1-rule-54-31]: see
+  `mayTakePartAfterFailure`.
+* r 54.35(b) [QA r54-35-b]: see `appliedSectionIRules`.
 -/
 
 namespace CPR
@@ -312,7 +328,18 @@ evidence.
 
 Modelling choice: the printed text "and they comply" is read as a second,
 cumulative condition (contrast r 54.9(1)(b) in judicial review, where
-compliance alone admits a non-acknowledger to the final hearing). -/
+compliance alone admits a non-acknowledger to the final hearing).
+
+[QA r54-33-1-rule-54-31] The second condition reads "they comply with rule
+54.31 or any other direction of the court regarding the filing and service
+of— (a) detailed grounds …; and (b) any written evidence". r 54.31 is the
+rule on the acknowledgment of service; detailed grounds and written evidence
+are required by r 54.32. In the judicial review rule the same words refer to
+the rule on detailed grounds and evidence (r 54.9(1)(b): "complies with rule
+54.14 or any other direction of the court regarding the filing and service
+of" grounds and evidence). The words are in S.I. 2022/783, r 21(2) as made.
+The model takes compliance as one input and does not depend on which rule is
+meant. -/
 abbrev mayTakePartAfterFailure (courtAllows compliedWithDirections : Bool) : Prop :=
   courtAllows = true ∧ compliedWithDirections = true
 
@@ -328,7 +355,16 @@ abbrev mayRelyOnGround (inOriginalClaim courtPermission : Bool) : Prop :=
 /-- r 54.35: the Section I rules applied to environmental review, with
 (a) references to "permission to proceed" disregarded and (b) "the decision
 to which the claim relates" in r 54.19 read as "the matter to which the
-claim relates". -/
+claim relates".
+
+[QA r54-35-b] S.I. 2022/783, r 21(2) as made ends "shall be read as
+referring to “the matter to which the claim relates.”." The inserted text has
+two opening quotation marks still open at that point (one before "SECTION
+VII" and one before "the matter") and one closing mark. legislation.gov.uk
+takes the closing mark as the end of the inserted text, so its r 54.35(b)
+ends "“the matter to which the claim relates." with no closing mark.
+justice.gov.uk prints "“the matter to which the claim relates.”." and then a
+stray "(1)". -/
 def appliedSectionIRules : List String := ["54.10", "54.16", "54.17", "54.18", "54.19", "54.20"]
 
 /-- r 54.35 does not apply the Section I permission rules (rr 54.4, 54.11,

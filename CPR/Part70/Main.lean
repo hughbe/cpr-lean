@@ -22,6 +22,12 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/70> (up to date to
 * r 70.1(2)(ca) [QA r70-1-2-ca]: "the court which made the judgment or order"
   means "the county court or the High Court", in lower case, although the
   paragraph was inserted in 2021; see `MakingCourt.countyCourtOrHighCourt`.
+  Sub-paragraph (c) still ends "; and" although (ca) follows it, and (ca)
+  ends with a full stop although (d) follows.
+* r 70.1A heading [QA r70-1a-heading]: the contents table and the body head
+  the rule "Application for order". The rule deals with fines imposed under
+  the County Courts Act 1984 and provides for no application for an order
+  (`Fine`).
 
 The list of methods of enforcement referred to by r 70.2(1) is in Practice
 Direction 70A para 1.1 (page "Updated: Thursday, 10 August 2023"); it is

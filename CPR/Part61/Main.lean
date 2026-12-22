@@ -51,6 +51,17 @@ model follows legislation.gov.uk except where stated.
   permission ..." on a line of its own, and legislation.gov.uk does the same
   for the parallel words of r 61.11(5) [QA r61-4-7-b-layout]
   (`ServiceOut.allowed`).
+* r 61.9(6) [QA r61-9-6]: both texts read "a party at whose instance a notice
+  against arrest was entered". Part 61 defines "caution against arrest"
+  (r 61.1(2)(g)) and provides for one in r 61.7; it has no notice against
+  arrest. The words are in S.I. 2001/4015 Sch 5 as made. The model reads
+  them as "caution against arrest" (`CautionUndertakingJudgment`).
+* Two editorial points on legislation.gov.uk
+  [QA part61-annotation-f9-r61-8-10]: annotation F9 reads "Rule 61.1(m)
+  inserted (28.2.2017)" for r 61.1(2)(m), and r 61.8(10) is printed after
+  the "Textual Amendments" block of r 61.8 instead of directly after
+  r 61.8(9). In S.I. 2001/4015 Sch 5 as made, paragraph (10) follows
+  paragraph (9).
 * Typography only on justice.gov.uk: r 61.9(3)(b) "n a claim", a stray ")"
   in r 61.9(1)(a)(ii), "Omitted" where legislation.gov.uk shows dots, no
   body heading for r 61.14, and footnote numbers run into the text
@@ -544,7 +555,15 @@ theorem defence_before_judgment (s : DefaultState) (t d : Date)
 acknowledgment deadline is r 61.3(4) (`aosLastDay`) and, Part 58 applying
 through r 61.1(3), the defence deadline is r 58.10 with any r 15.5 agreed
 extension (`Part58.defenceDeadline`). `particularsAfterAos` says whether the
-particulars of claim were served after the acknowledgment (r 58.10(2)). -/
+particulars of claim were served after the acknowledgment (r 58.10(2)).
+
+Modelling choice: for service within the jurisdiction
+`Part58.defenceDeadline` gives the 28 days of r 15.4(1)(b), the period of a
+defendant who has filed an acknowledgment of service. A defendant who files
+no acknowledgment has the 14 days of r 15.4(1)(a), which end on the same day
+as the r 61.3(4) period when the claim form and particulars are served
+together; in that case the claimant may apply under r 61.9(1)(a) for
+judgment in default of acknowledgment. -/
 def inRem (s : Part58.Service) (claimFormServed particularsServed : Date)
     (particularsAfterAos : Bool) (ext : Part15.Extension)
     (aosFiledOn defenceFiledOn : Option Date) : DefaultState where
@@ -554,15 +573,24 @@ def inRem (s : Part58.Service) (claimFormServed particularsServed : Date)
   defenceDeadline := Part58.defenceDeadline s particularsServed particularsAfterAos ext
 
 /-- Claim form in rem with particulars served within the jurisdiction on
-Monday 11 January 2027, with no acknowledgment or defence: the
-acknowledgment is due by 25 January (r 61.3(4)) and the defence by
-8 February (r 58.10, 28 days after the particulars), so judgment in default
-of acknowledgment is available from 26 January and in default of defence
-from 9 February. -/
+Monday 11 January 2027. The acknowledgment is due by 25 January
+(r 61.3(4)). With no acknowledgment, judgment in default of acknowledgment
+is available from 26 January. -/
 example :
     let st := inRem .withinJurisdiction (ofYMD 2027 1 11) (ofYMD 2027 1 11) false
       Part15.Extension.none none none
-    ¬ st.defaultOfAos (ofYMD 2027 1 25) ∧ st.defaultOfAos (ofYMD 2027 1 26) ∧
+    ¬ st.defaultOfAos (ofYMD 2027 1 25) ∧ st.defaultOfAos (ofYMD 2027 1 26) := by
+  decide
+
+/-- The same claim, with an acknowledgment filed on 20 January and no
+defence: the defence is due by 8 February (r 15.4(1)(b) with r 58.10,
+28 days after the particulars), so judgment in default of defence is
+available from 9 February and judgment in default of acknowledgment is not
+available. -/
+example :
+    let st := inRem .withinJurisdiction (ofYMD 2027 1 11) (ofYMD 2027 1 11) false
+      Part15.Extension.none (some (ofYMD 2027 1 20)) none
+    ¬ st.defaultOfAos (ofYMD 2027 2 9) ∧
       ¬ st.defaultOfDefence (ofYMD 2027 2 8) ∧ st.defaultOfDefence (ofYMD 2027 2 9) := by
   decide
 
@@ -631,7 +659,11 @@ theorem inPersonam_diligent_safe (c : Part12.Claim) (a d : Date)
   Part12.Claim.diligent_defendant_safe c a d ha ha' hd hd' t
 
 /-- r 61.9(6): judgment against a person at whose instance a caution against
-arrest was entered, for breach of the r 61.7(2)(a)(ii) undertaking. -/
+arrest was entered, for breach of the r 61.7(2)(a)(ii) undertaking.
+
+[QA r61-9-6] The rule says "a notice against arrest". The undertaking it
+refers to is the one given under r 61.7(2)(a)(ii) on a request for a caution
+against arrest, so the words are read as "caution against arrest". -/
 structure CautionUndertakingJudgment where
   claimFormServedOn : Option Date
   /-- Sum claimed in the claim form (pence). -/

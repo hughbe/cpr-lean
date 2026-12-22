@@ -18,7 +18,7 @@ residential possession exclusion in r 24.2(b) remains.
 | r 24.1 | Scope | structural (`scopeSubjectToOtherParts`) |
 | r 24.2 | Types of proceedings in which summary judgment is available | formalised (`available`) |
 | r 24.3 | Grounds for summary judgment | formalised (`groundsMet`, `mayGiveSummaryJudgment`) |
-| r 24.4 | Timing of application and hearing | formalised: (1) claimant needs AoS/defence, permission or contrary rule; (2) Crown proceedings wait for the r 15.4 period; (3) specific performance etc. after service; (4) no defence needed before hearing; (5)–(6) 14 days' notice, variable by rule or PD |
+| r 24.4 | Timing of applications and hearing | formalised: (1) claimant needs AoS/defence, permission or contrary rule; (2) Crown proceedings wait for the r 15.4 period; (3) specific performance etc. after service; (4) no defence needed before hearing; (5)–(6) 14 days' notice, variable by rule or PD |
 | r 24.5 | Application notice and evidence | formalised: contents (1)–(2), 4-day service (2), 7-day and 3-day evidence limits (3), no re-filing (4) |
 | r 24.6 | Disposal of applications | structural (list of powers; r 3.1(3) conditions are not modelled further) |
 
@@ -34,7 +34,7 @@ The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/24>, "up to date with
 all changes known to be in force on or before 14 December 2026" (outstanding
 effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97). The
-whole Part was substituted by S.I. 2023/788 r 1(1) and Sch. 2 with effect
+whole Part was substituted by S.I. 2023/788 r 15 and Sch. 2 with effect
 from 1 October 2023 (immediately after S.I. 2023/572), and has not been
 amended since. **No differences of substance** between that text and the
 justice.gov.uk text modelled here. rr 24.1–24.6 agree word for word apart
@@ -78,8 +78,9 @@ inductive Occupier
   | mortgagor
   | tenant
   | contractHolder
-  /-- A former tenant or former contract-holder holding over whose
-  occupancy is protected (Rent Act 1977 / Housing Act 1988). -/
+  /-- "a former tenant or former contract-holder holding over with protected
+  occupancy" (r 24.2(b)). The rule names no statute as the source of the
+  protection. -/
   | formerHoldingOverProtected
   /-- Anyone else (e.g. a trespasser, a licensee, an unprotected former
   tenant). -/
@@ -198,14 +199,22 @@ structure Application where
   defenceExtension : Part15.Extension
   /-- r 24.4(1)(a): the court has given permission. -/
   courtPermission : Bool
-  /-- r 24.4(1)(b) / (3): a rule or practice direction states otherwise. -/
+  /-- r 24.4(1)(b): a rule or practice direction states that the claimant may
+  apply before an acknowledgment of service or a defence is filed. A rule or
+  practice direction that takes away the r 24.4(3) route is recorded in
+  `propertyAgreementClaim`, not here. -/
   ruleOrPDOtherwise : Bool
   /-- r 24.4(2): civil proceedings against the Crown (r 66.1(2)). -/
   crownProceedings : Bool
   /-- r 24.4(3)(a)–(b): a claim for specific performance or rescission of an
   agreement for the sale, purchase, exchange, mortgage or charge of property
   or for the grant or assignment of a lease or tenancy, or for forfeiture or
-  return of a deposit under such an agreement. -/
+  return of a deposit under such an agreement.
+
+  Modelling choice: r 24.4(3) ends "unless a rule or practice direction
+  states otherwise". Those words have no field of their own. This field is
+  `true` only where the claim is within (3)(a) or (b) and no rule or practice
+  direction states otherwise. -/
   propertyAgreementClaim : Bool
 
 namespace Application
@@ -306,8 +315,11 @@ theorem property_claim_after_service (a : Application) (hp : a.propertyAgreement
 /-! ## r 24.4(4): no defence needed before the hearing -/
 
 /-- r 24.4(4): if the application is made before the defendant has filed a
-defence, that defendant need not file a defence before the hearing. Returns
-whether the r 15.4 obligation to file a defence before the hearing remains. -/
+defence, that defendant need not file a defence before the hearing. The
+function returns `false` where the paragraph relieves the defendant, that is,
+where no defence had been filed by the day of the application. It returns
+`true` where a defence had been filed by that day, so that r 24.4(4) does not
+apply. -/
 def defenceRequiredBeforeHearing (a : Application) : Bool :=
   filedBy a.defenceFiledOn a.madeOn
 

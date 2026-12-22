@@ -77,14 +77,32 @@ Each file imports only CPR Part files and type-checks on its own.
 
 Counts: 33 formalised, 0 partial, 7 structural, 0 omitted (40 rows).
 
+A row marked formalised has declarations for the requirements of its
+paragraphs that can be stated as conditions. These paragraphs within such
+rows describe practice or refer to a rule and have no declaration: 9.1,
+9.11.1, 9.11.3, 9.11.9, 11.1, 11.4.5, 11.4.6, 12.1, 12.2.1(2), 12.2.3,
+12.2.4, 12.5.2, 12.5.4, 12.6.1(3), 12.6.2, 12.6.3, 12.8.1, 12.8.3, 12.8.5,
+12.8.9, 12.8.10, 14.2, 14.3(3), 14.5, 14.7, 16.2, 17.1 and 17.3(1).
+
 ## Source check
 
-The IR 2016 rules the practice direction cites exist with the headings it
-assumes, among them rr 1.46, 3.20–3.22, 7.3, 7.5–7.7, 7.9, 7.10, 7.13, 7.14,
-7.17, 7.23, 8.6, 8.15, 8.18, 8.24, 10.1–10.5, 10.8–10.10, 10.19, 10.22,
-10.23, 10.27, 10.29, 10.38, 10.39, 10.48, 10.165, 12.2, 12.30, 12.32, 12.59,
-12.64, 18.22, 18.30, 20.1–20.6 and Schedules 4, 5, 10 and 11. Points in the
-text:
+The IR 2016 rules the practice direction cites are in the arrangement of
+rules on legislation.gov.uk with headings that fit the use made of them:
+rr 3.20–3.22 (appointment out of court business hours), 7.3 (the statutory
+demand), 7.5–7.7 (contents, verification, presentation and filing of the
+petition), 7.9, 7.10 (notice of petition), 7.13, 7.14, 7.17, 7.23 (petition
+dismissed), 8.6, 8.15, 8.18, 8.24, 10.1–10.3, 10.5, 10.8–10.10, 10.19,
+10.22 (headed "Postponement of hearing"; paras 12.6 and 13.1(1) call it
+extension of the hearing date), 10.23, 10.27, 10.29, 10.38, 10.39, 10.48,
+10.165, 11.11, 12.2, 12.30, 12.32, 12.59, 18.22, 18.30, 20.1–20.6 and
+Schedules 4, 5, 10 and 11. Rule 12.30(1) lets the High Court transfer
+proceedings "to a specified hearing centre", the words of paras 10.1(4) and
+13.1(2)(a). Rule 12.32(2) requires the official receiver's report on a
+transfer application to state that the petitioner (or the debtor in debt
+relief order proceedings) consents or has had at least 14 days' notice; the
+14 days' notice to an incumbent office-holder in paras 10.3 and 13.3 is the
+practice direction's own. Regulation 22(1) of S.I. 1999/2979 is as para 20
+describes it. Points in the text:
 
 * [QA pdinsolvency-pd51o] Paras 8.1, 8.2, 9.3.2, 11.4.3 and 12.4.1 refer to
   "Electronic Practice Direction 51O" (printed "510" in paras 8.2 and 9.3.2).
@@ -135,6 +153,21 @@ text:
   above" for para 14.3(3)(a) or (b); para 22.1 refers to "the 2006 Act",
   which para 1.1 does not define; para 22.5 omits "a" before "validation
   order".
+* [QA pdinsolvency-para17-4-deputy] Paras 17.4(3), (4), (7), (8) and (9)
+  send corporate insolvency appeals to a High Court Judge "but not to a
+  Deputy". Rule 12.59(2)(b) sends them "to a High Court Judge", and
+  r 12.59(4) includes a deputy in each of its definitions
+  (`Appeals.lean`: `para17_4_excludes_deputies`).
+* [QA pdinsolvency-para12-5-4] Para 12.5.4 repeats the two sentences of
+  para 12.5.2 and refers to "this certificate", though para 12.5.3 requires
+  "evidence" of notice of adjournment and mentions no certificate. The last
+  sentences of paras 12.4.2 and 12.4.3 both say when the deposit is treated
+  as paid (`Personal.lean`: `AdjournmentEvidence`).
+* [QA pdinsolvency-para12-7-1] Para 12.7.1(2)(b) repeats "the appointment
+  letter should state that" inside a sub-paragraph that already follows
+  those words, and para 21.6 reads "an explanation as to why a decision to
+  exclude such material should be included" (`Personal.lean`:
+  `ServiceSteps`).
 * [QA pdinsolvency-contents] The contents table names Part Six
   "Applications relating to the Remuneration of Appointees" and Part Seven
   "Unfair Prejudice Petitions and Winding up"; the body headings are
@@ -146,6 +179,14 @@ days in the Act and IR 2016. The practice direction states most of its own
 short periods in business days or working days, so non-business days are
 excluded by its words. Periods are read as clear days (r 2.8(3)). "Working
 days" (paras 12.6.1 and 14.6) is read as business days.
+
+The practice direction does not define "business day". Section 251 of the
+Act defines it, for company insolvency, as any day other than a Saturday, a
+Sunday, Christmas Day, Good Friday or a bank holiday in any part of Great
+Britain. IR 2016 r 1.2 defines it, for the Rules as they relate to Parts 7A
+to 10 of the Act, by reference to bank holidays in England and Wales, and
+refers to s 251 for the Rules as they relate to Parts A1 to 7. The
+definitions that count business days take the calendar as an argument.
 -/
 
 namespace CPR
@@ -310,10 +351,11 @@ letter. -/
 inductive Application
   /-- 3.2(1): committal for contempt. -/
   | committal
-  /-- 3.2(2), 3.3(5): an injunction under s 37 Senior Courts Act 1981 or an
-  order under r 25.1(1); a search order (r 25.1(1)(h)) and a freezing order
-  (r 25.1(1)(f)) fall under 3.2(2), anything else (including an ancillary
-  order under r 25.1(1)(g)) under 3.3(5). -/
+  /-- 3.2(2), 3.3(5): an interim remedy, by its r 25.1(1) letter. A search
+  order (r 25.1(1)(h)) and a freezing order (r 25.1(1)(f)) fall under 3.2(2).
+  Any other injunction under s 37 Senior Courts Act 1981 (r 25.1(1)(a)) and
+  an ancillary order under r 25.1(1)(g) fall under 3.3(5). Paras 3.2–3.4 do
+  not name the other r 25.1(1) remedies, which follow para 3.1. -/
   | interimRemedy (r : Part25.Remedy)
   /-- 3.3(1): an administration order. -/
   | administrationOrder
@@ -348,7 +390,9 @@ inductive Tier
 def Application.tier : Application → Tier
   | .committal => .hcjOnly
   | .interimRemedy r =>
-      if r = .freezingInjunction ∨ r = .searchOrder then .hcjOnly else .hcjOrIcc
+      if r = .freezingInjunction ∨ r = .searchOrder then .hcjOnly
+      else if r = .interimInjunction ∨ r = .assetInformation then .hcjOrIcc
+      else .general
   | .administrationOrder => .hcjOrIcc
   | .provisionalLiquidator => .hcjOrIcc
   | .inherentJurisdiction => .hcjOrIccOrDRWithConsent
@@ -408,6 +452,13 @@ theorem icc_no_freezing (c : Bool) :
 Court Judge or ICC Judge. -/
 theorem ancillary_icc (c : Bool) :
     mayBeListedBefore (.interimRemedy .assetInformation) .iccJudge c = true := by
+  cases c <;> decide
+
+/-- Para 3.3(5) covers injunctions and the r 25.1(1)(g) ancillary order
+only. An application for an interim payment (r 25.1(1)(l)) is not named in
+paras 3.2–3.4 and may be listed under the general rule of para 3.1. -/
+theorem interim_payment_general (c : Bool) :
+    mayBeListedBefore (.interimRemedy .interimPayment) .districtJudgeDR c = true := by
   cases c <;> decide
 
 /-- Para 3.3(1): an administration order application never goes before a

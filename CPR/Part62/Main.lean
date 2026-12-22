@@ -29,6 +29,21 @@ legislation.gov.uk in each case.
 * r 62.16(5) [QA r62-16-5]: legislation.gov.uk prints "out of the
   jursidiction", a misspelling present in S.I. 2001/4015 Sch 6 as made;
   justice.gov.uk has "jurisdiction". The meaning is not in doubt.
+* Contents table [QA part62-contents-r62-12]: legislation.gov.uk lists
+  r 62.12 as "Application to Judge"; the rule is headed "Applications to
+  Judge". Both forms are in S.I. 2001/4015 Sch 6 as made. justice.gov.uk has
+  "Applications to Judge" in both places.
+* r 62.2(1)(b) [QA r62-2-1-b]: the third limb, "what matters have been
+  submitted to arbitration in accordance with an arbitration agreement;",
+  follows "(ii) … ; or" with no number of its own, on both sites and in
+  Sch 6 as made (`SectionIClaim.mattersSubmitted`).
+* r 62.9(1)(a)–(b) [QA r62-9-1-the-act]: both texts read "section 67 or 68
+  of the Act" and "section 69 of the Act". Part 62 defines "the 1996 Act"
+  (r 62.1(2)(d)) and does not define "the Act"; the opening words of
+  r 62.9(1) name the 1996 Act, which is the Act meant (`Challenge`).
+* r 62.1(2)(e) [QA pd62-para4-1-acas]: both texts name the ACAS Arbitration
+  Scheme (England and Wales) Order 2001, which S.I. 2004/753 art 3 revoked
+  on 6 April 2004.
 * Punctuation and typography only elsewhere (e.g. "(2A)" printed "2A)" on
   justice.gov.uk, footnote numbers run into the text) [QA b3-part62].
 
@@ -94,7 +109,10 @@ open Date Part02
 
 /-- r 62.1(2)(a)–(d): the Arbitration Acts. References to the 1996 Act
 include it as applied by the ACAS Arbitration Scheme (England and Wales)
-Order 2001 (r 62.1(2)(e)). -/
+Order 2001 (r 62.1(2)(e)).
+
+[QA pd62-para4-1-acas] S.I. 2004/753 art 3 revoked the 2001 Order on
+6 April 2004. -/
 inductive Act
   | a1950
   | a1975
@@ -162,7 +180,9 @@ inductive SectionIClaim
   | validAgreement
   /-- (b)(ii). -/
   | tribunalConstitution
-  /-- (b) (unnumbered third limb). -/
+  /-- (b), third limb: what matters have been submitted to arbitration in
+  accordance with an arbitration agreement. The limb has no number of its
+  own after (i) and (ii) [QA r62-2-1-b]. -/
   | mattersSubmitted
   /-- (c). -/
   | awardNotBinding
@@ -426,7 +446,9 @@ Act that an application or appeal be made to the court within a specified
 time. -/
 def s70LastDay (a : ApplicableDate) : Date := a.date + 28
 
-/-- A challenge (s 67 or s 68) or appeal (s 69). -/
+/-- A challenge (s 67 or s 68) or appeal (s 69). r 62.9(1)(a)–(b) calls
+these sections "of the Act"; they are sections of the 1996 Act
+[QA r62-9-1-the-act]. -/
 structure Challenge where
   cal : Calendar
   /-- When the arbitral proceedings commenced; this fixes which text of

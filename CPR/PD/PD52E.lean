@@ -32,15 +32,22 @@ Counts: 9 formalised, 0 partial, 4 structural, 0 omitted.
 
 ## Source check
 
-The rules cited in the practice direction (Part 23, r 52.12) are current on
-legislation.gov.uk to 14 December 2026. Points in the text and the page:
+The practice direction cites Part 23 (para 3.12) and no rule of Part 52.
+Part 23 and r 52.12, with which paras 2.2 and 3.5–3.8 are compared, are
+current on legislation.gov.uk to 14 December 2026. Points in the text and the
+page:
 
 * [QA pd52e-para2-2] Para 2.2 requires the appellant's notice within 10 days
-  of the case stated, and paras 3.5–3.8 and 3.14 set periods of 4 and 14
-  days. r 52.12(2)(b) fixes 21 days after the decision "subject to the
-  specific provision about time limits in rules 52.8 to 52.11 and Practice
-  Direction 52D", and does not mention Practice Direction 52E. Both readings
-  are modelled (`para2_2_last_day`, `rule_reading_21_days`).
+  of the case stated, and paras 3.5–3.8 set periods of 4 and 14 days for an
+  appellant's notice. r 52.12(2)(b) fixes 21 days after the decision
+  "subject to the specific provision about time limits in rules 52.8 to
+  52.11 and Practice Direction 52D", and does not mention Practice Direction
+  52E. Both readings are modelled (`para2_2_last_day`,
+  `rule_reading_21_days`).
+* [QA pd52e-para3-11] Para 3.11 reads "must be made to the court, which
+  would be the appeal court if the case were stated". The comma leaves "the
+  court" unidentified. The paragraph also prints "minister" where the term
+  defined in para 3.1 is "Minister or tribunal etc." (`OrderApplication`).
 
 * [QA pd52e-para1-2] Para 1.2(1) says "This section applies" where an appeal
   lies, or a question may be referred, by case stated, and para 1.2(2) makes
@@ -334,7 +341,10 @@ def entitledToBeHeard : StatingBody → Bool → Bool
   | _, _ => false
 
 /-- Paras 3.11–3.14: an application for an order directing a Minister or
-tribunal to state a case or refer a question. -/
+tribunal to state a case or refer a question.
+
+[QA pd52e-para3-11] Para 3.11 is read as requiring the application to be
+made to the court which would be the appeal court if the case were stated. -/
 structure OrderApplication where
   /-- 3.11: made to the court that would be the appeal court. -/
   toAppealCourt : Bool
@@ -375,14 +385,14 @@ theorem order_application_day_15_late (cal : Calendar) (a : OrderApplication)
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- Para 2.2: a case stated on Friday 5 March 2027 must be followed by an
-appellant's notice by Monday 15 March 2027. -/
-example : noticeInTime ew (ymd 2027 3 5) (ymd 2027 3 15) := by decide
-example : ¬ noticeInTime ew (ymd 2027 3 5) (ymd 2027 3 16) := by decide
+/-- Para 2.2: a case stated on Monday 1 March 2027 must be followed by an
+appellant's notice by Thursday 11 March 2027. -/
+example : noticeInTime ew (ymd 2027 3 1) (ymd 2027 3 11) := by decide
+example : ¬ noticeInTime ew (ymd 2027 3 1) (ymd 2027 3 12) := by decide
 
 /-- [QA pd52e-para2-2] Under r 52.12(2)(b) as written, the same case stated
-gives until Friday 26 March 2027. -/
-example : (ymd 2027 3 5) + 21 = ymd 2027 3 26 := by decide
+gives until Monday 22 March 2027. -/
+example : (ymd 2027 3 1) + 21 = ymd 2027 3 22 := by decide
 
 /-- Para 2.4: a notice filed on Thursday 4 March 2027 must be served by
 Wednesday 10 March 2027; the weekend does not count. -/

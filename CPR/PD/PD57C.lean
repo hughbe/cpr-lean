@@ -37,16 +37,21 @@ Counts: 11 formalised, 0 partial, 1 structural, 1 omitted.
 The rules cited (Part 23, rr 57.25–57.33) are current on legislation.gov.uk
 to 14 December 2026; the sections of the 2017 Act cited (ss 1(2)–(3), 2(2),
 3(2)(c), 3(3), 4, 17, 18, 19, 20(1), 21(1), 21(3), 22(3)) and regs 33(2)(a)
-and 34 of S.I. 2007/1253 say what the practice direction says they say.
-Points in the text:
+and 34 of S.I. 2007/1253 provide what the practice direction attributes to
+them. Points in the text:
 
 * [QA pd57c-title] The page heading begins with an opening quotation mark
   ("“PRACTICE DIRECTION 57C"), and para 11.1 ends with a closing one; the
   practice direction is printed as if it were quoted text.
 
-Other slips do not affect the meaning: "i f" in paras 1.1(4) and 2.3(1)(e),
-"(1 )as" in para 1.2, "is or have formerly been known" in para 1.2(1)(a),
-and "sub-paragraph 9.1" in para 9.2 for para 9.1.
+* [QA pd57c-slips] The text has slips that do not affect the meaning. They
+  are "i f" for "if" in paras 1.1(4) and 2.3(1)(e), "(1 )as" in para 1.2,
+  "is or have formerly been known" in para 1.2(1)(a), and "sub-paragraph
+  9.1" in para 9.2 for paragraph 9.1.
+* [QA pd57c-contents] The contents table gives the headings of paras 4, 6
+  and 8 in words that differ from the headings in the body, and lists
+  "OMITTED" against "Para. 7"; the body passes from para 6.2 to para 8.1
+  with no entry for para 7.
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)); the
 14 days of paras 3.1, 4.1, 5.1 and 5.2 are more than 5 days, so every day
@@ -417,6 +422,15 @@ theorem other_endorser_insufficient (n : Bool) : bondSecurityGiven .other n = fa
 effect so that the Public Guardian can be satisfied the requirements are
 met. This is structural: it records only the factor to be considered. -/
 def postponementConsidered (securityBeforeFunctions : Bool) : Bool := securityBeforeFunctions
+
+/-! ## Para 11: codes of practice -/
+
+/-- Para 11.1 draws attention to s 22(3) of the 2017 Act. Under that
+subsection a provision of a code of practice issued under s 22, or a failure
+to comply with one, that is relevant to a question arising in legal
+proceedings must be taken into account in deciding the question. The
+declaration is structural and records only when the duty arises. -/
+def codeTakenIntoAccount (relevantToQuestion : Bool) : Bool := relevantToQuestion
 
 /-! ## Dated examples -/
 

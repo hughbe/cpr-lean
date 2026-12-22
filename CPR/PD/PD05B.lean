@@ -1,6 +1,7 @@
 import CPR.Part05.Main
 import CPR.Part06.Service
 import CPR.Part02.Time
+import CPR.PD.PD02A
 
 /-!
 # Practice Direction 5B: Communication and filing of documents by e-mail
@@ -122,7 +123,12 @@ def Email.para2_3bcd (e : Email) : Bool :=
 
 /-- Para 2.4: the court may refuse to accept the e-mailed document.
 [QA pd05b-quotes] Para 2.4(c) ends with a closing quotation mark that has
-no opening mark. -/
+no opening mark.
+
+Modelling choice: para 2.4(a)–(c) does not list a document that is not a
+specified document. Para 2.1 permits a party to attach or include only
+specified documents, and the model treats any other document as one the
+court may refuse. -/
 def Email.mayRefuse (e : Email) : Bool :=
   !e.specifiedDocuments ||
   match e.venue with
@@ -202,16 +208,29 @@ def receivedOn (isOpen : Date → Bool) (i : Instant) : Option Date :=
 abbrev ew := Calendar.englandWales
 abbrev ymd := Date.ofYMD
 
-/-- An e-mail at 3.59 pm on Wednesday 23 December 2026 is received that day;
-one at 4 pm is deemed received on the next business day, Thursday
-24 December. One at 4.15 pm on Thursday 24 December is deemed received on
-Tuesday 29 December (Christmas Day, the weekend and the bank holiday on
-Monday 28 December intervene). -/
-example : receivedOn ew.isBusinessDay (Instant.at (ymd 2026 12 23) 15 59) = some (ymd 2026 12 23) := by
+/-- The days on which a County Court office is open under PD 2A para 3.2
+and its Annex, with no further closure directed by the Lord Chancellor. -/
+abbrev officeOpen : Date → Bool := PD02A.countyCourtOfficeOpen ew PD02A.noDirections
+
+/-- An e-mail at 3.59 pm on Wednesday 23 December 2026 is received that day.
+One at 4 pm is deemed received on the next day the court office is open.
+Under PD 2A para 3.2 the offices are closed on Thursday 24 December 2026
+(the further day of the Annex), Christmas Day, the weekend and Monday
+28 December (bank holiday), so that day is Tuesday 29 December. One at
+4.15 pm on Thursday 24 December is also deemed received on Tuesday
+29 December. -/
+example : receivedOn officeOpen (Instant.at (ymd 2026 12 23) 15 59) = some (ymd 2026 12 23) := by
   decide
+example : receivedOn officeOpen (Instant.at (ymd 2026 12 23) 16 0) = some (ymd 2026 12 29) := by
+  decide
+example : receivedOn officeOpen (Instant.at (ymd 2026 12 24) 16 15) = some (ymd 2026 12 29) := by
+  decide
+
+/-- Para 4.2 refers to "the next day the court office is open", which is not
+always the next business day (r 6.2(b)): Thursday 24 December 2026 is a
+business day on which the offices are closed, so counting business days
+would give 24 December for the e-mail sent at 4 pm on 23 December. -/
 example : receivedOn ew.isBusinessDay (Instant.at (ymd 2026 12 23) 16 0) = some (ymd 2026 12 24) := by
-  decide
-example : receivedOn ew.isBusinessDay (Instant.at (ymd 2026 12 24) 16 15) = some (ymd 2026 12 29) := by
   decide
 
 /-- An e-mail received from 4 pm is never filed on the day it arrives. -/

@@ -208,13 +208,15 @@ structure DQDefault where
 /-- r 26.4(9)(b): the statement of case stands struck out on `today`, without
 further order, when the party missed the original date, was served with the
 further notice, did not comply within 7 days of it, and those 7 days have
-passed. -/
+passed. A party who complied after the date specified but before the further
+notice was served has not failed to comply with the further notice, so that
+party is not struck out. -/
 def DQDefault.struckOut (cal : Calendar) (d : DQDefault) (today : Date) : Prop :=
   match d.furtherNotice with
   | none => False
   | some e =>
     compliedBy d.filed d.specified = false ∧ e.num + 7 < today.num ∧
-      ∀ f, d.filed = some f → ¬ withinDaysAfter cal 7 e f
+      ∀ f, d.filed = some f → ¬ (f.num ≤ e.num ∨ withinDaysAfter cal 7 e f)
 
 /-- r 26.4(9)(a): without the further 7-day notice there is no automatic
 strike-out. -/
@@ -229,7 +231,38 @@ theorem comply_within_further_period (cal : Calendar) (d : DQDefault) (today e f
     ¬ d.struckOut cal today := by
   simp only [DQDefault.struckOut, he]
   intro ⟨_, _, h⟩
-  exact h f hf hw
+  exact h f hf (Or.inr hw)
+
+/-- r 26.4(9): a party who complied late, but on or before the day the
+further notice was served, is not struck out under r 26.4(9)(b). -/
+theorem comply_before_further_notice (cal : Calendar) (d : DQDefault) (today e f : Date)
+    (he : d.furtherNotice = some e) (hf : d.filed = some f) (hle : f.num ≤ e.num) :
+    ¬ d.struckOut cal today := by
+  simp only [DQDefault.struckOut, he]
+  intro ⟨_, _, h⟩
+  exact h f hf (Or.inl hle)
+
+/-- The date specified is Monday 4 March 2024 and the further notice is
+served on Monday 11 March. A party who files on Friday 8 March, or on Monday
+18 March, is not struck out. A party who files on Tuesday 19 March, or not at
+all, is struck out. -/
+example : ¬ (DQDefault.mk (ofYMD 2024 3 4) (some (ofYMD 2024 3 8)) (some (ofYMD 2024 3 11))).struckOut
+    Calendar.englandWales (ofYMD 2024 4 1) :=
+  comply_before_further_notice _ _ _ _ _ rfl rfl (by decide)
+example : ¬ (DQDefault.mk (ofYMD 2024 3 4) (some (ofYMD 2024 3 18)) (some (ofYMD 2024 3 11))).struckOut
+    Calendar.englandWales (ofYMD 2024 4 1) :=
+  comply_within_further_period _ _ _ _ _ rfl rfl (by decide)
+example : (DQDefault.mk (ofYMD 2024 3 4) (some (ofYMD 2024 3 19)) (some (ofYMD 2024 3 11))).struckOut
+    Calendar.englandWales (ofYMD 2024 4 1) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro f hf
+  cases hf
+  decide
+example : (DQDefault.mk (ofYMD 2024 3 4) none (some (ofYMD 2024 3 11))).struckOut
+    Calendar.englandWales (ofYMD 2024 4 1) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro f hf
+  cases hf
 
 /-- r 26.4(10): orders open to the court on default in a r 26.2 claim. -/
 inductive DefaultOrder
@@ -292,7 +325,11 @@ abbrev MediationFacts.referred (m : MediationFacts) : Prop :=
   m.countyCourt = true ∧ m.normallySmall = true ∧ m.rtaPIOrHousingDisrepair = false ∧
     m.agreements ≠ [] ∧ m.agreements.all id = true
 
-/-- The r 26.6 facts for a claim on Part 26's own facts. -/
+/-- The r 26.6 facts for a claim on Part 26's own facts.
+
+Modelling choice: a claim that includes a tenant's or contract-holder's claim
+for repairs (`repairCost`) is treated as a housing disrepair claim within
+r 26.6(2)(a). -/
 def MediationFacts.ofClaim (c : Claim) (countyCourt rtaNonPI housingDisrepair : Bool)
     (agreements : List Bool) : MediationFacts :=
   { countyCourt, normallySmall := c.normalTrack == .smallClaims,
@@ -392,8 +429,8 @@ abbrev PilotMediationFacts.pilotApplies (m : PilotMediationFacts) : Prop :=
 
 /-- r 26.6(1), (2) and (4) as modified by PD 51ZE para 6: the claim will be
 referred to the Mediation Service once all parties have filed their
-directions questionnaires. No party's agreement is required, and housing
-disrepair claims are no longer excluded as such. -/
+directions questionnaires. No party's agreement is required, and the
+modified paragraph (2) does not exclude housing disrepair claims by name. -/
 abbrev PilotMediationFacts.referredUnderPilot (m : PilotMediationFacts) : Prop :=
   m.pilotApplies ∧ m.countyCourt = true ∧ m.normallySmall = true ∧
     m.onlySpecifiedSum = true ∧ m.startedOnOCMC = false ∧ m.rtaOrPI = false ∧
@@ -638,8 +675,14 @@ abbrev mayReassign (current to : Band) (changeOfCircumstances justifies : Bool) 
 
 /-! ## r 26.19: trial with a jury -/
 
-/-- r 26.19(1): an application for jury trial (other than libel or slander)
-must be made within 28 days of service of the defence.
+/-- r 26.19(1): an application for a claim to be tried with a jury, "other
+than a claim for libel and slander", must be made within 28 days of service
+of the defence.
+
+[QA r26-19-1] Modelling choice: paragraph (1) says "libel and slander" and
+paragraph (2) says "A claim for libel or slander". The exception in (1) is
+read as covering a claim for libel or for slander, which is the class of
+claim that (2) provides for.
 
 This is the 28-day period itself. Where its last day is a day on which the
 court office is closed, r 2.8(5) (`Part02.inTimeAtCourtOffice`) allows the

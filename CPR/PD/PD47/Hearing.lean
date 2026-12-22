@@ -7,6 +7,22 @@ import CPR.Part47.Rest
 
 Supplements CPR Part 47. Source and paragraph table: `CPR/PD/PD47/Main.lean`.
 This file covers paras 13–20 and type-checks on its own. Money is in pence.
+
+Points in the text recorded here:
+
+* [QA pd47-para14-2-r47-21] Para 14.2(1) applies r 47.21 (the right to appeal
+  against a decision of an authorised court officer) to provisional
+  assessments. It does not apply r 47.3, which lets an authorised court
+  officer make an assessment, or rr 47.22 to 47.24, which say who hears the
+  appeal and how (`para14_2_keeps_r47_21_alone`).
+* [QA pd47-para17-4] Para 17.4 reads "the provisions of Part 23 applies";
+  paras 13.7 and 18.8 read "apply" (`applicationsUnderPart23`).
+* [QA pd47-para13-2-l] Para 13.2(l) reads "under arrangement made for the
+  purposes of that Part of that Act"; paras 5.8(4) and 17.6 say
+  "arrangements made" (`HearingRequest.legalAid`).
+* [QA pd47-punctuation] Paras 5.8(1), 5.11(2), 5.12(7), 5.13(1), 5.13(3),
+  13.2(b), 13.12(iv) and (v) and 18.7 have slips of punctuation
+  (`Paper`, `fundHearingNoticeInTime`).
 -/
 
 namespace CPR
@@ -56,7 +72,8 @@ structure HearingRequest where
   statement : Bool
   /-- (l) the legal aid documents, where the court is to assess the costs of
   an assisted person, LSC funded client or person given civil legal
-  services. -/
+  services. [QA pd47-para13-2-l] The sub-paragraph reads "under arrangement
+  made for the purposes of that Part of that Act". -/
   legalAid : Bool
   legalAidDocuments : Bool
   /-- (m) the phase breakdown, if a costs management order was made. -/
@@ -102,6 +119,33 @@ def rightDocumentFor : Part47.Source → RightDocument
   | .judgment _ _ => .judgmentOrOrder
   | .discontinuance _ _ => .noticeOfDiscontinuance
   | .part36Acceptance _ => .part36Acceptance
+
+/-- Para 13.4: what the court does on receipt of the request. -/
+inductive AfterRequest
+  /-- The court fixes a date for the hearing. -/
+  | hearingDate
+  /-- The costs officer decides to give directions. -/
+  | directions
+  /-- The costs officer decides to fix a date for a preliminary appointment. -/
+  | preliminaryAppointment
+  deriving DecidableEq, Repr
+
+/-- Para 13.4: the court fixes a date for the hearing unless the costs officer
+decides on directions or a preliminary appointment. -/
+def afterRequest (costsOfficerDecision : Option AfterRequest) : AfterRequest :=
+  costsOfficerDecision.getD .hearingDate
+
+/-- Paras 13.7, 17.4 and 18.8: an application in the detailed assessment
+proceedings is made under Part 23. Para 13.8(3) says the same of an
+application to vary a direction.
+
+[QA pd47-para17-4] Para 17.4 reads "the provisions of Part 23 applies". -/
+def applicationsUnderPart23 : Bool := true
+
+/-- Para 13.8(2): where the detailed assessment proceedings are settled after
+a hearing date has been given, the receiving party gives notice to the court
+immediately. -/
+def settlementNoticeDue (hearingDateGiven settled : Bool) : Bool := hearingDateGiven && settled
 
 /-- Para 13.5: unless the court orders otherwise, a dispute only about
 disbursements is decided on the papers, without the parties. -/
@@ -156,9 +200,11 @@ inductive Paper
   | experts
   /-- (iii) any other relevant papers. -/
   | otherRelevant
-  /-- (iv) statements of case. -/
+  /-- (iv) statements of case. [QA pd47-punctuation] Item (iv) has no
+  punctuation after "statements of case". -/
   | statementsOfCase
-  /-- (v) correspondence, file notes and attendance notes. -/
+  /-- (v) correspondence, file notes and attendance notes. Item (v) is the
+  last and ends with a semicolon [QA pd47-punctuation]. -/
   | correspondence
   deriving DecidableEq, Repr
 
@@ -176,6 +222,19 @@ def inOrder : List Paper → Bool
 
 example : inOrder [.counsel, .experts, .statementsOfCase, .correspondence] = true := by decide
 example : inOrder [.correspondence, .counsel] = false := by decide
+
+/-- Para 13.13: where the court directs the receiving party to produce a
+document, it may ask the receiving party to choose between these courses. -/
+inductive ProductionElection
+  /-- Disclose the document to the paying party and rely on its contents. -/
+  | discloseAndRely
+  /-- Decline disclosure and rely on other evidence. -/
+  | declineAndUseOtherEvidence
+  deriving DecidableEq, Repr
+
+/-- Para 13.14: once the hearing has ended the receiving party removes the
+papers filed in support of the bill. -/
+def papersRemovedBy : Part47.Participant := .receivingParty
 
 /-- The paragraph numbers in the body under the heading "Detailed assessment
 hearing". -/
@@ -208,6 +267,14 @@ def para14_2Exceptions : List String := ["13.4", "13.5", "13.6", "13.7", "13.9",
 /-- Para 14.2: neither r 47.3 nor para 3 (authorised court officers) applies
 to a provisional assessment. -/
 theorem no_authorised_officer : "47.3" ∉ para14_2Rules ∧ "3" ∉ para14_2Paras := by decide
+
+/-- [QA pd47-para14-2-r47-21] Para 14.2(1) applies r 47.21, the right to
+appeal against a decision of an authorised court officer. It does not apply
+r 47.3, under which an authorised court officer makes an assessment, or
+rr 47.22 to 47.24 and para 20, which govern the appeal. -/
+theorem para14_2_keeps_r47_21_alone :
+    "47.21" ∈ para14_2Rules ∧ "47.3" ∉ para14_2Rules ∧ "47.22" ∉ para14_2Rules ∧
+      "47.23" ∉ para14_2Rules ∧ "47.24" ∉ para14_2Rules ∧ "20" ∉ para14_2Paras := by decide
 
 /-- [QA pd47-para13-9] Para 14.2(2) excepts para 13.9, which the practice
 direction does not contain. -/
@@ -289,23 +356,47 @@ abbrev interimApplicationAvailable (hearingRequestFiled : Option Date) (t : Date
 abbrev completedBillInTime (cal : Calendar) (hearingEnded filed : Date) : Prop :=
   Part47.completedBillInTime cal hearingEnded filed
 
-/-- Para 16.4: receipted fee notes and accounts are produced for every
-disbursement except those covered by a Precedent F(5) certificate. Para
-16.5: no final certificate until the court fees on assessment are paid. -/
+/-- Paras 16.4 and 16.5: the facts about receipts and court fees when the
+completed bill is filed. -/
 structure FinalCertificatePD where
+  /-- 16.4: receipted fee notes and receipted accounts are produced for the
+  disbursements. -/
   receiptsProduced : Bool
+  /-- 16.4: the disbursements are covered by a certificate in Precedent
+  F(5). -/
   coveredByF5 : Bool
+  /-- 16.5: all relevant court fees payable on the assessment are paid. -/
   feesPaid : Bool
   deriving DecidableEq, Repr
 
+/-- Para 16.4: with the completed bill, the party whose bill it is produces
+receipted fee notes and receipted accounts for all disbursements except those
+covered by a certificate in Precedent F(5). -/
+def FinalCertificatePD.receiptsDutyMet (p : FinalCertificatePD) : Bool :=
+  p.receiptsProduced || p.coveredByF5
+
 /-- Para 16.5 with r 47.17(3)–(4): the court issues a final costs
-certificate. -/
+certificate. Para 16.5 withholds the certificate only while court fees are
+unpaid. A failure to produce receipts under para 16.4 is not stated to stop
+the certificate; para 16.8 leaves unreceipted counsel's fees out of it
+(`counselFeesIncluded`). -/
 def finalCertificateIssues (f : Part47.FinalCertificateFacts) (p : FinalCertificatePD) : Bool :=
-  f.courtWillIssue && p.feesPaid && (p.receiptsProduced || p.coveredByF5)
+  f.courtWillIssue && p.feesPaid
 
 theorem unpaid_fees_no_certificate (f : Part47.FinalCertificateFacts) (p : FinalCertificatePD)
     (h : p.feesPaid = false) : finalCertificateIssues f p = false := by
   simp [finalCertificateIssues, h]
+
+/-- Once the fees are paid, the receipts do not decide whether the
+certificate issues. -/
+theorem receipts_do_not_stop_certificate (f : Part47.FinalCertificateFacts) (r c : Bool) :
+    finalCertificateIssues f ⟨r, c, true⟩ = f.courtWillIssue := by
+  simp [finalCertificateIssues]
+
+/-- Para 16.6: where the receiving party does not file a completed bill in
+accordance with r 47.17, the paying party may apply under Part 23 for an
+order under r 3.1. -/
+def payingPartyMayApply (completedBillFiledInTime : Bool) : Bool := !completedBillFiledInTime
 
 /-- Para 16.8: counsel's fees are included only if receipted, and only to the
 extent of the receipts (pence). -/
@@ -374,6 +465,10 @@ the legal representative a notice in Form N253 with the bill.
 practice direction"; the schedule annexed contains Precedents A to T and no
 Form N253. -/
 def provisionalNoticeForm : String := "N253"
+
+/-- Para 17.5: the legal representative completes the bill and the Community
+Legal Service assessment certificate, which is in this form. -/
+def legalAidAssessmentCertificateForm : String := "EX80A"
 
 /-- Paras 17.6–17.8: a legal aid schedule at prescribed rates. -/
 structure LegalAidSchedule where
@@ -470,7 +565,10 @@ theorem fundHearingAskedInTime_iff (cal : Calendar) (r i : Date) :
     fundHearingAskedInTime cal r i ↔ r.num ≤ i.num ∧ i.num ≤ r.num + 14 :=
   withinDaysAfter_long cal (by decide) r i
 
-/-- Para 18.7: at least 14 days' notice of the hearing, as under para 13.6. -/
+/-- Para 18.7: at least 14 days' notice of the hearing, as under para 13.6.
+
+[QA pd47-punctuation] Para 18.7 prints "14 days notice" with no apostrophe;
+para 13.6 prints "14 days’ notice". -/
 abbrev fundHearingNoticeInTime (cal : Calendar) (hearing givenOn : Date) : Prop :=
   hearingNoticeInTime cal hearing givenOn
 

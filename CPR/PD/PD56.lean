@@ -71,6 +71,19 @@ what the practice direction attributes to them, on legislation.gov.uk to
   there has been a single County Court, without districts; para 2.2(2)
   speaks of the County Court hearing centre serving the address where the
   land is situated (`paymentCourt`).
+* [QA pd56-para13-2-2-14-5] Paras 13.2(1) and 14.5(1) require "an
+  application notice containing or accompanied by evidence". Paras 13.2(2)
+  and 14.5(2) then speak of "the filing of the witness statement" and of the
+  persons "whose name and address are given in the witness statement"; no
+  witness statement has been mentioned, and the evidence may be in the
+  application notice. Para 14.5(1)(e) says "so far as they are known to the
+  tenant", although para 14.5 applies to "a person" who pays money into
+  court (`PaymentIn`).
+* [QA pd56-slips] The note after para 2.6 names the "Small Business
+  Enterprise and Employment Act 2015", without the comma that the short
+  title has and para 3.20(9) prints. Para 5.6 reads "Evidence need not be
+  filed – with the claim form or acknowledgment of service", with a dash
+  that belongs to nothing.
 
 Para 2.6 and para 13.5 refer to a Property, Trusts and Probate List of the
 Business and Property Division, the Division created on 1 October 2026
@@ -373,7 +386,10 @@ example : servedChain [false, false, true, false] = 3 := rfl
 
 /-- Para 5.6: no evidence need be filed with the claim form or
 acknowledgment. Para 5.7: certification under s 3 of the 1927 Act is by
-order. -/
+order.
+
+[QA pd56-slips] Para 5.6 is printed "Evidence need not be filed – with the
+claim form or acknowledgment of service". -/
 inductive CertificationForm
   | order
   deriving DecidableEq, Repr
@@ -483,7 +499,11 @@ theorem paymentCourt_default {α : Type} [DecidableEq α] (madeAt s : α) :
     paymentCourt s none = (Part56.countyCourtCentres madeAt s).2 :=
   (Part56.ends_up_at_local_centre madeAt s).symm
 
-/-- Paras 13.2 and 14.5: an application to pay money into court. -/
+/-- Paras 13.2 and 14.5: an application to pay money into court.
+
+[QA pd56-para13-2-2-14-5] Sub-paragraph (2) of each paragraph calls the
+evidence of sub-paragraph (1) "the witness statement". The model treats the
+evidence, in whatever form, as one set of statements. -/
 structure PaymentIn where
   /-- (1)(a)–(e): reasons, property or interest, vesting order (1993 Act),
   landlord, persons interested. -/

@@ -8,10 +8,10 @@ Supplements CPR r 7.10.
 
 Source: <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part07/pd_part07c>,
 page "Updated: Sunday, 1 October 2023", as served on 18 December 2026. The
-page's heading is "Practice Direction 7B – Production Centre", and the number
+page's heading is "PRACTICE DIRECTION 7B – PRODUCTION CENTRE", and the number
 in the heading is used here; the URL ends "pd_part07c" [QA pd07b-url].
-r 7.10 and the note to r 6.23(2) refer to this practice direction as
-"Practice Direction 7B". Practice directions are not published on
+r 7.10(2) and (3) and the note in r 6.23(2) refer to this practice direction
+as "Practice Direction 7B". Practice directions are not published on
 legislation.gov.uk, so the justice.gov.uk page is the only published text.
 The rules it refers to are read from legislation.gov.uk (SI 1998/3132, up to
 date to 14 Dec 2026).
@@ -164,7 +164,12 @@ inductive Destination
 /-- Para 1.3(2)(e): before directions questionnaires are filed, where
 proceedings needing directions or a hearing before judgment are sent. A
 counterclaim makes its receipt "the relevant time" for r 26.3 and the
-proceedings go under r 26.3(3)–(4). -/
+proceedings go under r 26.3(3)–(4).
+
+Modelling choice: sub-paragraphs (i), (ii) and (iii) are joined by "or" and
+the text does not say which governs once a counterclaim has been received.
+Sub-paragraph (iii) is taken first, because it names the receipt of the
+counterclaim as the relevant time for r 26.3. -/
 def sendBeforeDQ (defendantIsIndividual counterclaimReceived : Bool) : Destination :=
   if counterclaimReceived then .underR26_3
   else if defendantIsIndividual then .defendantsHomeCourt

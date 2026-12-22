@@ -56,6 +56,19 @@ disrepair claims and any claim in which a party does not agree to referral;
 para 6(a) replaces the whole of that paragraph for pilot claims. Points in
 the text:
 
+* [QA pd51ze-annex-r26-6-will] r 26.6(4) on legislation.gov.uk says the claim
+  "shall be referred to the Mediation Service" and r 26.6(5) that the
+  proceedings "shall automatically be stayed". The annex prints "will" in
+  both places. Para 6(b) replaces only the words from "indicate" to
+  "mediation" in r 26.6(4), and para 6 does not alter r 26.6(5)
+  (`annexR26_6Words`).
+
+* [QA pd51ze-para10] Para 10 inserts r 45.13(2A), under which the court "may
+  also make an order under paragraph (1) or (2) on its own initiative in any
+  case where rule 26.6(6) applies". r 45.13(1) and (2) apply only "in a
+  claim to which Section VI, Section VII or Section VIII of this Part
+  applies", and r 26.6 applies to claims that would normally be allocated to
+  the small claims track (`own_initiative_needs_section`).
 * [QA pd51ze-note-ocmc] The note at the head of the page limits the
   provisions for Online Civil Money Claims to claims submitted at or after
   11am on 5 November 2024. Paras 2 and 3(b), which define the claims in the
@@ -308,9 +321,12 @@ def r45_13OrderAvailable (sectionVItoVIII unreasonable r26_6_6Applies : Bool) :
   | .otherPartyApplies => sectionVItoVIII && unreasonable
   | .court => sectionVItoVIII && unreasonable && r26_6_6Applies
 
-/-- The new (2A) creates no order outside Sections VI to VIII: it lets the
-court act without an application only where r 45.13(1) or (2) could already
-be invoked by a party. -/
+/-- [QA pd51ze-para10] The new (2A) creates no order outside Sections VI to
+VIII: it lets the court act without an application only where r 45.13(1) or
+(2) could already be invoked by a party. A claim that stays on the small
+claims track is not within those Sections (r 45.43(1) applies Section VI to a
+claim "which would normally be or is allocated to the fast track"), so for
+such a claim (2A) provides no order. -/
 theorem own_initiative_needs_section (u b : Bool) (i : Initiator) :
     r45_13OrderAvailable false u b i = false := by
   cases i <;> rfl
@@ -333,6 +349,18 @@ example : r45_13Amount ⟨Part16.pounds 3000, 0, Part16.pounds 400⟩ true = Par
   decide
 
 /-! ## The annex -/
+
+/-- [QA pd51ze-annex-r26-6-will] The words of r 26.6(4) and (5) as the annex
+prints them, each paired with the words of the rule on legislation.gov.uk.
+Para 6 does not alter either pair. -/
+def annexR26_6Words : List (String × String) :=
+  [("the claim will be referred to the Mediation Service",
+    "the claim shall be referred to the Mediation Service"),
+   ("the proceedings will automatically be stayed",
+    "the proceedings shall automatically be stayed")]
+
+/-- In each pair the annex and the rule differ. -/
+example : annexR26_6Words.all (fun p => p.1 != p.2) = true := by decide
 
 /-- [QA pd51ze-annex-pd27a] The annex's text of PD 27A Appendix B closes with
 "settled before the hearing.”", a closing quotation mark with no opening

@@ -23,7 +23,7 @@ Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/35>
 | r 35.11 | Use by one party of a report disclosed by another | formalised |
 | r 35.12 | Discussions between experts | formalised: power, statement, (4) without-prejudice content, (5) agreement not binding unless expressly agreed |
 | r 35.13 | Failure to disclose a report | formalised |
-| r 35.14 | Expert's request for directions | formalised: 7 and 4 days' notice (r 2.8 clear days; the 4-day period skips weekends and bank holidays) |
+| r 35.14 | Expert's request for directions | formalised: 7 and 4 days' notice (r 2.8 clear days; the 4-day period skips weekends and bank holidays); (3), a direction that a party be served with a copy of the directions, is not modelled |
 | r 35.15 | Assessors | formalised: functions, report before trial, remuneration, deposit, the (7) public-money carve-out |
 
 Counts: 14 formalised (r 35.4 takes the protocol definitions of (3G) as
@@ -40,14 +40,23 @@ box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 35).
 There are no differences of substance. r 35.4(3A) and r 35.5(2) name only the small
 claims and fast tracks, as modelled; for the intermediate track, r
 26.9(7)(c)(ii) contemplates oral expert evidence from up to two experts per
-party. The only textual difference:
+party. The textual differences:
 
 * [QA r35-4-note] After r 35.4(3A) legislation.gov.uk prints the note
   "(Paragraph 7 of Practice Direction 35 sets out some of the circumstances
   the court will consider when deciding whether expert evidence should be
   given by a single joint expert.)", inserted with (3A) by S.I. 2009/2092
-  r 5(g) (1 October 2009). The page goes straight from (3A) to (3B). The
-  note is not modelled.
+  r 5(g) (1 October 2009). The justice.gov.uk page goes straight from (3A)
+  to (3B). The note is not modelled.
+* [QA part35-contents] The contents table on legislation.gov.uk reads
+  "General requirement for expert evidence to be given in written report"
+  (r 35.5) and "Power of court to direct party to provide information"
+  (r 35.9). The headings over the two rules, and the contents table on
+  justice.gov.uk, read "in a written report" and "direct a party". No
+  effect on the model.
+* [QA b3-part35] In r 35.15(1) justice.gov.uk has no space between the
+  footnote marker after "County Courts Act 1984" and the words "as an
+  assessor".
 -/
 
 namespace CPR
@@ -524,7 +533,8 @@ abbrev Instruction.compliant (i : Instruction) : Prop :=
 structure FeeDirections where
   /-- (a) a cap on fees and expenses (pence); `none` = no cap. -/
   cap : Option Nat
-  /-- (b) the parties must pay that amount into court. -/
+  /-- (b) some or all of the relevant parties must pay that amount into
+  court. -/
   paymentInRequired : Bool
   /-- Whether the payment in has been made. -/
   paidIn : Bool

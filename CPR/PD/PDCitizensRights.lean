@@ -30,6 +30,9 @@ The practice direction cites no rule. Points in the text:
   IMA" without saying what "the IMA" is; the name appears only in the
   address in para 2.2(b). Para 2.2(a) allows notice "by email" but gives no
   email address (`NoticeMethod`).
+* [QA pdcitizensrights-para2-3] Para 2.3 prints sub-paragraphs (a) and (b) as
+  one paragraph, and (b) refers to "the relevant or other party", a term the
+  practice direction does not otherwise use (`permitted`).
 -/
 
 namespace CPR
@@ -91,7 +94,9 @@ inductive Response
 
 /-- Para 2.3: the court considers whether an order should be made or a step
 taken, but no order may be a sanction or a costs order against the party in
-default or any other party. -/
+default or any other party.
+[QA pdcitizensrights-para2-3] The text says "the relevant or other party";
+"relevant" is read as the party who did not send the copy. -/
 def permitted : Response → Bool
   | .orderOrStep => true
   | _ => false

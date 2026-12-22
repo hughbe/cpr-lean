@@ -19,7 +19,9 @@ proceedings to stop time running and the claim is stayed at once.
 Money is in **pence**.
 
 Points in the text of these sections: [QA pd27b-para7-1-2] (para 7.1(2)(a)
-"or and admission"), [QA pd27b-para10-2] (para 10.2(a)(ii) cites para 10.10
+"or and admission"), [QA pd27b-para8-9] (para 8.9(3) asks whether the
+defendant continues to dispute entitlement to an interim payment that the
+parties have agreed), [QA pd27b-para10-2] (para 10.2(a)(ii) cites para 10.10
 for the conduct of hearings), [QA pd27b-para10-4] (para 10.4(2)(a) cites
 paras 10.13 and 10.14, which do not exist), [QA pd27b-para10-11] (para 10.11
 has two sub-paragraphs (3)) and [QA pd27b-appc-table-g] (Table G(2) has a
@@ -109,18 +111,23 @@ example : netOfContribution 200000 25 = 150000 := by decide
 example : mayOrderInterim [.admission] (netOfContribution 200000 25) 150000 := by decide
 example : ¬ mayOrderInterim [.admission] (netOfContribution 200000 25) 160000 := by decide
 
-/-- Para 7.11(3)–(4): whether the court will normally order the defendant to
-pay the court fee with an interim payment order. The court will not
-normally do so where the interim payment obtained is no greater than an offer
-the defendant made before the claim was started or continued under
-Section 7. -/
+/-- Para 7.11(3)–(4): on making an order for an interim payment the court
+"may order at the same time" that the defendant pay the court fee
+(para 7.11(3)). It "will not normally order" this where the claimant has
+failed to obtain an interim payment greater than any offer the defendant made
+before the claim was started or continued under Section 7 (para 7.11(4)).
+The function is `false` in the para 7.11(4) case and `true` where the
+para 7.11(3) power is not so limited. Para 7.11(3) says "may", so `true`
+does not mean that the court will make the order; para 8.11(2), for an
+agreed interim payment, says "will normally order". -/
 def interimFeeNormallyOrdered (obtained : Nat) (bestOffer : Option Nat) : Bool :=
   match bestOffer with
   | none => true
   | some o => decide (o < obtained)
 
-/-- An interim payment equal to the defendant's earlier offer does not
-normally carry the court fee. -/
+/-- Where the interim payment ordered equals the defendant's earlier offer,
+the court will not normally order the defendant to pay the court fee
+(para 7.11(4)). -/
 theorem fee_not_for_matching_offer (x : Nat) : interimFeeNormallyOrdered x (some x) = false := by
   simp [interimFeeNormallyOrdered]
 
@@ -326,6 +333,38 @@ abbrev ackInTime (cal : Calendar) (formServed filed : Date) : Prop :=
 theorem ackInTime_iff (cal : Calendar) (s f : Date) :
     ackInTime cal s f ↔ s.num ≤ f.num ∧ f.num ≤ s.num + 14 :=
   withinDaysAfter_long cal (by decide) s f
+
+/-- Paras 7.9(3), 8.9(3), 10.9(3), 11.9(3): what the defendant must state in
+form RTAASO. -/
+inductive AckStatement
+  /-- Paras 7.9(3) and 8.9(3): whether the defendant (a) continues to dispute
+  entitlement to an interim payment or (b) agrees to pay the sum requested. -/
+  | interimPosition
+  /-- Para 10.9(3): the reasons why the defendant should not pay the fees or
+  other disbursements claimed. -/
+  | reasonsAgainstPayingFees
+  /-- Para 11.9(3): the reasons why an order should not be made. -/
+  | reasonsAgainstOrder
+  deriving DecidableEq, Repr
+
+/-- The statement each section requires in form RTAASO. Section 9 has no
+acknowledgment of service. -/
+def ackStatement : Sec → Option AckStatement
+  | .s7 | .s8 => some .interimPosition
+  | .s9 => none
+  | .s10 => some .reasonsAgainstPayingFees
+  | .s11 => some .reasonsAgainstOrder
+
+/-- [QA pd27b-para8-9] Para 8.9(3) has the words of para 7.9(3): the defendant
+states whether they "continue to dispute entitlement to an interim payment"
+or "agree to pay the sum requested". A Section 8 claim is brought where the
+parties have agreed the amount of an interim payment in writing and the
+defendant has not paid it (para 8.3(1)), so there is no earlier dispute about
+entitlement for the defendant to continue. Para 11.9(3), for an agreed
+settlement sum that has not been paid, asks for "the reasons why an order
+should not be made". -/
+theorem section8_ack_same_as_section7 :
+    ackStatement .s8 = ackStatement .s7 ∧ ackStatement .s8 ≠ ackStatement .s11 := by decide
 
 /-- Paras 7.9(4), 8.9(4), 10.9(4), 11.9(4): the defendant's insurer may sign
 and file the acknowledgment and give its address for service. -/

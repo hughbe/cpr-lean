@@ -6,8 +6,8 @@ import CPR.Part02.Time
 Source (modelled): <https://www.legislation.gov.uk/uksi/1998/3132/part/57A>,
 stated to be up to date to 14 December 2026. Part 57A was substituted with
 effect from 1 October 2026 by the Civil Procedure (Amendment No. 2) Rules
-2026 (S.I. 2026/817), r 1(4), Sch 1; its heading is now "The Business and
-Property Division" (formerly "Business and Property Courts").
+2026 (S.I. 2026/817), rr 1(4) and 14 and Sch 1, under the heading "The
+Business and Property Division".
 
 Compared with
 <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-57a-business-and-property-courts>
@@ -17,8 +17,9 @@ substitution word for word.
 
 [QA part57a-numbering] The body numbers the rules "57.A1", "57.A2" and
 "57.A3", while the contents table lists them as "Rule 57A.1", "Rule 57A.2"
-and "Rule 57A.3"; justice.gov.uk has the same mismatch. Every other lettered
-Part uses the form "63A.1". The mismatch is in S.I. 2026/817 Sch 1 as made.
+and "Rule 57A.3"; justice.gov.uk has the same mismatch. Part 63A, the only
+other lettered Part, numbers its rules "63A.1" to "63A.4" in the contents
+table and in the body. The mismatch is in S.I. 2026/817 Sch 1 as made.
 No other rule cites these rules by number. This file cites them as
 r 57A.1–57A.3.
 

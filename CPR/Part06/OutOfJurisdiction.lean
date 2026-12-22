@@ -50,11 +50,11 @@ open Date Calendar Part02
 
 /-! ## rr 6.30–6.31 (structural)
 
-r 6.31(c) on legislation.gov.uk: "'Civil Procedure Convention' means any
+r 6.31(c) on legislation.gov.uk: "‘Civil Procedure Convention’ means any
 Convention (including the Hague Convention) entered into by the United
 Kingdom regarding service out of the jurisdiction". justice.gov.uk prints
-"means any and any other Convention" [QA r6-31-c-justice]. The definition is
-not modelled: whether a Convention or Treaty provides for service is a fact
+the same words. The definition is not modelled: whether a Convention or
+Treaty provides for service is a fact
 (`Country.conventionProvidesService`). -/
 
 /-- Where the defendant (or other party) is to be served. "Jurisdiction"
@@ -368,16 +368,17 @@ theorem no_permission_unless_proper_place (a : PermissionApplication)
 /-- r 6.37(5): an order giving permission. The periods are in days and
 (5)(a)(i)–(iii) come from the PD 6B table.
 
-Source check: r 6.37(5)(b) now reads only "it may give directions about the
-method of service" (words substituted by S.I. 2022/783 r 7(5), 1.10.2022).
-The former limb (5)(b)(ii), permission to serve other documents out of the
-jurisdiction, is no longer in the rule: under r 6.38 (as substituted by S.I. 2022/783
-r 7(6)) such documents need no permission. justice.gov.uk prints the new
-words followed by the old limbs "(i) give directions about the method of
-service; and (ii) give permission for other documents in the proceedings to
-be served out of the jurisdiction", a mixture of old and new text that was never the law
-[QA r6-37-5-b-justice]. The model therefore has `methodDirectionsGiven` and no field for permission to
-serve other documents. -/
+Source check: r 6.37(5)(b) on legislation.gov.uk reads only "it may give
+directions about the method of service" (words substituted by S.I. 2022/783
+r 7(5), 1.10.2022). The former limb (5)(b)(ii), permission to serve other
+documents out of the jurisdiction, was removed by that substitution: under
+r 6.38 (as substituted by S.I. 2022/783 r 7(6)) such documents need no
+permission. justice.gov.uk prints the new words followed by the old limbs
+"(i) give directions about the method of service; and (ii) give permission
+for other documents in the proceedings to be served out of the
+jurisdiction", a mixture of old and new text that was never the law
+[QA r6-37-5-b-justice]. The model has `methodDirectionsGiven` and no field
+for permission to serve other documents. -/
 structure PermissionOrder where
   aosPeriod : Option Nat
   admissionPeriod : Option Nat
@@ -603,8 +604,9 @@ abbrev Request643.complete (r : Request643) : Prop :=
 
 /-- r 6.43(4): where the Senior Master sends the documents: to the
 designated authority, or "in any other case, to the Foreign, Commonwealth
-and Development Office" (S.I. 2020/942). justice.gov.uk still prints
-"Foreign and Commonwealth Office" [QA r6-43-r6-50-fcdo-justice]. -/
+and Development Office" (S.I. 2020/942). justice.gov.uk prints the same
+name here; r 6.50(a)(ii) is the one provision where it keeps the former
+name (see `Requester`). -/
 inductive Forwardee
   | designatedAuthority
   | fcdo
@@ -642,9 +644,17 @@ abbrev OfficialCertificate643.isEvidence (c : OfficialCertificate643) : Prop :=
 /-! ## r 6.44: service on a State -/
 
 /-- r 6.44(3) (with r 6.46): what must be filed in the Central Office. The
-request is for service "through the Foreign, Commonwealth and Development
-Office" (S.I. 2020/942); justice.gov.uk prints "Foreign and Commonwealth
-Office" in rr 6.44 and 6.46 [QA r6-43-r6-50-fcdo-justice]. -/
+request is "a request for service to be arranged by the Foreign,
+Commonwealth and Development Office" (r 6.44(3)(a); S.I. 2020/942).
+justice.gov.uk prints the same name in rr 6.44 and 6.46.
+
+[QA r6-44-note] The note after r 6.44(7) says that s 12(6) of the State
+Immunity Act 1978 "provides that section 12(1) enables the service of a
+claim form or other document in a manner to which the State has agreed".
+Section 12(6) provides that s 12(1) "does not prevent" such service;
+s 12(1) itself requires transmission through the Foreign, Commonwealth and
+Development Office. `methodPermitted` follows r 6.44(7), under which the
+agreed method and the r 6.44 procedure are both available. -/
 structure Request644 where
   requestForFCDO : Bool
   copyOfDocument : Bool
@@ -741,7 +751,14 @@ theorem absent_foreign_defendant (j : Judgment647) (h1 : j.hearingFixedAtIssue =
 
 /-- r 6.48 (structural): Section V applies to service in England and Wales
 of documents in connection with civil or commercial proceedings in a
-foreign court or tribunal, i.e. one in a country outside the UK (r 6.49(b)). -/
+foreign court or tribunal, i.e. one in a country outside the UK (r 6.49(b)).
+
+[QA r6-48] r 6.48 reads "This Section— (a) applies to the service in
+England and Wales of any document in connection with civil or commercial
+proceedings in a foreign court or tribunal;" and nothing follows.
+S.I. 2019/521 reg 4(21) omitted "but" at the end of (a) and the whole of
+(b), which left a single sub-paragraph (a) that ends with a semicolon. The
+meaning is not affected. -/
 def sectionVApplies (civilOrCommercial courtOutsideUK servedInEW : Bool) : Bool :=
   civilOrCommercial && courtOutsideUK && servedInEW
 

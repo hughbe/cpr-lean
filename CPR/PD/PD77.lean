@@ -50,6 +50,18 @@ to quash an acquittal) has no supplementing provisions.
   respondent's licence". In a referral under Section 3 of Part 77 the
   Secretary of State is the claimant and the prisoner the defendant
   (r 77.18) (`licenceConditionGuidance`).
+* [QA pd77-para6-1] Para 6.1(1) sets out its two lists as bullet points
+  without letters, so that an item cannot be cited. The first list ends its
+  second item with "or", although its three items deal with different
+  things (who reads the statement, how much of it is read, and by what
+  means) and more than one of them applies to any reading
+  (`mayAllowReading`).
+* [QA pd77-para1-1-note] The note to para 1.1 reads "(Rule 8.1(3) allows the
+  court to make an order that the claim continue as if the claimant had not
+  used the Part 8 procedure.)". Rule 8.1 was substituted on 1 October 2022
+  (S.I. 2022/783 r 9(1)). In the substituted rule that power is r 8.1(4),
+  and r 8.1(3) provides that in the County Court a Part 8 claim may be made
+  at any County Court hearing centre (`Continuation`, `continuesUnder`).
 -/
 
 namespace CPR
@@ -59,8 +71,12 @@ open Date Part77
 
 /-! ## Para 1: the claim form for a SCPO -/
 
-/-- Para 1.1 with r 8.1(3): the claim starts under Part 8, and the court may
-order it to continue under Part 7. -/
+/-- Para 1.1 with r 8.1(4): the claim starts under Part 8, and the court may
+order it to continue under Part 7.
+
+[QA pd77-para1-1-note] The note to para 1.1 cites r 8.1(3) for the power to
+order the claim to continue as if the Part 8 procedure had not been used.
+That power is r 8.1(4); r 8.1(3) concerns County Court hearing centres. -/
 inductive Continuation
   | part8
   | part7
@@ -240,7 +256,13 @@ structure VPSFactors where
 
 /-- Para 6.1(1): the court may allow the statement to be read in any
 combination of reader, extent and means, having had regard to the three
-matters. -/
+matters.
+
+[QA pd77-para6-1] Modelling choice: para 6.1(1) joins "by the maker of the
+VPS or another person", "in whole or in part or in a summary" and "in person
+or through a video link or recording or by some other means" with "or". The
+three items are read as cumulative, because every reading has a reader, an
+extent and a means. -/
 abbrev mayAllowReading (f : VPSFactors) (_ : Reader) (_ : Extent) (_ : Means) : Prop :=
   f.makerWishesConsidered = true ∧ f.contentsConsidered = true ∧ f.harmConsidered = true
 

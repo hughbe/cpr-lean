@@ -113,6 +113,19 @@ and is printed the same on legislation.gov.uk and justice.gov.uk
 * [QA r27-15-1-r45-14] r 45.14(1) and (2) read "as if the claim been
   allocated" and "as if the claim been assigned", without "had"
   (`costsOnReallocation`).
+* [QA r45-24-3-a] r 45.24(3)(a) defines "His Majesty’s Revenue and Customs
+  charges"; rr 45.24(2), (4) and 45.26 use "HMRC charges"
+  (`Commencement.lean`, `sectionIIIApplies`).
+* [QA r45-52-2] r 45.52(2) is "Subject to rule 45.6(3)", a definition made
+  for r 45.6(2)(a), which concerns Tables 12 and 14 and not Table 15
+  (`NoiseInducedHearingLoss.lean`, `sectionVIIIApplies`).
+* [QA r45-62-3] r 45.62(3) refers to "a report to which paragraph (1)
+  applies"; the reports are listed in paragraph (2) (`Disbursements.lean`,
+  `r45_62_3_readings_differ`).
+* [QA r45-62-5] r 45.62(5) lists seven defined terms against six
+  sub-paragraphs of paragraph 1.1 of the RTA Protocol, with a comma missing
+  from the first list and "and" twice in the second (`Disbursements.lean`,
+  `MedicalItem`).
 * [QA part45-contents] The contents table does not match seven rule
   headings: r 45.6 "Defendants’ costs - assessment" (heading "Defendants’
   costs"); r 45.24 "Scope, interpretation and application" (heading
@@ -218,7 +231,7 @@ theorem oneSidedAgreement_doesNotDisapply (s : Scope) (h1 : s.fixedCostsSection 
     (fixed amount : Nat) (hne : amount ≠ fixed) : ¬ awardPermissible s fixed amount :=
   fun h => hne (h ⟨h1, h2, h3⟩)
 
-/-- r 45.1(4)–(6), (10): facts that take a claim outside Sections VI–VIII. -/
+/-- r 45.1(4)–(6): facts that take a claim outside Sections VI–VIII. -/
 structure Exclusions where
   /-- r 45.1(4): the claim or counterclaim relates, in whole or in part, to a
   residential property or dwelling ... -/

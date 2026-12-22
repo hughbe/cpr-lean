@@ -21,7 +21,9 @@ open Part16 (pounds)
 
 /-! ### r 63.17A: the £500,000 limit -/
 
-/-- A claim for damages or an account of profits in the IPEC (pence). -/
+/-- A claim for damages or an account of profits in the IPEC (pence).
+r 63.17A has no heading of its own and no entry in the contents table of
+Part 63 [QA part63-contents-r63-17a]. -/
 structure DamagesClaim where
   /-- The amount or value of the damages or profits claimed. -/
   principal : Nat
@@ -448,7 +450,10 @@ theorem never_fast_or_intermediate (f : SmallClaimFacts) (t : Track)
     (h : t ∈ f.allocation.tracks) : t = .smallClaims ∨ t = .multi := by
   cases ha : f.allocation <;> rw [ha] at h <;> simp [Allocation.tracks] at h <;> simp [h]
 
-/-- r 63.27(3): directions questionnaires filed and served within 14 days. -/
+/-- r 63.27(3): directions questionnaires filed and served within 14 days.
+
+Modelling choice: the rule does not say from when the 14 days run; they are
+taken to run from the day the court sends the questionnaire (`sent`). -/
 abbrev dqInTime (cal : Calendar) (sent d : Date) : Prop := withinDaysAfter cal 14 sent d
 
 /-- r 63.27(4): Part 25 interim remedies are not available on the IPEC small

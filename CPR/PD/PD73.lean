@@ -37,11 +37,15 @@ The rules cited (rr 73.3, 73.3(2), 73.7, 73.7(7)(a), 73.10B, 73.10C) exist
 on legislation.gov.uk and say what the practice direction attributes to them.
 "The 1979 Act" and "the 1992 Regulations" are the Charging Orders Act 1979
 and the Council Tax (Administration and Enforcement) Regulations 1992, as
-r 73.1 and r 73.2 use them. Points in the text:
+r 73.1(2)(a) and (b) define them. Points in the text:
 
 * [QA pd73-para4-3] Para 4.3 ends item (4)(b) with "and", as if item (5)
   were the last item, but items (5), (6) and (7) follow, and item (6) ends
   with "and" before the last item (`SaleEvidence`).
+* [QA pd73-para6-2] Para 6.1 defines "Section 23" as section 23 of the
+  Partnership Act 1890. Para 6.2(1) then reads "an order under Section 23 of
+  the 1890 Act"; "the 1890 Act" is not defined, and the defined term already
+  names the Act (`S23Application`).
 
 The High Court has had a Business and Property Division since 1 October 2026
 (Part 57A as substituted by S.I. 2026/817); para 4.2 uses that name.
@@ -83,7 +87,8 @@ structure Notice where
   instalmentDateStated : Bool
   /-- (4)(b) the instalments fallen due and unpaid. -/
   arrearsStated : Bool
-  /-- (5) names and (if known) addresses of other known creditors. -/
+  /-- (5) names and (if known) addresses of any other creditors the judgment
+  creditor knows of (true where none are known). -/
   otherCreditors : Bool
   /-- (6) the assets, with the title number of any registered land. -/
   assetsIdentified : Bool
@@ -112,7 +117,7 @@ def interimOrdersDrawn (assets : List Asset) : Nat := assets.length
 /-- Para 1.4: the address of the Civil National Business Centre, for a County
 Court application under r 73.3(2). -/
 def cnbcAddress : String :=
-  "Civil National Business Centre, St Katharine's House, 21-27 St Katharine's Street, Northampton, NN1 2LH, DX 702885 Northampton 7"
+  "Civil National Business Centre, St Katharine’s House, 21-27 St Katharine’s Street, Northampton, NN1 2LH, DX 702885 Northampton 7"
 
 /-- Para 1.4 applies where r 73.3(2) sends the application to the Centre. -/
 theorem cnbc_for_county_court_land (a : Application) (hc : a.court = .countyCourt)
@@ -246,7 +251,10 @@ def partnershipPropertyChargeable (withinJurisdiction : Bool) : Bool := withinJu
 
 /-! ## Para 6: orders under s 23 Partnership Act 1890 -/
 
-/-- Para 6.2: the applications made under Part 23. -/
+/-- Para 6.2: the applications made under Part 23.
+
+[QA pd73-para6-2] Para 6.2(1) reads "Section 23 of the 1890 Act"; para 6.1
+defines "Section 23" and does not define "the 1890 Act". -/
 inductive S23Application
   /-- (1) by a judgment creditor of a partner, for an order under s 23. -/
   | byCreditor

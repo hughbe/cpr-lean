@@ -160,13 +160,17 @@ def DebtorApplicationContents.complete (c : DebtorApplicationContents) : Bool :=
 
 /-- r 40.9A(10)–(12): the creditor's response to a debtor's application. -/
 structure CreditorResponse where
-  /-- Date the application was served on the creditor. -/
+  /-- r 40.9A(10): the date of "service of notification", that is, service
+  on the creditor of the copy of the debtor's application and statement of
+  means that the court officer sends with the requirement to notify any
+  objection. -/
   servedOn : Date
   /-- Date of any written objection with reasons. -/
   objectedOn : Option Date
   deriving Repr
 
-/-- r 40.9A(10)(b): the creditor objected within 14 days of service. -/
+/-- r 40.9A(10)(b): the creditor notified the court of an objection, in
+writing and with reasons, "within 14 days of service of notification". -/
 abbrev CreditorResponse.objectedInTime (cal : Calendar) (r : CreditorResponse) : Prop :=
   match r.objectedOn with
   | some d => withinDaysAfter cal 14 r.servedOn d
@@ -226,11 +230,15 @@ theorem different_centres_on_notice (a : SetOffApplication) (h : a.sameHearingCe
     (hp : a.properlyMade = true) : a.onNotice = true := by
   simpa [SetOffApplication.properlyMade, h] using hp
 
-/-- r 40.13A(4): on receipt, the District Judge must stay execution on the
-judgments. -/
+/-- r 40.13A(4)(a): the District Judge at the hearing centre to which the
+application is made "will forthwith stay execution on any judgment or order
+to which the application relates". -/
 def executionStayed (applicationReceived : Bool) : Bool := applicationReceived
 
-/-- r 40.13A(8): after set-off, enforcement is only for the balance (pence). -/
+/-- r 40.13A(8): where the High Court has given permission to set off sums
+payable under High Court and County Court judgments (r 40.13A(6)), the
+County Court enters satisfaction for the sums set off, and execution for a
+judgment or order not wholly satisfied issues only for the balance (pence). -/
 def enforceableBalance (judgmentSum setOff : Nat) : Nat := judgmentSum - setOff
 
 /-! ## r 40.14: part owners and detention of goods -/

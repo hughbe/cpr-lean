@@ -56,6 +56,11 @@ amended by S.I. 2026/817 from 1 October 2026). Points in the text:
   no word or bracket joining the two terms and no space in "paragraph13".
 * [QA pd51zh-para14] Para 14(b) ends "in relation to the document in which
   they are named or referred."; "to" is missing after "referred".
+* [QA pd51zh-para16] Para 14(b) lets a Non-party "named or referred to" in a
+  document seek an FMO, and para 18 gives the procedure for a Non-party
+  "named or referred to" once the document is a Public Domain Document. Para
+  16, which gives the procedure before the Filing Period, speaks only of a
+  Non-party "named in" the document (`fmoStep`).
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). The
 "two clear days" of para 6(a) are a period of 5 days or less, so Saturdays,
@@ -93,7 +98,10 @@ def Court.isPilot : Court → Bool
 
 /-- The provisions the pilot touches: access to documents on the court file
 (rr 5.4B, 5.4C, which para 3(a) leaves in operation) and the filing duties
-the pilot adds. -/
+the pilot adds.
+
+Modelling choice: para 12 adds a right of access beside rr 5.4B and 5.4C and
+does not change those rules. `pilot` records the addition as `.modified`. -/
 inductive Provision
   | accessToDocuments
   | filing
@@ -343,7 +351,11 @@ inductive FMOStep
   deriving DecidableEq, Repr
 
 /-- Paras 15, 16 and 18: the step required, given who seeks the FMO and
-whether the document is already a Public Domain Document. -/
+whether the document is already a Public Domain Document.
+
+[QA pd51zh-para16] Modelling choice: para 16 speaks of a Non-party "named
+in" the document. It is applied to every Non-party within para 14(b),
+including one who is referred to and not named. -/
 def fmoStep (s : Seeker) (alreadyPDD : Bool) : Option FMOStep :=
   if !s.maySeek then none
   else if alreadyPDD then some .part23Application

@@ -115,6 +115,11 @@ Points in the text:
 * [QA pd27b-para3-1] Para 3.1(1)(d) defines "uplift application" "in this
   paragraph", but paras 3.4(1)(f) and 3.5(1)(e) use the term. Paras 4.1(2),
   5.1(2) and 6.1(1) say "in this section".
+* [QA pd27b-para3-17] Para 3.17(1)(d) allows reliance on "a certificate of
+  recoverable benefits which has been filed and served on the claimant in
+  accordance with paragraph 3.19". Para 3.19 reads "Rule 27.9 is disapplied
+  in hearings conducted under this section"; the duty to file and serve the
+  certificate is in para 3.18 (`Assessment.EvidenceItem`).
 * [QA pd27b-para5-8] Para 5.8 refers to "any evidence filed in accordance
   with paragraph 5.6"; the further evidence is filed under para 5.7, as in
   paras 4.8 and 6.8.
@@ -122,6 +127,13 @@ Points in the text:
   the claim", without "to".
 * [QA pd27b-para7-1-2] Para 7.1(2)(a) reads "an admission of liability in
   full or and admission of liability in part".
+* [QA pd27b-para8-9] Para 8.9(3) requires the defendant to state whether
+  "they continue to dispute entitlement to an interim payment" or "they
+  agree to pay the sum requested", in the words of para 7.9(3). Section 8
+  applies where the amount of the interim payment has been agreed in writing
+  and not paid (para 8.3(1)); para 11.9(3), for an unpaid agreed settlement,
+  asks for "the reasons why an order should not be made"
+  (`Payments.section8_ack_same_as_section7`).
 * [QA pd27b-para10-2] Para 10.2(a)(ii) refers for the conduct of any hearing
   to "paragraph 10.10 onwards"; para 10.10 deals with objections to the
   procedure, and the provisions on determination and hearings begin at para

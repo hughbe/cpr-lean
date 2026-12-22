@@ -27,7 +27,13 @@ The enactments named are read from legislation.gov.uk as at 18 December
   Council with effect from 1 August 2012 (art 3, as amended by the Health
   and Social Care Act 2012). The table also prints the first cell twice
   ("Architects Act 1997, s. 22 Architects Act 1997, s. 22 The Architects’
-  Registration Council …") (`RegistrationEnactment`).
+  Registration Council …"). Para 19.1(1)(i) lists "section 23 of the
+  Opticians Act 1989"; Part 3 of that Act, which contained s 23, was omitted
+  by S.I. 2005/848, art 17(1), and appeals to the High Court are given by
+  s 23G. The respondent for ss 82(3) and 83(2) of the Medicines Act 1968 is
+  "The Pharmaceutical Society of Great Britain"; s 82(4) of that Act names
+  the General Pharmaceutical Council as the body that may appear as
+  respondent (`RegistrationEnactment`, `three_bodies_renamed`).
 * [QA pd52d-para22-1] Para 22.1(1)(c), the heading of para 22 and para
   5.1(3) refer to the Industrial and Provident Societies Act 1965, which
   legislation.gov.uk shows as repealed (it was replaced by the Co-operative
@@ -45,7 +51,9 @@ The enactments named are read from legislation.gov.uk as at 18 December
   (Recognition of Professional Qualifications) Regulations 2015".
   legislation.gov.uk gives the title of S.I. 2015/2059 as "The European Union
   (Recognition of Professional Qualifications) Regulations 2015" and shows
-  them as revoked (`SolicitorsAppealSource`).
+  them as revoked. It also shows the European Communities (Lawyer's
+  Practice) Regulations 2000 (S.I. 2000/1119) as revoked on 31 December 2020
+  by S.I. 2020/1342, reg 3(b), with savings (`SolicitorsAppealSource`).
 * [QA pd52d-para31-1] Paras 31.1 and 31.3 apply to appeals under art 5 of
   the National Assembly for Wales (Representation of the People) Order 2007.
   That Order was revoked on 18 July 2025 by the Senedd Cymru (Representation
@@ -87,7 +95,8 @@ def authorityMayAttend (s : ALTService) : Bool := s.section11 && s.onAuthority
 /-- Para 19.1(1): the enactments, with whether legislation.gov.uk shows the
 provision as having effect on 18 December 2026.
 
-[QA pd52d-para19-1] Items (g) and (k) name repealed Acts. -/
+[QA pd52d-para19-1] Items (g) and (k) name repealed Acts, and item (i)
+names a section that has been omitted. -/
 inductive RegistrationEnactment
   | architects1997s22
   | chiropractors1994s31
@@ -103,10 +112,13 @@ inductive RegistrationEnactment
   | pharmacyOrder2010art58
   deriving DecidableEq, Repr
 
-/-- Whether the Act or Order is shown as repealed on legislation.gov.uk. -/
+/-- Whether legislation.gov.uk shows the Act as repealed (items (g) and (k))
+or the section as omitted (item (i): s 23 of the Opticians Act 1989, whose
+appeals are given by s 23G). -/
 def RegistrationEnactment.repealed : RegistrationEnactment → Bool
   | .nursesMidwivesHealthVisitors1997s12 => true
   | .pharmacy1954s10 => true
+  | .opticians1989s23 => true
   | _ => false
 
 /-- Para 19.1(4): the respondent named in the table, as printed. -/
@@ -129,12 +141,13 @@ the table. -/
 def RegistrationEnactment.currentName : RegistrationEnactment → Option String
   | .architects1997s22 => some "The Architects Registration Board"
   | .healthProfessionsOrder2001art38 => some "The Health and Care Professions Council"
+  | .medicines1968s82or83 => some "The General Pharmaceutical Council"
   | _ => none
 
-/-- The table names two bodies by names their enactments no longer use. -/
-theorem two_bodies_renamed :
-    [RegistrationEnactment.architects1997s22, .healthProfessionsOrder2001art38].all
-      (fun e => e.currentName.isSome) = true := rfl
+/-- The table names three bodies by names their enactments do not use. -/
+theorem three_bodies_renamed :
+    [RegistrationEnactment.architects1997s22, .healthProfessionsOrder2001art38,
+      .medicines1968s82or83].all (fun e => e.currentName.isSome) = true := rfl
 
 /-- Para 19.1(2)–(3): an appeal under para 19.1. -/
 structure RegistrationAppeal where
@@ -268,7 +281,8 @@ def planningPracticeDirection : String := "54D"
 Solicitors Disciplinary Tribunal.
 
 [QA pd52d-para27-1] The 2015 Regulations are titled "European Union" on
-legislation.gov.uk and are shown as revoked. -/
+legislation.gov.uk and are shown as revoked. The 2000 Regulations are also
+shown as revoked. -/
 inductive SolicitorsAppealSource
   | solicitorsAct1974
   | administrationOfJustice1985
@@ -338,8 +352,9 @@ Modelling choice: "no earlier than 7 days after the expiry" is read as on or
 after the 7th day after the last day for the respondent's notice. -/
 def earliestPermissionHearing (served : Date) : Date := respondentLastDay served + 7
 
-/-- Para 27A.6: the earliest date for the appeal hearing: 28 days after the
-later of the respondent's last day and any grant of permission. -/
+/-- Para 27A.6: the earliest date for the appeal hearing, unless the court
+orders otherwise: 28 days after the later of the respondent's last day and
+any grant of permission. -/
 def earliestAppealHearing (served : Date) (permissionGranted : Option Date) : Date :=
   let base := respondentLastDay served
   match permissionGranted with
@@ -454,14 +469,14 @@ theorem no_request_bound (cal : Calendar) (d : Date) : boundByTestCase cal d non
 private abbrev ew := Calendar.englandWales
 private abbrev ymd := Date.ofYMD
 
-/-- Para 23.1(5): for a notice filed on Monday 1 March 2027, the hearing may
-be fixed for 11 April 2027 at the earliest, leaving 40 clear days. -/
-example : taxHearingDateOk ew (ymd 2027 3 1) (ymd 2027 4 11) := by decide
-example : ¬ taxHearingDateOk ew (ymd 2027 3 1) (ymd 2027 4 10) := by decide
+/-- Para 23.1(5): for a notice filed on Tuesday 2 March 2027, the hearing may
+be fixed for Monday 12 April 2027 at the earliest, leaving 40 clear days. -/
+example : taxHearingDateOk ew (ymd 2027 3 2) (ymd 2027 4 12) := by decide
+example : ¬ taxHearingDateOk ew (ymd 2027 3 2) (ymd 2027 4 11) := by decide
 
 /-- Para 27A: service on Monday 1 March 2027; respondent's notice by Monday
-22 March; permission hearing no earlier than Monday 29 March; appeal hearing
-no earlier than Monday 19 April 2027. -/
+22 March; permission hearing no earlier than Monday 29 March (Easter Monday,
+a bank holiday); appeal hearing no earlier than Monday 19 April 2027. -/
 example : respondentLastDay (ymd 2027 3 1) = ymd 2027 3 22 := by decide
 example : earliestPermissionHearing (ymd 2027 3 1) = ymd 2027 3 29 := by decide
 example : earliestAppealHearing (ymd 2027 3 1) none = ymd 2027 4 19 := by decide

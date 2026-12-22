@@ -10,7 +10,7 @@ Sources:
 * <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part80>
   (page "Updated: Monday, 30 January 2017").
 
-## Differences between the sources (we follow legislation.gov.uk)
+## Differences between the sources (the model follows legislation.gov.uk)
 
 * [QA part80-si2023-1397] The justice.gov.uk page predates the Civil
   Procedure (Amendment No. 4) Rules 2023 (S.I. 2023/1397, in force
@@ -18,7 +18,9 @@ Sources:
   Security Act 2023 (prevention and investigation measures imposed by a
   "Part 2 notice"): the title, the definitions in r 80.1(3) ((a), (c)–(e),
   (fa), (fb), (g), (ha), (i), (j), (n)), and "or Part 2 notice / subject /
-  relevant proceedings" throughout rr 80.3–80.19. justice.gov.uk r 80.1(1)(a)
+  relevant proceedings" throughout rr 80.3–80.19. The same S.I. inserted
+  "TPIM" before "Act" in r 80.1(3)(k) and (l); justice.gov.uk reads "the
+  Act" there and throughout. justice.gov.uk r 80.1(1)(a)
   reads "TPIM proceedings in the High Court" (legislation.gov.uk "TPIM
   proceedings and relevant proceedings in the High Court"). r 80.6(1)–(3)
   were substituted, but apart from the National Security Act wording the
@@ -47,6 +49,25 @@ Sources:
   without the comma.
 * [QA r80-19-3] r 80.19(3) reads "may request the Attorney General appoints
   a special advocate". See `ClosedMaterial.mayRequestAppointment`.
+* [QA r80-12-3] r 80.12(3) excuses the parties to an appeal to the Court of
+  Appeal from "paragraphs 6.3 to 6.6 of Practice Direction 52B and paragraph
+  28 of Practice Direction 52C". Practice Direction 52B does not apply to
+  appeals to the Court of Appeal (its para 1.1), and para 28 of Practice
+  Direction 52C concerns appeals from the Immigration and Asylum Chamber of
+  the Upper Tribunal. Rule 76.16(3) is in the same words. See
+  `pdParagraphsDisapplied`.
+* [QA r80-8-3-r80-12-3] rr 80.8(3) and 80.12(3) read "Rule 52.2 (all parties
+  to comply with Practice Directions 52A to 52E) apply": the subject is the
+  single rule 52.2, so the verb should be "applies". Rules 76.12(3),
+  76.16(3) and 79.14B(2) have the same verb [QA r76-12-3-r79-14b-2];
+  r 88.15(3) reads "applies". See `pdParagraphsDisapplied`.
+* [QA part80-contents-r80-25-r80-29] The contents entries for rr 80.25 and
+  80.29 read "Consideration of Secretary of State’s objection or
+  application" and "Application by Secretary of State for reconsideration of
+  decision". The headings over the two rules read "Consideration of the
+  Secretary of State’s objection or application" and "Application by the
+  Secretary of State for reconsideration of decision". justice.gov.uk prints
+  "the" in both contents entries.
 
 ## Files
 
@@ -68,11 +89,11 @@ Sources:
 | r 80.5 | Reference of measures imposed without permission | formalised (`MeasuresFiling`) | Main |
 | r 80.6 | Directions hearing within 7 days; review hearing directions | formalised (`directionsHearingOk`); (5) structural | Main |
 | r 80.7 | rr 80.8–80.11 apply to s 16 / s 52 appeals | structural | Main |
-| r 80.8 | Part 52 modified for appeals to the High Court | formalised (`disappliedPart52`) | Main |
+| r 80.8 | Part 52 modified for appeals to the High Court | formalised (`disappliedPart52`, `pdParagraphsDisapplied`) | Main |
 | r 80.9 | Notice of appeal | formalised (`NoticeOfAppeal`) | Main |
 | r 80.10 | Time limit for appealing | formalised (`appealInTime`, `undeterminedAppealInTime`) | Main |
 | r 80.11 | Secretary of State's reply within 14 days | formalised (`replyInTime`) | Main |
-| r 80.12 | Part 52 modified for appeals to the Court of Appeal | formalised (`disappliedPart52`) | Main |
+| r 80.12 | Part 52 modified for appeals to the Court of Appeal | formalised (`disappliedPart52`, `pdParagraphsDisapplied`) | Main |
 | r 80.13 | Scope of Section 4 | structural | General |
 | r 80.14 | Addresses for filing | formalised (`filingAddress`) | General |
 | r 80.15 | Anonymity applications | structural | General |
@@ -103,7 +124,7 @@ open Date Part02 ClosedMaterial
 
 /-! ## r 80.1: scope and interpretation -/
 
-/-- The two statutory regimes the Part now covers. -/
+/-- The two statutory regimes the Part covers. -/
 inductive Regime
   /-- Terrorism Prevention and Investigation Measures Act 2011 (TPIM notice,
   TPIM subject, TPIM proceedings). -/
@@ -257,6 +278,57 @@ def disappliedPart52 : AppealCourt → List String
 permission. -/
 theorem appeal_no_permission : "52.3" ∈ disappliedPart52 .highCourt := by decide
 
+/-- r 80.8(3) and r 80.12(3): r 52.2 (all parties to comply with Practice
+Directions 52A to 52E) applies, but the parties "shall not be required to
+comply with" the paragraphs listed here, each given as (practice direction,
+paragraphs). r 80.8(3) names "paragraphs 5.1 to 5.3 of Practice Direction
+52A and paragraphs 6.3 to 6.6 of Practice Direction 52B"; r 80.12(3) names
+"paragraphs 6.3 to 6.6 of Practice Direction 52B and paragraph 28 of
+Practice Direction 52C".
+
+[QA r80-12-3] Neither provision named in r 80.12(3) can apply to an appeal
+to the Court of Appeal against an order of the High Court in TPIM
+proceedings or relevant proceedings. Practice Direction 52B para 1.1 applies
+that practice direction to appeals within the County Court, from the County
+Court to the High Court and within the High Court. Practice Direction 52C
+para 28 is headed "Appeals from the Upper Tribunal Immigration and Asylum
+Chamber" and provides for those appeals only. The list records r 80.12(3)
+as written; `courtOfAppeal_exemptions_inapplicable` states the consequence.
+
+[QA r80-8-3-r80-12-3] Both paragraphs read "Rule 52.2 (all parties to comply
+with Practice Directions 52A to 52E) apply"; the verb should be
+"applies". -/
+def pdParagraphsDisapplied : AppealCourt → List (String × String)
+  | .highCourt => [("52A", "5.1–5.3"), ("52B", "6.3–6.6")]
+  | .courtOfAppeal => [("52B", "6.3–6.6"), ("52C", "28")]
+
+/-- Whether a paragraph named in r 80.8(3) or r 80.12(3) is one that, by its
+own practice direction, can govern an appeal to the Court of Appeal against
+an order of the High Court. The function is meant for the three groups of
+paragraphs that those two rules name and for no other paragraph. It returns
+`true` for paragraphs 5.1 to 5.3 of Practice Direction 52A, which is
+"Appeals: general provisions" (its para 1.1). It returns `false` for
+paragraphs 6.3 to 6.6 of Practice Direction 52B, because that practice
+direction does not apply to appeals to the Court of Appeal (para 1.1). It
+returns `false` for para 28 of Practice Direction 52C, which applies only to
+appeals from the Immigration and Asylum Chamber of the Upper Tribunal.
+
+The function returns `false` for every paragraph of Practice Direction 52C.
+That answer is right for para 28 only: the other paragraphs of Practice
+Direction 52C do govern appeals to the Court of Appeal, and the function
+does not decide the question for them. -/
+def governsHighCourtToCourtOfAppeal : String × String → Bool
+  | ("52A", _) => true
+  | _ => false
+
+/-- [QA r80-12-3] None of the paragraphs that r 80.12(3) excuses the parties
+from is one that would otherwise govern an appeal to the Court of Appeal
+against an order of the High Court, so as written the exemption in
+r 80.12(3) excuses the parties from nothing. -/
+theorem courtOfAppeal_exemptions_inapplicable :
+    (pdParagraphsDisapplied .courtOfAppeal).all
+      (fun p => !governsHighCourtToCourtOfAppeal p) = true := by decide
+
 /-- r 80.9: notice of appeal. -/
 structure NoticeOfAppeal where
   filed : Bool
@@ -328,17 +400,17 @@ example : ¬ directionsHearingOk ew false .permissionGiven (ymd 2026 12 3) (ymd 
   decide
 
 /-- r 80.10(2): the Secretary of State received a variation application on
-16 November 2026 and has not decided it. The appeal may be filed from
-15 December to 28 December 2026. -/
-example : ¬ undeterminedAppealInTime ew (ymd 2026 11 16) (ymd 2026 12 14) := by decide
-example : undeterminedAppealInTime ew (ymd 2026 11 16) (ymd 2026 12 15) := by decide
-example : undeterminedAppealInTime ew (ymd 2026 11 16) (ymd 2026 12 28) := by decide
-example : ¬ undeterminedAppealInTime ew (ymd 2026 11 16) (ymd 2026 12 29) := by decide
+Monday 9 November 2026 and has not decided it. The appeal may be filed from
+Tuesday 8 December to Monday 21 December 2026. -/
+example : ¬ undeterminedAppealInTime ew (ymd 2026 11 9) (ymd 2026 12 7) := by decide
+example : undeterminedAppealInTime ew (ymd 2026 11 9) (ymd 2026 12 8) := by decide
+example : undeterminedAppealInTime ew (ymd 2026 11 9) (ymd 2026 12 21) := by decide
+example : ¬ undeterminedAppealInTime ew (ymd 2026 11 9) (ymd 2026 12 22) := by decide
 
-/-- r 80.11: notice of appeal served on the Secretary of State on
-14 December 2026: reply due by 28 December. -/
-example : replyInTime ew (ymd 2026 12 14) (ymd 2026 12 28) := by decide
-example : ¬ replyInTime ew (ymd 2026 12 14) (ymd 2026 12 29) := by decide
+/-- r 80.11: notice of appeal served on the Secretary of State on Monday
+7 December 2026: reply due by Monday 21 December. -/
+example : replyInTime ew (ymd 2026 12 7) (ymd 2026 12 21) := by decide
+example : ¬ replyInTime ew (ymd 2026 12 7) (ymd 2026 12 22) := by decide
 
 end Examples
 

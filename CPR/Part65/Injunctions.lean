@@ -55,8 +55,15 @@ Statutory context (not a rule): the remand limit in Sch 1 para 4 to the
   and r 65.50(2) spell the 2014 Act "Anti-Social Behaviour, Crime and
   Policing Act 2014", where its short title, as r 65.42(1) and r 65.50(1)
   print it, is "Anti-social Behaviour, Crime and Policing Act 2014".
-  justice.gov.uk has no stray quotation mark (its "200921" runs a footnote
-  number into the year) and the same spellings.
+  justice.gov.uk has no stray quotation mark (it prints the footnote number
+  21 as a superscript after "2009") and the same spellings.
+* r 65.43(2A) [QA r65-43-2a]: sub-paragraph (b) turns on the address where
+  the defendant or the claimant "resides or carries on business", but the
+  note to the paragraph, r 65.43(4)(a1)(iii)(aa) and PD 65 para 1.1(2) speak
+  of the address "where the defendant resides or the conduct complained of
+  occurred". Paragraphs (5) and (6)(a) also call the claim form of
+  paragraphs (2)(a) and (3) "the application notice". See
+  `injunctionMustSendOn`, `InjunctionApplication`.
 * r 65.48(1)(c): see `RecognizanceTaker` [QA r65-48-1-c].
 -/
 
@@ -272,7 +279,13 @@ theorem early_listing_consistent_with_part8 (d : Part08.DefendantAtHearing)
 Court hearing centre. An on-notice application made at a centre serving
 neither party's address is sent on (`Part65.mustSendOn`, with the same
 modelling choice as r 65.28(2)); a without-notice application may be heard
-where made and transferred at any stage. -/
+where made and transferred at any stage.
+
+[QA r65-43-2a] The test modelled is the one in r 65.43(2A)(b): the address
+where the defendant or the claimant "resides or carries on business". The
+note to (2A), r 65.43(4)(a1)(iii)(aa) and PD 65 para 1.1(2) instead refer to
+the address "where the defendant resides or the conduct complained of
+occurred". -/
 def injunctionMustSendOn {Centre : Type} [DecidableEq Centre] (withoutNotice : Bool)
     (madeAt defendantCentre claimantCentre : Centre) : Bool :=
   !withoutNotice && mustSendOn madeAt defendantCentre claimantCentre

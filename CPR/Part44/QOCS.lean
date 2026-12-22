@@ -543,10 +543,11 @@ def recordedAsUnsatisfied (enforcedOnlyToCap : Bool) (otherwiseRecorded : Bool) 
 /-- A personal injury claim in scope. -/
 def piScope : Scope := ⟨true, false, false, false, false⟩
 
-/-- The claimant recovers £10,000 damages, £500 interest and £6,000 costs
-(deemed on acceptance of a Part 36 offer, r 44.9). The defendant has an
-order for £20,000 costs against the claimant (e.g. costs of an
-unsuccessful issue). The amount enforceable without permission is £16,500. -/
+/-- The claimant has orders for £10,000 damages and £500 interest, and a
+deemed order for £6,000 costs (r 44.9(1)(c) with r 38.6: the defendant
+discontinued a counterclaim). The defendant has an order for £20,000 costs
+against the claimant (e.g. costs of an unsuccessful issue). The amount
+enforceable without permission is £16,500. -/
 def example1 : Case :=
   ⟨piScope, [⟨2000000, false⟩],
     [⟨.damages, 1000000, false, false⟩, ⟨.interest, 50000, false, false⟩,

@@ -33,22 +33,32 @@ The legislation.gov.uk text,
 <https://www.legislation.gov.uk/uksi/1998/3132/part/29>, is up to date with all
 changes in force on or before 14 December 2026 (the "outstanding changes"
 box lists only r 77.1A(c) and r 77.2A, S.I. 2026/97, outside Part 29).
-No differences of substance: r 29.1 "or intermediate track" (S.I. 2023/572)
-and r 29.2(1A) (ADR, S.I. 2024/839, 1.10.2024) are on both pages and are
-modelled.
+The two sites do not differ in substance in the rules themselves. r 29.1 "or
+intermediate track" (S.I. 2023/572) and r 29.2(1A) (ADR, S.I. 2024/839,
+1.10.2024) are on both pages and are modelled. The contents tables differ
+[QA part29-contents].
 
 ## Points in the official text
 
-The same on both sites:
+The same on both sites unless stated:
 
-* [QA part29-contents] The contents table lists r 29.6 as "Listing
-  questionnaire" and r 29.8 as "Setting a trial timetable and fixing or
-  confirming the trial date or week". The body headings are "Pre-trial check
-  list (listing questionnaire)" (r 29.6 as substituted by S.I. 2002/2058
-  r 10, 2 December 2002) and "Setting a trial timetable and ... confirming
-  the trial date or week" ("fixing or" omitted by S.I. 2013/1974 r 12,
-  1 October 2013). No amendment to the table is recorded. The r 29.9 entry
-  reads "Conduct of the trial" against the body heading "Conduct of trial".
+* [QA part29-contents] On legislation.gov.uk the contents table lists
+  r 29.6 as "Listing questionnaire" and r 29.8 as "Setting a trial timetable
+  and fixing or confirming the trial date or week". The body headings are
+  "Pre-trial check list (listing questionnaire)" (r 29.6 as substituted by
+  S.I. 2002/2058 r 10, 2 December 2002) and "Setting a trial timetable and
+  ... confirming the trial date or week" ("fixing or" omitted by
+  S.I. 2013/1974 r 12, 1 October 2013). No amendment to the table is
+  recorded. The r 29.9 entry reads "Conduct of the trial" against the body
+  heading "Conduct of trial". The contents table on justice.gov.uk gives the
+  three body headings.
+* [QA r29-3-note] The note to r 29.3 reads "(Rule 3.1(2)(c) provides that
+  the court may require a party to attend the court)". Since S.I. 2024/839
+  r 5(1)(a) re-lettered r 3.1(2) on 1 October 2024, r 3.1(2)(c) is the power
+  to "require that any proceedings in the High Court be heard by a
+  Divisional Court of the High Court", and the power to "require a party or
+  a party's legal representative to attend the court" is r 3.1(2)(d). See
+  `attendanceOk`.
 * [QA r29-8-b] r 29.8(b) refers to "a listing hearing under rule 29.6(3)".
   Since S.I. 2005/2292 r 33(a) (1 October 2005) r 29.6(3) is the "unless"
   order made where no party files a check list, and it provides for no
@@ -146,8 +156,12 @@ who is familiar with the case and has sufficient authority must attend.
 
 Modelling choice: "a legal representative ... must attend" is satisfied by
 any one attending representative meeting (a) and (b). A party without a
-legal representative is not under this duty (r 3.1(2)(c) lets the court
-require the party itself to attend). -/
+legal representative is not under this duty. The court may require the
+party itself to attend under r 3.1(2)(d).
+
+[QA r29-3-note] The note to r 29.3 cites r 3.1(2)(c) for that power. Since
+1 October 2024 the power is r 3.1(2)(d), and r 3.1(2)(c) is the power to
+have High Court proceedings heard by a Divisional Court. -/
 abbrev attendanceOk (hasLegalRep : Bool) (attending : List Attendee) : Prop :=
   hasLegalRep = false ∨
     attending.any (fun a => a.isLegalRepresentative && a.familiar && a.authority) = true
@@ -320,7 +334,7 @@ theorem r38_and_r295_agree (tt : Timetable) (s : Step) (d agreedOn : Date) (w : 
   have := hall c hc
   simp_all
 
-/-- A step whose date the Rules say cannot be varied by agreement (r 2.11(a))
+/-- A step whose date the Rules say cannot be varied by agreement (r 2.11)
 cannot be moved by agreement even if no protected date is affected. -/
 theorem rules_otherwise_bars (tt : Timetable) (s : Step) (d : Date) (w : Bool)
     (h : s.limit.rulesProvideOtherwise = true) :

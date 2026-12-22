@@ -48,7 +48,11 @@ inductive QuashRecipient
   | developmentPlan
   /-- A decision, order or action to which s 21 Land Compensation Act 1961
   applies: the authority concerned, or (if that authority applies) every
-  person who could apply under s 21. -/
+  person who could apply under s 21.
+
+  [QA pd54d-para5-3-lca1961] Section 21 of the Land Compensation Act 1961
+  was repealed on 6 April 2012 by the Localism Act 2011 (ss 232(5) and
+  240(2) and Sch 25 Pt 34, with the saving in s 232(8)). -/
   | landCompensation
   /-- A scheme under Sch 32 Local Government, Planning and Land Act 1980: the
   body that adopted it. -/
@@ -79,7 +83,12 @@ def rtrServe : RTROrderMaker → Bool × Bool
 a local authority on its own, the Minister is not served. -/
 example : (rtrServe .authorityOtherwise).1 = false := rfl
 
-/-- Paras 5.7–5.9: the evidence timetable of a Section V application. -/
+/-- Paras 5.6–5.9: evidence in a Section V application is by witness
+statement (5.6), and paras 5.7–5.9 set the timetable.
+
+[QA pd54d-para5-6] Para 5.6 speaks of "an application under this paragraph".
+Para 5.6 provides for no application; the applications are those to which
+Section V applies (para 5.1(1), "This section applies"). -/
 structure QuashTimetable where
   claimFormServed : Date
   applicantStatementFiled : Date

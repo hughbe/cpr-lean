@@ -160,7 +160,13 @@ inductive Para
 
 /-- Para 6A.6(A2): sub-paragraph (2) applies where the amount is £25,000 or
 less, or where it is £25,000 or more and all parties are represented and,
-if there are two defendants, both defend. -/
+if there are two defendants, both defend.
+
+[QA pd51r-section6-slips] Limb (a) has "£25,000 or less" and limb (b)
+"£25,000 or more", so a claim for exactly £25,000 is within both. Para
+6.1(3) reads "Sub-section C applies –" where para 6.1(2) reads "applies
+if –", and para 6.2(8) has the court send "the claim form" out of the
+pilot. -/
 def para6A6A2 (amount : Nat) (allRepresented bothDefendantsDefend : Bool) : Bool :=
   decide (amount ≤ twentyFiveThousand) || (allRepresented && bothDefendantsDefend)
 
@@ -240,7 +246,12 @@ def appliesAfterSendOut (allocatedInPilot : Bool) : Rule26 → Bool
 
 /-- Para 19.1(5): on sending out, each party's online directions
 questionnaire is treated as its Form N180 or N181. Since r 26.4 does not
-apply, no notice of proposed allocation is served after sending out. -/
+apply, no notice of proposed allocation is served after sending out.
+
+[QA pd51r-para6-3-n180] The notes after paras 6.3(8) and 6A.6(4), which deal
+with claims over £10,000, say the questionnaire is treated as "form N180".
+Para 19.1(5), to which both notes refer, says "form N180 or N181 as
+appropriate". -/
 theorem no_allocation_notice_after_send_out (a : Bool) : appliesAfterSendOut a .r26_4 = false :=
   rfl
 

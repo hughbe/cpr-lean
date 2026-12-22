@@ -3,7 +3,8 @@ import CPR.Part15.Defence
 /-!
 # CPR Part 11: disputing the court's jurisdiction
 
-Part 11 consists of a single rule, r 11, in ten paragraphs.
+Part 11 consists of a single rule, r 11. Paragraphs (1) to (9) are in force;
+paragraph (10) is omitted.
 
 Source: <https://www.legislation.gov.uk/uksi/1998/3132/part/11>
 (the definitive text, up to date to 14 Dec 2026), compared with
@@ -122,7 +123,7 @@ that the court has jurisdiction to try the claim: it filed an acknowledgment,
 the r 11(4) period has run out by `t`, and no application was made within it.
 
 Modelling choice: r 11(5) speaks of "such an application within the period
-specified in paragraph (4)", so we test timing only. An in-time application
+specified in paragraph (4)", so the model tests timing only. An in-time application
 that lacks evidence (r 11(4)(b)) is defective but is still an application
 within the period; what follows from the defect is for the court (r 3.10). -/
 abbrev acceptsUnderR11_5 (d : Dispute) (t : Date) : Prop :=
@@ -137,8 +138,8 @@ instance (d : Dispute) (t : Date) : Decidable (d.acceptsUnderR11_5 t) := by
 declines to make a declaration: 14 days after the decision, or the period the
 court directs.
 
-Modelling choice: r 11(7)(b) says only "within 14 days"; we count from the
-day of the court's decision on the application. -/
+Modelling choice: r 11(7)(b) says only "within 14 days"; the model counts
+from the day of the court's decision on the application. -/
 def furtherAosLastDay (decidedOn : Date) (directedDays : Option Nat) : Date :=
   decidedOn + directedDays.getD 14
 
@@ -296,8 +297,8 @@ inductive DefenceTime
 the ordinary r 15.4 deadline `rule15Deadline`.
 
 Modelling choice: r 11(9) applies whenever the defendant "makes an
-application under this rule", so we apply it to any application, in time or
-not. -/
+application under this rule", so it is applied to any application, in time
+or not. -/
 def defenceTime (d : Dispute) (rule15Deadline : Date) : DefenceTime :=
   match d.application, d.outcome with
   | none, _ => .rule15_4 rule15Deadline

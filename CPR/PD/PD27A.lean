@@ -27,7 +27,7 @@ read from legislation.gov.uk (SI 1998/3132, Part 27 up to date to
 | Appendix B | Standard directions                                       | formalised (linked to r 27.4(3)) |
 | Appendix C | Special directions                                        | structural |
 
-Counts: 7 formalised, 0 partial, 4 structural, 1 omitted (para 4.1).
+Counts: 8 formalised, 0 partial, 3 structural, 1 omitted (para 4.1).
 
 ## Source check
 
@@ -44,6 +44,13 @@ the rule as now lettered. Points in the text:
   para 7.1(3) is correct.
 * [QA pd27a-para8a] A paragraph numbered "8A" stands between paras 8.1 and
   8.2.
+* [QA pd27a-para3-2] Para 3.2(2) cites "The Lay Representatives (Right of
+  Audience) Order 1999". The title of S.I. 1999/1225 on legislation.gov.uk
+  is "The Lay Representatives (Rights of Audience) Order 1999". The three
+  cases in para 3.2(2)(a)–(c) are those of art 3(2)(a)–(c) of the Order.
+* [QA pd27a-para8-1] Para 8.1 draws attention to "Practice Direction 52".
+  Part 52 is supplemented by Practice Directions 52A to 52E; no practice
+  direction is numbered 52.
 
 r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). The
 14 days of Appendix B para 1 is a period of more than 5 days, so every day
@@ -131,9 +138,12 @@ inductive Presenter
   deriving DecidableEq, Repr
 
 /-- Para 3.2(2)–(3): a lay representative's right of audience under the Lay
-Representatives (Right of Audience) Order 1999 does not extend to a hearing
-the client does not attend, to any stage after judgment, or to an appeal;
-the court may still hear the representative in its general discretion. -/
+Representatives (Rights of Audience) Order 1999 (S.I. 1999/1225, art 3(2))
+does not extend to a hearing the client does not attend, to any stage after
+judgment, or to an appeal; the court may still hear the representative in
+its general discretion.
+
+[QA pd27a-para3-2] Para 3.2(2) gives the title as "(Right of Audience)". -/
 def layRepresentativeHeard (clientAttends afterJudgment appeal courtAllows : Bool) : Bool :=
   courtAllows || (clientAttends && !afterJudgment && !appeal)
 

@@ -60,9 +60,9 @@ rule-text model.
 The definitive text is
 <https://www.legislation.gov.uk/uksi/1998/3132/part/26>, "up to date with
 all changes known to be in force on or before 14 December 2026" (outstanding
-effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97; the
-legislation.gov.uk list of effects shows no amendment of r 26.6 or of Part 27
-for mediation, applied or outstanding). **No differences of substance**
+effects listed concern only rr 77.1A(c) and 77.2A, S.I. 2026/97; r 26.6
+carries no amendment annotation, and no annotation in Part 27 is later than
+1 October 2023). **No differences of substance**
 between that text and the justice.gov.uk text modelled here; the amendments
 made since Part 26 was substituted by S.I. 2023/572 (1 October 2023) are all
 modelled:
@@ -72,8 +72,9 @@ modelled:
   Table 2 (band 1(b)(ii)), 26.17 heading.
 * S.I. 2024/106 r 6 (6 April 2024): r 26.7(1)(a) "when" → "after"; r 26.9(10)(b)
   clinical negligence exception rewritten as (i)–(iii) with the Limitation
-  Act proviso; r 26.9(10)(f) (public authority trespass to the person)
-  inserted.
+  Act proviso; a word omitted at the end of r 26.9(10)(d) and a word
+  substituted in r 26.9(10)(e)(ii); r 26.9(10)(f) (public authority trespass
+  to the person) inserted.
 * S.I. 2024/839 r 7 (1 October 2024): r 26.15 Table 1 band 3(e) reads
   "other claims for a sum of money, whether the sum is specified or
   unspecified, except claims that fall under complexity band 1(b)".
@@ -97,6 +98,20 @@ Points in the official text (both sites):
   "personal injury claims to which the Pre-action Protocol for Resolution of
   Package Travel Claims apply": a single Protocol takes "applies". The
   error is grammatical only (`FastCategory.packageTravelPI` in `Procedure.lean`).
+* [QA part26-contents-r26-14] The contents table reads "Assignment within
+  the fast track and intermediate track | Rule 26.14". The heading of
+  r 26.14 reads "Assignment within the fast track and the intermediate
+  track".
+* [QA r26-9-1] r 26.9(1)(a)(ii)(cc) ends with a full stop ("£1,500 in any
+  other claim for personal injuries."), although sub-paragraphs (b) and (c)
+  of the same sentence follow. r 26.9(1)(c)(i) reads "the contract holder is
+  seeking an order", without the hyphen that "contract-holder" has later in
+  the same sub-paragraph, in the opening words of (c) and in r 26.12(3).
+  Neither point affects the meaning (`PIFacts.pslaLimit`,
+  `Claim.repairWithinSmall`).
+* [QA r26-19-1] r 26.19(1) excepts "a claim for libel and slander" from the
+  28-day limit, and r 26.19(2) provides for "A claim for libel or slander".
+  See `juryApplicationInTime` in `CPR/Part26/Procedure.lean`.
 * [QA b3-part26] On justice.gov.uk footnote markers run into the text (e.g.
   "County Courts Act 1984(3)" in r 26.9(10)(d)) and the tables in
   rr 26.15–26.16 are laid out differently (same words).
@@ -148,7 +163,7 @@ structure MoneyClaim where
 costs, contributory negligence and the prescribed amount all disregarded.
 
 Modelling choice: "disregard any contributory negligence" is read as valuing
-the claim on full liability, so the alleged reduction is simply not deducted;
+the claim on full liability, so the alleged reduction is not deducted;
 "any amount not in dispute" is deducted from the sum claimed. -/
 def MoneyClaim.financialValue (m : MoneyClaim) : Nat := m.claimed - m.notInDispute
 
@@ -169,9 +184,9 @@ theorem financialValue_le_claimed (m : MoneyClaim) : m.financialValue ≤ m.clai
 form, each claim is valued separately.
 
 Modelling choice: the rule says the claims are considered separately but not
-how the result feeds into a single allocation; we take the value used for
-allocation to be the largest individual claim when the claims are separate,
-and the total otherwise. -/
+how the result feeds into a single allocation. The value used for
+allocation is taken to be the largest individual claim when the claims are
+separate, and the total otherwise. -/
 def valueForAllocation (separate : Bool) (cs : List MoneyClaim) : Nat :=
   if separate then cs.foldl (fun acc m => max acc m.financialValue) 0
   else cs.foldl (fun acc m => acc + m.financialValue) 0
@@ -434,7 +449,11 @@ def piWithinSmall (c : Claim) : Bool :=
 
 /-- r 26.9(1)(b)–(c): a repair claim is within the small claims track if the
 work is estimated at not more than £1,000 and any other damages claimed are
-not more than £1,000. -/
+not more than £1,000.
+
+Modelling choice: the financial value of the money side of the claim
+(`value`, r 26.13(2)) is taken as "the value of any other claim for
+damages" in (b)(iii) and (c)(iii). -/
 def repairWithinSmall (c : Claim) : Bool :=
   match c.repairCost with
   | none => true
@@ -816,19 +835,23 @@ def AllocationFactors.allConsidered (f : AllocationFactors) : Bool :=
 Modelling choice: the normal track is a starting point; the rules as printed
 allow allocation elsewhere, subject to the bars below, provided the
 court has regard to the r 26.13(1) matters. The rules as printed contain no
-requirement that the parties consent before a claim above a track's financial limit is
-allocated to that track (the pre-October 2023 r 26.7(3) did); the parties'
-views count only as factor r 26.13(1)(h).
+requirement that the parties consent before a claim above a track's financial
+limit is allocated to that track (r 26.7(3) as made contained one); the
+parties' views count only as factor r 26.13(1)(h).
 
-[QA r27-14-1] The justice.gov.uk text of r 27.14(1) ends "unless paragraph
-(5) applies", but legislation.gov.uk shows those words (and r 27.14(5)–(6),
-the old consent-to-small-claims provisions) omitted by S.I. 2013/262 r 9(c)
-from 1 April 2013, so there is no dangling cross-reference in the rule in
-force. [QA r27-14-note] legislation.gov.uk still prints, after r 27.14, the stale note
-"(Rule 26.7(3) allows the parties to consent to a claim being allocated to a
-track where the financial value of the claim exceeds the limit for that
-track)"; since S.I. 2023/572 r 26.7(3) concerns allocation after mediation, the
-note has nothing to refer to and is not treated as law. -/
+[QA r27-14-1] On legislation.gov.uk r 27.14(1) ends "allocated to the small
+claims track". The words "unless paragraph (5) applies" and r 27.14(5)–(6)
+were omitted by S.I. 2013/262 r 9(c) from 1 April 2013. As made, r 27.14(5)
+applied where a claim above the small claims limit had been allocated to
+that track "in accordance with rule 26.7(3)". justice.gov.uk prints
+"unless paragraph (5) applies". The rule in force has no such exception.
+
+[QA r27-14-note] legislation.gov.uk prints, after r 27.14, the note "(Rule
+26.7(3) allows the parties to consent to a claim being allocated to a track
+where the financial value of the claim exceeds the limit for that track)".
+Since S.I. 2023/572 (1 October 2023) r 26.7(3) has concerned allocation
+after mediation, and the note refers to no provision of the current rules.
+It is not treated as law. -/
 abbrev Claim.mayAllocate (c : Claim) (t : Track) (f : AllocationFactors) : Prop :=
   f.allConsidered = true ∧
   (c.mustBeMulti = true → t = .multi) ∧

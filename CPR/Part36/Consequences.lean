@@ -448,10 +448,10 @@ r 36.17(4) order. -/
 each basis.
 
 Modelling choice: an indemnity assessment never yields less than a
-standard one. Under r 44.3(3) the indemnity basis
-drops the proportionality requirement and resolves doubts in the receiving
-party's favour, so every item allowed on the standard basis is allowed on
-the indemnity basis. -/
+standard one. The proportionality requirement of r 44.3(2)(a) applies only
+on the standard basis, and on the indemnity basis r 44.3(3) resolves doubts
+in the receiving party's favour, so every item allowed on the standard basis
+is allowed on the indemnity basis. -/
 structure PostExpiryCosts where
   standard : Nat
   indemnity : Nat

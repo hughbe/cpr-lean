@@ -38,19 +38,41 @@ Points in the text, Sections III and IV:
   proceedings", which para 1.5(7) defines as proceedings under Part 5 of the
   Act or of the Order in Council; the statement is made in proceedings under
   Chapter 2 of Part 8 (`IFOExclusion`).
-* [QA pdcivilrecovery-slips] Para 12.1 reads "or for an order or warrant
-  under Part 1 of the 2013 Order", where the sense is an application to vary
-  or discharge such an order; para 12.10 ends "served on–-"; paras 18.2(4)(a)
-  and 18.3(2) each have an unbalanced bracket; para 18.16 reads "Chapter 2 of
-  Part 8 of the Act. or a stage".
+* [QA pdcivilrecovery-slips] Para 9.1 disapplies three rules and says that
+  paras 9.2 and 9.3 "have effect in its place"; para 12.1 reads "or for an
+  order or warrant under Part 1 of the 2013 Order", where the sense is an
+  application to vary or discharge such an order; para 12.10 ends "served
+  on–-"; para 18.2 ends sub-paragraph (1) with "; and" and sub-paragraph (3)
+  with a full stop, with (2) to (4) still to come; paras 18.2(4)(a) and
+  18.3(2) each have an unbalanced bracket; para 18.10(1) reads "to which
+  interim freezing order relates"; para 18.16 reads "Chapter 2 of Part 8 of
+  the Act. or a stage".
+* [QA pdcivilrecovery-para12-1c-4] Para 12.1C(4) runs two requirements
+  together: the explanation of why costs will exceed a previous exclusion,
+  and the statement whether the terms of the exclusion have been agreed with
+  the enforcement authority. In paras 7.3 and 7G.4 these are sub-paragraphs
+  (4) and (5). As printed, the statement about agreement is required only
+  where there is a previous exclusion (`IFOExclusionEvidence`).
+* [QA pdcivilrecovery-para7e-1] Para 12.1C(3) refers to para 7A.3 for the
+  statement of assets; the paragraph for interim freezing orders is
+  para 18.14.
+* [QA pdcivilrecovery-para7h-1] Para 18.11 is "Subject to paragraph 18.12",
+  the power to order an estimate of costs. The limit that applies to an
+  initial exclusion is para 18.15 (`IFOExclusion.mayMake`).
 * [QA pdcivilrecovery-para7g-5] Para 12.1D applies PD 44 para 9.5(2)–(3)
   where the evidence includes "a statement of the costs" under
   para 12.1C(2), which asks only for an estimate.
 
-Rules: r 23.7(1), r 23.10(2), Part 25 and r 40.2 are cited as current. The
-model takes the sections of the Act and the articles of the 2013 Order as
-the practice direction cites them; the two points above on ss 362A and 366
-rest on the practice direction's own references.
+Rules: r 23.7(1), r 23.10(2), Part 25 and r 40.2 are cited as current.
+Sections 359, 362, 362A, 362J and 366 of the Act (legislation.gov.uk, up to
+date to 17 and 18 December 2026) and article 25 of the 2013 Order say what
+the points above state: s 359(1) and s 366(1) create the offences of failing
+to comply with a disclosure order and a customer information order; s 362
+has no subsection (2A) and s 362A(2A) provides for a responsible officer;
+s 362J(5) requires an application for an interim freezing order to be made
+without notice where the application for the unexplained wealth order is.
+The model takes the other sections of the Act and articles of the 2013 Order
+as the practice direction cites them.
 
 Periods: the 3 days of r 23.7(1)(b), noted under para 9.3, are a period of 5
 days or less, so r 2.8(4) applies. The month of para 14.4(6) is "the period
@@ -110,14 +132,27 @@ structure Application where
 def Application.proper (a : Application) : Bool :=
   a.toHighCourtJudge && a.applicationNotice && a.evidenceFiled && a.fullAndFrank && a.draftOrder
 
-/-- Para 8.2: the application may be made without notice, subject (for an
-interim freezing order) to s 362J(5) of the Act. Para 18.6: an application
-for an interim freezing order must be made without notice in the
-circumstances of s 362J(5). -/
-def withoutNoticePermitted (o : InvestigationOrder) (s362J5Circumstances : Bool) : Bool :=
-  match o with
-  | .interimFreezing => s362J5Circumstances
-  | _ => true
+/-- Para 8.2: any application under Section III may be made without notice.
+The words "subject to section 362J(5) of the Act (where applicable)" do not
+narrow that permission; s 362J(5) turns it into a requirement
+(`withoutNoticeRequired`). -/
+def withoutNoticePermitted (_ : InvestigationOrder) : Bool := true
+
+/-- Para 18.6 with s 362J(5) of the Act: where the application for the
+unexplained wealth order is made without notice, the application for an
+interim freezing order in respect of the property must also be made without
+notice. No other application under Section III has to be made without
+notice. -/
+def withoutNoticeRequired (o : InvestigationOrder) (uwoAppliedForWithoutNotice : Bool) : Bool :=
+  o == .interimFreezing && uwoAppliedForWithoutNotice
+
+/-- An application for an interim freezing order may be made without notice
+whether or not the unexplained wealth order was applied for without notice;
+it must be so made only in the second case. -/
+theorem ifo_without_notice :
+    withoutNoticePermitted .interimFreezing = true ∧
+      withoutNoticeRequired .interimFreezing false = false ∧
+      withoutNoticeRequired .interimFreezing true = true := ⟨rfl, rfl, rfl⟩
 
 /-- Paras 9.1–9.2: rr 5.4, 5.4B and 5.4C do not apply; the court file is marked
 "Not for disclosure" and the records are available only with the
@@ -185,6 +220,83 @@ abbrev mayVaryIFO (everyoneAffectedHeard : Bool) : Prop := everyoneAffectedHeard
 /-- Para 12.1G: a Master or District Judge may vary or discharge an interim
 freezing order only with the consent of all the parties. -/
 def masterMayVary (allPartiesConsent : Bool) : Bool := allPartiesConsent
+
+/-! ## Management receiving order with an interim freezing order (paras 12.5–12.10, 18.8) -/
+
+/-- Paras 12.5–12.6 and 18.8: an application for a management receiving
+order under s 362N of the Act. Part 69 and PD 69 apply, except PD 69
+para 2.1 (notice before proceedings are started). -/
+structure MROApplication where
+  /-- The PD 69 para 4.1 matters (para 18.8(2): "in addition to the matters
+  required by paragraph 4.1 of that practice direction"). -/
+  pd69_4_1 : Bool
+  /-- 12.5(2), 18.8(2): a nominee is identified, with the PD 69 para 4.2
+  information. PD 69 para 4.2 says "should normally"; here it is always
+  required. -/
+  nominee : Bool
+  /-- 12.6: a draft of the order is filed with the application notice. -/
+  draftOrder : Bool
+  deriving DecidableEq, Repr
+
+def MROApplication.complete (a : MROApplication) : Bool :=
+  a.pd69_4_1 && a.nominee && a.draftOrder
+
+/-- Paras 12.7 and 12.9: the persons who apply about a management receiving
+order. A constructor gives the capacity in which the person applies. A person
+who is affected both by the order and by action of the management receiver
+applies for directions as `affectedByReceiverAction` and applies to vary or
+set aside the order as `affectedByOrder`. -/
+inductive MROApplicant
+  | managementReceiver
+  | enforcementAuthority
+  /-- Any other party to the proceedings. -/
+  | party
+  /-- 12.7(3): a person "affected by any action taken, or proposed to be
+  taken, by the management receiver". -/
+  | affectedByReceiverAction
+  /-- 12.9(2): a person "affected by the order". -/
+  | affectedByOrder
+  | other
+  deriving DecidableEq, Repr
+
+/-- Para 12.7: who may apply at any time for directions as to the management
+receiver's functions under s 362P: the receiver, any party to the
+proceedings (which includes the enforcement authority) and any person
+affected by action taken or proposed by the receiver. -/
+def mayApplyForMRODirections : MROApplicant → Bool
+  | .other | .affectedByOrder => false
+  | _ => true
+
+/-- Para 12.9: who may apply at any time to vary or set aside the management
+receiving order: the enforcement authority or any person affected by the
+order. -/
+def mayApplyToVaryMRO : MROApplicant → Bool
+  | .enforcementAuthority | .affectedByOrder => true
+  | _ => false
+
+/-- Paras 12.8 and 12.10: the persons on whom the application notice is
+served. -/
+structure MROService where
+  /-- 12.8(1), 12.10(2): the management receiver (para 12.8: unless the
+  receiver is the applicant). -/
+  receiver : Bool
+  /-- The management receiver is the applicant. -/
+  receiverIsApplicant : Bool
+  /-- 12.8(2), 12.10(1): every party to the proceedings. -/
+  parties : Bool
+  /-- 12.8(3): any other person who may be interested in the application;
+  12.10(3): any other person who may be affected by the court's decision. -/
+  others : Bool
+  deriving DecidableEq, Repr
+
+/-- Para 12.8: service of an application for directions is complete. -/
+def MROService.directionsServed (s : MROService) : Bool :=
+  (s.receiver || s.receiverIsApplicant) && s.parties && s.others
+
+/-- Para 12.10: service of an application to vary or set aside is complete,
+or the court has directed otherwise or exceptional circumstances apply. -/
+def MROService.variationServed (s : MROService) (courtDirectsOrExceptional : Bool) : Bool :=
+  courtDirectsOrExceptional || (s.receiver && s.parties && s.others)
 
 /-! ## Section IV: production orders (para 13) -/
 
@@ -510,6 +622,12 @@ structure IFOExclusion where
   otherProperty : Bool
   deriving DecidableEq, Repr
 
+/-- Paras 18.13 and 18.15: the court may make the exclusion.
+
+[QA pdcivilrecovery-para7h-1] Para 18.11 makes the initial exclusion
+"Subject to paragraph 18.12", the power to order an estimate of costs. The
+limits modelled are those of para 18.13 (which excepts the initial
+exclusion) and para 18.15 (which does not). -/
 def IFOExclusion.mayMake (x : IFOExclusion) : Bool :=
   !x.otherProperty && (x.initialSteps || x.statementOfAssets)
 
@@ -518,13 +636,22 @@ theorem ifo_other_property_bars (x : IFOExclusion) (h : x.otherProperty = true) 
   simp [IFOExclusion.mayMake, h]
 
 /-- Para 12.1C: the evidence for an exclusion from an interim freezing
-order. -/
+order.
+
+[QA pdcivilrecovery-para12-1c-4] Modelling choice: para 12.1C(4) is read as
+printed, so the statement whether the terms of the exclusion have been
+agreed with the enforcement authority is required only where the court has
+previously made an exclusion for a stage in issue. Paras 7.3(5) and 7G.4(5)
+require that statement in every case. -/
 structure IFOExclusionEvidence where
   /-- (1) the stages of Chapter 2 of Part 8 proceedings. -/
   stages : Bool
   /-- (2) an estimate of costs incurred and to be incurred. -/
   estimate : Bool
-  /-- (3) a statement of assets, unless filed before with no material change. -/
+  /-- (3) a statement of assets, unless filed before with no material change.
+
+  [QA pdcivilrecovery-para7e-1] Para 12.1C(3) gives para 7A.3 for its
+  contents; para 18.14 is the paragraph for interim freezing orders. -/
   statement : Bool
   /-- (4) a previous exclusion covers a stage in issue. -/
   previousExclusion : Bool
@@ -534,6 +661,11 @@ structure IFOExclusionEvidence where
 
 def IFOExclusionEvidence.complete (e : IFOExclusionEvidence) : Bool :=
   e.stages && e.estimate && e.statement && (!e.previousExclusion || e.explainsExcessAndAgreement)
+
+/-- [QA pdcivilrecovery-para12-1c-4] As printed, evidence that says nothing
+about agreement with the enforcement authority is complete where there is no
+previous exclusion. -/
+example : (IFOExclusionEvidence.mk true true true false false).complete = true := by decide
 
 /-! ## Dated examples -/
 

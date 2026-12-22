@@ -22,15 +22,15 @@ read from legislation.gov.uk (SI 1998/3132, up to date to 14 Dec 2026).
 | 4.1–4.2   | Registers of claims                                         | formalised |
 | 4.2A      | Documents a party may obtain from the court records         | formalised (linked to r 5.4B) |
 | 4.3–4.5   | Applications for permission; who is a party                 | formalised |
-| 4A.1–4A.9 | Statements of case filed before 2 October 2006             | formalised (linked to r 5.4C(1A)) |
+| 4A.1–4A.9 | Statements of case filed before 2 October 2006             | partial (paras 4A.2–4A.4 modelled, linked to r 5.4C(1A); the procedure in paras 4A.5–4A.9 is not modelled) |
 | 5.1–5.2   | Recording the date and time of filing                       | structural |
 | 5.3       | Filing by fax                                               | formalised |
 | 5.4–5.5   | Lodging documents; taking documents out of the office       | formalised |
 | 5.6       | Production of court documents to another court, tribunal or arbitrator | formalised |
-| 6.1–6.3   | Enrolment of deeds; change of a child's surname             | formalised |
-| Appendix  | Enrolment of Deeds (Change of Name) Regulations 1994        | formalised (regs 2–8) |
+| 6.1–6.3   | Enrolment of deeds; change of a child's surname             | partial (para 6.3(1)–(3) modelled; para 6.3(4)–(5) not modelled) |
+| Appendix  | Enrolment of Deeds (Change of Name) Regulations 1994        | partial (regs 2(1), 2(4), 3–6, 8(2)–(4) and 8(5)(a) modelled; regs 2(2)–(3), 7, 8(5)(b)–(8) and 9 not modelled) |
 
-Counts: 12 formalised, 0 partial, 1 structural, 0 omitted.
+Counts: 9 formalised, 3 partial, 1 structural, 0 omitted.
 
 ## Source check
 
@@ -38,10 +38,11 @@ Rules cited: r 5.3, r 5.4B(2), r 5.4C(1A), (2), (3)(b)(ii) and (4), Part 23,
 Part 30, r 39.7. Rule 5.4C(1B) was omitted on 31 December 2020
 (S.I. 2019/521, reg 3(2)(b)). The others are current on legislation.gov.uk
 to 14 December 2026. The Appendix reproduces the Enrolment of Deeds (Change
-of Name) Regulations 1994 (S.I. 1994/604) with the civil partnership
-wording added by the Enrolment of Deeds (Change of Name) (Amendment)
-Regulations 2005 (S.I. 2005/2056); legislation.gov.uk lists no later
-instrument replacing them.
+of Name) Regulations 1994 (S.I. 1994/604) as amended by the Enrolment of
+Deeds (Change of Name) (Amendment) Regulations 2005 (S.I. 2005/2056), which
+added the civil partnership wording and, in reg 8(5)(a), put "a witness
+statement" in place of "an affidavit". legislation.gov.uk holds both
+instruments only as made.
 
 * [QA pd05a-para1] Para 1 refers to "claim forms issued through the Claims
   Production Centre". Rule 7.10 and Practice Direction 7B call it the
@@ -57,8 +58,19 @@ instrument replacing them.
 * [QA pd05a-para6-3] Paras 6.3(1) and (3) apply where a person has been given
   parental responsibility "by any order of the High Court, County Court or
   Family Proceedings Court". Family proceedings courts were abolished on
-  22 April 2014, and orders giving parental responsibility are now made by
+  22 April 2014, and orders giving parental responsibility are made by
   the family court, which the paragraph does not mention.
+* [QA pd05a-para6-3-3] Para 6.3(3) ends "or despite the exercise of
+  reasonable diligence it has not been possible to find him or her for
+  other good reason". The words "for other good reason" do not attach to
+  anything; a word such as "or" before "for" is missing.
+* [QA pd05a-appendix-reg8-5] In the Appendix, reg 8(5)(a) requires "a
+  witness statement", and reg 8(5)(a)(iii) then refers to "reasons set out in
+  the affidavit". S.I. 2005/2056, reg 2(5) substituted "a witness
+  statement" for "an affidavit" and left "the affidavit" in (iii), so the
+  Appendix follows the Regulations here. In reg 8(5)(a)(ii) the Appendix
+  reads "every other person"; the Regulations read "every other such
+  person".
 -/
 
 namespace CPR
@@ -317,7 +329,11 @@ structure LegacyRequest where
   judgment : Bool
   /-- The court's permission (4A.2(2), 4A.3(2)(b)). -/
   permission : Bool
-  /-- Any order under para 4A.4 (the same three kinds as r 5.4C(4)). -/
+  /-- Any order under para 4A.4. Para 4A.4 has three heads: (1) restricting
+  who may obtain a copy, (2) edited copies only, (3) "such other order as it
+  thinks fit". r 5.4C(4) has those three and a head (a), that a non-party
+  may not obtain a copy, which `ProtectiveOrder.noCopy` represents; under
+  para 4A.4 such an order falls under head (3). -/
   order : ProtectiveOrder
   wantsUnedited : Bool
   deriving DecidableEq, Repr
@@ -342,9 +358,10 @@ def mayObtain : Bool :=
 
 end LegacyRequest
 
-/-- Para 4A.2(1): the documents attached to a pre-2006 claim form are never
-available to a non-party. Under r 5.4C(1)(a) they are not available either
-without permission under r 5.4C(2). -/
+/-- Para 4A.2(1): a non-party who obtains a pre-2006 claim form under
+para 4A.2 does not obtain the documents filed with or attached to it.
+r 5.4C(1)(a) likewise excludes the documents filed with or attached to a
+statement of case; a non-party needs permission under r 5.4C(2) for them. -/
 theorem legacy_attachment_never (r : LegacyRequest) (h : r.doc = .claimFormAttachment) :
     r.mayObtain = false := by
   simp [LegacyRequest.mayObtain, h]
@@ -485,7 +502,10 @@ structure ChildDeedPoll where
   made. -/
   permissionInProceedings : Bool
   /-- 6.3(3): the person (or every person) with parental responsibility is
-  dead, overseas, or cannot be found despite reasonable diligence. -/
+  dead, overseas, or cannot be found despite reasonable diligence.
+  [QA pd05a-para6-3-3] The paragraph ends "to find him or her for other
+  good reason"; if "other good reason" is a further ground, this field
+  stands for it too. -/
   othersUnavailable : Bool
   deriving DecidableEq, Repr
 
@@ -581,6 +601,38 @@ theorem under16_parent_executes (age : Nat) (m : Bool) (h : age < 16) :
     childExecutor age m = .parentalResponsibility := by
   have : ¬ 16 ≤ age := by omega
   simp [childExecutor, this]
+
+/-- Reg 8(5)(a)(i)–(iii): who submits the application to enrol a child's
+deed poll. -/
+inductive Submission
+  /-- (i) all persons having parental responsibility for the child. -/
+  | allWithParentalResponsibility
+  /-- (ii) one person having parental responsibility, with the consent of
+  every other such person. -/
+  | oneWithConsentOfOthers
+  /-- (iii) one person having parental responsibility without the consent of
+  every other such person, or some other person whose name and capacity are
+  given. -/
+  | oneWithoutConsentOrOtherPerson
+  deriving DecidableEq, Repr
+
+/-- Reg 8(5)(a): the application must be supported by a witness statement
+showing that the change of name is for the benefit of the child and which of
+(i) to (iii) applies. Under (iii) the statement must also set out the
+reasons.
+
+[QA pd05a-appendix-reg8-5] Reg 8(5)(a)(iii) calls the witness statement "the
+affidavit". -/
+def reg8_5aSupported (showsBenefit : Bool) (s : Submission) (reasonsSetOut : Bool) : Bool :=
+  showsBenefit &&
+    match s with
+    | .oneWithoutConsentOrOtherPerson => reasonsSetOut
+    | _ => true
+
+/-- A statement by one parent who applies without the other's consent and
+gives no reasons does not meet reg 8(5)(a)(iii). -/
+example : reg8_5aSupported true .oneWithoutConsentOrOtherPerson false = false := rfl
+example : reg8_5aSupported true .oneWithConsentOfOthers false = true := rfl
 
 end PD05A
 end CPR

@@ -41,7 +41,8 @@ pages as served on 18 December 2026.
 | 6.7        | Automatic dismissal after 6 months                          | formalised |
 | 6A         | Settlement and discontinuance                               | formalised |
 | 7.1–7.5    | Hearing information; r 26.6 disapplied; budgets             | formalised (linked to Part 26 and r 3.13) |
-| 7.6–7.7    | Trial readiness; pre-trial checklists; bundles              | formalised (7.6); structural (7.6A, 7.7) |
+| 7.6        | Fast track: trial readiness certificates; notice of trial   | formalised |
+| 7.6A–7.7   | Pre-trial checklists on the other tracks; bundles           | structural |
 | 7A         | Applications                                                | formalised (linked to r 40.6(7)) |
 | 8–8A       | Transfer out of the DCP; notices of change                  | formalised |
 | 9          | Fees                                                        | formalised |
@@ -69,7 +70,7 @@ Points in the text:
 * [QA pd51zb-para1-6-3-bd] Para 1.6(3)(bd) excludes Other Remedy claims of
   "the type of specialist work undertaken by the Business and Property
   Courts in accordance with paragraph 4.2 of Practice Direction 57AA". PD
-  57AA is now headed "Business and Property Division"; its para 4.2 lists
+  57AA is headed "Business and Property Division"; its para 4.2 lists
   routine claims that "must not be started in the Business and Property
   Division", and para 4.1 is the paragraph on specialist work in the County
   Court. The limb also ends with an unmatched ")" (`Conditions`).
@@ -94,7 +95,8 @@ Points in the text:
   (`Para7_4`).
 * [QA pd51zb-para7-6a] Para 7.6A has no sub-paragraph "(1)", and the page
   prints the stray numbers "12" and "13" (page numbers of a printed copy)
-  as paragraphs between its sub-paragraphs.
+  as paragraphs between its sub-paragraphs. Para 7.6A(5)(b)(i) ends "; and"
+  although (ii) and (iii) follow it.
 * [QA pd51zb-para8-4] Para 8.4 treats a party's DCP questionnaire or hearing
   information after transfer as "their completed directions questionnaire
   form N180". Form N180 is the small claims questionnaire (PD 51ZC para 4.2;
@@ -108,10 +110,16 @@ Points in the text:
   8A.1"; the body numbers the paragraph "8.A1". The table also prints "Trial
   readinesscertificate" and "legaladvisers".
 
-r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)), but the
+r 2.8 applies to periods set by a practice direction (r 2.8(1)(b)). Most
 time limits of PD 51ZB are fixed times on stated days ("4pm on the 14th day
 after"), which para 1.7 moves to the next business day when they fall on a
 weekend or public holiday. The notification longstop date is not moved.
+
+Modelling choice: the periods that PD 51ZB states in days or weeks without a
+time of day (paras 1.9(2)(a), 5.1(4), 6A.1(2), 7.6(3)–(4) and 7A.1A(3)(a))
+are computed under r 2.8 with `withinDaysAfter` and `atLeastDaysBefore`.
+Para 1.7 speaks of a limit that falls "at 4pm" or "at midnight", and the
+model does not apply it to these periods.
 -/
 
 namespace CPR
@@ -413,7 +421,12 @@ def agreedExtensionDays (agreed : Bool) : Nat := if agreed then 28 else 0
 
 /-- Para 6.3(a)–(c): the response deadline, 4pm on the 14th day after the
 details (28th if acknowledged), plus any agreed extension, moved under para
-1.7. -/
+1.7.
+
+Modelling choice: para 6.2(1) allows one agreed extension "of 28 days" and
+para 6.3(c) refers to the "date stated on the DCP" after the agreement. The
+model adds the 28 days to the 14th or 28th day and applies para 1.7 once, to
+the resulting day. -/
 def responseDeadline (cal : Calendar) (details : Date) (acknowledged agreedExtension : Bool) :
     Instant :=
   fourPmDayAfter cal (Part15.period acknowledged + agreedExtensionDays agreedExtension) details
@@ -496,12 +509,18 @@ theorem other_remedy_needs_application (r : DefaultRequest) (h : r.otherRemedyKe
 /-- Para 6.7(1): the claim is dismissed automatically if there is no response
 by midnight on the date 6 months after notification of the details (or that
 time as extended), the claimant has not requested or applied for judgment,
-and no para 8.1 application has been made. -/
-def sixMonthLimit (details : Date) : Instant := ⟨details.addMonths 6, endOfDay⟩
+and no para 8.1 application has been made. Para 1.7(b) moves a limit that
+falls at midnight at the end of a weekend or public holiday to midnight at
+the end of the next business day.
 
-def automaticallyDismissed (now : Instant) (details : Date) (responded judgmentSought
-    transferApplied : Bool) : Bool :=
-  decide (key (sixMonthLimit details) < key now) && !responded && !judgmentSought
+Modelling choice: "midnight on the date 6 months after" is read as midnight
+at the end of that date. -/
+def sixMonthLimit (cal : Calendar) (details : Date) : Instant :=
+  extend cal ⟨details.addMonths 6, endOfDay⟩
+
+def automaticallyDismissed (cal : Calendar) (now : Instant) (details : Date)
+    (responded judgmentSought transferApplied : Bool) : Bool :=
+  decide (key (sixMonthLimit cal details) < key now) && !responded && !judgmentSought
     && !transferApplied
 
 /-! ## Para 6A: settlement and discontinuance -/
@@ -682,7 +701,7 @@ closed is met by submission before 4pm on the next open day. -/
 abbrev submittedInTime (isOpen : Date → Bool) (limitDay : Date) (received : Instant) : Prop :=
   ∃ d, submittedOn isOpen received = some d ∧
     (d.num ≤ limitDay.num ∨
-      (isOpen limitDay = false ∧ nextOpen isOpen limitDay = some d))
+      (isOpen limitDay = false ∧ ∃ n, nextOpen isOpen limitDay = some n ∧ d.num ≤ n.num))
 
 /-- Para 10.2(2): a submission attempted correctly and in time, refused only
 because the DCP would not accept it, and repeated as soon as practicable, is
@@ -734,9 +753,14 @@ extension it is 4pm on Monday 26 April 2027. -/
 example : responseDeadline ew (ymd 2027 3 1) true false = ⟨ymd 2027 3 30, fourPm⟩ := by decide
 example : responseDeadline ew (ymd 2027 3 1) true true = ⟨ymd 2027 4 26, fourPm⟩ := by decide
 
-/-- Where the details are notified on 31 August 2026, the 6-month limit of
-para 6.7 is midnight at the end of 28 February 2027. -/
-example : sixMonthLimit (ymd 2026 8 31) = ⟨ymd 2027 2 28, endOfDay⟩ := by decide
+/-- Where the details are notified on 31 August 2026, the date 6 months
+later is Sunday 28 February 2027, so para 1.7(b) moves the limit of para 6.7
+to midnight at the end of Monday 1 March 2027. Where they are notified on
+1 September 2026, the limit is midnight at the end of Monday 1 March 2027
+without any move. -/
+example : sixMonthLimit ew (ymd 2026 8 31) = ⟨ymd 2027 3 1, endOfDay⟩ := by decide
+example : sixMonthLimit ew (ymd 2026 9 1) = ⟨ymd 2027 3 1, endOfDay⟩ := by decide
+example : (ymd 2027 2 28).weekday = .sunday ∧ (ymd 2027 3 1).weekday = .monday := by decide
 
 /-- A document uploaded at 4.30pm on Friday 5 March 2027 is treated as
 submitted on Monday 8 March; one uploaded at 3.59pm counts on the Friday. -/
@@ -747,6 +771,7 @@ example : submittedOn ewOpen (Instant.at (ymd 2027 3 5) 15 59) = some (ymd 2027 
 received at 10am on Monday 8 March (para 10.1(8)). -/
 example : submittedInTime ewOpen (ymd 2027 3 6) (Instant.at (ymd 2027 3 8) 10 0) := by decide
 example : ¬ submittedInTime ewOpen (ymd 2027 3 6) (Instant.at (ymd 2027 3 8) 16 0) := by decide
+example : submittedInTime ewOpen (ymd 2027 3 6) (Instant.at (ymd 2027 3 7) 10 0) := by decide
 
 /-- [QA pd51zb-para1-1] [QA pd51zb-para1-6-3-a] [QA pd51zb-para7-6a]
 [QA pd51zb-contents] The lettering, quotation marks, stray numbers and
